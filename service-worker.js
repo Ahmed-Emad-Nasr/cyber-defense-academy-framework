@@ -33,6 +33,7 @@ const CORE = [
   "./assets/casedesk_add4.js",
   "./assets/casedesk_add5.js",
   "./assets/casedesk_add6.js",
+  "./assets/casedesk_phish100.js",
   "./assets/coach.js",
   "./assets/fonts.css",
   "./assets/grc_lab.js",

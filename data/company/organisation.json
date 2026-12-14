@@ -84,7 +84,7 @@
   },
   {
    "id": "site-vpn",
-   "name": "Remote-access VPN",
+   "name": "Remote-access VPN pool A (VPN_POOL in firewall rules)",
    "city": "—",
    "type": "VPN pool",
    "supernet": "10.99.0.0/16",
@@ -108,7 +108,7 @@
   },
   {
    "id": "site-vpn-admin",
-   "name": "Admin VPN (privileged access)",
+   "name": "Remote-access VPN pool B (EdgeGate user sessions)",
    "city": "—",
    "type": "VPN pool",
    "supernet": "10.250.0.0/16",

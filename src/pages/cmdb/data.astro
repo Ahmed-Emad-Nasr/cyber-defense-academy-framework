@@ -1,0 +1,23 @@
+---
+/** Data inventory: databases, shares, buckets, repositories and SharePoint, with classification, backup and retention. */
+import Base from "../../layouts/Base.astro";
+import CmdbNav from "../../components/CmdbNav.astro";
+import { load } from "../../data/load.ts";
+const { data, reg } = load();
+const cm = data["assets/cmdb.json"];
+const lbl = (id: string | null) => (id && reg.entities.get(id)?.label) || id || "—";
+const ORDER = ["Restricted", "Confidential", "Internal", "Public"];
+const ds = [...cm.dataStores].sort((a: any, b: any) => ORDER.indexOf(a.classification) - ORDER.indexOf(b.classification) || a.kind.localeCompare(b.kind));
+---
+<Base title="Data stores" root="../" wide>
+  <h1>Data stores</h1>
+  <CmdbNav root="../" here="cmdb/data.html" />
+  <p class="mut">Where the company's data lives, who owns it, how it is classified, whether it is backed up and how long it is kept. A data store without backup must say why.</p>
+  <div class="tw"><table class="t"><tr><th>Data store</th><th>Kind</th><th>Hosted on</th><th>Classification</th><th>Owner</th><th>Service</th><th>Backup</th><th>Retention</th><th>Tags</th></tr>
+    {ds.map((x: any) => <tr><td><a href={`../entity/data-store/${x.id}.html`}>{x.name}</a></td><td>{x.kind}</td><td>{lbl(x.host ?? x.cloud ?? x.saas)}</td><td class={x.classification === "Restricted" ? "c-critical" : x.classification === "Confidential" ? "c-high" : ""}>{x.classification}</td><td>{lbl(x.owner)}</td><td>{lbl(x.service)}</td><td class={x.backup.covered ? "ok" : "warn"}>{x.backup.covered ? `${x.backup.policy}${x.backup.lastSuccess ? ` · last ${x.backup.lastSuccess}` : ""}` : `no — ${x.backup.reason}`}</td><td>{x.retention}</td><td>{x.tags.map((t: string) => <span class="chip">{t}</span>)}</td></tr>)}
+  </table></div>
+  <h2>Applications and the data they use</h2>
+  <div class="tw"><table class="t"><tr><th>Application</th><th>Service</th><th>Runs on</th><th>Data stores</th></tr>
+    {cm.applications.map((a: any) => <tr><td><a href={`../entity/application/${a.id}.html`}>{a.name}</a></td><td>{lbl(a.service)}</td><td>{a.runsOn.map((h: string) => <span class="chip">{lbl(h)}</span>)}</td><td>{a.dataStores.map((d: string) => <span class="chip">{lbl(d)}</span>)}</td></tr>)}
+  </table></div>
+</Base>

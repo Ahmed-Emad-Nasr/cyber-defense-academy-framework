@@ -1,0 +1,46 @@
+---
+/** Vulnerability & exposure management: CVE catalogue (real IDs), findings with SLA at company time, exceptions, scans. */
+import Base from "../../layouts/Base.astro";
+import CmdbNav from "../../components/CmdbNav.astro";
+import { load, cmdb } from "../../data/load.ts";
+const { data, reg } = load();
+const m = cmdb();
+const cm = data["assets/cmdb.json"];
+const E = (id: string) => reg.entities.get(id);
+const lbl = (id: string | null) => (id && E(id)?.label) || id || "—";
+const clock = cm.policy.clock.slice(0, 10);
+const days = (a: string, b: string) => Math.round((Date.parse(a) - Date.parse(b)) / 864e5);
+const sla = (f: any) => f.status === "fixed" ? ["fixed " + f.fixedAt, "ok"] : f.status === "exception" ? ["exception " + f.exception, "warn"] : f.dueBy < clock ? [`overdue ${days(clock, f.dueBy)} d`, "bad"] : days(f.dueBy, clock) <= 7 ? [`due in ${days(f.dueBy, clock)} d`, "warn"] : [`due ${f.dueBy}`, ""];
+const SEV = ["critical", "high", "medium", "low"];
+const findings = [...cm.findings].sort((a: any, b: any) => (a.status === "fixed" ? 1 : 0) - (b.status === "fixed" ? 1 : 0) || SEV.indexOf(a.severity) - SEV.indexOf(b.severity) || a.dueBy.localeCompare(b.dueBy));
+const open = cm.findings.filter((f: any) => f.status === "open");
+const prioritised = open.map((f: any) => { const v = f.vulnerability && m.cves.get(f.vulnerability); const r = m.rows.find(x => x.id === f.asset)!; return { f, v, r, score: (v ? v.cvss : 5) * (v?.kev ? 1.5 : 1) * ({ critical: 1, high: 0.75, medium: 0.5, low: 0.25 } as any)[r.criticality] * (r.exposure === "internet" ? 1.5 : 1) }; }).sort((a: any, b: any) => b.score - a.score);
+const maxScan = Math.max(...cm.scans.map((s: any) => s.findings.critical + s.findings.high + s.findings.medium + s.findings.low), 1);
+---
+<Base title="Vulnerabilities" root="../" wide>
+  <h1>Vulnerability &amp; exposure management</h1>
+  <CmdbNav root="../" here="cmdb/vulnerabilities.html" />
+  <p>Remediation SLA (policy): critical {cm.policy.slaDays.critical} days · high {cm.policy.slaDays.high} · medium {cm.policy.slaDays.medium} · low {cm.policy.slaDays.low}. Status is computed at company time <code>{cm.policy.clock}</code>. CVE IDs are real; scores are as published (NVD) — check <code>nvd.nist.gov</code> before quoting a number.</p>
+  <h2>Fix first</h2>
+  <p class="mut">Priority = CVSS × 1.5 if exploited in the wild (KEV) × asset criticality × 1.5 if internet-facing.</p>
+  <div class="tw"><table class="t"><tr><th>Asset</th><th>Issue</th><th>Severity</th><th>Exposure</th><th>SLA</th><th class="n">Priority</th></tr>
+    {prioritised.slice(0, 20).map(({ f, v, r, score }: any) => { const [s, c] = sla(f); return <tr><td><a href={"../" + r.path}>{r.name}</a></td><td>{v ? <a href={`../entity/cve/${v.id}.html`}>{v.cve}</a> : f.check}{v?.kev && <span class="chip">KEV</span>}<div class="mut">{v?.title}</div></td><td class={`c-${f.severity}`}>{f.severity}</td><td>{r.exposure}</td><td class={c}>{s}</td><td class="n">{score.toFixed(1)}</td></tr>; })}
+  </table></div>
+  <h2>CVE catalogue ({cm.vulnerabilities.length})</h2>
+  <div class="tw"><table class="t"><tr><th>CVE</th><th>Title</th><th class="n">CVSS</th><th>KEV</th><th>Affected software</th><th class="n">Open on</th></tr>
+    {cm.vulnerabilities.map((v: any) => <tr><td><a href={`../entity/cve/${v.id}.html`}>{v.cve}</a></td><td>{v.title}</td><td class="n">{v.cvss.toFixed(1)}</td><td>{v.kev ? "yes" : "no"}</td><td>{v.affects.map((s: string) => <span class="chip">{lbl(s)}</span>)}</td><td class="n">{cm.findings.filter((f: any) => f.vulnerability === v.id && f.status !== "fixed").length}</td></tr>)}
+  </table></div>
+  <h2>All findings ({cm.findings.length})</h2>
+  <div class="tw"><table class="t"><tr><th>Asset</th><th>Issue</th><th>Severity</th><th>First seen</th><th>Due</th><th>Status / SLA</th></tr>
+    {findings.map((f: any) => { const [s, c] = sla(f); return <tr><td><a href={`../entity/host/${f.asset}.html`}>{lbl(f.asset)}</a></td><td>{f.vulnerability ? lbl(f.vulnerability).split(" · ")[0] : f.check}</td><td class={`c-${f.severity}`}>{f.severity}</td><td>{f.firstSeen}</td><td>{f.dueBy}</td><td class={c}>{s}</td></tr>; })}
+  </table></div>
+  <h2>Exceptions (risk acceptance)</h2>
+  {cm.exceptions.map((x: any) => <div class="kpi" style="margin:8px 0"><b style="font-size:16px">{x.id} · expires {x.expires} <span class={x.expires < clock ? "bad" : days(x.expires, clock) <= 30 ? "warn" : "ok"}>({x.expires < clock ? "expired" : `${days(x.expires, clock)} days left`})</span></b>
+    <p>{x.reason}</p><p class="mut">Approved by {lbl(x.approver)} on {x.approved}, requested by {lbl(x.requester)}. Compensating controls: {x.compensating.join(" · ")}. Findings: {x.findings.map((f: string) => <code>{f} </code>)}{x.risk && <> · risk <a href={`../entity/risk/${x.risk}.html`}>{lbl(x.risk)}</a></>}</p></div>)}
+  <h2>Scan history</h2>
+  <p class="mut">Weekly credentialed scan from {lbl(cm.scans[0]?.scanner)} (Wednesdays 11:00, as the simulator documentation states).</p>
+  <svg viewBox={`0 0 ${cm.scans.length * 70 + 20} 170`} class="sc" role="img" aria-label="Open findings per scan">
+    {cm.scans.map((s: any, i: number) => { let y = 140; return <g>{(["low", "medium", "high", "critical"] as const).map(k => { const h = (s.findings[k] / maxScan) * 120; y -= h; return <rect x={20 + i * 70} y={y} width="40" height={h} class={`sc-${k}`}><title>{`${s.at.slice(0, 10)} ${k}: ${s.findings[k]}`}</title></rect>; })}<text x={40 + i * 70} y="158" text-anchor="middle">{s.at.slice(5, 10)}</text><text x={40 + i * 70} y={y - 4} text-anchor="middle">{s.findings.critical + s.findings.high + s.findings.medium + s.findings.low}</text></g>; })}
+  </svg>
+  <style is:global>.sc{max-width:720px;width:100%}.sc text{fill:var(--sub);font-size:11px}.sc-critical{fill:#f87171}.sc-high{fill:#fb923c}.sc-medium{fill:#fde047}.sc-low{fill:#86efac}</style>
+</Base>

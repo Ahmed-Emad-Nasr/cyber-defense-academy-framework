@@ -53,15 +53,26 @@ for (const r of records) for (const t of [...r.texts, ...r.evidence]) for (const
   const f = classify(m[1]).find(x => x.kind === "host");
   if (f && isPrivateIPv4(m[2])) obsIp(f.norm, m[2], r.id);
 }
-// estate tables: Computer/host + IP columns in the same row
-for (const s of scenarios) for (const t of Object.values<any>(s.estate.tables)) {
-  const cols = t.cols.map((c: string) => c.toLowerCase());
-  const hc = cols.findIndex((c: string) => ["computer", "host", "hostname", "devicename", "device"].includes(c));
-  const ic = cols.findIndex((c: string) => ["ipaddress", "ip", "deviceip", "host_ip", "src_ip_host", "localip"].includes(c));
+// the reverse form "10.10.1.70 (SRV-SCAN-01)" (Phase 3 fix: Phase 2 read only "NAME (IP)")
+const IP_HOST = /\b((?:\d{1,3}\.){3}\d{1,3})\s*\(\s*((?:[A-Z][A-Z0-9]{1,8}-)[A-Z0-9-]{1,30}|DC\d{1,2})\s*[),·]/g;
+for (const r of records) for (const t of [...r.texts, ...r.evidence]) for (const m of t.matchAll(IP_HOST)) {
+  const f = classify(m[2]).find(x => x.kind === "host");
+  if (f && isPrivateIPv4(m[1])) obsIp(f.norm, m[1], r.id);
+}
+// estate tables: only column pairs where the IP is the address OF that host. (Phase 3 fix: Windows Security
+// events carry the logon SOURCE address in IpAddress, so pairing it with Computer gave the DC and file server
+// dozens of workstation addresses as "leases". The source host of that address is WorkstationName.)
+const OWN_IP_PAIRS: Record<string, [string, string][]> = {
+  SecurityEvent: [["WorkstationName", "IpAddress"]],
+  Proxy: [["host", "src_ip"]],
+  DNS: [["host", "src_ip"]],
+};
+for (const s of scenarios) for (const [tn, t] of Object.entries<any>(s.estate.tables)) for (const [hcN, icN] of OWN_IP_PAIRS[tn] ?? []) {
+  const hc = t.cols.indexOf(hcN), ic = t.cols.indexOf(icN);
   if (hc < 0 || ic < 0) continue;
   for (const row of t.rows) {
     const h = classify(String(row[hc])).find(x => x.kind === "host"); const ip = String(row[ic]);
-    if (h && isPrivateIPv4(ip) && /^(Computer|DeviceName)$/i.test(t.cols[hc])) obsIp(h.norm, ip, `scenario-${s.id.toLowerCase()}`);
+    if (h && isPrivateIPv4(ip)) obsIp(h.norm, ip, `scenario-${s.id.toLowerCase()}`);
   }
 }
 

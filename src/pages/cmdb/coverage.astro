@@ -1,0 +1,64 @@
+---
+/** Coverage: log sources per asset (gaps highlighted) and detection coverage by asset and by ATT&CK technique. */
+import Base from "../../layouts/Base.astro";
+import CmdbNav from "../../components/CmdbNav.astro";
+import { load, cmdb } from "../../data/load.ts";
+import { expectedLogs, MATRIX_SOURCES } from "../../lib/cmdb/policy.ts";
+import { detectionCoverage } from "../../lib/cmdb/coverage.ts";
+const { data, reg } = load();
+const m = cmdb();
+const inv = data["assets/inventory.json"];
+const ls = new Map<string, any>(data["assets/log-sources.json"].sources.map((l: any) => [l.id, l]));
+const short: Record<string, string> = { "ls-winsec": "WinSec", "ls-sysmon": "Sysmon", "ls-av": "AV", "ls-dlp": "DLP", "ls-dns": "DNS", "ls-db": "DB audit", "ls-linuxauth": "Linux auth", "ls-auditd": "auditd", "ls-web": "Web/VPN", "ls-firewall": "Firewall", "ls-proxy": "Proxy", "ls-api": "API GW", "ls-badge": "Badge", "ls-mdm": "MDM", "ls-syslog-net": "Net syslog" };
+type Cell = "y" | "o" | "gap" | "na";
+const cell = (h: any, l: string): Cell => {
+  const exp = expectedLogs(h.class, h.sub, h.os).includes(l), on = (h.logs ?? []).includes(l), seen = (m.observed.get(h.id)?.[l] ?? 0) > 0;
+  return seen ? "y" : on ? "o" : exp ? "gap" : "na";
+};
+const groups = new Map<string, any[]>();
+for (const h of [...inv.hosts].sort((a: any, b: any) => a.name.localeCompare(b.name))) (groups.get(`${h.class} · ${h.sub}`) ?? groups.set(`${h.class} · ${h.sub}`, []).get(`${h.class} · ${h.sub}`)!).push(h);
+const summary = [...groups].map(([g, hs]) => ({ g, n: hs.length, cols: MATRIX_SOURCES.map(l => { const c = hs.map(h => cell(h, l)); return { exp: c.filter(x => x !== "na").length, gap: c.filter(x => x === "gap").length, seen: c.filter(x => x === "y").length }; }) })).sort((a, b) => b.n - a.n);
+const totalGaps = summary.reduce((a, s) => a + s.cols.reduce((x, c) => x + c.gap, 0), 0);
+const det = detectionCoverage(data, reg);
+const covered = det.grid.reduce((a, t) => a + t.techniques.filter(x => x.rules).length, 0), totalTech = new Set(det.grid.flatMap(t => t.techniques.map(x => x.id))).size;
+const heat = (n: number) => (n === 0 ? "var(--panel)" : n === 1 ? "rgba(163,234,42,.25)" : n <= 3 ? "rgba(163,234,42,.5)" : "rgba(163,234,42,.85)");
+const assetDet = m.rows.filter(r => r.type === "host").map(r => ({ r, rules: det.byAsset.get(r.id)?.size ?? 0 }));
+const blind = assetDet.filter(x => x.rules === 0 && (x.r.criticality === "critical" || x.r.exposure === "internet")).sort((a, b) => b.r.risk - a.r.risk);
+const detByClass = new Map<string, { n: number; with: number }>(); for (const x of assetDet) { const s = detByClass.get(x.r.cls) ?? detByClass.set(x.r.cls, { n: 0, with: 0 }).get(x.r.cls)!; s.n++; if (x.rules) s.with++; }
+const SYM: Record<Cell, string> = { y: "●", o: "○", gap: "✕", na: "" };
+---
+<Base title="CMDB coverage" root="../" wide>
+  <h1>Coverage</h1>
+  <CmdbNav root="../" here="cmdb/coverage.html" />
+  <h2>Log-source coverage</h2>
+  <p>The logging policy says which sources each class of asset must send; the CMDB records what is onboarded; the simulator and query-lab logs show what actually arrived. <b class="bad">{totalGaps}</b> expected source–asset pairs are not onboarded.</p>
+  <p class="legend mut"><span><b>●</b> onboarded and seen in the logs</span><span><b>○</b> onboarded, no rows in the training data</span><span class="bad"><b>✕</b> required by policy, not onboarded (gap)</span><span>blank: not applicable</span></p>
+  <h3>By asset class</h3>
+  <div class="tw"><table class="t"><tr><th>Class · type</th><th class="n">Assets</th>{MATRIX_SOURCES.map(l => <th class="n" title={ls.get(l)?.name}>{short[l]}</th>)}</tr>
+    {summary.map(s => <tr><td>{s.g}</td><td class="n">{s.n}</td>{s.cols.map(c => c.exp ? <td class={c.gap ? "cell-gap" : c.seen ? "cell-y" : "cell-o"} title={`${c.exp - c.gap}/${c.exp} onboarded · ${c.seen} seen in logs`}>{c.exp - c.gap}/{c.exp}</td> : <td class="cell-na">—</td>)}</tr>)}
+  </table></div>
+  <h3>By asset</h3>
+  {[...groups].sort((a, b) => b[1].length - a[1].length).map(([g, hs]) => {
+    const gaps = hs.reduce((a: number, h: any) => a + MATRIX_SOURCES.filter(l => cell(h, l) === "gap").length, 0);
+    return <details open={gaps > 0 && hs.length <= 40}><summary>{g} — {hs.length} assets{gaps ? <> · <span class="bad">{gaps} gaps</span></> : ""}</summary>
+      <div class="tw"><table class="t"><tr><th>Asset</th><th>EDR</th>{MATRIX_SOURCES.map(l => <th class="n">{short[l]}</th>)}</tr>
+        {hs.map((h: any) => <tr><td><a href={`../entity/host/${h.id}.html`}>{h.name}</a></td><td class={`s-${h.edr.status}`}>{h.edr.status}</td>{MATRIX_SOURCES.map(l => { const c = cell(h, l); return <td class={`cell-${c}`} title={c === "y" ? `${m.observed.get(h.id)?.[l]} rows` : c}>{SYM[c]}</td>; })}</tr>)}
+      </table></div></details>;
+  })}
+  <h2>Detection coverage by ATT&amp;CK technique</h2>
+  <p>{det.rules} distinct rules from the cases and simulator alerts cover <b>{covered}</b> of {totalTech} active Enterprise techniques (ATT&amp;CK v20.1, sub-techniques rolled up). Darker = more rules. The full detection library with ADS documents arrives in Phase 5; this view will then read from it.</p>
+  <div class="hm">{det.grid.map(t => <div class="hm-col"><div class="hm-h" title={t.id}>{t.name}<br /><span class="mut">{t.techniques.filter(x => x.rules).length}/{t.techniques.length}</span></div>{t.techniques.map(x => <div class="hm-c" style={`background:${heat(x.rules)}`} title={`${x.id} ${x.name}: ${x.rules} rule(s)`}><code>{x.id}</code> {x.name}{x.rules ? <b> {x.rules}</b> : ""}</div>)}</div>)}</div>
+  <h2>Detection coverage by asset</h2>
+  <div class="tw"><table class="t"><tr><th>Class</th><th class="n">Hosts</th><th class="n">With ≥ 1 rule fired</th><th>Share</th></tr>
+    {[...detByClass].sort((a, b) => b[1].n - a[1].n).map(([c, s]) => <tr><td>{c}</td><td class="n">{s.n}</td><td class="n">{s.with}</td><td><div class="bar"><i style={`width:${Math.round(100 * s.with / s.n)}%`}></i></div></td></tr>)}
+  </table></div>
+  <h3>Blind spots: critical or internet-facing hosts with no rule ever firing on them</h3>
+  <div class="tw"><table class="t"><tr><th>Asset</th><th>Class</th><th>Criticality</th><th>Exposure</th><th>Onboarded sources</th><th class="n">Risk</th></tr>
+    {blind.slice(0, 60).map(({ r }) => <tr><td><a href={"../" + r.path}>{r.name}</a></td><td>{r.cls} · {r.sub}</td><td class={`c-${r.criticality}`}>{r.criticality}</td><td>{r.exposure}</td><td>{r.logs.map(l => <span class="chip">{short[l] ?? l}</span>)}</td><td class="n"><span class={`band b-${r.band}`}>{r.risk}</span></td></tr>)}
+  </table></div>
+  <style is:global>
+    .hm{display:flex;gap:4px;overflow-x:auto;padding-bottom:8px}.hm-col{min-width:150px;flex:1}.hm-h{font-weight:600;font-size:13px;padding:6px;background:var(--panel);border-radius:6px 6px 0 0;min-height:52px}
+    .hm-c{font-size:11.5px;padding:3px 5px;border:1px solid var(--line);border-top:0;line-height:1.3}.hm-c code{font-size:10.5px}
+    details{border:1px solid var(--line);border-radius:8px;margin:8px 0}summary{padding:8px 12px;cursor:pointer}details .tw{margin:0 10px 10px}
+  </style>
+</Base>

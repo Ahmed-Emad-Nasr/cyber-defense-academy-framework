@@ -57,3 +57,13 @@ export function appLink(e: Entity): string | null {
   if (e.type === "scenario") return `investigations.html#sim-${e.data.id}`;
   return null;
 }
+
+import { cmdbModel } from "../lib/cmdb/model.ts";
+let cmdbCache: ReturnType<typeof cmdbModel> | null = null;
+/** CMDB view model (asset rows with risk, observed log sources, open findings) */
+export function cmdb() {
+  if (cmdbCache) return cmdbCache;
+  const { data, reg } = load();
+  cmdbCache = cmdbModel(data, reg);
+  return cmdbCache;
+}

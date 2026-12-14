@@ -1,0 +1,8 @@
+---
+/** Link to an entity page by id (falls back to the raw id). */
+import { load, TYPE_INFO } from "../data/load.ts";
+interface Props { id: string | null | undefined; root: string }
+const { id, root } = Astro.props;
+const x = id ? load().reg.entities.get(id) : null;
+---
+{x ? <a href={`${root}entity/${TYPE_INFO[x.type].path}/${x.id}.html`}>{x.label}</a> : <span>{id ?? "—"}</span>}

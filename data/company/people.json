@@ -7414,6 +7414,34 @@
     "grp-ops-users"
    ],
    "src": "assigned"
+  },
+  {
+   "id": "usr-svc-legacyapp",
+   "sam": "svc_legacyapp",
+   "kind": "service",
+   "person": null,
+   "owner": "per-a-helmy",
+   "mfa": "n/a",
+   "privileged": false,
+   "groups": [
+    "grp-service-accounts"
+   ],
+   "src": "cmdb",
+   "note": "named in SecurityEvent rows (simulator)"
+  },
+  {
+   "id": "usr-svc-sql2",
+   "sam": "svc_sql2",
+   "kind": "service",
+   "person": null,
+   "owner": "per-a-helmy",
+   "mfa": "n/a",
+   "privileged": false,
+   "groups": [
+    "grp-service-accounts"
+   ],
+   "src": "cmdb",
+   "note": "named in SecurityEvent rows (simulator)"
   }
  ],
  "mailboxes": [
@@ -8319,6 +8347,14 @@
    "kind": "user",
    "owner": "per-z-labib",
    "src": "observed"
+  },
+  {
+   "id": "mbx-hr-system-corp-example",
+   "address": "hr-system@corp.example",
+   "kind": "service",
+   "owner": "per-a-mansour",
+   "src": "cmdb",
+   "note": "HR system integration identity; writes employee changes to Entra ID (AuditLogs Actor)"
   }
  ],
  "domains": [

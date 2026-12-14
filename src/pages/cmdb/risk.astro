@@ -1,0 +1,31 @@
+---
+/** Asset risk: the formula, the distribution and the ranked list with each factor shown. */
+import Base from "../../layouts/Base.astro";
+import CmdbNav from "../../components/CmdbNav.astro";
+import { cmdb } from "../../data/load.ts";
+const m = cmdb();
+const bands = ["critical", "high", "medium", "low"].map(b => [b, m.rows.filter(r => r.band === b).length] as const);
+const top = m.rows.slice(0, 60).map(r => ({ r, p: m.partsOf(r.id)! }));
+const f2 = (x: number) => x.toFixed(2);
+---
+<Base title="Asset risk" root="../" wide>
+  <h1>Asset risk score</h1>
+  <CmdbNav root="../" here="cmdb/risk.html" />
+  <pre class="formula">score = round(100 × C × (0.35·E + 0.35·V + 0.20·A + 0.10·G))
+
+C  criticality        critical 1 · high 0.75 · medium 0.5 · low 0.25
+E  exposure           internet-facing 1 · partner/VPN/SaaS 0.6 · internal 0.3 · isolated lab/OT 0.1
+V  vulnerabilities    Σ open findings CVSS/10 × 1.5 if in CISA KEV, capped at 3, ÷ 3
+A  alerts             true-positive alerts + cases referencing the asset, capped at 5, ÷ 5
+G  control gaps       EDR missing 0.5 / degraded 0.25 · patch critical-behind 0.3 / behind 0.15
+                      portable device not encrypted 0.2 · server not backed up 0.3   (capped at 1)
+bands: ≥ 45 critical · ≥ 30 high · ≥ 15 medium · else low</pre>
+  <p class="mut">The same function (<code>src/lib/cmdb/risk.ts</code>) feeds the inventory, the entity pages and this list, and is unit-tested for bounds and monotonicity. It ranks work; it does not replace judgement.</p>
+  <div class="kpis">{bands.map(([b, n]) => <div class="kpi"><b><span class={`band b-${b}`}>{n}</span></b>{b} band</div>)}</div>
+  <h2>Top 60</h2>
+  <div class="tw"><table class="t"><tr><th>#</th><th>Asset</th><th>Type</th><th>C</th><th>E</th><th>V</th><th>A</th><th>G</th><th class="n">Score</th></tr>
+    {top.map(({ r, p }, i) => <tr><td>{i + 1}</td><td><a href={"../" + r.path}>{r.name}</a></td><td>{r.cls} · {r.sub}</td><td>{f2(p.C)}</td><td>{f2(p.E)}</td><td>{f2(p.V)}{r.findings ? <span class="mut"> ({r.findings})</span> : ""}</td><td>{f2(p.A)}{r.tp ? <span class="mut"> ({r.tp})</span> : ""}</td><td>{f2(p.G)}</td><td class="n"><span class={`band b-${r.band}`}>{r.risk}</span></td></tr>)}
+  </table></div>
+  <p><a href="inventory.html">All {m.rows.length} assets, sortable by risk →</a></p>
+  <style is:global>.formula{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto;font:13px/1.6 "JetBrains Mono",monospace}</style>
+</Base>

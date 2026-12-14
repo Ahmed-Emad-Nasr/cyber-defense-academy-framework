@@ -1,0 +1,33 @@
+---
+/** Security tooling: every log source with parser, transport, collector and volumes; sensors; agent coverage. */
+import Base from "../../layouts/Base.astro";
+import CmdbNav from "../../components/CmdbNav.astro";
+import { load, cmdb } from "../../data/load.ts";
+import { pct } from "../../lib/cmdb/model.ts";
+const { data, reg } = load();
+const m = cmdb();
+const ls = data["assets/log-sources.json"].sources, inv = data["assets/inventory.json"];
+const lbl = (id: string | null) => (id && reg.entities.get(id)?.label) || id || "—";
+const rowsOf = (id: string) => { let n = 0; for (const o of m.observed.values()) n += o[id] ?? 0; return n; };
+const onboarded = (id: string) => inv.hosts.filter((h: any) => (h.logs ?? []).includes(id)).length;
+const sensors = inv.hosts.filter((h: any) => h.sub === "ndr-sensor" || h.class === "security");
+const agentable = inv.hosts.filter((h: any) => h.edr.status !== "not-supported");
+const sysmon = inv.hosts.filter((h: any) => /Windows/.test(h.os) && h.edr.status !== "not-supported");
+---
+<Base title="Security tooling" root="../" wide>
+  <h1>Security tooling</h1>
+  <CmdbNav root="../" here="cmdb/tooling.html" />
+  <div class="kpis">
+    <div class="kpi"><b>{ls.length}</b>log sources<br /><span>{ls.filter((l: any) => l.table).length} with data in the simulator</span></div>
+    <div class="kpi"><b>{pct(agentable.filter((h: any) => h.edr.status === "healthy").length, agentable.length)}%</b>EDR agent healthy<br /><span>{agentable.length} hosts can run it</span></div>
+    <div class="kpi"><b>{pct(sysmon.filter((h: any) => h.logs.includes("ls-sysmon")).length, sysmon.length)}%</b>Sysmon onboarded<br /><span>Windows hosts</span></div>
+    <div class="kpi"><b>{sensors.filter((h: any) => h.sub === "ndr-sensor").length}</b>NDR / IDS sensors</div>
+  </div>
+  <h2>Log sources</h2>
+  <div class="tw"><table class="t"><tr><th>Source</th><th>Index · sourcetype</th><th>Parser</th><th>Transport</th><th>Collector</th><th>Reporting asset</th><th class="n">Hosts onboarded</th><th class="n">Rows in training data</th><th class="n">Retention</th></tr>
+    {ls.map((l: any) => <tr><td><a href={`../entity/log-source/${l.id}.html`}>{l.name}</a>{l.note && <div class="mut">{l.note}</div>}</td><td>{l.index ? <code>{l.index} · {l.sourcetype}</code> : "—"}</td><td>{l.parser}</td><td>{l.transport}</td><td>{lbl(l.collector)}</td><td>{!l.reporter ? "—" : l.reporter.fixed ? lbl(l.reporter.fixed) : l.reporter.column ? <>host in <code>{l.reporter.column}</code></> : l.reporter.map ? <>by <code>{l.reporter.map}</code></> : "the rule's firewall"}</td><td class="n">{onboarded(l.id) || "—"}</td><td class="n">{rowsOf(l.id).toLocaleString("en") || "—"}</td><td class="n">{l.retentionDays} d</td></tr>)}
+  </table></div>
+  <h2>Security platforms and sensors</h2>
+  <div class="tw"><table class="t"><tr><th>Asset</th><th>Role</th><th>Address</th><th>Zone</th><th>Owner</th></tr>{sensors.map((h: any) => <tr><td><a href={`../entity/host/${h.id}.html`}>{h.name}</a></td><td>{h.role}</td><td><code>{h.ip ?? "—"}</code></td><td>{lbl(h.zone)}</td><td>{lbl(h.owner)}</td></tr>)}</table></div>
+  <p><a href="coverage.html">Which asset sends which logs →</a></p>
+</Base>

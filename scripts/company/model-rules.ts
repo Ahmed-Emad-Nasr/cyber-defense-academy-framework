@@ -17,10 +17,10 @@ export const SITES: Site[] = [
   { id: "site-iot", name: "Building IoT (cameras, badge readers)", city: "Cairo", type: "IoT", supernet: "10.70.0.0/16", timezone: "Africa/Cairo" },
   { id: "site-ot", name: "Logistics hub automation (OT)", city: "10th of Ramadan (warehouse)", type: "OT", supernet: "10.80.0.0/16", timezone: "Africa/Cairo" },
   { id: "site-lab", name: "Security training lab", city: "Cairo", type: "lab", supernet: "10.90.0.0/16", timezone: "Africa/Cairo" },
-  { id: "site-vpn", name: "Remote-access VPN", city: "—", type: "VPN pool", supernet: "10.99.0.0/16", timezone: "UTC" },
+  { id: "site-vpn", name: "Remote-access VPN pool A (VPN_POOL in firewall rules)", city: "—", type: "VPN pool", supernet: "10.99.0.0/16", timezone: "UTC" },
   { id: "site-mgmt", name: "Infrastructure management network (PAWs, network management)", city: "Cairo", type: "management", supernet: "10.1.0.0/16", timezone: "Africa/Cairo" },
   { id: "site-legacy-dc", name: "Legacy data-centre range (pre-2025 hosting, being migrated)", city: "Cairo", type: "data centre", supernet: "10.0.0.0/16", timezone: "Africa/Cairo" },
-  { id: "site-vpn-admin", name: "Admin VPN (privileged access)", city: "—", type: "VPN pool", supernet: "10.250.0.0/16", timezone: "UTC" },
+  { id: "site-vpn-admin", name: "Remote-access VPN pool B (EdgeGate user sessions)", city: "—", type: "VPN pool", supernet: "10.250.0.0/16", timezone: "UTC" },
 ];
 
 export interface Dept { code: string; id: string; name: string; vlan: number; aliases: string[] }

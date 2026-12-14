@@ -1,0 +1,32 @@
+---
+/** Cloud & SaaS: tenants, accounts, resources, identities in the cloud, SaaS apps, OAuth grants, shadow-IT register. */
+import Base from "../../layouts/Base.astro";
+import CmdbNav from "../../components/CmdbNav.astro";
+import { load } from "../../data/load.ts";
+const { data, reg } = load();
+const cm = data["assets/cmdb.json"], inv = data["assets/inventory.json"];
+const lbl = (id: string | null) => (id && reg.entities.get(id)?.label) || id || "—";
+const vms = inv.hosts.filter((h: any) => h.class === "cloud" || h.site?.startsWith("site-cloud"));
+---
+<Base title="Cloud & SaaS" root="../" wide>
+  <h1>Cloud &amp; SaaS</h1>
+  <CmdbNav root="../" here="cmdb/cloud.html" />
+  <h2>Cloud resources ({cm.cloud.length})</h2>
+  <div class="tw"><table class="t"><tr><th>Resource</th><th>Kind</th><th>Parent</th><th>Region</th><th>Owner</th><th>Service</th><th>Criticality</th><th>Classification</th><th>Env.</th></tr>
+    {cm.cloud.map((c: any) => <tr><td><a href={`../entity/cloud/${c.id}.html`}>{c.name}</a>{c.stated && <span class="chip" title={c.stated}>stated</span>}</td><td>{c.kind}</td><td>{lbl(c.parent)}</td><td>{c.region}</td><td>{lbl(c.owner)}</td><td>{lbl(c.service)}</td><td class={`c-${c.criticality}`}>{c.criticality}</td><td>{c.classification}</td><td>{c.environment}</td></tr>)}
+  </table></div>
+  <h2>Cloud VMs and nodes ({vms.length})</h2>
+  <div class="tw"><table class="t"><tr><th>Host</th><th>Role</th><th>Address</th><th>OS</th><th>EDR</th><th>Patch</th></tr>{vms.map((h: any) => <tr><td><a href={`../entity/host/${h.id}.html`}>{h.name}</a></td><td>{h.role}</td><td><code>{h.ip ?? "—"}</code></td><td>{h.os}</td><td class={`s-${h.edr.status}`}>{h.edr.status}</td><td class={`s-${h.patch.status}`}>{h.patch.status}</td></tr>)}</table></div>
+  <h2>SaaS applications ({cm.saas.length})</h2>
+  <div class="tw"><table class="t"><tr><th>App</th><th>Category</th><th>Sanctioned</th><th>SSO</th><th>Owner</th><th>Data</th></tr>
+    {cm.saas.map((s: any) => <tr><td><a href={`../entity/saas/${s.id}.html`}>{s.name}</a></td><td>{s.category}</td><td class={s.sanctioned ? "ok" : "bad"}>{s.sanctioned ? "yes" : "no"}</td><td class={s.sso ? "" : "warn"}>{s.sso ? "yes" : "no"}</td><td>{lbl(s.owner)}</td><td>{s.classification}</td></tr>)}
+  </table></div>
+  <h2>OAuth grants</h2>
+  <div class="tw"><table class="t"><tr><th>App</th><th>Scopes</th><th>Consent</th><th>Status</th><th>Risk</th><th>Why it is here</th></tr>
+    {cm.oauthGrants.map((g: any) => <tr><td>{lbl(g.app)}</td><td>{g.scopes.map((s: string) => <span class="chip">{s}</span>)}</td><td>{g.consentedBy}</td><td>{g.status}</td><td class={`c-${g.risk}`}>{g.risk}</td><td class="mut">{g.note}</td></tr>)}
+  </table></div>
+  <h2>Shadow-IT register</h2>
+  <div class="tw"><table class="t"><tr><th>App / activity</th><th>Detected via</th><th class="n">Users</th><th>Decision</th><th>Reviewed</th></tr>
+    {cm.shadowIt.map((s: any) => <tr><td>{s.app ? lbl(s.app) : s.name}</td><td>{s.detectedVia}</td><td class="n">{s.users}</td><td>{s.decision}</td><td>{s.reviewed}</td></tr>)}
+  </table></div>
+</Base>

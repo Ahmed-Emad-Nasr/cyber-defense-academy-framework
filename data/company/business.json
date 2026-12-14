@@ -121,6 +121,78 @@
     "host-lnx-build-01",
     "host-lnx-jump-01"
    ]
+  },
+  {
+   "id": "svc-workplace",
+   "name": "Workplace computing (endpoints, printing, mobile)",
+   "tier": 2,
+   "rto": "8h",
+   "rpo": "24h",
+   "owner": "per-a-helmy",
+   "dependsOn": [
+    "svc-identity"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "svc-network",
+   "name": "Network & connectivity (LAN, WAN, VPN, internet edge)",
+   "tier": 0,
+   "rto": "1h",
+   "rpo": "n/a",
+   "owner": "per-a-helmy",
+   "dependsOn": [],
+   "src": "cmdb"
+  },
+  {
+   "id": "svc-secops",
+   "name": "Security operations (SIEM, EDR, scanning, logging)",
+   "tier": 1,
+   "rto": "4h",
+   "rpo": "4h",
+   "owner": "per-ciso",
+   "dependsOn": [
+    "svc-network",
+    "svc-identity"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "svc-cloud",
+   "name": "Cloud platform (AWS account, Kubernetes)",
+   "tier": 1,
+   "rto": "4h",
+   "rpo": "1h",
+   "owner": "per-h-osama",
+   "dependsOn": [
+    "svc-identity",
+    "svc-network"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "svc-internal-apps",
+   "name": "Internal line-of-business apps & shared databases",
+   "tier": 2,
+   "rto": "24h",
+   "rpo": "24h",
+   "owner": "per-a-helmy",
+   "dependsOn": [
+    "svc-identity"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "svc-facilities",
+   "name": "Building systems (badges, cameras, warehouse automation)",
+   "tier": 2,
+   "rto": "24h",
+   "rpo": "24h",
+   "owner": "per-a-hamed",
+   "dependsOn": [
+    "svc-network"
+   ],
+   "src": "cmdb"
   }
  ],
  "processes": [

@@ -1,0 +1,40 @@
+---
+/** Dependency map: business service → application → server → network zone, one static SVG per service. */
+import Base from "../../layouts/Base.astro";
+import CmdbNav from "../../components/CmdbNav.astro";
+import { load, TYPE_INFO } from "../../data/load.ts";
+const { data, reg } = load();
+const cm = data["assets/cmdb.json"], biz = data["company/business.json"];
+const E = (id: string) => reg.entities.get(id);
+const href = (id: string) => { const e = E(id); return e ? `../entity/${TYPE_INFO[e.type].path}/${e.id}.html` : "#"; };
+const short = (s: string, n = 26) => (s.length > n ? s.slice(0, n - 1) + "…" : s);
+const maps = biz.services.map((s: any) => {
+  const apps = cm.applications.filter((a: any) => a.service === s.id);
+  const hosts = [...new Set<string>([...apps.flatMap((a: any) => a.runsOn), ...s.dependsOn.filter((x: string) => x.startsWith("host-"))])];
+  const zones = [...new Set<string>(hosts.map(h => E(h)?.data.zone).filter(Boolean))];
+  const deps = s.dependsOn.filter((x: string) => x.startsWith("svc-"));
+  const stores = [...new Set<string>(apps.flatMap((a: any) => a.dataStores))];
+  return { s, apps, hosts, zones, deps, stores };
+}).filter((x: any) => x.apps.length || x.hosts.length);
+const COLW = 230, ROW = 30;
+---
+<Base title="Dependencies" root="../" wide>
+  <h1>Service dependencies</h1>
+  <CmdbNav root="../" here="cmdb/dependencies.html" />
+  <p class="mut">Read left to right: what a business service needs to run. Every box links to its entity page. A host in more than one service is a shared dependency — a single failure point worth knowing during an incident.</p>
+  {maps.map(({ s, apps, hosts, zones, deps, stores }: any) => {
+    const cols = [[s.id, ...deps], apps.map((a: any) => a.id), hosts, zones];
+    const H = Math.max(...cols.map(c => c.length), 1) * ROW + 40;
+    const pos = new Map<string, [number, number]>();
+    cols.forEach((c, i) => c.forEach((id: string, j: number) => pos.set(id, [10 + i * COLW, 30 + j * ROW])));
+    const lines: [string, string][] = [...deps.map((d: string) => [s.id, d]), ...apps.map((a: any) => [s.id, a.id]), ...apps.flatMap((a: any) => a.runsOn.map((h: string) => [a.id, h])), ...s.dependsOn.filter((x: string) => x.startsWith("host-")).map((h: string) => [s.id, h]), ...hosts.map(h => [h, E(h)?.data.zone]).filter(([, z]) => z)] as any;
+    return <section><h2 id={s.id}><a href={href(s.id)}>{s.name}</a> <span class="mut">· tier {s.tier} · RTO {s.rto} · RPO {s.rpo}</span></h2>
+      {stores.length > 0 && <p class="mut">Data: {stores.map((d: string) => <a class="chip" href={href(d)}>{E(d)?.label}</a>)}</p>}
+      <div class="tw"><svg viewBox={`0 0 ${COLW * 4 + 10} ${H}`} class="dep" role="img" aria-label={`Dependencies of ${s.name}`}>
+        {["Service (and services it needs)", "Applications", "Servers & devices", "Network zones"].map((t, i) => <text x={10 + i * COLW} y="16" class="dep-h">{t}</text>)}
+        {lines.map(([a, b]) => { const p = pos.get(a), q = pos.get(b); return p && q ? <path d={`M${p[0] + 200},${p[1] + 9} C${p[0] + 215},${p[1] + 9} ${q[0] - 15},${q[1] + 9} ${q[0]},${q[1] + 9}`} class="dep-l" /> : null; })}
+        {[...pos].map(([id, [x, y]]) => <a href={href(id)}><rect x={x} y={y} width="200" height="20" rx="5" class={`dep-b dep-${E(id)?.type}`} /><text x={x + 6} y={y + 14} class="dep-t">{short(E(id)?.label ?? id)}</text></a>)}
+      </svg></div></section>;
+  })}
+  <style is:global>.dep{min-width:930px;width:100%}.dep-h{fill:var(--sub);font-size:12px;font-weight:600}.dep-l{fill:none;stroke:var(--line);stroke-width:1.4}.dep-b{fill:var(--panel);stroke:var(--line)}.dep-service{stroke:#2dd4bf}.dep-application{stroke:#a78bfa}.dep-host{stroke:#4ade80}.dep-subnet,.dep-site{stroke:#38bdf8}.dep-t{fill:var(--text);font-size:11.5px}</style>
+</Base>

@@ -1,0 +1,46 @@
+---
+/** EDR, patch, backup and disk-encryption coverage, broken down by class, site and department, with the assets to fix. */
+import Base from "../../layouts/Base.astro";
+import CmdbNav from "../../components/CmdbNav.astro";
+import { load, cmdb } from "../../data/load.ts";
+import { pct } from "../../lib/cmdb/model.ts";
+const { data, reg } = load();
+const m = cmdb();
+const cm = data["assets/cmdb.json"];
+const inv = data["assets/inventory.json"];
+const H = inv.hosts as any[];
+const lbl = (id: string | null) => (id && reg.entities.get(id)?.label) || "—";
+type Metric = { key: string; title: string; target: number; scope: (h: any) => boolean; good: (h: any) => boolean; state: (h: any) => string };
+const METRICS: Metric[] = [
+  { key: "edr", title: "EDR agent healthy", target: cm.policy.edrTarget, scope: h => h.edr.status !== "not-supported", good: h => h.edr.status === "healthy", state: h => h.edr.status + (h.edr.reason ? ` (${h.edr.reason})` : "") },
+  { key: "patch", title: "Patches current", target: cm.policy.patchTarget, scope: h => !!h.patch, good: h => h.patch.status === "current", state: h => `${h.patch.status} · ${h.patch.level}` },
+  { key: "backup", title: "Servers in a backup job", target: cm.policy.backupTarget, scope: h => !!h.backup, good: h => h.backup.covered, state: h => h.backup.covered ? h.backup.policy : h.backup.reason },
+  { key: "enc", title: "Disk encryption (workstations, laptops, kiosks, VDI)", target: 1, scope: h => ["workstation", "laptop", "kiosk", "paw", "vdi"].includes(h.sub), good: h => h.encryption !== "none", state: h => h.encryption },
+];
+const dims: [string, (h: any) => string][] = [["Class", h => `${h.class} · ${h.sub}`], ["Site", h => lbl(h.site)], ["Department", h => lbl(h.dept)]];
+const breakdown = (mt: Metric, f: (h: any) => string) => {
+  const g = new Map<string, { n: number; ok: number }>();
+  for (const h of H.filter(mt.scope)) { const k = f(h); const s = g.get(k) ?? g.set(k, { n: 0, ok: 0 }).get(k)!; s.n++; if (mt.good(h)) s.ok++; }
+  return [...g].sort((a, b) => a[1].ok / a[1].n - b[1].ok / b[1].n || b[1].n - a[1].n);
+};
+const riskOf = (id: string) => m.rows.find(r => r.id === id)?.risk ?? 0;
+---
+<Base title="EDR, patch & backup coverage" root="../" wide>
+  <h1>EDR · patch · backup · encryption</h1>
+  <CmdbNav root="../" here="cmdb/dashboards.html" />
+  <div class="kpis">{METRICS.map(mt => { const s = H.filter(mt.scope), ok = s.filter(mt.good).length, p = pct(ok, s.length); return <a class="kpi" href={`#${mt.key}`} style="text-decoration:none;color:inherit"><b class={p >= mt.target * 100 ? "ok" : p >= mt.target * 90 ? "warn" : "bad"}>{p}%</b>{mt.title}<br /><span>{ok}/{s.length} · target {mt.target * 100}%</span></a>; })}</div>
+  {METRICS.map(mt => {
+    const bad = H.filter(mt.scope).filter(h => !mt.good(h)).sort((a, b) => riskOf(b.id) - riskOf(a.id));
+    return <section id={mt.key}>
+      <h2>{mt.title}</h2>
+      <div class="dg">{dims.map(([d, f]) => <div><h3>By {d.toLowerCase()}</h3><div class="tw"><table class="t"><tr><th>{d}</th><th class="n">In scope</th><th class="n">Compliant</th><th>Coverage</th></tr>
+        {breakdown(mt, f).map(([k, s]) => <tr><td>{k}</td><td class="n">{s.n}</td><td class="n">{s.ok}</td><td><div class="bar" title={`${pct(s.ok, s.n)}%`}><i style={`width:${pct(s.ok, s.n)}%;background:${s.ok === s.n ? "#4ade80" : s.ok / s.n >= mt.target * 0.9 ? "#fbbf24" : "#f87171"}`}></i></div></td></tr>)}
+      </table></div></div>)}</div>
+      <h3>Assets to fix ({bad.length}), riskiest first</h3>
+      <div class="tw"><table class="t"><tr><th>Asset</th><th>Class</th><th>Owner</th><th>State</th><th>Last seen</th><th class="n">Risk</th></tr>
+        {bad.slice(0, 80).map(h => <tr><td><a href={`../entity/host/${h.id}.html`}>{h.name}</a>{h.stated && <span class="chip" title={h.stated}>stated in content</span>}</td><td>{h.class} · {h.sub}</td><td>{lbl(h.owner)}</td><td class={mt.key === "edr" ? `s-${h.edr.status}` : mt.key === "patch" ? `s-${h.patch.status}` : "s-missing"}>{mt.state(h)}</td><td>{h.lastSeen?.replace("T", " ").replace("Z", " UTC")}</td><td class="n">{riskOf(h.id)}</td></tr>)}
+      </table></div>
+    </section>;
+  })}
+  <style is:global>.dg{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}.dg h3{margin:.4em 0}</style>
+</Base>

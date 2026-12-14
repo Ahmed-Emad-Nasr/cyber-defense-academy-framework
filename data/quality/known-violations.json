@@ -12,6 +12,14 @@
   ],
   "alert-type-over-two": [
    "inbound email containing suspicious external link"
+  ],
+  "cve-not-in-catalogue": [
+   "cases/casedesk_data.json#CVE-2027-1001",
+   "practice/m3.json#CVE-2026-1001",
+   "practice/m9.json#CVE-2026-31122",
+   "sim/scenarios.json#CVE-2027-1180",
+   "ti/indicators.json#CVE-2027-1180",
+   "ti/lab-ti.json#CVE-2027-1180"
   ]
  }
 }

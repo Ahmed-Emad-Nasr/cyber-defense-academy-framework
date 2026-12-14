@@ -1,0 +1,4542 @@
+{
+ "note": "Dark Souls CMDB (Phase 3, prompt §4). Real CVE IDs only; CVSS/KEV as published, flagged for verification. Every record carries owner, service, criticality, classification, environment, lifecycle, zone and tags.",
+ "policy": {
+  "slaDays": {
+   "critical": 15,
+   "high": 30,
+   "medium": 90,
+   "low": 180
+  },
+  "edrTarget": 0.98,
+  "patchTarget": 0.95,
+  "backupTarget": 1,
+  "clock": "2027-04-12T06:00:00Z",
+  "risk": "score = round(100 × C × (0.35·E + 0.35·V + 0.20·A + 0.10·G)) — see src/lib/cmdb/risk.ts"
+ },
+ "apiClients": [
+  "app-portal",
+  "customer-231",
+  "partner-acme"
+ ],
+ "badgeHolders": [
+  {
+   "name": "cleaning-crew",
+   "note": "shared contractor badge (cleaning company)"
+  },
+  {
+   "name": "visitor-ledger-audit",
+   "note": "visitor badge for the external auditor, Ledger Audit"
+  }
+ ],
+ "applications": [
+  {
+   "id": "app-erp",
+   "name": "ERP application",
+   "service": "svc-erp",
+   "runsOn": [
+    "host-srv-app-01",
+    "host-srv-erp-01"
+   ],
+   "dataStores": [
+    "ds-erpdb"
+   ],
+   "owner": "per-a-nabil",
+   "criticality": "high",
+   "classification": "Confidential",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "net-10-10-1-0-24",
+   "tags": [
+    "application"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "app-portal",
+   "name": "Customer portal (web + API)",
+   "service": "svc-portal",
+   "runsOn": [
+    "host-lnx-web-01",
+    "host-lnx-web-02",
+    "host-api-gw-01",
+    "host-lb-dmz-01"
+   ],
+   "dataStores": [
+    "ds-portaldb",
+    "ds-s3-portal-assets"
+   ],
+   "owner": "per-a-farouk",
+   "criticality": "high",
+   "classification": "Confidential",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "net-10-20-0-0-24",
+   "tags": [
+    "application"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "app-payroll",
+   "name": "Payroll application",
+   "service": "svc-payroll",
+   "runsOn": [
+    "host-srv-pay-01"
+   ],
+   "dataStores": [
+    "ds-hrdb"
+   ],
+   "owner": "per-a-nabil",
+   "criticality": "medium",
+   "classification": "Restricted",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "net-10-10-1-0-24",
+   "tags": [
+    "application"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "app-hr",
+   "name": "HR application (on-prem front end)",
+   "service": "svc-payroll",
+   "runsOn": [
+    "host-srv-hr-01"
+   ],
+   "dataStores": [
+    "ds-hrdb"
+   ],
+   "owner": "per-a-nabil",
+   "criticality": "medium",
+   "classification": "Restricted",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "net-10-10-1-0-24",
+   "tags": [
+    "application"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "app-ad",
+   "name": "Active Directory Domain Services",
+   "service": "svc-identity",
+   "runsOn": [
+    "host-dc-01",
+    "host-dc-02"
+   ],
+   "dataStores": [],
+   "owner": "per-a-helmy",
+   "criticality": "critical",
+   "classification": "Restricted",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "net-10-10-1-0-24",
+   "tags": [
+    "application"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "app-entra-connect",
+   "name": "Directory sync (Entra Connect)",
+   "service": "svc-identity",
+   "runsOn": [
+    "host-srv-aadc-01"
+   ],
+   "dataStores": [],
+   "owner": "per-a-helmy",
+   "criticality": "critical",
+   "classification": "Restricted",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "net-10-10-1-0-24",
+   "tags": [
+    "application"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "app-file-services",
+   "name": "File services",
+   "service": "svc-files",
+   "runsOn": [
+    "host-srv-file-01"
+   ],
+   "dataStores": [
+    "ds-share-finance",
+    "ds-share-hr",
+    "ds-share-legal",
+    "ds-share-engineering",
+    "ds-share-public"
+   ],
+   "owner": "per-a-helmy",
+   "criticality": "medium",
+   "classification": "Confidential",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "net-10-10-1-0-24",
+   "tags": [
+    "application"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "app-backup",
+   "name": "Backup & recovery",
+   "service": "svc-backup",
+   "runsOn": [
+    "host-srv-bkp-01"
+   ],
+   "dataStores": [
+    "ds-s3-backups"
+   ],
+   "owner": "per-a-helmy",
+   "criticality": "critical",
+   "classification": "Restricted",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "net-10-10-1-0-24",
+   "tags": [
+    "application"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "app-mail",
+   "name": "Email (Exchange Online + mail gateway)",
+   "service": "svc-mail",
+   "runsOn": [
+    "host-mail-gw"
+   ],
+   "dataStores": [
+    "ds-sharepoint-intranet"
+   ],
+   "owner": "per-a-helmy",
+   "criticality": "high",
+   "classification": "Confidential",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "net-10-10-1-0-24",
+   "tags": [
+    "application"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "app-ci",
+   "name": "Build & release pipeline",
+   "service": "svc-build",
+   "runsOn": [
+    "host-lnx-build-01",
+    "host-ci-runner-01"
+   ],
+   "dataStores": [
+    "ds-repo-corp-app"
+   ],
+   "owner": "per-a-farouk",
+   "criticality": "medium",
+   "classification": "Internal",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "net-10-20-0-0-24",
+   "tags": [
+    "application"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "app-wms",
+   "name": "Warehouse management & dispatch",
+   "service": "svc-wms",
+   "runsOn": [
+    "host-ops-srv-10",
+    "host-hmi-wh-01"
+   ],
+   "dataStores": [
+    "ds-erpdb"
+   ],
+   "owner": "per-v-amin",
+   "criticality": "high",
+   "classification": "Internal",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "net-10-10-1-0-24",
+   "tags": [
+    "application"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "app-reporting",
+   "name": "Reporting / BI",
+   "service": "svc-erp",
+   "runsOn": [
+    "host-app-report-02",
+    "host-srv-bi-04"
+   ],
+   "dataStores": [
+    "ds-bi-warehouse"
+   ],
+   "owner": "per-a-nabil",
+   "criticality": "high",
+   "classification": "Confidential",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "net-10-10-1-0-24",
+   "tags": [
+    "application"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "app-siem",
+   "name": "SIEM",
+   "service": "svc-secops",
+   "runsOn": [
+    "host-siem-01",
+    "host-syslog-01",
+    "host-srv-wec-01"
+   ],
+   "dataStores": [],
+   "owner": "per-ciso",
+   "criticality": "high",
+   "classification": "Confidential",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "net-10-10-20-0-24",
+   "tags": [
+    "application"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "app-edr",
+   "name": "EDR platform",
+   "service": "svc-secops",
+   "runsOn": [
+    "host-edr-mgr-01"
+   ],
+   "dataStores": [],
+   "owner": "per-ciso",
+   "criticality": "high",
+   "classification": "Confidential",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "net-10-10-20-0-24",
+   "tags": [
+    "application"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "app-vuln-scanning",
+   "name": "Vulnerability scanning",
+   "service": "svc-secops",
+   "runsOn": [
+    "host-srv-scan-01",
+    "host-srv-vuln-01"
+   ],
+   "dataStores": [],
+   "owner": "per-ciso",
+   "criticality": "high",
+   "classification": "Confidential",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "net-10-10-1-0-24",
+   "tags": [
+    "application"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "app-remote-access",
+   "name": "Remote access VPN (EdgeGate)",
+   "service": "svc-network",
+   "runsOn": [
+    "host-vpn-gw-01"
+   ],
+   "dataStores": [],
+   "owner": "per-a-helmy",
+   "criticality": "critical",
+   "classification": "Internal",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "net-10-10-5-0-24",
+   "tags": [
+    "application"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "app-java-partner",
+   "name": "Partner Java app (DMZ)",
+   "service": "svc-portal",
+   "runsOn": [
+    "host-app-jv-03"
+   ],
+   "dataStores": [],
+   "owner": "per-a-farouk",
+   "criticality": "high",
+   "classification": "Confidential",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "net-10-30-0-0-16",
+   "tags": [
+    "application"
+   ],
+   "src": "cmdb"
+  }
+ ],
+ "cloud": [
+  {
+   "id": "cld-entra-tenant",
+   "kind": "identity tenant",
+   "name": "Entra ID tenant corp.example",
+   "parent": null,
+   "region": "global",
+   "owner": "per-a-helmy",
+   "service": "svc-identity",
+   "criticality": "critical",
+   "classification": "Restricted",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-cloud-aws",
+   "tags": [
+    "identity",
+    "sso",
+    "stated"
+   ],
+   "stated": "Simulator documentation · Estate: 'Microsoft Entra ID tenant corp.example'",
+   "src": "stated"
+  },
+  {
+   "id": "cld-m365-tenant",
+   "kind": "SaaS tenant",
+   "name": "Microsoft 365 tenant (Exchange Online, SharePoint, Teams)",
+   "parent": "cld-entra-tenant",
+   "region": "EU",
+   "owner": "per-a-helmy",
+   "service": "svc-mail",
+   "criticality": "critical",
+   "classification": "Confidential",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-cloud-aws",
+   "tags": [
+    "email",
+    "collaboration"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "cld-aws-111122223333",
+   "kind": "cloud account",
+   "name": "AWS account 111122223333",
+   "parent": null,
+   "region": "eu-central-1",
+   "owner": "per-h-osama",
+   "service": "svc-cloud",
+   "criticality": "critical",
+   "classification": "Confidential",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-cloud-aws",
+   "tags": [
+    "aws",
+    "stated"
+   ],
+   "stated": "Simulator documentation · Estate: 'AWS account 111122223333 (eu-central-1 only)'",
+   "src": "stated"
+  },
+  {
+   "id": "cld-aws-vpc-prod",
+   "kind": "VPC / resource group",
+   "name": "vpc-prod (10.40.0.0/16)",
+   "parent": "cld-aws-111122223333",
+   "region": "eu-central-1",
+   "owner": "per-h-osama",
+   "service": "svc-cloud",
+   "criticality": "high",
+   "classification": "Confidential",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "net-10-40-0-0-16",
+   "tags": [
+    "network"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "cld-aws-kms-prod",
+   "kind": "key vault / KMS",
+   "name": "KMS keys (prod)",
+   "parent": "cld-aws-111122223333",
+   "region": "eu-central-1",
+   "owner": "per-h-osama",
+   "service": "svc-cloud",
+   "criticality": "critical",
+   "classification": "Restricted",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "net-10-40-0-0-16",
+   "tags": [
+    "keys"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "cld-aws-iam-dev-sandbox",
+   "kind": "IAM user",
+   "name": "dev-sandbox",
+   "parent": "cld-aws-111122223333",
+   "region": "global",
+   "owner": "per-a-farouk",
+   "service": "svc-cloud",
+   "criticality": "medium",
+   "classification": "Internal",
+   "environment": "test",
+   "lifecycle": "in-service",
+   "zone": "site-cloud-aws",
+   "tags": [
+    "iam",
+    "long-lived-key"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "cld-aws-iam-ci-deployer",
+   "kind": "IAM user",
+   "name": "ci-deployer",
+   "parent": "cld-aws-111122223333",
+   "region": "global",
+   "owner": "per-a-farouk",
+   "service": "svc-build",
+   "criticality": "high",
+   "classification": "Confidential",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-cloud-aws",
+   "tags": [
+    "iam",
+    "ci"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "cld-aws-iam-svc-backup2",
+   "kind": "IAM user",
+   "name": "svc-backup2",
+   "parent": "cld-aws-111122223333",
+   "region": "global",
+   "owner": "per-a-helmy",
+   "service": "svc-backup",
+   "criticality": "high",
+   "classification": "Restricted",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-cloud-aws",
+   "tags": [
+    "iam",
+    "backup"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "cld-aws-iam-breakglass-01",
+   "kind": "IAM user",
+   "name": "breakglass-01",
+   "parent": "cld-aws-111122223333",
+   "region": "global",
+   "owner": "per-ciso",
+   "service": "svc-cloud",
+   "criticality": "critical",
+   "classification": "Restricted",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-cloud-aws",
+   "tags": [
+    "iam",
+    "break-glass"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "cld-aws-role-admin",
+   "kind": "IAM role",
+   "name": "OrgAdmin (assumed via SSO)",
+   "parent": "cld-aws-111122223333",
+   "region": "global",
+   "owner": "per-h-osama",
+   "service": "svc-cloud",
+   "criticality": "critical",
+   "classification": "Restricted",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-cloud-aws",
+   "tags": [
+    "iam",
+    "privileged"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "cld-k8s-cluster-a",
+   "kind": "Kubernetes cluster",
+   "name": "cluster A (prod, pods 10.42.0.0/16)",
+   "parent": "cld-aws-111122223333",
+   "region": "eu-central-1",
+   "owner": "per-h-osama",
+   "service": "svc-portal",
+   "criticality": "critical",
+   "classification": "Confidential",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "net-10-42-0-0-16",
+   "tags": [
+    "kubernetes"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "cld-k8s-cluster-b",
+   "kind": "Kubernetes cluster",
+   "name": "cluster B (staging, pods 10.244.0.0/16)",
+   "parent": "cld-aws-111122223333",
+   "region": "eu-central-1",
+   "owner": "per-h-osama",
+   "service": "svc-build",
+   "criticality": "medium",
+   "classification": "Internal",
+   "environment": "test",
+   "lifecycle": "in-service",
+   "zone": "net-10-244-0-0-16",
+   "tags": [
+    "kubernetes"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "cld-k8s-ns-prod",
+   "kind": "Kubernetes namespace",
+   "name": "prod (cluster A)",
+   "parent": "cld-k8s-cluster-a",
+   "region": "eu-central-1",
+   "owner": "per-h-osama",
+   "service": "svc-portal",
+   "criticality": "critical",
+   "classification": "Confidential",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "net-10-42-0-0-16",
+   "tags": [
+    "kubernetes",
+    "stated"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "cld-k8s-sa-prod-deployer",
+   "kind": "Kubernetes service account",
+   "name": "prod/deployer",
+   "principal": "system:serviceaccount:prod:deployer",
+   "parent": "cld-k8s-ns-prod",
+   "region": "eu-central-1",
+   "owner": "per-a-farouk",
+   "service": "svc-build",
+   "criticality": "high",
+   "classification": "Confidential",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "net-10-42-0-0-16",
+   "tags": [
+    "kubernetes",
+    "workload-identity",
+    "stated"
+   ],
+   "stated": "KubeAudit rows (S35)",
+   "src": "stated"
+  },
+  {
+   "id": "cld-sp-expense-sync",
+   "kind": "service principal / app registration",
+   "name": "Expense-Sync",
+   "parent": "cld-entra-tenant",
+   "region": "global",
+   "owner": "per-a-nabil",
+   "service": "svc-erp",
+   "criticality": "medium",
+   "classification": "Confidential",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-cloud-aws",
+   "tags": [
+    "oauth",
+    "stated"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "cld-sp-backup-connector",
+   "kind": "service principal / app registration",
+   "name": "Backup connector (M365 backup)",
+   "parent": "cld-entra-tenant",
+   "region": "global",
+   "owner": "per-a-helmy",
+   "service": "svc-backup",
+   "criticality": "high",
+   "classification": "Restricted",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-cloud-aws",
+   "tags": [
+    "oauth"
+   ],
+   "src": "cmdb"
+  }
+ ],
+ "saas": [
+  {
+   "id": "saas-crm",
+   "name": "CRM",
+   "category": "CRM",
+   "sanctioned": true,
+   "sso": true,
+   "owner": "per-k-nabil",
+   "service": "svc-erp",
+   "criticality": "high",
+   "classification": "Confidential",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-cloud-aws",
+   "tags": [
+    "saas",
+    "stated"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "saas-itsm",
+   "name": "IT service management (ticketing)",
+   "category": "ticketing",
+   "sanctioned": true,
+   "sso": true,
+   "owner": "per-a-helmy",
+   "service": "svc-workplace",
+   "criticality": "medium",
+   "classification": "Internal",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-cloud-aws",
+   "tags": [
+    "saas"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "saas-esign",
+   "name": "E-signature",
+   "category": "e-signature",
+   "sanctioned": true,
+   "sso": true,
+   "owner": "per-h-awad",
+   "service": "svc-erp",
+   "criticality": "medium",
+   "classification": "Confidential",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-cloud-aws",
+   "tags": [
+    "saas",
+    "stated"
+   ],
+   "stated": "Vendors: 'esign.saas.example · Approved e-signature provider (Legal, HR)'",
+   "src": "stated"
+  },
+  {
+   "id": "saas-hris",
+   "name": "HR information system",
+   "category": "HR",
+   "sanctioned": true,
+   "sso": true,
+   "owner": "per-a-mansour",
+   "service": "svc-payroll",
+   "criticality": "high",
+   "classification": "Restricted",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-cloud-aws",
+   "tags": [
+    "saas"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "saas-bulk-mailer",
+   "name": "Bulk-mail platform",
+   "category": "marketing",
+   "sanctioned": true,
+   "sso": false,
+   "owner": "per-f-gamal",
+   "service": "svc-mail",
+   "criticality": "low",
+   "classification": "Internal",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-cloud-aws",
+   "tags": [
+    "saas",
+    "stated"
+   ],
+   "stated": "Vendors: 'bulk.mailer-saas.example · Approved bulk-mail platform'",
+   "src": "stated"
+  },
+  {
+   "id": "saas-code-hosting",
+   "name": "Code hosting & CI (corp/app)",
+   "category": "code / CI-CD",
+   "sanctioned": true,
+   "sso": true,
+   "owner": "per-a-farouk",
+   "service": "svc-build",
+   "criticality": "high",
+   "classification": "Confidential",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-cloud-aws",
+   "tags": [
+    "saas",
+    "ci",
+    "stated"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "saas-mdm",
+   "name": "Mobile device management",
+   "category": "MDM",
+   "sanctioned": true,
+   "sso": true,
+   "owner": "per-a-helmy",
+   "service": "svc-workplace",
+   "criticality": "medium",
+   "classification": "Internal",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-cloud-aws",
+   "tags": [
+    "saas",
+    "mdm"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "saas-erp-cloud-audit",
+   "name": "ERP audit trail",
+   "category": "ERP",
+   "sanctioned": true,
+   "sso": true,
+   "owner": "per-a-nabil",
+   "service": "svc-erp",
+   "criticality": "critical",
+   "classification": "Confidential",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-hq-cairo",
+   "tags": [
+    "erp"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "saas-quicknotes-ai",
+   "name": "QuickNotes AI",
+   "category": "AI note-taker",
+   "sanctioned": false,
+   "sso": false,
+   "owner": "per-ciso",
+   "service": "svc-workplace",
+   "criticality": "medium",
+   "classification": "Confidential",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-cloud-aws",
+   "tags": [
+    "shadow-it",
+    "stated"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "saas-pdf-viewer-pro",
+   "name": "PDF Viewer Pro (OAuth app)",
+   "category": "document tool",
+   "sanctioned": false,
+   "sso": false,
+   "owner": "per-ciso",
+   "service": "svc-mail",
+   "criticality": "high",
+   "classification": "Confidential",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-cloud-aws",
+   "tags": [
+    "oauth",
+    "risky-consent",
+    "stated"
+   ],
+   "src": "cmdb"
+  }
+ ],
+ "oauthGrants": [
+  {
+   "id": "oauth-pdf-viewer-pro",
+   "app": "saas-pdf-viewer-pro",
+   "scopes": [
+    "Mail.Read",
+    "Files.Read.All",
+    "offline_access"
+   ],
+   "consentedBy": "user",
+   "status": "revoked after investigation",
+   "risk": "high",
+   "note": "the app named in OfficeActivity rows"
+  },
+  {
+   "id": "oauth-expense-sync",
+   "app": "cld-sp-expense-sync",
+   "scopes": [
+    "User.Read",
+    "Mail.Send"
+   ],
+   "consentedBy": "admin",
+   "status": "active",
+   "risk": "medium",
+   "note": "the enterprise app named in Entra audit rows"
+  },
+  {
+   "id": "oauth-quicknotes",
+   "app": "saas-quicknotes-ai",
+   "scopes": [
+    "Calendars.Read",
+    "OnlineMeetings.Read"
+   ],
+   "consentedBy": "user",
+   "status": "blocked (unsanctioned)",
+   "risk": "medium",
+   "note": "shadow IT seen in SaaS audit rows"
+  },
+  {
+   "id": "oauth-backup-connector",
+   "app": "cld-sp-backup-connector",
+   "scopes": [
+    "Sites.Read.All",
+    "Mail.ReadWrite"
+   ],
+   "consentedBy": "admin",
+   "status": "active",
+   "risk": "medium",
+   "note": "M365 backup"
+  }
+ ],
+ "shadowIt": [
+  {
+   "id": "shadow-quicknotes-ai",
+   "app": "saas-quicknotes-ai",
+   "detectedVia": "SaaS audit + proxy",
+   "users": 2,
+   "decision": "blocked; replaced by approved meeting notes",
+   "reviewed": "2027-04-09"
+  },
+  {
+   "id": "shadow-personal-cloud",
+   "app": null,
+   "name": "Personal cloud storage uploads",
+   "detectedVia": "DLP (Web upload channel) + proxy category",
+   "users": 6,
+   "decision": "block uploads of labelled files; allow read",
+   "reviewed": "2027-04-02"
+  }
+ ],
+ "identity": [
+  {
+   "id": "idn-ou-it",
+   "kind": "OU",
+   "name": "OU=IT,OU=Users,DC=corp,DC=example",
+   "owner": "per-a-helmy",
+   "service": "svc-identity",
+   "criticality": "medium",
+   "classification": "Internal",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-hq-cairo",
+   "tags": [
+    "ad",
+    "ou"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "idn-ou-soc",
+   "kind": "OU",
+   "name": "OU=SOC,OU=Users,DC=corp,DC=example",
+   "owner": "per-a-helmy",
+   "service": "svc-identity",
+   "criticality": "medium",
+   "classification": "Internal",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-hq-cairo",
+   "tags": [
+    "ad",
+    "ou"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "idn-ou-finance",
+   "kind": "OU",
+   "name": "OU=Finance,OU=Users,DC=corp,DC=example",
+   "owner": "per-a-helmy",
+   "service": "svc-identity",
+   "criticality": "medium",
+   "classification": "Internal",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-hq-cairo",
+   "tags": [
+    "ad",
+    "ou"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "idn-ou-hr",
+   "kind": "OU",
+   "name": "OU=HR,OU=Users,DC=corp,DC=example",
+   "owner": "per-a-helmy",
+   "service": "svc-identity",
+   "criticality": "medium",
+   "classification": "Internal",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-hq-cairo",
+   "tags": [
+    "ad",
+    "ou"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "idn-ou-engineering",
+   "kind": "OU",
+   "name": "OU=Engineering,OU=Users,DC=corp,DC=example",
+   "owner": "per-a-helmy",
+   "service": "svc-identity",
+   "criticality": "medium",
+   "classification": "Internal",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-hq-cairo",
+   "tags": [
+    "ad",
+    "ou"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "idn-ou-sales",
+   "kind": "OU",
+   "name": "OU=Sales,OU=Users,DC=corp,DC=example",
+   "owner": "per-a-helmy",
+   "service": "svc-identity",
+   "criticality": "medium",
+   "classification": "Internal",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-hq-cairo",
+   "tags": [
+    "ad",
+    "ou"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "idn-ou-marketing",
+   "kind": "OU",
+   "name": "OU=Marketing,OU=Users,DC=corp,DC=example",
+   "owner": "per-a-helmy",
+   "service": "svc-identity",
+   "criticality": "medium",
+   "classification": "Internal",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-hq-cairo",
+   "tags": [
+    "ad",
+    "ou"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "idn-ou-operations",
+   "kind": "OU",
+   "name": "OU=Operations,OU=Users,DC=corp,DC=example",
+   "owner": "per-a-helmy",
+   "service": "svc-identity",
+   "criticality": "medium",
+   "classification": "Internal",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-hq-cairo",
+   "tags": [
+    "ad",
+    "ou"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "idn-ou-legal",
+   "kind": "OU",
+   "name": "OU=Legal,OU=Users,DC=corp,DC=example",
+   "owner": "per-a-helmy",
+   "service": "svc-identity",
+   "criticality": "medium",
+   "classification": "Internal",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-hq-cairo",
+   "tags": [
+    "ad",
+    "ou"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "idn-ou-procurement",
+   "kind": "OU",
+   "name": "OU=Procurement,OU=Users,DC=corp,DC=example",
+   "owner": "per-a-helmy",
+   "service": "svc-identity",
+   "criticality": "medium",
+   "classification": "Internal",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-hq-cairo",
+   "tags": [
+    "ad",
+    "ou"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "idn-ou-facilities",
+   "kind": "OU",
+   "name": "OU=Facilities,OU=Users,DC=corp,DC=example",
+   "owner": "per-a-helmy",
+   "service": "svc-identity",
+   "criticality": "medium",
+   "classification": "Internal",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-hq-cairo",
+   "tags": [
+    "ad",
+    "ou"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "idn-ou-pmo",
+   "kind": "OU",
+   "name": "OU=PMO,OU=Users,DC=corp,DC=example",
+   "owner": "per-a-helmy",
+   "service": "svc-identity",
+   "criticality": "medium",
+   "classification": "Internal",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-hq-cairo",
+   "tags": [
+    "ad",
+    "ou"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "idn-ou-executive",
+   "kind": "OU",
+   "name": "OU=Executive,OU=Users,DC=corp,DC=example",
+   "owner": "per-a-helmy",
+   "service": "svc-identity",
+   "criticality": "medium",
+   "classification": "Internal",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-hq-cairo",
+   "tags": [
+    "ad",
+    "ou"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "idn-ou-servers",
+   "kind": "OU",
+   "name": "OU=Servers,DC=corp,DC=example",
+   "owner": "per-a-helmy",
+   "service": "svc-identity",
+   "criticality": "medium",
+   "classification": "Internal",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-hq-cairo",
+   "tags": [
+    "ad",
+    "ou"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "idn-ou-workstations",
+   "kind": "OU",
+   "name": "OU=Workstations,DC=corp,DC=example",
+   "owner": "per-a-helmy",
+   "service": "svc-identity",
+   "criticality": "medium",
+   "classification": "Internal",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-hq-cairo",
+   "tags": [
+    "ad",
+    "ou"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "idn-ou-service-accounts",
+   "kind": "OU",
+   "name": "OU=Service Accounts,DC=corp,DC=example",
+   "owner": "per-a-helmy",
+   "service": "svc-identity",
+   "criticality": "medium",
+   "classification": "Internal",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-hq-cairo",
+   "tags": [
+    "ad",
+    "ou"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "idn-ou-admin-accounts",
+   "kind": "OU",
+   "name": "OU=Admin Accounts,DC=corp,DC=example",
+   "owner": "per-a-helmy",
+   "service": "svc-identity",
+   "criticality": "high",
+   "classification": "Internal",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-hq-cairo",
+   "tags": [
+    "ad",
+    "ou"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "idn-ou-disabled",
+   "kind": "OU",
+   "name": "OU=Disabled,DC=corp,DC=example",
+   "owner": "per-a-helmy",
+   "service": "svc-identity",
+   "criticality": "medium",
+   "classification": "Internal",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-hq-cairo",
+   "tags": [
+    "ad",
+    "ou"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "idn-gpo-default-domain-policy",
+   "kind": "GPO",
+   "name": "Default Domain Policy",
+   "purpose": "password & lockout baseline",
+   "owner": "per-a-helmy",
+   "service": "svc-identity",
+   "criticality": "critical",
+   "classification": "Internal",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-hq-cairo",
+   "tags": [
+    "ad",
+    "gpo"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "idn-gpo-ws-onedrive-known-folder-move",
+   "kind": "GPO",
+   "name": "WS - OneDrive Known Folder Move",
+   "purpose": "redirects Desktop/Documents to OneDrive (stated in a case: enabled on a Sunday by IT)",
+   "owner": "per-a-helmy",
+   "service": "svc-identity",
+   "criticality": "high",
+   "classification": "Internal",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-hq-cairo",
+   "tags": [
+    "ad",
+    "gpo"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "idn-gpo-ws-bitlocker",
+   "kind": "GPO",
+   "name": "WS - BitLocker",
+   "purpose": "TPM-based disk encryption",
+   "owner": "per-a-helmy",
+   "service": "svc-identity",
+   "criticality": "high",
+   "classification": "Internal",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-hq-cairo",
+   "tags": [
+    "ad",
+    "gpo"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "idn-gpo-ws-laps",
+   "kind": "GPO",
+   "name": "WS - LAPS",
+   "purpose": "local admin password rotation",
+   "owner": "per-a-helmy",
+   "service": "svc-identity",
+   "criticality": "high",
+   "classification": "Internal",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-hq-cairo",
+   "tags": [
+    "ad",
+    "gpo"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "idn-gpo-ws-sysmon-deployment",
+   "kind": "GPO",
+   "name": "WS - Sysmon deployment",
+   "purpose": "Sysmon + config",
+   "owner": "per-a-helmy",
+   "service": "svc-identity",
+   "criticality": "high",
+   "classification": "Internal",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-hq-cairo",
+   "tags": [
+    "ad",
+    "gpo"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "idn-gpo-srv-advanced-audit-policy",
+   "kind": "GPO",
+   "name": "SRV - Advanced audit policy",
+   "purpose": "4624/4625/4688/4769/5145 auditing",
+   "owner": "per-a-helmy",
+   "service": "svc-identity",
+   "criticality": "high",
+   "classification": "Internal",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-hq-cairo",
+   "tags": [
+    "ad",
+    "gpo"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "idn-gpo-all-windows-firewall-baseline",
+   "kind": "GPO",
+   "name": "All - Windows Firewall baseline",
+   "purpose": "inbound default deny",
+   "owner": "per-a-helmy",
+   "service": "svc-identity",
+   "criticality": "high",
+   "classification": "Internal",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-hq-cairo",
+   "tags": [
+    "ad",
+    "gpo"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "idn-gpo-dc-tier-0-restrictions",
+   "kind": "GPO",
+   "name": "DC - Tier 0 restrictions",
+   "purpose": "deny logon for non-tier-0 accounts",
+   "owner": "per-a-helmy",
+   "service": "svc-identity",
+   "criticality": "critical",
+   "classification": "Internal",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-hq-cairo",
+   "tags": [
+    "ad",
+    "gpo"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "idn-role-domain-admins",
+   "kind": "privileged role",
+   "name": "Domain Admins",
+   "link": "grp-domain-admins",
+   "owner": "per-ciso",
+   "service": "svc-identity",
+   "criticality": "critical",
+   "classification": "Restricted",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-hq-cairo",
+   "tags": [
+    "privileged"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "idn-role-global-administrator",
+   "kind": "privileged role",
+   "name": "Global Administrator",
+   "link": null,
+   "owner": "per-ciso",
+   "service": "svc-identity",
+   "criticality": "critical",
+   "classification": "Restricted",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-hq-cairo",
+   "tags": [
+    "privileged"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "idn-role-exchange-administrator",
+   "kind": "privileged role",
+   "name": "Exchange Administrator",
+   "link": null,
+   "owner": "per-ciso",
+   "service": "svc-identity",
+   "criticality": "critical",
+   "classification": "Restricted",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-hq-cairo",
+   "tags": [
+    "privileged"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "idn-role-security-administrator",
+   "kind": "privileged role",
+   "name": "Security Administrator",
+   "link": null,
+   "owner": "per-ciso",
+   "service": "svc-identity",
+   "criticality": "critical",
+   "classification": "Restricted",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-hq-cairo",
+   "tags": [
+    "privileged"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "idn-role-aws-orgadmin",
+   "kind": "privileged role",
+   "name": "AWS OrgAdmin",
+   "link": "cld-aws-role-admin",
+   "owner": "per-ciso",
+   "service": "svc-identity",
+   "criticality": "critical",
+   "classification": "Restricted",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-hq-cairo",
+   "tags": [
+    "privileged"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "idn-pam-vault",
+   "kind": "PAM vault",
+   "name": "Privileged access vault (tier 0 & server admin safes)",
+   "host": "host-pam-vault-01",
+   "owner": "per-ciso",
+   "service": "svc-identity",
+   "criticality": "critical",
+   "classification": "Restricted",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "net-10-10-20-0-24",
+   "tags": [
+    "pam"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "idn-ca-ca-01-require-mfa-all-users",
+   "kind": "conditional-access policy",
+   "name": "CA-01 Require MFA (all users)",
+   "purpose": "stated in Entra audit rows",
+   "owner": "per-a-helmy",
+   "service": "svc-identity",
+   "criticality": "critical",
+   "classification": "Internal",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-cloud-aws",
+   "tags": [
+    "entra",
+    "ca"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "idn-ca-ca-02-block-legacy-authenticat",
+   "kind": "conditional-access policy",
+   "name": "CA-02 Block legacy authentication",
+   "purpose": "IMAP/POP/SMTP AUTH blocked (exceptions: Exchange Online (IMAP) app seen in sign-ins)",
+   "owner": "per-a-helmy",
+   "service": "svc-identity",
+   "criticality": "critical",
+   "classification": "Internal",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-cloud-aws",
+   "tags": [
+    "entra",
+    "ca"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "idn-ca-ca-03-admins-require-compliant",
+   "kind": "conditional-access policy",
+   "name": "CA-03 Admins require compliant device + phishing-resistant MFA",
+   "purpose": "tier-0 admins",
+   "owner": "per-a-helmy",
+   "service": "svc-identity",
+   "criticality": "critical",
+   "classification": "Internal",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-cloud-aws",
+   "tags": [
+    "entra",
+    "ca"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "idn-ca-ca-04-block-high-sign-in-risk",
+   "kind": "conditional-access policy",
+   "name": "CA-04 Block high sign-in risk",
+   "purpose": "risk-based",
+   "owner": "per-a-helmy",
+   "service": "svc-identity",
+   "criticality": "critical",
+   "classification": "Internal",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-cloud-aws",
+   "tags": [
+    "entra",
+    "ca"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "idn-ca-ca-05-require-mdm-compliant-ph",
+   "kind": "conditional-access policy",
+   "name": "CA-05 Require MDM-compliant phone for mobile mail",
+   "purpose": "mobile",
+   "owner": "per-a-helmy",
+   "service": "svc-identity",
+   "criticality": "critical",
+   "classification": "Internal",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-cloud-aws",
+   "tags": [
+    "entra",
+    "ca"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "idn-mfa-authenticator-push-numbe",
+   "kind": "MFA method",
+   "name": "Authenticator push (number matching)",
+   "purpose": "default for users",
+   "owner": "per-a-helmy",
+   "service": "svc-identity",
+   "criticality": "high",
+   "classification": "Internal",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-cloud-aws",
+   "tags": [
+    "mfa"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "idn-mfa-fido2-security-key",
+   "kind": "MFA method",
+   "name": "FIDO2 security key",
+   "purpose": "required for admins",
+   "owner": "per-a-helmy",
+   "service": "svc-identity",
+   "criticality": "high",
+   "classification": "Internal",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-cloud-aws",
+   "tags": [
+    "mfa"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "idn-mfa-totp-software-token",
+   "kind": "MFA method",
+   "name": "TOTP (software token)",
+   "purpose": "fallback",
+   "owner": "per-a-helmy",
+   "service": "svc-identity",
+   "criticality": "high",
+   "classification": "Internal",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-cloud-aws",
+   "tags": [
+    "mfa"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "idn-mfa-sms-legacy",
+   "kind": "MFA method",
+   "name": "SMS (legacy)",
+   "purpose": "being retired; still enabled for some users (cases mention 'MFA via SMS')",
+   "owner": "per-a-helmy",
+   "service": "svc-identity",
+   "criticality": "high",
+   "classification": "Internal",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-cloud-aws",
+   "tags": [
+    "mfa"
+   ],
+   "src": "cmdb"
+  }
+ ],
+ "dataStores": [
+  {
+   "id": "ds-erpdb",
+   "kind": "database",
+   "name": "ERPDB (SQL Server)",
+   "host": "host-srv-sql-01",
+   "owner": "per-a-nabil",
+   "service": "svc-erp",
+   "criticality": "critical",
+   "classification": "Confidential",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "net-10-10-1-0-24",
+   "tags": [
+    "sql",
+    "pii",
+    "financial"
+   ],
+   "backup": {
+    "covered": true,
+    "policy": "daily full + 15-min log",
+    "lastSuccess": "2027-04-12"
+   },
+   "retention": "7 years (finance)",
+   "src": "cmdb"
+  },
+  {
+   "id": "ds-portaldb",
+   "kind": "database",
+   "name": "PortalDB (SQL Server)",
+   "host": "host-srv-sql-01",
+   "owner": "per-a-farouk",
+   "service": "svc-portal",
+   "criticality": "critical",
+   "classification": "Confidential",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "net-10-10-1-0-24",
+   "tags": [
+    "sql",
+    "customer-pii"
+   ],
+   "backup": {
+    "covered": true,
+    "policy": "daily full + hourly log",
+    "lastSuccess": "2027-04-12"
+   },
+   "retention": "account lifetime + 2 years",
+   "src": "cmdb"
+  },
+  {
+   "id": "ds-hrdb",
+   "kind": "database",
+   "name": "HRDB",
+   "host": "host-srv-db-02",
+   "owner": "per-a-mansour",
+   "service": "svc-payroll",
+   "criticality": "critical",
+   "classification": "Restricted",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "net-10-10-4-0-24",
+   "tags": [
+    "sql",
+    "employee-pii"
+   ],
+   "backup": {
+    "covered": true,
+    "policy": "daily (30d)",
+    "lastSuccess": "2027-04-11"
+   },
+   "retention": "employment + 5 years",
+   "src": "cmdb"
+  },
+  {
+   "id": "ds-bi-warehouse",
+   "kind": "database",
+   "name": "BI warehouse",
+   "host": "host-srv-bi-04",
+   "owner": "per-a-nabil",
+   "service": "svc-erp",
+   "criticality": "medium",
+   "classification": "Confidential",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "net-10-10-1-0-24",
+   "tags": [
+    "analytics"
+   ],
+   "backup": {
+    "covered": false,
+    "reason": "rebuildable from ERPDB (accepted)"
+   },
+   "retention": "3 years",
+   "src": "cmdb"
+  },
+  {
+   "id": "ds-share-finance",
+   "kind": "file share",
+   "name": "\\\\SRV-FILE-01\\Finance",
+   "host": "host-srv-file-01",
+   "owner": "per-a-nabil",
+   "service": "svc-files",
+   "criticality": "high",
+   "classification": "Restricted",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "net-10-10-1-0-24",
+   "tags": [
+    "smb",
+    "share"
+   ],
+   "backup": {
+    "covered": true,
+    "policy": "daily (30d) + weekly (1y)",
+    "lastSuccess": "2027-04-12"
+   },
+   "retention": "7 years",
+   "src": "cmdb"
+  },
+  {
+   "id": "ds-share-hr",
+   "kind": "file share",
+   "name": "\\\\SRV-FILE-01\\HR",
+   "host": "host-srv-file-01",
+   "owner": "per-a-mansour",
+   "service": "svc-files",
+   "criticality": "high",
+   "classification": "Restricted",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "net-10-10-1-0-24",
+   "tags": [
+    "smb",
+    "share"
+   ],
+   "backup": {
+    "covered": true,
+    "policy": "daily (30d) + weekly (1y)",
+    "lastSuccess": "2027-04-12"
+   },
+   "retention": "7 years",
+   "src": "cmdb"
+  },
+  {
+   "id": "ds-share-legal",
+   "kind": "file share",
+   "name": "\\\\SRV-FILE-01\\Legal",
+   "host": "host-srv-file-01",
+   "owner": "per-h-awad",
+   "service": "svc-files",
+   "criticality": "high",
+   "classification": "Restricted",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "net-10-10-1-0-24",
+   "tags": [
+    "smb",
+    "share"
+   ],
+   "backup": {
+    "covered": true,
+    "policy": "daily (30d) + weekly (1y)",
+    "lastSuccess": "2027-04-12"
+   },
+   "retention": "7 years",
+   "src": "cmdb"
+  },
+  {
+   "id": "ds-share-engineering",
+   "kind": "file share",
+   "name": "\\\\SRV-FILE-01\\Engineering",
+   "host": "host-srv-file-01",
+   "owner": "per-a-farouk",
+   "service": "svc-files",
+   "criticality": "high",
+   "classification": "Confidential",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "net-10-10-1-0-24",
+   "tags": [
+    "smb",
+    "share"
+   ],
+   "backup": {
+    "covered": true,
+    "policy": "daily (30d) + weekly (1y)",
+    "lastSuccess": "2027-04-12"
+   },
+   "retention": "7 years",
+   "src": "cmdb"
+  },
+  {
+   "id": "ds-share-public",
+   "kind": "file share",
+   "name": "\\\\SRV-FILE-01\\Public",
+   "host": "host-srv-file-01",
+   "owner": "per-a-helmy",
+   "service": "svc-files",
+   "criticality": "low",
+   "classification": "Internal",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "net-10-10-1-0-24",
+   "tags": [
+    "smb",
+    "share"
+   ],
+   "backup": {
+    "covered": true,
+    "policy": "daily (30d) + weekly (1y)",
+    "lastSuccess": "2027-04-12"
+   },
+   "retention": "2 years",
+   "src": "cmdb"
+  },
+  {
+   "id": "ds-s3-backups",
+   "kind": "object bucket",
+   "name": "s3://corp-backups-example (immutable)",
+   "cloud": "cld-aws-111122223333",
+   "owner": "per-a-helmy",
+   "service": "svc-backup",
+   "criticality": "critical",
+   "classification": "Restricted",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-cloud-aws",
+   "tags": [
+    "s3",
+    "immutable"
+   ],
+   "backup": {
+    "covered": true,
+    "policy": "object lock 30d"
+   },
+   "retention": "30 days (object lock)",
+   "src": "cmdb"
+  },
+  {
+   "id": "ds-s3-portal-assets",
+   "kind": "object bucket",
+   "name": "s3://corp-portal-assets-example",
+   "cloud": "cld-aws-111122223333",
+   "owner": "per-a-farouk",
+   "service": "svc-portal",
+   "criticality": "medium",
+   "classification": "Public",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-cloud-aws",
+   "tags": [
+    "s3",
+    "public-read"
+   ],
+   "backup": {
+    "covered": true,
+    "policy": "versioning"
+   },
+   "retention": "versioned 90 days",
+   "src": "cmdb"
+  },
+  {
+   "id": "ds-s3-dev-sandbox",
+   "kind": "object bucket",
+   "name": "s3://dev-sandbox-example",
+   "cloud": "cld-aws-111122223333",
+   "owner": "per-a-farouk",
+   "service": "svc-cloud",
+   "criticality": "low",
+   "classification": "Internal",
+   "environment": "test",
+   "lifecycle": "in-service",
+   "zone": "site-cloud-aws",
+   "tags": [
+    "s3",
+    "sandbox"
+   ],
+   "backup": {
+    "covered": false,
+    "reason": "sandbox, no backup by design"
+   },
+   "retention": "30 days lifecycle",
+   "src": "cmdb"
+  },
+  {
+   "id": "ds-repo-corp-app",
+   "kind": "code repository",
+   "name": "corp/app",
+   "saas": "saas-code-hosting",
+   "owner": "per-a-farouk",
+   "service": "svc-build",
+   "criticality": "high",
+   "classification": "Confidential",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-cloud-aws",
+   "tags": [
+    "git",
+    "stated"
+   ],
+   "backup": {
+    "covered": true,
+    "policy": "nightly mirror to SRV-BKP-01",
+    "lastSuccess": "2027-04-11"
+   },
+   "retention": "indefinite",
+   "src": "cmdb"
+  },
+  {
+   "id": "ds-repo-corp-labs-demo-app",
+   "kind": "code repository",
+   "name": "corp-labs/demo-app",
+   "saas": "saas-code-hosting",
+   "owner": "per-a-farouk",
+   "service": "svc-build",
+   "criticality": "low",
+   "classification": "Internal",
+   "environment": "test",
+   "lifecycle": "in-service",
+   "zone": "site-cloud-aws",
+   "tags": [
+    "git",
+    "stated"
+   ],
+   "backup": {
+    "covered": false,
+    "reason": "lab repo"
+   },
+   "retention": "indefinite",
+   "src": "cmdb"
+  },
+  {
+   "id": "ds-sharepoint-intranet",
+   "kind": "SharePoint site",
+   "name": "Intranet & team sites",
+   "cloud": "cld-m365-tenant",
+   "owner": "per-a-helmy",
+   "service": "svc-mail",
+   "criticality": "high",
+   "classification": "Confidential",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-cloud-aws",
+   "tags": [
+    "sharepoint"
+   ],
+   "backup": {
+    "covered": true,
+    "policy": "M365 backup connector (daily)",
+    "lastSuccess": "2027-04-12"
+   },
+   "retention": "per label (1–10 years)",
+   "src": "cmdb"
+  }
+ ],
+ "software": [
+  {
+   "id": "sw-microsoft-365-apps-2402-current-channel",
+   "name": "Microsoft 365 Apps",
+   "vendor": "Microsoft",
+   "version": "2402 (current channel)",
+   "kind": "app"
+  },
+  {
+   "id": "sw-outlook-2016-msi-16-0-5378-pre-march-2023",
+   "name": "Outlook 2016 (MSI)",
+   "vendor": "Microsoft",
+   "version": "16.0.5378 (pre-March-2023)",
+   "kind": "app"
+  },
+  {
+   "id": "sw-google-chrome-131",
+   "name": "Google Chrome",
+   "vendor": "Google",
+   "version": "131",
+   "kind": "app"
+  },
+  {
+   "id": "sw-adobe-acrobat-reader-24-001",
+   "name": "Adobe Acrobat Reader",
+   "vendor": "Adobe",
+   "version": "24.001",
+   "kind": "app"
+  },
+  {
+   "id": "sw-winrar-6-22",
+   "name": "WinRAR",
+   "vendor": "RARLAB",
+   "version": "6.22",
+   "kind": "app"
+  },
+  {
+   "id": "sw-winrar-7-01",
+   "name": "WinRAR",
+   "vendor": "RARLAB",
+   "version": "7.01",
+   "kind": "app"
+  },
+  {
+   "id": "sw-7-zip-24-08",
+   "name": "7-Zip",
+   "vendor": "Igor Pavlov",
+   "version": "24.08",
+   "kind": "app"
+  },
+  {
+   "id": "sw-microsoft-teams-24",
+   "name": "Microsoft Teams",
+   "vendor": "Microsoft",
+   "version": "24",
+   "kind": "app"
+  },
+  {
+   "id": "sw-edr-agent-generic-profile-7-4-2",
+   "name": "EDR agent (generic profile)",
+   "vendor": "—",
+   "version": "7.4.2",
+   "kind": "agent"
+  },
+  {
+   "id": "sw-edr-agent-generic-profile-6-9-0",
+   "name": "EDR agent (generic profile)",
+   "vendor": "—",
+   "version": "6.9.0",
+   "kind": "agent"
+  },
+  {
+   "id": "sw-sysmon-15-15",
+   "name": "Sysmon",
+   "vendor": "Microsoft",
+   "version": "15.15",
+   "kind": "agent"
+  },
+  {
+   "id": "sw-visual-studio-code-1-95",
+   "name": "Visual Studio Code",
+   "vendor": "Microsoft",
+   "version": "1.95",
+   "kind": "app"
+  },
+  {
+   "id": "sw-git-2-47",
+   "name": "Git",
+   "vendor": "Git project",
+   "version": "2.47",
+   "kind": "app"
+  },
+  {
+   "id": "sw-docker-engine-27-3",
+   "name": "Docker Engine",
+   "vendor": "Docker",
+   "version": "27.3",
+   "kind": "runtime"
+  },
+  {
+   "id": "sw-python-3-11",
+   "name": "Python",
+   "vendor": "PSF",
+   "version": "3.11",
+   "kind": "runtime"
+  },
+  {
+   "id": "sw-java-runtime-8u381",
+   "name": "Java runtime",
+   "vendor": "Oracle/OpenJDK",
+   "version": "8u381",
+   "kind": "runtime"
+  },
+  {
+   "id": "sw-sql-server-2019-cu25",
+   "name": "SQL Server",
+   "vendor": "Microsoft",
+   "version": "2019 CU25",
+   "kind": "app"
+  },
+  {
+   "id": "sw-iis-10-0",
+   "name": "IIS",
+   "vendor": "Microsoft",
+   "version": "10.0",
+   "kind": "app"
+  },
+  {
+   "id": "sw-windows-print-spooler-unpatched-pre-july-2021",
+   "name": "Windows Print Spooler",
+   "vendor": "Microsoft",
+   "version": "unpatched (pre-July-2021)",
+   "kind": "component"
+  },
+  {
+   "id": "sw-netlogon-windows-server-2012-r2-unpatched-pre-august-2020",
+   "name": "Netlogon (Windows Server 2012 R2)",
+   "vendor": "Microsoft",
+   "version": "unpatched (pre-August-2020)",
+   "kind": "component"
+  },
+  {
+   "id": "sw-apache-http-server-2-4-49",
+   "name": "Apache HTTP Server",
+   "vendor": "Apache",
+   "version": "2.4.49",
+   "kind": "app"
+  },
+  {
+   "id": "sw-apache-http-server-2-4-62",
+   "name": "Apache HTTP Server",
+   "vendor": "Apache",
+   "version": "2.4.62",
+   "kind": "app"
+  },
+  {
+   "id": "sw-nginx-1-25-2",
+   "name": "nginx",
+   "vendor": "F5/nginx",
+   "version": "1.25.2",
+   "kind": "app"
+  },
+  {
+   "id": "sw-nginx-1-27-2",
+   "name": "nginx",
+   "vendor": "F5/nginx",
+   "version": "1.27.2",
+   "kind": "app"
+  },
+  {
+   "id": "sw-openssh-8-9p1-unpatched-distro-build",
+   "name": "OpenSSH",
+   "vendor": "OpenBSD",
+   "version": "8.9p1 (unpatched distro build)",
+   "kind": "app"
+  },
+  {
+   "id": "sw-openssh-9-8p1",
+   "name": "OpenSSH",
+   "vendor": "OpenBSD",
+   "version": "9.8p1",
+   "kind": "app"
+  },
+  {
+   "id": "sw-openssl-1-0-1f",
+   "name": "OpenSSL",
+   "vendor": "OpenSSL",
+   "version": "1.0.1f",
+   "kind": "lib"
+  },
+  {
+   "id": "sw-polkit-pkexec-0-105-pre-january-2022",
+   "name": "polkit (pkexec)",
+   "vendor": "freedesktop",
+   "version": "0.105 (pre-January-2022)",
+   "kind": "component"
+  },
+  {
+   "id": "sw-linux-kernel-5-15-0-pre-5-16-11-fix",
+   "name": "Linux kernel",
+   "vendor": "kernel.org",
+   "version": "5.15.0 (pre-5.16.11 fix)",
+   "kind": "os-component"
+  },
+  {
+   "id": "sw-apache-log4j-2-14-1",
+   "name": "Apache Log4j",
+   "vendor": "Apache",
+   "version": "2.14.1",
+   "kind": "lib"
+  },
+  {
+   "id": "sw-apache-log4j-2-24-1",
+   "name": "Apache Log4j",
+   "vendor": "Apache",
+   "version": "2.24.1",
+   "kind": "lib"
+  },
+  {
+   "id": "sw-spring-framework-5-3-17",
+   "name": "Spring Framework",
+   "vendor": "VMware/Spring",
+   "version": "5.3.17",
+   "kind": "lib"
+  },
+  {
+   "id": "sw-jenkins-2-479-lts",
+   "name": "Jenkins",
+   "vendor": "Jenkins project",
+   "version": "2.479 LTS",
+   "kind": "app"
+  },
+  {
+   "id": "sw-kubectl-1-29",
+   "name": "kubectl",
+   "vendor": "CNCF",
+   "version": "1.29",
+   "kind": "app"
+  },
+  {
+   "id": "sw-backup-server-software-generic-12-1",
+   "name": "Backup server software (generic)",
+   "vendor": "—",
+   "version": "12.1",
+   "kind": "app"
+  },
+  {
+   "id": "sw-remote-desktop-services-windows-server-2022",
+   "name": "Remote Desktop Services",
+   "vendor": "Microsoft",
+   "version": "Windows Server 2022",
+   "kind": "component"
+  },
+  {
+   "id": "sw-remote-desktop-protocol-windows-7-unpatched-pre-may-2019",
+   "name": "Remote Desktop Protocol (Windows 7)",
+   "vendor": "Microsoft",
+   "version": "unpatched (pre-May-2019)",
+   "kind": "component"
+  },
+  {
+   "id": "sw-microsoft-support-diagnostic-tool-unpatched-pre-june-2022",
+   "name": "Microsoft Support Diagnostic Tool",
+   "vendor": "Microsoft",
+   "version": "unpatched (pre-June-2022)",
+   "kind": "component"
+  },
+  {
+   "id": "sw-windows-server-2022",
+   "name": "Windows Server 2022",
+   "vendor": "Microsoft",
+   "version": "—",
+   "kind": "os"
+  },
+  {
+   "id": "sw-linux",
+   "name": "Linux",
+   "vendor": "Vendor firmware",
+   "version": "—",
+   "kind": "os"
+  },
+  {
+   "id": "sw-windows-server-2012-r2",
+   "name": "Windows Server 2012 R2",
+   "vendor": "Microsoft",
+   "version": "—",
+   "kind": "os",
+   "eol": "2020-01-14"
+  },
+  {
+   "id": "sw-windows-11-enterprise",
+   "name": "Windows 11 Enterprise",
+   "vendor": "Microsoft",
+   "version": "—",
+   "kind": "os"
+  },
+  {
+   "id": "sw-firewall-os",
+   "name": "Firewall OS",
+   "vendor": "Vendor firmware",
+   "version": "—",
+   "kind": "os"
+  },
+  {
+   "id": "sw-hypervisor",
+   "name": "Hypervisor",
+   "vendor": "Vendor firmware",
+   "version": "—",
+   "kind": "os"
+  },
+  {
+   "id": "sw-unknown",
+   "name": "unknown",
+   "vendor": "Vendor firmware",
+   "version": "—",
+   "kind": "os"
+  },
+  {
+   "id": "sw-linux-container-optimised",
+   "name": "Linux (container-optimised)",
+   "vendor": "Vendor firmware",
+   "version": "—",
+   "kind": "os"
+  },
+  {
+   "id": "sw-ubuntu-server-22-04-lts",
+   "name": "Ubuntu Server 22.04 LTS",
+   "vendor": "Canonical",
+   "version": "—",
+   "kind": "os"
+  },
+  {
+   "id": "sw-printer-firmware",
+   "name": "Printer firmware",
+   "vendor": "Vendor firmware",
+   "version": "—",
+   "kind": "os"
+  },
+  {
+   "id": "sw-proxy-appliance-os",
+   "name": "Proxy appliance OS",
+   "vendor": "Vendor firmware",
+   "version": "—",
+   "kind": "os"
+  },
+  {
+   "id": "sw-windows-server-2016",
+   "name": "Windows Server 2016",
+   "vendor": "Microsoft",
+   "version": "—",
+   "kind": "os"
+  },
+  {
+   "id": "sw-windows-10-enterprise",
+   "name": "Windows 10 Enterprise",
+   "vendor": "Microsoft",
+   "version": "—",
+   "kind": "os"
+  },
+  {
+   "id": "sw-windows-7-embedded-end-of-support",
+   "name": "Windows 7 Embedded (end of support)",
+   "vendor": "Microsoft",
+   "version": "—",
+   "kind": "os",
+   "eol": "2020-01-14"
+  },
+  {
+   "id": "sw-router-os",
+   "name": "Router OS",
+   "vendor": "Vendor firmware",
+   "version": "—",
+   "kind": "os"
+  },
+  {
+   "id": "sw-switch-os",
+   "name": "Switch OS",
+   "vendor": "Vendor firmware",
+   "version": "—",
+   "kind": "os"
+  },
+  {
+   "id": "sw-wireless-os",
+   "name": "Wireless OS",
+   "vendor": "Vendor firmware",
+   "version": "—",
+   "kind": "os"
+  },
+  {
+   "id": "sw-load-balancer-os",
+   "name": "Load balancer OS",
+   "vendor": "Vendor firmware",
+   "version": "—",
+   "kind": "os"
+  },
+  {
+   "id": "sw-waf-os",
+   "name": "WAF OS",
+   "vendor": "Vendor firmware",
+   "version": "—",
+   "kind": "os"
+  },
+  {
+   "id": "sw-api-gateway",
+   "name": "API gateway",
+   "vendor": "Vendor firmware",
+   "version": "—",
+   "kind": "os"
+  },
+  {
+   "id": "sw-sensor-os",
+   "name": "Sensor OS",
+   "vendor": "Vendor firmware",
+   "version": "—",
+   "kind": "os"
+  },
+  {
+   "id": "sw-hardened-appliance",
+   "name": "Hardened appliance",
+   "vendor": "Vendor firmware",
+   "version": "—",
+   "kind": "os"
+  },
+  {
+   "id": "sw-controller-firmware",
+   "name": "Controller firmware",
+   "vendor": "Vendor firmware",
+   "version": "—",
+   "kind": "os"
+  },
+  {
+   "id": "sw-nvr-firmware",
+   "name": "NVR firmware",
+   "vendor": "Vendor firmware",
+   "version": "—",
+   "kind": "os"
+  },
+  {
+   "id": "sw-plc-firmware",
+   "name": "PLC firmware",
+   "vendor": "Vendor firmware",
+   "version": "—",
+   "kind": "os"
+  },
+  {
+   "id": "sw-windows-10-iot",
+   "name": "Windows 10 IoT",
+   "vendor": "Microsoft",
+   "version": "—",
+   "kind": "os"
+  },
+  {
+   "id": "sw-windows-11-multi-session",
+   "name": "Windows 11 multi-session",
+   "vendor": "Microsoft",
+   "version": "—",
+   "kind": "os"
+  },
+  {
+   "id": "sw-windows-11-kiosk-mode",
+   "name": "Windows 11 (kiosk mode)",
+   "vendor": "Microsoft",
+   "version": "—",
+   "kind": "os"
+  },
+  {
+   "id": "sw-ios-18",
+   "name": "iOS 18",
+   "vendor": "Apple",
+   "version": "—",
+   "kind": "os"
+  }
+ ],
+ "vulnerabilities": [
+  {
+   "id": "cve-2021-44228",
+   "cve": "CVE-2021-44228",
+   "title": "Apache Log4j2 JNDI lookup remote code execution (Log4Shell)",
+   "affects": [
+    "sw-apache-log4j-2-14-1"
+   ],
+   "cvss": 10,
+   "kev": true,
+   "published": "2021-12-10",
+   "severityNote": "CVSS and KEV status as published (NVD, CISA KEV); verify on nvd.nist.gov before teaching from the number"
+  },
+  {
+   "id": "cve-2020-1472",
+   "cve": "CVE-2020-1472",
+   "title": "Netlogon elevation of privilege (Zerologon)",
+   "affects": [
+    "sw-netlogon-windows-server-2012-r2-unpatched-pre-august-2020"
+   ],
+   "cvss": 10,
+   "kev": true,
+   "published": "2020-08-17",
+   "severityNote": "CVSS and KEV status as published (NVD, CISA KEV); verify on nvd.nist.gov before teaching from the number"
+  },
+  {
+   "id": "cve-2021-34527",
+   "cve": "CVE-2021-34527",
+   "title": "Windows Print Spooler remote code execution (PrintNightmare)",
+   "affects": [
+    "sw-windows-print-spooler-unpatched-pre-july-2021"
+   ],
+   "cvss": 8.8,
+   "kev": true,
+   "published": "2021-07-02",
+   "severityNote": "CVSS and KEV status as published (NVD, CISA KEV); verify on nvd.nist.gov before teaching from the number"
+  },
+  {
+   "id": "cve-2023-23397",
+   "cve": "CVE-2023-23397",
+   "title": "Microsoft Outlook elevation of privilege (NTLM hash leak via reminder sound path)",
+   "affects": [
+    "sw-outlook-2016-msi-16-0-5378-pre-march-2023"
+   ],
+   "cvss": 9.8,
+   "kev": true,
+   "published": "2023-03-14",
+   "severityNote": "CVSS and KEV status as published (NVD, CISA KEV); verify on nvd.nist.gov before teaching from the number"
+  },
+  {
+   "id": "cve-2022-30190",
+   "cve": "CVE-2022-30190",
+   "title": "Microsoft Support Diagnostic Tool remote code execution (Follina)",
+   "affects": [
+    "sw-microsoft-support-diagnostic-tool-unpatched-pre-june-2022"
+   ],
+   "cvss": 7.8,
+   "kev": true,
+   "published": "2022-06-01",
+   "severityNote": "CVSS and KEV status as published (NVD, CISA KEV); verify on nvd.nist.gov before teaching from the number"
+  },
+  {
+   "id": "cve-2023-38831",
+   "cve": "CVE-2023-38831",
+   "title": "WinRAR code execution when opening a crafted archive",
+   "affects": [
+    "sw-winrar-6-22"
+   ],
+   "cvss": 7.8,
+   "kev": true,
+   "published": "2023-08-23",
+   "severityNote": "CVSS and KEV status as published (NVD, CISA KEV); verify on nvd.nist.gov before teaching from the number"
+  },
+  {
+   "id": "cve-2019-0708",
+   "cve": "CVE-2019-0708",
+   "title": "Remote Desktop Services remote code execution (BlueKeep)",
+   "affects": [
+    "sw-remote-desktop-protocol-windows-7-unpatched-pre-may-2019"
+   ],
+   "cvss": 9.8,
+   "kev": true,
+   "published": "2019-05-16",
+   "severityNote": "CVSS and KEV status as published (NVD, CISA KEV); verify on nvd.nist.gov before teaching from the number"
+  },
+  {
+   "id": "cve-2022-22965",
+   "cve": "CVE-2022-22965",
+   "title": "Spring Framework remote code execution via data binding (Spring4Shell)",
+   "affects": [
+    "sw-spring-framework-5-3-17"
+   ],
+   "cvss": 9.8,
+   "kev": true,
+   "published": "2022-04-01",
+   "severityNote": "CVSS and KEV status as published (NVD, CISA KEV); verify on nvd.nist.gov before teaching from the number"
+  },
+  {
+   "id": "cve-2014-0160",
+   "cve": "CVE-2014-0160",
+   "title": "OpenSSL TLS heartbeat information disclosure (Heartbleed)",
+   "affects": [
+    "sw-openssl-1-0-1f"
+   ],
+   "cvss": 7.5,
+   "kev": true,
+   "published": "2014-04-07",
+   "severityNote": "CVSS and KEV status as published (NVD, CISA KEV); verify on nvd.nist.gov before teaching from the number"
+  },
+  {
+   "id": "cve-2024-6387",
+   "cve": "CVE-2024-6387",
+   "title": "OpenSSH server signal-handler race condition (regreSSHion)",
+   "affects": [
+    "sw-openssh-8-9p1-unpatched-distro-build"
+   ],
+   "cvss": 8.1,
+   "kev": false,
+   "published": "2024-07-01",
+   "kevNote": "a secondary source reports a CISA KEV addition on 2026-02-25; not confirmed against cisa.gov, so recorded as not-KEV (docs/open-questions.md)",
+   "severityNote": "CVSS and KEV status as published (NVD, CISA KEV); verify on nvd.nist.gov before teaching from the number"
+  },
+  {
+   "id": "cve-2021-4034",
+   "cve": "CVE-2021-4034",
+   "title": "polkit pkexec local privilege escalation (PwnKit)",
+   "affects": [
+    "sw-polkit-pkexec-0-105-pre-january-2022"
+   ],
+   "cvss": 7.8,
+   "kev": true,
+   "published": "2022-01-28",
+   "severityNote": "CVSS and KEV status as published (NVD, CISA KEV); verify on nvd.nist.gov before teaching from the number"
+  },
+  {
+   "id": "cve-2022-0847",
+   "cve": "CVE-2022-0847",
+   "title": "Linux kernel pipe buffer flag overwrite (Dirty Pipe)",
+   "affects": [
+    "sw-linux-kernel-5-15-0-pre-5-16-11-fix"
+   ],
+   "cvss": 7.8,
+   "kev": true,
+   "published": "2022-03-10",
+   "severityNote": "CVSS and KEV status as published (NVD, CISA KEV); verify on nvd.nist.gov before teaching from the number"
+  },
+  {
+   "id": "cve-2023-44487",
+   "cve": "CVE-2023-44487",
+   "title": "HTTP/2 rapid reset denial of service",
+   "affects": [
+    "sw-nginx-1-25-2"
+   ],
+   "cvss": 7.5,
+   "kev": true,
+   "published": "2023-10-10",
+   "severityNote": "CVSS and KEV status as published (NVD, CISA KEV); verify on nvd.nist.gov before teaching from the number"
+  },
+  {
+   "id": "cve-2021-41773",
+   "cve": "CVE-2021-41773",
+   "title": "Apache HTTP Server 2.4.49 path traversal",
+   "affects": [
+    "sw-apache-http-server-2-4-49"
+   ],
+   "cvss": 7.5,
+   "kev": true,
+   "published": "2021-10-05",
+   "severityNote": "CVSS and KEV status as published (NVD, CISA KEV); verify on nvd.nist.gov before teaching from the number"
+  }
+ ],
+ "findings": [
+  {
+   "id": "vf-app-jv-03-cve-2022-22965",
+   "asset": "host-app-jv-03",
+   "vulnerability": "cve-2022-22965",
+   "software": "sw-spring-framework-5-3-17",
+   "severity": "critical",
+   "firstSeen": "2027-03-29",
+   "dueBy": "2027-04-13",
+   "status": "open",
+   "src": "scan"
+  },
+  {
+   "id": "vf-app-report-02-cve-2021-44228",
+   "asset": "host-app-report-02",
+   "vulnerability": "cve-2021-44228",
+   "software": "sw-apache-log4j-2-14-1",
+   "severity": "critical",
+   "firstSeen": "2027-03-15",
+   "dueBy": "2027-03-30",
+   "status": "open",
+   "src": "scan"
+  },
+  {
+   "id": "vf-dc-0410-cve-2020-1472",
+   "asset": "host-dc-0410",
+   "vulnerability": "cve-2020-1472",
+   "software": "sw-netlogon-windows-server-2012-r2-unpatched-pre-august-2020",
+   "severity": "critical",
+   "firstSeen": "2027-03-06",
+   "dueBy": "2027-03-21",
+   "status": "exception",
+   "src": "scan",
+   "exception": "exc-2027-004"
+  },
+  {
+   "id": "vf-fin-lt-031-cve-2023-23397",
+   "asset": "host-fin-lt-031",
+   "vulnerability": "cve-2023-23397",
+   "software": "sw-outlook-2016-msi-16-0-5378-pre-march-2023",
+   "severity": "critical",
+   "firstSeen": "2027-02-22",
+   "dueBy": "2027-03-09",
+   "status": "open",
+   "src": "scan"
+  },
+  {
+   "id": "vf-fin-ws-17-cve-2023-23397",
+   "asset": "host-fin-ws-17",
+   "vulnerability": "cve-2023-23397",
+   "software": "sw-outlook-2016-msi-16-0-5378-pre-march-2023",
+   "severity": "critical",
+   "firstSeen": "2027-03-31",
+   "dueBy": "2027-04-15",
+   "status": "open",
+   "src": "scan"
+  },
+  {
+   "id": "vf-k8s-node-02-cve-2022-0847",
+   "asset": "host-k8s-node-02",
+   "vulnerability": "cve-2022-0847",
+   "software": "sw-linux-kernel-5-15-0-pre-5-16-11-fix",
+   "severity": "high",
+   "firstSeen": "2027-01-30",
+   "dueBy": "2027-03-01",
+   "status": "open",
+   "src": "scan"
+  },
+  {
+   "id": "vf-lab-win-09-cve-2023-38831",
+   "asset": "host-lab-win-09",
+   "vulnerability": "cve-2023-38831",
+   "software": "sw-winrar-6-22",
+   "severity": "high",
+   "firstSeen": "2027-02-24",
+   "dueBy": "2027-03-26",
+   "status": "open",
+   "src": "scan"
+  },
+  {
+   "id": "vf-lnx-0101-cve-2014-0160",
+   "asset": "host-lnx-0101",
+   "vulnerability": "cve-2014-0160",
+   "software": "sw-openssl-1-0-1f",
+   "severity": "high",
+   "firstSeen": "2027-03-17",
+   "dueBy": "2027-04-16",
+   "status": "open",
+   "src": "scan"
+  },
+  {
+   "id": "vf-lnx-0233-cve-2024-6387",
+   "asset": "host-lnx-0233",
+   "vulnerability": "cve-2024-6387",
+   "software": "sw-openssh-8-9p1-unpatched-distro-build",
+   "severity": "high",
+   "firstSeen": "2027-03-29",
+   "dueBy": "2027-04-28",
+   "status": "open",
+   "src": "scan"
+  },
+  {
+   "id": "vf-lnx-0505-cve-2024-6387",
+   "asset": "host-lnx-0505",
+   "vulnerability": "cve-2024-6387",
+   "software": "sw-openssh-8-9p1-unpatched-distro-build",
+   "severity": "high",
+   "firstSeen": "2027-03-25",
+   "dueBy": "2027-04-24",
+   "status": "open",
+   "src": "scan"
+  },
+  {
+   "id": "vf-lnx-auth-04-cve-2024-6387",
+   "asset": "host-lnx-auth-04",
+   "vulnerability": "cve-2024-6387",
+   "software": "sw-openssh-8-9p1-unpatched-distro-build",
+   "severity": "high",
+   "firstSeen": "2027-02-05",
+   "dueBy": "2027-03-07",
+   "status": "open",
+   "src": "scan"
+  },
+  {
+   "id": "vf-lnx-build-01-cve-2021-4034",
+   "asset": "host-lnx-build-01",
+   "vulnerability": "cve-2021-4034",
+   "software": "sw-polkit-pkexec-0-105-pre-january-2022",
+   "severity": "high",
+   "firstSeen": "2027-01-23",
+   "dueBy": "2027-02-22",
+   "status": "open",
+   "src": "scan"
+  },
+  {
+   "id": "vf-lt-dev-31-cve-2023-23397",
+   "asset": "host-lt-dev-31",
+   "vulnerability": "cve-2023-23397",
+   "software": "sw-outlook-2016-msi-16-0-5378-pre-march-2023",
+   "severity": "critical",
+   "firstSeen": "2027-03-04",
+   "dueBy": "2027-03-19",
+   "status": "fixed",
+   "src": "scan",
+   "fixedAt": "2027-03-10"
+  },
+  {
+   "id": "vf-lt-dev-31-cve-2023-38831",
+   "asset": "host-lt-dev-31",
+   "vulnerability": "cve-2023-38831",
+   "software": "sw-winrar-6-22",
+   "severity": "high",
+   "firstSeen": "2027-03-15",
+   "dueBy": "2027-04-14",
+   "status": "open",
+   "src": "scan"
+  },
+  {
+   "id": "vf-srv-prt-01-cve-2021-34527",
+   "asset": "host-srv-prt-01",
+   "vulnerability": "cve-2021-34527",
+   "software": "sw-windows-print-spooler-unpatched-pre-july-2021",
+   "severity": "high",
+   "firstSeen": "2027-02-23",
+   "dueBy": "2027-03-25",
+   "status": "open",
+   "src": "scan"
+  },
+  {
+   "id": "vf-srv-web-03-cve-2023-44487",
+   "asset": "host-srv-web-03",
+   "vulnerability": "cve-2023-44487",
+   "software": "sw-nginx-1-25-2",
+   "severity": "high",
+   "firstSeen": "2027-03-31",
+   "dueBy": "2027-04-30",
+   "status": "open",
+   "src": "scan"
+  },
+  {
+   "id": "vf-web-01-cve-2021-41773",
+   "asset": "host-web-01",
+   "vulnerability": "cve-2021-41773",
+   "software": "sw-apache-http-server-2-4-49",
+   "severity": "high",
+   "firstSeen": "2027-03-31",
+   "dueBy": "2027-04-30",
+   "status": "open",
+   "src": "scan"
+  },
+  {
+   "id": "vf-ws-acc-08-cve-2022-30190",
+   "asset": "host-ws-acc-08",
+   "vulnerability": "cve-2022-30190",
+   "software": "sw-microsoft-support-diagnostic-tool-unpatched-pre-june-2022",
+   "severity": "high",
+   "firstSeen": "2027-03-30",
+   "dueBy": "2027-04-29",
+   "status": "open",
+   "src": "scan"
+  },
+  {
+   "id": "vf-ws-eng-02-cve-2023-23397",
+   "asset": "host-ws-eng-02",
+   "vulnerability": "cve-2023-23397",
+   "software": "sw-outlook-2016-msi-16-0-5378-pre-march-2023",
+   "severity": "critical",
+   "firstSeen": "2027-02-15",
+   "dueBy": "2027-03-02",
+   "status": "fixed",
+   "src": "scan",
+   "fixedAt": "2027-02-27"
+  },
+  {
+   "id": "vf-ws-eng-04-cve-2023-23397",
+   "asset": "host-ws-eng-04",
+   "vulnerability": "cve-2023-23397",
+   "software": "sw-outlook-2016-msi-16-0-5378-pre-march-2023",
+   "severity": "critical",
+   "firstSeen": "2027-03-19",
+   "dueBy": "2027-04-03",
+   "status": "open",
+   "src": "scan"
+  },
+  {
+   "id": "vf-ws-eng-05-cve-2023-23397",
+   "asset": "host-ws-eng-05",
+   "vulnerability": "cve-2023-23397",
+   "software": "sw-outlook-2016-msi-16-0-5378-pre-march-2023",
+   "severity": "critical",
+   "firstSeen": "2027-02-11",
+   "dueBy": "2027-02-26",
+   "status": "fixed",
+   "src": "scan",
+   "fixedAt": "2027-02-21"
+  },
+  {
+   "id": "vf-ws-eng-07-cve-2023-38831",
+   "asset": "host-ws-eng-07",
+   "vulnerability": "cve-2023-38831",
+   "software": "sw-winrar-6-22",
+   "severity": "high",
+   "firstSeen": "2027-02-03",
+   "dueBy": "2027-03-05",
+   "status": "open",
+   "src": "scan"
+  },
+  {
+   "id": "vf-ws-fin-06-cve-2022-30190",
+   "asset": "host-ws-fin-06",
+   "vulnerability": "cve-2022-30190",
+   "software": "sw-microsoft-support-diagnostic-tool-unpatched-pre-june-2022",
+   "severity": "high",
+   "firstSeen": "2027-02-12",
+   "dueBy": "2027-03-14",
+   "status": "fixed",
+   "src": "scan",
+   "fixedAt": "2027-02-23"
+  },
+  {
+   "id": "vf-ws-fin-11-cve-2023-23397",
+   "asset": "host-ws-fin-11",
+   "vulnerability": "cve-2023-23397",
+   "software": "sw-outlook-2016-msi-16-0-5378-pre-march-2023",
+   "severity": "critical",
+   "firstSeen": "2027-04-05",
+   "dueBy": "2027-04-20",
+   "status": "open",
+   "src": "scan"
+  },
+  {
+   "id": "vf-ws-hr-04-cve-2022-30190",
+   "asset": "host-ws-hr-04",
+   "vulnerability": "cve-2022-30190",
+   "software": "sw-microsoft-support-diagnostic-tool-unpatched-pre-june-2022",
+   "severity": "high",
+   "firstSeen": "2027-03-26",
+   "dueBy": "2027-04-25",
+   "status": "open",
+   "src": "scan"
+  },
+  {
+   "id": "vf-ws-hr-12-cve-2023-38831",
+   "asset": "host-ws-hr-12",
+   "vulnerability": "cve-2023-38831",
+   "software": "sw-winrar-6-22",
+   "severity": "high",
+   "firstSeen": "2027-02-15",
+   "dueBy": "2027-03-17",
+   "status": "open",
+   "src": "scan"
+  },
+  {
+   "id": "vf-ws-hr-21-cve-2022-30190",
+   "asset": "host-ws-hr-21",
+   "vulnerability": "cve-2022-30190",
+   "software": "sw-microsoft-support-diagnostic-tool-unpatched-pre-june-2022",
+   "severity": "high",
+   "firstSeen": "2027-03-16",
+   "dueBy": "2027-04-15",
+   "status": "open",
+   "src": "scan"
+  },
+  {
+   "id": "vf-ws-it-03-cve-2022-30190",
+   "asset": "host-ws-it-03",
+   "vulnerability": "cve-2022-30190",
+   "software": "sw-microsoft-support-diagnostic-tool-unpatched-pre-june-2022",
+   "severity": "high",
+   "firstSeen": "2027-02-21",
+   "dueBy": "2027-03-23",
+   "status": "open",
+   "src": "scan"
+  },
+  {
+   "id": "vf-ws-log-02-cve-2022-30190",
+   "asset": "host-ws-log-02",
+   "vulnerability": "cve-2022-30190",
+   "software": "sw-microsoft-support-diagnostic-tool-unpatched-pre-june-2022",
+   "severity": "high",
+   "firstSeen": "2027-01-21",
+   "dueBy": "2027-02-20",
+   "status": "open",
+   "src": "scan"
+  },
+  {
+   "id": "vf-ws-mkt-02-cve-2023-38831",
+   "asset": "host-ws-mkt-02",
+   "vulnerability": "cve-2023-38831",
+   "software": "sw-winrar-6-22",
+   "severity": "high",
+   "firstSeen": "2027-04-05",
+   "dueBy": "2027-05-05",
+   "status": "open",
+   "src": "scan"
+  },
+  {
+   "id": "vf-ws-mkt-04-cve-2022-30190",
+   "asset": "host-ws-mkt-04",
+   "vulnerability": "cve-2022-30190",
+   "software": "sw-microsoft-support-diagnostic-tool-unpatched-pre-june-2022",
+   "severity": "high",
+   "firstSeen": "2027-02-12",
+   "dueBy": "2027-03-14",
+   "status": "open",
+   "src": "scan"
+  },
+  {
+   "id": "vf-ws-mkt-11-cve-2023-38831",
+   "asset": "host-ws-mkt-11",
+   "vulnerability": "cve-2023-38831",
+   "software": "sw-winrar-6-22",
+   "severity": "high",
+   "firstSeen": "2027-02-23",
+   "dueBy": "2027-03-25",
+   "status": "fixed",
+   "src": "scan",
+   "fixedAt": "2027-03-04"
+  },
+  {
+   "id": "vf-ws-ops-05-cve-2022-30190",
+   "asset": "host-ws-ops-05",
+   "vulnerability": "cve-2022-30190",
+   "software": "sw-microsoft-support-diagnostic-tool-unpatched-pre-june-2022",
+   "severity": "high",
+   "firstSeen": "2027-02-27",
+   "dueBy": "2027-03-29",
+   "status": "open",
+   "src": "scan"
+  },
+  {
+   "id": "vf-ws-ops-05-cve-2023-38831",
+   "asset": "host-ws-ops-05",
+   "vulnerability": "cve-2023-38831",
+   "software": "sw-winrar-6-22",
+   "severity": "high",
+   "firstSeen": "2027-03-23",
+   "dueBy": "2027-04-22",
+   "status": "open",
+   "src": "scan"
+  },
+  {
+   "id": "vf-ws-sal-01-cve-2023-38831",
+   "asset": "host-ws-sal-01",
+   "vulnerability": "cve-2023-38831",
+   "software": "sw-winrar-6-22",
+   "severity": "high",
+   "firstSeen": "2027-03-12",
+   "dueBy": "2027-04-11",
+   "status": "fixed",
+   "src": "scan",
+   "fixedAt": "2027-03-15"
+  },
+  {
+   "id": "vf-ws-sal-02-cve-2023-23397",
+   "asset": "host-ws-sal-02",
+   "vulnerability": "cve-2023-23397",
+   "software": "sw-outlook-2016-msi-16-0-5378-pre-march-2023",
+   "severity": "critical",
+   "firstSeen": "2027-03-25",
+   "dueBy": "2027-04-09",
+   "status": "open",
+   "src": "scan"
+  },
+  {
+   "id": "vf-ws-sal-02-cve-2022-30190",
+   "asset": "host-ws-sal-02",
+   "vulnerability": "cve-2022-30190",
+   "software": "sw-microsoft-support-diagnostic-tool-unpatched-pre-june-2022",
+   "severity": "high",
+   "firstSeen": "2027-03-24",
+   "dueBy": "2027-04-23",
+   "status": "open",
+   "src": "scan"
+  },
+  {
+   "id": "vf-ws-sup-06-cve-2023-38831",
+   "asset": "host-ws-sup-06",
+   "vulnerability": "cve-2023-38831",
+   "software": "sw-winrar-6-22",
+   "severity": "high",
+   "firstSeen": "2027-04-07",
+   "dueBy": "2027-05-07",
+   "status": "fixed",
+   "src": "scan",
+   "fixedAt": "2027-04-20"
+  },
+  {
+   "id": "vf-ws-trs-07-cve-2023-38831",
+   "asset": "host-ws-trs-07",
+   "vulnerability": "cve-2023-38831",
+   "software": "sw-winrar-6-22",
+   "severity": "high",
+   "firstSeen": "2027-03-06",
+   "dueBy": "2027-04-05",
+   "status": "open",
+   "src": "scan"
+  },
+  {
+   "id": "vf-ws-prn-01-cve-2021-34527",
+   "asset": "host-ws-prn-01",
+   "vulnerability": "cve-2021-34527",
+   "software": "sw-windows-print-spooler-unpatched-pre-july-2021",
+   "severity": "high",
+   "firstSeen": "2027-01-26",
+   "dueBy": "2027-02-25",
+   "status": "open",
+   "src": "scan"
+  },
+  {
+   "id": "vf-kiosk-print-1-cve-2019-0708",
+   "asset": "host-kiosk-print-1",
+   "vulnerability": "cve-2019-0708",
+   "software": "sw-remote-desktop-protocol-windows-7-unpatched-pre-may-2019",
+   "severity": "critical",
+   "firstSeen": "2027-02-24",
+   "dueBy": "2027-03-11",
+   "status": "exception",
+   "src": "scan",
+   "exception": "exc-2027-009"
+  },
+  {
+   "id": "vf-vpn-gw-01-tls-1-0-1-1-enabled-on-the-vpn",
+   "asset": "host-vpn-gw-01",
+   "check": "TLS 1.0/1.1 enabled on the VPN portal",
+   "severity": "medium",
+   "firstSeen": "2027-03-21",
+   "dueBy": "2027-06-19",
+   "status": "open",
+   "src": "scan"
+  },
+  {
+   "id": "vf-prn-hr-02-default-snmp-community-string-",
+   "asset": "host-prn-hr-02",
+   "check": "Default SNMP community string 'public'",
+   "severity": "medium",
+   "firstSeen": "2027-03-29",
+   "dueBy": "2027-06-27",
+   "status": "open",
+   "src": "scan"
+  },
+  {
+   "id": "vf-sw-hq-acc-02-telnet-management-enabled",
+   "asset": "host-sw-hq-acc-02",
+   "check": "Telnet management enabled",
+   "severity": "high",
+   "firstSeen": "2027-03-19",
+   "dueBy": "2027-04-18",
+   "status": "open",
+   "src": "scan"
+  },
+  {
+   "id": "vf-srv-ftp-01-anonymous-ftp-login-allowed",
+   "asset": "host-srv-ftp-01",
+   "check": "Anonymous FTP login allowed",
+   "severity": "high",
+   "firstSeen": "2027-02-14",
+   "dueBy": "2027-03-16",
+   "status": "open",
+   "src": "scan"
+  },
+  {
+   "id": "vf-cam-nvr-01-default-administrator-password",
+   "asset": "host-cam-nvr-01",
+   "check": "Default administrator password unchanged",
+   "severity": "critical",
+   "firstSeen": "2027-03-23",
+   "dueBy": "2027-04-07",
+   "status": "open",
+   "src": "scan"
+  }
+ ],
+ "exceptions": [
+  {
+   "id": "exc-2027-004",
+   "findings": [
+    "vf-dc-0410-cve-2020-1472"
+   ],
+   "reason": "Legacy DC hosts a line-of-business app that cannot leave 2012 R2 until migration MIG-17; isolated by firewall rule, monitored by Netlogon detections.",
+   "approver": "per-ciso",
+   "requester": "per-a-helmy",
+   "approved": "2027-03-03",
+   "expires": "2027-06-01",
+   "compensating": [
+    "Netlogon secure-channel enforcement",
+    "host isolated to DC VLAN",
+    "detection: Zerologon-style Netlogon password reset"
+   ],
+   "risk": "risk-identity"
+  },
+  {
+   "id": "exc-2027-009",
+   "findings": [
+    "vf-kiosk-print-1-cve-2019-0708"
+   ],
+   "reason": "Print-shop kiosk vendor software supports Windows 7 only; replacement ordered (PR-2318).",
+   "approver": "per-ciso",
+   "requester": "per-a-hamed",
+   "approved": "2027-03-23",
+   "expires": "2027-05-07",
+   "compensating": [
+    "no domain logon",
+    "outbound blocked except print vendor",
+    "USB storage disabled"
+   ],
+   "risk": null
+  }
+ ],
+ "scans": [
+  {
+   "id": "scan-2027-02-17",
+   "scanner": "host-srv-scan-01",
+   "at": "2027-02-17T11:00:00Z",
+   "scope": "all internal subnets + DMZ (credentialed where agents allow)",
+   "credentialed": true,
+   "assets": 303,
+   "findings": {
+    "critical": 2,
+    "high": 10,
+    "medium": 0,
+    "low": 0
+   }
+  },
+  {
+   "id": "scan-2027-02-24",
+   "scanner": "host-srv-scan-01",
+   "at": "2027-02-24T11:00:00Z",
+   "scope": "all internal subnets + DMZ (credentialed where agents allow)",
+   "credentialed": true,
+   "assets": 303,
+   "findings": {
+    "critical": 3,
+    "high": 13,
+    "medium": 0,
+    "low": 0
+   }
+  },
+  {
+   "id": "scan-2027-03-03",
+   "scanner": "host-srv-scan-01",
+   "at": "2027-03-03T11:00:00Z",
+   "scope": "all internal subnets + DMZ (credentialed where agents allow)",
+   "credentialed": true,
+   "assets": 303,
+   "findings": {
+    "critical": 2,
+    "high": 14,
+    "medium": 0,
+    "low": 0
+   }
+  },
+  {
+   "id": "scan-2027-03-10",
+   "scanner": "host-srv-scan-01",
+   "at": "2027-03-10T11:00:00Z",
+   "scope": "all internal subnets + DMZ (credentialed where agents allow)",
+   "credentialed": true,
+   "assets": 303,
+   "findings": {
+    "critical": 3,
+    "high": 14,
+    "medium": 0,
+    "low": 0
+   }
+  },
+  {
+   "id": "scan-2027-03-17",
+   "scanner": "host-srv-scan-01",
+   "at": "2027-03-17T11:00:00Z",
+   "scope": "all internal subnets + DMZ (credentialed where agents allow)",
+   "credentialed": true,
+   "assets": 303,
+   "findings": {
+    "critical": 4,
+    "high": 17,
+    "medium": 0,
+    "low": 0
+   }
+  },
+  {
+   "id": "scan-2027-03-24",
+   "scanner": "host-srv-scan-01",
+   "at": "2027-03-24T11:00:00Z",
+   "scope": "all internal subnets + DMZ (credentialed where agents allow)",
+   "credentialed": true,
+   "assets": 303,
+   "findings": {
+    "critical": 6,
+    "high": 20,
+    "medium": 1,
+    "low": 0
+   }
+  },
+  {
+   "id": "scan-2027-03-31",
+   "scanner": "host-srv-scan-01",
+   "at": "2027-03-31T11:00:00Z",
+   "scope": "all internal subnets + DMZ (credentialed where agents allow)",
+   "credentialed": true,
+   "assets": 303,
+   "findings": {
+    "critical": 9,
+    "high": 26,
+    "medium": 2,
+    "low": 0
+   }
+  },
+  {
+   "id": "scan-2027-04-07",
+   "scanner": "host-srv-scan-01",
+   "at": "2027-04-07T11:00:00Z",
+   "scope": "all internal subnets + DMZ (credentialed where agents allow)",
+   "credentialed": true,
+   "assets": 303,
+   "findings": {
+    "critical": 10,
+    "high": 28,
+    "medium": 2,
+    "low": 0
+   }
+  }
+ ],
+ "firewallRules": [
+  {
+   "id": "fwr-internal-allow",
+   "name": "internal-allow",
+   "device": "host-fw-hq-01",
+   "from": [
+    "net-10-10-2-0-24",
+    "net-10-10-3-0-24",
+    "net-10-10-4-0-24",
+    "net-10-10-5-0-24",
+    "net-10-10-6-0-24",
+    "net-10-10-7-0-24",
+    "net-10-10-8-0-24",
+    "net-10-10-9-0-24"
+   ],
+   "to": [
+    "net-10-10-1-0-24"
+   ],
+   "services": [
+    "tcp/8080",
+    "tcp/445",
+    "tcp/53",
+    "tcp/88",
+    "tcp/389",
+    "tcp/443"
+   ],
+   "servicesMore": 0,
+   "action": "allow",
+   "hits": 1309,
+   "firstHit": "2027-04-15T11:03:56Z",
+   "lastHit": "2027-08-31T07:58:44Z",
+   "seenIn": [
+    "scenario-s10",
+    "scenario-s12",
+    "scenario-s14",
+    "scenario-s21",
+    "scenario-s29",
+    "scenario-s31",
+    "scenario-s35",
+    "scenario-s37",
+    "scenario-s38",
+    "scenario-s39",
+    "scenario-s4",
+    "scenario-s40",
+    "scenario-s42",
+    "scenario-s5"
+   ],
+   "owner": "per-g-hosny",
+   "lastReview": "2026-09-20",
+   "justification": "business need recorded in change history",
+   "src": "observed"
+  },
+  {
+   "id": "fwr-edge-default-deny",
+   "name": "edge-default-deny",
+   "device": "host-edge-fw-01",
+   "from": [
+    "internet"
+   ],
+   "to": [
+    "internet"
+   ],
+   "services": [
+    "tcp/843",
+    "tcp/789",
+    "tcp/95",
+    "tcp/614",
+    "tcp/900",
+    "tcp/213"
+   ],
+   "servicesMore": 319,
+   "action": "deny",
+   "hits": 400,
+   "firstHit": "2027-05-05T12:00:00Z",
+   "lastHit": "2027-05-05T12:19:57Z",
+   "seenIn": [
+    "scenario-s21"
+   ],
+   "owner": "per-g-hosny",
+   "lastReview": "2027-04-02",
+   "justification": "baseline protection",
+   "src": "observed"
+  },
+  {
+   "id": "fwr-vulnscan-allow",
+   "name": "vulnscan-allow",
+   "device": "host-fw-hq-01",
+   "from": [
+    "net-10-10-1-0-24"
+   ],
+   "to": [
+    "net-10-10-2-0-24",
+    "net-10-10-3-0-24",
+    "net-10-10-4-0-24",
+    "net-10-10-6-0-24",
+    "net-10-10-7-0-24"
+   ],
+   "services": [
+    "tcp/135",
+    "tcp/80",
+    "tcp/443",
+    "tcp/445",
+    "tcp/22",
+    "tcp/5985"
+   ],
+   "servicesMore": 2,
+   "action": "allow",
+   "hits": 300,
+   "firstHit": "2027-05-05T11:05:00Z",
+   "lastHit": "2027-05-05T11:34:54Z",
+   "seenIn": [
+    "scenario-s21"
+   ],
+   "owner": "per-d-lotfy",
+   "lastReview": "2027-03-26",
+   "justification": "business need recorded in change history",
+   "src": "observed"
+  },
+  {
+   "id": "fwr-ws-to-servers",
+   "name": "ws-to-servers",
+   "device": "host-fw-hq-01",
+   "from": [
+    "net-10-10-6-0-24"
+   ],
+   "to": [
+    "net-10-10-1-0-24",
+    "net-10-10-2-0-24"
+   ],
+   "services": [
+    "tcp/445",
+    "tcp/3389"
+   ],
+   "servicesMore": 0,
+   "action": "allow (logged denies from overlapping deny rule)",
+   "hits": 120,
+   "firstHit": "2027-05-05T12:10:00Z",
+   "lastHit": "2027-05-05T12:15:57Z",
+   "seenIn": [
+    "scenario-s21"
+   ],
+   "owner": "per-d-lotfy",
+   "lastReview": "2026-07-15",
+   "justification": "business need recorded in change history",
+   "src": "observed"
+  },
+  {
+   "id": "fwr-vpn-to-servers",
+   "name": "vpn-to-servers",
+   "device": "host-fw-hq-01",
+   "from": [
+    "net-10-250-0-0-16"
+   ],
+   "to": [
+    "net-10-10-1-0-24"
+   ],
+   "services": [
+    "tcp/445",
+    "tcp/3389",
+    "tcp/1433",
+    "tcp/22"
+   ],
+   "servicesMore": 0,
+   "action": "allow (logged denies from overlapping deny rule)",
+   "hits": 40,
+   "firstHit": "2027-04-27T06:55:00Z",
+   "lastHit": "2027-04-27T06:58:45Z",
+   "seenIn": [
+    "scenario-s14"
+   ],
+   "owner": "per-d-lotfy",
+   "lastReview": "2026-09-18",
+   "justification": "business need recorded in change history",
+   "src": "observed"
+  },
+  {
+   "id": "fwr-iot-to-vendor",
+   "name": "iot-to-vendor",
+   "device": "host-edge-fw-01",
+   "from": [
+    "net-10-30-0-0-16"
+   ],
+   "to": [
+    "internet"
+   ],
+   "services": [
+    "tcp/443"
+   ],
+   "servicesMore": 0,
+   "action": "allow",
+   "hits": 26,
+   "firstHit": "2027-05-05T12:00:00Z",
+   "lastHit": "2027-05-05T12:50:00Z",
+   "seenIn": [
+    "scenario-s21"
+   ],
+   "owner": "per-m-kareem",
+   "lastReview": "2026-12-10",
+   "justification": "REVIEW: broad or temporary rule",
+   "src": "observed"
+  },
+  {
+   "id": "fwr-ws-outbound-any",
+   "name": "ws-outbound-any",
+   "device": "host-edge-fw-01",
+   "from": [
+    "net-10-10-8-0-24"
+   ],
+   "to": [
+    "internet"
+   ],
+   "services": [
+    "tcp/3333"
+   ],
+   "servicesMore": 0,
+   "action": "allow",
+   "hits": 20,
+   "firstHit": "2027-05-05T12:15:16Z",
+   "lastHit": "2027-05-05T12:34:13Z",
+   "seenIn": [
+    "scenario-s21"
+   ],
+   "owner": "per-m-kareem",
+   "lastReview": "2027-04-06",
+   "justification": "REVIEW: broad or temporary rule",
+   "src": "observed"
+  },
+  {
+   "id": "fwr-default-deny",
+   "name": "default-deny",
+   "device": "host-edge-fw-01",
+   "from": [
+    "internet"
+   ],
+   "to": [
+    "internet"
+   ],
+   "services": [
+    "tcp/22",
+    "tcp/21",
+    "tcp/23",
+    "tcp/25",
+    "tcp/80",
+    "tcp/110"
+   ],
+   "servicesMore": 9,
+   "action": "deny",
+   "hits": 16,
+   "firstHit": "2027-08-03T08:05:00Z",
+   "lastHit": "2027-08-03T08:11:41Z",
+   "seenIn": [
+    "scenario-s38"
+   ],
+   "owner": "per-d-lotfy",
+   "lastReview": "2026-12-27",
+   "justification": "baseline protection",
+   "src": "observed"
+  },
+  {
+   "id": "fwr-block-p2p",
+   "name": "block-p2p",
+   "device": "host-edge-fw-01",
+   "from": [
+    "net-10-10-3-0-24"
+   ],
+   "to": [
+    "internet"
+   ],
+   "services": [
+    "udp/6881",
+    "udp/6889",
+    "udp/51413"
+   ],
+   "servicesMore": 0,
+   "action": "deny",
+   "hits": 15,
+   "firstHit": "2027-05-05T12:30:12Z",
+   "lastHit": "2027-05-05T12:34:43Z",
+   "seenIn": [
+    "scenario-s21"
+   ],
+   "owner": "per-g-hosny",
+   "lastReview": "2027-02-22",
+   "justification": "baseline protection",
+   "src": "observed"
+  },
+  {
+   "id": "fwr-backup-cloud",
+   "name": "backup-cloud",
+   "device": "host-edge-fw-01",
+   "from": [
+    "net-10-10-1-0-24"
+   ],
+   "to": [
+    "internet"
+   ],
+   "services": [
+    "tcp/443"
+   ],
+   "servicesMore": 0,
+   "action": "allow",
+   "hits": 11,
+   "firstHit": "2027-04-23T14:03:00Z",
+   "lastHit": "2027-04-23T16:33:00Z",
+   "seenIn": [
+    "scenario-s12"
+   ],
+   "owner": "per-d-hegazy",
+   "lastReview": "2026-08-07",
+   "justification": "business need recorded in change history",
+   "src": "observed"
+  },
+  {
+   "id": "fwr-ddos-protect",
+   "name": "ddos-protect",
+   "device": "host-edge-fw-01",
+   "from": [
+    "internet"
+   ],
+   "to": [
+    "internet"
+   ],
+   "services": [
+    "udp/53"
+   ],
+   "servicesMore": 0,
+   "action": "deny",
+   "hits": 4,
+   "firstHit": "2027-08-17T08:23:20Z",
+   "lastHit": "2027-08-17T08:23:23Z",
+   "seenIn": [
+    "scenario-s40"
+   ],
+   "owner": "per-g-hosny",
+   "lastReview": "2026-06-17",
+   "justification": "business need recorded in change history",
+   "src": "observed"
+  },
+  {
+   "id": "fwr-dev-git-ssh",
+   "name": "dev-git-ssh",
+   "device": "host-edge-fw-01",
+   "from": [
+    "net-10-10-6-0-24"
+   ],
+   "to": [
+    "internet"
+   ],
+   "services": [
+    "tcp/22"
+   ],
+   "servicesMore": 0,
+   "action": "allow",
+   "hits": 3,
+   "firstHit": "2027-04-22T01:20:00Z",
+   "lastHit": "2027-04-22T01:22:00Z",
+   "seenIn": [
+    "scenario-s11"
+   ],
+   "owner": "per-d-lotfy",
+   "lastReview": "2026-07-29",
+   "justification": "business need recorded in change history",
+   "src": "observed"
+  },
+  {
+   "id": "fwr-dmz-outbound-any",
+   "name": "dmz-outbound-any",
+   "device": "host-edge-fw-01",
+   "from": [
+    "net-10-20-0-0-24"
+   ],
+   "to": [
+    "internet"
+   ],
+   "services": [
+    "tcp/4444"
+   ],
+   "servicesMore": 0,
+   "action": "allow",
+   "hits": 1,
+   "firstHit": "2027-04-21T13:53:11Z",
+   "lastHit": "2027-04-21T13:53:11Z",
+   "seenIn": [
+    "scenario-s10"
+   ],
+   "owner": "per-d-lotfy",
+   "lastReview": "2026-12-17",
+   "justification": "REVIEW: broad or temporary rule",
+   "src": "observed"
+  },
+  {
+   "id": "fwr-build-outbound",
+   "name": "build-outbound",
+   "device": "host-edge-fw-01",
+   "from": [
+    "net-10-20-0-0-24"
+   ],
+   "to": [
+    "internet"
+   ],
+   "services": [
+    "tcp/3333"
+   ],
+   "servicesMore": 0,
+   "action": "allow",
+   "hits": 1,
+   "firstHit": "2027-04-22T00:44:02Z",
+   "lastHit": "2027-04-22T00:44:02Z",
+   "seenIn": [
+    "scenario-s11"
+   ],
+   "owner": "per-d-lotfy",
+   "lastReview": "2026-11-10",
+   "justification": "business need recorded in change history",
+   "src": "observed"
+  },
+  {
+   "id": "fwr-block-tor",
+   "name": "block-tor",
+   "device": "host-edge-fw-01",
+   "from": [
+    "net-10-10-6-0-24"
+   ],
+   "to": [
+    "internet"
+   ],
+   "services": [
+    "tcp/9001"
+   ],
+   "servicesMore": 0,
+   "action": "deny",
+   "hits": 1,
+   "firstHit": "2027-04-23T15:55:10Z",
+   "lastHit": "2027-04-23T15:55:10Z",
+   "seenIn": [
+    "scenario-s12"
+   ],
+   "owner": "per-m-kareem",
+   "lastReview": "2026-06-29",
+   "justification": "baseline protection",
+   "src": "observed"
+  },
+  {
+   "id": "fwr-vpn-admins-rdp",
+   "name": "vpn-admins-rdp",
+   "device": "host-fw-hq-01",
+   "from": [
+    "net-10-250-0-0-16"
+   ],
+   "to": [
+    "net-10-10-1-0-24"
+   ],
+   "services": [
+    "tcp/3389"
+   ],
+   "servicesMore": 0,
+   "action": "allow",
+   "hits": 1,
+   "firstHit": "2027-04-27T07:02:00Z",
+   "lastHit": "2027-04-27T07:02:00Z",
+   "seenIn": [
+    "scenario-s14"
+   ],
+   "owner": "per-d-hegazy",
+   "lastReview": "2026-10-08",
+   "justification": "business need recorded in change history",
+   "src": "observed"
+  },
+  {
+   "id": "fwr-egress-default",
+   "name": "egress-default",
+   "device": "host-edge-fw-01",
+   "from": [
+    "net-10-10-6-0-24"
+   ],
+   "to": [
+    "internet"
+   ],
+   "services": [
+    "tcp/4444"
+   ],
+   "servicesMore": 0,
+   "action": "allow",
+   "hits": 1,
+   "firstHit": "2027-06-01T08:02:00Z",
+   "lastHit": "2027-06-01T08:02:00Z",
+   "seenIn": [
+    "scenario-s29"
+   ],
+   "owner": "per-d-hegazy",
+   "lastReview": "2026-12-26",
+   "justification": "business need recorded in change history",
+   "src": "observed"
+  },
+  {
+   "id": "fwr-backup-vendor",
+   "name": "backup-vendor",
+   "device": "host-edge-fw-01",
+   "from": [
+    "net-10-10-1-0-24"
+   ],
+   "to": [
+    "internet"
+   ],
+   "services": [
+    "tcp/443"
+   ],
+   "servicesMore": 0,
+   "action": "allow",
+   "hits": 1,
+   "firstHit": "2027-06-01T08:33:20Z",
+   "lastHit": "2027-06-01T08:33:20Z",
+   "seenIn": [
+    "scenario-s29"
+   ],
+   "owner": "per-g-hosny",
+   "lastReview": "2026-11-02",
+   "justification": "REVIEW: broad or temporary rule",
+   "src": "observed"
+  },
+  {
+   "id": "fwr-scanner",
+   "name": "scanner",
+   "device": "host-edge-fw-01",
+   "from": [
+    "internet"
+   ],
+   "to": [
+    "net-10-20-1-0-24"
+   ],
+   "services": [
+    "tcp/6443"
+   ],
+   "servicesMore": 0,
+   "action": "allow",
+   "hits": 1,
+   "firstHit": "2027-07-13T08:36:40Z",
+   "lastHit": "2027-07-13T08:36:40Z",
+   "seenIn": [
+    "scenario-s35"
+   ],
+   "owner": "per-d-hegazy",
+   "lastReview": "2026-12-16",
+   "justification": "business need recorded in change history",
+   "src": "observed"
+  },
+  {
+   "id": "fwr-dmz-egress",
+   "name": "dmz-egress",
+   "device": "host-edge-fw-01",
+   "from": [
+    "net-10-20-0-0-24"
+   ],
+   "to": [
+    "internet"
+   ],
+   "services": [
+    "tcp/443"
+   ],
+   "servicesMore": 0,
+   "action": "allow",
+   "hits": 1,
+   "firstHit": "2027-07-27T08:15:00Z",
+   "lastHit": "2027-07-27T08:15:00Z",
+   "seenIn": [
+    "scenario-s37"
+   ],
+   "owner": "per-d-hegazy",
+   "lastReview": "2026-08-04",
+   "justification": "business need recorded in change history",
+   "src": "observed"
+  },
+  {
+   "id": "fwr-temp-vendor",
+   "name": "temp-vendor",
+   "device": "host-edge-fw-01",
+   "from": [
+    "internet"
+   ],
+   "to": [
+    "net-10-10-1-0-24"
+   ],
+   "services": [
+    "tcp/3389"
+   ],
+   "servicesMore": 0,
+   "action": "allow",
+   "hits": 1,
+   "firstHit": "2027-08-03T08:01:00Z",
+   "lastHit": "2027-08-03T08:01:00Z",
+   "seenIn": [
+    "scenario-s38"
+   ],
+   "owner": "per-d-lotfy",
+   "lastReview": "2027-01-31",
+   "justification": "REVIEW: broad or temporary rule",
+   "src": "observed"
+  },
+  {
+   "id": "fwr-web",
+   "name": "web",
+   "device": "host-edge-fw-01",
+   "from": [
+    "internet"
+   ],
+   "to": [
+    "internet"
+   ],
+   "services": [
+    "tcp/443"
+   ],
+   "servicesMore": 0,
+   "action": "allow",
+   "hits": 1,
+   "firstHit": "2027-08-03T08:11:40Z",
+   "lastHit": "2027-08-03T08:11:40Z",
+   "seenIn": [
+    "scenario-s38"
+   ],
+   "owner": "per-d-lotfy",
+   "lastReview": "2027-03-25",
+   "justification": "business need recorded in change history",
+   "src": "observed"
+  },
+  {
+   "id": "fwr-backup",
+   "name": "backup",
+   "device": "host-fw-hq-01",
+   "from": [
+    "net-10-10-1-0-24"
+   ],
+   "to": [
+    "net-10-10-1-0-24"
+   ],
+   "services": [
+    "tcp/445"
+   ],
+   "servicesMore": 0,
+   "action": "allow",
+   "hits": 1,
+   "firstHit": "2027-08-03T08:25:00Z",
+   "lastHit": "2027-08-03T08:25:00Z",
+   "seenIn": [
+    "scenario-s38"
+   ],
+   "owner": "per-g-hosny",
+   "lastReview": "2027-03-30",
+   "justification": "business need recorded in change history",
+   "src": "observed"
+  },
+  {
+   "id": "fwr-geo-block",
+   "name": "geo-block",
+   "device": "host-edge-fw-01",
+   "from": [
+    "net-10-10-9-0-24"
+   ],
+   "to": [
+    "internet"
+   ],
+   "services": [
+    "tcp/443"
+   ],
+   "servicesMore": 0,
+   "action": "deny",
+   "hits": 1,
+   "firstHit": "2027-08-03T08:33:20Z",
+   "lastHit": "2027-08-03T08:33:20Z",
+   "seenIn": [
+    "scenario-s38"
+   ],
+   "owner": "per-d-hegazy",
+   "lastReview": "2026-12-18",
+   "justification": "baseline protection",
+   "src": "observed"
+  },
+  {
+   "id": "fwr-dns-direct",
+   "name": "dns-direct",
+   "device": "host-edge-fw-01",
+   "from": [
+    "net-10-10-6-0-24"
+   ],
+   "to": [
+    "internet"
+   ],
+   "services": [
+    "udp/53"
+   ],
+   "servicesMore": 0,
+   "action": "allow",
+   "hits": 1,
+   "firstHit": "2027-08-10T08:01:20Z",
+   "lastHit": "2027-08-10T08:01:20Z",
+   "seenIn": [
+    "scenario-s39"
+   ],
+   "owner": "per-g-hosny",
+   "lastReview": "2027-03-09",
+   "justification": "business need recorded in change history",
+   "src": "observed"
+  },
+  {
+   "id": "fwr-icmp-out",
+   "name": "icmp-out",
+   "device": "host-edge-fw-01",
+   "from": [
+    "net-10-10-4-0-24"
+   ],
+   "to": [
+    "internet"
+   ],
+   "services": [
+    "icmp/0"
+   ],
+   "servicesMore": 0,
+   "action": "allow",
+   "hits": 1,
+   "firstHit": "2027-08-10T08:15:00Z",
+   "lastHit": "2027-08-10T08:15:00Z",
+   "seenIn": [
+    "scenario-s39"
+   ],
+   "owner": "per-m-kareem",
+   "lastReview": "2026-10-15",
+   "justification": "business need recorded in change history",
+   "src": "observed"
+  },
+  {
+   "id": "fwr-ci-egress",
+   "name": "ci-egress",
+   "device": "host-edge-fw-01",
+   "from": [
+    "net-10-20-0-0-24"
+   ],
+   "to": [
+    "internet"
+   ],
+   "services": [
+    "tcp/443"
+   ],
+   "servicesMore": 0,
+   "action": "allow",
+   "hits": 1,
+   "firstHit": "2027-08-31T08:06:45Z",
+   "lastHit": "2027-08-31T08:06:45Z",
+   "seenIn": [
+    "scenario-s42"
+   ],
+   "owner": "per-d-lotfy",
+   "lastReview": "2026-12-03",
+   "justification": "business need recorded in change history",
+   "src": "observed"
+  }
+ ],
+ "nat": [
+  {
+   "id": "nat-egress",
+   "public": "192.0.2.10",
+   "internal": "10.10.0.0/16, 10.20.0.0/16 (user + server egress)",
+   "direction": "outbound (PAT)",
+   "device": "host-edge-fw-01"
+  },
+  {
+   "id": "nat-ci",
+   "public": "192.0.2.50",
+   "internal": "10.20.0.0/24 build hosts",
+   "direction": "outbound (PAT)",
+   "device": "host-edge-fw-01"
+  },
+  {
+   "id": "nat-vpn",
+   "public": "192.0.2.10:443",
+   "internal": "10.10.5.124",
+   "direction": "inbound (DNAT)",
+   "device": "host-edge-fw-01"
+  },
+  {
+   "id": "nat-portal",
+   "public": "192.0.2.11:443",
+   "internal": "10.30.0.10:443 (LB-DMZ-01 VIP)",
+   "direction": "inbound (DNAT)",
+   "device": "host-edge-fw-01"
+  },
+  {
+   "id": "nat-mail",
+   "public": "192.0.2.12:25",
+   "internal": "10.10.1.68:25",
+   "direction": "inbound (DNAT)",
+   "device": "host-edge-fw-01"
+  }
+ ],
+ "external": [
+  {
+   "id": "ext-ip-192-0-2-10",
+   "kind": "public IP",
+   "name": "192.0.2.10",
+   "use": "corporate egress NAT + vpn.corp.example",
+   "device": "host-edge-fw-01",
+   "stated": "Simulator documentation: 'corporate egress 192.0.2.10'; case: 'vpn.corp.example (192.0.2.10)'",
+   "owner": "per-g-hosny",
+   "service": "svc-network",
+   "criticality": "high",
+   "classification": "Public",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-dmz",
+   "tags": [
+    "public-IP"
+   ],
+   "src": "stated"
+  },
+  {
+   "id": "ext-ip-192-0-2-11",
+   "kind": "public IP",
+   "name": "192.0.2.11",
+   "use": "portal.corp.example / www (load balancer VIP)",
+   "device": "host-lb-dmz-01",
+   "owner": "per-g-hosny",
+   "service": "svc-network",
+   "criticality": "high",
+   "classification": "Public",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-dmz",
+   "tags": [
+    "public-IP"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "ext-ip-192-0-2-12",
+   "kind": "public IP",
+   "name": "192.0.2.12",
+   "use": "mx1.corp.example (mail gateway)",
+   "device": "host-mail-gw",
+   "owner": "per-g-hosny",
+   "service": "svc-network",
+   "criticality": "high",
+   "classification": "Public",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-dmz",
+   "tags": [
+    "public-IP"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "ext-ip-192-0-2-50",
+   "kind": "public IP",
+   "name": "192.0.2.50",
+   "use": "CI NAT (build egress)",
+   "device": "host-edge-fw-01",
+   "stated": "Simulator documentation: 'CI NAT 192.0.2.50'",
+   "owner": "per-g-hosny",
+   "service": "svc-network",
+   "criticality": "high",
+   "classification": "Public",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-dmz",
+   "tags": [
+    "public-IP"
+   ],
+   "src": "stated"
+  },
+  {
+   "id": "ext-svc-vpn-443",
+   "kind": "exposed service",
+   "name": "vpn.corp.example:443 (SSL-VPN portal)",
+   "device": "host-vpn-gw-01",
+   "ip": "192.0.2.10",
+   "owner": "per-d-hegazy",
+   "service": "svc-network",
+   "criticality": "high",
+   "classification": "Public",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-dmz",
+   "tags": [
+    "exposed-service"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "ext-svc-portal-443",
+   "kind": "exposed service",
+   "name": "portal.corp.example:443",
+   "device": "host-waf-dmz-01",
+   "ip": "192.0.2.11",
+   "owner": "per-g-hosny",
+   "service": "svc-network",
+   "criticality": "high",
+   "classification": "Public",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-dmz",
+   "tags": [
+    "exposed-service"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "ext-svc-api-443",
+   "kind": "exposed service",
+   "name": "api.corp.example:443 (API gateway)",
+   "device": "host-api-gw-01",
+   "ip": "192.0.2.11",
+   "owner": "per-d-hegazy",
+   "service": "svc-network",
+   "criticality": "high",
+   "classification": "Public",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-dmz",
+   "tags": [
+    "exposed-service"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "ext-svc-smtp-25",
+   "kind": "exposed service",
+   "name": "mx1.corp.example:25 (SMTP)",
+   "device": "host-mail-gw",
+   "ip": "192.0.2.12",
+   "owner": "per-d-hegazy",
+   "service": "svc-network",
+   "criticality": "high",
+   "classification": "Public",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-dmz",
+   "tags": [
+    "exposed-service"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "ext-svc-sftp-22",
+   "kind": "exposed service",
+   "name": "mft.corp.example:22 (SFTP, partners only)",
+   "device": "host-srv-ftp-01",
+   "ip": "192.0.2.10",
+   "owner": "per-g-hosny",
+   "service": "svc-network",
+   "criticality": "high",
+   "classification": "Public",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-dmz",
+   "tags": [
+    "exposed-service"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "ext-zone-corp-example",
+   "kind": "DNS zone",
+   "name": "corp.example (public)",
+   "note": "A/MX/TXT for www, portal, api, vpn, mx1, mft, status",
+   "owner": "per-a-helmy",
+   "service": "svc-network",
+   "criticality": "medium",
+   "classification": "Public",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-dmz",
+   "tags": [
+    "DNS-zone"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "ext-zone-corp-example-ad",
+   "kind": "DNS zone",
+   "name": "corp.example (AD-integrated, internal)",
+   "note": "split-horizon; hosted on DC-01/DC-02",
+   "owner": "per-a-helmy",
+   "service": "svc-network",
+   "criticality": "medium",
+   "classification": "Public",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-dmz",
+   "tags": [
+    "DNS-zone"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "ext-zone-10-in-addr-arpa",
+   "kind": "DNS zone",
+   "name": "10.in-addr.arpa (internal reverse)",
+   "note": "AD-integrated",
+   "owner": "per-a-helmy",
+   "service": "svc-network",
+   "criticality": "medium",
+   "classification": "Public",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-dmz",
+   "tags": [
+    "DNS-zone"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "ext-mail-corp-example",
+   "kind": "email domain",
+   "name": "corp.example",
+   "spf": "v=spf1 include:spf.protection.office.example ip4:192.0.2.12 -all",
+   "dkim": "enabled (selector1, selector2)",
+   "dmarc": "p=reject; rua=mailto:dmarc@corp.example",
+   "note": "aligned for Exchange Online and the gateway",
+   "owner": "per-a-helmy",
+   "service": "svc-mail",
+   "criticality": "medium",
+   "classification": "Public",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-dmz",
+   "tags": [
+    "email-domain"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "ext-mail-news-corp-example",
+   "kind": "email domain",
+   "name": "news.corp.example",
+   "spf": "v=spf1 include:bulk.mailer-saas.example ~all",
+   "dkim": "enabled (bulk-mail platform)",
+   "dmarc": "p=none (monitoring)",
+   "note": "gap: marketing subdomain still at p=none",
+   "owner": "per-a-helmy",
+   "service": "svc-mail",
+   "criticality": "medium",
+   "classification": "Public",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-dmz",
+   "tags": [
+    "email-domain"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "ext-cert-wildcard",
+   "kind": "certificate",
+   "name": "*.corp.example (public CA)",
+   "notAfter": "2027-08-10",
+   "keyAlg": "RSA 2048",
+   "usedOn": [
+    "host-lb-dmz-01",
+    "host-waf-dmz-01",
+    "host-api-gw-01"
+   ],
+   "owner": "per-a-helmy",
+   "service": "svc-network",
+   "criticality": "medium",
+   "classification": "Public",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-dmz",
+   "tags": [
+    "certificate"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "ext-cert-vpn",
+   "kind": "certificate",
+   "name": "vpn.corp.example (public CA)",
+   "notAfter": "2027-05-03",
+   "keyAlg": "ECDSA P-256",
+   "usedOn": [
+    "host-vpn-gw-01"
+   ],
+   "note": "expires within 30 days → renewal change needed",
+   "owner": "per-a-helmy",
+   "service": "svc-network",
+   "criticality": "medium",
+   "classification": "Public",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-dmz",
+   "tags": [
+    "certificate"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "ext-cert-mx1",
+   "kind": "certificate",
+   "name": "mx1.corp.example (public CA)",
+   "notAfter": "2027-10-29",
+   "keyAlg": "RSA 2048",
+   "usedOn": [
+    "host-mail-gw"
+   ],
+   "owner": "per-a-helmy",
+   "service": "svc-network",
+   "criticality": "medium",
+   "classification": "Public",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-dmz",
+   "tags": [
+    "certificate"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "ext-cert-root-ca",
+   "kind": "certificate",
+   "name": "Dark Souls Internal Root CA",
+   "notAfter": "2035-01-01",
+   "keyAlg": "RSA 4096",
+   "usedOn": [],
+   "note": "offline root",
+   "owner": "per-a-helmy",
+   "service": "svc-network",
+   "criticality": "medium",
+   "classification": "Restricted",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-dmz",
+   "tags": [
+    "certificate"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "ext-cert-ldaps-dc01",
+   "kind": "certificate",
+   "name": "DC-01 LDAPS (internal CA)",
+   "notAfter": "2028-02-06",
+   "keyAlg": "RSA 2048",
+   "usedOn": [
+    "host-dc-01"
+   ],
+   "owner": "per-a-helmy",
+   "service": "svc-network",
+   "criticality": "medium",
+   "classification": "Public",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-dmz",
+   "tags": [
+    "certificate"
+   ],
+   "src": "cmdb"
+  },
+  {
+   "id": "ext-cert-legacy-selfsigned",
+   "kind": "certificate",
+   "name": "SRV-FTP-01 self-signed",
+   "notAfter": "2027-03-13",
+   "keyAlg": "RSA 1024",
+   "usedOn": [
+    "host-srv-ftp-01"
+   ],
+   "note": "expired + weak key",
+   "owner": "per-a-helmy",
+   "service": "svc-network",
+   "criticality": "medium",
+   "classification": "Public",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "site-dmz",
+   "tags": [
+    "certificate"
+   ],
+   "src": "cmdb"
+  }
+ ],
+ "unknownDevices": [
+  {
+   "name": "WIN-8F2KD",
+   "seenIn": [
+    "scenario-s16"
+   ],
+   "note": "workstation name sent by an external host (203.0.113.121) in failed RDP logons to SRV-RDS-01; attacker-controlled, not a company asset",
+   "treatAs": "indicator"
+  },
+  {
+   "name": "DESKTOP-Q1",
+   "seenIn": [
+    "scenario-s16"
+   ],
+   "note": "default-style workstation name in failed logons; not in the asset register",
+   "treatAs": "investigate"
+  }
+ ],
+ "invalidUsernames": [
+  {
+   "name": "admin",
+   "note": "generic name tried in brute force (Windows RDP and Linux SSH); no such account exists"
+  },
+  {
+   "name": "administrator",
+   "note": "built-in Administrator (renamed and disabled by policy); attempts are attacks"
+  }
+ ]
+}

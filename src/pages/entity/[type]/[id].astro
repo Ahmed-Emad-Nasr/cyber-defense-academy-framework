@@ -2,7 +2,9 @@
 /** One page per entity: overview, relationships (+ graph), timeline, related alerts & cases, detections, indicators, assets, notes. */
 import Base from "../../../layouts/Base.astro";
 import EntityGraph from "../../../components/EntityGraph.astro";
-import { load, neighbours, relations, recordTime, appLink, TYPE_INFO, type Entity } from "../../../data/load.ts";
+import L from "../../../components/EntityLink.astro";
+import { load, cmdb, neighbours, relations, recordTime, appLink, TYPE_INFO, type Entity } from "../../../data/load.ts";
+import { ASSET_TYPES } from "../../../lib/entities/registry.ts";
 
 export function getStaticPaths() {
   const { reg } = load();
@@ -26,7 +28,14 @@ const indicators = e.type === "indicator" ? [] : coList(["indicator"]);
 const assets = coList(["host", "ip", "account", "person", "mailbox", "domain"]);
 const rules = [...new Set(records.map(({ r }) => r.data.rule).filter(Boolean))].sort();
 const LIMIT = 200;
-const hidden = new Set(["id", "src", "refs", "note"]);
+const isAsset = ASSET_TYPES.includes(e.type);
+const CMDB_KEYS = ["owner", "service", "criticality", "classification", "environment", "lifecycle", "zone", "tags", "exposure", "software", "logs", "class", "sub"];
+const hidden = new Set(["id", "src", "refs", "note", ...(isAsset ? CMDB_KEYS : [])]);
+const cm = isAsset ? cmdb() : null;
+const crow = cm?.rows.find(r => r.id === e.id);
+const parts = cm && crow ? cm.partsOf(e.id) : null;
+const findings = cm ? (cm.openFindings.get(e.id) ?? []) : [];
+
 const fields = Object.entries(e.data ?? {}).filter(([k, v]) => !hidden.has(k) && v !== null && v !== "" && (typeof v !== "object" || (Array.isArray(v) && v.length > 0 && v.every((x: any) => typeof x !== "object"))));
 const val = (v: any) => Array.isArray(v) ? v : [v];
 const app = appLink(e);
@@ -43,6 +52,26 @@ for (const n of nb) { const k = (n.dir === "out" ? "" : "← ") + n.rel + " · "
   </nav>
   <section id="overview" class="tab">
     <h2>Overview</h2>
+    {isAsset && crow && <div class="cmdb">
+      <h3>CMDB <span class={`band b-${crow.band}`} title="risk score">{crow.risk}</span> <a class="mut" href={`${root}cmdb/risk.html`}>risk {crow.band}</a></h3>
+      <table class="kv">
+        <tr><th>Owner</th><td><L id={e.data.owner} root={root} /></td></tr><tr><th>Business service</th><td><L id={e.data.service} root={root} /></td></tr>
+        <tr><th>Criticality · classification</th><td>{e.data.criticality} · {e.data.classification}</td></tr>
+        <tr><th>Environment · lifecycle</th><td>{e.data.environment} · {e.data.lifecycle}</td></tr>
+        <tr><th>Zone · exposure</th><td><L id={e.data.zone} root={root} /> · {crow.exposure}</td></tr>
+        {e.type === "host" && <><tr><th>EDR</th><td class={`s-${e.data.edr?.status}`}>{e.data.edr?.status}{e.data.edr?.reason ? ` — ${e.data.edr.reason}` : ""}{e.data.edr?.agent ? <> · <L id={e.data.edr.agent} root={root} /></> : ""}</td></tr>
+          <tr><th>Patch</th><td class={`s-${e.data.patch?.status}`}>{e.data.patch?.status} · {e.data.patch?.level}{e.data.patch?.ring ? ` · ${e.data.patch.ring}` : ""}</td></tr>
+          <tr><th>Disk encryption</th><td>{e.data.encryption}</td></tr>
+          {e.data.backup && <tr><th>Backup</th><td class={e.data.backup.covered ? "" : "s-missing"}>{e.data.backup.covered ? `${e.data.backup.policy} · last success ${e.data.backup.lastSuccess}` : `not covered — ${e.data.backup.reason}`}</td></tr>}
+          <tr><th>Last seen</th><td>{e.data.lastSeen}</td></tr>
+          <tr><th>Log sources</th><td>{(e.data.logs ?? []).length ? e.data.logs.map((l: string) => <span class="chip"><L id={l} root={root} />{crow.observed[l] ? ` · ${crow.observed[l]} rows` : ""}</span>) : "none onboarded"}</td></tr>
+          <tr><th>Installed software</th><td>{(e.data.software ?? []).map((sw: string) => <span class="chip"><L id={sw} root={root} /></span>)}</td></tr></>}
+        <tr><th>Tags</th><td>{(e.data.tags ?? []).map((t: string) => <span class="chip">{t}</span>)}</td></tr>
+        {parts && <tr><th>Risk factors</th><td><code>C {parts.C} · E {parts.E} · V {parts.V.toFixed(2)} · A {parts.A.toFixed(2)} · G {parts.G.toFixed(2)}</code></td></tr>}
+        {e.data.stated && <tr><th>Stated in content</th><td>{e.data.stated}</td></tr>}
+      </table>
+      {findings.length > 0 && <><h3>Open vulnerabilities ({findings.length})</h3><ul>{findings.map((f: any) => <li><span class={`c-${f.severity}`}>{f.severity}</span> {f.vulnerability ? <L id={f.vulnerability} root={root} /> : f.check} · due {f.dueBy}{f.status === "exception" ? ` · exception ${f.exception}` : ""}</li>)}</ul></>}
+    </div>}
     <table class="kv">{fields.map(([k, v]) => <tr><th>{k}</th><td>{val(v).map((x: any, i: number) => <>{i ? ", " : ""}{typeof x === "string" && reg.entities.has(x) ? <a href={href(reg.entities.get(x)!)}>{reg.entities.get(x)!.label}</a> : String(x)}</>)}</td></tr>)}</table>
     {e.data?.leases?.length > 0 && <><h3>Earlier addresses</h3><ul>{e.data.leases.map((l: any) => <li><code>{l.ip}</code> — seen in {l.seenIn.map((r: string, i: number) => <>{i ? ", " : ""}{reg.entities.has(r) ? <a href={href(reg.entities.get(r)!)}>{reg.entities.get(r)!.label.split(" · ")[0]}</a> : r}</>)}</li>)}</ul></>}
   </section>
@@ -87,6 +116,9 @@ for (const n of nb) { const k = (n.dir === "out" ? "" : "← ") + n.rel + " · "
     details{border:1px solid var(--line);border-radius:8px;margin:8px 0;background:var(--panel)}summary{padding:8px 12px;cursor:pointer}details ul{margin:0;padding:0 12px 10px 30px}li{overflow-wrap:anywhere}
     .eg{width:100%;max-width:760px;height:auto;background:var(--panel);border-radius:10px;border:1px solid var(--line)}.eg-l{font-size:11px;fill:var(--text)}.eg-c{font-size:13px;font-weight:700;fill:var(--text)}.eg-rel{font-size:9px;fill:var(--sub)}
     .tl{padding-left:20px}.tl time{font:13px "JetBrains Mono",monospace;color:var(--sub);margin-right:8px}
+    .cmdb{border:1px solid var(--line);border-radius:10px;padding:4px 12px 10px;margin:0 0 14px;background:var(--panel)}.chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:0 8px;margin:1px 2px;font-size:12.5px}
+    .band{display:inline-block;min-width:34px;text-align:center;border-radius:6px;padding:1px 6px;font-weight:700;color:#111}.b-critical{background:#f87171}.b-high{background:#fb923c}.b-medium{background:#fde047}.b-low{background:#86efac}
+    .c-critical,.s-missing,.s-critical-behind{color:#f87171;font-weight:600}.c-high{color:#fb923c}.c-medium,.s-degraded,.s-behind{color:#fbbf24}.s-healthy,.s-current{color:#4ade80}
     .notes{width:100%;font:inherit;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--text)}
   </style>
 </Base>

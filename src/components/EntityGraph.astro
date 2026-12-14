@@ -5,7 +5,7 @@ interface Props { center: Entity; items: { rel: string; dir: "in" | "out"; e: En
 const { center, items, root } = Astro.props;
 const shown = items.slice(0, 28);
 const W = 760, H = 460, cx = W / 2, cy = H / 2, R = 175;
-const COLORS: Record<string, string> = { person: "#f472b6", account: "#fb7185", host: "#4ade80", ip: "#60a5fa", subnet: "#38bdf8", site: "#22d3ee", department: "#a78bfa", indicator: "#f97316", case: "#facc15", alert: "#fbbf24", scenario: "#eab308", service: "#2dd4bf", process: "#5eead4", change: "#c084fc", "hr-event": "#e879f9", policy: "#94a3b8", control: "#cbd5e1", risk: "#f87171", mailbox: "#fda4af", group: "#fca5a5", domain: "#67e8f9" };
+const COLORS: Record<string, string> = { person: "#f472b6", account: "#fb7185", host: "#4ade80", ip: "#60a5fa", subnet: "#38bdf8", site: "#22d3ee", department: "#a78bfa", indicator: "#f97316", case: "#facc15", alert: "#fbbf24", scenario: "#eab308", service: "#2dd4bf", process: "#5eead4", change: "#c084fc", "hr-event": "#e879f9", policy: "#94a3b8", control: "#cbd5e1", risk: "#f87171", mailbox: "#fda4af", group: "#fca5a5", domain: "#67e8f9", application: "#a78bfa", "cloud-resource": "#7dd3fc", "saas-app": "#93c5fd", "identity-object": "#fda4af", "data-store": "#fcd34d", "log-source": "#bef264", software: "#d4d4d8", vulnerability: "#ef4444", "external-asset": "#f0abfc" };
 const pts = shown.map((n, i) => { const a = (2 * Math.PI * i) / Math.max(shown.length, 1) - Math.PI / 2; return { ...n, x: cx + R * Math.cos(a), y: cy + R * 0.78 * Math.sin(a) }; });
 const short = (s: string, n = 22) => (s.length > n ? s.slice(0, n - 1) + "…" : s);
 ---

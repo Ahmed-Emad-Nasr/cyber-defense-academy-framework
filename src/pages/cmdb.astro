@@ -1,0 +1,55 @@
+---
+/** CMDB overview: what Dark Souls owns, how well it is covered, and where the risk sits. */
+import Base from "../layouts/Base.astro";
+import CmdbNav from "../components/CmdbNav.astro";
+import { load, cmdb } from "../data/load.ts";
+import { pct } from "../lib/cmdb/model.ts";
+const { data } = load();
+const m = cmdb();
+const cm = data["assets/cmdb.json"];
+const rows = m.rows;
+const hosts = rows.filter(r => r.type === "host");
+const agentable = hosts.filter(r => r.edr !== "not-supported");
+const patchable = hosts.filter(r => r.patch !== "n/a");
+const servers = hosts.filter(r => ["server", "security"].includes(r.cls));
+const portable = hosts.filter(r => ["laptop", "workstation", "kiosk", "paw", "vdi"].includes(r.sub));
+const clock = cm.policy.clock.slice(0, 10);
+const open = cm.findings.filter((f: any) => f.status === "open");
+const breached = open.filter((f: any) => f.dueBy < clock);
+const byClass = new Map<string, number>(); for (const r of rows) byClass.set(r.cls, (byClass.get(r.cls) ?? 0) + 1);
+const kpi = [
+  ["Assets in the CMDB", rows.length, `${hosts.length} hosts & devices`],
+  ["EDR healthy", pct(agentable.filter(r => r.edr === "healthy").length, agentable.length) + "%", `target ${cm.policy.edrTarget * 100}% · ${agentable.filter(r => r.edr === "missing").length} missing`],
+  ["Patched (current)", pct(patchable.filter(r => r.patch === "current").length, patchable.length) + "%", `target ${cm.policy.patchTarget * 100}% · ${patchable.filter(r => r.patch === "critical-behind").length} critical-behind`],
+  ["Servers backed up", pct(servers.filter(r => r.backup === "covered").length, servers.length) + "%", `${servers.filter(r => r.backup === "not covered").length} not in any job`],
+  ["Disk encryption", pct(portable.filter(r => r.encryption !== "none").length, portable.length) + "%", "workstations, laptops, kiosks"],
+  ["Open vulnerabilities", open.length, `${breached.length} past SLA at company time`],
+  ["Internet-facing", rows.filter(r => r.exposure === "internet").length, "assets reachable from the internet"],
+  ["Risk ≥ 30", rows.filter(r => r.risk >= 30).length, "high or critical band"],
+];
+---
+<Base title="CMDB" root="" wide>
+  <h1>Dark Souls CMDB</h1>
+  <CmdbNav root="" here="cmdb.html" />
+  <p>Every asset class the company runs, with owner, business service, criticality, data classification, environment, lifecycle, zone and tags — built from the same data as the alerts, cases and logs, so a name in a log row opens the asset behind it. Figures are computed at build time from <code>data/</code>; the company clock is <code>{cm.policy.clock}</code>.</p>
+  <div class="kpis">{kpi.map(([l, v, s]) => <div class="kpi"><b>{v}</b>{l}<br /><span>{s}</span></div>)}</div>
+  <h2>Asset classes</h2>
+  <div class="tw"><table class="t"><tr><th>Class</th><th class="n">Assets</th><th>Open the inventory filtered</th></tr>
+    {[...byClass].sort((a, b) => b[1] - a[1]).map(([c, n]) => <tr><td>{c}</td><td class="n">{n}</td><td><a href={`cmdb/inventory.html#cls=${c}`}>{c} assets →</a></td></tr>)}
+  </table></div>
+  <h2>Highest risk</h2>
+  <p class="mut">Score = criticality × (exposure, open vulnerabilities, true-positive alerts and cases, control gaps). <a href="cmdb/risk.html">How the score works →</a></p>
+  <div class="tw"><table class="t"><tr><th>Asset</th><th>Class</th><th>Owner</th><th>Service</th><th>Exposure</th><th class="n">Vulns</th><th class="n">TP records</th><th class="n">Risk</th></tr>
+    {rows.slice(0, 15).map(r => <tr><td><a href={r.path}>{r.name}</a></td><td>{r.cls} · {r.sub}</td><td>{r.ownerName}</td><td>{r.serviceName}</td><td>{r.exposure}</td><td class="n">{r.findings || "—"}</td><td class="n">{r.tp || "—"}</td><td class="n"><span class={`band b-${r.band}`}>{r.risk}</span></td></tr>)}
+  </table></div>
+  <h2>What the CMDB holds</h2>
+  <ul>
+    <li><a href="cmdb/inventory.html">Inventory</a> — filters, saved views, CSV/JSON export and validated import.</li>
+    <li><a href="cmdb/coverage.html">Coverage</a> — which asset sends which logs (gaps highlighted), detection coverage by asset and by ATT&amp;CK technique.</li>
+    <li><a href="cmdb/dashboards.html">EDR, patch, backup and encryption</a> coverage by class, site and department.</li>
+    <li><a href="cmdb/vulnerabilities.html">Vulnerabilities</a> — {cm.vulnerabilities.length} real CVEs, {cm.findings.length} findings, SLA, exceptions, scan history.</li>
+    <li><a href="cmdb/dependencies.html">Dependencies</a> — service → application → server → network zone.</li>
+    <li><a href="cmdb/network.html">Network</a> — IP plan, devices, firewall rules with hit counts, NAT, public IPs, exposed services, certificates, DNS and email domains.</li>
+    <li><a href="cmdb/cloud.html">Cloud &amp; SaaS</a>, <a href="cmdb/identity.html">identity</a>, <a href="cmdb/data.html">data stores</a> and <a href="cmdb/tooling.html">security tooling</a>.</li>
+  </ul>
+</Base>

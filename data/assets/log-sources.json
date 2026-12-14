@@ -1,0 +1,400 @@
+{
+ "note": "Every log source of the Dark Souls SOC (Phase 3). `reporter` says which inventory asset produced a row: a column holding the host name, a fixed asset, a value map, or the firewall rule's device.",
+ "sources": [
+  {
+   "id": "ls-winsec",
+   "table": "SecurityEvent",
+   "name": "Windows Security event log",
+   "parser": "WinEventLog XML → CIM Authentication/Change",
+   "transport": "Windows Event Forwarding",
+   "collector": "host-srv-wec-01",
+   "reporter": {
+    "column": "Computer"
+   },
+   "index": "wineventlog",
+   "sourcetype": "WinEventLog:Security",
+   "product": "generic profile",
+   "retentionDays": 365
+  },
+  {
+   "id": "ls-sysmon",
+   "table": "Sysmon",
+   "name": "Sysmon operational log",
+   "parser": "Sysmon XML → CIM Endpoint (process, network, registry, file)",
+   "transport": "Windows Event Forwarding",
+   "collector": "host-srv-wec-01",
+   "reporter": {
+    "column": "Computer"
+   },
+   "index": "sysmon",
+   "sourcetype": "sysmon",
+   "product": "generic profile",
+   "retentionDays": 365
+  },
+  {
+   "id": "ls-av",
+   "table": "AVEvents",
+   "name": "Endpoint antivirus events",
+   "parser": "AV JSON → CIM Malware",
+   "transport": "EDR/AV manager API",
+   "collector": "host-edr-mgr-01",
+   "reporter": {
+    "column": "Computer"
+   },
+   "index": "av",
+   "sourcetype": "av:events",
+   "product": "generic profile",
+   "retentionDays": 180
+  },
+  {
+   "id": "ls-dlp",
+   "table": "DLP",
+   "name": "Endpoint & cloud DLP events",
+   "parser": "DLP JSON → CIM DLP",
+   "transport": "DLP console API",
+   "collector": "host-siem-01",
+   "reporter": {
+    "column": "Host"
+   },
+   "index": "dlp",
+   "sourcetype": "dlp:events",
+   "product": "generic profile",
+   "retentionDays": 180
+  },
+  {
+   "id": "ls-linuxauth",
+   "table": "LinuxAuth",
+   "name": "Linux auth / secure log",
+   "parser": "syslog (sshd, sudo, su) → CIM Authentication",
+   "transport": "rsyslog TLS",
+   "collector": "host-syslog-01",
+   "reporter": {
+    "column": "Computer"
+   },
+   "index": "linux",
+   "sourcetype": "linux_secure",
+   "product": "generic profile",
+   "retentionDays": 365
+  },
+  {
+   "id": "ls-auditd",
+   "table": "Auditd",
+   "name": "Linux auditd (execve)",
+   "parser": "auditd key=value → CIM Endpoint.Processes",
+   "transport": "rsyslog TLS",
+   "collector": "host-syslog-01",
+   "reporter": {
+    "column": "Computer"
+   },
+   "index": "linux",
+   "sourcetype": "linux:audit",
+   "product": "generic profile",
+   "retentionDays": 365
+  },
+  {
+   "id": "ls-web",
+   "table": "WebAccess",
+   "name": "Web server / VPN portal access log",
+   "parser": "combined log format → CIM Web",
+   "transport": "rsyslog TLS",
+   "collector": "host-syslog-01",
+   "reporter": {
+    "column": "Computer"
+   },
+   "index": "web",
+   "sourcetype": "access_combined",
+   "product": "generic profile",
+   "retentionDays": 365
+  },
+  {
+   "id": "ls-proxy",
+   "table": "Proxy",
+   "name": "Web proxy log",
+   "parser": "proxy W3C → CIM Web",
+   "transport": "syslog",
+   "collector": "host-syslog-01",
+   "reporter": {
+    "fixed": "host-prx-hq-01"
+   },
+   "index": "proxy",
+   "sourcetype": "proxy",
+   "product": "generic profile",
+   "retentionDays": 365
+  },
+  {
+   "id": "ls-firewall",
+   "table": "Firewall",
+   "name": "Firewall traffic log",
+   "parser": "firewall key=value → CIM Network_Traffic",
+   "transport": "syslog",
+   "collector": "host-syslog-01",
+   "reporter": {
+    "firewallRule": true
+   },
+   "index": "firewall",
+   "sourcetype": "fw:traffic",
+   "product": "generic profile",
+   "retentionDays": 365
+  },
+  {
+   "id": "ls-dns",
+   "table": "DNS",
+   "name": "DNS server query log",
+   "parser": "DNS debug/analytic → CIM Network_Resolution",
+   "transport": "Windows Event Forwarding",
+   "collector": "host-srv-wec-01",
+   "reporter": {
+    "fixed": "host-dc-01"
+   },
+   "index": "dns",
+   "sourcetype": "dns:query",
+   "product": "generic profile",
+   "retentionDays": 365
+  },
+  {
+   "id": "ls-email",
+   "table": "EmailEvents",
+   "name": "Cloud email security events",
+   "parser": "Defender-style email schema",
+   "transport": "cloud API connector",
+   "collector": "host-siem-01",
+   "reporter": {
+    "fixed": "cld-m365-tenant"
+   },
+   "index": "email",
+   "sourcetype": "ms:defender:email",
+   "product": "generic profile",
+   "retentionDays": 180
+  },
+  {
+   "id": "ls-o365",
+   "table": "OfficeActivity",
+   "name": "Microsoft 365 unified audit log",
+   "parser": "management activity JSON",
+   "transport": "cloud API connector",
+   "collector": "host-siem-01",
+   "reporter": {
+    "fixed": "cld-m365-tenant"
+   },
+   "index": "o365",
+   "sourcetype": "o365:management:activity",
+   "product": "generic profile",
+   "retentionDays": 180
+  },
+  {
+   "id": "ls-signin",
+   "table": "SigninLogs",
+   "name": "Entra ID sign-in logs",
+   "parser": "sign-in schema",
+   "transport": "cloud API connector",
+   "collector": "host-siem-01",
+   "reporter": {
+    "fixed": "cld-entra-tenant"
+   },
+   "index": "azure",
+   "sourcetype": "azure:aad:signin",
+   "product": "generic profile",
+   "retentionDays": 180
+  },
+  {
+   "id": "ls-entra-audit",
+   "table": "AuditLogs",
+   "name": "Entra ID audit logs",
+   "parser": "directory audit schema",
+   "transport": "cloud API connector",
+   "collector": "host-siem-01",
+   "reporter": {
+    "fixed": "cld-entra-tenant"
+   },
+   "index": "azure",
+   "sourcetype": "azure:aad:audit",
+   "product": "generic profile",
+   "retentionDays": 180
+  },
+  {
+   "id": "ls-cloudtrail",
+   "table": "CloudTrail",
+   "name": "AWS CloudTrail",
+   "parser": "CloudTrail JSON → CIM Change/Authentication",
+   "transport": "S3 + queue connector",
+   "collector": "host-siem-01",
+   "reporter": {
+    "fixed": "cld-aws-111122223333"
+   },
+   "index": "aws",
+   "sourcetype": "aws:cloudtrail",
+   "product": "generic profile",
+   "retentionDays": 365
+  },
+  {
+   "id": "ls-k8s",
+   "table": "KubeAudit",
+   "name": "Kubernetes API audit",
+   "parser": "k8s audit JSON",
+   "transport": "cloud logging connector",
+   "collector": "host-siem-01",
+   "reporter": {
+    "fixed": "cld-k8s-cluster-a"
+   },
+   "index": "k8s",
+   "sourcetype": "k8s:audit",
+   "product": "generic profile",
+   "retentionDays": 180
+  },
+  {
+   "id": "ls-saas",
+   "table": "SaaSAudit",
+   "name": "SaaS audit (CASB)",
+   "parser": "CASB JSON",
+   "transport": "CASB API",
+   "collector": "host-siem-01",
+   "reporter": {
+    "map": "App",
+    "values": {
+     "CRM": "saas-crm",
+     "QuickNotes AI": "saas-quicknotes-ai",
+     "E-signature": "saas-esign"
+    }
+   },
+   "index": "saas",
+   "sourcetype": "saas:audit",
+   "product": "generic profile",
+   "retentionDays": 180
+  },
+  {
+   "id": "ls-erp",
+   "table": "AppAudit",
+   "name": "ERP application audit trail",
+   "parser": "ERP audit CSV",
+   "transport": "scheduled export",
+   "collector": "host-siem-01",
+   "reporter": {
+    "map": "App",
+    "values": {
+     "ERP": "app-erp"
+    }
+   },
+   "index": "erp",
+   "sourcetype": "erp:audit",
+   "product": "generic profile",
+   "retentionDays": 365
+  },
+  {
+   "id": "ls-db",
+   "table": "DbAudit",
+   "name": "Database audit",
+   "parser": "SQL audit → CIM Databases",
+   "transport": "agent",
+   "collector": "host-siem-01",
+   "reporter": {
+    "column": "Server"
+   },
+   "index": "db",
+   "sourcetype": "db:audit",
+   "product": "generic profile",
+   "retentionDays": 365
+  },
+  {
+   "id": "ls-mdm",
+   "table": "MDM",
+   "name": "MDM device events",
+   "parser": "MDM JSON",
+   "transport": "MDM API",
+   "collector": "host-siem-01",
+   "reporter": {
+    "fixed": "saas-mdm"
+   },
+   "index": "mdm",
+   "sourcetype": "mdm:events",
+   "product": "generic profile",
+   "retentionDays": 180
+  },
+  {
+   "id": "ls-cicd",
+   "table": "CICD",
+   "name": "Code hosting & CI audit",
+   "parser": "audit JSON",
+   "transport": "webhook",
+   "collector": "host-siem-01",
+   "reporter": {
+    "fixed": "saas-code-hosting"
+   },
+   "index": "cicd",
+   "sourcetype": "cicd:audit",
+   "product": "generic profile",
+   "retentionDays": 365
+  },
+  {
+   "id": "ls-api",
+   "table": "ApiGateway",
+   "name": "API gateway access log",
+   "parser": "JSON access log → CIM Web",
+   "transport": "syslog",
+   "collector": "host-syslog-01",
+   "reporter": {
+    "fixed": "host-api-gw-01"
+   },
+   "index": "api",
+   "sourcetype": "api:gateway",
+   "product": "generic profile",
+   "retentionDays": 365
+  },
+  {
+   "id": "ls-badge",
+   "table": "Badge",
+   "name": "Badge access events",
+   "parser": "controller CSV",
+   "transport": "syslog",
+   "collector": "host-syslog-01",
+   "reporter": {
+    "fixed": "host-badge-ctl-01"
+   },
+   "index": "badge",
+   "sourcetype": "badge:events",
+   "product": "generic profile",
+   "retentionDays": 365
+  },
+  {
+   "id": "ls-syslog-net",
+   "table": null,
+   "name": "Network device syslog (switch, router, WLC, LB, printer)",
+   "parser": "vendor syslog → CIM Change/Network",
+   "transport": "syslog",
+   "collector": "host-syslog-01",
+   "reporter": null,
+   "note": "collected but not modelled as a simulator table yet (Phase 7 tools)",
+   "index": null,
+   "sourcetype": null,
+   "product": "generic profile",
+   "retentionDays": 365
+  },
+  {
+   "id": "ls-ndr",
+   "table": null,
+   "name": "NDR / IDS alerts and flow metadata",
+   "parser": "EVE JSON → CIM IDS/Network_Traffic",
+   "transport": "sensor API",
+   "collector": "host-siem-01",
+   "reporter": null,
+   "note": "sensors deployed; table added with the NDR tool in Phase 7",
+   "index": null,
+   "sourcetype": null,
+   "product": "generic profile",
+   "retentionDays": 180
+  },
+  {
+   "id": "ls-edr",
+   "table": null,
+   "name": "EDR telemetry & detections",
+   "parser": "EDR API",
+   "transport": "EDR manager API",
+   "collector": "host-edr-mgr-01",
+   "reporter": null,
+   "note": "lives in the EDR console; only AV verdicts are forwarded to the SIEM (gap by design, see coverage)",
+   "index": null,
+   "sourcetype": null,
+   "product": "generic profile",
+   "retentionDays": 180
+  }
+ ]
+}

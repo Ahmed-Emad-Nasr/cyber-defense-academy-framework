@@ -1,0 +1,24 @@
+---
+/** Identity inventory: OUs, GPOs, privileged roles, PAM vault, conditional access, MFA methods, privileged & service accounts. */
+import Base from "../../layouts/Base.astro";
+import CmdbNav from "../../components/CmdbNav.astro";
+import { load } from "../../data/load.ts";
+const { data, reg } = load();
+const cm = data["assets/cmdb.json"], ppl = data["company/people.json"];
+const lbl = (id: string | null) => (id && reg.entities.get(id)?.label) || id || "—";
+const kinds = [...new Set<string>(cm.identity.map((x: any) => x.kind))];
+const priv = ppl.accounts.filter((a: any) => a.kind !== "user" || a.privileged).sort((a: any, b: any) => a.kind.localeCompare(b.kind) || a.sam.localeCompare(b.sam));
+const mfa = new Map<string, number>(); for (const p of ppl.people) mfa.set(p.mfa, (mfa.get(p.mfa) ?? 0) + 1);
+---
+<Base title="Identity" root="../" wide>
+  <h1>Identity</h1>
+  <CmdbNav root="../" here="cmdb/identity.html" />
+  <div class="kpis"><div class="kpi"><b>{ppl.people.length}</b>people</div><div class="kpi"><b>{ppl.accounts.length}</b>accounts</div><div class="kpi"><b>{priv.length}</b>admin, service &amp; break-glass accounts</div><div class="kpi"><b>{ppl.groups.length}</b>groups</div><div class="kpi"><b>{ppl.mailboxes.length}</b>mailboxes</div></div>
+  <h2>MFA methods in use (people)</h2>
+  <p>{[...mfa].map(([k, n]) => <span class="chip">{k}: {n}</span>)}</p>
+  {kinds.map(k => <><h2>{k}s</h2><div class="tw"><table class="t"><tr><th>Name</th><th>Purpose</th><th>Owner</th><th>Criticality</th></tr>{cm.identity.filter((x: any) => x.kind === k).map((x: any) => <tr><td><a href={`../entity/identity/${x.id}.html`}>{x.name}</a></td><td>{x.purpose ?? (x.link ? `maps to ${lbl(x.link)}` : "")}</td><td>{lbl(x.owner)}</td><td class={`c-${x.criticality}`}>{x.criticality}</td></tr>)}</table></div></>)}
+  <h2>Privileged, service and break-glass accounts ({priv.length})</h2>
+  <div class="tw"><table class="t"><tr><th>Account</th><th>Kind</th><th>Owner / person</th><th>MFA</th><th>Groups</th><th>Source</th></tr>
+    {priv.map((a: any) => <tr><td><a href={`../entity/account/${a.id}.html`}>{a.sam}</a></td><td>{a.kind}</td><td>{lbl(a.person ?? a.owner)}</td><td class={a.mfa === "none" ? "bad" : ""}>{a.mfa}</td><td>{a.groups.map((g: string) => <span class="chip">{lbl(g)}</span>)}</td><td>{a.src}{a.note ? ` · ${a.note}` : ""}</td></tr>)}
+  </table></div>
+</Base>

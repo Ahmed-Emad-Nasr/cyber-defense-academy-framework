@@ -1,0 +1,45 @@
+---
+/** Network inventory: IP plan with utilisation, devices, firewall rule base (hits from the logs), NAT, public IPs,
+    exposed services, certificates, DNS zones and email domains. */
+import Base from "../../layouts/Base.astro";
+import CmdbNav from "../../components/CmdbNav.astro";
+import { load } from "../../data/load.ts";
+const { data, reg } = load();
+const cm = data["assets/cmdb.json"], inv = data["assets/inventory.json"];
+const lbl = (id: string | null) => (id && reg.entities.get(id)?.label) || id || "—";
+const clock = cm.policy.clock.slice(0, 10);
+const days = (a: string, b: string) => Math.round((Date.parse(a) - Date.parse(b)) / 864e5);
+const size = (cidr: string) => 2 ** (32 - Number(cidr.split("/")[1]));
+const subnets = inv.network.subnets.map((s: any) => ({ s, ips: inv.ips.filter((i: any) => i.subnet === s.id), hosts: inv.ips.filter((i: any) => i.subnet === s.id && i.host).length })).filter((x: any) => x.ips.length);
+const devices = inv.hosts.filter((h: any) => ["network", "security"].includes(h.class) || h.sub === "ndr-sensor").sort((a: any, b: any) => a.sub.localeCompare(b.sub) || a.name.localeCompare(b.name));
+const ext = (k: string) => cm.external.filter((x: any) => x.kind === k);
+---
+<Base title="Network" root="../" wide>
+  <h1>Network</h1>
+  <CmdbNav root="../" here="cmdb/network.html" />
+  <h2>IP plan</h2>
+  <p class="mut">Sites own a /16; each department has a VLAN per site. Addresses come from the content (cases, scenarios, logs) and the IPAM records which host holds each one; an address seen in logs with no registered host is shown as a gap to investigate.</p>
+  <div class="tw"><table class="t"><tr><th>Subnet</th><th>Name</th><th>Site</th><th>Kind</th><th class="n">Addresses known</th><th class="n">With a host</th><th class="n">Size</th></tr>
+    {subnets.map(({ s, ips, hosts }: any) => <tr><td><a href={`../entity/subnet/${s.id}.html`}><code>{s.cidr}</code></a></td><td>{s.name}</td><td>{lbl(s.site)}</td><td>{s.kind}{s.vlan ? ` · VLAN ${s.vlan}` : ""}</td><td class="n">{ips.length}</td><td class="n">{hosts}{ips.length - hosts ? <span class="warn"> (+{ips.length - hosts} unregistered)</span> : ""}</td><td class="n">{size(s.cidr).toLocaleString("en")}</td></tr>)}
+  </table></div>
+  <h2>Network &amp; security devices ({devices.length})</h2>
+  <div class="tw"><table class="t"><tr><th>Device</th><th>Role</th><th>Address</th><th>Zone</th><th>Owner</th><th>Patch</th><th>Exposure</th></tr>
+    {devices.map((h: any) => <tr><td><a href={`../entity/host/${h.id}.html`}>{h.name}</a>{h.aliases && <span class="mut"> aka {h.aliases.join(", ")}</span>}</td><td>{h.role}</td><td><code>{h.ip ?? "—"}</code></td><td>{lbl(h.zone)}</td><td>{lbl(h.owner)}</td><td class={`s-${h.patch.status}`}>{h.patch.status}</td><td>{h.exposure}</td></tr>)}
+  </table></div>
+  <h2>Firewall rule base ({cm.firewallRules.length} rules seen in the logs)</h2>
+  <p class="mut">Hit counts and first/last hit are counted from the firewall rows of every scenario; zones are the subnets the traffic came from and went to. Rules flagged REVIEW are broad or temporary.</p>
+  <div class="tw"><table class="t"><tr><th>Rule</th><th>Device</th><th>From</th><th>To</th><th>Services</th><th>Action</th><th class="n">Hits</th><th>Last hit</th><th>Last review</th><th>Owner</th></tr>
+    {cm.firewallRules.map((r: any) => <tr><td><code>{r.name}</code>{/REVIEW/.test(r.justification) && <span class="chip warn">review</span>}</td><td>{lbl(r.device)}</td><td>{r.from.map((z: string) => <span class="chip">{z === "internet" ? "internet" : lbl(z).split(" · ")[0]}</span>)}</td><td>{r.to.map((z: string) => <span class="chip">{z === "internet" ? "internet" : lbl(z).split(" · ")[0]}</span>)}</td><td>{r.services.join(", ")}{r.servicesMore ? ` +${r.servicesMore}` : ""}</td><td>{r.action}</td><td class="n">{r.hits.toLocaleString("en")}</td><td>{r.lastHit.slice(0, 10)}</td><td class={days(clock, r.lastReview) > 180 ? "warn" : ""}>{r.lastReview}</td><td>{lbl(r.owner)}</td></tr>)}
+  </table></div>
+  <h2>NAT</h2>
+  <div class="tw"><table class="t"><tr><th>Rule</th><th>Direction</th><th>Public</th><th>Internal</th><th>Device</th></tr>{cm.nat.map((n: any) => <tr><td>{n.id}</td><td>{n.direction}</td><td><code>{n.public}</code></td><td><code>{n.internal}</code></td><td>{lbl(n.device)}</td></tr>)}</table></div>
+  <h2>Public IPs &amp; exposed services</h2>
+  <div class="tw"><table class="t"><tr><th>Asset</th><th>Kind</th><th>Use / address</th><th>Device</th><th>Source</th></tr>{[...ext("public IP"), ...ext("exposed service")].map((x: any) => <tr><td><a href={`../entity/external/${x.id}.html`}>{x.name}</a></td><td>{x.kind}</td><td>{x.use ?? x.ip}</td><td>{lbl(x.device)}</td><td>{x.stated ? <span title={x.stated}>stated in content</span> : "CMDB"}</td></tr>)}</table></div>
+  <h2>Certificates</h2>
+  <div class="tw"><table class="t"><tr><th>Certificate</th><th>Expires</th><th>Key</th><th>Used on</th><th>Note</th></tr>{ext("certificate").map((x: any) => { const d = days(x.notAfter, clock); return <tr><td><a href={`../entity/external/${x.id}.html`}>{x.name}</a></td><td class={d < 0 ? "bad" : d <= 30 ? "warn" : ""}>{x.notAfter} ({d < 0 ? `expired ${-d} d ago` : `${d} d`})</td><td class={/1024/.test(x.keyAlg) ? "bad" : ""}>{x.keyAlg}</td><td>{x.usedOn.map((h: string) => <span class="chip">{lbl(h)}</span>)}</td><td>{x.note ?? ""}</td></tr>; })}</table></div>
+  <h2>DNS zones &amp; email domains</h2>
+  <div class="tw"><table class="t"><tr><th>Name</th><th>Kind</th><th>Details</th></tr>
+    {ext("DNS zone").map((x: any) => <tr><td>{x.name}</td><td>DNS zone</td><td>{x.note}</td></tr>)}
+    {ext("email domain").map((x: any) => <tr><td>{x.name}</td><td>email domain</td><td><code>SPF</code> {x.spf}<br /><code>DKIM</code> {x.dkim}<br /><code>DMARC</code> <span class={/p=none/.test(x.dmarc) ? "warn" : "ok"}>{x.dmarc}</span>{x.note && <div class="mut">{x.note}</div>}</td></tr>)}
+  </table></div>
+</Base>

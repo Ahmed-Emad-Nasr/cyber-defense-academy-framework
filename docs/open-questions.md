@@ -51,3 +51,13 @@ Revoked or deprecated IDs still used in the content (replacement = MITRE `revoke
 - **CVE-2027-1180** in S14 is fictional on purpose (the company clock is 2027). It is labelled fictional in the scenario.
 - **Role-named hosts** (`MAIL-GW`, `EDGE-FW`, …) are modelled as appliances in the DMZ or management networks. Confirm this matches the story.
 - **Ratchet items:** see `data/quality/known-violations.json` and the Phase 2 report.
+
+## Added in Phase 3
+- **Fictional CVE IDs (the prompt asks for real ones only):**
+  - **S14 · CVE-2027-1180 (EdgeGate VPN).** The request in the alert (`/dana-na/../dana/html5acc/guacamole/…/data/runtime/mtmp/system`) is the published exploit path of **CVE-2019-11510** (Pulse Connect Secure arbitrary file read, which leaked cached credentials). Proposed fix: use CVE-2019-11510 and change the scenario notes from "advisory published 25 April" to "a 2019 flaw that was never patched". This needs the owner's OK because it changes the story; until then it stays in the ratchet.
+  - **CVE-2027-1001** (case), **CVE-2026-1001** (Practice m3, VUL-077) and **CVE-2026-31122** (Practice m9, VPN auth bypass) are drills about "a new KEV entry". Proposed fix: replace them with real KEV entries of the same type (VPN authentication bypass → CVE-2024-3400 or CVE-2023-46805; generic → CVE-2023-4966).
+- **CVE-2024-6387 KEV status:** one secondary source reports a CISA KEV addition on 2026-02-25, and cisa.gov could not be reached from here. It is recorded as *not KEV*, with a note, until confirmed.
+- **CVSS values** in `assets/cmdb.json` are as published by NVD (v3.x base). Re-check before quoting a number in class.
+- **Proxy vs DHCP at 10.10.1.20:** the simulator documentation says the proxy is at 10.10.1.20, while one case (rogue DHCP) calls 10.10.1.20 the real DHCP server. The CMDB follows the simulator; the case could say "DHCP relay on the proxy appliance" or use another address.
+- **Two user VPN pools** (10.99/16 in cases, 10.250/16 in the simulator): kept both. Confirm whether one should be retired in the story.
+- **Assigned values** (`src: "assigned"` or `cmdb`) such as patch levels, EDR state and software were chosen deterministically where the content says nothing. Change them in `scripts/migrate/cmdb-build.ts` (rules) or by import, never by hand in the JSON.

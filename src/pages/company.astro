@@ -1,11 +1,11 @@
 ---
 /** Company profile: organisation, sites, departments, services and their dependencies, SOC shifts, calendar. */
 import Base from "../layouts/Base.astro";
-import { load } from "../data/load.ts";
+import { load, TYPE_INFO } from "../data/load.ts";
 const { data, reg } = load();
 const org = data["company/organisation.json"], biz = data["company/business.json"], gov = data["company/governance.json"], clock = data["company/clock.json"];
 const name = (id: string | null) => (id && reg.entities.get(id)?.label) || id || "—";
-const link = (id: string | null) => { const e = id && reg.entities.get(id); return e ? `entity/${e.type === "hr-event" ? "hr-event" : e.type}/${e.id}.html` : null; };
+const link = (id: string | null) => { const e = id && reg.entities.get(id); return e ? `entity/${TYPE_INFO[e.type].path}/${e.id}.html` : null; };
 const cfg = data["company/company.config.json"];
 ---
 <Base title="Company profile" root="">

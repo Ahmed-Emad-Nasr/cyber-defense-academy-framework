@@ -11,12 +11,13 @@ An offline-first cybersecurity training platform covering SOC operations, incide
 ## Features
 
 - **Practice:** 12 modules with 12,517 learning items (lessons, labs, quizzes, glossary, investigation cases, written and interview questions), 9,282 of them auto-graded with explanations. Includes timed exams, a mistakes queue, and full-text search.
-- **CaseDesk (SOC investigation trainer):** 384 training alerts across L1–L3 queues, case management and handover notes, and a SOC Simulator with 24 scenarios. Includes mock SIEM, EDR, TIP, and SOAR consoles, STIX 2.1 export, a Linux-style analyst terminal, and a simulated Windows workstation.
+- **CaseDesk (SOC investigation trainer):** 384 training alerts across L1–L3 queues, case management and handover notes, and a SOC Simulator with 45 scenarios (296 alerts). Includes mock SIEM, EDR, TIP, and SOAR consoles, STIX 2.1 export, a Linux-style analyst terminal, and a simulated Windows workstation.
 - **Local query engine:** a teaching subset of Splunk SPL and Microsoft KQL that runs in the browser, with unsupported syntax reported as errors rather than ignored.
 - **SOC Workbench:** five multi-alert incident scenarios, a 200-alert alert-fatigue queue, Sigma, YARA, and Suricata rule testing against labelled events, IOC extraction, static malware triage, and tabletop exercises.
 - **GRC Lab:** 29 interactive simulations and 12 case files covering risk assessment, ALE/ROSI, Statement of Applicability, audit sampling, vendor risk, BIA, PCI DSS scoping, and DPIA.
 - **Specialist tracks:** 16 domains, including cloud, IAM, AppSec, CTI, DFIR, OT/IoT, Active Directory, and AI security.
 - **Training files:** 72 PCAP captures and 50 log files (Fresher to Senior) with step-by-step guides; the network pack also ships SHA-256 checksums. All data is synthetic and contains no malware.
+- **Dark Souls company model & CMDB:** a fictional company (`corp.example`) with sites, departments, people, accounts, services, policies, risks and changes, and a CMDB of every asset class (endpoints, servers, network, cloud, SaaS, identity, data, external assets, software and real CVEs) with owners, criticality, risk scores, log-source and detection coverage, and CSV/JSON import/export. Every alert, case and log row links to the entities behind it.
 - **Offline Study Coach:** rule-based hints and a transparent 100-point rubric for written answers. It is not an AI model and sends no data anywhere.
 
 | CaseDesk | SOC Workbench | GRC Lab |
@@ -85,6 +86,8 @@ The full documentation in Arabic follows below.
 | [`grc_lab.html`](./grc_lab.html) | مختبر تفاعلي لحوكمة وأمن ومخاطر وامتثال (GRC). |
 | [`study.html`](./study.html) | Study Center: مراجعة متباعدة، بطاقات، تدريب كتابي، ملاحظات وروابط محفوظة، ونسخ احتياطي. |
 | [`foundations.html`](./foundations.html) | ثمانية دروس تأسيسية وجدول دراسة تقديري للمبتدئين. |
+| [`company.html`](./company.html) · [`entities.html`](./entities.html) | الشركة الوهمية Dark Souls وكل كياناتها (أشخاص، حسابات، أجهزة، شبكات، خدمات…) مع صفحة لكل كيان وبحث شامل. |
+| [`cmdb.html`](./cmdb.html) | الـ CMDB: الجرد، تغطية اللوجز والـ detections، لوحات EDR/patch/backup، المخاطر، الثغرات، الاعتماديات، الشبكة، السحابة، الهوية، البيانات وأدوات الأمن. |
 | [`labs.html`](./labs.html) | دليل وتنزيل ملفات التدريب مع تصفية بحسب المستوى والنوع والبحث. |
 | `module1.html` إلى `module12.html` | صفحات توافق قديمة تعيد التوجيه إلى الموديول المقابل في Practice. |
 | [`404.html`](./404.html) | صفحة "غير موجودة" تظهر على GitHub Pages عند فتح رابط خاطئ، مع روابط للرجوع. |
@@ -217,6 +220,7 @@ The full documentation in Arabic follows below.
 - بيانات Practice في `data/practice/m1.json` إلى `m12.json`، مع metadata والفهرسة في `legacy/index.html` و`legacy/assets/app.js`.
 - الحالات في `data/cases/*.json` (ملف لكل مصدر قديم، والترتيب في `data/cases/_order.json`). الـ Simulator في `data/sim/`، والـ TI في `data/ti/`، والأصول في `data/assets/`.
 - محرك الاستعلام ومحلل الهيدرز والتقييم وطبقة التخزين في `src/lib/` (TypeScript) ومغطيين باختبارات.
+- نموذج الشركة والـ CMDB (`data/company/`، `data/assets/inventory.json`، `data/assets/cmdb.json`، `data/assets/log-sources.json`) بيتولدوا من المحتوى بـ `npm run migrate:company` (نفس النتيجة كل مرة). بعد ما تضيف حالة أو سيناريو فيه أسماء جديدة، شغّله ثم `npm run check:data`: لازم كل سطر لوج يوصل لأصل في الـ CMDB.
 - بيانات Workbench في `legacy/assets/wb_data.js` و`assets/wb_add*.js`، ومحرك الواجهة في `assets/wb.js`.
 - بيانات GRC في `legacy/assets/grc_lab_data.js` و`legacy/assets/grc_lab_data2.js`، ومحركها في `legacy/assets/grc_lab.js`.
 - Study Center يعيد استخدام بيانات Practice؛ لا تنسخ الأسئلة إليه.

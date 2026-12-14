@@ -98,7 +98,7 @@ export async function bundleClient(outRoot = PUB) {
     external: ["js-yaml"], jsx: "automatic", jsxImportSource: "preact", logLevel: "warning",
   };
   await esbuild.build({ ...common, entryPoints: [path.join(ROOT, "src/client/legacy-lib.entry.ts")], outfile: path.join(outRoot, "assets/lib/cda-lib.js"), banner: { js: COPYRIGHT } });
-  for (const [entry, out] of [["route-index.entry.tsx", "route-index.js"], ["entity-search.entry.tsx", "entity-search.js"], ["entity-page.entry.ts", "entity.js"], ["entity-panel.entry.ts", "entity-panel.js"]]) {
+  for (const [entry, out] of [["route-index.entry.tsx", "route-index.js"], ["entity-search.entry.tsx", "entity-search.js"], ["entity-page.entry.ts", "entity.js"], ["entity-panel.entry.ts", "entity-panel.js"], ["cmdb-table.entry.tsx", "cmdb-table.js"]]) {
     await esbuild.build({ ...common, entryPoints: [path.join(ROOT, "src/client", entry)], outfile: path.join(outRoot, "assets/islands", out), banner: { js: COPYRIGHT } });
   }
 }
@@ -110,6 +110,7 @@ export function writeServiceWorker(dir: string) {
   const list = (rel: string, re: RegExp) => fs.existsSync(path.join(dir, rel)) ? fs.readdirSync(path.join(dir, rel), { recursive: true, encoding: "utf8" }).filter(f => re.test(f)).map(f => `${rel}/${f.split(path.sep).join("/")}`) : [];
   const core = [
     ...fs.readdirSync(dir).filter(f => f.endsWith(".html") && f !== "404.html" && !fs.readFileSync(path.join(dir, f), "utf8").slice(0, 1200).includes('<meta name="cda-route" content="redirect">')).sort((a, b) => (a === "index.html" ? -1 : b === "index.html" ? 1 : a.localeCompare(b, "en", { numeric: true }))),
+    ...list("cmdb", /\.html$/).sort(), // CMDB pages work offline after the first visit
     "manifest.webmanifest", "imgs/app-icon.svg",
     ...list("assets", /\.(js|css|woff2)$/).sort(),
     ...list("data", /^m\d+\.js$|^advanced\.js$/).sort((a, b) => a.localeCompare(b, "en", { numeric: true })),

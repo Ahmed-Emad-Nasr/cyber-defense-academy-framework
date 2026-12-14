@@ -123,6 +123,35 @@ export const Governance = z.looseObject({
 });
 export const Indicators = z.looseObject({ indicators: z.array(z.looseObject({ id: id("ioc-"), type: z.enum(["ip", "domain", "url", "email", "sha256", "sha1", "md5"]), value: nonEmpty, verdict: z.enum(["malicious", "suspicious", "clean", "unknown"]), sources: z.array(z.string()), synthetic: z.literal(true) })) });
 
+/* ---------------- CMDB (Phase 3) ---------------- */
+const CRIT = z.enum(["critical", "high", "medium", "low"]);
+const CLASSIF = z.enum(["Public", "Internal", "Confidential", "Restricted"]);
+const ENV = z.enum(["production", "test", "lab", "corporate"]);
+const LIFE = z.enum(["planned", "in-service", "maintenance", "retiring", "retired"]);
+/** the attributes every CMDB asset carries (prompt §4) */
+export const AssetAttrs = { owner: id("per-"), service: id("svc-"), criticality: CRIT, classification: CLASSIF, environment: ENV, lifecycle: LIFE, zone: z.string().regex(/^(net|site)-[a-z0-9-]+$/), tags: z.array(nonEmpty).min(1) };
+const asset = (prefix: string, extra: Record<string, z.ZodType> = {}) => z.looseObject({ id: id(prefix), name: nonEmpty, ...AssetAttrs, ...extra });
+const isoDay = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
+export const Cmdb = z.looseObject({
+  policy: z.looseObject({ slaDays: z.looseObject({ critical: z.number(), high: z.number(), medium: z.number(), low: z.number() }) }),
+  applications: z.array(asset("app-", { runsOn: z.array(id("host-")).min(1), dataStores: z.array(id("ds-")) })),
+  cloud: z.array(asset("cld-", { kind: nonEmpty })),
+  saas: z.array(asset("saas-", { category: nonEmpty, sanctioned: z.boolean() })),
+  identity: z.array(asset("idn-", { kind: nonEmpty })),
+  dataStores: z.array(asset("ds-", { kind: nonEmpty, backup: z.looseObject({ covered: z.boolean() }), retention: nonEmpty })),
+  external: z.array(asset("ext-", { kind: nonEmpty })),
+  software: z.array(z.looseObject({ id: id("sw-"), name: nonEmpty, version: nonEmpty, kind: nonEmpty })),
+  vulnerabilities: z.array(z.looseObject({ id: id("cve-"), cve: z.string().regex(/^CVE-\d{4}-\d{4,7}$/), cvss: z.number().min(0).max(10), kev: z.boolean(), affects: z.array(id("sw-")).min(1) })),
+  findings: z.array(z.looseObject({ id: id("vf-"), asset: id("host-"), severity: CRIT, firstSeen: isoDay, dueBy: isoDay, status: z.enum(["open", "fixed", "exception"]) })),
+  exceptions: z.array(z.looseObject({ id: id("exc-"), approver: id("per-"), expires: isoDay, findings: z.array(id("vf-")) })),
+  scans: z.array(z.looseObject({ id: id("scan-"), at: z.iso.datetime() })),
+  firewallRules: z.array(z.looseObject({ id: id("fwr-"), name: nonEmpty, device: id("host-"), hits: z.number().int().nonnegative(), owner: id("per-") })),
+  nat: z.array(z.looseObject({ id: id("nat-"), public: nonEmpty, device: id("host-") })),
+  unknownDevices: z.array(z.looseObject({ name: nonEmpty, note: nonEmpty })),
+  invalidUsernames: z.array(z.looseObject({ name: nonEmpty, note: nonEmpty })),
+});
+export const LogSources = z.looseObject({ sources: z.array(z.looseObject({ id: id("ls-"), name: nonEmpty, parser: nonEmpty, transport: nonEmpty, collector: id("host-"), table: z.string().nullable(), reporter: z.looseObject({}).nullable() })) });
+
 /** data file → schema. Every JSON file in data/ must appear here (check:data enforces it). */
 export const DATA_FILES: Record<string, z.ZodType> = {
   "company/company.config.json": CompanyConfig,
@@ -150,6 +179,9 @@ export const DATA_FILES: Record<string, z.ZodType> = {
   "company/governance.json": Governance,
   "company/clock.json": z.looseObject({ timezone: nonEmpty, epoch: z.iso.datetime(), speed: z.number().positive() }),
   "ti/indicators.json": Indicators,
+  "assets/cmdb.json": Cmdb,
+  "kb/cve-reference.json": z.looseObject({ cves: z.array(z.looseObject({ cve: z.string().regex(/^CVE-\d{4}-\d{4,7}$/), title: nonEmpty })) }),
+  "assets/log-sources.json": LogSources,
   "quality/known-violations.json": z.looseObject({ violations: z.record(z.string(), z.array(z.string())) }),
   "legacy-layout.json": z.looseObject({ dataL: z.array(str) }),
   "cases/_order.json": z.looseObject({ files: z.array(z.looseObject({ file: str, count: z.number() })) }),

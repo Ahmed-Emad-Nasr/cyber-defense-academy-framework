@@ -99,7 +99,7 @@ test.describe("http + base path + offline (GitHub Pages / phone)", () => {
     await page.goto(origin + BASE + "casedesk/tip/mitre"); // extension-less URL, as GitHub Pages serves it
     await page.waitForURL(/investigations\.html#tip\/mitre$/);
     await context.setOffline(true);
-    for (const p of ["index.html", "index.html#/m/10/18", "investigations.html", "investigations.html#sim", "workbench.html", "grc_lab.html", "study.html", "routes.html"]) {
+    for (const p of ["index.html", "index.html#/m/10/18", "investigations.html", "investigations.html#sim", "workbench.html", "grc_lab.html", "study.html", "routes.html", "cmdb.html", "cmdb/inventory.html", "cmdb/coverage.html"]) {
       const res = await page.goto(origin + BASE + p);
       expect(res?.ok() ?? true, `offline ${p}`).toBeTruthy();
       await page.waitForTimeout(600);
@@ -155,5 +155,66 @@ test.describe("Phase 2: company model pages (file://)", () => {
   test("company profile shows the company clock", async ({ page }) => {
     await page.goto(FILE + "company.html");
     await expect(page.locator("#clock")).toContainText("company time");
+  });
+});
+
+test.describe("Phase 3: CMDB (file://)", () => {
+  const CMDB = ["cmdb.html", "cmdb/inventory.html", "cmdb/coverage.html", "cmdb/dashboards.html", "cmdb/risk.html", "cmdb/vulnerabilities.html", "cmdb/dependencies.html", "cmdb/network.html", "cmdb/cloud.html", "cmdb/identity.html", "cmdb/data.html", "cmdb/tooling.html"];
+  for (const p of CMDB) test(`loads ${p} with no errors`, async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto(FILE + p);
+    await expect(page.locator("nav.cn a[aria-current=page]")).toHaveCount(1);
+    expect(errors).toEqual([]);
+    const w = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
+    expect(w[0], "page itself does not scroll sideways (wide tables scroll inside their box)").toBeLessThanOrEqual(w[1] + 1);
+  });
+
+  test("inventory: deep-link filter, search, sort, export CSV", async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto(FILE + "cmdb/inventory.html#edr=missing");
+    await expect(page.locator(".ct-n")).toContainText(/^4 of \d+ assets/);
+    await expect(page.locator(".ct-t tbody tr")).toHaveCount(4);
+    await page.getByRole("button", { name: "Reset" }).click();
+    await page.fill(".ct-bar input[type=search]", "SRV-FILE-01");
+    await expect(page.locator(".ct-t tbody tr").first()).toContainText("SRV-FILE-01");
+    await page.getByRole("button", { name: "Reset" }).click();
+    await page.locator("th button", { hasText: "Risk" }).click(); // risk was descending by default → now ascending
+    const first = Number(await page.locator(".ct-t tbody tr:first-child td:last-child").innerText());
+    const last = Number(await page.locator(".ct-t tbody tr:nth-child(50) td:last-child").innerText());
+    expect(first).toBeLessThanOrEqual(last);
+    const [dl] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Export CSV" }).click()]);
+    const csv = fs.readFileSync(await dl.path(), "utf8");
+    expect(csv.split("\r\n")[0]).toMatch(/^id,name,type,cls,sub,owner/);
+    expect(csv.split("\r\n").filter(Boolean).length).toBeGreaterThan(400);
+    expect(errors).toEqual([]);
+  });
+
+  test("inventory: import validates, previews and applies a local overlay", async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto(FILE + "cmdb/inventory.html#q=SRV-FILE-01");
+    const csv = "id,criticality,lifecycle,owner\r\nhost-srv-file-01,critical,maintenance,per-a-helmy\r\nhost-dc-01,urgent,,\r\nhost-nope-99,low,,\r\n";
+    await page.setInputFiles(".ct-file input", { name: "edit.csv", mimeType: "text/csv", buffer: Buffer.from(csv) });
+    const dlg = page.locator(".ct-imp");
+    await expect(dlg).toContainText("2 valid changes");
+    await expect(dlg).toContainText("criticality 'urgent' is not one of");
+    await expect(dlg).toContainText("1 unknown IDs");
+    await page.getByRole("button", { name: /Apply 2 changes/ }).click();
+    await expect(page.locator(".ct-t tbody tr").first()).toContainText("✎");
+    await expect(page.locator(".ct-t tbody tr").first()).toContainText("maintenance");
+    await page.reload();
+    await expect(page.locator(".ct-t tbody tr").first()).toContainText("✎"); // overlay persisted in this browser
+    await page.getByRole("button", { name: /Clear local overlay/ }).click();
+    await expect(page.locator(".ct-t tbody tr").first()).not.toContainText("✎");
+    expect(errors).toEqual([]);
+  });
+
+  test("an asset page shows its CMDB record, risk and log sources; a log-source page lists its reporters", async ({ page }) => {
+    await page.goto(FILE + "entity/host/host-prx-hq-01.html");
+    await expect(page.locator(".cmdb")).toContainText("Web proxy log");
+    await expect(page.locator(".cmdb .band")).toHaveText(/^\d+$/);
+    await page.goto(FILE + "entity/cve/cve-2021-44228.html");
+    await expect(page.locator("h1")).toContainText("CVE-2021-44228");
+    await page.goto(FILE + "cmdb/coverage.html");
+    await expect(page.locator(".hm-col")).toHaveCount(15);
   });
 });

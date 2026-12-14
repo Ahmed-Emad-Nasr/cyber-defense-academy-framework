@@ -1,0 +1,28 @@
+---
+/** Sub-navigation and shared styles for the CMDB pages. */
+interface Props { root: string; here: string }
+const { root, here } = Astro.props;
+const LINKS: [string, string][] = [
+  ["cmdb.html", "Overview"], ["cmdb/inventory.html", "Inventory"], ["cmdb/coverage.html", "Coverage"], ["cmdb/dashboards.html", "EDR · patch · backup"],
+  ["cmdb/risk.html", "Risk"], ["cmdb/vulnerabilities.html", "Vulnerabilities"], ["cmdb/dependencies.html", "Dependencies"], ["cmdb/network.html", "Network"],
+  ["cmdb/cloud.html", "Cloud & SaaS"], ["cmdb/identity.html", "Identity"], ["cmdb/data.html", "Data"], ["cmdb/tooling.html", "Security tooling"],
+];
+---
+<nav class="cn" aria-label="CMDB">{LINKS.map(([h, l]) => <a href={root + h} aria-current={h === here ? "page" : undefined}>{l}</a>)}</nav>
+<style is:global>
+  .cn{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 18px;border-bottom:1px solid var(--line)}.cn a{padding:7px 10px;border-radius:6px 6px 0 0;text-decoration:none;color:var(--text)}.cn a[aria-current]{background:var(--panel);color:var(--act);font-weight:600}
+  .mut{color:var(--sub)}.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin:12px 0 20px}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}.kpi b{display:block;font-size:26px;line-height:1.1}.kpi span{color:var(--sub);font-size:13px}
+  .tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:8px 0 18px}
+  table.t{border-collapse:collapse;width:100%;font-size:14px}table.t th,table.t td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  table.t th{background:var(--panel);font-weight:600;position:sticky;top:0}table.t td.n,table.t th.n{text-align:right;font-variant-numeric:tabular-nums}
+  .bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden;min-width:80px}.bar i{display:block;height:100%;background:var(--act)}
+  .bad{color:#f87171}.warn{color:#fbbf24}.ok{color:#4ade80}
+  .c-critical{color:#f87171;font-weight:600}.c-high{color:#fb923c}.c-medium{color:#fbbf24}.c-low{color:var(--sub)}
+  .s-missing,.s-critical-behind{color:#f87171;font-weight:600}.s-degraded,.s-behind{color:#fbbf24}.s-healthy,.s-current{color:#4ade80}
+  .band{display:inline-block;min-width:34px;text-align:center;border-radius:6px;padding:1px 6px;font-weight:700;color:#111}
+  .b-critical{background:#f87171}.b-high{background:#fb923c}.b-medium{background:#fde047}.b-low{background:#86efac}
+  .chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:0 8px;margin:1px 2px;font-size:12px;color:var(--sub)}
+  .cell-y{background:rgba(74,222,128,.18);text-align:center}.cell-o{background:rgba(163,234,42,.08);text-align:center}.cell-gap{background:rgba(248,113,113,.28);text-align:center;font-weight:700}.cell-na{text-align:center;color:var(--line)}
+  .legend span{margin-right:14px}
+</style>

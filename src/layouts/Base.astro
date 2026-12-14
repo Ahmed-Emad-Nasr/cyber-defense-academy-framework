@@ -1,7 +1,7 @@
 ---
 /** Shared shell for Astro pages. All URLs are relative (`root`) so pages work on file:// and under any base path. */
-interface Props { title: string; root: string; description?: string; noindex?: boolean }
-const { title, root, description = "Cyber Defense Academy Framework — offline SOC, IR, threat hunting, detection engineering and GRC training.", noindex = false } = Astro.props;
+interface Props { title: string; root: string; description?: string; noindex?: boolean; wide?: boolean }
+const { title, root, wide = false, description = "Cyber Defense Academy Framework — offline SOC, IR, threat hunting, detection engineering and GRC training.", noindex = false } = Astro.props;
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -19,7 +19,7 @@ const { title, root, description = "Cyber Defense Academy Framework — offline 
 :root[data-theme=light]{--bg:#F6F7FB;--panel:#fff;--text:#152033;--sub:#5A6680;--act:#4D7C0F;--line:#DCE1EC}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Inter,"IBM Plex Sans Arabic",system-ui,sans-serif}
 a{color:var(--act)}code{font:13px "JetBrains Mono",monospace;color:var(--sub)}
-.wrap{max-width:1100px;margin:0 auto;padding:24px 18px 64px}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 18px 64px}.wrap.wide{max-width:1480px}
 header.top{display:flex;gap:16px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:14px 18px}
 header.top b{font-size:17px}header.top nav{display:flex;gap:14px;flex-wrap:wrap}header.top nav a{color:var(--text);text-decoration:none}
 .skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--panel);padding:8px;z-index:9}
@@ -28,7 +28,7 @@ header.top b{font-size:17px}header.top nav{display:flex;gap:14px;flex-wrap:wrap}
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><b>Cyber Defense Academy Framework</b>
-<nav aria-label="Main"><a href={`${root}index.html`}>Practice</a><a href={`${root}investigations.html`}>CaseDesk</a><a href={`${root}workbench.html`}>Workbench</a><a href={`${root}grc_lab.html`}>GRC Lab</a><a href={`${root}study.html`}>Study</a><a href={`${root}company.html`}>Company</a><a href={`${root}entities.html`}>Entities</a><a href={`${root}routes.html`}>All pages</a></nav></header>
-<main id="main" class="wrap"><slot /></main>
+<nav aria-label="Main"><a href={`${root}index.html`}>Practice</a><a href={`${root}investigations.html`}>CaseDesk</a><a href={`${root}workbench.html`}>Workbench</a><a href={`${root}grc_lab.html`}>GRC Lab</a><a href={`${root}study.html`}>Study</a><a href={`${root}company.html`}>Company</a><a href={`${root}cmdb.html`}>CMDB</a><a href={`${root}entities.html`}>Entities</a><a href={`${root}routes.html`}>All pages</a></nav></header>
+<main id="main" class={wide ? "wrap wide" : "wrap"}><slot /></main>
 </body>
 </html>

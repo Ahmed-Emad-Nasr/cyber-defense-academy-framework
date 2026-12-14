@@ -1,8 +1,8 @@
-# Cyber Defense Framework
+# Cyber Defense Academy Framework
 
-[![Validate and deploy](https://github.com/Ahmed-Emad-Nasr/cyber-defense-framework/actions/workflows/pages.yml/badge.svg)](https://github.com/Ahmed-Emad-Nasr/cyber-defense-framework/actions/workflows/pages.yml)
+[![Validate and deploy](https://github.com/Ahmed-Emad-Nasr/cyber-defense-academy-framework/actions/workflows/pages.yml/badge.svg)](https://github.com/Ahmed-Emad-Nasr/cyber-defense-academy-framework/actions/workflows/pages.yml)
 
-**Live demo:** https://ahmed-emad-nasr.github.io/cyber-defense-framework/
+**Live demo:** https://ahmed-emad-nasr.github.io/cyber-defense-academy-framework/
 
 An offline-first cybersecurity training platform covering SOC operations, incident response, threat hunting, digital forensics, detection engineering, and governance, risk and compliance (GRC). It runs entirely in the browser: no backend, no database, no build step. Progress is saved locally, and the site can be installed as a PWA and used without internet after the first visit.
 
@@ -39,7 +39,7 @@ The full documentation in Arabic follows below.
 
 ---
 
-# منصة Cyber Defense Framework
+# منصة Cyber Defense Academy Framework
 
 موقع تدريبي ثابت يعمل داخل المتصفح، يجمع أسئلة الدبلومة، محاكاة شغل SOC، وتمارين عملية ببيانات تدريبية مصطنعة. لا يحتاج Backend أو قاعدة بيانات؛ التقدم يُحفظ محلياً في المتصفح.
 

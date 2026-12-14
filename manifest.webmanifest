@@ -1,6 +1,6 @@
 {
-  "name": "Cyber Defense Framework",
-  "short_name": "CyberDefense",
+  "name": "Cyber Defense Academy Framework",
+  "short_name": "CyberAcademy",
   "description": "Offline cybersecurity training: SOC operations, incident response, threat hunting, and GRC.",
   "start_url": "./index.html",
   "scope": "./",

@@ -1,5 +1,5 @@
 {
-  "name": "cyber-defense-framework",
+  "name": "cyber-defense-academy-framework",
   "description": "Offline-first cybersecurity training platform: SOC, incident response, threat hunting, and GRC.",
   "private": true,
   "scripts": {

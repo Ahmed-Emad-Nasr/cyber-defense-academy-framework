@@ -5,8 +5,8 @@
 const fs = require("node:fs");
 const path = require("node:path");
 
-const PLACEHOLDER = "https://YOUR-USERNAME.github.io/cyber-defense-framework/";
-const REPO_PLACEHOLDER = "https://github.com/YOUR-USERNAME/cyber-defense-framework";
+const PLACEHOLDER = "https://YOUR-USERNAME.github.io/cyber-defense-academy-framework/";
+const REPO_PLACEHOLDER = "https://github.com/YOUR-USERNAME/cyber-defense-academy-framework";
 let url = process.argv[2];
 if (!url || !/^https:\/\/[^\s"'<>]+$/.test(url)) {
   console.error("Usage: node scripts/set-site-url.js https://<username>.github.io/<repo>/");

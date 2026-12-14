@@ -10,7 +10,7 @@ An offline-first cybersecurity training platform covering SOC operations, incide
 
 ## Features
 
-- **Practice:** 12 modules with 12,135 learning items (lessons, labs, quizzes, glossary, investigation cases, written and interview questions), 9,077 of them auto-graded with explanations. Includes timed exams, a mistakes queue, and full-text search.
+- **Practice:** 12 modules with 12,517 learning items (lessons, labs, quizzes, glossary, investigation cases, written and interview questions), 9,282 of them auto-graded with explanations. Includes timed exams, a mistakes queue, and full-text search.
 - **CaseDesk (SOC investigation trainer):** 384 training alerts across L1–L3 queues, case management and handover notes, and a SOC Simulator with 24 scenarios. Includes mock SIEM, EDR, TIP, and SOAR consoles, STIX 2.1 export, a Linux-style analyst terminal, and a simulated Windows workstation.
 - **Local query engine:** a teaching subset of Splunk SPL and Microsoft KQL that runs in the browser, with unsupported syntax reported as errors rather than ignored.
 - **SOC Workbench:** five multi-alert incident scenarios, a 200-alert alert-fatigue queue, Sigma, YARA, and Suricata rule testing against labelled events, IOC extraction, static malware triage, and tabletop exercises.
@@ -22,6 +22,10 @@ An offline-first cybersecurity training platform covering SOC operations, incide
 | CaseDesk | SOC Workbench | GRC Lab |
 |---|---|---|
 | ![CaseDesk](docs/screenshots/casedesk.png) | ![SOC Workbench](docs/screenshots/workbench.png) | ![GRC Lab](docs/screenshots/grc.png) |
+
+## Roadmap
+
+The platform is being rebuilt as an Astro-based, company-in-a-box SOC academy. See [docs/plan.md](docs/plan.md) (phases and decisions), [docs/audit.md](docs/audit.md) (current state), [docs/open-questions.md](docs/open-questions.md) and [docs/coverage-gaps.md](docs/coverage-gaps.md).
 
 ## Tech
 
@@ -99,11 +103,11 @@ The full documentation in Arabic follows below.
 | 7 | Bonus Sessions & SOC Tools | 27 | 656 |
 | 8 | Interview Prep · Questions & Handbook | 40 | 1,663 |
 | 9 | Threat Hunting · eCTHP syllabus | 16 | 605 |
-| 10 | Incident Response · eCIR syllabus | 18 | 832 |
+| 10 | Incident Response · eCIR syllabus | 21 | 1,214 |
 | 11 | Tools Lab · Walkthroughs & Hands-on Practice | 30 | 845 |
 | 12 | GRC Track · WE Innovate | 28 | 925 |
 
-تضم المسارات **12,135 عنصر محتوى**، منها **9,077** مصنفة للتقييم الآلي، وتشمل 48 سؤال حالة متقدماً جديداً. كل سؤال جديد يشرح الإجابة الصحيحة وأسباب استبعاد كل اختيار آخر. كشف فحص البنك القديم عن 223 سؤال اختيار من متعدد ينقصها شرح خيار خاطئ واحد أو أكثر؛ تعرض الواجهة عدد الشروح المتاحة بدلاً من ادعاء اكتمالها. تُحدّث metadata من بيانات الموديولات الحالية.
+تضم المسارات **12,517 عنصر محتوى**، منها **9,282** مصنفة للتقييم الآلي، وتشمل 48 سؤال حالة متقدماً جديداً. كل سؤال جديد يشرح الإجابة الصحيحة وأسباب استبعاد كل اختيار آخر. كشف فحص البنك القديم عن 223 سؤال اختيار من متعدد ينقصها شرح خيار خاطئ واحد أو أكثر؛ تعرض الواجهة عدد الشروح المتاحة بدلاً من ادعاء اكتمالها. تُحدّث metadata من بيانات الموديولات الحالية.
 
 الأنواع تشمل دروساً، مختبرات، اختبارات، مصطلحات، حالات تحقيق، أسئلة كتابية ومقابلات. الإجابات الآلية تعرض تفسيراً، بينما بعض الأسئلة الكتابية ذاتية التقييم مع إجابات نموذجية وwalkthroughs.
 

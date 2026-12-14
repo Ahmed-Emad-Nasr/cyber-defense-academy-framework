@@ -1,0 +1,29 @@
+---
+/** Sub-navigation and shared styles for the SOC consoles. */
+interface Props { root: string; here: string }
+const { root, here } = Astro.props;
+const LINKS: [string, string][] = [["soc.html", "All consoles"], ["soc/dashboards.html", "Dashboards"], ["soc/edr.html", "EDR"], ["soc/identity.html", "Identity"], ["soc/network.html", "Network"], ["soc/email.html", "Email gateway"], ["soc/itsm.html", "ITSM"], ["soc/soar.html", "SOAR & audit"]];
+---
+<nav class="cn" aria-label="SOC consoles">{LINKS.map(([h, l]) => <a href={root + h} aria-current={h === here ? "page" : undefined}>{l}</a>)}</nav>
+<style is:global>
+  .cn{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 14px;border-bottom:1px solid var(--line)}.cn a,.cn button{padding:7px 10px;border-radius:6px 6px 0 0;text-decoration:none;color:var(--text);background:none;border:0;font:inherit;cursor:pointer}.cn a[aria-current],.cn button.on{background:var(--panel);color:var(--act);font-weight:600}
+  .mut{color:var(--sub)}.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin:12px 0 18px}
+  .kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;text-align:left;color:var(--text);font:inherit}.kpi b{display:block;font-size:24px;line-height:1.15}.kpi span{color:var(--sub);font-size:12px}.kbtn{cursor:pointer}.kbtn:hover{border-color:var(--act)}
+  .tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;margin:8px 0 18px}
+  table.t{border-collapse:collapse;width:100%;font-size:13.5px}table.t th,table.t td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}table.t th{background:var(--panel);font-weight:600;position:sticky;top:0}table.t td.n,table.t th.n{text-align:right;font-variant-numeric:tabular-nums}
+  table.log td{font:12px "JetBrains Mono",monospace;overflow-wrap:anywhere}tr.blocked td{background:rgba(248,113,113,.12)}
+  .chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:0 8px;margin:1px 2px;font-size:12px;color:var(--sub);text-decoration:none}
+  .vp{display:inline-block;border-radius:6px;padding:0 7px;font-size:12px;font-weight:600;color:#111}.v-malicious{background:#f87171}.v-clean{background:#4ade80}
+  .bad{color:#f87171}.warn{color:#fbbf24}.ok{color:#4ade80}.c-critical{color:#f87171;font-weight:600}.c-high{color:#fb923c}.c-medium{color:#fbbf24}.c-low{color:var(--sub)}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.filters input,.filters select,.btn{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:inherit;font-size:14px;max-width:100%}
+  .btn{cursor:pointer;display:inline-block;text-decoration:none}.btn.sm{padding:2px 8px;font-size:12px}.btn.pri{background:var(--act);color:#111;border-color:var(--act);font-weight:600}.btn:disabled{opacity:.5;cursor:not-allowed}
+  .lnk{background:none;border:0;color:var(--act);cursor:pointer;font:inherit;padding:0;text-decoration:underline;text-align:left}
+  .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:16px}.cols>section{min-width:0}
+  .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px;margin:8px 0}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}.card h3{margin:0 0 8px;font-size:15px}
+  .toprow{display:grid;grid-template-columns:minmax(0,1fr) 80px 40px;gap:8px;align-items:center;font-size:13px}.toprow>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.bar i{display:block;height:100%;background:var(--act)}
+  .bars{display:flex;gap:4px;align-items:flex-end;overflow-x:auto;padding:8px 0}.barcol{background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;color:var(--sub);font-size:11px}.barcol i{display:block;width:16px;background:var(--act);border-radius:3px 3px 0 0}
+  ul.tree{list-style:none;padding-left:0;font-size:13px}ul.tree ul{list-style:none;padding-left:18px;border-left:1px dashed var(--line)}.cmd{font:12px "JetBrains Mono",monospace;overflow-wrap:anywhere}
+  .clock{font:600 28px "JetBrains Mono",monospace;color:var(--act)}ol.pb li{margin:8px 0}ol.pb li.done>span{color:var(--sub)}
+</style>

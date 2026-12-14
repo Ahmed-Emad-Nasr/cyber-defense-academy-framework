@@ -16,6 +16,7 @@ import { runIntegrity } from "./checks/integrity.ts";
 import { buildRegistry, TYPE_INFO, scenarioEntityId } from "../src/lib/entities/registry.ts";
 import { buildSummaries } from "../src/lib/summary/build.ts";
 import { detections, testCases } from "../src/data/detections.ts";
+import { buildSocData } from "../src/lib/soc/build.ts";
 
 export const ROOT = path.resolve(import.meta.dirname, "..");
 const LEG = path.join(ROOT, "legacy");
@@ -117,6 +118,9 @@ export function generateLegacyData(data: Record<string, any>) {
     })};\n`);
   }
 
+  /* Phase 7: SOC consoles data (dashboards, EDR, identity, network, email, ITSM, SOAR) */
+  write("assets/data/soc.js", `${COPYRIGHT}\nwindow.CDA_SOC=${json({ ...buildSocData(data, reg), rules: detections().rules.map(r => r.id) })};\n`);
+
   /* Practice modules */
   for (let n = 1; n <= 12; n++) write(`data/m${n}.js`, `${COPYRIGHT}window.DQ=window.DQ||{};window.DQ[${n}]=${json(data[`practice/m${n}.json`])};\n`);
   write("data/advanced.js", `${COPYRIGHT}\nwindow.DQ_ADVANCED=${json(data["practice/advanced.json"])};\n`);
@@ -128,7 +132,7 @@ export async function bundleClient(outRoot = PUB) {
     external: ["js-yaml"], jsx: "automatic", jsxImportSource: "preact", logLevel: "warning",
   };
   await esbuild.build({ ...common, entryPoints: [path.join(ROOT, "src/client/legacy-lib.entry.ts")], outfile: path.join(outRoot, "assets/lib/cda-lib.js"), banner: { js: COPYRIGHT } });
-  for (const [entry, out] of [["route-index.entry.tsx", "route-index.js"], ["entity-search.entry.tsx", "entity-search.js"], ["entity-page.entry.ts", "entity.js"], ["entity-panel.entry.ts", "entity-panel.js"], ["cmdb-table.entry.tsx", "cmdb-table.js"], ["summary.entry.ts", "summary.js"], ["detections.entry.ts", "detections.js"], ["tip.entry.tsx", "tip.js"]]) {
+  for (const [entry, out] of [["route-index.entry.tsx", "route-index.js"], ["entity-search.entry.tsx", "entity-search.js"], ["entity-page.entry.ts", "entity.js"], ["entity-panel.entry.ts", "entity-panel.js"], ["cmdb-table.entry.tsx", "cmdb-table.js"], ["summary.entry.ts", "summary.js"], ["detections.entry.ts", "detections.js"], ["tip.entry.tsx", "tip.js"], ["soc.entry.tsx", "soc.js"]]) {
     await esbuild.build({ ...common, entryPoints: [path.join(ROOT, "src/client", entry)], outfile: path.join(outRoot, "assets/islands", out), banner: { js: COPYRIGHT } });
   }
   // the rule editor bundles its own js-yaml (load + dump); the legacy yaml-lite.js only parses
@@ -145,6 +149,7 @@ export function writeServiceWorker(dir: string) {
     ...list("cmdb", /\.html$/).sort(), // CMDB pages work offline after the first visit
     ...list("detections", /\.html$/).sort(), // detection library, rule pages, editor
     ...list("tip", /\.html$/).sort(), // threat intelligence platform
+    ...list("soc", /\.html$/).sort(), // SOC consoles
     "manifest.webmanifest", "imgs/app-icon.svg",
     ...list("assets", /\.(js|css|woff2)$/).sort(),
     ...list("data", /^m\d+\.js$|^advanced\.js$/).sort((a, b) => a.localeCompare(b, "en", { numeric: true })),

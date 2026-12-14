@@ -191,6 +191,7 @@ export const DATA_FILES: Record<string, z.ZodType> = {
   "company/business.json": Business,
   "company/governance.json": Governance,
   "company/clock.json": z.looseObject({ timezone: nonEmpty, epoch: z.iso.datetime(), speed: z.number().positive() }),
+  "company/conditional-access.json": z.looseObject({ policies: z.array(z.looseObject({ id: id("ca-"), name: nonEmpty, state: z.enum(["enabled", "report-only", "disabled"]), apps: z.union([z.literal("all"), z.array(nonEmpty)]), conditions: z.record(z.string(), z.unknown()), grant: z.enum(["mfa", "block", "compliant"]) })) }),
   "ti/indicators.json": Indicators,
   "ti/intel.json": Intel,
   "ti/objects.json": TiObjects,

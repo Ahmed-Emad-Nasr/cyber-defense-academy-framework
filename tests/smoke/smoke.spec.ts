@@ -412,3 +412,61 @@ test.describe("Phase 6: threat intelligence platform (file://)", () => {
     expect(errors).toEqual([]);
   });
 });
+
+test.describe("Phase 7: SOC consoles (file://)", () => {
+  for (const p of ["soc.html", "soc/dashboards.html", "soc/dashboards.html#view=manager", "soc/dashboards.html#view=executive", "soc/dashboards.html#view=wall", "soc/edr.html", "soc/edr.html#host-ws-fin-04", "soc/identity.html", "soc/network.html", "soc/email.html", "soc/itsm.html", "soc/soar.html"]) test(`loads ${p} with no errors`, async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto(FILE + p);
+    await page.waitForTimeout(700);
+    expect(errors).toEqual([]);
+    const w = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
+    expect(w[0], "page itself does not scroll sideways").toBeLessThanOrEqual(w[1] + 1);
+  });
+
+  test("actions flow across consoles: close → manager metrics → ITSM incident; block → blocklist with matching rows; isolate → executive", async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto(FILE + "soc/dashboards.html#scenario=S4");
+    const first = page.locator("#alert-table tr[data-row]").first();
+    await first.getByRole("button", { name: "Take" }).click();
+    await first.locator("select").selectOption("TP");
+    await page.getByRole("tab", { name: "Manager" }).click();
+    await expect(page.locator(".kpi", { hasText: "Verdict accuracy" })).toContainText("%");
+    await page.goto(FILE + "soc/itsm.html");
+    await page.getByRole("button", { name: /Raise INC for S4#/ }).first().click();
+    await expect(page.locator("#inc-table")).toContainText("INC-9001");
+    await page.goto(FILE + "soc/network.html");
+    await page.getByRole("tab", { name: "Web proxy" }).click();
+    await page.locator("table.log").getByRole("button", { name: "Block" }).first().click();
+    await page.getByRole("tab", { name: /Blocklist/ }).click();
+    await expect(page.locator("#block-table td.n").first()).not.toHaveText("0 — matches nothing: check the value");
+    await page.goto(FILE + "soc/edr.html#host-ws-fin-04");
+    page.once("dialog", d => d.accept());
+    await page.getByRole("button", { name: "Isolate device" }).click();
+    await expect(page.getByText("isolated by")).toBeVisible();
+    await page.goto(FILE + "soc/dashboards.html#view=executive");
+    await expect(page.locator(".kpi", { hasText: "Isolated now" })).toContainText("1");
+    await page.goto(FILE + "soc/soar.html");
+    await expect(page.locator("#audit-table tr")).toHaveCount(6); // header + take, close, incident, block, isolate
+    expect(errors).toEqual([]);
+  });
+
+  test("SOAR approval gate runs containment and rolls it back", async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto(FILE + "soc/soar.html#S4#8404");
+    const gate = page.locator("ol.pb li").filter({ has: page.getByRole("button", { name: "Approve" }) }).first();
+    await gate.getByRole("button", { name: "Approve" }).click();
+    await expect(page.locator("ol.pb li.done").first()).toBeVisible();
+    const rb = page.getByRole("button", { name: "Roll back" });
+    if (await rb.count()) { await rb.first().click(); await expect(page.locator("#audit-table")).toContainText("rolled back"); }
+    expect(errors).toEqual([]);
+  });
+
+  test("identity: conditional-access failures drill down to the sign-ins", async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto(FILE + "soc/identity.html");
+    await page.getByRole("tab", { name: "Conditional access" }).click();
+    await page.locator("#ca-table tr", { hasText: "CA-04" }).locator("button").last().click();
+    await expect(page.locator("#signin-table tr").nth(1)).toContainText("high");
+    expect(errors).toEqual([]);
+  });
+});

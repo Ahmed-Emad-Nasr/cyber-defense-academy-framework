@@ -1,0 +1,12 @@
+---
+import Base from "../../layouts/Base.astro";
+import SocNav from "../../components/SocNav.astro";
+---
+<Base title="Network" root="../" wide>
+  <h1>Network</h1>
+  <SocNav root="../" here="soc/network.html" />
+  <p>Firewall, web proxy, DNS and WAF consoles over the shared telemetry: rule hit counts, top talkers, denied traffic, tunnelling hints and attack patterns. Blocks go on one shared blocklist that shows how many log rows each block would have stopped.</p>
+  <div id="soc-console" data-view="network"><p class="mut">Loading the console…</p></div>
+  <script is:inline>window.CDA_ROOT="../";</script>
+  <script is:inline src="../assets/islands/soc.js"></script>
+</Base>

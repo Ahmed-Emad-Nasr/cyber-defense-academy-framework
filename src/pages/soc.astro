@@ -1,0 +1,25 @@
+---
+/** SOC consoles hub: every simulated tool, what it is built from, and where the older tools live. */
+import Base from "../layouts/Base.astro";
+import SocNav from "../components/SocNav.astro";
+const C: [string, string, string][] = [
+  ["soc/dashboards.html", "Dashboards", "Analyst, manager, executive and live-wall views with time-range, scenario, severity and entity filters; drill down to every record."],
+  ["soc/edr.html", "EDR", "Device inventory and health, process trees, timelines, detections, software and vulnerabilities; isolate, collect, kill."],
+  ["soc/identity.html", "Identity", "Sign-in logs, risky users, conditional access (enabled and report-only results), roles, app consents, MFA."],
+  ["soc/network.html", "Network", "Firewall rules and hits, proxy, DNS (tunnelling hints), WAF attack patterns, shared blocklist."],
+  ["soc/email.html", "Email gateway", "Message trace, authentication results, threat verdicts, quarantine, sender blocks."],
+  ["soc/itsm.html", "ITSM", "Incidents from confirmed alerts, change windows, problems and HR requests."],
+  ["soc/soar.html", "SOAR & audit", "Playbooks bound to alert types, approval gates, rollback, run history and the audit log."],
+  ["tip.html", "Threat intelligence", "Indicators, actors, campaigns, enrichment, feeds, STIX/MISP (Phase 6)."],
+  ["detections.html", "Detection engineering", "Rule library, catalogue, editor with backtests (Phase 5)."],
+  ["cmdb.html", "CMDB & vulnerability management", "Assets, coverage, patch and EDR dashboards, vulnerabilities with SLAs (Phase 3)."],
+  ["investigations.html#sim", "SIEM & shift simulator", "The SIEM (Splunk / Elastic / Sentinel-style query profiles), alert queue and reports — the original CaseDesk tools."],
+  ["workbench.html", "Analyst workbench", "Query lab, hunts and the original analyst VM."],
+];
+---
+<Base title="SOC consoles" root="" wide>
+  <h1>SOC consoles</h1>
+  <SocNav root="" here="soc.html" />
+  <p>Every console uses one set of data — the company model, the CMDB, the simulator's log estates and the alerts — and one set of learner actions. Block a domain in the network console and it shows in the executive dashboard; isolate a host in the EDR and the SOAR playbook sees it; close an alert as a true positive and ITSM asks for an incident. Product profiles are generic; no vendor logos or exact interfaces are copied.</p>
+  <div class="grid3">{C.map(([h, t, d]) => <a class="card" href={h} style="text-decoration:none;color:var(--text)"><h3>{t}</h3><p class="mut" style="margin:0">{d}</p></a>)}</div>
+</Base>

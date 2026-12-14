@@ -1,0 +1,12 @@
+---
+import Base from "../../layouts/Base.astro";
+import SocNav from "../../components/SocNav.astro";
+---
+<Base title="Dashboards" root="../" wide>
+  <h1>Dashboards</h1>
+  <SocNav root="../" here="soc/dashboards.html" />
+  <p>SOC dashboards: analyst queue with SLA timers, manager metrics (MTTD, MTTR, backlog, false-positive rate, coverage, analyst performance), executive view and a live wall replaying a scenario on the simulated clock. Every number is computed from the alerts, the company data and your actions, and every number opens the records behind it.</p>
+  <div id="soc-console" data-view="dashboards"><p class="mut">Loading the console…</p></div>
+  <script is:inline>window.CDA_ROOT="../";</script>
+  <script is:inline src="../assets/islands/soc.js"></script>
+</Base>

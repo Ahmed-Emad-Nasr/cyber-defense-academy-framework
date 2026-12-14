@@ -1,0 +1,12 @@
+{
+ "note": "Conditional-access policies of the Dark Souls tenant (Phase 7). CA-01…CA-05 are the policies the CMDB lists (cmdb link); CA-06 and CA-07 are report-only proposals under evaluation. The identity console evaluates every policy against every sign-in row, so enabled and report-only results are computed, not stored. Grant 'mfa' is met when the sign-in completed MFA; 'compliant' needs IsCompliant=true; 'block' always fails.",
+ "policies": [
+  { "id": "ca-01", "cmdb": "idn-ca-ca-01-require-mfa-all-users", "name": "CA-01 Require MFA (all users)", "state": "enabled", "users": "all", "exclude": ["breakglass"], "apps": "all", "conditions": {}, "grant": "mfa" },
+  { "id": "ca-02", "cmdb": "idn-ca-ca-02-block-legacy-authenticat", "name": "CA-02 Block legacy authentication", "state": "enabled", "users": "all", "exclude": [], "apps": "all", "conditions": { "app": ["Exchange Online (IMAP)"], "clientApp": ["Other clients"] }, "anyCondition": true, "grant": "block" },
+  { "id": "ca-03", "cmdb": "idn-ca-ca-03-admins-require-compliant", "name": "CA-03 Admins require compliant device + phishing-resistant MFA", "state": "enabled", "users": "privileged", "exclude": ["breakglass"], "apps": "all", "conditions": {}, "grant": "compliant" },
+  { "id": "ca-04", "cmdb": "idn-ca-ca-04-block-high-sign-in-risk", "name": "CA-04 Block high sign-in risk", "state": "enabled", "users": "all", "exclude": ["breakglass"], "apps": "all", "conditions": { "risk": ["high"] }, "grant": "block" },
+  { "id": "ca-05", "cmdb": "idn-ca-ca-05-require-mdm-compliant-ph", "name": "CA-05 Require MDM-compliant phone for mobile mail", "state": "enabled", "users": "all", "exclude": [], "apps": ["Office 365 Exchange Online"], "conditions": { "clientApp": ["Mobile Apps and Desktop clients", "Exchange ActiveSync"] }, "anyCondition": true, "grant": "compliant" },
+  { "id": "ca-06", "name": "CA-06 (proposal) Block sign-ins from outside Egypt", "state": "report-only", "users": "all", "exclude": ["breakglass", "travel"], "apps": "all", "conditions": { "locationNot": ["EG"] }, "grant": "block" },
+  { "id": "ca-07", "name": "CA-07 (proposal) VPN requires MFA from unmanaged devices", "state": "report-only", "users": "all", "exclude": ["breakglass"], "apps": ["EdgeGate VPN"], "conditions": { "compliant": false }, "grant": "mfa" }
+ ]
+}

@@ -1,0 +1,12 @@
+---
+import Base from "../../layouts/Base.astro";
+import SocNav from "../../components/SocNav.astro";
+---
+<Base title="EDR" root="../" wide>
+  <h1>EDR</h1>
+  <SocNav root="../" here="soc/edr.html" />
+  <p>Endpoint detection and response (generic profile): device inventory with sensor health from the CMDB, per-device process tree and timeline built from the device's own Sysmon, Windows, AV and Linux logs, detections, software and vulnerabilities, and response actions (isolate, collect, kill) that every other console sees.</p>
+  <div id="soc-console" data-view="edr"><p class="mut">Loading the console…</p></div>
+  <script is:inline>window.CDA_ROOT="../";</script>
+  <script is:inline src="../assets/islands/soc.js"></script>
+</Base>

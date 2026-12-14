@@ -1,0 +1,12 @@
+---
+import Base from "../../layouts/Base.astro";
+import SocNav from "../../components/SocNav.astro";
+---
+<Base title="Email gateway" root="../" wide>
+  <h1>Email gateway</h1>
+  <SocNav root="../" here="soc/email.html" />
+  <p>Email security gateway (generic profile): message trace, SPF/DKIM/DMARC pass rates, threat verdicts, quarantine and sender blocks over the shared email telemetry.</p>
+  <div id="soc-console" data-view="email"><p class="mut">Loading the console…</p></div>
+  <script is:inline>window.CDA_ROOT="../";</script>
+  <script is:inline src="../assets/islands/soc.js"></script>
+</Base>

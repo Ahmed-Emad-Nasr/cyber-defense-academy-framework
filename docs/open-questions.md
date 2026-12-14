@@ -72,3 +72,7 @@ Revoked or deprecated IDs still used in the content (replacement = MITRE `revoke
 - **Fictional CVE-2027-1180** (S14) is still not in the TIP, because the TIP only accepts catalogued, real CVEs. It joins the TIP when the Phase 3 proposal (use CVE-2019-11510) is approved.
 - **Actor mapping for S24–S45:** the legacy CaseDesk TIP attributes only S1–S23 to actors. Phase 6 extends this by theme (e.g. S31 Kerberoasting → Midnight Loom). The insider, policy and availability scenarios (S8, S22, S24, S32, S33, S36, S40, S43, S44) have no external actor. Confirm.
 - **Case-derived verdicts:** like the legacy CaseDesk TIP, indicators from cases take the verdict analysts reached in that case. This means the TIP shows a past case's conclusion, which is how a real TIP works. Confirm that this is acceptable for the exam cases.
+
+## Added in Phase 7
+- **CA-01 vs the sign-in logs:** CA-01 "Require MFA (all users)" is enabled in the CMDB, but 1,035 of 1,404 sign-ins in the logs are single-factor. Choose one: (a) say in the story that CA-01 was enabled after these logs; (b) set CA-01 to report-only; (c) regenerate the sign-in rows with MFA (this changes several scenarios).
+- **Console clock:** dashboards measure SLA at the latest alert in the selected range plus 30 minutes. The live wall replays scenario time. Confirm this matches how you teach SLAs.

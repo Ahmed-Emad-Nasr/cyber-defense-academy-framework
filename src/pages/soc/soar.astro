@@ -1,0 +1,12 @@
+---
+import Base from "../../layouts/Base.astro";
+import SocNav from "../../components/SocNav.astro";
+---
+<Base title="SOAR & audit" root="../" wide>
+  <h1>SOAR & audit</h1>
+  <SocNav root="../" here="soc/soar.html" />
+  <p>SOAR: the playbook bound to each alert type, with approval gates for containment steps, rollback, run history per alert and the audit log of every action taken in the consoles.</p>
+  <div id="soc-console" data-view="soar"><p class="mut">Loading the console…</p></div>
+  <script is:inline>window.CDA_ROOT="../";</script>
+  <script is:inline src="../assets/islands/soc.js"></script>
+</Base>

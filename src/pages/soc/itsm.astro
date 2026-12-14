@@ -1,0 +1,12 @@
+---
+import Base from "../../layouts/Base.astro";
+import SocNav from "../../components/SocNav.astro";
+---
+<Base title="ITSM" root="../" wide>
+  <h1>ITSM</h1>
+  <SocNav root="../" here="soc/itsm.html" />
+  <p>Service management: incidents raised from the alerts you confirmed, change tickets that explain benign alerts, problems and HR requests — all linked to records and people.</p>
+  <div id="soc-console" data-view="itsm"><p class="mut">Loading the console…</p></div>
+  <script is:inline>window.CDA_ROOT="../";</script>
+  <script is:inline src="../assets/islands/soc.js"></script>
+</Base>

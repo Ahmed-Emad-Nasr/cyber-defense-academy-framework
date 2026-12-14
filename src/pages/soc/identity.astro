@@ -1,0 +1,12 @@
+---
+import Base from "../../layouts/Base.astro";
+import SocNav from "../../components/SocNav.astro";
+---
+<Base title="Identity" root="../" wide>
+  <h1>Identity</h1>
+  <SocNav root="../" here="soc/identity.html" />
+  <p>Identity provider console (generic profile): sign-in logs, risky users computed from them, conditional-access policies evaluated against every sign-in (enabled and report-only), privileged roles and accounts, app consents and MFA registration.</p>
+  <div id="soc-console" data-view="identity"><p class="mut">Loading the console…</p></div>
+  <script is:inline>window.CDA_ROOT="../";</script>
+  <script is:inline src="../assets/islands/soc.js"></script>
+</Base>

@@ -268,3 +268,27 @@ Summaries for 484 cases and 296 alerts must draw their who/where from the CMDB a
 - Sightings exist only for values that occur in the simulator and query-lab logs; intelligence for campaigns not yet seen has none by design.
 - Real malware/tool names are used where the content already did (QakBot, Agent Tesla) or for common tooling (Mimikatz, Impacket, XMRig, AnyDesk, Rclone); their attribution to the fictional actors is part of the story.
 - STIX export uses the STIX 2.1 predefined TLP 1.0 markings; TLP:CLEAR is exported as TLP:WHITE and AMBER+STRICT as AMBER.
+
+## Phase 7 report — tool and dashboard simulations
+
+**Gate: every console is computed from the shared data, drills down to records, and reacts to learner actions — met** (unit tests for the metrics, browser tests that follow one action through four consoles).
+
+### What it does
+- `src/lib/soc/build.ts` builds `assets/data/soc.js` from the company data: 296 alerts with their **first-evidence time** (from the labelled log rows, so MTTD is measured, not invented), 484 cases, every host with CMDB state and the log rows it reported, people, accounts, changes, risks, playbooks and conditional-access policies.
+- `src/lib/soc/metrics.ts` (pure, unit-tested): an action log with rollback (`soc-actions`), SLA timers from the organisation's alert SLA, MTTD, MTTR (take → close), backlog, false-positive rate, verdict accuracy against the ground truth (shown only for alerts the learner closed), per-type and per-analyst figures, and conditional-access evaluation.
+- Consoles (`soc.html` hub; generic product profiles, no vendor trade dress):
+  - **Dashboards** — analyst queue with SLA timers and take/close; manager (MTTD, MTTR, backlog, FP rate, accuracy, coverage incl. rules learners promoted, per-type and per-analyst tables); executive (incidents, EDR and patch coverage, KEV findings, isolations, blocks, top risks with the alerts that touch them, alerts per day); **live wall** replaying a scenario on the simulated clock (×1–×300). Filters: date range, scenario, severity, entity; every number opens its records and is kept in the address.
+  - **EDR** — device list with sensor health; per device: process tree and timeline from its own Sysmon/Windows/AV/Linux rows, detections, software, vulnerabilities, isolate / collect / kill with a response log; devices without a sensor say so and cannot be isolated.
+  - **Identity** — sign-in logs with drill-down tops, risky users computed from the logs, conditional access evaluated on all 1,404 sign-ins (enabled and report-only), privileged roles and accounts, app consents, MFA registration.
+  - **Network** — firewall rules with hit counts, proxy, DNS (long-label tunnelling hint), WAF attack patterns, and one shared blocklist that shows how many log rows each block matches (a block that matches nothing is flagged).
+  - **Email gateway** — message trace, SPF/DKIM/DMARC pass rates, threat verdicts, quarantine, sender blocks.
+  - **ITSM** — incidents raised from alerts closed as TP, change windows with the records they explain, problems, HR requests.
+  - **SOAR & audit** — the playbook bound to each alert type, approval gates on containment steps (which really isolate/block), rollback, run history and the exportable audit log of every console action.
+
+### Findings (with evidence)
+1. **Conditional access vs. sign-in logs:** the CMDB lists CA-01 *Require MFA (all users)* as enabled, yet 1,035 of 1,404 logged sign-ins completed with single-factor authentication. The console shows this as 1,034 policy failures. The logs were not altered (scenarios depend on them); the gap is listed in open questions and is itself a good exercise.
+2. **The original CaseDesk tools stay as they were** (SIEM profiles, queue, VM). The new consoles add the missing products and views around them, rather than replacing tools learners already use.
+
+### Tests
+- `npm test`: 5 new (SOC data coverage and evidence times; reducer with rollback; metrics including MTTD/MTTR/accuracy/SLA; filters; conditional-access semantics).
+- Browser smoke: 15 new × desktop and mobile (12 console pages with no errors or sideways scroll; one action followed through dashboards → ITSM → network blocklist → EDR → executive → audit log; SOAR approval and rollback; CA drill-down).

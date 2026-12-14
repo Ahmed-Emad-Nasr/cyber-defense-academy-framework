@@ -811,7 +811,7 @@
   "src": [
    "SecurityEvent"
   ],
-  "att": "T1070.001",
+  "att": "T1685.005",
   "story": "Build the attacker's timeline on SRV-FILE-01: service install, scheduled task and log clearing.",
   "task": "Return events 7045, 4698 and 1102 on SRV-FILE-01, oldest first.",
   "check": {

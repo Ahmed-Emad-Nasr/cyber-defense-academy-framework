@@ -1,0 +1,6 @@
+{
+ "timezone": "Africa/Cairo",
+ "epoch": "2027-04-12T06:00:00Z",
+ "speed": 1,
+ "note": "The shared simulated clock (src/lib/clock). Scenario times stay as authored; tickets, shifts and the business calendar are read relative to this clock."
+}

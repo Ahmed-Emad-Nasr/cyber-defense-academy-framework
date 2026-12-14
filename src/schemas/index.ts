@@ -97,6 +97,32 @@ export const CompanyConfig = z.looseObject({
   domainAliases: z.array(z.string()),
 });
 
+/* ---------------- company model (Phase 2) ---------------- */
+const id = (prefix: string) => z.string().regex(new RegExp(`^${prefix}[a-z0-9-]+$`), `id must start with ${prefix} and use a-z, 0-9, -`);
+const Src = z.string().min(1);
+export const Inventory = z.looseObject({
+  network: z.looseObject({ sites: z.array(z.looseObject({ id: id("site-"), supernet: z.string() })), subnets: z.array(z.looseObject({ id: id("net-"), cidr: z.string().regex(/^\d+\.\d+\.\d+\.\d+\/\d+$/), site: id("site-") })) }),
+  hosts: z.array(z.looseObject({ id: id("host-"), name: nonEmpty, type: nonEmpty, site: id("site-"), ip: z.string().nullable(), leases: z.array(z.looseObject({ ip: z.string(), seenIn: z.array(z.string()) })), primaryUser: id("per-").nullable(), criticality: z.enum(["critical", "high", "medium", "low"]), src: Src })),
+  ips: z.array(z.looseObject({ id: id("ip-"), address: z.string(), subnet: id("net-") })),
+});
+export const People = z.looseObject({
+  people: z.array(z.looseObject({ id: id("per-"), name: nonEmpty, account: id("usr-"), dept: id("dept-"), manager: id("per-").nullable(), src: Src })),
+  accounts: z.array(z.looseObject({ id: id("usr-"), sam: nonEmpty, kind: z.enum(["user", "admin", "service", "break-glass"]), person: id("per-").nullable(), owner: id("per-").nullable(), groups: z.array(id("grp-")) })),
+  mailboxes: z.array(z.looseObject({ id: id("mbx-"), address: z.string().regex(/@corp\.example$/) })),
+  groups: z.array(z.looseObject({ id: id("grp-"), name: nonEmpty })),
+  domains: z.array(z.looseObject({ id: id("dom-"), name: nonEmpty })),
+});
+export const Organisation = z.looseObject({ legalEntity: z.looseObject({ name: nonEmpty }), sites: z.array(z.looseObject({ id: id("site-") })), departments: z.array(z.looseObject({ id: id("dept-"), head: id("per-").nullable() })) });
+export const Business = z.looseObject({ services: z.array(z.looseObject({ id: id("svc-"), owner: id("per-"), rto: z.string(), rpo: z.string(), dependsOn: z.array(z.string()) })), processes: z.array(z.looseObject({ id: id("proc-"), owner: id("per-") })) });
+export const Governance = z.looseObject({
+  policies: z.array(z.looseObject({ id: id("pol-"), owner: id("per-"), controls: z.array(id("ctl-")) })),
+  controls: z.array(z.looseObject({ id: id("ctl-"), framework: nonEmpty, ref: nonEmpty })),
+  risks: z.array(z.looseObject({ id: id("risk-"), likelihood: z.number().int().min(1).max(5), impact: z.number().int().min(1).max(5) })),
+  changes: z.array(z.looseObject({ id: id("chg-"), ticket: z.string().regex(/^CHG-\d+$/), approver: id("per-"), requester: id("per-"), records: z.array(z.string()) })),
+  hrEvents: z.array(z.looseObject({ id: id("hr-"), type: z.enum(["joiner", "mover", "leaver", "case"]) })),
+});
+export const Indicators = z.looseObject({ indicators: z.array(z.looseObject({ id: id("ioc-"), type: z.enum(["ip", "domain", "url", "email", "sha256", "sha1", "md5"]), value: nonEmpty, verdict: z.enum(["malicious", "suspicious", "clean", "unknown"]), sources: z.array(z.string()), synthetic: z.literal(true) })) });
+
 /** data file → schema. Every JSON file in data/ must appear here (check:data enforces it). */
 export const DATA_FILES: Record<string, z.ZodType> = {
   "company/company.config.json": CompanyConfig,
@@ -116,6 +142,15 @@ export const DATA_FILES: Record<string, z.ZodType> = {
   "training/hunts.json": z.array(z.looseObject({ id: z.any() })),
   "training/dfir.json": z.array(z.looseObject({ id: z.any() })),
   "practice/advanced.json": z.any(),
+  "attack/attack.json": z.looseObject({ enterprise: z.looseObject({ version: z.string(), techniques: z.record(z.string(), z.looseObject({ name: z.string(), status: z.enum(["active", "revoked", "deprecated"]) })) }), mobile: z.looseObject({ techniques: z.record(z.string(), z.any()) }) }),
+  "assets/inventory.json": Inventory,
+  "company/people.json": People,
+  "company/organisation.json": Organisation,
+  "company/business.json": Business,
+  "company/governance.json": Governance,
+  "company/clock.json": z.looseObject({ timezone: nonEmpty, epoch: z.iso.datetime(), speed: z.number().positive() }),
+  "ti/indicators.json": Indicators,
+  "quality/known-violations.json": z.looseObject({ violations: z.record(z.string(), z.array(z.string())) }),
   "legacy-layout.json": z.looseObject({ dataL: z.array(str) }),
   "cases/_order.json": z.looseObject({ files: z.array(z.looseObject({ file: str, count: z.number() })) }),
 };

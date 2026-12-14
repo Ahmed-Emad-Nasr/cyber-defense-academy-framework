@@ -1,6 +1,6 @@
 # Plan · Cyber Defense Academy Framework → Astro "company-in-a-box" SOC platform
 
-Status: **Phase 0 ✅ · Phase 1 ✅ (decisions D1–D8 approved 2026-12-14; owner asked for phase-by-phase work, continuing automatically after each verified gate). Reports: `docs/report.md`.**
+Status: **Phase 0 ✅ · Phase 1 ✅ · Phase 2 ✅ (decisions D1–D8 approved 2026-12-14; owner asked for phase-by-phase work, continuing automatically after each verified gate). Reports: `docs/report.md`.**
 Every phase ends with: `npm test`, `npm run check:data` (from Phase 2), Playwright smoke, and a short report (what changed, tests, unverified items, next risks). One branch per phase.
 
 ## 1. Target architecture
@@ -41,7 +41,7 @@ repo/
 |---|---|---|
 | **0** ✅ | Audit, plan, open questions, coverage gaps; rename; eCIR S18–20; LF fix | Your approval of §2 |
 | **1** ✅ | Astro skeleton + legacy pages served unchanged; characterisation tests for QE, grading, header analyser; move those to `src/lib` (TS) with tests; data extraction to `data/` with Zod; generated legacy bundles; hash shim; SW precache generated at build; Pages workflow builds Astro | Same counts & IDs (484 cases, 45 scenarios, 296 alerts, 121 questions, 12 playbooks, 152 TI, 12,469 Practice items); all old routes resolve; 0 console errors; `file://` + Pages both work |
-| **2** | Dark Souls company model (org, business, governance, people); entity IDs (`usr-`, `host-`, `ip-`…) with aliases for old free text; entity pages + relationship graph + global search; shared simulated clock; `check:data` | Every existing alert/case/scenario resolves its entities; checker green |
+| **2** ✅ | Dark Souls company model (org, business, governance, people); entity IDs (`usr-`, `host-`, `ip-`…) with aliases for old free text; entity pages + relationship graph + global search; shared simulated clock; `check:data` | Every existing alert/case/scenario resolves its entities; checker green |
 | **3** | CMDB: all asset classes (§4 of prompt), coverage matrices (log source × asset, detection × asset/technique), EDR/patch/backup dashboards, risk score, CSV/JSON import-export | All 552 scenario log rows map to inventory assets |
 | **4** | Generated case/alert summary block (who/what/when/where/impact/evidence/verdict/next 3 actions/related/SLA) + learner-written summary scoring | Present on all 484 cases + 296 alerts |
 | **5** | Detection library + ADS for every rule; Sigma-style YAML + SPL/KQL subset; user rules auto-added, validated, backtested (TP/FP/FN, precision, recall, noise/day), rubric /100, suggestions with diff, versions, promote gate; detection-as-code CI | Every rule has a complete ADS; backtester tested on known rules |

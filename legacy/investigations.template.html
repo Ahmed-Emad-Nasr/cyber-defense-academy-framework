@@ -2867,7 +2867,7 @@ const EDRR = [
  ["EDR-103", "Windows binary used to download or run remote code", "HIGH", "T1105 / T1218", r => r.EventID == 1 && /(certutil.*-urlcache|bitsadmin.*\/transfer|mshta(\.exe)?\s+["']?https?:|mshta\.exe "?[a-z]:\\users|regsvr32.*\/i:https?|rundll32.*javascript)/i.test(r.CommandLine || "")],
  ["EDR-104", "LSASS memory access", "CRITICAL", "T1003.001", r => r.EventID == 10 && /lsass\.exe$/i.test(r.TargetImage || "") && !/0x1010|0x1000/i.test(r.GrantedAccess || "")],
  ["EDR-105", "Backup or recovery deleted", "CRITICAL", "T1490", r => r.EventID == 1 && /(vssadmin.*delete\s+shadows|wmic.*shadowcopy\s+delete|bcdedit.*recoveryenabled\s+no|wbadmin.*delete)/i.test(r.CommandLine || "")],
- ["EDR-106", "Defender settings changed", "HIGH", "T1562.001", r => /(DisableRealtimeMonitoring|Add-MpPreference.*Exclusion|Windows Defender\\Exclusions)/i.test((r.CommandLine || "") + (r.TargetObject || ""))],
+ ["EDR-106", "Defender settings changed", "HIGH", "T1685", r => /(DisableRealtimeMonitoring|Add-MpPreference.*Exclusion|Windows Defender\\Exclusions)/i.test((r.CommandLine || "") + (r.TargetObject || ""))],
  ["EDR-107", "Autostart persistence written", "MEDIUM", "T1547.001", r => (r.EventID == 13 && /\\CurrentVersion\\Run(Once)?\\/i.test(r.TargetObject || "")) || (r.EventID == 11 && /\\Start Menu\\Programs\\Startup\\/i.test(r.TargetFilename || ""))],
  ["EDR-108", "Unsigned program from a user-writable folder", "MEDIUM", "T1204", r => r.EventID == 1 && String(r.Signed) === "false" && /\\(appdata|temp|downloads|users\\public|programdata)\\/i.test(r.Image || "")],
  ["EDR-109", "Program started from a removable drive", "MEDIUM", "T1091", r => r.EventID == 1 && /^[D-Z]:\\/i.test(r.Image || "") || (r.EventID == 1 && /\b[D-Z]:\\\.sys\\/i.test(r.CommandLine || ""))],
@@ -2978,11 +2978,11 @@ const RULES = [
  ["COR-07", "Shadow copies deleted", "CRITICAL", "T1490", 'index=sysmon CommandLine="*delete shadows*" | table _time Computer User ParentImage CommandLine'],
  ["COR-08", "New service installed", "MEDIUM", "T1569.002", "index=wineventlog EventID=7045 | table _time Computer Account ServiceName ServiceFileName"],
  ["COR-09", "Local admin group changed", "MEDIUM", "T1098", "index=wineventlog EventID=4732 | table _time Computer Account TargetUserName"],
- ["COR-10", "Security log cleared", "HIGH", "T1070.001", "index=wineventlog EventID=1102 | table _time Computer Account"],
+ ["COR-10", "Security log cleared", "HIGH", "T1685.005", "index=wineventlog EventID=1102 | table _time Computer Account"],
  ["COR-11", "Large upload to one destination (>100 MB)", "MEDIUM", "T1567", "index=proxy | stats sum(bytes_out) as bytes by user domain | where bytes>100000000"],
  ["COR-12", "Traffic to newly registered domains", "MEDIUM", "T1071", 'index=proxy category="Newly Registered Domains" | stats count by user domain'],
  ["COR-13", "Inbox rule created", "HIGH", "T1564.008", 'index=o365 Operation="New-InboxRule" | table _time UserId ClientIP Parameters'],
- ["COR-14", "Cloud logging tampering", "HIGH", "T1562.008", "index=aws eventName=StopLogging OR eventName=DeleteTrail | table _time userIdentity_arn sourceIPAddress errorCode"],
+ ["COR-14", "Cloud logging tampering", "HIGH", "T1685.002", "index=aws eventName=StopLogging OR eventName=DeleteTrail | table _time userIdentity_arn sourceIPAddress errorCode"],
  ["COR-15", "Web shell indicators (script in uploads)", "HIGH", "T1505.003", 'index=web uri="*/uploads/*.php*" | table _time clientip method uri status'],
 ];
 function siemDash(B) {
@@ -3147,5 +3147,7 @@ document.addEventListener("keydown",event=>{if(event.key!=="Enter"&&event.key!==
 <script src="assets/ux.js"></script>
 <script src="assets/offline.js"></script>
 <script src="assets/coach.js"></script>
+<script src="assets/data/entity-index.js" defer></script>
+<script src="assets/islands/entity-panel.js" defer></script>
 </body>
 </html>

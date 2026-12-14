@@ -19561,7 +19561,7 @@
         "AWS paused delivery during maintenance"
        ],
        "a": 1,
-       "w": "Stopping logging is a classic attacker step (T1562.008).",
+       "w": "Stopping logging is a classic attacker step (T1685.002).",
        "wn": {
         "0": "Cost changes are planned and documented.",
         "2": "Trails don't stop for size.",

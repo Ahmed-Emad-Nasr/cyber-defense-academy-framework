@@ -644,12 +644,12 @@
        "q": "Last events before DC01 went silent: 7040 SplunkForwarder → disabled, 7036 stopped, by administrator from 10.0.5.23. Best ATT&CK mapping?",
        "o": [
         "T1489 Service Stop",
-        "T1562.001 Disable or Modify Tools",
-        "T1070.001 Clear Windows Event Logs",
+        "T1685 Disable or Modify Tools",
+        "T1685.005 Clear Windows Event Logs",
         "T1543.003 Windows Service"
        ],
        "a": 1,
-       "w": "Disabling the forwarder service is Impair Defenses: T1562.001.",
+       "w": "Disabling the forwarder service is Impair Defenses: T1685.",
        "wn": {
         "0": "Service Stop is about impact on business services, not disabling security tools.",
         "2": "No log was cleared here.",
@@ -1470,7 +1470,7 @@
       {
        "t": "para",
        "q": "List your next actions in order, and map the activity to MITRE ATT&CK.",
-       "m": "Next actions:\n• Escalate: DC compromise suspected\n• Restore logging (UF / WEF) first\n• Isolate WS-JSMITH\n• Reset administrator, review DC changes\n• Alert on 7040/7036 for the UF\n\nATT&CK: T1562.001 Disable or Modify Tools · T1021.002 SMB/Admin Shares"
+       "m": "Next actions:\n• Escalate: DC compromise suspected\n• Restore logging (UF / WEF) first\n• Isolate WS-JSMITH\n• Reset administrator, review DC changes\n• Alert on 7040/7036 for the UF\n\nATT&CK: T1685 Disable or Modify Tools · T1021.002 SMB/Admin Shares"
       }
      ],
      "wt": [
@@ -6754,7 +6754,7 @@
       {
        "t": "para",
        "q": "List your next actions in order, and map the activity to MITRE ATT&CK.",
-       "m": "Next actions:\n• Block 45.9.20.11 everywhere\n• Disable deploy + backup-svc\n• Merge cases into one\n• Save pivot searches\n\nATT&CK: T1110 · T1562.006 · T1136.003"
+       "m": "Next actions:\n• Block 45.9.20.11 everywhere\n• Disable deploy + backup-svc\n• Merge cases into one\n• Save pivot searches\n\nATT&CK: T1110 · T1685 · T1136.003"
       }
      ],
      "wt": [

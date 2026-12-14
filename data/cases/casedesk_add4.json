@@ -172,6 +172,12 @@
   "tags": [
    "L1",
    "Fresher"
+  ],
+  "refs": [
+   "host-mail-210",
+   "host-mail-gw",
+   "ioc-email-news-conf-eg-info",
+   "usr-a-sami"
   ]
  },
  {
@@ -347,6 +353,13 @@
   "tags": [
    "L1",
    "Fresher"
+  ],
+  "refs": [
+   "host-mail-305",
+   "host-mail-gw",
+   "ioc-email-delivery-parcel-notice-example",
+   "ioc-url-65c525d4",
+   "usr-r-hany"
   ]
  },
  {
@@ -529,6 +542,12 @@
   "tags": [
    "L1",
    "Fresher"
+  ],
+  "refs": [
+   "host-mail-412",
+   "host-mail-gw",
+   "ioc-email-billing-vendor-pay-example",
+   "usr-f-adel"
   ]
  },
  {
@@ -704,6 +723,12 @@
   "tags": [
    "L1",
    "Fresher"
+  ],
+  "refs": [
+   "host-mail-210",
+   "host-mail-gw",
+   "ioc-dom-survey-tool-example",
+   "mbx-hr-corp-example"
   ]
  },
  {
@@ -886,6 +911,10 @@
   "tags": [
    "L1",
    "Fresher"
+  ],
+  "refs": [
+   "host-ws-fin-12",
+   "usr-n-adel"
   ]
  },
  {
@@ -1061,6 +1090,10 @@
   "tags": [
    "L1",
    "Fresher"
+  ],
+  "refs": [
+   "host-ws-it-02",
+   "usr-a-helmy"
   ]
  },
  {
@@ -1236,6 +1269,11 @@
   "tags": [
    "L1",
    "Fresher"
+  ],
+  "refs": [
+   "host-ws-hr-04",
+   "ioc-url-7e614894",
+   "usr-m-salah"
   ]
  },
  {
@@ -1411,6 +1449,11 @@
   "tags": [
    "L1",
    "Fresher"
+  ],
+  "refs": [
+   "host-ws-sales-03",
+   "ioc-ip-203-0-113-50",
+   "usr-k-morsy"
   ]
  },
  {
@@ -1586,6 +1629,10 @@
   "tags": [
    "L1",
    "Fresher"
+  ],
+  "refs": [
+   "host-ws-ops-09",
+   "usr-t-ali"
   ]
  },
  {
@@ -1761,6 +1808,10 @@
   "tags": [
    "L1",
    "Fresher"
+  ],
+  "refs": [
+   "host-vpn-gw",
+   "ioc-ip-198-51-100-80"
   ]
  },
  {
@@ -1936,6 +1987,11 @@
   "tags": [
    "L1",
    "Fresher"
+  ],
+  "refs": [
+   "host-srv-app-02",
+   "ioc-ip-203-0-113-60",
+   "usr-svc-backup"
   ]
  },
  {
@@ -2111,6 +2167,10 @@
   "tags": [
    "L1",
    "Fresher"
+  ],
+  "refs": [
+   "ip-10-10-9-5",
+   "usr-svc-scan"
   ]
  },
  {
@@ -2286,6 +2346,10 @@
   "tags": [
    "L1",
    "Fresher"
+  ],
+  "refs": [
+   "host-fw-edge",
+   "ioc-ip-192-0-2-77"
   ]
  },
  {
@@ -2461,6 +2525,11 @@
   "tags": [
    "L1",
    "Fresher"
+  ],
+  "refs": [
+   "host-ws-eng-05",
+   "ioc-ip-198-51-100-20",
+   "usr-y-tarek"
   ]
  },
  {
@@ -2636,6 +2705,10 @@
   "tags": [
    "L1",
    "Fresher"
+  ],
+  "refs": [
+   "host-ws-qa-02",
+   "usr-qa-team"
   ]
  },
  {
@@ -2811,6 +2884,11 @@
   "tags": [
    "L1",
    "Fresher"
+  ],
+  "refs": [
+   "host-ws-hr-07",
+   "ioc-dom-freesoft-example",
+   "usr-s-fathy"
   ]
  },
  {
@@ -2986,6 +3064,10 @@
   "tags": [
    "L1",
    "Fresher"
+  ],
+  "refs": [
+   "host-ws-fin-07",
+   "usr-m-boslan"
   ]
  },
  {
@@ -3161,6 +3243,9 @@
   "tags": [
    "L1",
    "Fresher"
+  ],
+  "refs": [
+   "host-cloud-330"
   ]
  },
  {
@@ -3338,6 +3423,10 @@
   "tags": [
    "L1",
    "Fresher"
+  ],
+  "refs": [
+   "host-web-01",
+   "ioc-ip-198-51-100-66"
   ]
  },
  {
@@ -3513,6 +3602,11 @@
   "tags": [
    "L1",
    "Fresher"
+  ],
+  "refs": [
+   "host-cloud-410",
+   "ioc-ip-203-0-113-90",
+   "usr-j-doe"
   ]
  }
 ]

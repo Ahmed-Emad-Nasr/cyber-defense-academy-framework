@@ -2688,7 +2688,7 @@
       {
        "t": "para",
        "q": "List your next actions in order, and map the activity to MITRE ATT&CK.",
-       "m": "Next actions:\n• Rotate deploy's SSH key and the DB password\n• Block 203.0.113.50\n• Preserve the archive as evidence\n• Rebuild web-01 from a clean image\n\nATT&CK: T1074.001 Local Data Staging · T1070.002 Clear Linux Logs"
+       "m": "Next actions:\n• Rotate deploy's SSH key and the DB password\n• Block 203.0.113.50\n• Preserve the archive as evidence\n• Rebuild web-01 from a clean image\n\nATT&CK: T1074.001 Local Data Staging · T1685.006 Clear Linux Logs"
       }
      ],
      "wt": [
@@ -2768,7 +2768,7 @@
       {
        "t": "para",
        "q": "List your next actions in order, and map the activity to MITRE ATT&CK.",
-       "m": "Next actions:\n• Restart rsyslog now\n• Add postrotate reload to logrotate\n• Alert on local-vs-SIEM gaps\n• Close with evidence\n\nATT&CK: None (misconfiguration) · watch: T1070.002"
+       "m": "Next actions:\n• Restart rsyslog now\n• Add postrotate reload to logrotate\n• Alert on local-vs-SIEM gaps\n• Close with evidence\n\nATT&CK: None (misconfiguration) · watch: T1685.006"
       }
      ],
      "wt": [
@@ -4250,7 +4250,7 @@
       {
        "t": "para",
        "q": "List your next actions in order, and map the activity to MITRE ATT&CK.",
-       "m": "Next actions:\n• Close with INC-8812 evidence\n• Verify export hash on FILESRV\n• Set Security log size/archive\n• Remind: clears need SOC notice\n\nATT&CK: None (benign) · watch: T1070.001 Clear Logs"
+       "m": "Next actions:\n• Close with INC-8812 evidence\n• Verify export hash on FILESRV\n• Set Security log size/archive\n• Remind: clears need SOC notice\n\nATT&CK: None (benign) · watch: T1685.005 Clear Logs"
       }
      ],
      "wt": [

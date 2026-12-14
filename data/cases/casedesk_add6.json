@@ -208,6 +208,11 @@
    "Active Directory",
    "Identity",
    "Evidence"
+  ],
+  "refs": [
+   "host-dc-02",
+   "host-ws-ops-17",
+   "ioc-dom-training-example"
   ]
  },
  {
@@ -419,6 +424,13 @@
    "Cloud",
    "SaaS",
    "Identity"
+  ],
+  "refs": [
+   "host-app-report-02",
+   "host-app-train-71",
+   "host-cloud-410",
+   "ioc-dom-training-example",
+   "usr-r-nabil"
   ]
  },
  {
@@ -614,6 +626,10 @@
    "DFIR",
    "BCDR",
    "Recovery"
+  ],
+  "refs": [
+   "host-app-07",
+   "ip-10-20-4-27"
   ]
  }
 ]

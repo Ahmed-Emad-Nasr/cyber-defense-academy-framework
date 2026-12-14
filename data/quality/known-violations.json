@@ -1,0 +1,17 @@
+{
+ "note": "Known data-quality violations. check:data fails on any violation NOT listed here; fix items and re-run with --update-ratchet to shrink the list.",
+ "violations": {
+  "tp-ioc-not-in-logs": [
+   "S10#9004:203.0.113.71:4444",
+   "S14#9404:CVE-2027-1180",
+   "S2#8209:vm-portal-auth.example",
+   "S4#8402:a87db0e4ebabf065fa632dddd6597eb961286e8b4bb2ef9f815c6b7f3063733a",
+   "S4#8404:vssadmin delete shadows /all /quiet",
+   "S5#8501:comsvcs.dll MiniDump",
+   "S5#8507:DCSync"
+  ],
+  "alert-type-over-two": [
+   "inbound email containing suspicious external link"
+  ]
+ }
+}

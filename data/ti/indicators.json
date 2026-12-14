@@ -1,0 +1,8441 @@
+{
+ "note": "External indicators referenced by alerts and cases (all fictional: RFC 5737 IPs, .example domains, synthetic hashes). verdict: lab TIP, else alert ground truth, else unknown.",
+ "indicators": [
+  {
+   "id": "ioc-dom-admin-portal-review-example",
+   "type": "domain",
+   "value": "admin-portal-review.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa084"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-ads-track-example",
+   "type": "domain",
+   "value": "ads-track.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-ep03"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-agency-share-example",
+   "type": "domain",
+   "value": "agency-share.example",
+   "verdict": "clean",
+   "desc": "Domain · creative agency (contracted)",
+   "sources": [
+    "alert-s3-8309",
+    "alert-s8-8804"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-ai-chat-public-example",
+   "type": "domain",
+   "value": "ai-chat-public.example",
+   "verdict": "clean",
+   "desc": "Domain · public AI chatbot (not approved for company data)",
+   "sources": [
+    "alert-s22-10204"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-anydesk-portable-example",
+   "type": "domain",
+   "value": "anydesk-portable.example",
+   "verdict": "malicious",
+   "desc": "Domain · registered 2027-05-31 · unapproved remote access tool installed",
+   "sources": [
+    "alert-s30-103003"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-api-aiwriter-example",
+   "type": "domain",
+   "value": "api.aiwriter.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-mt07"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-api-monitor-example",
+   "type": "domain",
+   "value": "api.monitor.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-px07"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-api-shop-example",
+   "type": "domain",
+   "value": "api.shop.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-w04"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-api-telegram-example",
+   "type": "domain",
+   "value": "api.telegram.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-ep04"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-api-ticketing-example",
+   "type": "domain",
+   "value": "api.ticketing.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-px07"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-avsvc-telemetry-example",
+   "type": "domain",
+   "value": "avsvc-telemetry.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-o05",
+    "case-hi06"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-backup-vault-example",
+   "type": "domain",
+   "value": "backup-vault.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-hn06"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-benefit-enrol-update-example",
+   "type": "domain",
+   "value": "benefit-enrol-update.example",
+   "verdict": "malicious",
+   "desc": "Domain · registered 2027-04-17 · sign-in from a mobile carrier then from a hosting provider",
+   "sources": [
+    "alert-s25-102502"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-board-secretariat-example",
+   "type": "domain",
+   "value": "board-secretariat.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa086"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-brightpath-catering-example",
+   "type": "domain",
+   "value": "brightpath-catering.example",
+   "verdict": "clean",
+   "desc": "Domain · registered 2027-03-20 · catering company website · no detections",
+   "sources": [
+    "alert-s2-8204"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-bulk-mailer-saas-example",
+   "type": "domain",
+   "value": "bulk.mailer-saas.example",
+   "verdict": "clean",
+   "desc": "Domain · email service provider",
+   "sources": [
+    "alert-s1-8105"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-casino-bonus-example",
+   "type": "domain",
+   "value": "casino-bonus.example",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s15-9506"
+   ],
+   "src": "ground-truth",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-cdn-copperlamp-example",
+   "type": "domain",
+   "value": "cdn-copperlamp.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-de01"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-cdn-docs-share-example",
+   "type": "domain",
+   "value": "cdn-docs-share.example",
+   "verdict": "malicious",
+   "desc": "Domain · registered 2027-04-28 · HTA lures and PowerShell C2",
+   "sources": [
+    "alert-s18-9803"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-cdn-edge-sync-example",
+   "type": "domain",
+   "value": "cdn-edge-sync.example",
+   "verdict": "malicious",
+   "desc": "Domain · registered 2027-04-20 · C2 over HTTPS POST (2-minute beacon)",
+   "sources": [
+    "alert-s12-9202",
+    "alert-s12-9206"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-cdn-invoices-example",
+   "type": "domain",
+   "value": "cdn-invoices.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-e01"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-cdn-sct-example",
+   "type": "domain",
+   "value": "cdn-sct.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-hu03"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-cdn-static-assets-example",
+   "type": "domain",
+   "value": "cdn.static-assets.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-f06"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-cdn-sync-check-example",
+   "type": "domain",
+   "value": "cdn-sync-check.example",
+   "verdict": "malicious",
+   "desc": "Domain · 6 days old · loader C2 (Logistics-ISAC)",
+   "sources": [
+    "alert-s24-24001",
+    "case-hn01",
+    "case-ie02"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-chat-public-ai-example",
+   "type": "domain",
+   "value": "chat.public-ai.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-mt02"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-chat-widget-vendor-example",
+   "type": "domain",
+   "value": "chat-widget.vendor.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-ap07"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-cloud-newedr-example",
+   "type": "domain",
+   "value": "cloud.newedr.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-bn04"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-code-host-example",
+   "type": "domain",
+   "value": "code-host.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s11-9107"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-colab-share-example",
+   "type": "domain",
+   "value": "colab-share.example",
+   "verdict": "malicious",
+   "desc": "Domain · registered 2027-07-18 · new saas service accessed by many users",
+   "sources": [
+    "alert-s36-103606"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-collect-aiwriter-cdn-example",
+   "type": "domain",
+   "value": "collect.aiwriter-cdn.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-mt07"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-collect-forms-eu-example",
+   "type": "domain",
+   "value": "collect-forms-eu.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa072"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-corp-account-notice-example",
+   "type": "domain",
+   "value": "corp-account-notice.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa075"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-corp-benefits-enrolment-example",
+   "type": "domain",
+   "value": "corp-benefits-enrolment.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa046"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-corp-helpdesk-verify-example",
+   "type": "domain",
+   "value": "corp-helpdesk-verify.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa100"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-corp-it-mobile-verify-example",
+   "type": "domain",
+   "value": "corp-it-mobile-verify.example",
+   "verdict": "malicious",
+   "desc": "Domain · registered 2027-04-24 · mobile browser blocked: newly registered domain",
+   "sources": [
+    "alert-s25-102504"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-corp-marketing-example",
+   "type": "domain",
+   "value": "corp-marketing.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa088"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-corp-mfa-reenroll-example",
+   "type": "domain",
+   "value": "corp-mfa-reenroll.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa044"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-corp-phone-system-example",
+   "type": "domain",
+   "value": "corp-phone-system.example",
+   "verdict": "malicious",
+   "desc": "Domain · voicemail lures",
+   "sources": [
+    "alert-s19-9903"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-corp-sso-verify-example",
+   "type": "domain",
+   "value": "corp-sso-verify.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa027"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-corp-updates-example",
+   "type": "domain",
+   "value": "corp-updates.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-ph03"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-courier-status-update-example",
+   "type": "domain",
+   "value": "courier-status-update.example",
+   "verdict": "malicious",
+   "desc": "Domain · registered 2027-04-22 · html attachment builds a file in the browser",
+   "sources": [
+    "alert-s26-102604"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-crm-saas-example",
+   "type": "domain",
+   "value": "crm.saas.example",
+   "verdict": "clean",
+   "desc": "Domain · company CRM vendor",
+   "sources": [
+    "alert-s19-9901"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-customs-portal-example",
+   "type": "domain",
+   "value": "customs-portal.example",
+   "verdict": "clean",
+   "desc": "Domain · national customs e-portal",
+   "sources": [
+    "alert-s22-10206"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-data-sync-example",
+   "type": "domain",
+   "value": "data-sync.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-hn02"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-delta-example",
+   "type": "domain",
+   "value": "delta.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-in05",
+    "case-od01"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-dnscdn-sync-example",
+   "type": "domain",
+   "value": "dnscdn-sync.example",
+   "verdict": "malicious",
+   "desc": "Domain · registered 2027-07-31 · high volume of long dns queries to one domain",
+   "sources": [
+    "alert-s39-103901"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-docs-cloudshare-example",
+   "type": "domain",
+   "value": "docs.cloudshare.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-ph01"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-docs-partner-share-example",
+   "type": "domain",
+   "value": "docs-partner-share.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa035"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-docs-sign-review-example",
+   "type": "domain",
+   "value": "docs-sign-review.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-m03"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-driver-fix-center-example",
+   "type": "domain",
+   "value": "driver-fix-center.example",
+   "verdict": "malicious",
+   "desc": "Domain · fake driver updater · drops RATs",
+   "sources": [
+    "alert-s23-10303"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-email-teams-office-example",
+   "type": "domain",
+   "value": "email.teams.office.example",
+   "verdict": "clean",
+   "desc": "Domain · Microsoft 365 notifications",
+   "sources": [],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-esign-saas-example",
+   "type": "domain",
+   "value": "esign.saas.example",
+   "verdict": "clean",
+   "desc": "Domain · e-signature provider · approved",
+   "sources": [
+    "alert-s1-8107"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-esign-verify-docs-example",
+   "type": "domain",
+   "value": "esign-verify-docs.example",
+   "verdict": "malicious",
+   "desc": "Domain · registered 2027-04-12 · OAuth consent phishing lure",
+   "sources": [
+    "alert-s3-8305"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-esp-mailer-example",
+   "type": "domain",
+   "value": "esp-mailer.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-ph03"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-fastship-delivery-example",
+   "type": "domain",
+   "value": "fastship-delivery.example",
+   "verdict": "suspicious",
+   "desc": "Domain · registered 2027-03-29 · impersonates a courier",
+   "sources": [],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-fastship-track-example",
+   "type": "domain",
+   "value": "fastship-track.example",
+   "verdict": "malicious",
+   "desc": "Domain · registered 2027-04-09 · C2 (beacon 60 s) · resolves to 198.51.100.78",
+   "sources": [
+    "alert-s1-8106",
+    "alert-s1-8108"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-file-share-cdn-example",
+   "type": "domain",
+   "value": "file-share-cdn.example",
+   "verdict": "suspicious",
+   "desc": "Domain · registered 2027-04-09 · file hosting used by loaders",
+   "sources": [
+    "alert-s4-8402"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-filedrop-eu-example",
+   "type": "domain",
+   "value": "filedrop-eu.example",
+   "verdict": "malicious",
+   "desc": "Domain · registered 2027-05-10 · large upload to an anonymous file-drop site",
+   "sources": [
+    "alert-s27-102702"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-files-share-example",
+   "type": "domain",
+   "value": "files-share.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-dc06"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-fonts-cdn-example",
+   "type": "domain",
+   "value": "fonts.cdn.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-f06"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-free-office-tools-example",
+   "type": "domain",
+   "value": "free-office-tools.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-ql02"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-free-pdf-convert-example",
+   "type": "domain",
+   "value": "free-pdf-convert.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-e08"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-free-pdf-tools-example",
+   "type": "domain",
+   "value": "free-pdf-tools.example",
+   "verdict": "suspicious",
+   "desc": "Domain · software bundler (adware installers)",
+   "sources": [
+    "alert-s17-9702"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-free-streams-example",
+   "type": "domain",
+   "value": "free-streams.example",
+   "verdict": "malicious",
+   "desc": "Domain · registered 2027-05-21 · browser mining script on a website",
+   "sources": [
+    "alert-s29-102904"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-freemail-example",
+   "type": "domain",
+   "value": "freemail.example",
+   "verdict": "clean",
+   "desc": "Domain · free consumer email provider",
+   "sources": [],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-freemail-mail-example",
+   "type": "domain",
+   "value": "freemail-mail.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa053",
+    "case-pa087"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-freesoft-example",
+   "type": "domain",
+   "value": "freesoft.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-eb16"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-freight-docs-delivery-example",
+   "type": "domain",
+   "value": "freight-docs-delivery.example",
+   "verdict": "malicious",
+   "desc": "Domain · registered 2027-05-05 · email with disk image attachment",
+   "sources": [
+    "alert-s26-102601"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-github-example",
+   "type": "domain",
+   "value": "github.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-d04"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-github-like-example",
+   "type": "domain",
+   "value": "github-like.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-cl06"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-helpconnect-support-example",
+   "type": "domain",
+   "value": "helpconnect-support.example",
+   "verdict": "malicious",
+   "desc": "Domain · registered 2027-04-24 · distributes a legitimate remote tool for tech-support scams",
+   "sources": [
+    "alert-s13-9302"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-hwpqzklrtbnu-example",
+   "type": "domain",
+   "value": "hwpqzklrtbnu.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-n03"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-img-cdn-static-example",
+   "type": "domain",
+   "value": "img-cdn-static.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-ic08"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-industry-weekly-example",
+   "type": "domain",
+   "value": "industry-weekly.example",
+   "verdict": "clean",
+   "desc": "Domain · registered 2014-03-02 · newsletter publisher · no detections",
+   "sources": [
+    "alert-s1-8101"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-ledger-audit-example",
+   "type": "domain",
+   "value": "ledger-audit.example",
+   "verdict": "clean",
+   "desc": "Domain · registered 2018 · audit firm",
+   "sources": [
+    "alert-s3-8304",
+    "alert-s8-8805"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-legacy-admin-delta-example",
+   "type": "domain",
+   "value": "legacy-admin.delta.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-in05"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-license-cadtool-example",
+   "type": "domain",
+   "value": "license.cadtool.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-de06"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-login-corp-docs-example",
+   "type": "domain",
+   "value": "login-corp-docs.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-gh01"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-login-secure-check-example",
+   "type": "domain",
+   "value": "login-secure-check.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-dc03"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-m365-account-alerts-example",
+   "type": "domain",
+   "value": "m365-account-alerts.example",
+   "verdict": "malicious",
+   "desc": "Domain · registered 2027-04-10 · phishing (Microsoft 365 credential page) · hosted on 203.0.113.94",
+   "sources": [
+    "alert-s1-8102",
+    "alert-s1-8103"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-m365-login-secure-proxy-example",
+   "type": "domain",
+   "value": "m365-login-secure-proxy.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa083"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-m365-mfa-renew-example",
+   "type": "domain",
+   "value": "m365-mfa-renew.example",
+   "verdict": "malicious",
+   "desc": "Domain · registered 2027-04-30 · QR-code MFA phishing",
+   "sources": [
+    "alert-s19-9902"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-m365-secure-login-example",
+   "type": "domain",
+   "value": "m365-secure-login.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-p06"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-m365-secure-signin-example",
+   "type": "domain",
+   "value": "m365-secure-signin.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa026"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-m365-updates-desk-example",
+   "type": "domain",
+   "value": "m365-updates-desk.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa064"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-mail-delta-example",
+   "type": "domain",
+   "value": "mail.delta.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-in05"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-mail-freemail-example",
+   "type": "domain",
+   "value": "mail.freemail.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s22-10205"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-mfa-reset-verify-example",
+   "type": "domain",
+   "value": "mfa-reset-verify.example",
+   "verdict": "malicious",
+   "desc": "Domain · registered 2027-04-23 · user-reported suspicious sms with a link",
+   "sources": [
+    "alert-s25-102505"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-monitor-vendor-example",
+   "type": "domain",
+   "value": "monitor-vendor.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-w06"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-news-portal-example",
+   "type": "domain",
+   "value": "news-portal.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-ep02"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-office-example",
+   "type": "domain",
+   "value": "office.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s39-103906"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-onedrive-quota-alert-example",
+   "type": "domain",
+   "value": "onedrive-quota-alert.example",
+   "verdict": "malicious",
+   "desc": "Domain · storage-full phishing",
+   "sources": [
+    "alert-s19-9905"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-parcel-redelivery-example",
+   "type": "domain",
+   "value": "parcel-redelivery.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-sm08"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-parking-permit-renew-example",
+   "type": "domain",
+   "value": "parking-permit-renew.example",
+   "verdict": "malicious",
+   "desc": "Domain · registered 2027-05-02 · inbound email with image-only body and qr code",
+   "sources": [
+    "alert-s25-102501"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-partner-docs-view-example",
+   "type": "domain",
+   "value": "partner-docs-view.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa061"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-partnerco-group-example",
+   "type": "domain",
+   "value": "partnerco-group.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa099"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-paste-bin-example",
+   "type": "domain",
+   "value": "paste-bin.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-nw03"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-paste-drop-example",
+   "type": "domain",
+   "value": "paste-drop.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-sm07"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-payroll-services-hub-example",
+   "type": "domain",
+   "value": "payroll-services-hub.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa051"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-pdf-convert-free-example",
+   "type": "domain",
+   "value": "pdf-convert-free.example",
+   "verdict": "malicious",
+   "desc": "Domain · registered 2027-05-08 · browser credential store read by an unsigned process",
+   "sources": [
+    "alert-s27-102701"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-personal-cloud-box-example",
+   "type": "domain",
+   "value": "personal-cloud-box.example",
+   "verdict": "malicious",
+   "desc": "Domain · registered 2027-07-21 · upload to personal cloud storage",
+   "sources": [
+    "alert-s39-103905"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-phishsim-training-example",
+   "type": "domain",
+   "value": "phishsim-training.example",
+   "verdict": "clean",
+   "desc": "Domain · security awareness platform (simulated phishing)",
+   "sources": [
+    "alert-s2-8208"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-pkg-mirror-cdn-example",
+   "type": "domain",
+   "value": "pkg-mirror-cdn.example",
+   "verdict": "malicious",
+   "desc": "Domain · registered 2027-08-26 · new dependency with a name close to a popular library",
+   "sources": [
+    "alert-s42-104201"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-pool-mine-xmr-example",
+   "type": "domain",
+   "value": "pool.mine-xmr.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-c04"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-pool-minecoin-example",
+   "type": "domain",
+   "value": "pool.minecoin.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-cl04"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-poolx-mine-example",
+   "type": "domain",
+   "value": "poolx-mine.example",
+   "verdict": "malicious",
+   "desc": "Domain · registered 2027-05-11 · connection to a known mining pool",
+   "sources": [
+    "alert-s29-102901"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-pricing-sheet-share-example",
+   "type": "domain",
+   "value": "pricing-sheet-share.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa068"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-project-files-hub-example",
+   "type": "domain",
+   "value": "project-files-hub.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa099"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-pvdkzqtnxbe-example",
+   "type": "domain",
+   "value": "pvdkzqtnxbe.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-n03"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-qa-support-portal-example",
+   "type": "domain",
+   "value": "qa-support-portal.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-qm04"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-qkrvzpexmto-example",
+   "type": "domain",
+   "value": "qkrvzpexmto.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-n03"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-quicknotes-ai-example",
+   "type": "domain",
+   "value": "quicknotes-ai.example",
+   "verdict": "malicious",
+   "desc": "Domain · registered 2027-07-09 · third-party app granted access to all files",
+   "sources": [
+    "alert-s36-103603"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-quote-share-notes-example",
+   "type": "domain",
+   "value": "quote-share-notes.example",
+   "verdict": "malicious",
+   "desc": "Domain · registered 2027-05-10 · onenote document launched a script",
+   "sources": [
+    "alert-s26-102603"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-rd-pro-example",
+   "type": "domain",
+   "value": "rd-pro.example",
+   "verdict": "clean",
+   "desc": "Domain · RemoteDesk Pro vendor (approved RMM)",
+   "sources": [],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-regional-news-feed-example",
+   "type": "domain",
+   "value": "regional-news-feed.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-de02",
+    "case-de06"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-relay-bulk-sender-io-example",
+   "type": "domain",
+   "value": "relay.bulk-sender-io.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa070"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-rewards-corp-shop-example",
+   "type": "domain",
+   "value": "rewards.corp-shop.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-ap05"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-rtqbnmswoplke-example",
+   "type": "domain",
+   "value": "rtqbnmswoplke.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-n03"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-safe-account-center-example",
+   "type": "domain",
+   "value": "safe-account-center.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa095"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-secure-docs-viewer-example",
+   "type": "domain",
+   "value": "secure-docs-viewer.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa052"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-secure-parcel-track-example",
+   "type": "domain",
+   "value": "secure-parcel-track.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-ph06"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-sendbig-files-example",
+   "type": "domain",
+   "value": "sendbig-files.example",
+   "verdict": "clean",
+   "desc": "Domain · public large-file transfer (not approved)",
+   "sources": [
+    "alert-s22-10203"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-sharepoint-docs-portal-example",
+   "type": "domain",
+   "value": "sharepoint-docs-portal.example",
+   "verdict": "malicious",
+   "desc": "Domain · registered 2027-04-11 · SharePoint-themed credential harvesting · kit asks for password and OTP",
+   "sources": [
+    "alert-s2-8201",
+    "alert-s2-8202",
+    "alert-s2-8206",
+    "alert-s2-8207"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-soft-crackz-example",
+   "type": "domain",
+   "value": "soft-crackz.example",
+   "verdict": "malicious",
+   "desc": "Domain · pirated software with trojans",
+   "sources": [
+    "alert-s17-9703"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-spoof-relay-eu-example",
+   "type": "domain",
+   "value": "spoof-relay-eu.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa066"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-sql-01-delta-example",
+   "type": "domain",
+   "value": "sql-01.delta.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-ih03"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-status-corp-monitor-example",
+   "type": "domain",
+   "value": "status.corp-monitor.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s39-103902",
+    "alert-s40-104005"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-status-vendor-example",
+   "type": "domain",
+   "value": "status.vendor.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-de06"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-storage-api-example",
+   "type": "domain",
+   "value": "storage-api.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-fr04"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-storage-web-cloudhost-example",
+   "type": "domain",
+   "value": "storage-web.cloudhost.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa072"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-store-backup-example",
+   "type": "domain",
+   "value": "store-backup.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-x06"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-summer-launch-corp-example",
+   "type": "domain",
+   "value": "summer-launch-corp.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-px08"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-supp1ier-one-example",
+   "type": "domain",
+   "value": "supp1ier-one.example",
+   "verdict": "suspicious",
+   "desc": "Domain · registered 2027-04-11 · lookalike of supplier-one.example (l → 1)",
+   "sources": [
+    "alert-s3-8301",
+    "alert-s3-8308"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-supplier-one-eu-example",
+   "type": "domain",
+   "value": "supplier-one-eu.example",
+   "verdict": "clean",
+   "desc": "Domain · registered 2015 · Supplier One EU subsidiary",
+   "sources": [
+    "alert-s3-8302"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-supplier-one-example",
+   "type": "domain",
+   "value": "supplier-one.example",
+   "verdict": "clean",
+   "desc": "Domain · registered 2009 · approved vendor",
+   "sources": [
+    "alert-s1-8104",
+    "alert-s3-8302",
+    "alert-s3-8301"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-survey-tool-example",
+   "type": "domain",
+   "value": "survey-tool.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-eb04"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-t-cdn-metrics-example",
+   "type": "domain",
+   "value": "t.cdn-metrics.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-n02"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-t-dnscdn-sync-example",
+   "type": "domain",
+   "value": "t.dnscdn-sync.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s39-103901"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-team-sync-agenda-example",
+   "type": "domain",
+   "value": "team-sync-agenda.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa063"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-teams-office-example",
+   "type": "domain",
+   "value": "teams.office.example",
+   "verdict": "clean",
+   "desc": "Domain · Microsoft 365",
+   "sources": [
+    "alert-s2-8210"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-telemetry-backupvendor-example",
+   "type": "domain",
+   "value": "telemetry.backupvendor.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-bn01"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-telemetry-os-vendor-example",
+   "type": "domain",
+   "value": "telemetry.os-vendor.example",
+   "verdict": "clean",
+   "desc": "Domain · OS vendor telemetry since 2015",
+   "sources": [
+    "alert-s24-24002",
+    "case-hn01"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-tiles-weather-example",
+   "type": "domain",
+   "value": "tiles.weather.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-de06"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-track-parcel-example",
+   "type": "domain",
+   "value": "track-parcel.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-e06"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-training-example",
+   "type": "domain",
+   "value": "training.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-adv01",
+    "case-adv05",
+    "case-adv06"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-transfer-creativeshare-example",
+   "type": "domain",
+   "value": "transfer.creativeshare.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-bn06"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-transfer-files-example",
+   "type": "domain",
+   "value": "transfer-files.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-d07"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-trk-esp-mailer-example",
+   "type": "domain",
+   "value": "trk.esp-mailer.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-ph03"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-trusted-bank-example",
+   "type": "domain",
+   "value": "trusted-bank.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa095"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-update-cdn-sync-example",
+   "type": "domain",
+   "value": "update-cdn-sync.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-n01"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-update-pdfvendor-example",
+   "type": "domain",
+   "value": "update.pdfvendor.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-px02"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-updates-pdfvendor-example",
+   "type": "domain",
+   "value": "updates.pdfvendor.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-r04"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-upload-agency-share-example",
+   "type": "domain",
+   "value": "upload.agency-share.example",
+   "verdict": "clean",
+   "desc": "Domain · agency file portal",
+   "sources": [],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-upload-personal-drive-example",
+   "type": "domain",
+   "value": "upload.personal-drive.example",
+   "verdict": "clean",
+   "desc": "Domain · consumer cloud storage (not approved for company data)",
+   "sources": [
+    "alert-s8-8803"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-upload-share-drop-example",
+   "type": "domain",
+   "value": "upload.share-drop.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-n04"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-vendor-example",
+   "type": "domain",
+   "value": "vendor.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-hi06"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-vm-notify-center-example",
+   "type": "domain",
+   "value": "vm-notify-center.example",
+   "verdict": "suspicious",
+   "desc": "Domain · registered 2027-04-12",
+   "sources": [],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-vm-portal-auth-example",
+   "type": "domain",
+   "value": "vm-portal-auth.example",
+   "verdict": "malicious",
+   "desc": "Domain · phishing collection endpoint",
+   "sources": [
+    "alert-s2-8209"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-voicemail-audio-portal-example",
+   "type": "domain",
+   "value": "voicemail-audio-portal.example",
+   "verdict": "malicious",
+   "desc": "Domain · credential harvesting page",
+   "sources": [
+    "alert-s19-9903"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-vpn-delta-example",
+   "type": "domain",
+   "value": "vpn.delta.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-in05",
+    "case-in06"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-windowsupdate-example",
+   "type": "domain",
+   "value": "windowsupdate.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-n02",
+    "case-nw03"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-www-shop-example",
+   "type": "domain",
+   "value": "www.shop.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-o08"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-zoom-update-mac-example",
+   "type": "domain",
+   "value": "zoom-update-mac.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-sm03"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-dom-zxlmvoeqpaa-example",
+   "type": "domain",
+   "value": "zxlmvoeqpaa.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-n03"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-a-kareem-partner-firm-example",
+   "type": "email",
+   "value": "a.kareem@partner-firm.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-ph01"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-a-kareem-partnerco-group-example",
+   "type": "email",
+   "value": "a.kareem@partnerco-group.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa035"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-a-nabil-work-freemail-mail-example",
+   "type": "email",
+   "value": "a.nabil.work@freemail-mail.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa053"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-accounts-service-notice-center-example",
+   "type": "email",
+   "value": "accounts@service-notice-center.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa041"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-accounts-supp1ier-one-example",
+   "type": "email",
+   "value": "accounts@supp1ier-one.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s3-8301"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-accounts-supplier-gulf-example",
+   "type": "email",
+   "value": "accounts@supplier-gulf.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-p02"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-accounts-trade-accounts-ltd-example",
+   "type": "email",
+   "value": "accounts@trade-accounts-ltd.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa008"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-accounts-verify-account-hub-example",
+   "type": "email",
+   "value": "accounts@verify-account-hub.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa076"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-accts-rv-freemail-example",
+   "type": "email",
+   "value": "accts.rv@freemail.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-p07"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-admin-cloud-admin-notify-example",
+   "type": "email",
+   "value": "admin@cloud-admin-notify.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa078"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-admin-mailbox-quota-update-example",
+   "type": "email",
+   "value": "admin@mailbox-quota-update.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa011"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-ahmed-k-vendor-example",
+   "type": "email",
+   "value": "ahmed.k@vendor.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-ap02"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-alerts-awareness-trainer-example",
+   "type": "email",
+   "value": "alerts@awareness-trainer.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa007"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-alerts-nilebank-secure-alert-example",
+   "type": "email",
+   "value": "alerts@nilebank-secure-alert.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa013"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-alex-crypto-grow-fund-example",
+   "type": "email",
+   "value": "alex@crypto-grow-fund.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa021"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-ap-customer-alpha-example",
+   "type": "email",
+   "value": "ap@customer-alpha.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-gh04"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-ap-supplier-one-eu-example",
+   "type": "email",
+   "value": "ap@supplier-one-eu.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s3-8302"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-apps-workflow-helper-app-example",
+   "type": "email",
+   "value": "apps@workflow-helper-app.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa082"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-ar-desk-mailbox-pro-example",
+   "type": "email",
+   "value": "ar.desk@mailbox-pro.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-qm03"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-ar-nlle-trading-example",
+   "type": "email",
+   "value": "ar@nlle-trading.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa032"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-ar-orbit-components-ltd-example",
+   "type": "email",
+   "value": "ar@orbit-components-ltd.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa077"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-ar-skyline-logistic-example",
+   "type": "email",
+   "value": "ar@skyline-logistic.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa062"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-ar-skyline-logistics-example",
+   "type": "email",
+   "value": "ar@skyline-logistics.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa024",
+    "case-pa070"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-archive-mailbox-export-example",
+   "type": "email",
+   "value": "archive@mailbox-export.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa084"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-archive-outside-example",
+   "type": "email",
+   "value": "archive@outside.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-adv01"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-audit-ledger-audit-example",
+   "type": "email",
+   "value": "audit@ledger-audit.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s3-8304",
+    "alert-s8-8805"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-benefits-benefits-open-enrolment-example",
+   "type": "email",
+   "value": "benefits@benefits-open-enrolment.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa054"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-benefits-corp-benefits-enrolment-example",
+   "type": "email",
+   "value": "benefits@corp-benefits-enrolment.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa046"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-billing-antivirus-renewal-billing-example",
+   "type": "email",
+   "value": "billing@antivirus-renewal-billing.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa060"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-billing-delta-frieght-example",
+   "type": "email",
+   "value": "billing@delta-frieght.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-od01"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-billing-delta-it-services-example",
+   "type": "email",
+   "value": "billing@delta-it-services.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa081"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-billing-deltapaper-supplies-example",
+   "type": "email",
+   "value": "billing@deltapaper-supplies.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa014"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-billing-gamma-foods-example",
+   "type": "email",
+   "value": "billing@gamma-foods.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-gh04"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-billing-invoices-paypa1-com",
+   "type": "email",
+   "value": "billing@invoices-paypa1.com",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-dd04"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-billing-nile-invoice-portal-example",
+   "type": "email",
+   "value": "billing@nile-invoice-portal.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-dc01"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-billing-nile-steel-example",
+   "type": "email",
+   "value": "billing@nile-steel.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-p04"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-billing-secureshield-renewal-example",
+   "type": "email",
+   "value": "billing@secureshield-renewal.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa023"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-billing-supplier-one-example",
+   "type": "email",
+   "value": "billing@supplier-one.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s1-8104"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-billing-vendor-pay-example",
+   "type": "email",
+   "value": "billing@vendor-pay.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-eb03"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-board-office-board-secretariat-example",
+   "type": "email",
+   "value": "board-office@board-secretariat.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa086"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-bounce-mx-relay-example",
+   "type": "email",
+   "value": "bounce@mx-relay.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-ph07"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-bulk-list-subscribe-bulk-example",
+   "type": "email",
+   "value": "bulk@list-subscribe-bulk.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa067"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-candidate118-freemail-example",
+   "type": "email",
+   "value": "candidate118@freemail.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s22-10201"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-care-corp-marketing-example",
+   "type": "email",
+   "value": "care@corp-marketing.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa088"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-ceo-office-outlook-mail-example",
+   "type": "email",
+   "value": "ceo.office@outlook-mail.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-ph07"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-cfo-office-mailbox-example",
+   "type": "email",
+   "value": "cfo-office@mailbox.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-ph07"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-checkin-checkin-eventhub-example",
+   "type": "email",
+   "value": "checkin@checkin.eventhub.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s25-102506"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-claims-holiday-winners-club-example",
+   "type": "email",
+   "value": "claims@holiday-winners-club.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa003"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-consent-docs-assistant-app-example",
+   "type": "email",
+   "value": "consent@docs-assistant-app.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa058"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-consultant-x-partner-mail-example",
+   "type": "email",
+   "value": "consultant_x@partner-mail.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-m06"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-cv-recruit-talent-pool-example",
+   "type": "email",
+   "value": "cv@recruit-talent-pool.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa056"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-d-gamal-corp-finance-office-example",
+   "type": "email",
+   "value": "d.gamal@corp-finance-office.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa071"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-deals-crm-saas-example",
+   "type": "email",
+   "value": "deals@crm.saas.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s19-9901"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-delivery-parcel-notice-example",
+   "type": "email",
+   "value": "delivery@parcel-notice.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-eb02"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-dina-gamal-cfo-freemail-mail-example",
+   "type": "email",
+   "value": "dina.gamal.cfo@freemail-mail.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa048"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-docs-freight-docs-delivery-example",
+   "type": "email",
+   "value": "docs@freight-docs-delivery.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s26-102601"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-docs-freight-forward-docs-example",
+   "type": "email",
+   "value": "docs@freight-forward-docs.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa040"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-docs-procure-documents-eu-example",
+   "type": "email",
+   "value": "docs@procure-documents-eu.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa080"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-dse-docu-sign-secure-example",
+   "type": "email",
+   "value": "dse@docu-sign-secure.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa012"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-dse-esign-vendor-example",
+   "type": "email",
+   "value": "dse@esign-vendor.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-bn08"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-dse-na-esign-saas-example",
+   "type": "email",
+   "value": "dse_na@esign.saas.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s1-8107"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-etl-runner-data-lake-prod-iam",
+   "type": "email",
+   "value": "etl-runner@data-lake-prod.iam",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-cn06"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-events-brightpath-catering-example",
+   "type": "email",
+   "value": "events@brightpath-catering.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s2-8204"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-exchadmin-admin-portal-review-example",
+   "type": "email",
+   "value": "exchadmin@admin-portal-review.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa084"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-facilities-corp-parking-access-example",
+   "type": "email",
+   "value": "facilities@corp-parking-access.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa030"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-facilities-corp-parking-portal-example",
+   "type": "email",
+   "value": "facilities@corp-parking-portal.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-mt01"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-fin-director-corp-bonus-notice-example",
+   "type": "email",
+   "value": "fin-director@corp-bonus-notice.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa042"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-finance-beta-retail-example",
+   "type": "email",
+   "value": "finance@beta-retail.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-gh04"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-growth-rankboost-pros-example",
+   "type": "email",
+   "value": "growth@rankboost-pros.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa018"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-h-mansour-partnerco-group-example",
+   "type": "email",
+   "value": "h.mansour@partnerco-group.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa015",
+    "case-pa038",
+    "case-pa061"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-hello-secure-academy-example",
+   "type": "email",
+   "value": "hello@secure-academy.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa047"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-helpdesk-corp-helpdesk-verify-example",
+   "type": "email",
+   "value": "helpdesk@corp-helpdesk-verify.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa100"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-helpdesk-itsupport-corp-example",
+   "type": "email",
+   "value": "helpdesk@itsupport-corp.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-cl05"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-helpdesk-notice-corp-itdesk-support-example",
+   "type": "email",
+   "value": "helpdesk-notice@corp-itdesk-support.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa001"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-hnabil-home-freemail-example",
+   "type": "email",
+   "value": "hnabil.home@freemail.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-d01"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-hr-corp-exarnple-example",
+   "type": "email",
+   "value": "hr@corp-exarnple.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa010"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-hr-hr-documents-portal-example",
+   "type": "email",
+   "value": "hr@hr-documents-portal.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa085"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-hr-hr-portal-update-qr-example",
+   "type": "email",
+   "value": "hr@hr-portal-update-qr.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa059"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-hr-info-pay-portal-updates-example",
+   "type": "email",
+   "value": "hr-info@pay-portal-updates.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa039"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-invites-meeting-hub-invite-example",
+   "type": "email",
+   "value": "invites@meeting-hub-invite.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa036"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-invoice-inv-delivery-center-example",
+   "type": "email",
+   "value": "invoice@inv-delivery-center.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa089"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-invoices-orbit-telecom-example",
+   "type": "email",
+   "value": "invoices@orbit-telecom.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa049"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-it-helpdesk-corp-examp1e-example",
+   "type": "email",
+   "value": "it-helpdesk@corp-examp1e.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-p01"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-it-phishsim-training-example",
+   "type": "email",
+   "value": "it@phishsim-training.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s2-8208"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-it-updates-m365-updates-desk-example",
+   "type": "email",
+   "value": "it-updates@m365-updates-desk.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa064"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-k-fathi-ceo-freemail-example",
+   "type": "email",
+   "value": "k.fathi.ceo@freemail.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-p03"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-k-fathi-ceo-freemail-mail-example",
+   "type": "email",
+   "value": "k.fathi.ceo@freemail-mail.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa002"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-k-fathi-office-protonbox-example",
+   "type": "email",
+   "value": "k.fathi.office@protonbox.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa002"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-k-fathi-office-protonmail-example",
+   "type": "email",
+   "value": "k.fathi.office@protonmail.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-p03"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-karim-saleh-corp-freemail-example",
+   "type": "email",
+   "value": "karim.saleh.corp@freemail.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-ph05"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-legal-brightpath-catering-example",
+   "type": "email",
+   "value": "legal@brightpath-catering.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s36-103604"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-legal-law-notices-egypt-example",
+   "type": "email",
+   "value": "legal@law-notices-egypt.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa034"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-lina-talent-senior-search-partners-example",
+   "type": "email",
+   "value": "lina.talent@senior-search-partners.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa074"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-lina-talent-talent-bridge-careers-example",
+   "type": "email",
+   "value": "lina.talent@talent-bridge-careers.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa022"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-login-m365-login-secure-proxy-example",
+   "type": "email",
+   "value": "login@m365-login-secure-proxy.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa083"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-mfa-corp-mfa-reenroll-example",
+   "type": "email",
+   "value": "mfa@corp-mfa-reenroll.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa044"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-mohamed-tawfik-personal-freemail-example",
+   "type": "email",
+   "value": "mohamed.tawfik.personal@freemail.example",
+   "verdict": "unknown",
+   "desc": "Address · free-mail, not on file for any employee",
+   "sources": [
+    "alert-s19-9906"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-nada-habib92-freemail-mail-example",
+   "type": "email",
+   "value": "nada.habib92@freemail-mail.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa017"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-new-mail-drop-example",
+   "type": "email",
+   "value": "new@mail-drop.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-ap05"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-news-cairotech-weekly-example",
+   "type": "email",
+   "value": "news@cairotech-weekly.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa005"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-news-conf-eg-info",
+   "type": "email",
+   "value": "news@conf-eg.info",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-eb01"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-news-industry-weekly-example",
+   "type": "email",
+   "value": "news@industry-weekly.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s1-8101"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-news-mail-corp-updates-example",
+   "type": "email",
+   "value": "news@mail.corp-updates.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-ph03"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-news-news-corp-newsletters-example",
+   "type": "email",
+   "value": "news@news.corp-newsletters.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa091"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-no-reply-email-teams-office-example",
+   "type": "email",
+   "value": "no-reply@email.teams.office.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s2-8210"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-no-reply-m365-account-alerts-example",
+   "type": "email",
+   "value": "no-reply@m365-account-alerts.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s1-8102"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-no-reply-m365-secure-signin-example",
+   "type": "email",
+   "value": "no-reply@m365-secure-signin.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa026"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-no-reply-parcelpoint-track-example",
+   "type": "email",
+   "value": "no-reply@parcelpoint-track.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa004"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-no-reply-sharepointonline-notices-example",
+   "type": "email",
+   "value": "no-reply@sharepointonline-notices.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa037"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-noreply-bulk-mailer-saas-example",
+   "type": "email",
+   "value": "noreply@bulk.mailer-saas.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s1-8105"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-noreply-ticketing-platform-example",
+   "type": "email",
+   "value": "noreply@ticketing-platform.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa025"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-notes-shared-notes-company-example",
+   "type": "email",
+   "value": "notes@shared-notes-company.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa065"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-notice-corp-account-notice-example",
+   "type": "email",
+   "value": "notice@corp-account-notice.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa075"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-notifications-fastship-delivery-example",
+   "type": "email",
+   "value": "notifications@fastship-delivery.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s1-8106"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-notify-mailbox-notice-center-example",
+   "type": "email",
+   "value": "notify@mailbox-notice-center.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa053"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-o-rashad-deltapaper-supplies-billing-example",
+   "type": "email",
+   "value": "o.rashad@deltapaper-supplies-billing.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa031"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-o-rashad-deltapaper-supplies-example",
+   "type": "email",
+   "value": "o.rashad@deltapaper-supplies.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa055"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-offers-officegear-deals-example",
+   "type": "email",
+   "value": "offers@officegear-deals.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa016"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-order-gear-parts-orders-example",
+   "type": "email",
+   "value": "order@gear-parts-orders.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa069"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-orders-apex-industrial-supply-example",
+   "type": "email",
+   "value": "orders@apex-industrial-supply.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa050"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-orders-confirm-apex-industrial-billing-example",
+   "type": "email",
+   "value": "orders.confirm@apex-industrial-billing.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa050"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-orders-nile-group-trading-example",
+   "type": "email",
+   "value": "orders@nile-group-trading.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa033"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-orders-trade-orders-portal-example",
+   "type": "email",
+   "value": "orders@trade-orders-portal.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa094"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-payroll-payroll-services-hub-example",
+   "type": "email",
+   "value": "payroll@payroll-services-hub.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa051"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-payroll-payroll-updates-center-example",
+   "type": "email",
+   "value": "payroll@payroll-updates-center.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa028"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-payroll-update-freemail-example",
+   "type": "email",
+   "value": "payroll.update@freemail.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-p08"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-pbc-ledger-audit-example",
+   "type": "email",
+   "value": "pbc@ledger-audit.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s26-102605"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-permits-parking-permit-renew-example",
+   "type": "email",
+   "value": "permits@parking-permit-renew.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s25-102501"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-portal-corp-customer-portal-example",
+   "type": "email",
+   "value": "portal@corp-customer-portal.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa098"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-purchasing-vendor-orders-example",
+   "type": "email",
+   "value": "purchasing@vendor-orders.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-hu04"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-r-osman-backup-freemail-example",
+   "type": "email",
+   "value": "r.osman.backup@freemail.example",
+   "verdict": "unknown",
+   "desc": "Email address · free-mail provider · no reputation",
+   "sources": [
+    "alert-s2-8205"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-refund-tax-refund-eg-portal-example",
+   "type": "email",
+   "value": "refund@tax-refund-eg-portal.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa019"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-remit-vendor-pay-center-example",
+   "type": "email",
+   "value": "remit@vendor-pay-center.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa029"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-reports-finance-reports-archive-example",
+   "type": "email",
+   "value": "reports@finance-reports-archive.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa073"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-rsalah-personal-freemail-example",
+   "type": "email",
+   "value": "rsalah.personal@freemail.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-d06"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-sales-supplier-quotes-example",
+   "type": "email",
+   "value": "sales@supplier-quotes.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-px06"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-salma-adel-home-freemail-example",
+   "type": "email",
+   "value": "salma.adel.home@freemail.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-sm02"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-sara-fouad-home-freemail-example",
+   "type": "email",
+   "value": "sara.fouad.home@freemail.example",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s22-10202"
+   ],
+   "src": "ground-truth",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-security-corp-sso-secure-login-example",
+   "type": "email",
+   "value": "security@corp-sso-secure-login.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa092"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-security-corp-sso-verify-example",
+   "type": "email",
+   "value": "security@corp-sso-verify.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa027"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-security-m365-mfa-renew-example",
+   "type": "email",
+   "value": "security@m365-mfa-renew.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s19-9902"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-security-m365-notice-example",
+   "type": "email",
+   "value": "security@m365-notice.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-p06"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-service-paypal-com",
+   "type": "email",
+   "value": "service@paypal.com",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-dd04"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-share-docs-sharing-live-example",
+   "type": "email",
+   "value": "share@docs-sharing-live.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa079"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-share-filesharing-notify-example",
+   "type": "email",
+   "value": "share@filesharing-notify.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa072"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-share-secure-docs-viewer-example",
+   "type": "email",
+   "value": "share@secure-docs-viewer.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa052"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-sharing-sharepoint-docs-portal-example",
+   "type": "email",
+   "value": "sharing@sharepoint-docs-portal.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s2-8201"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-storage-onedrive-quota-alert-example",
+   "type": "email",
+   "value": "storage@onedrive-quota-alert.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s19-9905"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-studio-agency-partner-example",
+   "type": "email",
+   "value": "studio@agency-partner.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-bn06"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-studio-agency-share-example",
+   "type": "email",
+   "value": "studio@agency-share.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s3-8309",
+    "alert-s8-8804"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-support-8812-ticketing-platform-example",
+   "type": "email",
+   "value": "support+8812@ticketing-platform.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa025"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-support-account-help-center-example",
+   "type": "email",
+   "value": "support@account-help-center.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa045"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-support-m365-account-alerts-example",
+   "type": "email",
+   "value": "support@m365-account-alerts.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s1-8102"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-support-safe-account-center-example",
+   "type": "email",
+   "value": "support@safe-account-center.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa095"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-support-trusted-bank-example",
+   "type": "email",
+   "value": "support@trusted-bank.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa095"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-surveys-peoplepulse-example",
+   "type": "email",
+   "value": "surveys@peoplepulse.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-p05"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-svc-etl-prod-data-iam",
+   "type": "email",
+   "value": "svc-etl@prod-data.iam",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-nx13"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-sync-mail-sync-service-example",
+   "type": "email",
+   "value": "sync@mail-sync-service.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa090"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-tarek-lotfy-work-outlook-mailbox-example",
+   "type": "email",
+   "value": "tarek.lotfy.work@outlook-mailbox.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa009"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-track-courier-status-update-example",
+   "type": "email",
+   "value": "track@courier-status-update.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s26-102604"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-track-freight-tracking-update-example",
+   "type": "email",
+   "value": "track@freight-tracking-update.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa057"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-voicemail-corp-phone-system-example",
+   "type": "email",
+   "value": "voicemail@corp-phone-system.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s19-9903"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-voicemail-pbx-notify-example",
+   "type": "email",
+   "value": "voicemail@pbx-notify.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-ql01"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-voicemail-vm-notify-center-example",
+   "type": "email",
+   "value": "voicemail@vm-notify-center.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s2-8209"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-voicemail-vm-notify-example",
+   "type": "email",
+   "value": "voicemail@vm-notify.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-ph02"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-email-zeyad-labib-ceo-freemail-example",
+   "type": "email",
+   "value": "zeyad.labib.ceo@freemail.example",
+   "verdict": "suspicious",
+   "desc": "Email address · created 2027-04-13 · used in CEO-fraud reports",
+   "sources": [
+    "alert-s3-8303"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-hash-0ab94d4cd5e3be47",
+   "type": "sha256",
+   "value": "0ab94d4cd5e3be4776fa3ec85526d1088e7c4958006163ee500ec36156b1c92b",
+   "verdict": "malicious",
+   "desc": "File · Delivery_Notice_8841.docm · VBA macro downloader (AutoOpen → PowerShell)",
+   "sources": [
+    "alert-s1-8106"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-hash-3b5074b1b5d032e5",
+   "type": "md5",
+   "value": "3b5074b1b5d032e5620f69f9f700ff0e",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-px07"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-hash-35f1322f2f4f01e6",
+   "type": "sha256",
+   "value": "35f1322f2f4f01e6affff031792e94b01607a527c2337a6a27c8c8bccdae5183",
+   "verdict": "clean",
+   "desc": "File · PDF",
+   "sources": [],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-hash-82fb4922a90fd3de",
+   "type": "sha256",
+   "value": "82fb4922a90fd3debe6a30cf56296b83bc0026a74e91463e22dcd35341970cfa",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s19-9902"
+   ],
+   "src": "ground-truth",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-hash-96dbeac2799eb1ad",
+   "type": "sha256",
+   "value": "96dbeac2799eb1ad9011fccb93c61aa508da76f32866e676a141eae29cf8079b",
+   "verdict": "malicious",
+   "desc": "File · VM_0413.html · HTML phishing page (fake Microsoft login)",
+   "sources": [
+    "alert-s2-8209"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-hash-172abbaab4a754fa",
+   "type": "sha256",
+   "value": "172abbaab4a754fa73cedba72700f5ba72ae0a45cc2e8b5e27bc966f66b5d1ab",
+   "verdict": "malicious",
+   "desc": "File · Driver_Update.exe · remote-access trojan dropper",
+   "sources": [],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-hash-398991009da1d251",
+   "type": "sha256",
+   "value": "398991009da1d251792eb353a0b7b185bc83e71e12e489e73228b554fc6cebc5",
+   "verdict": "clean",
+   "desc": "File · PDF",
+   "sources": [],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-hash-a0e9f5d64349fb13",
+   "type": "md5",
+   "value": "a0e9f5d64349fb13191bc781f81f42e1",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-n06"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-hash-a87db0e4ebabf065",
+   "type": "sha256",
+   "value": "a87db0e4ebabf065fa632dddd6597eb961286e8b4bb2ef9f815c6b7f3063733a",
+   "verdict": "malicious",
+   "desc": "File · Invoice_Scan.js · JScript downloader",
+   "sources": [
+    "alert-s4-8402"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-hash-ae4edc6faf64d083",
+   "type": "md5",
+   "value": "ae4edc6faf64d08308082ad26be60767",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-n06"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-hash-cc5088cb73d03b3d",
+   "type": "sha256",
+   "value": "cc5088cb73d03b3d4781984c292350063e916061bd37231f7dbe839a96ed44d2",
+   "verdict": "clean",
+   "desc": "File · PDF · text only (bank letter) · no scripts",
+   "sources": [],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-hash-daf4d3cb3a9391c5",
+   "type": "sha256",
+   "value": "daf4d3cb3a9391c52be9c3d1c179a8f9d917deecf34214f35af21c9c04f16eb9",
+   "verdict": "unknown",
+   "desc": "File · encrypted ZIP · cannot be scanned without the password",
+   "sources": [
+    "alert-s3-8304"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-hash-f90ca35b1077528b",
+   "type": "sha256",
+   "value": "f90ca35b1077528b31360d3fe3d1b3da6d48535eaa12b67a2d42e66d5f58de2e",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s19-9903"
+   ],
+   "src": "ground-truth",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-hash-f78028d60fecbe50",
+   "type": "sha256",
+   "value": "f78028d60fecbe50b72b2c1af10d25a19d3547b744c4dd15e06ade60a19e40bb",
+   "verdict": "malicious",
+   "desc": "File · odsync.exe · unsigned · backdoor (masquerades as OneDrive)",
+   "sources": [
+    "alert-s9-8901"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-hash-fa5cf3f39bf710d9",
+   "type": "sha256",
+   "value": "fa5cf3f39bf710d9b2b7e93da5018afe583e789d489b7c4c0e2d2fa5de572d35",
+   "verdict": "clean",
+   "desc": "File · PDF · no scripts",
+   "sources": [],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-1-1-1-1",
+   "type": "ip",
+   "value": "1.1.1.1",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-dd03"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-8-8-8-8",
+   "type": "ip",
+   "value": "8.8.8.8",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-dd03"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-192-0-2-10",
+   "type": "ip",
+   "value": "192.0.2.10",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s6-8602",
+    "alert-s7-8705",
+    "alert-s16-9606",
+    "alert-s20-10002",
+    "alert-s33-103305",
+    "alert-s40-104004",
+    "case-nw02"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-192-0-2-12",
+   "type": "ip",
+   "value": "192.0.2.12",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-ph07"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-192-0-2-14",
+   "type": "ip",
+   "value": "192.0.2.14",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-o03"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-192-0-2-17",
+   "type": "ip",
+   "value": "192.0.2.17",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-u01"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-192-0-2-25",
+   "type": "ip",
+   "value": "192.0.2.25",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa091"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-192-0-2-29",
+   "type": "ip",
+   "value": "192.0.2.29",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa056"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-192-0-2-31",
+   "type": "ip",
+   "value": "192.0.2.31",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-w06"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-192-0-2-32",
+   "type": "ip",
+   "value": "192.0.2.32",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-w06"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-192-0-2-33",
+   "type": "ip",
+   "value": "192.0.2.33",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-w06",
+    "case-nw04"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-192-0-2-36",
+   "type": "ip",
+   "value": "192.0.2.36",
+   "verdict": "malicious",
+   "desc": "IP · registered 2027-07-06 · sql injection attempt blocked by the web firewall",
+   "sources": [
+    "alert-s37-103705"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-192-0-2-40",
+   "type": "ip",
+   "value": "192.0.2.40",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-nw07"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-192-0-2-43",
+   "type": "ip",
+   "value": "192.0.2.43",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa078"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-192-0-2-45",
+   "type": "ip",
+   "value": "192.0.2.45",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-fr02"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-192-0-2-50",
+   "type": "ip",
+   "value": "192.0.2.50",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s6-8606"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-192-0-2-55",
+   "type": "ip",
+   "value": "192.0.2.55",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-m04"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-192-0-2-61",
+   "type": "ip",
+   "value": "192.0.2.61",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-cl03"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-192-0-2-66",
+   "type": "ip",
+   "value": "192.0.2.66",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-n03"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-192-0-2-77",
+   "type": "ip",
+   "value": "192.0.2.77",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s35-103505",
+    "case-w08",
+    "case-o01",
+    "case-eb13"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-192-0-2-78",
+   "type": "ip",
+   "value": "192.0.2.78",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-w08"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-192-0-2-80",
+   "type": "ip",
+   "value": "192.0.2.80",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-ql03"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-192-0-2-88",
+   "type": "ip",
+   "value": "192.0.2.88",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-m03"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-192-0-2-90",
+   "type": "ip",
+   "value": "192.0.2.90",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa090"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-192-0-2-94",
+   "type": "ip",
+   "value": "192.0.2.94",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa099"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-192-0-2-95",
+   "type": "ip",
+   "value": "192.0.2.95",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-px04"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-192-0-2-97",
+   "type": "ip",
+   "value": "192.0.2.97",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-ev08"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-192-0-2-99",
+   "type": "ip",
+   "value": "192.0.2.99",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-m06"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-192-0-2-140",
+   "type": "ip",
+   "value": "192.0.2.140",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-e06"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-192-0-2-143",
+   "type": "ip",
+   "value": "192.0.2.143",
+   "verdict": "malicious",
+   "desc": "IP · registered 2027-05-28 · connection to a known mining pool",
+   "sources": [
+    "alert-s29-102901"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-192-0-2-144",
+   "type": "ip",
+   "value": "192.0.2.144",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-w02",
+    "case-qm05"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-192-0-2-150",
+   "type": "ip",
+   "value": "192.0.2.150",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-l03"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-192-0-2-170",
+   "type": "ip",
+   "value": "192.0.2.170",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-c04"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-192-0-2-175",
+   "type": "ip",
+   "value": "192.0.2.175",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa086"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-192-0-2-178",
+   "type": "ip",
+   "value": "192.0.2.178",
+   "verdict": "malicious",
+   "desc": "IP · registered 2027-08-22 · pipeline definition modified",
+   "sources": [
+    "alert-s42-104203"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-192-0-2-185",
+   "type": "ip",
+   "value": "192.0.2.185",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-u04"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-192-0-2-188",
+   "type": "ip",
+   "value": "192.0.2.188",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-id05"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-192-0-2-199",
+   "type": "ip",
+   "value": "192.0.2.199",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-hu07"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-192-0-2-200",
+   "type": "ip",
+   "value": "192.0.2.200",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-hi03"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-192-0-2-201",
+   "type": "ip",
+   "value": "192.0.2.201",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-o08"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-192-0-2-209",
+   "type": "ip",
+   "value": "192.0.2.209",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-s06"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-192-0-2-211",
+   "type": "ip",
+   "value": "192.0.2.211",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-cl06"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-192-0-2-214",
+   "type": "ip",
+   "value": "192.0.2.214",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-d08"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-192-0-2-229",
+   "type": "ip",
+   "value": "192.0.2.229",
+   "verdict": "malicious",
+   "desc": "IP · registered 2027-05-18 · rundll32 loading a dll from appdata",
+   "sources": [
+    "alert-s28-102806"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-192-0-2-230",
+   "type": "ip",
+   "value": "192.0.2.230",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-c06",
+    "case-ap02"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-192-0-2-240",
+   "type": "ip",
+   "value": "192.0.2.240",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-id06"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-192-0-2-252",
+   "type": "ip",
+   "value": "192.0.2.252",
+   "verdict": "malicious",
+   "desc": "IP · registered 2027-08-06 · http flood from a small set of addresses",
+   "sources": [
+    "alert-s40-104002"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-1",
+   "type": "ip",
+   "value": "198.51.100.1",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-nw08"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-4",
+   "type": "ip",
+   "value": "198.51.100.4",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-w08"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-7",
+   "type": "ip",
+   "value": "198.51.100.7",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-o08"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-9",
+   "type": "ip",
+   "value": "198.51.100.9",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-w03",
+    "case-qm05",
+    "case-hn04",
+    "case-nx10"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-10",
+   "type": "ip",
+   "value": "198.51.100.10",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-f06"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-12",
+   "type": "ip",
+   "value": "198.51.100.12",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s13-9305"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-13",
+   "type": "ip",
+   "value": "198.51.100.13",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-id06"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-17",
+   "type": "ip",
+   "value": "198.51.100.17",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-cn07"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-20",
+   "type": "ip",
+   "value": "198.51.100.20",
+   "verdict": "clean",
+   "desc": "IP · code-host.example git over SSH (approved)",
+   "sources": [
+    "alert-s11-9107",
+    "case-eb14"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-21",
+   "type": "ip",
+   "value": "198.51.100.21",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-nx14"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-23",
+   "type": "ip",
+   "value": "198.51.100.23",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-e01"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-33",
+   "type": "ip",
+   "value": "198.51.100.33",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-p07"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-35",
+   "type": "ip",
+   "value": "198.51.100.35",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa081"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-40",
+   "type": "ip",
+   "value": "198.51.100.40",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-p04"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-48",
+   "type": "ip",
+   "value": "198.51.100.48",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-n01"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-55",
+   "type": "ip",
+   "value": "198.51.100.55",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa065"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-60",
+   "type": "ip",
+   "value": "198.51.100.60",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-ph06"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-61",
+   "type": "ip",
+   "value": "198.51.100.61",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-e08",
+    "case-ih02",
+    "case-ie02",
+    "case-od02"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-66",
+   "type": "ip",
+   "value": "198.51.100.66",
+   "verdict": "suspicious",
+   "desc": "IP · Tor exit node",
+   "sources": [
+    "alert-s7-8708",
+    "case-u08",
+    "case-hu01",
+    "case-eb19"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-67",
+   "type": "ip",
+   "value": "198.51.100.67",
+   "verdict": "suspicious",
+   "desc": "IP · SSH scanning",
+   "sources": [
+    "alert-s11-9101"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-71",
+   "type": "ip",
+   "value": "198.51.100.71",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-ap01",
+    "case-hi01"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-75",
+   "type": "ip",
+   "value": "198.51.100.75",
+   "verdict": "clean",
+   "desc": "IP · hotel network, Berlin",
+   "sources": [
+    "alert-s14-9402"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-77",
+   "type": "ip",
+   "value": "198.51.100.77",
+   "verdict": "malicious",
+   "desc": "IP · hosts upd.ps1 (PowerShell downloader) · tagged: loader",
+   "sources": [
+    "alert-s1-8106",
+    "alert-s1-8108",
+    "case-p06",
+    "case-n08",
+    "case-cl03",
+    "case-qm01",
+    "case-in05",
+    "case-dd05",
+    "case-nx13"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-80",
+   "type": "ip",
+   "value": "198.51.100.80",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-eb10"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-84",
+   "type": "ip",
+   "value": "198.51.100.84",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-fr05"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-90",
+   "type": "ip",
+   "value": "198.51.100.90",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-p02",
+    "case-o08"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-96",
+   "type": "ip",
+   "value": "198.51.100.96",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa058"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-98",
+   "type": "ip",
+   "value": "198.51.100.98",
+   "verdict": "suspicious",
+   "desc": "IP · Tor entry guard",
+   "sources": [
+    "alert-s12-9207"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-105",
+   "type": "ip",
+   "value": "198.51.100.105",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa080"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-114",
+   "type": "ip",
+   "value": "198.51.100.114",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa073"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-117",
+   "type": "ip",
+   "value": "198.51.100.117",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa088"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-120",
+   "type": "ip",
+   "value": "198.51.100.120",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-r05"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-121",
+   "type": "ip",
+   "value": "198.51.100.121",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa069"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-124",
+   "type": "ip",
+   "value": "198.51.100.124",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s12-9201",
+    "alert-s29-102905",
+    "case-bn01"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-139",
+   "type": "ip",
+   "value": "198.51.100.139",
+   "verdict": "malicious",
+   "desc": "IP · registered 2027-07-06 · sql injection attempt on the customer portal",
+   "sources": [
+    "alert-s37-103701",
+    "alert-s37-103703"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-140",
+   "type": "ip",
+   "value": "198.51.100.140",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-m02",
+    "case-o03",
+    "case-cl02",
+    "case-in06"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-141",
+   "type": "ip",
+   "value": "198.51.100.141",
+   "verdict": "malicious",
+   "desc": "IP · RDP brute force · hands-on-keyboard intrusions",
+   "sources": [
+    "alert-s16-9605",
+    "case-in06"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-142",
+   "type": "ip",
+   "value": "198.51.100.142",
+   "verdict": "malicious",
+   "desc": "IP · uses stolen Microsoft 365 sessions",
+   "sources": [
+    "alert-s19-9903",
+    "case-nx03"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-143",
+   "type": "ip",
+   "value": "198.51.100.143",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa057"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-144",
+   "type": "ip",
+   "value": "198.51.100.144",
+   "verdict": "malicious",
+   "desc": "IP · token replay after adversary-in-the-middle phishing",
+   "sources": [
+    "alert-s20-10003",
+    "case-cn04",
+    "case-he03"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-150",
+   "type": "ip",
+   "value": "198.51.100.150",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-ms05",
+    "case-qm03"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-152",
+   "type": "ip",
+   "value": "198.51.100.152",
+   "verdict": "clean",
+   "desc": "IP · hotel network, Dubai",
+   "sources": [
+    "alert-s20-10001"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-153",
+   "type": "ip",
+   "value": "198.51.100.153",
+   "verdict": "clean",
+   "desc": "IP · Egyptian mobile carrier (CGNAT)",
+   "sources": [
+    "alert-s20-10004"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-154",
+   "type": "ip",
+   "value": "198.51.100.154",
+   "verdict": "suspicious",
+   "desc": "IP · Tor exit node",
+   "sources": [
+    "alert-s20-10005"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-155",
+   "type": "ip",
+   "value": "198.51.100.155",
+   "verdict": "clean",
+   "desc": "IP · cam-cloud.example (building camera vendor)",
+   "sources": [
+    "alert-s21-10104"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-161",
+   "type": "ip",
+   "value": "198.51.100.161",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-o04"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-163",
+   "type": "ip",
+   "value": "198.51.100.163",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-px01"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-176",
+   "type": "ip",
+   "value": "198.51.100.176",
+   "verdict": "malicious",
+   "desc": "IP · registered 2027-04-22 · email with disk image attachment",
+   "sources": [
+    "alert-s26-102601"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-180",
+   "type": "ip",
+   "value": "198.51.100.180",
+   "verdict": "clean",
+   "desc": "IP · ScanGuard authorized scanning service",
+   "sources": [
+    "alert-s10-9001",
+    "alert-s35-103506",
+    "alert-s37-103704",
+    "alert-s38-103803",
+    "case-w05"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-185",
+   "type": "ip",
+   "value": "198.51.100.185",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa084"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-187",
+   "type": "ip",
+   "value": "198.51.100.187",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa082"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-199",
+   "type": "ip",
+   "value": "198.51.100.199",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-c01",
+    "case-u01"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-200",
+   "type": "ip",
+   "value": "198.51.100.200",
+   "verdict": "clean",
+   "desc": "IP · ZTNA provider egress (Frankfurt)",
+   "sources": [
+    "alert-s7-8702",
+    "case-d04"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-201",
+   "type": "ip",
+   "value": "198.51.100.201",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-ph07"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-205",
+   "type": "ip",
+   "value": "198.51.100.205",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-sm01"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-208",
+   "type": "ip",
+   "value": "198.51.100.208",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-ev06"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-210",
+   "type": "ip",
+   "value": "198.51.100.210",
+   "verdict": "suspicious",
+   "desc": "IP · mass exploitation scanner (VPN path traversal)",
+   "sources": [
+    "alert-s14-9403"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-214",
+   "type": "ip",
+   "value": "198.51.100.214",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-gh02",
+    "case-gh03",
+    "case-gh04",
+    "case-gh05"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-215",
+   "type": "ip",
+   "value": "198.51.100.215",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-c07"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-220",
+   "type": "ip",
+   "value": "198.51.100.220",
+   "verdict": "malicious",
+   "desc": "IP · registered 2027-07-01 · kubernetes api accessed from the internet",
+   "sources": [
+    "alert-s35-103501"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-224",
+   "type": "ip",
+   "value": "198.51.100.224",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa061"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-230",
+   "type": "ip",
+   "value": "198.51.100.230",
+   "verdict": "malicious",
+   "desc": "IP · IMAP brute force",
+   "sources": [
+    "alert-s7-8704",
+    "case-cl04",
+    "case-qn04"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-233",
+   "type": "ip",
+   "value": "198.51.100.233",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-mt01"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-198-51-100-240",
+   "type": "ip",
+   "value": "198.51.100.240",
+   "verdict": "suspicious",
+   "desc": "IP · credential stuffing against web admin panels",
+   "sources": [
+    "alert-s10-9006",
+    "case-ic03"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-2",
+   "type": "ip",
+   "value": "203.0.113.2",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-o01"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-5",
+   "type": "ip",
+   "value": "203.0.113.5",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-p04"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-7",
+   "type": "ip",
+   "value": "203.0.113.7",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-o03"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-9",
+   "type": "ip",
+   "value": "203.0.113.9",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s38-103806",
+    "case-w08",
+    "case-id06",
+    "case-dd05"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-10",
+   "type": "ip",
+   "value": "203.0.113.10",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-c01",
+    "case-c03",
+    "case-in06"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-17",
+   "type": "ip",
+   "value": "203.0.113.17",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa030"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-18",
+   "type": "ip",
+   "value": "203.0.113.18",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-p04",
+    "case-cl03"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-19",
+   "type": "ip",
+   "value": "203.0.113.19",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-in03"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-21",
+   "type": "ip",
+   "value": "203.0.113.21",
+   "verdict": "malicious",
+   "desc": "IP · registered 2027-05-28 · antivirus service stopped outside a change window",
+   "sources": [
+    "alert-s30-103001"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-25",
+   "type": "ip",
+   "value": "203.0.113.25",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-w01",
+    "case-he02",
+    "case-he05",
+    "case-dc03"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-30",
+   "type": "ip",
+   "value": "203.0.113.30",
+   "verdict": "malicious",
+   "desc": "IP · password-spray infrastructure",
+   "sources": [
+    "alert-s7-8701",
+    "case-u01"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-31",
+   "type": "ip",
+   "value": "203.0.113.31",
+   "verdict": "malicious",
+   "desc": "IP · NL VPS · MFA fatigue campaigns",
+   "sources": [
+    "alert-s7-8703",
+    "alert-s7-8706"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-33",
+   "type": "ip",
+   "value": "203.0.113.33",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-ev03"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-36",
+   "type": "ip",
+   "value": "203.0.113.36",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-gh01",
+    "case-gh03",
+    "case-gh06"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-44",
+   "type": "ip",
+   "value": "203.0.113.44",
+   "verdict": "malicious",
+   "desc": "IP · VPN brute force",
+   "sources": [
+    "alert-s14-9401",
+    "case-o08"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-45",
+   "type": "ip",
+   "value": "203.0.113.45",
+   "verdict": "malicious",
+   "desc": "IP · exploitation of EdgeGate CVE-2027-1180 · credential theft",
+   "sources": [
+    "alert-s14-9404",
+    "alert-s14-9405"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-48",
+   "type": "ip",
+   "value": "203.0.113.48",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-cn05"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-50",
+   "type": "ip",
+   "value": "203.0.113.50",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-dd02",
+    "case-eb08"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-53",
+   "type": "ip",
+   "value": "203.0.113.53",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-in05"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-55",
+   "type": "ip",
+   "value": "203.0.113.55",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-nx07"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-58",
+   "type": "ip",
+   "value": "203.0.113.58",
+   "verdict": "suspicious",
+   "desc": "IP · VPS · sent mail for fastship-delivery.example",
+   "sources": [],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-60",
+   "type": "ip",
+   "value": "203.0.113.60",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-m01",
+    "case-eb11"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-61",
+   "type": "ip",
+   "value": "203.0.113.61",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-ms01",
+    "case-qn02"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-62",
+   "type": "ip",
+   "value": "203.0.113.62",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa076"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-63",
+   "type": "ip",
+   "value": "203.0.113.63",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa076"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-64",
+   "type": "ip",
+   "value": "203.0.113.64",
+   "verdict": "malicious",
+   "desc": "IP · registered 2027-05-06 · macro-enabled workbook opened by a user",
+   "sources": [
+    "alert-s26-102606"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-65",
+   "type": "ip",
+   "value": "203.0.113.65",
+   "verdict": "malicious",
+   "desc": "IP · registered 2027-07-04 · virtual machines created in an unused region",
+   "sources": [
+    "alert-s34-103403"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-66",
+   "type": "ip",
+   "value": "203.0.113.66",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-w07"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-68",
+   "type": "ip",
+   "value": "203.0.113.68",
+   "verdict": "malicious",
+   "desc": "IP · registered 2027-06-22 · sign-in by an account whose contract ended",
+   "sources": [
+    "alert-s33-103302"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-70",
+   "type": "ip",
+   "value": "203.0.113.70",
+   "verdict": "malicious",
+   "desc": "IP · SQL injection scanner",
+   "sources": [
+    "alert-s10-9002"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-71",
+   "type": "ip",
+   "value": "203.0.113.71",
+   "verdict": "malicious",
+   "desc": "IP · webshell operator · reverse shell port 4444",
+   "sources": [
+    "alert-s10-9003",
+    "alert-s10-9004",
+    "alert-s10-9007",
+    "case-ep01"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-72",
+   "type": "ip",
+   "value": "203.0.113.72",
+   "verdict": "malicious",
+   "desc": "IP · registered 2027-08-14 · http flood from a small set of addresses",
+   "sources": [
+    "alert-s40-104002",
+    "alert-s40-104006"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-77",
+   "type": "ip",
+   "value": "203.0.113.77",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-e02",
+    "case-l02",
+    "case-u05",
+    "case-nx01"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-80",
+   "type": "ip",
+   "value": "203.0.113.80",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-dd04"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-84",
+   "type": "ip",
+   "value": "203.0.113.84",
+   "verdict": "malicious",
+   "desc": "IP · registered 2027-05-19 · wmi permanent event subscription on a workstation",
+   "sources": [
+    "alert-s28-102801"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-88",
+   "type": "ip",
+   "value": "203.0.113.88",
+   "verdict": "malicious",
+   "desc": "IP · serves i.sh (npm postinstall dropper) · mining pool proxy :3333",
+   "sources": [
+    "alert-s11-9103",
+    "alert-s11-9104",
+    "case-ie01",
+    "case-od06",
+    "case-nx12"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-90",
+   "type": "ip",
+   "value": "203.0.113.90",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-eb20"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-91",
+   "type": "ip",
+   "value": "203.0.113.91",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-cl01"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-92",
+   "type": "ip",
+   "value": "203.0.113.92",
+   "verdict": "malicious",
+   "desc": "IP · registered 2027-06-23 · storage container set to public access",
+   "sources": [
+    "alert-s34-103401"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-94",
+   "type": "ip",
+   "value": "203.0.113.94",
+   "verdict": "malicious",
+   "desc": "IP · payload host used by a finance-sector actor",
+   "sources": [
+    "alert-s24-24004"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-98",
+   "type": "ip",
+   "value": "203.0.113.98",
+   "verdict": "malicious",
+   "desc": "IP · registered 2027-07-28 · http flood from a small set of addresses",
+   "sources": [
+    "alert-s40-104002"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-99",
+   "type": "ip",
+   "value": "203.0.113.99",
+   "verdict": "malicious",
+   "desc": "IP · remote-support relay used in vishing campaigns",
+   "sources": [
+    "alert-s13-9302",
+    "alert-s13-9303",
+    "alert-s13-9306",
+    "case-n04"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-101",
+   "type": "ip",
+   "value": "203.0.113.101",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa083"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-104",
+   "type": "ip",
+   "value": "203.0.113.104",
+   "verdict": "malicious",
+   "desc": "IP · registered 2027-05-01 · browser credential store read by an unsigned process",
+   "sources": [
+    "alert-s27-102701"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-111",
+   "type": "ip",
+   "value": "203.0.113.111",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa072"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-116",
+   "type": "ip",
+   "value": "203.0.113.116",
+   "verdict": "malicious",
+   "desc": "IP · registered 2027-08-08 · high volume of long dns queries to one domain",
+   "sources": [
+    "alert-s39-103901"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-118",
+   "type": "ip",
+   "value": "203.0.113.118",
+   "verdict": "malicious",
+   "desc": "IP · registered 2027-08-01 · large icmp packets leaving the network",
+   "sources": [
+    "alert-s39-103903"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-120",
+   "type": "ip",
+   "value": "203.0.113.120",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-de08"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-121",
+   "type": "ip",
+   "value": "203.0.113.121",
+   "verdict": "malicious",
+   "desc": "IP · mass RDP brute force",
+   "sources": [
+    "alert-s16-9602"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-122",
+   "type": "ip",
+   "value": "203.0.113.122",
+   "verdict": "malicious",
+   "desc": "IP · info-stealer C2",
+   "sources": [
+    "alert-s17-9703",
+    "case-hu05"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-123",
+   "type": "ip",
+   "value": "203.0.113.123",
+   "verdict": "malicious",
+   "desc": "IP · VBS worm C2 (port 8080)",
+   "sources": [
+    "alert-s17-9704"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-124",
+   "type": "ip",
+   "value": "203.0.113.124",
+   "verdict": "malicious",
+   "desc": "IP · payload host (p.txt → PE)",
+   "sources": [
+    "alert-s18-9802"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-125",
+   "type": "ip",
+   "value": "203.0.113.125",
+   "verdict": "malicious",
+   "desc": "IP · serves .sct scriptlets",
+   "sources": [
+    "alert-s18-9806"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-129",
+   "type": "ip",
+   "value": "203.0.113.129",
+   "verdict": "malicious",
+   "desc": "IP · credential stuffing proxy",
+   "sources": [
+    "alert-s20-10006"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-130",
+   "type": "ip",
+   "value": "203.0.113.130",
+   "verdict": "suspicious",
+   "desc": "IP · internet-wide port scanning",
+   "sources": [
+    "alert-s21-10102"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-131",
+   "type": "ip",
+   "value": "203.0.113.131",
+   "verdict": "malicious",
+   "desc": "IP · Monero mining pool (stratum :3333)",
+   "sources": [
+    "alert-s21-10105"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-133",
+   "type": "ip",
+   "value": "203.0.113.133",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa051"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-139",
+   "type": "ip",
+   "value": "203.0.113.139",
+   "verdict": "malicious",
+   "desc": "IP · registered 2027-08-21 · build server contacted an external host",
+   "sources": [
+    "alert-s42-104202"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-140",
+   "type": "ip",
+   "value": "203.0.113.140",
+   "verdict": "malicious",
+   "desc": "IP · NL · VPN exit node used in AiTM/credential-replay sign-ins",
+   "sources": [
+    "alert-s2-8203",
+    "alert-s2-8205",
+    "alert-s2-8207",
+    "case-ph04",
+    "case-hi05",
+    "case-nx11"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-141",
+   "type": "ip",
+   "value": "203.0.113.141",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-n06"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-143",
+   "type": "ip",
+   "value": "203.0.113.143",
+   "verdict": "malicious",
+   "desc": "IP · registered 2027-08-12 · one token reading many different customer ids",
+   "sources": [
+    "alert-s41-104101"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-144",
+   "type": "ip",
+   "value": "203.0.113.144",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa052"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-149",
+   "type": "ip",
+   "value": "203.0.113.149",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-sm03"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-150",
+   "type": "ip",
+   "value": "203.0.113.150",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-p01"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-151",
+   "type": "ip",
+   "value": "203.0.113.151",
+   "verdict": "malicious",
+   "desc": "IP · registered 2027-06-14 · break-glass account signed in",
+   "sources": [
+    "alert-s32-103201"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-155",
+   "type": "ip",
+   "value": "203.0.113.155",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-ph08"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-158",
+   "type": "ip",
+   "value": "203.0.113.158",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa059"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-159",
+   "type": "ip",
+   "value": "203.0.113.159",
+   "verdict": "malicious",
+   "desc": "IP · registered 2027-09-06 · run key pointing to a user profile folder",
+   "sources": [
+    "alert-s45-104501"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-161",
+   "type": "ip",
+   "value": "203.0.113.161",
+   "verdict": "malicious",
+   "desc": "IP · loader C2 and payload host (a.dll)",
+   "sources": [
+    "alert-s4-8402",
+    "alert-s4-8403"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-162",
+   "type": "ip",
+   "value": "203.0.113.162",
+   "verdict": "malicious",
+   "desc": "IP · registered 2027-04-26 · onenote document launched a script",
+   "sources": [
+    "alert-s26-102603"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-168",
+   "type": "ip",
+   "value": "203.0.113.168",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa054"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-171",
+   "type": "ip",
+   "value": "203.0.113.171",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa074"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-172",
+   "type": "ip",
+   "value": "203.0.113.172",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa027"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-173",
+   "type": "ip",
+   "value": "203.0.113.173",
+   "verdict": "malicious",
+   "desc": "IP · registered 2027-09-11 · new service installed with a random name",
+   "sources": [
+    "alert-s45-104503"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-175",
+   "type": "ip",
+   "value": "203.0.113.175",
+   "verdict": "malicious",
+   "desc": "IP · registered 2027-07-17 · public link created for a confidential folder",
+   "sources": [
+    "alert-s36-103601"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-176",
+   "type": "ip",
+   "value": "203.0.113.176",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa075"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-177",
+   "type": "ip",
+   "value": "203.0.113.177",
+   "verdict": "malicious",
+   "desc": "IP · cloud VPS · Graph API abuse",
+   "sources": [
+    "alert-s3-8305",
+    "alert-s3-8306",
+    "case-m08",
+    "case-ad04"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-178",
+   "type": "ip",
+   "value": "203.0.113.178",
+   "verdict": "malicious",
+   "desc": "IP · Qakbot C2 tier-1 node",
+   "sources": [
+    "alert-s15-9505"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-183",
+   "type": "ip",
+   "value": "203.0.113.183",
+   "verdict": "malicious",
+   "desc": "IP · registered 2027-05-04 · powershell downloads and runs code in memory",
+   "sources": [
+    "alert-s28-102803"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-184",
+   "type": "ip",
+   "value": "203.0.113.184",
+   "verdict": "malicious",
+   "desc": "IP · registered 2027-05-14 · cloud session reused from a new location",
+   "sources": [
+    "alert-s27-102703"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-186",
+   "type": "ip",
+   "value": "203.0.113.186",
+   "verdict": "malicious",
+   "desc": "IP · registered 2027-04-23 · sign-in from a mobile carrier then from a hosting provider",
+   "sources": [
+    "alert-s25-102502"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-188",
+   "type": "ip",
+   "value": "203.0.113.188",
+   "verdict": "malicious",
+   "desc": "IP · registered 2027-07-19 · inbound rdp connection allowed from the internet",
+   "sources": [
+    "alert-s38-103801"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-190",
+   "type": "ip",
+   "value": "203.0.113.190",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa063"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-194",
+   "type": "ip",
+   "value": "203.0.113.194",
+   "verdict": "malicious",
+   "desc": "IP · registered 2027-07-29 · port scan from the internet blocked",
+   "sources": [
+    "alert-s38-103802"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-195",
+   "type": "ip",
+   "value": "203.0.113.195",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa088"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-200",
+   "type": "ip",
+   "value": "203.0.113.200",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-ql05",
+    "case-nx04"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-205",
+   "type": "ip",
+   "value": "203.0.113.205",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-cn08"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-207",
+   "type": "ip",
+   "value": "203.0.113.207",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-nw04"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-209",
+   "type": "ip",
+   "value": "203.0.113.209",
+   "verdict": "malicious",
+   "desc": "IP · VPS · seen using leaked AWS keys from public repositories",
+   "sources": [
+    "alert-s6-8601",
+    "alert-s6-8603",
+    "alert-s6-8608"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-210",
+   "type": "ip",
+   "value": "203.0.113.210",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-m03"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-211",
+   "type": "ip",
+   "value": "203.0.113.211",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa044",
+    "case-pa066"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-212",
+   "type": "ip",
+   "value": "203.0.113.212",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-dd03"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-213",
+   "type": "ip",
+   "value": "203.0.113.213",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-dd02"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-214",
+   "type": "ip",
+   "value": "203.0.113.214",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-ap08"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-217",
+   "type": "ip",
+   "value": "203.0.113.217",
+   "verdict": "malicious",
+   "desc": "IP · registered 2027-08-17 · excessive requests to the login endpoint",
+   "sources": [
+    "alert-s41-104104"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-218",
+   "type": "ip",
+   "value": "203.0.113.218",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-gh05"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-220",
+   "type": "ip",
+   "value": "203.0.113.220",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa068"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-221",
+   "type": "ip",
+   "value": "203.0.113.221",
+   "verdict": "malicious",
+   "desc": "IP · registered 2027-06-11 · sign-in to azure portal from an unmanaged device",
+   "sources": [
+    "alert-s32-103205"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-233",
+   "type": "ip",
+   "value": "203.0.113.233",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-u03"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-236",
+   "type": "ip",
+   "value": "203.0.113.236",
+   "verdict": "malicious",
+   "desc": "IP · registered 2027-08-27 · remote access from the admin's personal address",
+   "sources": [
+    "alert-s44-104406"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-240",
+   "type": "ip",
+   "value": "203.0.113.240",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-c08"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-241",
+   "type": "ip",
+   "value": "203.0.113.241",
+   "verdict": "malicious",
+   "desc": "IP · registered 2027-06-06 · unapproved remote access tool installed",
+   "sources": [
+    "alert-s30-103003"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-242",
+   "type": "ip",
+   "value": "203.0.113.242",
+   "verdict": "malicious",
+   "desc": "IP · registered 2027-07-01 · container started a cryptominer",
+   "sources": [
+    "alert-s35-103503"
+   ],
+   "src": "lab-ti",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-ip-203-0-113-250",
+   "type": "ip",
+   "value": "203.0.113.250",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-o03"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-0a34c738",
+   "type": "url",
+   "value": "https://corp-helpdesk-verify.example/vpn",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa100"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-0b249fdf",
+   "type": "url",
+   "value": "http://203.0.113.125/s.sct",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s18-9806"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-0be0559e",
+   "type": "url",
+   "value": "https://sharepoint-docs-portal.example/s/q2-commission",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s2-8201",
+    "alert-s2-8202",
+    "alert-s2-8206"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-0c8a26cd",
+   "type": "url",
+   "value": "http://203.0.113.183/a",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s28-102803"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-0c857d14",
+   "type": "url",
+   "value": "https://m365-account-alerts.example/renew?u=",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s1-8102"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-0cd3aff9",
+   "type": "url",
+   "value": "https://itsupport-corp.example/f.hta",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-cl05"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-0f60f4ac",
+   "type": "url",
+   "value": "https://cdn-js-delivery.example/gate",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-ep02"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-0fa58b15",
+   "type": "url",
+   "value": "http://198.51.100.61/u.exe",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-od02"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-1a01b885",
+   "type": "url",
+   "value": "https://verify-human-check.example/c.hta",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-nx01"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-1ab51edc",
+   "type": "url",
+   "value": "https://mail-sync-service.example/consent",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa090"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-1bce6d09",
+   "type": "url",
+   "value": "https://partner-firm.cloudshare.example/s/rollout-plan",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa038"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-2a4a565f",
+   "type": "url",
+   "value": "https://m365-login-secure-proxy.example/",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa083"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-2b04c483",
+   "type": "url",
+   "value": "https://telemetry-npm.example/c",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-ap03"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-2c91db10",
+   "type": "url",
+   "value": "https://track.officegear-deals.example/c/ab12/cd34?u=8892",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa016"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-3ba7ed32",
+   "type": "url",
+   "value": "http://198.51.100.199/x86",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-u01"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-3d7d1056",
+   "type": "url",
+   "value": "https://docs-assistant-app.example/authorize",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa058"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-3d475bb0",
+   "type": "url",
+   "value": "http://203.0.113.71/a.png",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-ep01"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-3e5fc93a",
+   "type": "url",
+   "value": "https://meeting-hub-invite.example/join/br-22",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa036"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-4b40d7ec",
+   "type": "url",
+   "value": "https://casino-bonus.example/",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s15-9506"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-4c79ae2c",
+   "type": "url",
+   "value": "https://partnerco-group.example/team",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa015"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-4c194e1d",
+   "type": "url",
+   "value": "https://storage-web.cloudhost.example/c8f2/index.html",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa072"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-5a51dd5f",
+   "type": "url",
+   "value": "http://127.0.0.1:80/",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-c06"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-5a567736",
+   "type": "url",
+   "value": "https://nlle-trading.example/p/5521",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa032"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-5d3f80ea",
+   "type": "url",
+   "value": "https://secure-confirm-activity.example/login",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa041"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-5dbc5d8b",
+   "type": "url",
+   "value": "https://workflow-helper-app.example/admin-consent",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa082"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-5ec239bb",
+   "type": "url",
+   "value": "https://corp.ticketing-platform.example/t/8812",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa025"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-6acf8c97",
+   "type": "url",
+   "value": "https://payroll-services-hub.example/signin",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa051"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-6d007723",
+   "type": "url",
+   "value": "https://mailbox-notice-center.example/login",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa053"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-6db5b2cf",
+   "type": "url",
+   "value": "https://corp-sso-secure-login.example/",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa092"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-7b2d0b19",
+   "type": "url",
+   "value": "https://docu-sign-secure.example/view/9921",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa012"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-7c2975cd",
+   "type": "url",
+   "value": "https://partner-docs-view.example/p/881",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa061"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-7e614894",
+   "type": "url",
+   "value": "https://intranet.corp.example/policy",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-eb07"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-8bd2594d",
+   "type": "url",
+   "value": "https://bonus-view.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-p08"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-9d62f2e7",
+   "type": "url",
+   "value": "http://198.51.100.92/u.txt",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-ep05"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-11eb04bd",
+   "type": "url",
+   "value": "https://nile-group-trading.example/contact",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa033"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-14bb9531",
+   "type": "url",
+   "value": "https://cdn-analytics-js.example/collect",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-ap07"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-25f93c76",
+   "type": "url",
+   "value": "https://apex-industrial-billing.example/confirm/30214",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa050"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-27ea37cb",
+   "type": "url",
+   "value": "https://parcelpoint-track.example/pay/eg55829104",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa004"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-27f76fdb",
+   "type": "url",
+   "value": "https://project-files-hub.example/a",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa099"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-34e5ea6f",
+   "type": "url",
+   "value": "https://free-streams.example/play",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s29-102904"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-36d12fc5",
+   "type": "url",
+   "value": "https://shrt-link.example/x9qp",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa041"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-39c5ffe6",
+   "type": "url",
+   "value": "https://corp-mfa-reenroll.example/enroll",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa044"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-39da97a5",
+   "type": "url",
+   "value": "https://corp.peoplepulse.example/s/2026",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-p05"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-42ce955d",
+   "type": "url",
+   "value": "https://m365-secure-signin.example/auth/login",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa026"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-50a7dc82",
+   "type": "url",
+   "value": "https://industry-weekly.example/2027/04/ai-in-logistics",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s1-8101"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-50f18fe6",
+   "type": "url",
+   "value": "https://mfa-reset-verify[.]example/u",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s25-102505"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-52ed8de8",
+   "type": "url",
+   "value": "https://board-secretariat.example/pack",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa086"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-54bdb276",
+   "type": "url",
+   "value": "https://aka-mfa.example/r?u=",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-p06"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-54db5ffc",
+   "type": "url",
+   "value": "https://cloud-admin-notify.example/auth",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa078"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-60bb9151",
+   "type": "url",
+   "value": "https://corp.sharepoint.example/sites/it/tools/…",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-fr06"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-62a1cfea",
+   "type": "url",
+   "value": "https://cdn-invoices.example/a.ps1",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-e01"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-65c525d4",
+   "type": "url",
+   "value": "http://parcel-n0tice.example/track",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-eb02"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-90b5ef88",
+   "type": "url",
+   "value": "https://corp-sso-verify.example/login",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa027"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-94defed2",
+   "type": "url",
+   "value": "http://collect.payroll-updates-center.example/p.php",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa028"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-95aaa567",
+   "type": "url",
+   "value": "https://corp-billing-update.example/pay",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa091"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-155e53d3",
+   "type": "url",
+   "value": "http://holiday-winners-club.example/claim?id=88213",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa003"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-327aef10",
+   "type": "url",
+   "value": "https://corp.sharepoint.example/sites/it/tools",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-fr06"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-334b4b29",
+   "type": "url",
+   "value": "https://corp-statements-secure.example/view",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa088"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-382a79ff",
+   "type": "url",
+   "value": "https://tax-refund-eg-portal.example/claim",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa019"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-403bde09",
+   "type": "url",
+   "value": "https://trade-orders-portal.example/s",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa094"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-470d10e1",
+   "type": "url",
+   "value": "https://upload.agency-share.example/p/8812",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s3-8309"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-506c93a5",
+   "type": "url",
+   "value": "https://docs-sharing-live.example/s/aa41",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa079"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-544f71e7",
+   "type": "url",
+   "value": "http://192.0.2.91/k",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-r05"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-564b6e40",
+   "type": "url",
+   "value": "https://pdfsecure-view.example/auth",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-m04"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-619d90b5",
+   "type": "url",
+   "value": "https://corp-sharepoint.example/…/forecast",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-s06"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-689ed6e1",
+   "type": "url",
+   "value": "https://track-parcel.example/n.hta",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-e06"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-736d53ee",
+   "type": "url",
+   "value": "https://filedrop-eu.example/up",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s27-102702"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-905ba19e",
+   "type": "url",
+   "value": "https://app.esign-vendor.example/s/9f2…",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-bn08"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-919bce12",
+   "type": "url",
+   "value": "http://update.vendor-pay-center.example/a.bin",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa029"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-991bd3f8",
+   "type": "url",
+   "value": "https://teams.office.example/l/chat/19:4c1e",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s2-8210"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-02574b10",
+   "type": "url",
+   "value": "https://corp-login-verify.example/m365",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-ph01"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-5041d646",
+   "type": "url",
+   "value": "https://pricing-sheet-share.example/s",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa068"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-5981fcb3",
+   "type": "url",
+   "value": "https://corp-my.sharepoint.example/:x:/g/personal/m_osman/q3plan",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa020"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-07987cd5",
+   "type": "url",
+   "value": "https://198.51.100.150/u",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-ms06"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-8512dae8",
+   "type": "url",
+   "value": "https://env-collect.example/s",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-mt06"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-9593da1b",
+   "type": "url",
+   "value": "https://corp-exarnple.example/hr/login",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa010"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-09618c4c",
+   "type": "url",
+   "value": "https://partner-docs-view.example/login",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa061"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-32177da0",
+   "type": "url",
+   "value": "https://esign.saas.example/signing/8f2a71",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s1-8107"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-39069a01",
+   "type": "url",
+   "value": "https://docs-partner-share.example/proposal-v3",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa035"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-73756fbc",
+   "type": "url",
+   "value": "https://corp-customer-portal.example/login",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa098"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-611250b9",
+   "type": "url",
+   "value": "https://phishsim-training.example/c/mfa-2027q2?id=",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s2-8208"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-0694061b",
+   "type": "url",
+   "value": "https://…/upd.xml",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-e08"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-747422be",
+   "type": "url",
+   "value": "https://contract-review-portal.example/c/881",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa043"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-7383835c",
+   "type": "url",
+   "value": "https://secure-docs-viewer.example/v/q3",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa052"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-73073318",
+   "type": "url",
+   "value": "https://cairotech-weekly.example/unsubscribe",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa005"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-74113755",
+   "type": "url",
+   "value": "http://203.0.113.77/a.ps1",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-he02"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-a24f6b02",
+   "type": "url",
+   "value": "https://crm.saas.example/offers/spring",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s19-9901"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-a33f4d85",
+   "type": "url",
+   "value": "https://cdn-sct.example/x.sct",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-hu03"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-a46c66fb",
+   "type": "url",
+   "value": "https://cms.corp.example/admin",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-w08"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-a53a563f",
+   "type": "url",
+   "value": "https://intranet.corp.example/password",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s19-9904"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-a562f555",
+   "type": "url",
+   "value": "https://verify-account-hub2.example/login",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa076"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-ad678221",
+   "type": "url",
+   "value": "https://nilebank-secure-alert.example/verify",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa013"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-af4e3685",
+   "type": "url",
+   "value": "https://mailbox-quota-update.example/login",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa011"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-b0b98da1",
+   "type": "url",
+   "value": "https://corp-bonus-notice.example/view",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa042"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-b5feff34",
+   "type": "url",
+   "value": "https://corp-account-notice.example/unlock",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa075"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-b9a7cae4",
+   "type": "url",
+   "value": "https://crypto-grow-fund.example/join",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa021"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-b351ebb3",
+   "type": "url",
+   "value": "https://hr-portal-update-qr.example/m",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa059"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-b960bfe5",
+   "type": "url",
+   "value": "https://verify-account-hub.example/login",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa076"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-b0847433",
+   "type": "url",
+   "value": "https://admin-portal-review.example/login",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa084"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-ba592151",
+   "type": "url",
+   "value": "http://198.51.100.61/u.ps1",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-ih06"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-bad729af",
+   "type": "url",
+   "value": "http://198.51.100.114/x",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa073"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-bc404853",
+   "type": "url",
+   "value": "https://m365-updates-desk.example/teams",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa064"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-c34a23f3",
+   "type": "url",
+   "value": "https://corp-benefits-enrolment.example/enrol",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa046"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-c45e817f",
+   "type": "url",
+   "value": "http://127.0.0.1:9200/_cat/indices",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-w07"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-c533abe7",
+   "type": "url",
+   "value": "https://login.corp-examp1e.example/owa",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-p01"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-c7615fa9",
+   "type": "url",
+   "value": "https://192.0.2.81/s.ps1",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-ev01"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-c9295060",
+   "type": "url",
+   "value": "https://paste-bin.example/raw/xk29a",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-nw03"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-cae28918",
+   "type": "url",
+   "value": "https://corp-parking-access.example/sso",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa030"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-cdf6f00f",
+   "type": "url",
+   "value": "https://m365-account-alerts.example/renew?u=e.kamel",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s1-8103"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-d0f815ee",
+   "type": "url",
+   "value": "https://pkgs.corp.example/choco/install.ps1",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-ep07"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-d3f63264",
+   "type": "url",
+   "value": "https://corp-parking-portal.example/sso",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-mt01"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-d11a9ea5",
+   "type": "url",
+   "value": "http://203.0.113.94/t.txt",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s24-24004",
+    "case-hi04"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-d97e26ff",
+   "type": "url",
+   "value": "https://corp-itdesk-support.example/reset",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa001"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-d963fbf3",
+   "type": "url",
+   "value": "https://benefits-open-enrolment.example/start",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa054"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-db29d060",
+   "type": "url",
+   "value": "https://team-sync-agenda.example/a",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa063"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-db3037b3",
+   "type": "url",
+   "value": "https://click.secure-academy.example/ls/click?upn=u001-abc123",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa047"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-e59f4969",
+   "type": "url",
+   "value": "https://pay-portal-updates.example/s/4417",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa039"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-e63d88e5",
+   "type": "url",
+   "value": "https://audio-play.example/api/v.php",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-ph02"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-e71f47fd",
+   "type": "url",
+   "value": "http://169.254.169.254/latest/meta-data/",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-c06"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-e914f6bd",
+   "type": "url",
+   "value": "https://198.51.100.88/pkg.msi",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-hu04"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-e39622b0",
+   "type": "url",
+   "value": "http://198.51.100.25/login/index.php",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa045"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-ea914fe2",
+   "type": "url",
+   "value": "http://10.30.5.20:8080/actuator/env",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-w07"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-eac0ad5f",
+   "type": "url",
+   "value": "http://update-ms-sync.example/t.bin",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-hu02"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-ec840946",
+   "type": "url",
+   "value": "http://169.254.169.254/…",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-c06"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-eebfff12",
+   "type": "url",
+   "value": "https://contoso-hr.sharepoint-hosting.example/s/salary_review",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa037"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-ef53b103",
+   "type": "url",
+   "value": "https://sharepoint-docs-portal.example/s/inv-portal",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s2-8207"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-ef88a683",
+   "type": "url",
+   "value": "http://203.0.113.124/p.txt",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s18-9802"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-f1dfc3ba",
+   "type": "url",
+   "value": "http://203.0.113.88/i.sh",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s11-9103"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-f04c4752",
+   "type": "url",
+   "value": "http://rankboost-pros.example/offer",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa018"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-f067a9f2",
+   "type": "url",
+   "value": "https://safe-account-center.example/l",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa095"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-f77fd223",
+   "type": "url",
+   "value": "https://helpdesk.corp.example/t/44120",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s3-8307"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-f763e28c",
+   "type": "url",
+   "value": "https://awareness-trainer.example/t/8821",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa007"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-fd1a714c",
+   "type": "url",
+   "value": "http://203.0.113.171/a",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-pa074"
+   ],
+   "src": "observed",
+   "synthetic": true
+  },
+  {
+   "id": "ioc-url-ff3dd83f",
+   "type": "url",
+   "value": "https://files-share.example/u/9xa1",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "case-dc06"
+   ],
+   "src": "observed",
+   "synthetic": true
+  }
+ ]
+}

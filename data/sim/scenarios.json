@@ -64,7 +64,18 @@
      "acts": "Close as false positive; allow-list industry-weekly.example for the link rule.",
      "ar": "نيوزلتر معتمد والـ authentication سليمة: FP.",
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-dom-industry-weekly-example",
+     "ioc-email-news-industry-weekly-example",
+     "ioc-url-50a7dc82",
+     "usr-k-nabil",
+     "usr-m-zaki",
+     "usr-n-ibrahim",
+     "usr-r-osman",
+     "usr-s-hegazy",
+     "usr-t-saad"
+    ]
    },
    {
     "id": 8102,
@@ -132,7 +143,16 @@
      "acts": "Purge the email from all mailboxes, block the domain, tell e.kamel.",
      "ar": "تصيد حقيقي بس الكليك الوحيد اتقفل: TP من غير escalate.",
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-dom-m365-account-alerts-example",
+     "ioc-email-no-reply-m365-account-alerts-example",
+     "ioc-email-support-m365-account-alerts-example",
+     "ioc-url-0c857d14",
+     "usr-e-kamel",
+     "usr-h-awad",
+     "usr-i-mahrous"
+    ]
    },
    {
     "id": 8103,
@@ -195,7 +215,14 @@
      "acts": "Keep the block, notify e.kamel, check no later sign-in anomalies.",
      "ar": "الكليك اتمنع ومفيش نشاط بعده: TP من غير escalate.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-hr-03",
+     "ioc-dom-m365-account-alerts-example",
+     "ioc-url-cdf6f00f",
+     "ip-10-10-4-13",
+     "usr-e-kamel"
+    ]
    },
    {
     "id": 8104,
@@ -248,7 +275,12 @@
      "acts": "Close as false positive.",
      "ar": "فاتورة من مورد معتمد والملف نضيف.",
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-dom-supplier-one-example",
+     "ioc-email-billing-supplier-one-example",
+     "mbx-l-hassan-corp-example"
+    ]
    },
    {
     "id": 8105,
@@ -302,7 +334,12 @@
      "acts": "Close as false positive; document the bulk-mail Reply-To pattern.",
      "ar": "منصة الـ bulk mail المعتمدة بتحط Reply-To بتاعها: طبيعي.",
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-dom-bulk-mailer-saas-example",
+     "ioc-email-noreply-bulk-mailer-saas-example",
+     "mbx-hr-corp-example"
+    ]
    },
    {
     "id": 8106,
@@ -369,7 +406,16 @@
      "acts": "Isolate w.ali's host, reset w.ali, block 198.51.100.77 and the courier domain, purge the email.",
      "ar": "ملف ماكرو اتفتح وشغّل PowerShell ونزّل حاجة: لازم escalate.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-fin-05",
+     "ioc-dom-fastship-track-example",
+     "ioc-email-notifications-fastship-delivery-example",
+     "ioc-hash-0ab94d4cd5e3be47",
+     "ioc-ip-198-51-100-77",
+     "mbx-w-ali-corp-example",
+     "usr-w-ali"
+    ]
    },
    {
     "id": 8107,
@@ -418,7 +464,13 @@
      "acts": "Close as false positive.",
      "ar": "مزود التوقيع المعتمد وتجديد العقد معلن.",
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-dom-esign-saas-example",
+     "ioc-email-dse-na-esign-saas-example",
+     "ioc-url-32177da0",
+     "mbx-z-labib-corp-example"
+    ]
    },
    {
     "id": 8108,
@@ -482,7 +534,13 @@
      "acts": "Same incident as 8106: isolate, block the C2 domain.",
      "ar": "beacon كل دقيقة بعد الماكرو: C2.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-fin-05",
+     "ioc-dom-fastship-track-example",
+     "ioc-ip-198-51-100-77",
+     "usr-w-ali"
+    ]
    }
   ],
   "estate": {
@@ -9893,7 +9951,16 @@
      "acts": "Purge, block the domain, reset r.osman, revoke sessions, re-register MFA.",
      "ar": "r.osman كتب الباسورد والـ MFA في صفحة مزيفة: escalate.",
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-dom-sharepoint-docs-portal-example",
+     "ioc-email-sharing-sharepoint-docs-portal-example",
+     "ioc-url-0be0559e",
+     "usr-k-nabil",
+     "usr-r-osman",
+     "usr-s-hegazy",
+     "usr-t-fawzy"
+    ]
    },
    {
     "id": 8202,
@@ -9953,7 +10020,13 @@
      "acts": "Reset r.osman, revoke sessions, block the domain.",
      "ar": "زار الصفحة وبعت بيانات: الحساب غالبًا اتسرق.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-sal-02",
+     "ioc-dom-sharepoint-docs-portal-example",
+     "ioc-url-0be0559e",
+     "usr-r-osman"
+    ]
    },
    {
     "id": 8204,
@@ -10006,7 +10079,12 @@
      "acts": "Close as false positive.",
      "ar": "مورد جديد معتمد، فالدومين الجديد متوقع.",
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-dom-brightpath-catering-example",
+     "ioc-email-events-brightpath-catering-example",
+     "mbx-e-kamel-corp-example"
+    ]
    },
    {
     "id": 8208,
@@ -10059,7 +10137,12 @@
      "acts": "Close as false positive; do not block the simulation domain.",
      "ar": "دي محاكاة التوعية المعلنة من الـ IT.",
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-dom-phishsim-training-example",
+     "ioc-email-it-phishsim-training-example",
+     "ioc-url-611250b9"
+    ]
    },
    {
     "id": 8203,
@@ -10122,7 +10205,12 @@
      "acts": "Revoke sessions, reset, re-register MFA, block the attacker IP.",
      "ar": "دخول من هولندا بالـ OTP المسروق بعد ربع ساعة.",
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-ip-203-0-113-140",
+     "mbx-r-osman-corp-example",
+     "usr-r-osman"
+    ]
    },
    {
     "id": 8205,
@@ -10178,7 +10266,13 @@
      "acts": "Remove the rule, revoke sessions, reset, review forwarded mail.",
      "ar": "قاعدة تحويل للإيميل لبرة: persistence وسرقة بيانات.",
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-email-r-osman-backup-freemail-example",
+     "ioc-ip-203-0-113-140",
+     "mbx-r-osman-corp-example",
+     "usr-r-osman"
+    ]
    },
    {
     "id": 8206,
@@ -10235,7 +10329,13 @@
      "acts": "Keep the block, notify k.nabil.",
      "ar": "الكليك جه بعد الـ block فاتقفل: TP من غير escalate.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-sal-01",
+     "ioc-dom-sharepoint-docs-portal-example",
+     "ioc-url-0be0559e",
+     "usr-k-nabil"
+    ]
    },
    {
     "id": 8207,
@@ -10295,7 +10395,14 @@
      "acts": "Disable r.osman's mailbox sending, notify affected customers, revoke sessions.",
      "ar": "الحساب المخترق بيبعت phishing لـ ٣٨ عميل: escalate فورًا.",
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-dom-sharepoint-docs-portal-example",
+     "ioc-ip-203-0-113-140",
+     "ioc-url-ef53b103",
+     "mbx-r-osman-corp-example",
+     "usr-r-osman"
+    ]
    },
    {
     "id": 8209,
@@ -10359,7 +10466,14 @@
      "acts": "Purge the email, block vm-portal-auth.example.",
      "ar": "صفحة login مزيفة في HTML بس محدش دخلها: TP من غير escalate.",
      "x0": true
-    }
+    },
+    "refs": [
+     "ioc-dom-vm-portal-auth-example",
+     "ioc-email-voicemail-vm-notify-center-example",
+     "ioc-hash-96dbeac2799eb1ad",
+     "mbx-y-hosny-corp-example",
+     "usr-y-hosny"
+    ]
    },
    {
     "id": 8210,
@@ -10408,7 +10522,13 @@
      "acts": "Close as false positive; thank the user for reporting.",
      "ar": "إشعار Teams حقيقي: شكرًا للمستخدم وخلاص.",
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-dom-teams-office-example",
+     "ioc-email-no-reply-email-teams-office-example",
+     "ioc-url-991bd3f8",
+     "mbx-t-saad-corp-example"
+    ]
    }
   ],
   "estate": {
@@ -18956,7 +19076,13 @@
      "acts": "Close as false positive.",
      "ar": "الفرع الأوروبي للمورد معتمد من ٢٠٢٥.",
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-dom-supplier-one-eu-example",
+     "ioc-dom-supplier-one-example",
+     "ioc-email-ap-supplier-one-eu-example",
+     "mbx-l-hassan-corp-example"
+    ]
    },
    {
     "id": 8301,
@@ -19015,7 +19141,14 @@
      "acts": "Hold the 15:00 payment run, revert the IBAN, call Supplier One on the number on file, block the lookalike.",
      "ar": "دومين شبه المورد واتغير الـ IBAN من غير call-back: escalate.",
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-dom-supp1ier-one-example",
+     "ioc-dom-supplier-one-example",
+     "ioc-email-accounts-supp1ier-one-example",
+     "mbx-l-hassan-corp-example",
+     "usr-l-hassan"
+    ]
    },
    {
     "id": 8308,
@@ -19074,7 +19207,11 @@
      "acts": "Stop the payment run, revert the IBAN, escalate to IR lead and Finance.",
      "ar": "تغيير الحساب البنكي جه من الإيميل المزيف.",
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-dom-supp1ier-one-example",
+     "usr-l-hassan"
+    ]
    },
    {
     "id": 8303,
@@ -19128,7 +19265,12 @@
      "acts": "Block the sender, warn Finance.",
      "ar": "انتحال المدير التنفيذي بس محدش رد: TP من غير escalate.",
      "x0": true
-    }
+    },
+    "refs": [
+     "ioc-email-zeyad-labib-ceo-freemail-example",
+     "mbx-d-mostafa-corp-example",
+     "usr-d-mostafa"
+    ]
    },
    {
     "id": 8307,
@@ -19181,7 +19323,11 @@
      "acts": "Close as false positive.",
      "ar": "إشعارات الـ helpdesk الداخلية: طبيعي.",
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-url-f77fd223",
+     "mbx-helpdesk-corp-example"
+    ]
    },
    {
     "id": 8304,
@@ -19234,7 +19380,13 @@
      "acts": "Close as false positive.",
      "ar": "المراجع الخارجي بيبعت ZIP مشفر بالطريقة المعروفة.",
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-dom-ledger-audit-example",
+     "ioc-email-audit-ledger-audit-example",
+     "ioc-hash-daf4d3cb3a9391c5",
+     "mbx-d-mostafa-corp-example"
+    ]
    },
    {
     "id": 8305,
@@ -19295,7 +19447,13 @@
      "acts": "Revoke the app's consent and tokens, remove the app, block the domain, review mailbox access.",
      "ar": "s.hegazy وافقت على app خبيث بيقرا إيميلها: الـ reset مش كفاية.",
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-dom-esign-verify-docs-example",
+     "ioc-ip-203-0-113-177",
+     "mbx-s-hegazy-corp-example",
+     "usr-s-hegazy"
+    ]
    },
    {
     "id": 8306,
@@ -19350,7 +19508,12 @@
      "acts": "Remove the rule, revoke the app.",
      "ar": "الـ app بيمسح تحذيرات الأمان ويقرا الإيميل.",
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-ip-203-0-113-177",
+     "mbx-s-hegazy-corp-example",
+     "usr-s-hegazy"
+    ]
    },
    {
     "id": 8309,
@@ -19399,7 +19562,13 @@
      "acts": "Close as false positive.",
      "ar": "الوكالة المعتمدة بتشارك ملفات من البورتال بتاعها.",
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-dom-agency-share-example",
+     "ioc-email-studio-agency-share-example",
+     "ioc-url-470d10e1",
+     "mbx-m-zaki-corp-example"
+    ]
    }
   ],
   "estate": {
@@ -26746,7 +26915,8 @@
      "acts": "Close as false positive; allow-list map_drives.vbs from NETLOGON with parent userinit.exe.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": []
    },
    {
     "id": 8402,
@@ -26801,7 +26971,14 @@
      "acts": "Isolate WS-OPS-02, block 203.0.113.161 and file-share-cdn.example, reset w.naguib, hunt a.dll across hosts.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-ops-02",
+     "ioc-dom-file-share-cdn-example",
+     "ioc-hash-a87db0e4ebabf065",
+     "ioc-ip-203-0-113-161",
+     "usr-w-naguib"
+    ]
    },
    {
     "id": 8403,
@@ -26853,7 +27030,12 @@
      "acts": "Isolate the host now; re-enable Defender via policy; treat as active intrusion.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-ops-02",
+     "ioc-ip-203-0-113-161",
+     "usr-w-naguib"
+    ]
    },
    {
     "id": 8404,
@@ -26905,7 +27087,11 @@
      "acts": "Isolate now, disconnect from file shares, start the ransomware playbook, protect backups.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-ops-02",
+     "usr-w-naguib"
+    ]
    },
    {
     "id": 8405,
@@ -26955,7 +27141,12 @@
      "acts": "Disconnect WS-OPS-02, disable w.naguib, take Ops share offline, restore from backup after scoping.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-srv-file-01",
+     "host-ws-ops-02",
+     "usr-w-naguib"
+    ]
    },
    {
     "id": 8407,
@@ -27004,7 +27195,11 @@
      "acts": "Same as 8405: isolate the source, protect SRV-FILE-01, preserve the note for IR.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-srv-file-01",
+     "usr-w-naguib"
+    ]
    },
    {
     "id": 8406,
@@ -27054,7 +27249,10 @@
      "acts": "Close as false positive; tune the rule to exclude BackupCo agent.exe with /oldest.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-srv-bkp-01"
+    ]
    }
   ],
   "estate": {
@@ -42749,7 +42947,12 @@
      "acts": "Isolate WS-ENG-07, delete/collect l.dmp as evidence, reset a.helmy and every account that logged on to the host, investigate l.nour's account.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-eng-07",
+     "usr-a-helmy",
+     "usr-l-nour"
+    ]
    },
    {
     "id": 8502,
@@ -42794,7 +42997,8 @@
      "acts": "Close as false positive; exclude MsSense.exe by full path and signer from the rule.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": []
    },
    {
     "id": 8503,
@@ -42848,7 +43052,13 @@
      "acts": "Disable/reset a.helmy (twice, with a gap for Kerberos), isolate WS-ENG-07, check SRV-SQL-01.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-srv-sql-01",
+     "host-ws-eng-07",
+     "ip-10-10-6-17",
+     "usr-a-helmy"
+    ]
    },
    {
     "id": 8506,
@@ -42900,7 +43110,12 @@
      "acts": "Part of 8503: contain the account and the source host.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-srv-sql-01",
+     "ip-10-10-6-17",
+     "usr-a-helmy"
+    ]
    },
    {
     "id": 8504,
@@ -42953,7 +43168,12 @@
      "acts": "Isolate SRV-SQL-01 from the network segment, collect triage, remove the service, contain a.helmy.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-srv-sql-01",
+     "ip-127-0-0-1",
+     "usr-a-helmy"
+    ]
    },
    {
     "id": 8507,
@@ -43006,7 +43226,12 @@
      "acts": "Escalate to IR lead: domain compromise plan (reset krbtgt twice, privileged accounts), isolate WS-ENG-07.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-dc-01",
+     "ip-10-10-6-17",
+     "usr-a-helmy"
+    ]
    },
    {
     "id": 8505,
@@ -43056,7 +43281,12 @@
      "acts": "Close as false positive; link to CHG-4471.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-srv-app-01",
+     "host-ws-it-02",
+     "usr-y-salem"
+    ]
    },
    {
     "id": 8508,
@@ -43101,7 +43331,11 @@
      "acts": "Close as false positive; allow-list svc_backup from SRV-BKP-01 in that window.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-srv-bkp-01",
+     "usr-svc-backup"
+    ]
    }
   ],
   "estate": {
@@ -50573,7 +50807,10 @@
      "acts": "Deactivate the dev-sandbox key, find where it leaked (repos), review all actions from 203.0.113.209.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-ip-203-0-113-209"
+    ]
    },
    {
     "id": 8602,
@@ -50618,7 +50855,10 @@
      "acts": "Close as false positive; confirm with the DR test owner in the ticket.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-ip-192-0-2-10"
+    ]
    },
    {
     "id": 8603,
@@ -50671,7 +50911,11 @@
      "acts": "Delete svc-backup2 and its key, then dev-sandbox's key; review IAM for other new principals.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-ip-203-0-113-209",
+     "usr-svc-backup2"
+    ]
    },
    {
     "id": 8605,
@@ -50718,7 +50962,10 @@
      "acts": "Part of the same incident; keep the SCP, contain svc-backup2.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "usr-svc-backup2"
+    ]
    },
    {
     "id": 8604,
@@ -50767,7 +51014,10 @@
      "acts": "Terminate the instances in sa-east-1, block unused regions with an SCP, open a billing case.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "usr-svc-backup2"
+    ]
    },
    {
     "id": 8608,
@@ -50820,7 +51070,10 @@
      "acts": "Restrict the bucket, list exposed objects for Privacy, disable the key.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-ip-203-0-113-209"
+    ]
    },
    {
     "id": 8606,
@@ -50869,7 +51122,10 @@
      "acts": "Close as false positive.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-ip-192-0-2-50"
+    ]
    },
    {
     "id": 8607,
@@ -50914,7 +51170,8 @@
      "acts": "Close as false positive; tag the bucket as intentionally public to suppress the rule.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": []
    }
   ],
   "estate": {
@@ -56426,7 +56683,10 @@
      "acts": "Block 203.0.113.30; confirm no success; notify users to watch for MFA prompts.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-ip-203-0-113-30"
+    ]
    },
    {
     "id": 8702,
@@ -56475,7 +56735,12 @@
      "acts": "Close as false positive; add the ZTNA egress range as a trusted location.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-ip-198-51-100-200",
+     "mbx-k-nabil-corp-example",
+     "usr-k-nabil"
+    ]
    },
    {
     "id": 8704,
@@ -56526,7 +56791,12 @@
      "acts": "Reset v.amin, revoke sessions, block legacy authentication for all users, check mailbox access.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-ip-198-51-100-230",
+     "mbx-v-amin-corp-example",
+     "usr-v-amin"
+    ]
    },
    {
     "id": 8703,
@@ -56573,7 +56843,12 @@
      "acts": "Revoke sessions, reset, enable number matching, review what the session did.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-ip-203-0-113-31",
+     "mbx-u-ghaly-corp-example",
+     "usr-u-ghaly"
+    ]
    },
    {
     "id": 8706,
@@ -56626,7 +56901,12 @@
      "acts": "Remove the new credential, review app permissions and sign-ins of Expense-Sync.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-ip-203-0-113-31",
+     "mbx-u-ghaly-corp-example",
+     "usr-u-ghaly"
+    ]
    },
    {
     "id": 8708,
@@ -56673,7 +56953,12 @@
      "acts": "Reset h.awad's password, check for reuse, keep the Tor block.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-ip-198-51-100-66",
+     "mbx-h-awad-corp-example",
+     "usr-h-awad"
+    ]
    },
    {
     "id": 8705,
@@ -56722,7 +57007,13 @@
      "acts": "Close as false positive.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-ip-192-0-2-10",
+     "mbx-y-salem-corp-example",
+     "usr-a-helmy",
+     "usr-y-salem"
+    ]
    },
    {
     "id": 8707,
@@ -56772,7 +57063,11 @@
      "acts": "Close as false positive; verify the exclusion is limited to BreakGlass.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "mbx-y-salem-corp-example",
+     "usr-y-salem"
+    ]
    }
   ],
   "estate": {
@@ -61612,7 +61907,12 @@
      "acts": "Escalate to IR + HR/Legal; suspend p.selim's access; preserve the laptop; do not confront the user before HR.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-eng-12",
+     "mbx-p-selim-corp-example",
+     "usr-p-selim"
+    ]
    },
    {
     "id": 8807,
@@ -61660,7 +61960,11 @@
      "acts": "Preserve the archive and the device; include in the insider case.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-eng-12",
+     "usr-p-selim"
+    ]
    },
    {
     "id": 8802,
@@ -61717,7 +62021,11 @@
      "acts": "Escalate; block USB for p.selim; ask HR/Legal to recover the device.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-eng-12",
+     "usr-p-selim"
+    ]
    },
    {
     "id": 8803,
@@ -61768,7 +62076,11 @@
      "acts": "Block the domain for corporate devices; add to the insider case.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-dom-upload-personal-drive-example",
+     "usr-p-selim"
+    ]
    },
    {
     "id": 8804,
@@ -61818,7 +62130,12 @@
      "acts": "Close as false positive; add agency-share.example to the approved-recipient list for Marketing.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-dom-agency-share-example",
+     "ioc-email-studio-agency-share-example",
+     "usr-m-zaki"
+    ]
    },
    {
     "id": 8805,
@@ -61864,7 +62181,12 @@
      "acts": "Close as false positive.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-dom-ledger-audit-example",
+     "ioc-email-audit-ledger-audit-example",
+     "usr-d-mostafa"
+    ]
    },
    {
     "id": 8806,
@@ -61909,7 +62231,10 @@
      "acts": "Close as false positive.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "usr-h-awad"
+    ]
    }
   ],
   "estate": {
@@ -69869,7 +70194,12 @@
      "acts": "Isolate WS-SAL-04, collect odsync.exe, reset t.fawzy, hunt the hash.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-sal-04",
+     "ioc-hash-f78028d60fecbe50",
+     "usr-t-fawzy"
+    ]
    },
    {
     "id": 8902,
@@ -69914,7 +70244,8 @@
      "acts": "Close as false positive; exclude the signed Google updater path.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": []
    },
    {
     "id": 8905,
@@ -69967,7 +70298,11 @@
      "acts": "Remove support_tmp, check LAPS, include in the incident.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-sal-04",
+     "usr-t-fawzy"
+    ]
    },
    {
     "id": 8903,
@@ -70015,7 +70350,11 @@
      "acts": "Delete the task, collect the binary.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-sal-04",
+     "usr-t-fawzy"
+    ]
    },
    {
     "id": 8904,
@@ -70060,7 +70399,8 @@
      "acts": "Close as false positive.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": []
    },
    {
     "id": 8907,
@@ -70109,7 +70449,11 @@
      "acts": "Remove the shortcut; reimage is safer with three persistence methods.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-sal-04",
+     "usr-t-fawzy"
+    ]
    },
    {
     "id": 8908,
@@ -70157,7 +70501,10 @@
      "acts": "Remove the filter/consumer/binding; reimage WS-SAL-04.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-sal-04"
+    ]
    },
    {
     "id": 8906,
@@ -70202,7 +70549,8 @@
      "acts": "Close as false positive.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": []
    }
   ],
   "estate": {
@@ -76281,7 +76629,10 @@
      "acts": "Close as false positive; suppress the scanner IP during the scan window.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-ip-198-51-100-180"
+    ]
    },
    {
     "id": 9006,
@@ -76328,7 +76679,11 @@
      "acts": "Block 198.51.100.240, rate-limit /admin, restrict admin to VPN.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-lnx-web-01",
+     "ioc-ip-198-51-100-240"
+    ]
    },
    {
     "id": 9002,
@@ -76375,7 +76730,11 @@
      "acts": "Block the IP at the edge; keep the WAF rule.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-lnx-web-01",
+     "ioc-ip-203-0-113-70"
+    ]
    },
    {
     "id": 9005,
@@ -76420,7 +76779,8 @@
      "acts": "Close as false positive; ask the web team for 301 redirects.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": []
    },
    {
     "id": 9003,
@@ -76468,7 +76828,11 @@
      "acts": "Take LNX-WEB-01 out of the load balancer, remove the webshell, fix upload validation, rotate secrets.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-lnx-web-01",
+     "ioc-ip-203-0-113-71"
+    ]
    },
    {
     "id": 9004,
@@ -76521,7 +76885,11 @@
      "acts": "Isolate LNX-WEB-01, preserve /tmp/.k and memory, rebuild from image.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-lnx-web-01",
+     "ioc-ip-203-0-113-71"
+    ]
    },
    {
     "id": 9007,
@@ -76573,7 +76941,12 @@
      "acts": "Block 203.0.113.71; replace dmz-outbound-any with an allow-list.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-lnx-web-01",
+     "ioc-ip-203-0-113-71",
+     "ip-10-20-0-11"
+    ]
    }
   ],
   "estate": {
@@ -87085,7 +87458,11 @@
      "acts": "Block the IP; keep password login disabled.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-lnx-jump-01",
+     "ioc-ip-198-51-100-67"
+    ]
    },
    {
     "id": 9103,
@@ -87138,7 +87515,12 @@
      "acts": "Stop the pipeline, isolate LNX-BUILD-01, identify the package version, rotate CI secrets.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-lnx-build-01",
+     "ioc-ip-203-0-113-88",
+     "ioc-url-f1dfc3ba"
+    ]
    },
    {
     "id": 9105,
@@ -87187,7 +87569,10 @@
      "acts": "Remove the key, take jenkins out of the docker group (use rootless builders).",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-lnx-build-01"
+    ]
    },
    {
     "id": 9104,
@@ -87235,7 +87620,11 @@
      "acts": "Kill the process, block the IP, rebuild the build server.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-lnx-build-01",
+     "ioc-ip-203-0-113-88"
+    ]
    },
    {
     "id": 9102,
@@ -87280,7 +87669,8 @@
      "acts": "Close as false positive.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": []
    },
    {
     "id": 9106,
@@ -87325,7 +87715,11 @@
      "acts": "Close as false positive.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-lnx-web-02",
+     "usr-svc-monitor"
+    ]
    },
    {
     "id": 9107,
@@ -87371,7 +87765,14 @@
      "acts": "Close as false positive.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-eng-05",
+     "ioc-dom-code-host-example",
+     "ioc-ip-198-51-100-20",
+     "ip-10-10-6-15",
+     "usr-j-rafik"
+    ]
    }
   ],
   "estate": {
@@ -89091,7 +89492,12 @@
      "acts": "Close as false positive; allow-list by source, destination and rule.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-srv-bkp-01",
+     "ioc-ip-198-51-100-124",
+     "ip-10-10-1-61"
+    ]
    },
    {
     "id": 9202,
@@ -89144,7 +89550,12 @@
      "acts": "Isolate WS-MKT-02, block the domain, collect the binary.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-mkt-02",
+     "ioc-dom-cdn-edge-sync-example",
+     "usr-n-ibrahim"
+    ]
    },
    {
     "id": 9204,
@@ -89189,7 +89600,8 @@
      "acts": "Close as false positive.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": []
    },
    {
     "id": 9203,
@@ -89236,7 +89648,10 @@
      "acts": "Include in the WS-MKT-02 incident; sinkhole/block.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-mkt-02"
+    ]
    },
    {
     "id": 9205,
@@ -89281,7 +89696,11 @@
      "acts": "Close as false positive.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "dom-onedrive-corp-example",
+     "usr-m-zaki"
+    ]
    },
    {
     "id": 9206,
@@ -89329,7 +89748,12 @@
      "acts": "Escalate; identify what files were on WS-MKT-02; notify Privacy if needed.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-mkt-02",
+     "ioc-dom-cdn-edge-sync-example",
+     "usr-n-ibrahim"
+    ]
    },
    {
     "id": 9207,
@@ -89376,7 +89800,13 @@
      "acts": "Remove Tor Browser, inform the user's manager per AUP.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-eng-09",
+     "ioc-ip-198-51-100-98",
+     "ip-10-10-6-19",
+     "usr-n-badr"
+    ]
    }
   ],
   "estate": {
@@ -100701,7 +101131,11 @@
      "acts": "Close as false positive.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-it-02",
+     "usr-y-salem"
+    ]
    },
    {
     "id": 9302,
@@ -100755,7 +101189,13 @@
      "acts": "Isolate WS-HR-02, kill the session, call s.lotfy on a known number, reset password.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-hr-02",
+     "ioc-dom-helpconnect-support-example",
+     "ioc-ip-203-0-113-99",
+     "usr-s-lotfy"
+    ]
    },
    {
     "id": 9303,
@@ -100802,7 +101242,11 @@
      "acts": "Same incident as 9302.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-hr-02",
+     "ioc-ip-203-0-113-99"
+    ]
    },
    {
     "id": 9304,
@@ -100851,7 +101295,11 @@
      "acts": "Reset all passwords saved in that browser, including personal and third-party services.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-hr-02",
+     "usr-s-lotfy"
+    ]
    },
    {
     "id": 9306,
@@ -100898,7 +101346,12 @@
      "acts": "Remove the MFA method, revoke sessions, reset, re-verify the user in person.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-ip-203-0-113-99",
+     "mbx-s-lotfy-corp-example",
+     "usr-s-lotfy"
+    ]
    },
    {
     "id": 9305,
@@ -100948,7 +101401,12 @@
      "acts": "Close as false positive; link INC-9921.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-ops-01",
+     "ioc-ip-198-51-100-12",
+     "usr-v-amin"
+    ]
    }
   ],
   "estate": {
@@ -109700,7 +110158,10 @@
      "acts": "Block the IP at the edge.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-ip-203-0-113-44"
+    ]
    },
    {
     "id": 9402,
@@ -109745,7 +110206,11 @@
      "acts": "Close as false positive.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-ip-198-51-100-75",
+     "usr-k-nabil"
+    ]
    },
    {
     "id": 9403,
@@ -109792,7 +110257,10 @@
      "acts": "Block the IP; confirm the appliance version is patched.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-ip-198-51-100-210"
+    ]
    },
    {
     "id": 9404,
@@ -109840,7 +110308,10 @@
      "acts": "Escalate; apply the vendor mitigation, reset all VPN users' credentials, review sessions.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-ip-203-0-113-45"
+    ]
    },
    {
     "id": 9405,
@@ -109891,7 +110362,11 @@
      "acts": "Kill the session, revoke r.samir's certificate, move the legacy group to MFA.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-ip-203-0-113-45",
+     "usr-r-samir"
+    ]
    },
    {
     "id": 9407,
@@ -109934,7 +110409,11 @@
      "acts": "Disconnect the session, block 10.250.0.12, review allowed connections.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "ip-10-250-0-12",
+     "usr-r-samir"
+    ]
    },
    {
     "id": 9406,
@@ -109980,7 +110459,13 @@
      "acts": "Close as false positive.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-srv-app-01",
+     "ip-10-10-1-31",
+     "ip-10-250-0-31",
+     "usr-y-salem"
+    ]
    }
   ],
   "estate": {
@@ -113510,7 +113995,11 @@
      "acts": "Close as false positive.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-it-03",
+     "usr-h-wahba"
+    ]
    },
    {
     "id": 9502,
@@ -113555,7 +114044,11 @@
      "acts": "Close as false positive; help desk unlocks and updates the phone.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "ip-10-10-3-200",
+     "usr-t-saad"
+    ]
    },
    {
     "id": 9503,
@@ -113596,7 +114089,10 @@
      "acts": "Close as false positive.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "usr-w-ali"
+    ]
    },
    {
     "id": 9504,
@@ -113648,7 +114144,11 @@
      "acts": "Purge the source email, block the hash, tell the user.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-eng-10",
+     "usr-o-rashed"
+    ]
    },
    {
     "id": 9505,
@@ -113702,7 +114202,12 @@
      "acts": "Isolate the host, kill regsvr32, collect the DLL, reset s.hegazy.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-sal-03",
+     "ioc-ip-203-0-113-178",
+     "usr-s-hegazy"
+    ]
    },
    {
     "id": 9506,
@@ -113753,7 +114258,12 @@
      "acts": "Record the AUP violation; no technical action needed.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-dom-casino-bonus-example",
+     "ioc-url-4b40d7ec",
+     "usr-z-labib"
+    ]
    }
   ],
   "estate": {
@@ -119035,7 +119545,12 @@
      "acts": "Close as false positive; ask IT to update the stored credential on the task.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-srv-app-01",
+     "ip-10-10-1-31",
+     "usr-svc-report"
+    ]
    },
    {
     "id": 9602,
@@ -119086,7 +119601,11 @@
      "acts": "Block 203.0.113.121; put RDS behind the VPN; enable account lockout on RDS.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-srv-rds-01",
+     "ioc-ip-203-0-113-121"
+    ]
    },
    {
     "id": 9603,
@@ -119136,7 +119655,13 @@
      "acts": "Isolate WS-SAL-03, reset i.mahrous, check what i.mahrous accessed, find how the host was compromised.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-sal-03",
+     "ip-10-10-7-13",
+     "usr-i-mahrous",
+     "usr-s-hegazy"
+    ]
    },
    {
     "id": 9604,
@@ -119185,7 +119710,11 @@
      "acts": "Close as false positive.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-hr-03",
+     "usr-e-kamel"
+    ]
    },
    {
     "id": 9605,
@@ -119238,7 +119767,11 @@
      "acts": "Disconnect the session, disable training01, isolate SRV-RDS-01, block the IP, review what ran after 08:58.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-srv-rds-01",
+     "ioc-ip-198-51-100-141"
+    ]
    },
    {
     "id": 9606,
@@ -119287,7 +119820,11 @@
      "acts": "Close as false positive; ask IT to update the room account.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-ip-192-0-2-10",
+     "mbx-room-3f-corp-example"
+    ]
    }
   ],
   "estate": {
@@ -127700,7 +128237,11 @@
      "acts": "Close as false positive; confirm the exclusion is removed when PT-2027-04 ends.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-it-03",
+     "usr-h-wahba"
+    ]
    },
    {
     "id": 9702,
@@ -127756,7 +128297,12 @@
      "acts": "Block the domain, remind m.adel to use the software portal.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-mkt-03",
+     "ioc-dom-free-pdf-tools-example",
+     "usr-m-adel"
+    ]
    },
    {
     "id": 9703,
@@ -127814,7 +128360,13 @@
      "acts": "Isolate WS-MKT-04, reset f.gamal and saved browser passwords, block the IP and domain, remove local admin if he has it.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-mkt-04",
+     "ioc-dom-soft-crackz-example",
+     "ioc-ip-203-0-113-122",
+     "usr-f-gamal"
+    ]
    },
    {
     "id": 9704,
@@ -127868,7 +128420,12 @@
      "acts": "Isolate the host, collect the USB, remove the Startup script, block the IP, check other PCs the stick touched.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-ops-03",
+     "ioc-ip-203-0-113-123",
+     "usr-x-saber"
+    ]
    },
    {
     "id": 9705,
@@ -127918,7 +128475,11 @@
      "acts": "Close as false positive; exclude the signed IronKey.exe.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-fin-05",
+     "usr-w-ali"
+    ]
    },
    {
     "id": 9706,
@@ -127967,7 +128528,11 @@
      "acts": "Close as false positive.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-eng-04",
+     "usr-i-hamdy"
+    ]
    }
   ],
   "estate": {
@@ -144016,7 +144581,8 @@
      "acts": "Close as false positive; exclude CcmExec.exe parent with this script.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": []
    },
    {
     "id": 9802,
@@ -144069,7 +144635,13 @@
      "acts": "Isolate WS-ENG-06, collect p.exe, find the Excel file and its email, block the IP.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-eng-06",
+     "ioc-ip-203-0-113-124",
+     "ioc-url-ef88a683",
+     "usr-k-morsy"
+    ]
    },
    {
     "id": 9805,
@@ -144115,7 +144687,11 @@
      "acts": "Close as false positive; link CHG-4510.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-it-01",
+     "usr-a-helmy"
+    ]
    },
    {
     "id": 9803,
@@ -144168,7 +144744,12 @@
      "acts": "Isolate WS-HR-04, block the domain, reset n.fathy, look for the email or chat that sent the link.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-hr-04",
+     "ioc-dom-cdn-docs-share-example",
+     "usr-n-fathy"
+    ]
    },
    {
     "id": 9804,
@@ -144213,7 +144794,11 @@
      "acts": "Close as false positive.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-it-01",
+     "usr-a-helmy"
+    ]
    },
    {
     "id": 9806,
@@ -144266,7 +144851,13 @@
      "acts": "Isolate WS-FIN-04, block the IP, find the script that started wscript.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-fin-04",
+     "ioc-ip-203-0-113-125",
+     "ioc-url-0b249fdf",
+     "usr-l-hassan"
+    ]
    }
   ],
   "estate": {
@@ -151887,7 +152478,13 @@
      "acts": "Close as false positive; thank the reporter and show how to unsubscribe.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-dom-crm-saas-example",
+     "ioc-email-deals-crm-saas-example",
+     "ioc-url-a24f6b02",
+     "usr-i-mahrous"
+    ]
    },
    {
     "id": 9902,
@@ -151939,7 +152536,13 @@
      "acts": "Purge from all mailboxes, block the domain, warn the 6 recipients not to scan QR codes from email.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-dom-m365-mfa-renew-example",
+     "ioc-email-security-m365-mfa-renew-example",
+     "ioc-hash-82fb4922a90fd3de",
+     "usr-i-hamdy"
+    ]
    },
    {
     "id": 9903,
@@ -151993,7 +152596,15 @@
      "acts": "Reset b.sherif, revoke sessions, block the domains and IP, purge the email.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-dom-corp-phone-system-example",
+     "ioc-dom-voicemail-audio-portal-example",
+     "ioc-email-voicemail-corp-phone-system-example",
+     "ioc-hash-f90ca35b1077528b",
+     "ioc-ip-198-51-100-142",
+     "usr-b-sherif"
+    ]
    },
    {
     "id": 9904,
@@ -152043,7 +152654,12 @@
      "acts": "Close as false positive; thank the user.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-url-a53a563f",
+     "mbx-helpdesk-corp-example",
+     "usr-g-youssef"
+    ]
    },
    {
     "id": 9905,
@@ -152090,7 +152706,11 @@
      "acts": "Purge, block the domain, tell the two users.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-dom-onedrive-quota-alert-example",
+     "ioc-email-storage-onedrive-quota-alert-example"
+    ]
    },
    {
     "id": 9906,
@@ -152138,7 +152758,12 @@
      "acts": "Revert the IBAN, confirm with m.tawfik in person, hold his May salary payment, block the sender.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-email-mohamed-tawfik-personal-freemail-example",
+     "usr-a-mansour",
+     "usr-m-tawfik"
+    ]
    }
   ],
   "estate": {
@@ -156636,7 +157261,12 @@
      "acts": "Close as false positive.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-ip-198-51-100-152",
+     "mbx-d-mostafa-corp-example",
+     "usr-d-mostafa"
+    ]
    },
    {
     "id": 10002,
@@ -156681,7 +157311,12 @@
      "acts": "Close as false positive.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-ip-192-0-2-10",
+     "mbx-f-gamal-corp-example",
+     "usr-f-gamal"
+    ]
    },
    {
     "id": 10003,
@@ -156732,7 +157367,12 @@
      "acts": "Revoke sessions and refresh tokens, remove the rule, reset, check what was read or sent.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-ip-198-51-100-144",
+     "mbx-i-mahrous-corp-example",
+     "usr-i-mahrous"
+    ]
    },
    {
     "id": 10004,
@@ -156781,7 +157421,12 @@
      "acts": "Close as false positive.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-ip-198-51-100-153",
+     "mbx-t-saad-corp-example",
+     "usr-t-saad"
+    ]
    },
    {
     "id": 10005,
@@ -156828,7 +157473,12 @@
      "acts": "Block Tor for sign-ins, inform a.helmy.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-ip-198-51-100-154",
+     "mbx-a-helmy-corp-example",
+     "usr-a-helmy"
+    ]
    },
    {
     "id": 10006,
@@ -156879,7 +157529,12 @@
      "acts": "Reset k.morsy's password, check for reuse, enable number matching, thank him for denying.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-ip-203-0-113-129",
+     "mbx-k-morsy-corp-example",
+     "usr-k-morsy"
+    ]
    }
   ],
   "estate": {
@@ -158401,7 +159056,11 @@
      "acts": "Close as false positive.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-srv-scan-01",
+     "ip-10-10-1-70"
+    ]
    },
    {
     "id": 10102,
@@ -158448,7 +159107,10 @@
      "acts": "Close; optionally block the IP at the edge.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-ip-203-0-113-130"
+    ]
    },
    {
     "id": 10103,
@@ -158497,7 +159159,12 @@
      "acts": "Escalate; contact the user's manager, isolate if he did not run it, remove nmap.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-eng-03",
+     "ip-10-10-6-13",
+     "usr-g-youssef"
+    ]
    },
    {
     "id": 10104,
@@ -158542,7 +159209,11 @@
      "acts": "Close as false positive.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-ip-198-51-100-155",
+     "ip-10-30-0-21"
+    ]
    },
    {
     "id": 10105,
@@ -158591,7 +159262,13 @@
      "acts": "Isolate WS-OPS-03, kill and remove the miner, find how it arrived (S17's USB worm hit this host too).",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-ops-03",
+     "ioc-ip-203-0-113-131",
+     "ip-10-10-8-13",
+     "usr-x-saber"
+    ]
    },
    {
     "id": 10106,
@@ -158636,7 +159313,12 @@
      "acts": "Remove the P2P client; notify per AUP.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-mkt-03",
+     "ip-10-10-3-13",
+     "usr-m-adel"
+    ]
    },
    {
     "id": 10107,
@@ -158681,7 +159363,8 @@
      "acts": "Close as false positive.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": []
    }
   ],
   "estate": {
@@ -173654,7 +174337,11 @@
      "acts": "Close as false positive.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-email-candidate118-freemail-example",
+     "usr-n-fathy"
+    ]
    },
    {
     "id": 10202,
@@ -173705,7 +174392,11 @@
      "acts": "Escalate to IR and the compliance officer; ask the user to delete the copy; switch the policy from audit to block.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-email-sara-fouad-home-freemail-example",
+     "usr-s-fouad"
+    ]
    },
    {
     "id": 10203,
@@ -173756,7 +174447,11 @@
      "acts": "Tell the user to share through SharePoint external links.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-dom-sendbig-files-example",
+     "usr-k-morsy"
+    ]
    },
    {
     "id": 10204,
@@ -173807,7 +174502,11 @@
      "acts": "Escalate; ask the user to delete the chat history; offer the approved internal AI assistant; block the category for code repos.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-dom-ai-chat-public-example",
+     "usr-i-hamdy"
+    ]
    },
    {
     "id": 10205,
@@ -173852,7 +174551,11 @@
      "acts": "Close as false positive.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-dom-mail-freemail-example",
+     "usr-y-hosny"
+    ]
    },
    {
     "id": 10206,
@@ -173898,7 +174601,11 @@
      "acts": "Close as false positive; add customs-portal.example to approved destinations.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-dom-customs-portal-example",
+     "usr-v-amin"
+    ]
    }
   ],
   "estate": {
@@ -177633,7 +178340,12 @@
      "acts": "Close as false positive; check the right is removed when INC-1033 closes.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-eng-08",
+     "usr-h-wahba",
+     "usr-m-tawfik"
+    ]
    },
    {
     "id": 10303,
@@ -177687,7 +178399,12 @@
      "acts": "Isolate WS-OPS-04, remove the exclusion, collect the file, reset y.hosny.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-ops-04",
+     "ioc-dom-driver-fix-center-example",
+     "usr-y-hosny"
+    ]
    },
    {
     "id": 10305,
@@ -177735,7 +178452,11 @@
      "acts": "Disable RDP, delete helpdesk_ops, include in the incident.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-ops-04",
+     "usr-y-hosny"
+    ]
    },
    {
     "id": 10304,
@@ -177780,7 +178501,8 @@
      "acts": "Close as false positive.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": []
    },
    {
     "id": 10307,
@@ -177827,7 +178549,11 @@
      "acts": "Uninstall TorrentFlow; inform the manager per AUP.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-eng-07",
+     "usr-l-nour"
+    ]
    },
    {
     "id": 10306,
@@ -177873,7 +178599,10 @@
      "acts": "Close as false positive; exclude TSManager.exe during builds only.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-mkt-06"
+    ]
    }
   ],
   "estate": {
@@ -183661,7 +184390,13 @@
      "acts": "Isolate WS-OPS-02, block the domain, remove the task, collect syncsvc.exe.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-ops-02",
+     "ioc-dom-cdn-sync-check-example",
+     "ip-10-10-8-12",
+     "usr-w-naguib"
+    ]
    },
    {
     "id": 24002,
@@ -183706,7 +184441,10 @@
      "acts": "Close as false positive; add the domain to the beacon analytic's allow-list.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-dom-telemetry-os-vendor-example"
+    ]
    },
    {
     "id": 24003,
@@ -183757,7 +184495,10 @@
      "acts": "Same incident as 24001: remove the task during containment.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-ops-02"
+    ]
    },
    {
     "id": 24004,
@@ -183805,7 +184546,13 @@
      "acts": "Isolate WS-FIN-04, delete support$, block 203.0.113.94, hunt t.exe's hash.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-fin-04",
+     "ioc-ip-203-0-113-94",
+     "ioc-url-d11a9ea5",
+     "usr-l-hassan"
+    ]
    },
    {
     "id": 24005,
@@ -183850,7 +184597,11 @@
      "acts": "Close as false positive; tune the rule to urlcache / decode / http arguments.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-it-02",
+     "usr-y-salem"
+    ]
    },
    {
     "id": 24006,
@@ -183896,7 +184647,11 @@
      "acts": "Isolate WS-LEG-02, rotate local Administrator passwords (LAPS), reset i.mahrous.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-leg-02",
+     "usr-i-mahrous"
+    ]
    },
    {
     "id": 24007,
@@ -183946,7 +184701,14 @@
      "acts": "Same incident as 24006: review the three servers, rotate local admin passwords everywhere.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-srv-app-01",
+     "host-srv-bkp-01",
+     "host-srv-file-01",
+     "host-ws-leg-02",
+     "ip-10-10-9-12"
+    ]
    },
    {
     "id": 24008,
@@ -183995,7 +184757,14 @@
      "acts": "Close as false positive.",
      "act": [],
      "x0": false
-    }
+    },
+    "refs": [
+     "host-srv-app-01",
+     "host-srv-bkp-01",
+     "host-srv-file-01",
+     "host-srv-sql-01",
+     "usr-svc-backup"
+    ]
    }
   ],
   "estate": {
@@ -198551,7 +199320,14 @@
      "acts": "Purge the three copies, block the domain, tell the recipients.",
      "ar": "صورة فيها QR من دومين عمره يومين ومحدش مسحها: TP من غير escalate.",
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-dom-parking-permit-renew-example",
+     "ioc-email-permits-parking-permit-renew-example",
+     "usr-a-mansour",
+     "usr-n-fathy",
+     "usr-s-lotfy"
+    ]
    },
    {
     "id": 102502,
@@ -198611,7 +199387,12 @@
      "acts": "Reset r.samir and revoke sessions, block the IP and the domain, check inbox rules.",
      "ar": "سكان QR من الموبايل وبعدها دخول من IP استضافة بدون MFA: اختراق حساب، صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-dom-benefit-enrol-update-example",
+     "ioc-ip-203-0-113-186",
+     "usr-r-samir"
+    ]
    },
    {
     "id": 102503,
@@ -198660,7 +199441,11 @@
      "acts": "Close as false positive; thank the reporter.",
      "ar": "PDF من الـ HR مع QR للبوابة المعتمدة والملاحظات بتأكد: FP.",
      "x0": false
-    }
+    },
+    "refs": [
+     "mbx-hr-corp-example",
+     "usr-e-kamel"
+    ]
    },
    {
     "id": 102504,
@@ -198713,7 +199498,11 @@
      "acts": "Keep the block and tell the user.",
      "ar": "الـ MDM منع الدومين ومحصلش حاجة بعده: TP من غير escalate.",
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-dom-corp-it-mobile-verify-example",
+     "usr-b-sherif"
+    ]
    },
    {
     "id": 102505,
@@ -198766,7 +199555,13 @@
      "acts": "Block the domain and warn staff about SMS lures.",
      "ar": "رسالة SMS بتطلب تحديث MFA واليوزر ما ضغطش: TP من غير escalate.",
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-dom-mfa-reset-verify-example",
+     "ioc-url-50f18fe6",
+     "mbx-security-corp-example",
+     "usr-y-salem"
+    ]
    },
    {
     "id": 102506,
@@ -198815,7 +199610,11 @@
      "acts": "Close as false positive.",
      "ar": "كود حضور مؤتمر من مزوّد معتمد والتوثيق سليم: FP.",
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-email-checkin-checkin-eventhub-example",
+     "usr-m-zaki"
+    ]
    }
   ],
   "estate": {
@@ -201374,7 +202173,14 @@
      "acts": "Isolate WS-FIN-05, reset w.ali, block the sender and the IP, hunt for the hash.",
      "ar": "ISO فيه LNK وDLL والجهاز اتصل بالمهاجم: صعّد وعزل.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-fin-05",
+     "ioc-dom-freight-docs-delivery-example",
+     "ioc-email-docs-freight-docs-delivery-example",
+     "ioc-ip-198-51-100-176",
+     "usr-w-ali"
+    ]
    },
    {
     "id": 102602,
@@ -201424,7 +202230,11 @@
      "acts": "Close as false positive.",
      "ar": "اختصارات الوكالة المعتادة وبدون نشاط بعدها: FP.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-mkt-05",
+     "usr-t-saad"
+    ]
    },
    {
     "id": 102603,
@@ -201481,7 +202291,13 @@
      "acts": "Isolate the host, reset the user, block the infrastructure.",
      "ar": "OneNote شغّل سكربت ونزل ملف: تنفيذ كود، صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-sal-03",
+     "ioc-dom-quote-share-notes-example",
+     "ioc-ip-203-0-113-162",
+     "usr-s-hegazy"
+    ]
    },
    {
     "id": 102604,
@@ -201534,7 +202350,12 @@
      "acts": "Keep the quarantine, block the sender, close.",
      "ar": "HTML بيبني ملف بس الرسالة اتحجزت ومحدش فتحها: TP من غير escalate.",
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-dom-courier-status-update-example",
+     "ioc-email-track-courier-status-update-example",
+     "usr-x-saber"
+    ]
    },
    {
     "id": 102605,
@@ -201583,7 +202404,11 @@
      "acts": "Close as false positive.",
      "ar": "المدقق الخارجي المعتمد بيبعت ZIP مشفر والباسورد في إيميل تاني: FP.",
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-email-pbc-ledger-audit-example",
+     "usr-s-fouad"
+    ]
    },
    {
     "id": 102606,
@@ -201639,7 +202464,12 @@
      "acts": "Isolate the host, reset the user, block the IP, decode the command.",
      "ar": "Excel شغّل PowerShell مشفّر واتصل بالمهاجم: صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-hr-04",
+     "ioc-ip-203-0-113-64",
+     "usr-n-fathy"
+    ]
    }
   ],
   "estate": {
@@ -205411,7 +206241,13 @@
      "acts": "Isolate the host, reset r.osman and revoke sessions, block the IP and the domain.",
      "ar": "برنامج غير موقّع قرأ باسوردات المتصفح واتصل بالخارج: سرقة، صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-sal-02",
+     "ioc-dom-pdf-convert-free-example",
+     "ioc-ip-203-0-113-104",
+     "usr-r-osman"
+    ]
    },
    {
     "id": 102702,
@@ -205469,7 +206305,13 @@
      "acts": "Block the domain, include the upload in the incident, rotate every saved password.",
      "ar": "رفع أرشيف 8 ميجا بعد قراءة الباسوردات: بيانات خرجت، صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-sal-02",
+     "ioc-dom-filedrop-eu-example",
+     "ioc-url-736d53ee",
+     "usr-r-osman"
+    ]
    },
    {
     "id": 102703,
@@ -205528,7 +206370,11 @@
      "acts": "Revoke sessions, reset the user, block the IP.",
      "ar": "الكوكي اتسرقت واتستخدمت من IP استضافة: اختراق، صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-ip-203-0-113-184",
+     "usr-r-osman"
+    ]
    },
    {
     "id": 102704,
@@ -205582,7 +206428,11 @@
      "acts": "Close as false positive.",
      "ar": "هجرة مدير الباسوردات المعتمدة من الـ IT والملف فضل محلي: FP.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-it-03",
+     "usr-h-wahba"
+    ]
    },
    {
     "id": 102705,
@@ -205632,7 +206482,11 @@
      "acts": "Keep the quarantine and remind the user of the software policy.",
      "ar": "أداة إضافية غير مرغوبة اتحجزت ومفيش حاجة اشتغلت: TP من غير escalate.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-mkt-03",
+     "usr-m-adel"
+    ]
    },
    {
     "id": 102706,
@@ -205682,7 +206536,11 @@
      "acts": "Close as false positive; ask IT to move the lab to the test VM.",
      "ar": "أرشيف أداة للاختبار عند الـ IT ولم يتم تشغيله: FP.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-it-01",
+     "usr-a-helmy"
+    ]
    }
   ],
   "estate": {
@@ -208562,7 +209420,12 @@
      "acts": "Isolate, collect the WMI repository, remove the subscription, block the IP.",
      "ar": "اشتراك WMI دائم على جهاز مستخدم بيشغّل أمر مشفّر: persistence، صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-eng-06",
+     "ioc-ip-203-0-113-84",
+     "usr-k-morsy"
+    ]
    },
    {
     "id": 102802,
@@ -208615,7 +209478,11 @@
      "acts": "Include the registry key in the host investigation and remove it.",
      "ar": "الـ payload متخزن في الـ registry مش على الديسك: نفس الاختراق، صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-eng-06",
+     "usr-k-morsy"
+    ]
    },
    {
     "id": 102803,
@@ -208667,7 +209534,13 @@
      "acts": "Isolate WS-FIN-03, reset d.mostafa, block the IP, review mailbox rules.",
      "ar": "PowerShell نزل وشغّل سكربت في الذاكرة على جهاز المدير المالي: صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-fin-03",
+     "ioc-ip-203-0-113-183",
+     "ioc-url-0c8a26cd",
+     "usr-d-mostafa"
+    ]
    },
    {
     "id": 102804,
@@ -208716,7 +209589,11 @@
      "acts": "Close as false positive.",
      "ar": "جرد SCCM الليلي بيستخدم WMI: FP.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-srv-sccm-01",
+     "usr-svc-sccm"
+    ]
    },
    {
     "id": 102805,
@@ -208761,7 +209638,11 @@
      "acts": "Close as false positive; ask the owner to avoid encoding.",
      "ar": "سكربت النسخ الاحتياطي بيستخدم أمر مشفّر معروف: FP.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-srv-app-01",
+     "usr-svc-backup"
+    ]
    },
    {
     "id": 102806,
@@ -208817,7 +209698,12 @@
      "acts": "Isolate the host, collect the DLL, block the IP.",
      "ar": "rundll32 بيحمّل DLL غير موقّع من AppData ويتصل بالخارج: صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-ops-04",
+     "ioc-ip-192-0-2-229",
+     "usr-y-hosny"
+    ]
    }
   ],
   "estate": {
@@ -211613,7 +212499,14 @@
      "acts": "Isolate the host and remove the miner, block the pool, review how it arrived.",
      "ar": "اتصال بـ mining pool من جهاز مستخدم والعملية شغالة: صعّد وعزل.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-eng-05",
+     "ioc-dom-poolx-mine-example",
+     "ioc-ip-192-0-2-143",
+     "ip-10-10-6-15",
+     "usr-j-rafik"
+    ]
    },
    {
     "id": 102902,
@@ -211659,7 +212552,11 @@
      "acts": "Close as false positive.",
      "ar": "بنشمارك الكومبايلر المعتاد: FP.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-eng-02",
+     "usr-a-farouk"
+    ]
    },
    {
     "id": 102903,
@@ -211709,7 +212606,11 @@
      "acts": "Keep the quarantine, remind the user of the software policy.",
      "ar": "الـ AV حجز الـ miner قبل ما يشتغل: TP من غير escalate.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-eng-11",
+     "usr-o-kamal"
+    ]
    },
    {
     "id": 102904,
@@ -211766,7 +212667,13 @@
      "acts": "Block the site and tell the user.",
      "ar": "سكربت تعدين في صفحة ويب: TP من غير escalate.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-mkt-05",
+     "ioc-dom-free-streams-example",
+     "ioc-url-34e5ea6f",
+     "usr-t-saad"
+    ]
    },
    {
     "id": 102905,
@@ -211815,7 +212722,12 @@
      "acts": "Close as false positive.",
      "ar": "نسخ احتياطي ليلي لخدمة معتمدة: FP.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-srv-bkp-01",
+     "ioc-ip-198-51-100-124",
+     "ip-10-10-1-61"
+    ]
    },
    {
     "id": 102906,
@@ -211865,7 +212777,11 @@
      "acts": "Close as false positive.",
      "ar": "اختبار كشف مصرح به في تذكرة هندسية: FP.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-eng-09",
+     "usr-n-badr"
+    ]
    }
   ],
   "estate": {
@@ -213903,7 +214819,12 @@
      "acts": "Isolate the host, restore protection, find what ran after the AV stopped.",
      "ar": "الـ AV اتوقف من غير change وبعده تنزيل ملف: صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-leg-02",
+     "ioc-ip-203-0-113-21",
+     "usr-i-mahrous"
+    ]
    },
    {
     "id": 103002,
@@ -213949,7 +214870,11 @@
      "acts": "Close as false positive.",
      "ar": "إيقاف مؤقت للـ AV أثناء تحديث معتمد بتغيير: FP.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-it-02",
+     "usr-y-salem"
+    ]
    },
    {
     "id": 103003,
@@ -214006,7 +214931,13 @@
      "acts": "Isolate the host and check for a related phone call or email.",
      "ar": "أداة تحكم عن بعد غير معتمدة اتصلت بالخارج: صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-fin-04",
+     "ioc-dom-anydesk-portable-example",
+     "ioc-ip-203-0-113-241",
+     "usr-l-hassan"
+    ]
    },
    {
     "id": 103004,
@@ -214056,7 +214987,11 @@
      "acts": "Close as false positive.",
      "ar": "جلسة دعم عن بعد بأداة الـ IT المعتمدة: FP.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-hr-01",
+     "usr-a-mansour"
+    ]
    },
    {
     "id": 103005,
@@ -214105,7 +215040,11 @@
      "acts": "Isolate the host and recover logs from the SIEM copy.",
      "ar": "مسح سجل الأمان من يوزر عادي: إخفاء أثر، صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-ops-02",
+     "usr-w-naguib"
+    ]
    },
    {
     "id": 103006,
@@ -214150,7 +215089,11 @@
      "acts": "Close as false positive.",
      "ar": "فتح RDP لمورد بتغيير معتمد: FP.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-srv-app-01",
+     "usr-admin-a"
+    ]
    }
   ],
   "estate": {
@@ -216660,7 +217603,12 @@
      "acts": "Isolate WS-FIN-01, reset s.fouad and rotate the nine service account passwords.",
      "ar": "طلب 9 تذاكر خدمة في ثواني بتشفير ضعيف: Kerberoasting، صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-dc-01",
+     "host-ws-fin-01",
+     "usr-s-fouad"
+    ]
    },
    {
     "id": 103102,
@@ -216713,7 +217661,13 @@
      "acts": "Isolate the workstation, fix the account setting, reset the password.",
      "ar": "طلب بدون pre-auth من محطة عمل: AS-REP roasting، صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-dc-02",
+     "host-ws-eng-05",
+     "ip-10-10-6-15",
+     "usr-j-rafik"
+    ]
    },
    {
     "id": 103103,
@@ -216767,7 +217721,13 @@
      "acts": "Disable and rotate svc_sql, isolate both hosts, check database access.",
      "ar": "svc_sql دخل من محطة عمل: التذكرة اتفكت واتستخدمت، صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-srv-sql-01",
+     "host-ws-eng-05",
+     "ip-10-10-6-15",
+     "usr-svc-sql"
+    ]
    },
    {
     "id": 103104,
@@ -216812,7 +217772,11 @@
      "acts": "Close as false positive.",
      "ar": "سكربت صحة AD الليلي: FP.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-dc-01",
+     "usr-svc-adhealth"
+    ]
    },
    {
     "id": 103105,
@@ -216861,7 +217825,11 @@
      "acts": "Close as false positive.",
      "ar": "النسخ الاحتياطي بيطلب تذاكر cifs بتشفير قوي: FP.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-dc-01",
+     "usr-svc-backup"
+    ]
    },
    {
     "id": 103106,
@@ -216914,7 +217882,11 @@
      "acts": "Declare an incident, remove the membership, reset krbtgt and privileged passwords.",
      "ar": "الحساب ضاف نفسه لـ Domain Admins: اختراق دومين كامل، صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-dc-01",
+     "usr-svc-sql"
+    ]
    }
   ],
   "estate": {
@@ -218572,7 +219544,10 @@
      "acts": "Disable and rotate the account, review all actions it took.",
      "ar": "حساب الطوارئ اتستخدم من غير اختبار: اختراق، صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-ip-203-0-113-151"
+    ]
    },
    {
     "id": 103202,
@@ -218617,7 +219592,10 @@
      "acts": "Close as false positive.",
      "ar": "تفعيل صلاحية بتغيير معتمد وبـ MFA: FP.",
      "x0": false
-    }
+    },
+    "refs": [
+     "usr-a-helmy"
+    ]
    },
    {
     "id": 103203,
@@ -218669,7 +219647,11 @@
      "acts": "Revert the assignment, review l.nour's account for compromise, ask the manager.",
      "ar": "واحد مهندس عادي أدّى صلاحية دائمة: لازم تتراجع وتتحقق، صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "usr-l-nour",
+     "usr-m-tawfik"
+    ]
    },
    {
     "id": 103204,
@@ -218714,7 +219696,11 @@
      "acts": "Close as false positive; ask for an annual review of the exclusion.",
      "ar": "استثناء حساب خدمة من MFA بتغيير معتمد: FP.",
      "x0": false
-    }
+    },
+    "refs": [
+     "usr-svc-report",
+     "usr-y-salem"
+    ]
    },
    {
     "id": 103205,
@@ -218769,7 +219755,11 @@
      "acts": "Revoke sessions, reset, check recent role activations.",
      "ar": "دخول أدمن من جهاز غير مسجل ودولة جديدة: جلسة مسروقة، صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-ip-203-0-113-221",
+     "usr-a-helmy"
+    ]
    },
    {
     "id": 103206,
@@ -218814,7 +219804,10 @@
      "acts": "Close as false positive.",
      "ar": "تجديد سري سنوي لتطبيق بتغيير معتمد: FP.",
      "x0": false
-    }
+    },
+    "refs": [
+     "usr-u-ghaly"
+    ]
    }
   ],
   "estate": {
@@ -219762,7 +220755,10 @@
      "acts": "Close as false positive.",
      "ar": "موظفة جديدة بتذكرة HR: FP.",
      "x0": false
-    }
+    },
+    "refs": [
+     "usr-r-gamal"
+    ]
    },
    {
     "id": 103302,
@@ -219816,7 +220812,11 @@
      "acts": "Disable the account, review what it accessed, close the process gap with HR.",
      "ar": "حساب مقاول انتهى عقده لسه شغال ودخل: صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-ip-203-0-113-68",
+     "usr-c-mourad"
+    ]
    },
    {
     "id": 103303,
@@ -219865,7 +220865,10 @@
      "acts": "Close as false positive; confirm the old Sales groups were removed.",
      "ar": "نقل موظف بتذكرة: الصلاحيات بتتغير حسب الدور الجديد: FP.",
      "x0": false
-    }
+    },
+    "refs": [
+     "usr-a-nabil"
+    ]
    },
    {
     "id": 103304,
@@ -219912,7 +220915,10 @@
      "acts": "Review the transfer with HR and revoke the old Sales permissions.",
      "ar": "نقل داخلي وسحب 410 ملف من فريقه القديم: فيه خطر تسريب، صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "usr-a-nabil"
+    ]
    },
    {
     "id": 103305,
@@ -219963,7 +220969,11 @@
      "acts": "Revoke all tokens, confirm the account is disabled, and fix the leaver checklist.",
      "ar": "موظف مغادر وتوكن لسه صالح ومحدش استخدمه: TP من غير escalate.",
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-ip-192-0-2-10",
+     "usr-k-leaver"
+    ]
    },
    {
     "id": 103306,
@@ -220009,7 +221019,12 @@
      "acts": "Close as false positive.",
      "ar": "صلاحية قراءة لصندوق مشترك بتذكرة: FP.",
      "x0": false
-    }
+    },
+    "refs": [
+     "mbx-finance-shared-corp-example",
+     "usr-r-gamal",
+     "usr-y-salem"
+    ]
    }
   ],
   "estate": {
@@ -221307,7 +222322,11 @@
      "acts": "Make the container private, review the downloaded objects, rotate any SAS keys.",
      "ar": "حاوية مالية بقت عامة وفيه IP خارجي نزّل منها: تسريب، صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-ip-203-0-113-92",
+     "usr-d-hegazy"
+    ]
    },
    {
     "id": 103402,
@@ -221352,7 +222371,10 @@
      "acts": "Close as false positive.",
      "ar": "نشر معتمد لحاوية بيانات مفتوحة بتغيير: FP.",
      "x0": false
-    }
+    },
+    "refs": [
+     "usr-d-hegazy"
+    ]
    },
    {
     "id": 103403,
@@ -221406,7 +222428,11 @@
      "acts": "Stop and delete the VMs, rotate the service principal secret, review the subscription.",
      "ar": "8 VMs قوية في ريجن غير مستخدم من حساب نشر: استغلال موارد، صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-ip-203-0-113-65",
+     "usr-svc-deploy"
+    ]
    },
    {
     "id": 103404,
@@ -221453,7 +222479,10 @@
      "acts": "Remove the assignment, rotate secrets, review all role assignments.",
      "ar": "المهاجم عيّن ضيف خارجي Owner: سيطرة دائمة، صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "usr-svc-deploy"
+    ]
    },
    {
     "id": 103405,
@@ -221498,7 +222527,10 @@
      "acts": "Close as false positive.",
      "ar": "فتح 443 للبوابة الجديدة حسب المشروع: FP.",
      "x0": false
-    }
+    },
+    "refs": [
+     "usr-y-salem"
+    ]
    },
    {
     "id": 103406,
@@ -221545,7 +222577,10 @@
      "acts": "Rotate the secret and the principal, review the vault access policy.",
      "ar": "حساب تقارير قرأ باسورد قاعدة ERP: صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "usr-svc-report"
+    ]
    }
   ],
   "estate": {
@@ -222634,7 +223669,10 @@
      "acts": "Close the exposure, rotate every secret in the namespace, review audit logs.",
      "ar": "API مفتوح للإنترنت وطلب secrets وجاوب 200: صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-ip-198-51-100-220"
+    ]
    },
    {
     "id": 103502,
@@ -222687,7 +223725,8 @@
      "acts": "Delete the pod, cordon the node, treat the node as compromised.",
      "ar": "pod بصلاحيات كاملة ومحمّل الـ host: سيطرة على الـ node، صعّد.",
      "x0": false
-    }
+    },
+    "refs": []
    },
    {
     "id": 103503,
@@ -222737,7 +223776,11 @@
      "acts": "Isolate the node, delete the workloads, rebuild.",
      "ar": "الـ pod شغّل miner واتصل بـ pool: صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-k8s-node-02",
+     "ioc-ip-203-0-113-242"
+    ]
    },
    {
     "id": 103504,
@@ -222786,7 +223829,8 @@
      "acts": "Close as false positive.",
      "ar": "نشر عادي من الـ CI: FP.",
      "x0": false
-    }
+    },
+    "refs": []
    },
    {
     "id": 103505,
@@ -222835,7 +223879,10 @@
      "acts": "Rotate the service account token and secrets, restrict the API server.",
      "ar": "توكن الـ deployer اتستخدم من برّه الـ cluster: صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-ip-192-0-2-77"
+    ]
    },
    {
     "id": 103506,
@@ -222880,7 +223927,11 @@
      "acts": "Close as false positive.",
      "ar": "فحص ربع سنوي معتمد من scanguard: FP.",
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-ip-198-51-100-180",
+     "ip-10-20-1-10"
+    ]
    }
   ],
   "estate": {
@@ -225361,7 +226412,11 @@
      "acts": "Remove the link, review the access list, notify the data owner.",
      "ar": "لينك عام لمجلد عقود عملاء واتفتح من IP غريب: صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-ip-203-0-113-175",
+     "usr-k-nabil"
+    ]
    },
    {
     "id": 103602,
@@ -225410,7 +226465,10 @@
      "acts": "Close as false positive.",
      "ar": "مجلد بروشورات منشور وعام: FP.",
      "x0": false
-    }
+    },
+    "refs": [
+     "usr-m-zaki"
+    ]
    },
    {
     "id": 103603,
@@ -225464,7 +226522,11 @@
      "acts": "Remove the grant, review the files read, block the app.",
      "ar": "تطبيق غير موثق أخد قراءة كل الملفات: صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-dom-quicknotes-ai-example",
+     "usr-t-fawzy"
+    ]
    },
    {
     "id": 103604,
@@ -225509,7 +226571,11 @@
      "acts": "Close as false positive.",
      "ar": "عقد لمورد معتمد عبر مزود توقيع معتمد: FP.",
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-email-legal-brightpath-catering-example",
+     "usr-r-osman"
+    ]
    },
    {
     "id": 103605,
@@ -225558,7 +226624,10 @@
      "acts": "Review with HR, restore the audit trail, check the destination of the file.",
      "ar": "تصدير كل العملاء بعد استقالة: صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "usr-s-hegazy"
+    ]
    },
    {
     "id": 103606,
@@ -225605,7 +226674,10 @@
      "acts": "Block, ask users to use the approved tool.",
      "ar": "7 مستخدمين على خدمة مشاركة غير معتمدة: TP من غير escalate.",
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-dom-colab-share-example"
+    ]
    }
   ],
   "estate": {
@@ -227215,7 +228287,11 @@
      "acts": "Block the IP and fix the vulnerable parameter with the developers.",
      "ar": "SQL injection نجح (الردود أكبر): صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-lnx-web-01",
+     "ioc-ip-198-51-100-139"
+    ]
    },
    {
     "id": 103702,
@@ -227267,7 +228343,10 @@
      "acts": "Rotate the app_svc password, restrict the query and treat the table as exposed.",
      "ar": "استعلام رجّع 148 ألف سجل عملاء: بيانات خرجت، صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-srv-sql-01"
+    ]
    },
    {
     "id": 103703,
@@ -227318,7 +228397,12 @@
      "acts": "Block the IP, isolate the web server for forensics.",
      "ar": "41 ميجا اتبعتت للمهاجم: صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-lnx-web-01",
+     "ioc-ip-198-51-100-139",
+     "ip-10-20-0-11"
+    ]
    },
    {
     "id": 103704,
@@ -227363,7 +228447,11 @@
      "acts": "Close as false positive.",
      "ar": "فحص الثغرات الربع سنوي من scanguard: FP.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-lnx-web-01",
+     "ioc-ip-198-51-100-180"
+    ]
    },
    {
     "id": 103705,
@@ -227412,7 +228500,11 @@
      "acts": "Block the source and close.",
      "ar": "محاولة اتمنعت بـ 403 ومفيش حاجة بعدها: TP من غير escalate.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-lnx-web-01",
+     "ioc-ip-192-0-2-36"
+    ]
    },
    {
     "id": 103706,
@@ -227461,7 +228553,10 @@
      "acts": "Close as false positive.",
      "ar": "استعلام التقارير الشهري: FP.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-srv-sql-01"
+    ]
    }
   ],
   "estate": {
@@ -228950,7 +230045,12 @@
      "acts": "Close the rule, isolate the server, review logons.",
      "ar": "RDP مفتوح للإنترنت واتصال ناجح: صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-srv-rds-01",
+     "ioc-ip-203-0-113-188",
+     "ip-10-10-1-71"
+    ]
    },
    {
     "id": 103802,
@@ -228997,7 +230097,10 @@
      "acts": "Block the source and close.",
      "ar": "فحص بورتات اتمنع بالكامل: TP من غير escalate.",
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-ip-203-0-113-194"
+    ]
    },
    {
     "id": 103803,
@@ -229040,7 +230143,10 @@
      "acts": "Close as false positive.",
      "ar": "الفحص المجدول من scanguard: FP.",
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-ip-198-51-100-180"
+    ]
    },
    {
     "id": 103804,
@@ -229092,7 +230198,11 @@
      "acts": "Isolate WS-OPS-04 and review for worm or ransomware preparation.",
      "ar": "محطة عمل اتصلت بـ 23 سيرفر على SMB: صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-ops-04",
+     "ip-10-10-8-14"
+    ]
    },
    {
     "id": 103805,
@@ -229141,7 +230251,11 @@
      "acts": "Close as false positive.",
      "ar": "نسخ احتياطي ليلي على كل السيرفرات: FP.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-srv-bkp-01",
+     "ip-10-10-1-61"
+    ]
    },
    {
     "id": 103806,
@@ -229190,7 +230304,12 @@
      "acts": "Close after confirming no repeat.",
      "ar": "اتصال خارجي اتمنع ومفيش تكرار: TP من غير escalate.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-leg-02",
+     "ioc-ip-203-0-113-9",
+     "ip-10-10-9-12"
+    ]
    }
   ],
   "estate": {
@@ -230759,7 +231878,14 @@
      "acts": "Block the domain at the resolver, isolate the host, find the process.",
      "ar": "1,240 استعلام DNS بأسماء طويلة مشفّرة لدومين واحد: tunnel، صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-eng-06",
+     "ioc-dom-dnscdn-sync-example",
+     "ioc-dom-t-dnscdn-sync-example",
+     "ioc-ip-203-0-113-116",
+     "ip-10-10-6-16"
+    ]
    },
    {
     "id": 103902,
@@ -230804,7 +231930,12 @@
      "acts": "Close as false positive.",
      "ar": "مراقبة الخدمة بتستعلم كل دقيقة: FP.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-srv-app-01",
+     "ioc-dom-status-corp-monitor-example",
+     "ip-10-10-1-31"
+    ]
    },
    {
     "id": 103903,
@@ -230862,7 +231993,12 @@
      "acts": "Isolate WS-HR-03, check what data the user can reach.",
      "ar": "96 ميجا ICMP كبيرة لخارج الشبكة: تهريب بيانات، صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-hr-03",
+     "ioc-ip-203-0-113-118",
+     "ip-10-10-4-13"
+    ]
    },
    {
     "id": 103904,
@@ -230915,7 +232051,11 @@
      "acts": "Collect the archive, preserve the host, identify the data inside.",
      "ar": "أرشيف مشفّر قبل خروج البيانات: جزء من نفس الاختراق، صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-hr-03",
+     "usr-e-kamel"
+    ]
    },
    {
     "id": 103905,
@@ -230970,7 +232110,12 @@
      "acts": "Block, review the files, speak with HR and Legal.",
      "ar": "رفع 220 ميجا على تخزين شخصي: بيانات خرجت، صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-hr-02",
+     "ioc-dom-personal-cloud-box-example",
+     "usr-s-lotfy"
+    ]
    },
    {
     "id": 103906,
@@ -231019,7 +232164,12 @@
      "acts": "Close as false positive.",
      "ar": "رفع تقرير أسبوعي على SharePoint المعتمد: FP.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-ops-01",
+     "ioc-dom-office-example",
+     "usr-v-amin"
+    ]
    }
   ],
   "estate": {
@@ -233837,7 +234987,10 @@
      "acts": "Close as false positive; keep an eye on capacity.",
      "ar": "ضغط من نشرة تسويقية بزوار طبيعيين: FP.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-lnx-web-01"
+    ]
    },
    {
     "id": 104002,
@@ -233892,7 +235045,13 @@
      "acts": "Rate-limit and block the sources, contact the ISP, start the incident process.",
      "ar": "3 عناوين بتبعت 180 ألف طلب والموقع بيرجع 503: هجوم، صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-lnx-web-01",
+     "ioc-ip-192-0-2-252",
+     "ioc-ip-203-0-113-72",
+     "ioc-ip-203-0-113-98"
+    ]
    },
    {
     "id": 104003,
@@ -233937,7 +235096,10 @@
      "acts": "Close as false positive and notify the release team.",
      "ar": "أخطاء بعد النشر 4.12: مشكلة تطبيق مش هجوم: FP.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-lnx-web-01"
+    ]
    },
    {
     "id": 104004,
@@ -233986,7 +235148,11 @@
      "acts": "Open the incident, call the ISP, enable scrubbing.",
      "ar": "فيضان DNS بـ 2 جيجا على الخط: هجوم حجمي، صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-edge-fw-01",
+     "ioc-ip-192-0-2-10"
+    ]
    },
    {
     "id": 104005,
@@ -234027,7 +235193,11 @@
      "acts": "Close as false positive.",
      "ar": "فشل فحوصات الـ monitoring أثناء الهجوم فقط: FP.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-lnx-web-01",
+     "ioc-dom-status-corp-monitor-example"
+    ]
    },
    {
     "id": 104006,
@@ -234078,7 +235248,11 @@
      "acts": "Include the login endpoint in the block and add a CAPTCHA.",
      "ar": "هجوم تخمين باسوردات أثناء الأزمة وكلها فشلت: TP من غير escalate.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-lnx-web-01",
+     "ioc-ip-203-0-113-72"
+    ]
    }
   ],
   "estate": {
@@ -235139,7 +236313,10 @@
      "acts": "Revoke the token, block the IP, fix the authorisation check, assess the exposed records.",
      "ar": "توكن واحد بيقرأ 4,100 عميل مش بتوعه: ثغرة صلاحيات، صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-ip-203-0-113-143"
+    ]
    },
    {
     "id": 104102,
@@ -235184,7 +236361,8 @@
      "acts": "Close as false positive.",
      "ar": "مطابقة شهرية للشريك على بياناته: FP.",
      "x0": false
-    }
+    },
+    "refs": []
    },
    {
     "id": 104103,
@@ -235233,7 +236411,8 @@
      "acts": "Revoke the token, remove the file from history, review use of the token.",
      "ar": "توكن إنتاج اتنشر في repo عام واتستخدم: صعّد.",
      "x0": false
-    }
+    },
+    "refs": []
    },
    {
     "id": 104104,
@@ -235284,7 +236463,10 @@
      "acts": "Block the address and close.",
      "ar": "تخمين باسوردات كله فشل واتمنع: TP من غير escalate.",
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-ip-203-0-113-217"
+    ]
    },
    {
     "id": 104105,
@@ -235329,7 +236511,10 @@
      "acts": "Close as false positive.",
      "ar": "مهندس بيجرب الـ status بـ Postman: FP.",
      "x0": false
-    }
+    },
+    "refs": [
+     "usr-o-rashed"
+    ]
    },
    {
     "id": 104106,
@@ -235374,7 +236559,8 @@
      "acts": "Treat the export as a breach and involve the data owner.",
      "ar": "نفس التوكن سحب export 310 ميجا: بيانات خرجت، صعّد.",
      "x0": false
-    }
+    },
+    "refs": []
    }
   ],
   "estate": {
@@ -236413,7 +237599,11 @@
      "acts": "Remove the dependency, review the build, block the package source.",
      "ar": "اسم مكتبة قريب من الأصلية بدون PR: typosquat، صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-dom-pkg-mirror-cdn-example",
+     "usr-o-kamal"
+    ]
    },
    {
     "id": 104202,
@@ -236467,7 +237657,11 @@
      "acts": "Isolate the build server, rotate every secret it holds, rebuild from a clean image.",
      "ar": "build server اتصل بخارج وده مش مسموح: صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-lnx-bld-01",
+     "ioc-ip-203-0-113-139"
+    ]
    },
    {
     "id": 104203,
@@ -236521,7 +237715,11 @@
      "acts": "Revert, rotate all pipeline secrets, review o.kamal's account.",
      "ar": "خطوة جديدة في الـ pipeline بتبعت secrets لخارج: صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-ip-192-0-2-178",
+     "usr-o-kamal"
+    ]
    },
    {
     "id": 104204,
@@ -236570,7 +237768,8 @@
      "acts": "Close as false positive.",
      "ar": "تحديث أسبوعي معتمد وعليه مراجعة: FP.",
      "x0": false
-    }
+    },
+    "refs": []
    },
    {
     "id": 104205,
@@ -236619,7 +237818,10 @@
      "acts": "Revoke the certificate and re-issue, review all signed releases.",
      "ar": "شهادة التوقيع اتستخدمت من جهاز غير معروف: صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-lnx-bld-02"
+    ]
    },
    {
     "id": 104206,
@@ -236668,7 +237870,10 @@
      "acts": "Close as false positive.",
      "ar": "موظف جديد عمل clone من الشبكة الداخلية: FP.",
      "x0": false
-    }
+    },
+    "refs": [
+     "usr-b-sherif"
+    ]
    }
   ],
   "estate": {
@@ -238545,7 +239750,10 @@
      "acts": "Disable the badge, review camera footage, check the racks.",
      "ar": "الباب اتفتح بالبادج المفقود بعد ساعات العمل: صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "usr-x-saber"
+    ]
    },
    {
     "id": 104302,
@@ -238592,7 +239800,8 @@
      "acts": "Close as false positive.",
      "ar": "نظافة الخميس المعتادة: FP.",
      "x0": false
-    }
+    },
+    "refs": []
    },
    {
     "id": 104303,
@@ -238635,7 +239844,8 @@
      "acts": "Remind staff of the entrance policy and tell the guard.",
      "ar": "شخصين على بادج واحد: tailgating بدون أثر: TP من غير escalate.",
      "x0": false
-    }
+    },
+    "refs": []
    },
    {
     "id": 104304,
@@ -238687,7 +239897,10 @@
      "acts": "Lock and wipe, revoke sessions, reset the password.",
      "ar": "لاب توب ضاع: لازم قفل وwipe وإلغاء جلسات: صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "usr-r-samir"
+    ]
    },
    {
     "id": 104305,
@@ -238732,7 +239945,10 @@
      "acts": "Keep the block until the device is restored.",
      "ar": "موبايل jailbreak والـ MDM قفل الإيميل: TP من غير escalate.",
      "x0": false
-    }
+    },
+    "refs": [
+     "usr-n-badr"
+    ]
    },
    {
     "id": 104306,
@@ -238779,7 +239995,8 @@
      "acts": "Close as false positive.",
      "ar": "زائر المدقق وعنده تصريح للتأخير: FP.",
      "x0": false
-    }
+    },
+    "refs": []
    }
   ],
   "estate": {
@@ -239743,7 +240960,11 @@
      "acts": "Preserve the evidence, involve Legal and HR, suspend access with their approval and restore the jobs.",
      "ar": "أدمن في فترة الإشعار مسح كل نسخ الباك أب بدون تذكرة: صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-srv-bkp-01",
+     "usr-y-hosny"
+    ]
    },
    {
     "id": 104402,
@@ -239789,7 +241010,11 @@
      "acts": "Add to the legal-hold evidence and review his actions.",
      "ar": "دخول أدمن على DC الساعة 2 بالليل من البيت: صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-dc-02",
+     "usr-y-hosny"
+    ]
    },
    {
     "id": 104403,
@@ -239839,7 +241064,11 @@
      "acts": "Preserve the log, involve HR and Legal, recover the device where possible.",
      "ar": "نسخ 18 جيجا على فلاشة غير معتمدة بعد الاستقالة: صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-ops-04",
+     "usr-y-hosny"
+    ]
    },
    {
     "id": 104404,
@@ -239888,7 +241117,11 @@
      "acts": "Close as false positive.",
      "ar": "مهمة مجدولة بتغيير معتمد من أدمن تاني: FP.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-srv-app-01",
+     "usr-admin-a"
+    ]
    },
    {
     "id": 104405,
@@ -239934,7 +241167,11 @@
      "acts": "Use the SIEM copy as evidence and preserve it.",
      "ar": "مسح سجل سيرفر الملفات بعد النسخ: إخفاء أثر، صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-srv-file-01",
+     "usr-y-hosny"
+    ]
    },
    {
     "id": 104406,
@@ -239987,7 +241224,11 @@
      "acts": "Add the address to the evidence and block it once Legal agrees.",
      "ar": "VPN من عنوان منزلي بعيد عن مسار الأدمن المسموح: صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "ioc-ip-203-0-113-236",
+     "usr-y-hosny"
+    ]
    }
   ],
   "estate": {
@@ -242625,7 +243866,12 @@
      "acts": "Isolate the host, collect the binary, hunt for the same value and hash.",
      "ar": "Run key بيشغّل ملف من AppData ويتصل بالخارج: صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-sal-04",
+     "ioc-ip-203-0-113-159",
+     "usr-t-fawzy"
+    ]
    },
    {
     "id": 104502,
@@ -242670,7 +243916,10 @@
      "acts": "Close as false positive.",
      "ar": "مهمة التحديث الأسبوعي المعتادة: FP.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-hr-01"
+    ]
    },
    {
     "id": 104503,
@@ -242720,7 +243969,11 @@
      "acts": "Isolate, collect the binary, remove the service, hunt for the name pattern.",
      "ar": "خدمة باسم عشوائي بتشغّل ملف من ProgramData: صعّد.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-mkt-02",
+     "ioc-ip-203-0-113-173"
+    ]
    },
    {
     "id": 104504,
@@ -242765,7 +244018,11 @@
      "acts": "Remove the shortcut and close.",
      "ar": "اختصار في Startup والملف الهدف مش موجود: TP من غير escalate.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-ws-fin-02",
+     "usr-r-samir"
+    ]
    },
    {
     "id": 104505,
@@ -242810,7 +244067,10 @@
      "acts": "Close as false positive.",
      "ar": "خدمة الباك أب من المسار المعتمد: FP.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-srv-file-01"
+    ]
    },
    {
     "id": 104506,
@@ -242851,7 +244111,11 @@
      "acts": "Close with a written no-finding.",
      "ar": "نتيجة الـ hunt: مفيش persistence على السيرفرين: FP.",
      "x0": false
-    }
+    },
+    "refs": [
+     "host-srv-app-01",
+     "host-srv-sql-01"
+    ]
    }
   ],
   "estate": {

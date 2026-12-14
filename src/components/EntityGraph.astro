@@ -1,0 +1,24 @@
+---
+/** Static (server-rendered) neighbourhood graph: the entity in the centre, up to 28 neighbours on a circle. No JS. */
+import { TYPE_INFO, type Entity } from "../data/load.ts";
+interface Props { center: Entity; items: { rel: string; dir: "in" | "out"; e: Entity }[]; root: string }
+const { center, items, root } = Astro.props;
+const shown = items.slice(0, 28);
+const W = 760, H = 460, cx = W / 2, cy = H / 2, R = 175;
+const COLORS: Record<string, string> = { person: "#f472b6", account: "#fb7185", host: "#4ade80", ip: "#60a5fa", subnet: "#38bdf8", site: "#22d3ee", department: "#a78bfa", indicator: "#f97316", case: "#facc15", alert: "#fbbf24", scenario: "#eab308", service: "#2dd4bf", process: "#5eead4", change: "#c084fc", "hr-event": "#e879f9", policy: "#94a3b8", control: "#cbd5e1", risk: "#f87171", mailbox: "#fda4af", group: "#fca5a5", domain: "#67e8f9" };
+const pts = shown.map((n, i) => { const a = (2 * Math.PI * i) / Math.max(shown.length, 1) - Math.PI / 2; return { ...n, x: cx + R * Math.cos(a), y: cy + R * 0.78 * Math.sin(a) }; });
+const short = (s: string, n = 22) => (s.length > n ? s.slice(0, n - 1) + "…" : s);
+---
+<svg viewBox={`0 0 ${W} ${H}`} class="eg" role="img" aria-label={`Relationships of ${center.label}`}>
+  {pts.map(p => <line x1={cx} y1={cy} x2={p.x} y2={p.y} stroke="var(--line)" stroke-width="1.4" />)}
+  {pts.map(p => <text x={(cx + p.x) / 2} y={(cy + p.y) / 2 - 3} class="eg-rel">{p.dir === "out" ? p.rel : `← ${p.rel}`}</text>)}
+  {pts.map(p => (
+    <a href={`${root}entity/${TYPE_INFO[p.e.type].path}/${p.e.id}.html`}>
+      <circle cx={p.x} cy={p.y} r="9" fill={COLORS[p.e.type] ?? "#999"}><title>{`${p.e.type}: ${p.e.label}`}</title></circle>
+      <text x={p.x} y={p.y + 23} text-anchor="middle" class="eg-l">{short(p.e.label)}</text>
+    </a>
+  ))}
+  <circle cx={cx} cy={cy} r="15" fill={COLORS[center.type] ?? "#999"} stroke="var(--text)" stroke-width="2" />
+  <text x={cx} y={cy + 33} text-anchor="middle" class="eg-c">{short(center.label, 30)}</text>
+</svg>
+{items.length > shown.length && <p class="mut">Graph shows {shown.length} of {items.length} relationships — all are listed under Relationships.</p>}

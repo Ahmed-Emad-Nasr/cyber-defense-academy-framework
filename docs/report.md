@@ -48,3 +48,46 @@
 
 ### Next phase risks (Phase 2)
 Entity IDs must be added without breaking the free-text fields the legacy UI renders; aliases keep both. ATT&CK remap (12 revoked IDs) changes visible content — done with a mapping table and a test.
+
+---
+
+## Phase 2 report — Dark Souls company model, entity graph, search, integrity checker
+
+**Gate: every existing alert, case and scenario resolves its entities, and the checker is green — met.**
+
+### What changed
+- **Company model (fictional, `corp.example`):** `data/company/{company.config, people, organisation, business, governance, clock}.json`, `data/assets/inventory.json`, `data/ti/indicators.json`.
+  - 13 sites with their own /16 (HQ, Alexandria, DMZ, cloud, containers, partner extranet, IoT, OT, lab, VPN pools, management, legacy DC), 13 departments with VLANs, 50 subnets.
+  - 278 hosts and 376 IPs taken from the existing cases and scenarios (provenance kept in `src`: lab / observed / inferred / assigned), 258 people, 311 accounts, 18 groups, 129 mailboxes, 23 internal domains.
+  - SOC team, executives, department heads, shifts and on-call, 9 business services with RTO/RPO, 6 processes, crown jewels, 7 policies, 18 controls (ISO 27001:2022 Annex A and SOC 2 references), 6 risks, 35 change records (from the CHG numbers already in the cases), 6 HR events, and a company clock (Africa/Cairo).
+- **Entity IDs:** every simulator alert and every case now has `refs` (entity IDs). The free-text fields the legacy UI shows are unchanged.
+- **Entity pages:** 3,075 entities and 6,922 relationships produce `entity/<type>/<id>.html` pages. Each page has these tabs: overview, relationships + graph, timeline, alerts & cases, detections, indicators, assets and notes (notes are kept in the browser). There are also list pages per type, `entities.html` (global search, works offline) and `company.html` (profile and live company clock).
+- **CaseDesk link:** a small **Entities (N)** button on each case or alert opens the list of its company entities, with links to their pages.
+- **ATT&CK v20.1 vendored** (`data/attack/attack.json`). `scripts/migrate/attack-v20.ts` remapped 142 revoked or deprecated IDs in 15 files, for example T1562.001 → T1685 and T1070.001 → T1685.005; the technique names were remapped too. CI now fails on any unknown technique ID.
+- **`npm run check:data`** = Zod schemas + ATT&CK check + company integrity. The integrity checks cover:
+  - duplicate IDs and dangling references;
+  - one primary device per person, IP inside its subnet, host site matching its IP, one host per current IP;
+  - owners, change approvers and record → entity resolution;
+  - real public IPs.
+  Known content issues are frozen in a ratchet (`data/quality/known-violations.json`). It can shrink, but it cannot grow without `--allow-growth`.
+
+### Bugs found and fixed (with evidence)
+1. **Real public IPs in case data** (the prompt requires RFC 5737 only). `45.67.230.12` (DD03) became `203.0.113.212`, and `151.101.1.69` (DD02) became `203.0.113.213`. The first candidate, `198.51.100.169`, was already used by a scenario, and the checker caught the collision.
+2. **Duplicate service account** `svc_backup` / `svc-backup` merged into one account with an alias.
+3. **IP collisions:** some IPs were the current address of two different hosts. The loser now gets a DHCP lease record, and the checker enforces one host per current IP.
+4. **Entities button hidden behind Coach on mobile.** Playwright showed that `.coach-toggle` (z-index 10020) intercepted the click at 412×915. The button now sits bottom-left, and its panel uses z-index 10030. A screenshot confirmed it, and the test passes on mobile and desktop.
+
+### Tests
+- `npm test` **34/34**: adds company-model, entity-classifier, clock and ratchet unit tests.
+- `npm run test:smoke` **50/50** on desktop and mobile. New tests cover the entity page, the type list, global search, CaseDesk → entity page, and the company clock, all on `file://`.
+- `npm run typecheck` reports 0 errors, and `npm run check:data` passes (48 files).
+
+### Ratchet baseline (content to fix in later phases, not hidden)
+- 7 true-positive alerts whose IOC is missing from their own log rows: S10#9004, S14#9404, S2#8209, S4#8402, S4#8404, S5#8501, S5#8507. Phase 10 fixes these.
+- 1 alert type used more than twice ("inbound email containing suspicious external link"). Phase 10 fixes this.
+
+### Size
+`dist/` is 181 MB, of which `dist/entity` is 33 MB. Entity pages are excluded from the service-worker precache: they are cached when visited. They are included in the offline package.
+
+### Next phase risks (Phase 3)
+CMDB coverage matrices need every scenario log row mapped to an inventory asset. Rows that name a host only by role (for example `MAIL-GW`) are already mapped by `hostRole`. Rows without any host field must be mapped by IP or reported.

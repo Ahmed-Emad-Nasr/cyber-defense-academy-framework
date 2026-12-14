@@ -310,7 +310,7 @@
   "att": [
    "T1078.004",
    "T1530",
-   "T1562.008"
+   "T1685.002"
   ],
   "tier": 3,
   "hyp": "If a long-lived AWS access key leaked (e.g. from a repo), it is used from an IP that is not our NAT, with a different client, starting with discovery calls.",

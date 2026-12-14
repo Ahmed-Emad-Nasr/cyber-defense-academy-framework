@@ -109,3 +109,51 @@ test.describe("http + base path + offline (GitHub Pages / phone)", () => {
     await context.setOffline(false);
   });
 });
+
+test.describe("Phase 2: company model pages (file://)", () => {
+  test("entity page: overview, relationships graph, timeline, notes persist", async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto(FILE + "entity/host/host-ws-fin-05.html");
+    await expect(page.locator("h1")).toHaveText("WS-FIN-05");
+    await page.click('a[href="#relationships"]');
+    await expect(page.locator("svg.eg")).toBeVisible();
+    await page.click('a[href="#notes"]');
+    await page.fill("textarea.notes", "checked with W. Ali");
+    await page.waitForTimeout(500);
+    await page.reload();
+    await page.click('a[href="#notes"]');
+    await expect(page.locator("textarea.notes")).toHaveValue("checked with W. Ali");
+    expect(errors).toEqual([]);
+  });
+
+  test("person page shows the alerts and cases of their accounts and devices", async ({ page }) => {
+    await page.goto(FILE + "entity/person/per-a-helmy.html#records");
+    await expect(page.locator("#records li").first()).toBeVisible();
+  });
+
+  test("global search finds entities of every kind", async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto(FILE + "entities.html");
+    await page.getByLabel("Search entities").fill("CHG-4471");
+    await expect(page.locator(".es-r a").first()).toContainText("CHG-4471");
+    await page.getByLabel("Search entities").fill("203.0.113.71");
+    await expect(page.locator(".es-r a").first()).toContainText("203.0.113.71");
+    expect(errors).toEqual([]);
+  });
+
+  test("CaseDesk shows the case's company entities and links to their pages", async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto(FILE + "investigations.html#c-PA027");
+    await page.click("#cda-ent-btn");
+    const link = page.locator("#cda-ent-panel a", { hasText: "203.0.113.172" });
+    await expect(link).toBeVisible();
+    await link.click();
+    await expect(page.locator("h1")).toHaveText("203.0.113.172");
+    expect(errors).toEqual([]);
+  });
+
+  test("company profile shows the company clock", async ({ page }) => {
+    await page.goto(FILE + "company.html");
+    await expect(page.locator("#clock")).toContainText("company time");
+  });
+});

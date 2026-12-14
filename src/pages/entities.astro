@@ -1,0 +1,24 @@
+---
+/** Global entity search over the whole company model. */
+import Base from "../layouts/Base.astro";
+import { EntitySearch, type Row } from "../islands/EntitySearch.tsx";
+import { load, TYPE_INFO } from "../data/load.ts";
+const { reg } = load();
+const all = [...reg.entities.values()];
+const rows: Row[] = all.map(e => [e.id, e.type, e.label, e.sub ?? "", `entity/${TYPE_INFO[e.type].path}/${e.id}.html`]);
+const counts = new Map<string, number>(); for (const e of all) counts.set(e.type, (counts.get(e.type) ?? 0) + 1);
+const types: [string, string, number][] = [...counts].map(([t, n]) => [t, TYPE_INFO[t as keyof typeof TYPE_INFO].plural, n]).sort((a, b) => (a[1] as string).localeCompare(b[1] as string)) as any;
+---
+<Base title="Company entities" root="">
+  <h1>Dark Souls · company entities</h1>
+  <p>Everything in the company model has an ID and a page: people, accounts, hosts, networks, services, policies, changes, indicators, alerts and cases. See also the <a href="company.html">company profile</a>.</p>
+  <div id="entity-search"><EntitySearch rows={rows} types={types} /></div>
+  <script is:inline type="application/json" id="entity-search-data" set:html={JSON.stringify({ rows, types }).replace(/</g, "\\u003c")}></script>
+  <script is:inline src="assets/islands/entity-search.js"></script>
+  <h2>Browse by type</h2>
+  <ul class="types">{types.map(([t, label, n]) => <li><a href={`entity/${TYPE_INFO[t as keyof typeof TYPE_INFO].path}.html`}>{label}</a> <span>({n})</span></li>)}</ul>
+  <style is:global>
+    .es-bar{display:flex;gap:8px;flex-wrap:wrap}.es-bar input{flex:1 1 260px}.es-bar input,.es-bar select{font:inherit;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--text)}
+    .es-n{color:var(--sub)}.es-r{padding-left:18px}.es-r li{margin:3px 0;overflow-wrap:anywhere}.es-r span,.types span{color:var(--sub)}.types{columns:3 220px}
+  </style>
+</Base>

@@ -6101,7 +6101,7 @@
        "q": "Within 30 seconds the same SubjectUserName produced 4720 (user support created) and 4732 (support added to Administrators). Which ATT&CK technique fits best?",
        "o": [
         "T1078 Valid Accounts only, because a real admin acted",
-        "T1562.008 Disable or Modify Cloud Logs",
+        "T1685.002 Disable or Modify Cloud Log",
         "T1136.001 Create Account: Local Account",
         "T1003.001 OS Credential Dumping: LSASS Memory"
        ],
@@ -6171,7 +6171,7 @@
         "T1110 Brute Force, then T1003.008 /etc/passwd and /etc/shadow",
         "T1190 Exploit Public-Facing Application, then T1059.004 Unix Shell",
         "T1566 Phishing, then T1204 User Execution",
-        "T1078 Valid Accounts, then T1562.001 Impair Defenses"
+        "T1078 Valid Accounts, then T1685 Impair Defenses"
        ],
        "a": 0,
        "w": "Many failed passwords then a success is Brute Force (T1110). Reading /etc/shadow with sudo is T1003.008.",
@@ -6219,13 +6219,13 @@
        "t": "mc",
        "q": "CloudTrail: eventName StopLogging by dev-ci from 198.51.100.23, then an S3 download burst 3 minutes later. Which technique is the StopLogging action?",
        "o": [
-        "T1562.008 Disable or Modify Cloud Logs",
-        "T1070.001 Clear Windows Event Logs",
+        "T1685.002 Disable or Modify Cloud Log",
+        "T1685.005 Clear Windows Event Logs",
         "T1530 Data from Cloud Storage",
         "T1078.004 Valid Accounts: Cloud Accounts"
        ],
        "a": 0,
-       "w": "StopLogging disables CloudTrail: Disable or Modify Cloud Logs, T1562.008.",
+       "w": "StopLogging disables CloudTrail: Disable or Modify Cloud Logs, T1685.002.",
        "wn": {
         "1": "That is Windows log clearing.",
         "2": "That is the S3 download that followed.",
@@ -7503,7 +7503,7 @@
       {
        "t": "para",
        "q": "List your next actions in order, and map the activity to MITRE ATT&CK.",
-       "m": "Next actions:\n• Isolate srv-web01, collect local logs\n• Lock deploy + admin accounts\n• Block 45.9.20.11\n• Alert on rsyslog stop\n\nATT&CK: T1562.006 Indicator Blocking · T1078 Valid Accounts"
+       "m": "Next actions:\n• Isolate srv-web01, collect local logs\n• Lock deploy + admin accounts\n• Block 45.9.20.11\n• Alert on rsyslog stop\n\nATT&CK: T1685 Disable or Modify Tools (indicator blocking) · T1078 Valid Accounts"
       }
      ],
      "wt": [
@@ -13585,7 +13585,7 @@
       {
        "t": "para",
        "q": "List your next actions in order, and map the activity to MITRE ATT&CK.",
-       "m": "Next actions:\n• Isolate WS-ENG-4, open incident\n• Close 39 with CHG-4471 reference\n• Narrow filter, document in ADS\n• Re-run canary + backtest\n• Add 91.92.240.8 IOC set to TIP\n\nATT&CK: T1562.001 Impair Defenses · T1204.002 · T1218.011"
+       "m": "Next actions:\n• Isolate WS-ENG-4, open incident\n• Close 39 with CHG-4471 reference\n• Narrow filter, document in ADS\n• Re-run canary + backtest\n• Add 91.92.240.8 IOC set to TIP\n\nATT&CK: T1685 Impair Defenses · T1204.002 · T1218.011"
       }
      ],
      "wt": [

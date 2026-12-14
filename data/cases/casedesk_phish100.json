@@ -287,6 +287,13 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-helpdesk-notice-corp-itdesk-support-example",
+   "ioc-url-d97e26ff",
+   "mbx-h-younis-corp-example"
   ]
  },
  {
@@ -454,7 +461,7 @@
    ]
   ],
   "mitre": [
-   "T1656 Impersonation",
+   "T1684.001 Impersonation",
    "T1566 Phishing"
   ],
   "lesson": "A display name proves nothing. Read the address and the request. Secrecy plus gift cards is always a scam.",
@@ -554,7 +561,7 @@
   "rel": [],
   "ttp": [
    [
-    "T1656",
+    "T1684.001",
     "Defense Evasion",
     "Impersonation",
     1
@@ -572,6 +579,13 @@
    "Phishing",
    "Email analysis",
    "Defense Evasion"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-k-fathi-ceo-freemail-mail-example",
+   "ioc-email-k-fathi-office-protonbox-example",
+   "mbx-h-zaki-corp-example"
   ]
  },
  {
@@ -851,6 +865,13 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-claims-holiday-winners-club-example",
+   "ioc-url-155e53d3",
+   "mbx-h-tawfik-corp-example"
   ]
  },
  {
@@ -1134,6 +1155,13 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-no-reply-parcelpoint-track-example",
+   "ioc-url-27ea37cb",
+   "mbx-r-rashad-corp-example"
   ]
  },
  {
@@ -1413,6 +1441,13 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-news-cairotech-weekly-example",
+   "ioc-url-73073318",
+   "mbx-y-osman-corp-example"
   ]
  },
  {
@@ -1661,6 +1696,12 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "mbx-k-fouad-corp-example",
+   "mbx-servicedesk-corp-example"
   ]
  },
  {
@@ -1941,6 +1982,13 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-alerts-awareness-trainer-example",
+   "ioc-url-f763e28c",
+   "mbx-r-lotfy-corp-example"
   ]
  },
  {
@@ -2238,6 +2286,12 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-accounts-trade-accounts-ltd-example",
+   "mbx-i-nabil-corp-example"
   ]
  },
  {
@@ -2401,7 +2455,7 @@
    ]
   ],
   "mitre": [
-   "T1656 Impersonation",
+   "T1684.001 Impersonation",
    "T1566 Phishing"
   ],
   "lesson": "Look at the address, not the name. If the user replied, record it and warn them.",
@@ -2495,7 +2549,7 @@
   "rel": [],
   "ttp": [
    [
-    "T1656",
+    "T1684.001",
     "Defense Evasion",
     "Impersonation",
     1
@@ -2513,6 +2567,12 @@
    "Phishing",
    "Email analysis",
    "Defense Evasion"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-tarek-lotfy-work-outlook-mailbox-example",
+   "mbx-l-hamdy-corp-example"
   ]
  },
  {
@@ -2807,6 +2867,13 @@
    "Phishing",
    "Email analysis",
    "Resource Development"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-hr-corp-exarnple-example",
+   "ioc-url-9593da1b",
+   "mbx-s-gamal-corp-example"
   ]
  },
  {
@@ -3097,6 +3164,13 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-admin-mailbox-quota-update-example",
+   "ioc-url-af4e3685",
+   "mbx-h-saeed-corp-example"
   ]
  },
  {
@@ -3380,6 +3454,13 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-dse-docu-sign-secure-example",
+   "ioc-url-7b2d0b19",
+   "mbx-h-selim-corp-example"
   ]
  },
  {
@@ -3658,6 +3739,13 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-alerts-nilebank-secure-alert-example",
+   "ioc-url-ad678221",
+   "mbx-h-mansour-corp-example"
   ]
  },
  {
@@ -3942,6 +4030,12 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-billing-deltapaper-supplies-example",
+   "mbx-r-kareem-corp-example"
   ]
  },
  {
@@ -4217,6 +4311,13 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-h-mansour-partnerco-group-example",
+   "ioc-url-4c79ae2c",
+   "mbx-y-habib-corp-example"
   ]
  },
  {
@@ -4501,6 +4602,13 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-offers-officegear-deals-example",
+   "ioc-url-2c91db10",
+   "mbx-k-adel-corp-example"
   ]
  },
  {
@@ -4775,6 +4883,12 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-nada-habib92-freemail-mail-example",
+   "mbx-r-sami-corp-example"
   ]
  },
  {
@@ -5054,6 +5168,13 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-growth-rankboost-pros-example",
+   "ioc-url-f04c4752",
+   "mbx-i-abbas-corp-example"
   ]
  },
  {
@@ -5344,6 +5465,13 @@
    "Phishing",
    "Email analysis",
    "Reconnaissance"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-refund-tax-refund-eg-portal-example",
+   "ioc-url-382a79ff",
+   "mbx-l-fathy-corp-example"
   ]
  },
  {
@@ -5618,6 +5746,13 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-url-5981fcb3",
+   "mbx-m-osman-corp-example",
+   "mbx-s-badr-corp-example"
   ]
  },
  {
@@ -5892,6 +6027,13 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-alex-crypto-grow-fund-example",
+   "ioc-url-b9a7cae4",
+   "mbx-h-younis-corp-example"
   ]
  },
  {
@@ -6189,6 +6331,12 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-lina-talent-talent-bridge-careers-example",
+   "mbx-h-zaki-corp-example"
   ]
  },
  {
@@ -6484,6 +6632,12 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-billing-secureshield-renewal-example",
+   "mbx-h-tawfik-corp-example"
   ]
  },
  {
@@ -6763,6 +6917,12 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-ar-skyline-logistics-example",
+   "mbx-r-rashad-corp-example"
   ]
  },
  {
@@ -7059,6 +7219,14 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-noreply-ticketing-platform-example",
+   "ioc-email-support-8812-ticketing-platform-example",
+   "ioc-url-5ec239bb",
+   "mbx-y-osman-corp-example"
   ]
  },
  {
@@ -7358,6 +7526,14 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-dom-m365-secure-signin-example",
+   "ioc-email-no-reply-m365-secure-signin-example",
+   "ioc-url-42ce955d",
+   "mbx-r-mansour-corp-example"
   ]
  },
  {
@@ -7662,6 +7838,15 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-dom-corp-sso-verify-example",
+   "ioc-email-security-corp-sso-verify-example",
+   "ioc-ip-203-0-113-172",
+   "ioc-url-90b5ef88",
+   "mbx-y-kareem-corp-example"
   ]
  },
  {
@@ -7950,6 +8135,13 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-payroll-payroll-updates-center-example",
+   "ioc-url-94defed2",
+   "mbx-a-habib-corp-example"
   ]
  },
  {
@@ -8247,6 +8439,13 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-remit-vendor-pay-center-example",
+   "ioc-url-919bce12",
+   "mbx-k-adel-corp-example"
   ]
  },
  {
@@ -8546,6 +8745,14 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-facilities-corp-parking-access-example",
+   "ioc-ip-203-0-113-17",
+   "ioc-url-cae28918",
+   "mbx-d-sami-corp-example"
   ]
  },
  {
@@ -8718,7 +8925,7 @@
    ]
   ],
   "mitre": [
-   "T1656 Impersonation",
+   "T1684.001 Impersonation",
    "T1657 Financial theft"
   ],
   "lesson": "Verify bank changes out-of-band. The email can look perfectly authenticated.",
@@ -8817,7 +9024,7 @@
   "rel": [],
   "ttp": [
    [
-    "T1656",
+    "T1684.001",
     "Defense Evasion",
     "Impersonation",
     1
@@ -8835,6 +9042,12 @@
    "Phishing",
    "Email analysis",
    "Defense Evasion"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-o-rashad-deltapaper-supplies-billing-example",
+   "mbx-a-abbas-corp-example"
   ]
  },
  {
@@ -9120,6 +9333,13 @@
    "Phishing",
    "Email analysis",
    "Resource Development"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-ar-nlle-trading-example",
+   "ioc-url-5a567736",
+   "mbx-n-fathy-corp-example"
   ]
  },
  {
@@ -9399,6 +9619,13 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-orders-nile-group-trading-example",
+   "ioc-url-11eb04bd",
+   "mbx-a-badr-corp-example"
   ]
  },
  {
@@ -9702,6 +9929,13 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "host-ws-leg-04",
+   "ioc-email-legal-law-notices-egypt-example",
+   "mbx-o-younis-corp-example"
   ]
  },
  {
@@ -10003,6 +10237,14 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-dom-docs-partner-share-example",
+   "ioc-email-a-kareem-partnerco-group-example",
+   "ioc-url-39069a01",
+   "mbx-w-zaki-corp-example"
   ]
  },
  {
@@ -10302,6 +10544,13 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-invites-meeting-hub-invite-example",
+   "ioc-url-3e5fc93a",
+   "mbx-r-tawfik-corp-example"
   ]
  },
  {
@@ -10597,6 +10846,13 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-no-reply-sharepointonline-notices-example",
+   "ioc-url-eebfff12",
+   "mbx-y-rashad-corp-example"
   ]
  },
  {
@@ -10881,6 +11137,13 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-h-mansour-partnerco-group-example",
+   "ioc-url-1bce6d09",
+   "mbx-a-osman-corp-example"
   ]
  },
  {
@@ -11171,6 +11434,13 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-hr-info-pay-portal-updates-example",
+   "ioc-url-e59f4969",
+   "mbx-k-fouad-corp-example"
   ]
  },
  {
@@ -11467,6 +11737,12 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-docs-freight-forward-docs-example",
+   "mbx-d-lotfy-corp-example"
   ]
  },
  {
@@ -11772,6 +12048,14 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-accounts-service-notice-center-example",
+   "ioc-url-36d12fc5",
+   "ioc-url-5d3f80ea",
+   "mbx-a-nabil-corp-example"
   ]
  },
  {
@@ -12057,6 +12341,13 @@
    "Phishing",
    "Email analysis",
    "Reconnaissance"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-fin-director-corp-bonus-notice-example",
+   "ioc-url-b0b98da1",
+   "mbx-n-hamdy-corp-example"
   ]
  },
  {
@@ -12230,7 +12521,7 @@
    ]
   ],
   "mitre": [
-   "T1656 Impersonation",
+   "T1684.001 Impersonation",
    "T1566.002 Spearphishing link"
   ],
   "lesson": "Look at the sending server, not only the From field. Fix the root cause with DMARC.",
@@ -12329,7 +12620,7 @@
   "rel": [],
   "ttp": [
    [
-    "T1656",
+    "T1684.001",
     "Defense Evasion",
     "Impersonation",
     1
@@ -12347,6 +12638,13 @@
    "Phishing",
    "Email analysis",
    "Defense Evasion"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-url-747422be",
+   "mbx-a-gamal-corp-example",
+   "mbx-ceo-office-corp-example"
   ]
  },
  {
@@ -12644,6 +12942,15 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-dom-corp-mfa-reenroll-example",
+   "ioc-email-mfa-corp-mfa-reenroll-example",
+   "ioc-ip-203-0-113-211",
+   "ioc-url-39c5ffe6",
+   "mbx-o-saeed-corp-example"
   ]
  },
  {
@@ -12928,6 +13235,13 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-support-account-help-center-example",
+   "ioc-url-e39622b0",
+   "mbx-w-selim-corp-example"
   ]
  },
  {
@@ -13223,6 +13537,14 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-dom-corp-benefits-enrolment-example",
+   "ioc-email-benefits-corp-benefits-enrolment-example",
+   "ioc-url-c34a23f3",
+   "mbx-r-mansour-corp-example"
   ]
  },
  {
@@ -13507,6 +13829,13 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-hello-secure-academy-example",
+   "ioc-url-db3037b3",
+   "mbx-y-kareem-corp-example"
   ]
  },
  {
@@ -13669,7 +13998,7 @@
    ]
   ],
   "mitre": [
-   "T1656 Impersonation",
+   "T1684.001 Impersonation",
    "T1598 Phishing for information"
   ],
   "lesson": "Record what the user gave away. The same attacker may follow up by SMS.",
@@ -13763,7 +14092,7 @@
   "rel": [],
   "ttp": [
    [
-    "T1656",
+    "T1684.001",
     "Defense Evasion",
     "Impersonation",
     1
@@ -13781,6 +14110,12 @@
    "Phishing",
    "Email analysis",
    "Defense Evasion"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-dina-gamal-cfo-freemail-mail-example",
+   "mbx-a-habib-corp-example"
   ]
  },
  {
@@ -14060,6 +14395,12 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-invoices-orbit-telecom-example",
+   "mbx-k-adel-corp-example"
   ]
  },
  {
@@ -14248,7 +14589,7 @@
    ]
   ],
   "mitre": [
-   "T1656 Impersonation",
+   "T1684.001 Impersonation",
    "T1566.002 Spearphishing link"
   ],
   "lesson": "Compare every domain in the message: From, Reply-To and links.",
@@ -14353,7 +14694,7 @@
   "rel": [],
   "ttp": [
    [
-    "T1656",
+    "T1684.001",
     "Defense Evasion",
     "Impersonation",
     1
@@ -14371,6 +14712,14 @@
    "Phishing",
    "Email analysis",
    "Defense Evasion"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-orders-apex-industrial-supply-example",
+   "ioc-email-orders-confirm-apex-industrial-billing-example",
+   "ioc-url-25f93c76",
+   "mbx-d-sami-corp-example"
   ]
  },
  {
@@ -14706,6 +15055,15 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-dom-payroll-services-hub-example",
+   "ioc-email-payroll-payroll-services-hub-example",
+   "ioc-ip-203-0-113-133",
+   "ioc-url-6acf8c97",
+   "mbx-m-osman-corp-example"
   ]
  },
  {
@@ -15040,6 +15398,16 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-dom-secure-docs-viewer-example",
+   "ioc-email-share-secure-docs-viewer-example",
+   "ioc-ip-203-0-113-144",
+   "ioc-url-7383835c",
+   "ip-10-20-4-31",
+   "mbx-s-fouad-corp-example"
   ]
  },
  {
@@ -15357,6 +15725,15 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-dom-freemail-mail-example",
+   "ioc-email-a-nabil-work-freemail-mail-example",
+   "ioc-email-notify-mailbox-notice-center-example",
+   "ioc-url-6d007723",
+   "mbx-f-lotfy-corp-example"
   ]
  },
  {
@@ -15671,6 +16048,17 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-benefits-benefits-open-enrolment-example",
+   "ioc-ip-203-0-113-168",
+   "ioc-url-d963fbf3",
+   "mbx-t-nabil-corp-example",
+   "usr-o-badr",
+   "usr-r-fouad",
+   "usr-s-hamdy"
   ]
  },
  {
@@ -15987,6 +16375,12 @@
    "Phishing",
    "Email analysis",
    "Resource Development"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-o-rashad-deltapaper-supplies-example",
+   "mbx-j-hamdy-corp-example"
   ]
  },
  {
@@ -16322,6 +16716,14 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "host-ws-hr-05",
+   "ioc-email-cv-recruit-talent-pool-example",
+   "ioc-ip-192-0-2-29",
+   "mbx-z-gamal-corp-example"
   ]
  },
  {
@@ -16641,6 +17043,14 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "host-ws-log-02",
+   "ioc-email-track-freight-tracking-update-example",
+   "ioc-ip-198-51-100-143",
+   "mbx-s-saeed-corp-example"
   ]
  },
  {
@@ -16962,6 +17372,15 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-consent-docs-assistant-app-example",
+   "ioc-ip-198-51-100-96",
+   "ioc-url-3d7d1056",
+   "mbx-n-selim-corp-example",
+   "usr-m-zaki"
   ]
  },
  {
@@ -17283,6 +17702,14 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-hr-hr-portal-update-qr-example",
+   "ioc-ip-203-0-113-158",
+   "ioc-url-b351ebb3",
+   "mbx-m-mansour-corp-example"
   ]
  },
  {
@@ -17610,6 +18037,12 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-billing-antivirus-renewal-billing-example",
+   "mbx-m-kareem-corp-example"
   ]
  },
  {
@@ -17939,6 +18372,16 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-dom-partner-docs-view-example",
+   "ioc-email-h-mansour-partnerco-group-example",
+   "ioc-ip-198-51-100-224",
+   "ioc-url-09618c4c",
+   "ioc-url-7c2975cd",
+   "mbx-m-habib-corp-example"
   ]
  },
  {
@@ -18120,7 +18563,7 @@
    ]
   ],
   "mitre": [
-   "T1656 Impersonation",
+   "T1684.001 Impersonation",
    "T1657 Financial theft",
    "T1114.002 Remote email collection"
   ],
@@ -18220,7 +18663,7 @@
   "rel": [],
   "ttp": [
    [
-    "T1656",
+    "T1684.001",
     "Defense Evasion",
     "Impersonation",
     1
@@ -18244,6 +18687,12 @@
    "Phishing",
    "Email analysis",
    "Defense Evasion"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-ar-skyline-logistic-example",
+   "mbx-s-adel-corp-example"
   ]
  },
  {
@@ -18561,6 +19010,16 @@
    "Phishing",
    "Email analysis",
    "Lateral Movement"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-dom-team-sync-agenda-example",
+   "ioc-ip-203-0-113-190",
+   "ioc-url-db29d060",
+   "mbx-f-sami-corp-example",
+   "mbx-y-selim-corp-example",
+   "usr-y-selim"
   ]
  },
  {
@@ -18862,6 +19321,15 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-dom-m365-updates-desk-example",
+   "ioc-email-it-updates-m365-updates-desk-example",
+   "ioc-url-bc404853",
+   "mbx-t-abbas-corp-example",
+   "usr-f-salem"
   ]
  },
  {
@@ -19174,6 +19642,14 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "host-ws-sal-06",
+   "ioc-email-notes-shared-notes-company-example",
+   "ioc-ip-198-51-100-55",
+   "mbx-j-fathy-corp-example"
   ]
  },
  {
@@ -19351,7 +19827,7 @@
    ]
   ],
   "mitre": [
-   "T1656 Impersonation",
+   "T1684.001 Impersonation",
    "T1566.002 Spearphishing link",
    "T1078.004 Cloud accounts"
   ],
@@ -19451,7 +19927,7 @@
   "rel": [],
   "ttp": [
    [
-    "T1656",
+    "T1684.001",
     "Defense Evasion",
     "Impersonation",
     1
@@ -19475,6 +19951,14 @@
    "Phishing",
    "Email analysis",
    "Defense Evasion"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-dom-spoof-relay-eu-example",
+   "ioc-ip-203-0-113-211",
+   "mbx-ceo-office-corp-example",
+   "mbx-z-badr-corp-example"
   ]
  },
  {
@@ -19754,6 +20238,12 @@
    "Phishing",
    "Email analysis",
    "Command and Control"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-bulk-list-subscribe-bulk-example",
+   "mbx-s-younis-corp-example"
   ]
  },
  {
@@ -20064,6 +20554,15 @@
    "Phishing",
    "Email analysis",
    "Credential Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-dom-pricing-sheet-share-example",
+   "ioc-ip-203-0-113-220",
+   "ioc-url-5041d646",
+   "mbx-m-gamal-corp-example",
+   "mbx-n-zaki-corp-example"
   ]
  },
  {
@@ -20389,6 +20888,13 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-order-gear-parts-orders-example",
+   "ioc-ip-198-51-100-121",
+   "mbx-m-tawfik-corp-example"
   ]
  },
  {
@@ -20571,7 +21077,7 @@
   ],
   "mitre": [
    "T1566.001 Spearphishing attachment",
-   "T1656 Impersonation"
+   "T1684.001 Impersonation"
   ],
   "lesson": "Read the Received chain. A valid signature can be replayed.",
   "ar": "الحكم TP: إيميل حقيقي موقّع اتعاد إرساله من relay غريب. DKIM بيعدي بس الـ envelope مختلف. نمسح ونبلوك الـ relay.",
@@ -20675,7 +21181,7 @@
     1
    ],
    [
-    "T1656",
+    "T1684.001",
     "Defense Evasion",
     "Impersonation",
     1
@@ -20687,6 +21193,13 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-dom-relay-bulk-sender-io-example",
+   "ioc-email-ar-skyline-logistics-example",
+   "mbx-m-rashad-corp-example"
   ]
  },
  {
@@ -20863,7 +21376,7 @@
   ],
   "mitre": [
    "T1657 Financial theft",
-   "T1656 Impersonation"
+   "T1684.001 Impersonation"
   ],
   "lesson": "After a payment, minutes count: call the bank first, then investigate.",
   "ar": "الحكم TP: تحويل 64,200 دولار اتبعت. أول ساعة هي فرصة الاسترداد. نتصل بالبنك فورًا ونصعّد.",
@@ -20957,7 +21470,7 @@
     1
    ],
    [
-    "T1656",
+    "T1684.001",
     "Defense Evasion",
     "Impersonation",
     1
@@ -20969,6 +21482,12 @@
    "Phishing",
    "Email analysis",
    "Impact"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-d-gamal-corp-finance-office-example",
+   "mbx-m-osman-corp-example"
   ]
  },
  {
@@ -21285,6 +21804,16 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-dom-collect-forms-eu-example",
+   "ioc-dom-storage-web-cloudhost-example",
+   "ioc-email-share-filesharing-notify-example",
+   "ioc-ip-203-0-113-111",
+   "ioc-url-4c194e1d",
+   "mbx-s-fouad-corp-example"
   ]
  },
  {
@@ -21604,6 +22133,15 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "host-ws-fin-11",
+   "ioc-email-reports-finance-reports-archive-example",
+   "ioc-ip-198-51-100-114",
+   "ioc-url-bad729af",
+   "mbx-f-lotfy-corp-example"
   ]
  },
  {
@@ -21911,6 +22449,14 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-lina-talent-senior-search-partners-example",
+   "ioc-ip-203-0-113-171",
+   "ioc-url-fd1a714c",
+   "mbx-t-nabil-corp-example"
   ]
  },
  {
@@ -22219,6 +22765,15 @@
    "Phishing",
    "Email analysis",
    "Credential Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-dom-corp-account-notice-example",
+   "ioc-email-notice-corp-account-notice-example",
+   "ioc-ip-203-0-113-176",
+   "ioc-url-b5feff34",
+   "mbx-j-hamdy-corp-example"
   ]
  },
  {
@@ -22559,6 +23114,16 @@
    "Phishing",
    "Email analysis",
    "Resource Development"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-accounts-verify-account-hub-example",
+   "ioc-ip-203-0-113-62",
+   "ioc-ip-203-0-113-63",
+   "ioc-url-a562f555",
+   "ioc-url-b960bfe5",
+   "mbx-r-sami-corp-example"
   ]
  },
  {
@@ -22895,6 +23460,12 @@
    "Phishing",
    "Email analysis",
    "Resource Development"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-ar-orbit-components-ltd-example",
+   "mbx-i-abbas-corp-example"
   ]
  },
  {
@@ -23219,6 +23790,14 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-admin-cloud-admin-notify-example",
+   "ioc-ip-192-0-2-43",
+   "ioc-url-54db5ffc",
+   "mbx-l-fathy-corp-example"
   ]
  },
  {
@@ -23520,6 +24099,13 @@
    "Phishing",
    "Email analysis",
    "Resource Development"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-share-docs-sharing-live-example",
+   "ioc-url-506c93a5",
+   "mbx-s-badr-corp-example"
   ]
  },
  {
@@ -23856,6 +24442,16 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-fs-02",
+   "host-mail-gw",
+   "host-ws-prc-03",
+   "ioc-email-docs-procure-documents-eu-example",
+   "ioc-ip-198-51-100-105",
+   "mbx-h-younis-corp-example",
+   "usr-svc-backup"
   ]
  },
  {
@@ -24176,6 +24772,13 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-billing-delta-it-services-example",
+   "ioc-ip-198-51-100-35",
+   "mbx-h-zaki-corp-example"
   ]
  },
  {
@@ -24494,6 +25097,15 @@
    "Phishing",
    "Email analysis",
    "Credential Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-apps-workflow-helper-app-example",
+   "ioc-ip-198-51-100-187",
+   "ioc-url-5dbc5d8b",
+   "mbx-h-tawfik-corp-example",
+   "usr-a-mansour"
   ]
  },
  {
@@ -24820,6 +25432,15 @@
    "Phishing",
    "Email analysis",
    "Credential Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-dom-m365-login-secure-proxy-example",
+   "ioc-email-login-m365-login-secure-proxy-example",
+   "ioc-ip-203-0-113-101",
+   "ioc-url-2a4a565f",
+   "mbx-r-rashad-corp-example"
   ]
  },
  {
@@ -25145,6 +25766,17 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-dom-admin-portal-review-example",
+   "ioc-email-archive-mailbox-export-example",
+   "ioc-email-exchadmin-admin-portal-review-example",
+   "ioc-ip-198-51-100-185",
+   "ioc-url-b0847433",
+   "mbx-y-osman-corp-example",
+   "usr-e-admin"
   ]
  },
  {
@@ -25488,6 +26120,15 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-dc-01",
+   "host-mail-gw",
+   "host-ws-hr-02",
+   "ioc-email-hr-hr-documents-portal-example",
+   "mbx-k-fouad-corp-example",
+   "usr-svc-sql"
   ]
  },
  {
@@ -25803,6 +26444,15 @@
    "Phishing",
    "Email analysis",
    "Reconnaissance"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-dom-board-secretariat-example",
+   "ioc-email-board-office-board-secretariat-example",
+   "ioc-ip-192-0-2-175",
+   "ioc-url-52ed8de8",
+   "mbx-r-lotfy-corp-example"
   ]
  },
  {
@@ -26075,6 +26725,13 @@
    "Phishing",
    "Email analysis",
    "Exfiltration"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-dom-freemail-mail-example",
+   "mbx-i-nabil-corp-example",
+   "mbx-s-younis-corp-example"
   ]
  },
  {
@@ -26256,7 +26913,7 @@
    ]
   ],
   "mitre": [
-   "T1656 Impersonation",
+   "T1684.001 Impersonation",
    "T1583.001 Acquire domains"
   ],
   "lesson": "DMARC enforcement protects customers and the brand. Plan the rollout.",
@@ -26355,7 +27012,7 @@
   "rel": [],
   "ttp": [
    [
-    "T1656",
+    "T1684.001",
     "Defense Evasion",
     "Impersonation",
     1
@@ -26373,6 +27030,16 @@
    "Phishing",
    "Email analysis",
    "Defense Evasion"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-dom-corp-marketing-example",
+   "ioc-email-care-corp-marketing-example",
+   "ioc-ip-198-51-100-117",
+   "ioc-ip-203-0-113-195",
+   "ioc-url-334b4b29",
+   "mbx-l-hamdy-corp-example"
   ]
  },
  {
@@ -26706,6 +27373,15 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "host-ws-acc-04",
+   "host-ws-acc-09",
+   "ioc-email-invoice-inv-delivery-center-example",
+   "mbx-s-gamal-corp-example",
+   "usr-admin-tool"
   ]
  },
  {
@@ -27025,6 +27701,14 @@
    "Phishing",
    "Email analysis",
    "Credential Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-sync-mail-sync-service-example",
+   "ioc-ip-192-0-2-90",
+   "ioc-url-1ab51edc",
+   "mbx-h-saeed-corp-example"
   ]
  },
  {
@@ -27341,6 +28025,14 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-news-news-corp-newsletters-example",
+   "ioc-ip-192-0-2-25",
+   "ioc-url-95aaa567",
+   "mbx-h-selim-corp-example"
   ]
  },
  {
@@ -27647,6 +28339,13 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-security-corp-sso-secure-login-example",
+   "ioc-url-6db5b2cf",
+   "mbx-h-mansour-corp-example"
   ]
  },
  {
@@ -27912,6 +28611,12 @@
    "Phishing",
    "Email analysis",
    "Exfiltration"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "mbx-r-kareem-corp-example",
+   "mbx-s-younis-corp-example"
   ]
  },
  {
@@ -28198,6 +28903,13 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-orders-trade-orders-portal-example",
+   "ioc-url-403bde09",
+   "mbx-y-habib-corp-example"
   ]
  },
  {
@@ -28384,7 +29096,7 @@
    ]
   ],
   "mitre": [
-   "T1656 Impersonation",
+   "T1684.001 Impersonation",
    "T1566.002 Spearphishing link"
   ],
   "lesson": "Parsing differences create bypasses. Test with crafted samples.",
@@ -28483,7 +29195,7 @@
   "rel": [],
   "ttp": [
    [
-    "T1656",
+    "T1684.001",
     "Defense Evasion",
     "Impersonation",
     1
@@ -28501,6 +29213,16 @@
    "Phishing",
    "Email analysis",
    "Defense Evasion"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-dom-safe-account-center-example",
+   "ioc-dom-trusted-bank-example",
+   "ioc-email-support-safe-account-center-example",
+   "ioc-email-support-trusted-bank-example",
+   "ioc-url-f067a9f2",
+   "mbx-k-adel-corp-example"
   ]
  },
  {
@@ -28775,6 +29497,12 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "mbx-r-sami-corp-example",
+   "mbx-reports-corp-example"
   ]
  },
  {
@@ -29051,6 +29779,12 @@
    "Phishing",
    "Email analysis",
    "Credential Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "mbx-arch-corp-example",
+   "mbx-i-abbas-corp-example"
   ]
  },
  {
@@ -29244,7 +29978,7 @@
   ],
   "mitre": [
    "T1583.001 Acquire domains",
-   "T1656 Impersonation",
+   "T1684.001 Impersonation",
    "T1566.002 Spearphishing link"
   ],
   "lesson": "Takedown needs structured evidence and a legal path.",
@@ -29344,7 +30078,7 @@
     1
    ],
    [
-    "T1656",
+    "T1684.001",
     "Defense Evasion",
     "Impersonation",
     1
@@ -29362,6 +30096,13 @@
    "Phishing",
    "Email analysis",
    "Resource Development"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-email-portal-corp-customer-portal-example",
+   "ioc-url-73756fbc",
+   "mbx-l-fathy-corp-example"
   ]
  },
  {
@@ -29677,6 +30418,15 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-dom-partnerco-group-example",
+   "ioc-dom-project-files-hub-example",
+   "ioc-ip-192-0-2-94",
+   "ioc-url-27f76fdb",
+   "mbx-s-badr-corp-example"
   ]
  },
  {
@@ -29990,6 +30740,14 @@
    "Phishing",
    "Email analysis",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-mx1-corp-example",
+   "host-mail-gw",
+   "ioc-dom-corp-helpdesk-verify-example",
+   "ioc-email-helpdesk-corp-helpdesk-verify-example",
+   "ioc-url-0a34c738",
+   "mbx-h-younis-corp-example"
   ]
  }
 ]

@@ -1,0 +1,8560 @@
+{
+ "note": "Dark Souls asset inventory (Phase 2 core: hosts, IPs, network). Phase 3 extends it to every CMDB class. `src`: lab | observed | inferred | assigned.",
+ "network": {
+  "sites": [
+   {
+    "id": "site-hq-cairo",
+    "name": "Headquarters",
+    "city": "Cairo (New Cairo)",
+    "type": "head office",
+    "supernet": "10.10.0.0/16",
+    "timezone": "Africa/Cairo"
+   },
+   {
+    "id": "site-alex",
+    "name": "Alexandria regional office & server room",
+    "city": "Alexandria",
+    "type": "regional office",
+    "supernet": "10.20.0.0/16",
+    "timezone": "Africa/Cairo"
+   },
+   {
+    "id": "site-dmz",
+    "name": "Internet DMZ (HQ data centre)",
+    "city": "Cairo",
+    "type": "DMZ",
+    "supernet": "10.30.0.0/16",
+    "timezone": "UTC"
+   },
+   {
+    "id": "site-cloud-aws",
+    "name": "Cloud (AWS-style VPC, eu region)",
+    "city": "—",
+    "type": "cloud",
+    "supernet": "10.40.0.0/16",
+    "timezone": "UTC"
+   },
+   {
+    "id": "site-cloud-k8s",
+    "name": "Container platform (cluster VPC)",
+    "city": "—",
+    "type": "cloud",
+    "supernet": "10.50.0.0/16",
+    "timezone": "UTC"
+   },
+   {
+    "id": "site-partners",
+    "name": "Partner extranet (site-to-site VPN)",
+    "city": "—",
+    "type": "extranet",
+    "supernet": "10.60.0.0/16",
+    "timezone": "UTC"
+   },
+   {
+    "id": "site-iot",
+    "name": "Building IoT (cameras, badge readers)",
+    "city": "Cairo",
+    "type": "IoT",
+    "supernet": "10.70.0.0/16",
+    "timezone": "Africa/Cairo"
+   },
+   {
+    "id": "site-ot",
+    "name": "Logistics hub automation (OT)",
+    "city": "10th of Ramadan (warehouse)",
+    "type": "OT",
+    "supernet": "10.80.0.0/16",
+    "timezone": "Africa/Cairo"
+   },
+   {
+    "id": "site-lab",
+    "name": "Security training lab",
+    "city": "Cairo",
+    "type": "lab",
+    "supernet": "10.90.0.0/16",
+    "timezone": "Africa/Cairo"
+   },
+   {
+    "id": "site-vpn",
+    "name": "Remote-access VPN",
+    "city": "—",
+    "type": "VPN pool",
+    "supernet": "10.99.0.0/16",
+    "timezone": "UTC"
+   },
+   {
+    "id": "site-mgmt",
+    "name": "Infrastructure management network (PAWs, network management)",
+    "city": "Cairo",
+    "type": "management",
+    "supernet": "10.1.0.0/16",
+    "timezone": "Africa/Cairo"
+   },
+   {
+    "id": "site-legacy-dc",
+    "name": "Legacy data-centre range (pre-2025 hosting, being migrated)",
+    "city": "Cairo",
+    "type": "data centre",
+    "supernet": "10.0.0.0/16",
+    "timezone": "Africa/Cairo"
+   },
+   {
+    "id": "site-vpn-admin",
+    "name": "Admin VPN (privileged access)",
+    "city": "—",
+    "type": "VPN pool",
+    "supernet": "10.250.0.0/16",
+    "timezone": "UTC"
+   }
+  ],
+  "subnets": [
+   {
+    "id": "net-10-10-0-0-16",
+    "cidr": "10.10.0.0/16",
+    "site": "site-hq-cairo",
+    "kind": "site",
+    "name": "Headquarters"
+   },
+   {
+    "id": "net-10-20-0-0-16",
+    "cidr": "10.20.0.0/16",
+    "site": "site-alex",
+    "kind": "site",
+    "name": "Alexandria regional office & server room"
+   },
+   {
+    "id": "net-10-30-0-0-16",
+    "cidr": "10.30.0.0/16",
+    "site": "site-dmz",
+    "kind": "dmz",
+    "name": "Internet DMZ (HQ data centre)"
+   },
+   {
+    "id": "net-10-40-0-0-16",
+    "cidr": "10.40.0.0/16",
+    "site": "site-cloud-aws",
+    "kind": "cloud",
+    "name": "Cloud (AWS-style VPC, eu region)"
+   },
+   {
+    "id": "net-10-50-0-0-16",
+    "cidr": "10.50.0.0/16",
+    "site": "site-cloud-k8s",
+    "kind": "cloud",
+    "name": "Container platform (cluster VPC)"
+   },
+   {
+    "id": "net-10-60-0-0-16",
+    "cidr": "10.60.0.0/16",
+    "site": "site-partners",
+    "kind": "site",
+    "name": "Partner extranet (site-to-site VPN)"
+   },
+   {
+    "id": "net-10-70-0-0-16",
+    "cidr": "10.70.0.0/16",
+    "site": "site-iot",
+    "kind": "iot",
+    "name": "Building IoT (cameras, badge readers)"
+   },
+   {
+    "id": "net-10-80-0-0-16",
+    "cidr": "10.80.0.0/16",
+    "site": "site-ot",
+    "kind": "ot",
+    "name": "Logistics hub automation (OT)"
+   },
+   {
+    "id": "net-10-90-0-0-16",
+    "cidr": "10.90.0.0/16",
+    "site": "site-lab",
+    "kind": "site",
+    "name": "Security training lab"
+   },
+   {
+    "id": "net-10-99-0-0-16",
+    "cidr": "10.99.0.0/16",
+    "site": "site-vpn",
+    "kind": "vpn",
+    "name": "Remote-access VPN"
+   },
+   {
+    "id": "net-10-1-0-0-16",
+    "cidr": "10.1.0.0/16",
+    "site": "site-mgmt",
+    "kind": "site",
+    "name": "Infrastructure management network (PAWs, network management)"
+   },
+   {
+    "id": "net-10-0-0-0-16",
+    "cidr": "10.0.0.0/16",
+    "site": "site-legacy-dc",
+    "kind": "site",
+    "name": "Legacy data-centre range (pre-2025 hosting, being migrated)"
+   },
+   {
+    "id": "net-10-250-0-0-16",
+    "cidr": "10.250.0.0/16",
+    "site": "site-vpn-admin",
+    "kind": "vpn",
+    "name": "Admin VPN (privileged access)"
+   },
+   {
+    "id": "net-10-10-0-0-24",
+    "cidr": "10.10.0.0/24",
+    "site": "site-hq-cairo",
+    "kind": "network",
+    "name": "HQ network & edge"
+   },
+   {
+    "id": "net-10-10-1-0-24",
+    "cidr": "10.10.1.0/24",
+    "site": "site-hq-cairo",
+    "kind": "servers",
+    "name": "HQ core servers (DCs, file, SQL, mail, backup)"
+   },
+   {
+    "id": "net-10-10-5-0-24",
+    "cidr": "10.10.5.0/24",
+    "site": "site-hq-cairo",
+    "kind": "users",
+    "name": "HQ IT & Infrastructure",
+    "vlan": 5,
+    "dept": "dept-it"
+   },
+   {
+    "id": "net-10-10-10-0-24",
+    "cidr": "10.10.10.0/24",
+    "site": "site-hq-cairo",
+    "kind": "users",
+    "name": "HQ Information Security (SOC)",
+    "vlan": 10,
+    "dept": "dept-sec"
+   },
+   {
+    "id": "net-10-10-2-0-24",
+    "cidr": "10.10.2.0/24",
+    "site": "site-hq-cairo",
+    "kind": "users",
+    "name": "HQ Finance & Accounting",
+    "vlan": 2,
+    "dept": "dept-fin"
+   },
+   {
+    "id": "net-10-10-4-0-24",
+    "cidr": "10.10.4.0/24",
+    "site": "site-hq-cairo",
+    "kind": "users",
+    "name": "HQ Human Resources",
+    "vlan": 4,
+    "dept": "dept-hr"
+   },
+   {
+    "id": "net-10-10-6-0-24",
+    "cidr": "10.10.6.0/24",
+    "site": "site-hq-cairo",
+    "kind": "users",
+    "name": "HQ Engineering & Product",
+    "vlan": 6,
+    "dept": "dept-eng"
+   },
+   {
+    "id": "net-10-10-7-0-24",
+    "cidr": "10.10.7.0/24",
+    "site": "site-hq-cairo",
+    "kind": "users",
+    "name": "HQ Sales",
+    "vlan": 7,
+    "dept": "dept-sal"
+   },
+   {
+    "id": "net-10-10-3-0-24",
+    "cidr": "10.10.3.0/24",
+    "site": "site-hq-cairo",
+    "kind": "users",
+    "name": "HQ Marketing & Communications",
+    "vlan": 3,
+    "dept": "dept-mkt"
+   },
+   {
+    "id": "net-10-10-8-0-24",
+    "cidr": "10.10.8.0/24",
+    "site": "site-hq-cairo",
+    "kind": "users",
+    "name": "HQ Operations & Logistics",
+    "vlan": 8,
+    "dept": "dept-ops"
+   },
+   {
+    "id": "net-10-10-9-0-24",
+    "cidr": "10.10.9.0/24",
+    "site": "site-hq-cairo",
+    "kind": "users",
+    "name": "HQ Legal & Compliance",
+    "vlan": 9,
+    "dept": "dept-leg"
+   },
+   {
+    "id": "net-10-10-11-0-24",
+    "cidr": "10.10.11.0/24",
+    "site": "site-hq-cairo",
+    "kind": "users",
+    "name": "HQ Procurement",
+    "vlan": 11,
+    "dept": "dept-prc"
+   },
+   {
+    "id": "net-10-10-12-0-24",
+    "cidr": "10.10.12.0/24",
+    "site": "site-hq-cairo",
+    "kind": "users",
+    "name": "HQ Facilities & Reception",
+    "vlan": 12,
+    "dept": "dept-fac"
+   },
+   {
+    "id": "net-10-10-13-0-24",
+    "cidr": "10.10.13.0/24",
+    "site": "site-hq-cairo",
+    "kind": "users",
+    "name": "HQ Projects (PMO)",
+    "vlan": 13,
+    "dept": "dept-prj"
+   },
+   {
+    "id": "net-10-10-14-0-24",
+    "cidr": "10.10.14.0/24",
+    "site": "site-hq-cairo",
+    "kind": "users",
+    "name": "HQ Executive office",
+    "vlan": 14,
+    "dept": "dept-exe"
+   },
+   {
+    "id": "net-10-10-20-0-24",
+    "cidr": "10.10.20.0/24",
+    "site": "site-hq-cairo",
+    "kind": "servers",
+    "name": "HQ management & tooling (SIEM, EDR, scanners)"
+   },
+   {
+    "id": "net-10-20-0-0-24",
+    "cidr": "10.20.0.0/24",
+    "site": "site-alex",
+    "kind": "servers",
+    "name": "Alexandria server room (Linux web, build, jump)"
+   },
+   {
+    "id": "net-10-20-5-0-24",
+    "cidr": "10.20.5.0/24",
+    "site": "site-alex",
+    "kind": "users",
+    "name": "Alexandria IT & Infrastructure",
+    "vlan": 5,
+    "dept": "dept-it"
+   },
+   {
+    "id": "net-10-20-10-0-24",
+    "cidr": "10.20.10.0/24",
+    "site": "site-alex",
+    "kind": "users",
+    "name": "Alexandria Information Security (SOC)",
+    "vlan": 10,
+    "dept": "dept-sec"
+   },
+   {
+    "id": "net-10-20-2-0-24",
+    "cidr": "10.20.2.0/24",
+    "site": "site-alex",
+    "kind": "users",
+    "name": "Alexandria Finance & Accounting",
+    "vlan": 2,
+    "dept": "dept-fin"
+   },
+   {
+    "id": "net-10-20-4-0-24",
+    "cidr": "10.20.4.0/24",
+    "site": "site-alex",
+    "kind": "users",
+    "name": "Alexandria Human Resources",
+    "vlan": 4,
+    "dept": "dept-hr"
+   },
+   {
+    "id": "net-10-20-6-0-24",
+    "cidr": "10.20.6.0/24",
+    "site": "site-alex",
+    "kind": "users",
+    "name": "Alexandria Engineering & Product",
+    "vlan": 6,
+    "dept": "dept-eng"
+   },
+   {
+    "id": "net-10-20-7-0-24",
+    "cidr": "10.20.7.0/24",
+    "site": "site-alex",
+    "kind": "users",
+    "name": "Alexandria Sales",
+    "vlan": 7,
+    "dept": "dept-sal"
+   },
+   {
+    "id": "net-10-20-3-0-24",
+    "cidr": "10.20.3.0/24",
+    "site": "site-alex",
+    "kind": "users",
+    "name": "Alexandria Marketing & Communications",
+    "vlan": 3,
+    "dept": "dept-mkt"
+   },
+   {
+    "id": "net-10-20-8-0-24",
+    "cidr": "10.20.8.0/24",
+    "site": "site-alex",
+    "kind": "users",
+    "name": "Alexandria Operations & Logistics",
+    "vlan": 8,
+    "dept": "dept-ops"
+   },
+   {
+    "id": "net-10-20-9-0-24",
+    "cidr": "10.20.9.0/24",
+    "site": "site-alex",
+    "kind": "users",
+    "name": "Alexandria Legal & Compliance",
+    "vlan": 9,
+    "dept": "dept-leg"
+   },
+   {
+    "id": "net-10-20-11-0-24",
+    "cidr": "10.20.11.0/24",
+    "site": "site-alex",
+    "kind": "users",
+    "name": "Alexandria Procurement",
+    "vlan": 11,
+    "dept": "dept-prc"
+   },
+   {
+    "id": "net-10-20-12-0-24",
+    "cidr": "10.20.12.0/24",
+    "site": "site-alex",
+    "kind": "users",
+    "name": "Alexandria Facilities & Reception",
+    "vlan": 12,
+    "dept": "dept-fac"
+   },
+   {
+    "id": "net-10-20-13-0-24",
+    "cidr": "10.20.13.0/24",
+    "site": "site-alex",
+    "kind": "users",
+    "name": "Alexandria Projects (PMO)",
+    "vlan": 13,
+    "dept": "dept-prj"
+   },
+   {
+    "id": "net-10-20-14-0-24",
+    "cidr": "10.20.14.0/24",
+    "site": "site-alex",
+    "kind": "users",
+    "name": "Alexandria Executive office",
+    "vlan": 14,
+    "dept": "dept-exe"
+   },
+   {
+    "id": "net-10-20-1-0-24",
+    "cidr": "10.20.1.0/24",
+    "site": "site-alex",
+    "kind": "users",
+    "name": "Alexandria shared (reception, kiosks, helpdesk)"
+   },
+   {
+    "id": "net-10-20-15-0-24",
+    "cidr": "10.20.15.0/24",
+    "site": "site-alex",
+    "kind": "users",
+    "name": "Alexandria mobile sales"
+   },
+   {
+    "id": "net-10-20-30-0-24",
+    "cidr": "10.20.30.0/24",
+    "site": "site-alex",
+    "kind": "users",
+    "name": "Alexandria meeting rooms"
+   },
+   {
+    "id": "net-10-42-0-0-16",
+    "cidr": "10.42.0.0/16",
+    "site": "site-cloud-k8s",
+    "kind": "cloud",
+    "name": "Kubernetes pod network (cluster A)"
+   },
+   {
+    "id": "net-10-244-0-0-16",
+    "cidr": "10.244.0.0/16",
+    "site": "site-cloud-k8s",
+    "kind": "cloud",
+    "name": "Kubernetes pod network (cluster B)"
+   },
+   {
+    "id": "net-172-16-50-0-24",
+    "cidr": "172.16.50.0/24",
+    "site": "site-hq-cairo",
+    "kind": "guest",
+    "name": "Guest Wi-Fi (internet only)"
+   },
+   {
+    "id": "net-127-0-0-0-8",
+    "cidr": "127.0.0.0/8",
+    "site": "site-hq-cairo",
+    "kind": "loopback",
+    "name": "Loopback"
+   }
+  ]
+ },
+ "hosts": [
+  {
+   "id": "host-app-03",
+   "name": "APP-03",
+   "type": "server",
+   "role": "Application server",
+   "dept": null,
+   "site": "site-cloud-aws",
+   "ip": "10.40.7.88",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "high",
+   "src": "observed"
+  },
+  {
+   "id": "host-app-04",
+   "name": "APP-04",
+   "type": "server",
+   "role": "Application server",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.179",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "high",
+   "src": "assigned"
+  },
+  {
+   "id": "host-app-07",
+   "name": "APP-07",
+   "type": "server",
+   "role": "Application server",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.5.17",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "high",
+   "src": "observed"
+  },
+  {
+   "id": "host-app-jv-03",
+   "name": "APP-JV-03",
+   "type": "server",
+   "role": "Application server",
+   "dept": null,
+   "site": "site-dmz",
+   "ip": "10.30.3.21",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "high",
+   "src": "observed"
+  },
+  {
+   "id": "host-app-report-02",
+   "name": "APP-REPORT-02",
+   "type": "server",
+   "role": "Application server",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.194",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "high",
+   "src": "assigned"
+  },
+  {
+   "id": "host-app-train-71",
+   "name": "APP-TRAIN-71",
+   "type": "server",
+   "role": "Application server",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.174",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "high",
+   "src": "assigned"
+  },
+  {
+   "id": "host-bkp-0110",
+   "name": "BKP-0110",
+   "type": "server",
+   "role": "Backup server",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.52",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "critical",
+   "src": "assigned"
+  },
+  {
+   "id": "host-cloud-330",
+   "name": "CLOUD-330",
+   "type": "cloud-vm",
+   "role": "Cloud VM",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": null,
+   "leases": [],
+   "os": "Linux",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-cloud-410",
+   "name": "CLOUD-410",
+   "type": "cloud-vm",
+   "role": "Cloud VM",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": null,
+   "leases": [],
+   "os": "Linux",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-dc-01",
+   "name": "DC-01",
+   "type": "domain-controller",
+   "role": "Active Directory domain controller",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.10",
+   "leases": [
+    {
+     "ip": "10.10.1.61",
+     "seenIn": [
+      "scenario-s31",
+      "scenario-s5"
+     ]
+    },
+    {
+     "ip": "10.10.1.31",
+     "seenIn": [
+      "scenario-s16"
+     ]
+    },
+    {
+     "ip": "10.10.2.11",
+     "seenIn": [
+      "scenario-s31"
+     ]
+    },
+    {
+     "ip": "10.10.3.200",
+     "seenIn": [
+      "scenario-s15"
+     ]
+    },
+    {
+     "ip": "10.10.4.13",
+     "seenIn": [
+      "scenario-s16"
+     ]
+    },
+    {
+     "ip": "10.10.6.17",
+     "seenIn": [
+      "scenario-s5"
+     ]
+    },
+    {
+     "ip": "10.10.7.13",
+     "seenIn": [
+      "scenario-s16"
+     ]
+    }
+   ],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "critical",
+   "src": "lab"
+  },
+  {
+   "id": "host-dc-02",
+   "name": "DC-02",
+   "type": "domain-controller",
+   "role": "Active Directory domain controller",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.11",
+   "leases": [
+    {
+     "ip": "10.10.1.61",
+     "seenIn": [
+      "scenario-s5"
+     ]
+    },
+    {
+     "ip": "10.10.6.15",
+     "seenIn": [
+      "scenario-s31"
+     ]
+    },
+    {
+     "ip": "10.250.0.14",
+     "seenIn": [
+      "scenario-s44"
+     ]
+    }
+   ],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "critical",
+   "src": "lab"
+  },
+  {
+   "id": "host-dc-401",
+   "name": "DC-401",
+   "type": "domain-controller",
+   "role": "Active Directory domain controller",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.43",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "critical",
+   "src": "assigned"
+  },
+  {
+   "id": "host-dc-0410",
+   "name": "DC-0410",
+   "type": "domain-controller",
+   "role": "Active Directory domain controller",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.102",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "critical",
+   "src": "assigned"
+  },
+  {
+   "id": "host-dc-512",
+   "name": "DC-512",
+   "type": "domain-controller",
+   "role": "Active Directory domain controller",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.97",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "critical",
+   "src": "assigned"
+  },
+  {
+   "id": "host-dc01",
+   "name": "DC01",
+   "type": "domain-controller",
+   "role": "Active Directory domain controller",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.207",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "critical",
+   "src": "assigned"
+  },
+  {
+   "id": "host-dc02",
+   "name": "DC02",
+   "type": "domain-controller",
+   "role": "Active Directory domain controller",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.12",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "critical",
+   "src": "observed"
+  },
+  {
+   "id": "host-desktop-q1",
+   "name": "DESKTOP-Q1",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.5.20",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-edge-fw-01",
+   "name": "EDGE-FW-01",
+   "type": "network",
+   "role": "Firewall",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.0.1",
+   "leases": [],
+   "os": "Firewall OS",
+   "primaryUser": null,
+   "criticality": "critical",
+   "src": "lab"
+  },
+  {
+   "id": "host-eng-lt-02",
+   "name": "ENG-LT-02",
+   "type": "laptop",
+   "role": "Laptop",
+   "dept": "dept-eng",
+   "site": "site-hq-cairo",
+   "ip": "10.10.6.23",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-esx-0040",
+   "name": "ESX-0040",
+   "type": "hypervisor",
+   "role": "Hypervisor host",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.20.154",
+   "leases": [],
+   "os": "Hypervisor",
+   "primaryUser": null,
+   "criticality": "critical",
+   "src": "assigned"
+  },
+  {
+   "id": "host-esx-7107",
+   "name": "ESX-7107",
+   "type": "hypervisor",
+   "role": "Hypervisor host",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.20.103",
+   "leases": [],
+   "os": "Hypervisor",
+   "primaryUser": null,
+   "criticality": "critical",
+   "src": "assigned"
+  },
+  {
+   "id": "host-fin-lt-014",
+   "name": "FIN-LT-014",
+   "type": "laptop",
+   "role": "Laptop",
+   "dept": "dept-fin",
+   "site": "site-hq-cairo",
+   "ip": "10.10.2.89",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-fin-lt-022",
+   "name": "FIN-LT-022",
+   "type": "laptop",
+   "role": "Laptop",
+   "dept": "dept-fin",
+   "site": "site-hq-cairo",
+   "ip": "10.10.2.184",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-fin-lt-031",
+   "name": "FIN-LT-031",
+   "type": "laptop",
+   "role": "Laptop",
+   "dept": "dept-fin",
+   "site": "site-hq-cairo",
+   "ip": "10.10.2.148",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-fin-lt-052",
+   "name": "FIN-LT-052",
+   "type": "laptop",
+   "role": "Laptop",
+   "dept": "dept-fin",
+   "site": "site-hq-cairo",
+   "ip": "10.10.2.147",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-fin-ws-09",
+   "name": "FIN-WS-09",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-fin",
+   "site": "site-cloud-aws",
+   "ip": "10.40.3.88",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "observed"
+  },
+  {
+   "id": "host-fin-ws-17",
+   "name": "FIN-WS-17",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-fin",
+   "site": "site-cloud-aws",
+   "ip": "10.40.3.17",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "observed"
+  },
+  {
+   "id": "host-fin-ws-22",
+   "name": "FIN-WS-22",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-fin",
+   "site": "site-hq-cairo",
+   "ip": "10.10.2.134",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-fs-01",
+   "name": "FS-01",
+   "type": "server",
+   "role": "File server",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.3.20",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "high",
+   "src": "observed"
+  },
+  {
+   "id": "host-fs-02",
+   "name": "FS-02",
+   "type": "server",
+   "role": "File server",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.2.20",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "high",
+   "src": "observed"
+  },
+  {
+   "id": "host-fs-0301",
+   "name": "FS-0301",
+   "type": "server",
+   "role": "File server",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.175",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "high",
+   "src": "assigned"
+  },
+  {
+   "id": "host-fs-0310",
+   "name": "FS-0310",
+   "type": "server",
+   "role": "File server",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.101",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "high",
+   "src": "assigned"
+  },
+  {
+   "id": "host-fs-0350",
+   "name": "FS-0350",
+   "type": "server",
+   "role": "File server",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.161",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "high",
+   "src": "assigned"
+  },
+  {
+   "id": "host-fs-fin-01",
+   "name": "FS-FIN-01",
+   "type": "server",
+   "role": "File server",
+   "dept": "dept-fin",
+   "site": "site-cloud-aws",
+   "ip": "10.40.6.20",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "high",
+   "src": "observed"
+  },
+  {
+   "id": "host-fw-0445",
+   "name": "FW-0445",
+   "type": "network",
+   "role": "Firewall",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.0.114",
+   "leases": [],
+   "os": "Firewall OS",
+   "primaryUser": null,
+   "criticality": "critical",
+   "src": "assigned"
+  },
+  {
+   "id": "host-fw-5402",
+   "name": "FW-5402",
+   "type": "network",
+   "role": "Firewall",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.0.86",
+   "leases": [],
+   "os": "Firewall OS",
+   "primaryUser": null,
+   "criticality": "critical",
+   "src": "assigned"
+  },
+  {
+   "id": "host-fw-5407",
+   "name": "FW-5407",
+   "type": "network",
+   "role": "Firewall",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.0.29",
+   "leases": [],
+   "os": "Firewall OS",
+   "primaryUser": null,
+   "criticality": "critical",
+   "src": "assigned"
+  },
+  {
+   "id": "host-fw-adm-3",
+   "name": "FW-ADM-3",
+   "type": "network",
+   "role": "Firewall",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.0.219",
+   "leases": [],
+   "os": "Firewall OS",
+   "primaryUser": null,
+   "criticality": "critical",
+   "src": "assigned"
+  },
+  {
+   "id": "host-fw-br-01",
+   "name": "FW-BR-01",
+   "type": "network",
+   "role": "Firewall",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.0.111",
+   "leases": [],
+   "os": "Firewall OS",
+   "primaryUser": null,
+   "criticality": "critical",
+   "src": "assigned"
+  },
+  {
+   "id": "host-fw-br-03",
+   "name": "FW-BR-03",
+   "type": "network",
+   "role": "Firewall",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.0.149",
+   "leases": [],
+   "os": "Firewall OS",
+   "primaryUser": null,
+   "criticality": "critical",
+   "src": "assigned"
+  },
+  {
+   "id": "host-fw-br-04",
+   "name": "FW-BR-04",
+   "type": "network",
+   "role": "Firewall",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.0.168",
+   "leases": [],
+   "os": "Firewall OS",
+   "primaryUser": null,
+   "criticality": "critical",
+   "src": "assigned"
+  },
+  {
+   "id": "host-fw-br-05",
+   "name": "FW-BR-05",
+   "type": "network",
+   "role": "Firewall",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.0.187",
+   "leases": [],
+   "os": "Firewall OS",
+   "primaryUser": null,
+   "criticality": "critical",
+   "src": "assigned"
+  },
+  {
+   "id": "host-fw-dns-02",
+   "name": "FW-DNS-02",
+   "type": "network",
+   "role": "Firewall",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.0.141",
+   "leases": [],
+   "os": "Firewall OS",
+   "primaryUser": null,
+   "criticality": "critical",
+   "src": "assigned"
+  },
+  {
+   "id": "host-fw-edge",
+   "name": "FW-EDGE",
+   "type": "network",
+   "role": "Firewall",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.0.128",
+   "leases": [],
+   "os": "Firewall OS",
+   "primaryUser": null,
+   "criticality": "critical",
+   "src": "assigned"
+  },
+  {
+   "id": "host-fw-hq-01",
+   "name": "FW-HQ-01",
+   "type": "network",
+   "role": "Firewall",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.0.54",
+   "leases": [],
+   "os": "Firewall OS",
+   "primaryUser": null,
+   "criticality": "critical",
+   "src": "assigned"
+  },
+  {
+   "id": "host-hr-comms-88",
+   "name": "HR-COMMS-88",
+   "type": "other",
+   "role": "Device",
+   "dept": "dept-hr",
+   "site": "site-hq-cairo",
+   "ip": "10.10.4.114",
+   "leases": [],
+   "os": "unknown",
+   "primaryUser": null,
+   "criticality": "low",
+   "src": "assigned"
+  },
+  {
+   "id": "host-hr-req-9104",
+   "name": "HR-REQ-9104",
+   "type": "other",
+   "role": "Device",
+   "dept": "dept-hr",
+   "site": "site-hq-cairo",
+   "ip": "10.10.4.211",
+   "leases": [],
+   "os": "unknown",
+   "primaryUser": null,
+   "criticality": "low",
+   "src": "assigned"
+  },
+  {
+   "id": "host-hr-ws-03",
+   "name": "HR-WS-03",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-hr",
+   "site": "site-hq-cairo",
+   "ip": "10.10.4.30",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-it-lt-004",
+   "name": "IT-LT-004",
+   "type": "laptop",
+   "role": "Laptop",
+   "dept": "dept-it",
+   "site": "site-hq-cairo",
+   "ip": "10.10.5.138",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-jump-01",
+   "name": "JUMP-01",
+   "type": "server",
+   "role": "Jump / remote desktop host",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.208",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "critical",
+   "src": "assigned"
+  },
+  {
+   "id": "host-jump-02",
+   "name": "JUMP-02",
+   "type": "server",
+   "role": "Jump / remote desktop host",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.26",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "critical",
+   "src": "assigned"
+  },
+  {
+   "id": "host-k8s-0108",
+   "name": "K8S-0108",
+   "type": "other",
+   "role": "Device",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.5.29",
+   "leases": [],
+   "os": "unknown",
+   "primaryUser": null,
+   "criticality": "low",
+   "src": "assigned"
+  },
+  {
+   "id": "host-k8s-node-02",
+   "name": "K8S-NODE-02",
+   "type": "container-node",
+   "role": "Kubernetes worker node",
+   "dept": null,
+   "site": "site-alex",
+   "ip": "10.20.1.10",
+   "leases": [],
+   "os": "Linux (container-optimised)",
+   "primaryUser": null,
+   "criticality": "high",
+   "src": "lab"
+  },
+  {
+   "id": "host-lab-pc-3",
+   "name": "LAB-PC-3",
+   "type": "workstation",
+   "role": "Training lab machine",
+   "dept": null,
+   "site": "site-vpn",
+   "ip": "10.99.1.3",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "low",
+   "src": "observed"
+  },
+  {
+   "id": "host-lab-pc-07",
+   "name": "LAB-PC-07",
+   "type": "workstation",
+   "role": "Training lab machine",
+   "dept": null,
+   "site": "site-lab",
+   "ip": "10.90.1.72",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "low",
+   "src": "assigned"
+  },
+  {
+   "id": "host-lab-pc-11",
+   "name": "LAB-PC-11",
+   "type": "workstation",
+   "role": "Training lab machine",
+   "dept": null,
+   "site": "site-lab",
+   "ip": "10.90.1.63",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "low",
+   "src": "assigned"
+  },
+  {
+   "id": "host-lab-srv-01",
+   "name": "LAB-SRV-01",
+   "type": "workstation",
+   "role": "Training lab machine",
+   "dept": null,
+   "site": "site-lab",
+   "ip": "10.90.1.88",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "low",
+   "src": "assigned"
+  },
+  {
+   "id": "host-lab-srv-02",
+   "name": "LAB-SRV-02",
+   "type": "workstation",
+   "role": "Training lab machine",
+   "dept": null,
+   "site": "site-lab",
+   "ip": "10.90.1.145",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "low",
+   "src": "assigned"
+  },
+  {
+   "id": "host-lab-win-03",
+   "name": "LAB-WIN-03",
+   "type": "workstation",
+   "role": "Training lab machine",
+   "dept": null,
+   "site": "site-lab",
+   "ip": "10.90.1.13",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-pt-runner",
+   "criticality": "low",
+   "src": "observed"
+  },
+  {
+   "id": "host-lab-win-07",
+   "name": "LAB-WIN-07",
+   "type": "workstation",
+   "role": "Training lab machine",
+   "dept": null,
+   "site": "site-lab",
+   "ip": "10.90.1.17",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "low",
+   "src": "observed"
+  },
+  {
+   "id": "host-lab-win-09",
+   "name": "LAB-WIN-09",
+   "type": "workstation",
+   "role": "Training lab machine",
+   "dept": null,
+   "site": "site-lab",
+   "ip": "10.90.1.177",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "low",
+   "src": "assigned"
+  },
+  {
+   "id": "host-lnx-0101",
+   "name": "LNX-0101",
+   "type": "server",
+   "role": "Linux server",
+   "dept": null,
+   "site": "site-alex",
+   "ip": "10.20.0.124",
+   "leases": [],
+   "os": "Ubuntu Server 22.04 LTS",
+   "primaryUser": null,
+   "criticality": "high",
+   "src": "assigned"
+  },
+  {
+   "id": "host-lnx-0233",
+   "name": "LNX-0233",
+   "type": "server",
+   "role": "Linux server",
+   "dept": null,
+   "site": "site-alex",
+   "ip": "10.20.0.152",
+   "leases": [],
+   "os": "Ubuntu Server 22.04 LTS",
+   "primaryUser": null,
+   "criticality": "high",
+   "src": "assigned"
+  },
+  {
+   "id": "host-lnx-0505",
+   "name": "LNX-0505",
+   "type": "server",
+   "role": "Linux server",
+   "dept": null,
+   "site": "site-alex",
+   "ip": "10.20.0.172",
+   "leases": [],
+   "os": "Ubuntu Server 22.04 LTS",
+   "primaryUser": null,
+   "criticality": "high",
+   "src": "assigned"
+  },
+  {
+   "id": "host-lnx-auth-04",
+   "name": "LNX-AUTH-04",
+   "type": "server",
+   "role": "Linux server",
+   "dept": null,
+   "site": "site-alex",
+   "ip": "10.20.0.65",
+   "leases": [],
+   "os": "Ubuntu Server 22.04 LTS",
+   "primaryUser": null,
+   "criticality": "high",
+   "src": "assigned"
+  },
+  {
+   "id": "host-lnx-bld-01",
+   "name": "LNX-BLD-01",
+   "type": "server",
+   "role": "Linux build server",
+   "dept": null,
+   "site": "site-alex",
+   "ip": "10.20.0.30",
+   "leases": [],
+   "os": "Ubuntu Server 22.04 LTS",
+   "primaryUser": null,
+   "criticality": "high",
+   "src": "lab"
+  },
+  {
+   "id": "host-lnx-bld-02",
+   "name": "LNX-BLD-02",
+   "type": "server",
+   "role": "Linux build server",
+   "dept": null,
+   "site": "site-alex",
+   "ip": "10.20.0.31",
+   "leases": [],
+   "os": "Ubuntu Server 22.04 LTS",
+   "primaryUser": null,
+   "criticality": "high",
+   "src": "lab"
+  },
+  {
+   "id": "host-lnx-build-01",
+   "name": "LNX-BUILD-01",
+   "type": "server",
+   "role": "Linux build server",
+   "dept": null,
+   "site": "site-alex",
+   "ip": "10.20.0.184",
+   "leases": [],
+   "os": "Ubuntu Server 22.04 LTS",
+   "primaryUser": null,
+   "criticality": "high",
+   "src": "assigned"
+  },
+  {
+   "id": "host-lnx-jump-01",
+   "name": "LNX-JUMP-01",
+   "type": "server",
+   "role": "Linux jump host",
+   "dept": null,
+   "site": "site-alex",
+   "ip": "10.20.0.5",
+   "leases": [],
+   "os": "Ubuntu Server 22.04 LTS",
+   "primaryUser": null,
+   "criticality": "critical",
+   "src": "lab"
+  },
+  {
+   "id": "host-lnx-web-01",
+   "name": "LNX-WEB-01",
+   "type": "server",
+   "role": "Linux web server",
+   "dept": null,
+   "site": "site-alex",
+   "ip": "10.20.0.11",
+   "leases": [],
+   "os": "Ubuntu Server 22.04 LTS",
+   "primaryUser": null,
+   "criticality": "high",
+   "src": "lab"
+  },
+  {
+   "id": "host-lnx-web-02",
+   "name": "LNX-WEB-02",
+   "type": "server",
+   "role": "Linux web server",
+   "dept": null,
+   "site": "site-alex",
+   "ip": "10.20.0.12",
+   "leases": [],
+   "os": "Ubuntu Server 22.04 LTS",
+   "primaryUser": null,
+   "criticality": "high",
+   "src": "lab"
+  },
+  {
+   "id": "host-lt-acc-06",
+   "name": "LT-ACC-06",
+   "type": "laptop",
+   "role": "Laptop",
+   "dept": "dept-fin",
+   "site": "site-alex",
+   "ip": "10.20.4.66",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-w-adel",
+   "criticality": "medium",
+   "src": "observed"
+  },
+  {
+   "id": "host-lt-ap-04",
+   "name": "LT-AP-04",
+   "type": "laptop",
+   "role": "Laptop",
+   "dept": "dept-fin",
+   "site": "site-hq-cairo",
+   "ip": "10.10.2.92",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-lt-dev-31",
+   "name": "LT-DEV-31",
+   "type": "laptop",
+   "role": "Laptop",
+   "dept": "dept-eng",
+   "site": "site-hq-cairo",
+   "ip": "10.10.6.214",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-o-lotfy",
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-lt-eng-11",
+   "name": "LT-ENG-11",
+   "type": "laptop",
+   "role": "Laptop",
+   "dept": "dept-eng",
+   "site": "site-alex",
+   "ip": "10.20.9.51",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-s-mahmoud",
+   "criticality": "medium",
+   "src": "observed"
+  },
+  {
+   "id": "host-lt-eng-30",
+   "name": "LT-ENG-30",
+   "type": "laptop",
+   "role": "Laptop",
+   "dept": "dept-eng",
+   "site": "site-alex",
+   "ip": "10.20.9.88",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-k-badr",
+   "criticality": "medium",
+   "src": "observed"
+  },
+  {
+   "id": "host-lt-exa-03",
+   "name": "LT-EXA-03",
+   "type": "laptop",
+   "role": "Laptop",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.5.114",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-f-kamel",
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-lt-fin-08",
+   "name": "LT-FIN-08",
+   "type": "laptop",
+   "role": "Laptop",
+   "dept": "dept-fin",
+   "site": "site-alex",
+   "ip": "10.20.4.70",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-r-salah",
+   "criticality": "medium",
+   "src": "observed"
+  },
+  {
+   "id": "host-lt-fin-15",
+   "name": "LT-FIN-15",
+   "type": "laptop",
+   "role": "Laptop",
+   "dept": "dept-fin",
+   "site": "site-hq-cairo",
+   "ip": "10.10.2.190",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-lt-hr-07",
+   "name": "LT-HR-07",
+   "type": "laptop",
+   "role": "Laptop",
+   "dept": "dept-hr",
+   "site": "site-hq-cairo",
+   "ip": "10.10.4.176",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-lt-it-03",
+   "name": "LT-IT-03",
+   "type": "laptop",
+   "role": "Laptop",
+   "dept": "dept-it",
+   "site": "site-alex",
+   "ip": "10.20.3.43",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-it-tech1",
+   "criticality": "medium",
+   "src": "observed"
+  },
+  {
+   "id": "host-lt-sal-05",
+   "name": "LT-SAL-05",
+   "type": "laptop",
+   "role": "Laptop",
+   "dept": "dept-sal",
+   "site": "site-hq-cairo",
+   "ip": "10.10.7.152",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-lt-sal-09",
+   "name": "LT-SAL-09",
+   "type": "laptop",
+   "role": "Laptop",
+   "dept": "dept-sal",
+   "site": "site-hq-cairo",
+   "ip": "10.10.7.124",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-lt-sal-21",
+   "name": "LT-SAL-21",
+   "type": "laptop",
+   "role": "Laptop",
+   "dept": "dept-sal",
+   "site": "site-alex",
+   "ip": "10.20.15.7",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-v-sami",
+   "criticality": "medium",
+   "src": "observed"
+  },
+  {
+   "id": "host-mail-01",
+   "name": "MAIL-01",
+   "type": "server",
+   "role": "Mail server / gateway",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.25",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "critical",
+   "src": "observed"
+  },
+  {
+   "id": "host-mail-210",
+   "name": "MAIL-210",
+   "type": "server",
+   "role": "Mail server / gateway",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.76",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "critical",
+   "src": "assigned"
+  },
+  {
+   "id": "host-mail-305",
+   "name": "MAIL-305",
+   "type": "server",
+   "role": "Mail server / gateway",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.105",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "critical",
+   "src": "assigned"
+  },
+  {
+   "id": "host-mail-412",
+   "name": "MAIL-412",
+   "type": "server",
+   "role": "Mail server / gateway",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.45",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "critical",
+   "src": "assigned"
+  },
+  {
+   "id": "host-mail-7712",
+   "name": "MAIL-7712",
+   "type": "server",
+   "role": "Mail server / gateway",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.196",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "critical",
+   "src": "assigned"
+  },
+  {
+   "id": "host-mail-dmarc-01",
+   "name": "MAIL-DMARC-01",
+   "type": "server",
+   "role": "Mail server / gateway",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.126",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "critical",
+   "src": "assigned"
+  },
+  {
+   "id": "host-mail-gw",
+   "name": "MAIL-GW",
+   "type": "server",
+   "role": "Mail server / gateway",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.68",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "critical",
+   "src": "assigned"
+  },
+  {
+   "id": "host-mbp-data-03",
+   "name": "MBP-DATA-03",
+   "type": "laptop",
+   "role": "Laptop",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.5.197",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-k-amr",
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-mbp-des-07",
+   "name": "MBP-DES-07",
+   "type": "laptop",
+   "role": "Laptop",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.5.191",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-n-saber",
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-mbp-dev-14",
+   "name": "MBP-DEV-14",
+   "type": "laptop",
+   "role": "Laptop",
+   "dept": "dept-eng",
+   "site": "site-hq-cairo",
+   "ip": "10.10.6.90",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-o-fares",
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-ops-lt-019",
+   "name": "OPS-LT-019",
+   "type": "laptop",
+   "role": "Laptop",
+   "dept": "dept-ops",
+   "site": "site-alex",
+   "ip": "10.20.4.90",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "observed"
+  },
+  {
+   "id": "host-ops-lt-022",
+   "name": "OPS-LT-022",
+   "type": "laptop",
+   "role": "Laptop",
+   "dept": "dept-ops",
+   "site": "site-hq-cairo",
+   "ip": "10.10.8.59",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-ops-srv-10",
+   "name": "OPS-SRV-10",
+   "type": "server",
+   "role": "Server",
+   "dept": "dept-ops",
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.83",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-ops-srv-12",
+   "name": "OPS-SRV-12",
+   "type": "server",
+   "role": "Server",
+   "dept": "dept-ops",
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.122",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-ops-ws-12",
+   "name": "OPS-WS-12",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-ops",
+   "site": "site-cloud-aws",
+   "ip": "10.40.8.12",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "observed"
+  },
+  {
+   "id": "host-paw-02",
+   "name": "PAW-02",
+   "type": "workstation",
+   "role": "Privileged access workstation",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.20.100",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "critical",
+   "src": "assigned"
+  },
+  {
+   "id": "host-paw-03",
+   "name": "PAW-03",
+   "type": "workstation",
+   "role": "Privileged access workstation",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.20.119",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "critical",
+   "src": "assigned"
+  },
+  {
+   "id": "host-paw-04",
+   "name": "PAW-04",
+   "type": "workstation",
+   "role": "Privileged access workstation",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.20.214",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "critical",
+   "src": "assigned"
+  },
+  {
+   "id": "host-prn-3f-02",
+   "name": "PRN-3F-02",
+   "type": "printer",
+   "role": "Printer",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.5.100",
+   "leases": [],
+   "os": "Printer firmware",
+   "primaryUser": null,
+   "criticality": "low",
+   "src": "assigned"
+  },
+  {
+   "id": "host-prn-0102",
+   "name": "PRN-0102",
+   "type": "printer",
+   "role": "Printer",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.5.211",
+   "leases": [],
+   "os": "Printer firmware",
+   "primaryUser": null,
+   "criticality": "low",
+   "src": "assigned"
+  },
+  {
+   "id": "host-prn-hr-02",
+   "name": "PRN-HR-02",
+   "type": "printer",
+   "role": "Printer",
+   "dept": "dept-hr",
+   "site": "site-hq-cairo",
+   "ip": "10.10.4.45",
+   "leases": [],
+   "os": "Printer firmware",
+   "primaryUser": null,
+   "criticality": "low",
+   "src": "assigned"
+  },
+  {
+   "id": "host-sql-01",
+   "name": "SQL-01",
+   "type": "server",
+   "role": "Database server",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.213",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "critical",
+   "src": "assigned"
+  },
+  {
+   "id": "host-sql-03",
+   "name": "SQL-03",
+   "type": "server",
+   "role": "Database server",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.46",
+   "leases": [
+    {
+     "ip": "10.10.6.13",
+     "seenIn": [
+      "case-qn03"
+     ]
+    }
+   ],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "critical",
+   "src": "observed+reassigned"
+  },
+  {
+   "id": "host-srv-aadc-01",
+   "name": "SRV-AADC-01",
+   "type": "server",
+   "role": "Server",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.82",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-srv-app-01",
+   "name": "SRV-APP-01",
+   "type": "server",
+   "role": "Application server",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.31",
+   "leases": [
+    {
+     "ip": "10.10.1.61",
+     "seenIn": [
+      "scenario-s24",
+      "scenario-s5"
+     ]
+    },
+    {
+     "ip": "10.10.5.12",
+     "seenIn": [
+      "scenario-s5"
+     ]
+    },
+    {
+     "ip": "10.10.9.12",
+     "seenIn": [
+      "scenario-s24"
+     ]
+    }
+   ],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "high",
+   "src": "lab"
+  },
+  {
+   "id": "host-srv-app-02",
+   "name": "SRV-APP-02",
+   "type": "server",
+   "role": "Application server",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.5.22",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "high",
+   "src": "observed"
+  },
+  {
+   "id": "host-srv-app-03",
+   "name": "SRV-APP-03",
+   "type": "server",
+   "role": "Application server",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.170",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "high",
+   "src": "assigned"
+  },
+  {
+   "id": "host-srv-app-04",
+   "name": "SRV-APP-04",
+   "type": "server",
+   "role": "Application server",
+   "dept": null,
+   "site": "site-dmz",
+   "ip": "10.30.2.14",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "high",
+   "src": "observed"
+  },
+  {
+   "id": "host-srv-app-07",
+   "name": "SRV-APP-07",
+   "type": "server",
+   "role": "Application server",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.4.27",
+   "leases": [
+    {
+     "ip": "10.10.5.27",
+     "seenIn": [
+      "case-e07"
+     ]
+    }
+   ],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "high",
+   "src": "observed"
+  },
+  {
+   "id": "host-srv-app-11",
+   "name": "SRV-APP-11",
+   "type": "server",
+   "role": "Application server",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.4.31",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "high",
+   "src": "observed"
+  },
+  {
+   "id": "host-srv-app-14",
+   "name": "SRV-APP-14",
+   "type": "server",
+   "role": "Application server",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.42",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "high",
+   "src": "assigned"
+  },
+  {
+   "id": "host-srv-app-15",
+   "name": "SRV-APP-15",
+   "type": "server",
+   "role": "Application server",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.4.35",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "high",
+   "src": "observed"
+  },
+  {
+   "id": "host-srv-audit-01",
+   "name": "SRV-AUDIT-01",
+   "type": "server",
+   "role": "Server",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.184",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-srv-auto-01",
+   "name": "SRV-AUTO-01",
+   "type": "server",
+   "role": "Server",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.90",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-srv-bi-04",
+   "name": "SRV-BI-04",
+   "type": "server",
+   "role": "Reporting server",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.212",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-srv-bkp-01",
+   "name": "SRV-BKP-01",
+   "type": "server",
+   "role": "Backup server",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.61",
+   "leases": [
+    {
+     "ip": "10.10.8.20",
+     "seenIn": [
+      "case-x03"
+     ]
+    },
+    {
+     "ip": "10.10.9.12",
+     "seenIn": [
+      "scenario-s24"
+     ]
+    }
+   ],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "critical",
+   "src": "lab"
+  },
+  {
+   "id": "host-srv-dast-01",
+   "name": "SRV-DAST-01",
+   "type": "server",
+   "role": "Server",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.211",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-srv-db-02",
+   "name": "SRV-DB-02",
+   "type": "server",
+   "role": "Database server",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.4.22",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "critical",
+   "src": "observed"
+  },
+  {
+   "id": "host-srv-dc-03",
+   "name": "SRV-DC-03",
+   "type": "server",
+   "role": "Server",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.150",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-srv-dc-bkp-01",
+   "name": "SRV-DC-BKP-01",
+   "type": "server",
+   "role": "Server",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.20",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-srv-erp-01",
+   "name": "SRV-ERP-01",
+   "type": "server",
+   "role": "Application server",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.5.21",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "high",
+   "src": "observed"
+  },
+  {
+   "id": "host-srv-file-01",
+   "name": "SRV-FILE-01",
+   "type": "server",
+   "role": "File server",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.21",
+   "leases": [
+    {
+     "ip": "10.10.2.11",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s16",
+      "scenario-s23",
+      "scenario-s24",
+      "scenario-s4",
+      "scenario-s5",
+      "scenario-s9"
+     ]
+    },
+    {
+     "ip": "10.10.2.14",
+     "seenIn": [
+      "case-n04",
+      "scenario-s15",
+      "scenario-s16",
+      "scenario-s23",
+      "scenario-s24",
+      "scenario-s5",
+      "scenario-s9"
+     ]
+    },
+    {
+     "ip": "10.10.4.11",
+     "seenIn": [
+      "case-ms06",
+      "scenario-s15",
+      "scenario-s16",
+      "scenario-s23",
+      "scenario-s24",
+      "scenario-s4",
+      "scenario-s9"
+     ]
+    },
+    {
+     "ip": "10.10.4.14",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s16",
+      "scenario-s23",
+      "scenario-s24",
+      "scenario-s4",
+      "scenario-s5",
+      "scenario-s9"
+     ]
+    },
+    {
+     "ip": "10.10.6.15",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s16",
+      "scenario-s23",
+      "scenario-s24",
+      "scenario-s4",
+      "scenario-s5",
+      "scenario-s9"
+     ]
+    },
+    {
+     "ip": "10.10.4.13",
+     "seenIn": [
+      "scenario-s16",
+      "scenario-s23",
+      "scenario-s24",
+      "scenario-s4",
+      "scenario-s5",
+      "scenario-s9"
+     ]
+    },
+    {
+     "ip": "10.10.5.11",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s23",
+      "scenario-s24",
+      "scenario-s4",
+      "scenario-s5",
+      "scenario-s9"
+     ]
+    },
+    {
+     "ip": "10.10.5.12",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s16",
+      "scenario-s23",
+      "scenario-s24",
+      "scenario-s5",
+      "scenario-s9"
+     ]
+    },
+    {
+     "ip": "10.10.5.13",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s23",
+      "scenario-s24",
+      "scenario-s4",
+      "scenario-s5",
+      "scenario-s9"
+     ]
+    },
+    {
+     "ip": "10.10.6.11",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s16",
+      "scenario-s23",
+      "scenario-s24",
+      "scenario-s5",
+      "scenario-s9"
+     ]
+    },
+    {
+     "ip": "10.10.6.18",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s16",
+      "scenario-s23",
+      "scenario-s4",
+      "scenario-s5",
+      "scenario-s9"
+     ]
+    },
+    {
+     "ip": "10.10.6.20",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s16",
+      "scenario-s23",
+      "scenario-s24",
+      "scenario-s4",
+      "scenario-s9"
+     ]
+    },
+    {
+     "ip": "10.10.6.21",
+     "seenIn": [
+      "scenario-s16",
+      "scenario-s23",
+      "scenario-s24",
+      "scenario-s4",
+      "scenario-s5",
+      "scenario-s9"
+     ]
+    },
+    {
+     "ip": "10.10.7.12",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s16",
+      "scenario-s24",
+      "scenario-s4",
+      "scenario-s5",
+      "scenario-s9"
+     ]
+    },
+    {
+     "ip": "10.10.7.13",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s16",
+      "scenario-s23",
+      "scenario-s4",
+      "scenario-s5",
+      "scenario-s9"
+     ]
+    },
+    {
+     "ip": "10.10.7.14",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s23",
+      "scenario-s24",
+      "scenario-s4",
+      "scenario-s5",
+      "scenario-s9"
+     ]
+    },
+    {
+     "ip": "10.10.8.12",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s16",
+      "scenario-s24",
+      "scenario-s4",
+      "scenario-s5",
+      "scenario-s9"
+     ]
+    },
+    {
+     "ip": "10.10.8.13",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s16",
+      "scenario-s23",
+      "scenario-s24",
+      "scenario-s4",
+      "scenario-s9"
+     ]
+    },
+    {
+     "ip": "10.10.8.14",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s16",
+      "scenario-s23",
+      "scenario-s24",
+      "scenario-s5",
+      "scenario-s9"
+     ]
+    },
+    {
+     "ip": "10.10.9.11",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s16",
+      "scenario-s23",
+      "scenario-s24",
+      "scenario-s4",
+      "scenario-s9"
+     ]
+    },
+    {
+     "ip": "10.10.9.12",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s16",
+      "scenario-s24",
+      "scenario-s4",
+      "scenario-s5",
+      "scenario-s9"
+     ]
+    },
+    {
+     "ip": "10.10.2.15",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s16",
+      "scenario-s23",
+      "scenario-s24",
+      "scenario-s4"
+     ]
+    },
+    {
+     "ip": "10.10.3.13",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s16",
+      "scenario-s23",
+      "scenario-s5",
+      "scenario-s9"
+     ]
+    },
+    {
+     "ip": "10.10.3.14",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s16",
+      "scenario-s24",
+      "scenario-s5",
+      "scenario-s9"
+     ]
+    },
+    {
+     "ip": "10.10.6.12",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s16",
+      "scenario-s4",
+      "scenario-s5",
+      "scenario-s9"
+     ]
+    },
+    {
+     "ip": "10.10.6.17",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s23",
+      "scenario-s24",
+      "scenario-s4",
+      "scenario-s9"
+     ]
+    },
+    {
+     "ip": "10.10.6.22",
+     "seenIn": [
+      "scenario-s16",
+      "scenario-s23",
+      "scenario-s24",
+      "scenario-s4",
+      "scenario-s5"
+     ]
+    },
+    {
+     "ip": "10.10.7.11",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s16",
+      "scenario-s23",
+      "scenario-s24",
+      "scenario-s5"
+     ]
+    },
+    {
+     "ip": "10.10.7.15",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s16",
+      "scenario-s23",
+      "scenario-s4",
+      "scenario-s5"
+     ]
+    },
+    {
+     "ip": "10.10.2.13",
+     "seenIn": [
+      "scenario-s16",
+      "scenario-s23",
+      "scenario-s24",
+      "scenario-s4"
+     ]
+    },
+    {
+     "ip": "10.10.3.11",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s16",
+      "scenario-s24",
+      "scenario-s5"
+     ]
+    },
+    {
+     "ip": "10.10.4.12",
+     "seenIn": [
+      "scenario-s23",
+      "scenario-s4",
+      "scenario-s5",
+      "scenario-s9"
+     ]
+    },
+    {
+     "ip": "10.10.6.14",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s16",
+      "scenario-s23",
+      "scenario-s5"
+     ]
+    },
+    {
+     "ip": "10.10.6.16",
+     "seenIn": [
+      "scenario-s23",
+      "scenario-s24",
+      "scenario-s5",
+      "scenario-s9"
+     ]
+    },
+    {
+     "ip": "10.10.6.19",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s23",
+      "scenario-s24",
+      "scenario-s4"
+     ]
+    },
+    {
+     "ip": "10.10.2.12",
+     "seenIn": [
+      "scenario-s16",
+      "scenario-s24",
+      "scenario-s4"
+     ]
+    },
+    {
+     "ip": "10.10.3.12",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s16",
+      "scenario-s4"
+     ]
+    },
+    {
+     "ip": "10.10.3.15",
+     "seenIn": [
+      "scenario-s23",
+      "scenario-s24",
+      "scenario-s9"
+     ]
+    },
+    {
+     "ip": "10.10.6.13",
+     "seenIn": [
+      "scenario-s4",
+      "scenario-s5",
+      "scenario-s9"
+     ]
+    },
+    {
+     "ip": "10.10.8.11",
+     "seenIn": [
+      "scenario-s24",
+      "scenario-s4",
+      "scenario-s5"
+     ]
+    },
+    {
+     "ip": "10.10.8.15",
+     "seenIn": [
+      "scenario-s4",
+      "scenario-s5",
+      "scenario-s9"
+     ]
+    },
+    {
+     "ip": "10.10.1.61",
+     "seenIn": [
+      "scenario-s24",
+      "scenario-s5"
+     ]
+    }
+   ],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "high",
+   "src": "lab"
+  },
+  {
+   "id": "host-srv-file-02",
+   "name": "SRV-FILE-02",
+   "type": "server",
+   "role": "File server",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.99",
+   "leases": [
+    {
+     "ip": "10.10.2.15",
+     "seenIn": [
+      "case-e03"
+     ]
+    }
+   ],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "high",
+   "src": "observed+reassigned"
+  },
+  {
+   "id": "host-srv-file-03",
+   "name": "SRV-FILE-03",
+   "type": "server",
+   "role": "File server",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.154",
+   "leases": [
+    {
+     "ip": "10.10.2.16",
+     "seenIn": [
+      "case-x01",
+      "case-x06"
+     ]
+    }
+   ],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "high",
+   "src": "observed+reassigned"
+  },
+  {
+   "id": "host-srv-file-04",
+   "name": "SRV-FILE-04",
+   "type": "server",
+   "role": "File server",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.57",
+   "leases": [
+    {
+     "ip": "10.10.4.14",
+     "seenIn": [
+      "case-fr07"
+     ]
+    }
+   ],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "high",
+   "src": "observed+reassigned"
+  },
+  {
+   "id": "host-srv-fs-02",
+   "name": "SRV-FS-02",
+   "type": "server",
+   "role": "File server",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.95",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "high",
+   "src": "assigned"
+  },
+  {
+   "id": "host-srv-ftp-01",
+   "name": "SRV-FTP-01",
+   "type": "server",
+   "role": "Server",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.135",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-srv-hr-01",
+   "name": "SRV-HR-01",
+   "type": "server",
+   "role": "HR application server",
+   "dept": "dept-hr",
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.128",
+   "leases": [
+    {
+     "ip": "10.10.6.12",
+     "seenIn": [
+      "case-l04"
+     ]
+    }
+   ],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "high",
+   "src": "observed+reassigned"
+  },
+  {
+   "id": "host-srv-inv-02",
+   "name": "SRV-INV-02",
+   "type": "server",
+   "role": "Server",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.121",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-srv-legal-01",
+   "name": "SRV-LEGAL-01",
+   "type": "server",
+   "role": "Server",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.151",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-srv-mail-01",
+   "name": "SRV-MAIL-01",
+   "type": "server",
+   "role": "Server",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.130",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-srv-mgmt-04",
+   "name": "SRV-MGMT-04",
+   "type": "server",
+   "role": "Server",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.123",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-srv-mig-01",
+   "name": "SRV-MIG-01",
+   "type": "server",
+   "role": "Server",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.44",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-srv-mon-01",
+   "name": "SRV-MON-01",
+   "type": "server",
+   "role": "Server",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.59",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-srv-pay-01",
+   "name": "SRV-PAY-01",
+   "type": "server",
+   "role": "Application server",
+   "dept": "dept-fin",
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.114",
+   "leases": [
+    {
+     "ip": "10.10.4.12",
+     "seenIn": [
+      "case-i08"
+     ]
+    }
+   ],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "high",
+   "src": "observed+reassigned"
+  },
+  {
+   "id": "host-srv-prt-01",
+   "name": "SRV-PRT-01",
+   "type": "server",
+   "role": "Print server",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.6.30",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "low",
+   "src": "observed"
+  },
+  {
+   "id": "host-srv-rds-01",
+   "name": "SRV-RDS-01",
+   "type": "server",
+   "role": "Jump / remote desktop host",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.71",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "critical",
+   "src": "lab"
+  },
+  {
+   "id": "host-srv-rds-02",
+   "name": "SRV-RDS-02",
+   "type": "server",
+   "role": "Jump / remote desktop host",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.217",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "critical",
+   "src": "assigned"
+  },
+  {
+   "id": "host-srv-report-03",
+   "name": "SRV-REPORT-03",
+   "type": "server",
+   "role": "Reporting server",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.84",
+   "leases": [
+    {
+     "ip": "10.10.6.13",
+     "seenIn": [
+      "case-nw04"
+     ]
+    }
+   ],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "observed+reassigned"
+  },
+  {
+   "id": "host-srv-rmm-01",
+   "name": "SRV-RMM-01",
+   "type": "server",
+   "role": "Remote management server",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.7.5",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "critical",
+   "src": "observed"
+  },
+  {
+   "id": "host-srv-scan-01",
+   "name": "SRV-SCAN-01",
+   "type": "server",
+   "role": "Vulnerability scanner",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.192",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "high",
+   "src": "assigned"
+  },
+  {
+   "id": "host-srv-sccm-01",
+   "name": "SRV-SCCM-01",
+   "type": "server",
+   "role": "Endpoint management (SCCM)",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.51",
+   "leases": [
+    {
+     "ip": "10.10.1.61",
+     "seenIn": [
+      "scenario-s5"
+     ]
+    }
+   ],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "critical",
+   "src": "lab"
+  },
+  {
+   "id": "host-srv-sql-01",
+   "name": "SRV-SQL-01",
+   "type": "server",
+   "role": "Database server",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.41",
+   "leases": [
+    {
+     "ip": "10.10.1.61",
+     "seenIn": [
+      "scenario-s24",
+      "scenario-s5"
+     ]
+    },
+    {
+     "ip": "10.10.3.21",
+     "seenIn": [
+      "case-ad06"
+     ]
+    },
+    {
+     "ip": "10.10.6.15",
+     "seenIn": [
+      "scenario-s31"
+     ]
+    },
+    {
+     "ip": "10.10.6.17",
+     "seenIn": [
+      "scenario-s5"
+     ]
+    }
+   ],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "critical",
+   "src": "lab"
+  },
+  {
+   "id": "host-srv-sql-02",
+   "name": "SRV-SQL-02",
+   "type": "server",
+   "role": "Database server",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.3.22",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "critical",
+   "src": "observed"
+  },
+  {
+   "id": "host-srv-sql-03",
+   "name": "SRV-SQL-03",
+   "type": "server",
+   "role": "Database server",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.63",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "critical",
+   "src": "assigned"
+  },
+  {
+   "id": "host-srv-vuln-01",
+   "name": "SRV-VULN-01",
+   "type": "server",
+   "role": "Vulnerability scanner",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.86",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "high",
+   "src": "assigned"
+  },
+  {
+   "id": "host-srv-vuln-02",
+   "name": "SRV-VULN-02",
+   "type": "server",
+   "role": "Vulnerability scanner",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.67",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "high",
+   "src": "assigned"
+  },
+  {
+   "id": "host-srv-web-02",
+   "name": "SRV-WEB-02",
+   "type": "server",
+   "role": "Web server",
+   "dept": null,
+   "site": "site-dmz",
+   "ip": "10.30.1.38",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "high",
+   "src": "assigned"
+  },
+  {
+   "id": "host-srv-web-03",
+   "name": "SRV-WEB-03",
+   "type": "server",
+   "role": "Web server",
+   "dept": null,
+   "site": "site-dmz",
+   "ip": "10.30.1.20",
+   "leases": [
+    {
+     "ip": "10.10.2.13",
+     "seenIn": [
+      "case-hu06"
+     ]
+    }
+   ],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "high",
+   "src": "observed+reassigned"
+  },
+  {
+   "id": "host-srv-web-04",
+   "name": "SRV-WEB-04",
+   "type": "server",
+   "role": "Web server",
+   "dept": null,
+   "site": "site-dmz",
+   "ip": "10.30.1.14",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "high",
+   "src": "observed"
+  },
+  {
+   "id": "host-srv-wec-01",
+   "name": "SRV-WEC-01",
+   "type": "server",
+   "role": "Server",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.202",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-vpn-0091",
+   "name": "VPN-0091",
+   "type": "other",
+   "role": "Device",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.5.176",
+   "leases": [],
+   "os": "unknown",
+   "primaryUser": null,
+   "criticality": "low",
+   "src": "assigned"
+  },
+  {
+   "id": "host-vpn-gw",
+   "name": "VPN-GW",
+   "type": "other",
+   "role": "Device",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.5.136",
+   "leases": [],
+   "os": "unknown",
+   "primaryUser": null,
+   "criticality": "low",
+   "src": "assigned"
+  },
+  {
+   "id": "host-vpn-gw-01",
+   "name": "VPN-GW-01",
+   "type": "other",
+   "role": "Device",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.5.124",
+   "leases": [],
+   "os": "unknown",
+   "primaryUser": null,
+   "criticality": "low",
+   "src": "assigned"
+  },
+  {
+   "id": "host-web-01",
+   "name": "WEB-01",
+   "type": "server",
+   "role": "Web server",
+   "dept": null,
+   "site": "site-dmz",
+   "ip": "10.30.1.203",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "high",
+   "src": "assigned"
+  },
+  {
+   "id": "host-ws-acc-03",
+   "name": "WS-ACC-03",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-fin",
+   "site": "site-alex",
+   "ip": "10.20.4.13",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-h-adel",
+   "criticality": "medium",
+   "src": "observed"
+  },
+  {
+   "id": "host-ws-acc-04",
+   "name": "WS-ACC-04",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-fin",
+   "site": "site-hq-cairo",
+   "ip": "10.10.2.90",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-ws-acc-08",
+   "name": "WS-ACC-08",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-fin",
+   "site": "site-alex",
+   "ip": "10.20.4.18",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-y-ashraf",
+   "criticality": "medium",
+   "src": "observed"
+  },
+  {
+   "id": "host-ws-acc-09",
+   "name": "WS-ACC-09",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-fin",
+   "site": "site-hq-cairo",
+   "ip": "10.10.2.33",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-ws-acc-11",
+   "name": "WS-ACC-11",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-fin",
+   "site": "site-alex",
+   "ip": "10.20.4.31",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-w-amin",
+   "criticality": "medium",
+   "src": "observed"
+  },
+  {
+   "id": "host-ws-des-15",
+   "name": "WS-DES-15",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.5.171",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-ws-dev-06",
+   "name": "WS-DEV-06",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-eng",
+   "site": "site-alex",
+   "ip": "10.20.7.6",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-y-tarek",
+   "criticality": "medium",
+   "src": "observed"
+  },
+  {
+   "id": "host-ws-dev-08",
+   "name": "WS-DEV-08",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-eng",
+   "site": "site-alex",
+   "ip": "10.20.9.18",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-k-hosny",
+   "criticality": "medium",
+   "src": "observed"
+  },
+  {
+   "id": "host-ws-dev-11",
+   "name": "WS-DEV-11",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-eng",
+   "site": "site-hq-cairo",
+   "ip": "10.10.6.178",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-ws-dev-12",
+   "name": "WS-DEV-12",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-eng",
+   "site": "site-hq-cairo",
+   "ip": "10.10.6.159",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-ws-dev-15",
+   "name": "WS-DEV-15",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-eng",
+   "site": "site-alex",
+   "ip": "10.20.9.35",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-f-hany",
+   "criticality": "medium",
+   "src": "observed"
+  },
+  {
+   "id": "host-ws-dev-28",
+   "name": "WS-DEV-28",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-eng",
+   "site": "site-hq-cairo",
+   "ip": "10.10.6.158",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-ws-eng-01",
+   "name": "WS-ENG-01",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-eng",
+   "site": "site-hq-cairo",
+   "ip": "10.10.6.11",
+   "leases": [
+    {
+     "ip": "127.0.0.1",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s16",
+      "scenario-s23",
+      "scenario-s24",
+      "scenario-s5",
+      "scenario-s9"
+     ]
+    }
+   ],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-b-sherif",
+   "criticality": "medium",
+   "src": "lab"
+  },
+  {
+   "id": "host-ws-eng-02",
+   "name": "WS-ENG-02",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-eng",
+   "site": "site-hq-cairo",
+   "ip": "10.10.6.12",
+   "leases": [
+    {
+     "ip": "127.0.0.1",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s16",
+      "scenario-s4",
+      "scenario-s5",
+      "scenario-s9"
+     ]
+    }
+   ],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-a-farouk",
+   "criticality": "medium",
+   "src": "lab"
+  },
+  {
+   "id": "host-ws-eng-03",
+   "name": "WS-ENG-03",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-eng",
+   "site": "site-hq-cairo",
+   "ip": "10.10.6.13",
+   "leases": [
+    {
+     "ip": "127.0.0.1",
+     "seenIn": [
+      "scenario-s4",
+      "scenario-s5",
+      "scenario-s9"
+     ]
+    },
+    {
+     "ip": "10.20.9.17",
+     "seenIn": [
+      "case-e02"
+     ]
+    }
+   ],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-g-youssef",
+   "criticality": "medium",
+   "src": "lab"
+  },
+  {
+   "id": "host-ws-eng-04",
+   "name": "WS-ENG-04",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-eng",
+   "site": "site-hq-cairo",
+   "ip": "10.10.6.14",
+   "leases": [
+    {
+     "ip": "127.0.0.1",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s16",
+      "scenario-s23",
+      "scenario-s5"
+     ]
+    }
+   ],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-i-hamdy",
+   "criticality": "medium",
+   "src": "lab"
+  },
+  {
+   "id": "host-ws-eng-05",
+   "name": "WS-ENG-05",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-eng",
+   "site": "site-hq-cairo",
+   "ip": "10.10.6.15",
+   "leases": [
+    {
+     "ip": "127.0.0.1",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s16",
+      "scenario-s23",
+      "scenario-s24",
+      "scenario-s4",
+      "scenario-s5",
+      "scenario-s9"
+     ]
+    }
+   ],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-j-rafik",
+   "criticality": "medium",
+   "src": "lab"
+  },
+  {
+   "id": "host-ws-eng-06",
+   "name": "WS-ENG-06",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-eng",
+   "site": "site-hq-cairo",
+   "ip": "10.10.6.16",
+   "leases": [
+    {
+     "ip": "127.0.0.1",
+     "seenIn": [
+      "scenario-s23",
+      "scenario-s24",
+      "scenario-s5",
+      "scenario-s9"
+     ]
+    }
+   ],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-k-morsy",
+   "criticality": "medium",
+   "src": "lab"
+  },
+  {
+   "id": "host-ws-eng-07",
+   "name": "WS-ENG-07",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-eng",
+   "site": "site-hq-cairo",
+   "ip": "10.10.6.17",
+   "leases": [
+    {
+     "ip": "127.0.0.1",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s23",
+      "scenario-s24",
+      "scenario-s4",
+      "scenario-s9"
+     ]
+    },
+    {
+     "ip": "10.10.5.11",
+     "seenIn": [
+      "scenario-s5"
+     ]
+    }
+   ],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-l-nour",
+   "criticality": "medium",
+   "src": "lab"
+  },
+  {
+   "id": "host-ws-eng-08",
+   "name": "WS-ENG-08",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-eng",
+   "site": "site-hq-cairo",
+   "ip": "10.10.6.18",
+   "leases": [
+    {
+     "ip": "127.0.0.1",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s16",
+      "scenario-s23",
+      "scenario-s4",
+      "scenario-s5",
+      "scenario-s9"
+     ]
+    }
+   ],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-m-tawfik",
+   "criticality": "medium",
+   "src": "lab"
+  },
+  {
+   "id": "host-ws-eng-09",
+   "name": "WS-ENG-09",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-eng",
+   "site": "site-hq-cairo",
+   "ip": "10.10.6.19",
+   "leases": [
+    {
+     "ip": "127.0.0.1",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s23",
+      "scenario-s24",
+      "scenario-s4"
+     ]
+    }
+   ],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-n-badr",
+   "criticality": "medium",
+   "src": "lab"
+  },
+  {
+   "id": "host-ws-eng-10",
+   "name": "WS-ENG-10",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-eng",
+   "site": "site-hq-cairo",
+   "ip": "10.10.6.20",
+   "leases": [
+    {
+     "ip": "127.0.0.1",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s16",
+      "scenario-s23",
+      "scenario-s24",
+      "scenario-s4",
+      "scenario-s9"
+     ]
+    }
+   ],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-o-rashed",
+   "criticality": "medium",
+   "src": "lab"
+  },
+  {
+   "id": "host-ws-eng-11",
+   "name": "WS-ENG-11",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-eng",
+   "site": "site-hq-cairo",
+   "ip": "10.10.6.21",
+   "leases": [
+    {
+     "ip": "127.0.0.1",
+     "seenIn": [
+      "scenario-s16",
+      "scenario-s23",
+      "scenario-s24",
+      "scenario-s4",
+      "scenario-s5",
+      "scenario-s9"
+     ]
+    }
+   ],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-o-kamal",
+   "criticality": "medium",
+   "src": "lab"
+  },
+  {
+   "id": "host-ws-eng-12",
+   "name": "WS-ENG-12",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-eng",
+   "site": "site-hq-cairo",
+   "ip": "10.10.6.22",
+   "leases": [
+    {
+     "ip": "127.0.0.1",
+     "seenIn": [
+      "scenario-s16",
+      "scenario-s23",
+      "scenario-s24",
+      "scenario-s4",
+      "scenario-s5"
+     ]
+    }
+   ],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-p-selim",
+   "criticality": "medium",
+   "src": "lab"
+  },
+  {
+   "id": "host-ws-eng-30",
+   "name": "WS-ENG-30",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-eng",
+   "site": "site-alex",
+   "ip": "10.20.9.30",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "observed"
+  },
+  {
+   "id": "host-ws-eng-44",
+   "name": "WS-ENG-44",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-eng",
+   "site": "site-hq-cairo",
+   "ip": "10.10.6.101",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-ws-eng-51",
+   "name": "WS-ENG-51",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-eng",
+   "site": "site-hq-cairo",
+   "ip": "10.10.6.187",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-t-galal",
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-ws-exec-02",
+   "name": "WS-EXEC-02",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-exe",
+   "site": "site-hq-cairo",
+   "ip": "10.10.14.32",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-ws-fac-09",
+   "name": "WS-FAC-09",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-fac",
+   "site": "site-alex",
+   "ip": "10.20.12.9",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "observed"
+  },
+  {
+   "id": "host-ws-fin-01",
+   "name": "WS-FIN-01",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-fin",
+   "site": "site-hq-cairo",
+   "ip": "10.10.2.11",
+   "leases": [
+    {
+     "ip": "127.0.0.1",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s16",
+      "scenario-s23",
+      "scenario-s24",
+      "scenario-s4",
+      "scenario-s5",
+      "scenario-s9"
+     ]
+    }
+   ],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-s-fouad",
+   "criticality": "medium",
+   "src": "lab"
+  },
+  {
+   "id": "host-ws-fin-02",
+   "name": "WS-FIN-02",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-fin",
+   "site": "site-hq-cairo",
+   "ip": "10.10.2.12",
+   "leases": [
+    {
+     "ip": "127.0.0.1",
+     "seenIn": [
+      "scenario-s16",
+      "scenario-s24",
+      "scenario-s4"
+     ]
+    }
+   ],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-r-samir",
+   "criticality": "medium",
+   "src": "lab"
+  },
+  {
+   "id": "host-ws-fin-03",
+   "name": "WS-FIN-03",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-fin",
+   "site": "site-hq-cairo",
+   "ip": "10.10.2.13",
+   "leases": [
+    {
+     "ip": "127.0.0.1",
+     "seenIn": [
+      "scenario-s16",
+      "scenario-s23",
+      "scenario-s24",
+      "scenario-s4"
+     ]
+    },
+    {
+     "ip": "10.20.4.13",
+     "seenIn": [
+      "case-qm04"
+     ]
+    }
+   ],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-d-mostafa",
+   "criticality": "medium",
+   "src": "lab"
+  },
+  {
+   "id": "host-ws-fin-04",
+   "name": "WS-FIN-04",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-fin",
+   "site": "site-hq-cairo",
+   "ip": "10.10.2.14",
+   "leases": [
+    {
+     "ip": "127.0.0.1",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s16",
+      "scenario-s23",
+      "scenario-s24",
+      "scenario-s5",
+      "scenario-s9"
+     ]
+    }
+   ],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-l-hassan",
+   "criticality": "medium",
+   "src": "lab"
+  },
+  {
+   "id": "host-ws-fin-05",
+   "name": "WS-FIN-05",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-fin",
+   "site": "site-hq-cairo",
+   "ip": "10.10.2.15",
+   "leases": [
+    {
+     "ip": "127.0.0.1",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s16",
+      "scenario-s23",
+      "scenario-s24",
+      "scenario-s4"
+     ]
+    },
+    {
+     "ip": "10.20.4.15",
+     "seenIn": [
+      "case-l02",
+      "case-r06"
+     ]
+    }
+   ],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-w-ali",
+   "criticality": "medium",
+   "src": "lab"
+  },
+  {
+   "id": "host-ws-fin-06",
+   "name": "WS-FIN-06",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-fin",
+   "site": "site-hq-cairo",
+   "ip": "10.10.2.16",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-a-nabil",
+   "criticality": "medium",
+   "src": "lab"
+  },
+  {
+   "id": "host-ws-fin-07",
+   "name": "WS-FIN-07",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-fin",
+   "site": "site-hq-cairo",
+   "ip": "10.10.2.17",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-m-boslan",
+   "criticality": "medium",
+   "src": "observed"
+  },
+  {
+   "id": "host-ws-fin-09",
+   "name": "WS-FIN-09",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-fin",
+   "site": "site-alex",
+   "ip": "10.20.4.19",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-o-kassem",
+   "criticality": "medium",
+   "src": "observed"
+  },
+  {
+   "id": "host-ws-fin-11",
+   "name": "WS-FIN-11",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-fin",
+   "site": "site-hq-cairo",
+   "ip": "10.10.2.104",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-ws-fin-12",
+   "name": "WS-FIN-12",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-fin",
+   "site": "site-hq-cairo",
+   "ip": "10.10.2.44",
+   "leases": [
+    {
+     "ip": "10.20.4.31",
+     "seenIn": [
+      "case-e01"
+     ]
+    }
+   ],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-n-adel",
+   "criticality": "medium",
+   "src": "observed+reassigned"
+  },
+  {
+   "id": "host-ws-fin-14",
+   "name": "WS-FIN-14",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-fin",
+   "site": "site-alex",
+   "ip": "10.20.4.34",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-it-support2",
+   "criticality": "medium",
+   "src": "observed"
+  },
+  {
+   "id": "host-ws-fin-21",
+   "name": "WS-FIN-21",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-fin",
+   "site": "site-alex",
+   "ip": "10.20.4.61",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-d-kamal",
+   "criticality": "medium",
+   "src": "observed"
+  },
+  {
+   "id": "host-ws-fin-30",
+   "name": "WS-FIN-30",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-fin",
+   "site": "site-hq-cairo",
+   "ip": "10.10.2.52",
+   "leases": [
+    {
+     "ip": "10.20.4.70",
+     "seenIn": [
+      "case-fr01"
+     ]
+    }
+   ],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-m-anwar",
+   "criticality": "medium",
+   "src": "observed+reassigned"
+  },
+  {
+   "id": "host-ws-gst-01",
+   "name": "WS-GST-01",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-fac",
+   "site": "site-hq-cairo",
+   "ip": "10.10.12.44",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-ws-hd-02",
+   "name": "WS-HD-02",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-it",
+   "site": "site-hq-cairo",
+   "ip": "10.10.5.43",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-ws-hd-05",
+   "name": "WS-HD-05",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-it",
+   "site": "site-alex",
+   "ip": "10.20.1.45",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "observed"
+  },
+  {
+   "id": "host-ws-hr-01",
+   "name": "WS-HR-01",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-hr",
+   "site": "site-hq-cairo",
+   "ip": "10.10.4.11",
+   "leases": [
+    {
+     "ip": "127.0.0.1",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s16",
+      "scenario-s23",
+      "scenario-s24",
+      "scenario-s4",
+      "scenario-s9"
+     ]
+    }
+   ],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-a-mansour",
+   "criticality": "medium",
+   "src": "lab"
+  },
+  {
+   "id": "host-ws-hr-02",
+   "name": "WS-HR-02",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-hr",
+   "site": "site-hq-cairo",
+   "ip": "10.10.4.12",
+   "leases": [
+    {
+     "ip": "127.0.0.1",
+     "seenIn": [
+      "scenario-s23",
+      "scenario-s4",
+      "scenario-s5",
+      "scenario-s9"
+     ]
+    }
+   ],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-s-lotfy",
+   "criticality": "medium",
+   "src": "lab"
+  },
+  {
+   "id": "host-ws-hr-03",
+   "name": "WS-HR-03",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-hr",
+   "site": "site-hq-cairo",
+   "ip": "10.10.4.13",
+   "leases": [
+    {
+     "ip": "127.0.0.1",
+     "seenIn": [
+      "scenario-s16",
+      "scenario-s23",
+      "scenario-s24",
+      "scenario-s4",
+      "scenario-s5",
+      "scenario-s9"
+     ]
+    }
+   ],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-e-kamel",
+   "criticality": "medium",
+   "src": "lab"
+  },
+  {
+   "id": "host-ws-hr-04",
+   "name": "WS-HR-04",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-hr",
+   "site": "site-hq-cairo",
+   "ip": "10.10.4.14",
+   "leases": [
+    {
+     "ip": "127.0.0.1",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s16",
+      "scenario-s23",
+      "scenario-s24",
+      "scenario-s4",
+      "scenario-s5",
+      "scenario-s9"
+     ]
+    },
+    {
+     "ip": "10.20.6.88",
+     "seenIn": [
+      "case-l04",
+      "case-r03"
+     ]
+    }
+   ],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-n-fathy",
+   "criticality": "medium",
+   "src": "lab"
+  },
+  {
+   "id": "host-ws-hr-05",
+   "name": "WS-HR-05",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-hr",
+   "site": "site-hq-cairo",
+   "ip": "10.10.4.140",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-ws-hr-07",
+   "name": "WS-HR-07",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-hr",
+   "site": "site-alex",
+   "ip": "10.20.3.27",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-n-samir",
+   "criticality": "medium",
+   "src": "observed"
+  },
+  {
+   "id": "host-ws-hr-09",
+   "name": "WS-HR-09",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-hr",
+   "site": "site-alex",
+   "ip": "10.20.6.19",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-s-fathy",
+   "criticality": "medium",
+   "src": "observed"
+  },
+  {
+   "id": "host-ws-hr-12",
+   "name": "WS-HR-12",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-hr",
+   "site": "site-alex",
+   "ip": "10.20.3.32",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-n-ezz",
+   "criticality": "medium",
+   "src": "observed"
+  },
+  {
+   "id": "host-ws-hr-21",
+   "name": "WS-HR-21",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-hr",
+   "site": "site-hq-cairo",
+   "ip": "10.10.4.62",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-r-younis",
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-ws-it-01",
+   "name": "WS-IT-01",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-it",
+   "site": "site-hq-cairo",
+   "ip": "10.10.5.11",
+   "leases": [
+    {
+     "ip": "127.0.0.1",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s23",
+      "scenario-s24",
+      "scenario-s4",
+      "scenario-s5",
+      "scenario-s9"
+     ]
+    }
+   ],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-a-helmy",
+   "criticality": "medium",
+   "src": "lab"
+  },
+  {
+   "id": "host-ws-it-02",
+   "name": "WS-IT-02",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-it",
+   "site": "site-hq-cairo",
+   "ip": "10.10.5.12",
+   "leases": [
+    {
+     "ip": "127.0.0.1",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s16",
+      "scenario-s23",
+      "scenario-s24",
+      "scenario-s5",
+      "scenario-s9"
+     ]
+    }
+   ],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-y-salem",
+   "criticality": "medium",
+   "src": "lab"
+  },
+  {
+   "id": "host-ws-it-03",
+   "name": "WS-IT-03",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-it",
+   "site": "site-hq-cairo",
+   "ip": "10.10.5.13",
+   "leases": [
+    {
+     "ip": "127.0.0.1",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s23",
+      "scenario-s24",
+      "scenario-s4",
+      "scenario-s5",
+      "scenario-s9"
+     ]
+    }
+   ],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-h-wahba",
+   "criticality": "medium",
+   "src": "lab"
+  },
+  {
+   "id": "host-ws-it-04",
+   "name": "WS-IT-04",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-it",
+   "site": "site-hq-cairo",
+   "ip": "10.10.5.14",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-d-hegazy",
+   "criticality": "medium",
+   "src": "lab"
+  },
+  {
+   "id": "host-ws-it-07",
+   "name": "WS-IT-07",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-it",
+   "site": "site-alex",
+   "ip": "10.20.9.7",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "observed"
+  },
+  {
+   "id": "host-ws-it-12",
+   "name": "WS-IT-12",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-it",
+   "site": "site-alex",
+   "ip": "10.20.9.12",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "observed"
+  },
+  {
+   "id": "host-ws-it-14",
+   "name": "WS-IT-14",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-it",
+   "site": "site-alex",
+   "ip": "10.20.3.91",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "observed"
+  },
+  {
+   "id": "host-ws-it-17",
+   "name": "WS-IT-17",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-it",
+   "site": "site-hq-cairo",
+   "ip": "10.10.5.190",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-ws-it-22",
+   "name": "WS-IT-22",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-it",
+   "site": "site-hq-cairo",
+   "ip": "10.10.5.170",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-ws-it-31",
+   "name": "WS-IT-31",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-it",
+   "site": "site-alex",
+   "ip": "10.20.9.31",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "observed"
+  },
+  {
+   "id": "host-ws-it-40",
+   "name": "WS-IT-40",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-it",
+   "site": "site-hq-cairo",
+   "ip": "10.10.5.146",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-ws-kiosk-02",
+   "name": "WS-KIOSK-02",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-fac",
+   "site": "site-alex",
+   "ip": "10.20.1.72",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "low",
+   "src": "observed"
+  },
+  {
+   "id": "host-ws-leg-01",
+   "name": "WS-LEG-01",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-leg",
+   "site": "site-hq-cairo",
+   "ip": "10.10.9.11",
+   "leases": [
+    {
+     "ip": "127.0.0.1",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s16",
+      "scenario-s23",
+      "scenario-s24",
+      "scenario-s4",
+      "scenario-s9"
+     ]
+    }
+   ],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-h-awad",
+   "criticality": "medium",
+   "src": "lab"
+  },
+  {
+   "id": "host-ws-leg-02",
+   "name": "WS-LEG-02",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-leg",
+   "site": "site-hq-cairo",
+   "ip": "10.10.9.12",
+   "leases": [
+    {
+     "ip": "127.0.0.1",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s16",
+      "scenario-s4",
+      "scenario-s5",
+      "scenario-s9"
+     ]
+    }
+   ],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-i-mahrous",
+   "criticality": "medium",
+   "src": "lab"
+  },
+  {
+   "id": "host-ws-leg-03",
+   "name": "WS-LEG-03",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-leg",
+   "site": "site-alex",
+   "ip": "10.20.12.13",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-m-gaber",
+   "criticality": "medium",
+   "src": "observed"
+  },
+  {
+   "id": "host-ws-leg-04",
+   "name": "WS-LEG-04",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-leg",
+   "site": "site-alex",
+   "ip": "10.20.2.24",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "observed"
+  },
+  {
+   "id": "host-ws-leg-09",
+   "name": "WS-LEG-09",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-leg",
+   "site": "site-hq-cairo",
+   "ip": "10.10.9.38",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-ws-log-02",
+   "name": "WS-LOG-02",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-ops",
+   "site": "site-hq-cairo",
+   "ip": "10.10.8.117",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-ws-log-05",
+   "name": "WS-LOG-05",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-ops",
+   "site": "site-alex",
+   "ip": "10.20.11.9",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-o-hamdy",
+   "criticality": "medium",
+   "src": "observed"
+  },
+  {
+   "id": "host-ws-log-07",
+   "name": "WS-LOG-07",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-ops",
+   "site": "site-hq-cairo",
+   "ip": "10.10.8.174",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-ws-log-09",
+   "name": "WS-LOG-09",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-ops",
+   "site": "site-hq-cairo",
+   "ip": "10.10.8.108",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-ws-mkt-01",
+   "name": "WS-MKT-01",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-mkt",
+   "site": "site-hq-cairo",
+   "ip": "10.10.3.11",
+   "leases": [
+    {
+     "ip": "127.0.0.1",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s16",
+      "scenario-s24",
+      "scenario-s5"
+     ]
+    }
+   ],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-m-zaki",
+   "criticality": "medium",
+   "src": "lab"
+  },
+  {
+   "id": "host-ws-mkt-02",
+   "name": "WS-MKT-02",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-mkt",
+   "site": "site-hq-cairo",
+   "ip": "10.10.3.12",
+   "leases": [
+    {
+     "ip": "127.0.0.1",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s16",
+      "scenario-s4"
+     ]
+    }
+   ],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-n-ibrahim",
+   "criticality": "medium",
+   "src": "lab"
+  },
+  {
+   "id": "host-ws-mkt-03",
+   "name": "WS-MKT-03",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-mkt",
+   "site": "site-hq-cairo",
+   "ip": "10.10.3.13",
+   "leases": [
+    {
+     "ip": "127.0.0.1",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s16",
+      "scenario-s23",
+      "scenario-s5",
+      "scenario-s9"
+     ]
+    }
+   ],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-m-adel",
+   "criticality": "medium",
+   "src": "lab"
+  },
+  {
+   "id": "host-ws-mkt-04",
+   "name": "WS-MKT-04",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-mkt",
+   "site": "site-hq-cairo",
+   "ip": "10.10.3.14",
+   "leases": [
+    {
+     "ip": "127.0.0.1",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s16",
+      "scenario-s24",
+      "scenario-s5",
+      "scenario-s9"
+     ]
+    }
+   ],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-f-gamal",
+   "criticality": "medium",
+   "src": "lab"
+  },
+  {
+   "id": "host-ws-mkt-05",
+   "name": "WS-MKT-05",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-mkt",
+   "site": "site-hq-cairo",
+   "ip": "10.10.3.15",
+   "leases": [
+    {
+     "ip": "127.0.0.1",
+     "seenIn": [
+      "scenario-s23",
+      "scenario-s24",
+      "scenario-s9"
+     ]
+    },
+    {
+     "ip": "10.20.6.15",
+     "seenIn": [
+      "case-id04"
+     ]
+    }
+   ],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-t-saad",
+   "criticality": "medium",
+   "src": "lab"
+  },
+  {
+   "id": "host-ws-mkt-06",
+   "name": "WS-MKT-06",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-mkt",
+   "site": "site-hq-cairo",
+   "ip": "10.10.3.16",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-r-gamal",
+   "criticality": "medium",
+   "src": "lab"
+  },
+  {
+   "id": "host-ws-mkt-08",
+   "name": "WS-MKT-08",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-mkt",
+   "site": "site-alex",
+   "ip": "10.20.6.18",
+   "leases": [
+    {
+     "ip": "10.20.7.42",
+     "seenIn": [
+      "case-e05"
+     ]
+    }
+   ],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-l-fathy",
+   "criticality": "medium",
+   "src": "observed"
+  },
+  {
+   "id": "host-ws-mkt-11",
+   "name": "WS-MKT-11",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-mkt",
+   "site": "site-alex",
+   "ip": "10.20.6.44",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-d-samy",
+   "criticality": "medium",
+   "src": "observed"
+  },
+  {
+   "id": "host-ws-ops-01",
+   "name": "WS-OPS-01",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-ops",
+   "site": "site-hq-cairo",
+   "ip": "10.10.8.11",
+   "leases": [
+    {
+     "ip": "127.0.0.1",
+     "seenIn": [
+      "scenario-s24",
+      "scenario-s4",
+      "scenario-s5"
+     ]
+    }
+   ],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-v-amin",
+   "criticality": "medium",
+   "src": "lab"
+  },
+  {
+   "id": "host-ws-ops-02",
+   "name": "WS-OPS-02",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-ops",
+   "site": "site-hq-cairo",
+   "ip": "10.10.8.12",
+   "leases": [
+    {
+     "ip": "127.0.0.1",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s16",
+      "scenario-s24",
+      "scenario-s4",
+      "scenario-s5",
+      "scenario-s9"
+     ]
+    }
+   ],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-w-naguib",
+   "criticality": "medium",
+   "src": "lab"
+  },
+  {
+   "id": "host-ws-ops-03",
+   "name": "WS-OPS-03",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-ops",
+   "site": "site-hq-cairo",
+   "ip": "10.10.8.13",
+   "leases": [
+    {
+     "ip": "127.0.0.1",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s16",
+      "scenario-s23",
+      "scenario-s24",
+      "scenario-s4",
+      "scenario-s9"
+     ]
+    }
+   ],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-x-saber",
+   "criticality": "medium",
+   "src": "lab"
+  },
+  {
+   "id": "host-ws-ops-04",
+   "name": "WS-OPS-04",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-ops",
+   "site": "site-hq-cairo",
+   "ip": "10.10.8.14",
+   "leases": [
+    {
+     "ip": "127.0.0.1",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s16",
+      "scenario-s23",
+      "scenario-s24",
+      "scenario-s5",
+      "scenario-s9"
+     ]
+    }
+   ],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-y-hosny",
+   "criticality": "medium",
+   "src": "lab"
+  },
+  {
+   "id": "host-ws-ops-05",
+   "name": "WS-OPS-05",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-ops",
+   "site": "site-hq-cairo",
+   "ip": "10.10.8.15",
+   "leases": [
+    {
+     "ip": "127.0.0.1",
+     "seenIn": [
+      "scenario-s4",
+      "scenario-s5",
+      "scenario-s9"
+     ]
+    }
+   ],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-z-labib",
+   "criticality": "medium",
+   "src": "lab"
+  },
+  {
+   "id": "host-ws-ops-06",
+   "name": "WS-OPS-06",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-ops",
+   "site": "site-hq-cairo",
+   "ip": "10.10.8.16",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-c-mourad",
+   "criticality": "medium",
+   "src": "lab"
+  },
+  {
+   "id": "host-ws-ops-09",
+   "name": "WS-OPS-09",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-ops",
+   "site": "site-hq-cairo",
+   "ip": "10.10.8.130",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-t-ali",
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-ws-ops-17",
+   "name": "WS-OPS-17",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-ops",
+   "site": "site-hq-cairo",
+   "ip": "10.10.8.121",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-ws-ops-19",
+   "name": "WS-OPS-19",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-ops",
+   "site": "site-alex",
+   "ip": "10.20.8.19",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "observed"
+  },
+  {
+   "id": "host-ws-pr-03",
+   "name": "WS-PR-03",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-mkt",
+   "site": "site-alex",
+   "ip": "10.20.5.43",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "observed"
+  },
+  {
+   "id": "host-ws-prc-02",
+   "name": "WS-PRC-02",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-prc",
+   "site": "site-hq-cairo",
+   "ip": "10.10.11.102",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-ws-prc-03",
+   "name": "WS-PRC-03",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-prc",
+   "site": "site-hq-cairo",
+   "ip": "10.10.11.121",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-ws-prc-05",
+   "name": "WS-PRC-05",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-prc",
+   "site": "site-hq-cairo",
+   "ip": "10.10.11.207",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-d-ashraf",
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-ws-prj-11",
+   "name": "WS-PRJ-11",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-prj",
+   "site": "site-alex",
+   "ip": "10.20.5.31",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-p-zaki",
+   "criticality": "medium",
+   "src": "observed"
+  },
+  {
+   "id": "host-ws-pur-02",
+   "name": "WS-PUR-02",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-prc",
+   "site": "site-alex",
+   "ip": "10.20.4.52",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-g-saber",
+   "criticality": "medium",
+   "src": "observed"
+  },
+  {
+   "id": "host-ws-qa-02",
+   "name": "WS-QA-02",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.5.109",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-qa-team",
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-ws-rec-01",
+   "name": "WS-REC-01",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-fac",
+   "site": "site-alex",
+   "ip": "10.20.1.11",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "observed"
+  },
+  {
+   "id": "host-ws-rec-02",
+   "name": "WS-REC-02",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-fac",
+   "site": "site-hq-cairo",
+   "ip": "10.10.12.148",
+   "leases": [
+    {
+     "ip": "10.20.9.12",
+     "seenIn": [
+      "case-ql04"
+     ]
+    }
+   ],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "observed+reassigned"
+  },
+  {
+   "id": "host-ws-sal-01",
+   "name": "WS-SAL-01",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-sal",
+   "site": "site-hq-cairo",
+   "ip": "10.10.7.11",
+   "leases": [
+    {
+     "ip": "127.0.0.1",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s16",
+      "scenario-s23",
+      "scenario-s24",
+      "scenario-s5"
+     ]
+    }
+   ],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-k-nabil",
+   "criticality": "medium",
+   "src": "lab"
+  },
+  {
+   "id": "host-ws-sal-02",
+   "name": "WS-SAL-02",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-sal",
+   "site": "site-hq-cairo",
+   "ip": "10.10.7.12",
+   "leases": [
+    {
+     "ip": "127.0.0.1",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s16",
+      "scenario-s24",
+      "scenario-s4",
+      "scenario-s5",
+      "scenario-s9"
+     ]
+    }
+   ],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-r-osman",
+   "criticality": "medium",
+   "src": "lab"
+  },
+  {
+   "id": "host-ws-sal-03",
+   "name": "WS-SAL-03",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-sal",
+   "site": "site-hq-cairo",
+   "ip": "10.10.7.13",
+   "leases": [
+    {
+     "ip": "127.0.0.1",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s16",
+      "scenario-s23",
+      "scenario-s4",
+      "scenario-s5",
+      "scenario-s9"
+     ]
+    }
+   ],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-s-hegazy",
+   "criticality": "medium",
+   "src": "lab"
+  },
+  {
+   "id": "host-ws-sal-04",
+   "name": "WS-SAL-04",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-sal",
+   "site": "site-hq-cairo",
+   "ip": "10.10.7.14",
+   "leases": [
+    {
+     "ip": "127.0.0.1",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s23",
+      "scenario-s24",
+      "scenario-s4",
+      "scenario-s5",
+      "scenario-s9"
+     ]
+    }
+   ],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-t-fawzy",
+   "criticality": "medium",
+   "src": "lab"
+  },
+  {
+   "id": "host-ws-sal-05",
+   "name": "WS-SAL-05",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-sal",
+   "site": "site-hq-cairo",
+   "ip": "10.10.7.15",
+   "leases": [
+    {
+     "ip": "127.0.0.1",
+     "seenIn": [
+      "scenario-s15",
+      "scenario-s16",
+      "scenario-s23",
+      "scenario-s4",
+      "scenario-s5"
+     ]
+    }
+   ],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-u-ghaly",
+   "criticality": "medium",
+   "src": "lab"
+  },
+  {
+   "id": "host-ws-sal-06",
+   "name": "WS-SAL-06",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-sal",
+   "site": "site-hq-cairo",
+   "ip": "10.10.7.16",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-k-leaver",
+   "criticality": "medium",
+   "src": "lab"
+  },
+  {
+   "id": "host-ws-sal-09",
+   "name": "WS-SAL-09",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-sal",
+   "site": "site-hq-cairo",
+   "ip": "10.10.7.19",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "observed"
+  },
+  {
+   "id": "host-ws-sal-14",
+   "name": "WS-SAL-14",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-sal",
+   "site": "site-hq-cairo",
+   "ip": "10.10.7.44",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-ws-sal-19",
+   "name": "WS-SAL-19",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-sal",
+   "site": "site-alex",
+   "ip": "10.20.7.19",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-k-nader",
+   "criticality": "medium",
+   "src": "observed"
+  },
+  {
+   "id": "host-ws-sales-03",
+   "name": "WS-SALES-03",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-sal",
+   "site": "site-hq-cairo",
+   "ip": "10.10.7.192",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-ws-sales-11",
+   "name": "WS-SALES-11",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-sal",
+   "site": "site-hq-cairo",
+   "ip": "10.10.7.59",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-ws-sales-12",
+   "name": "WS-SALES-12",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-sal",
+   "site": "site-alex",
+   "ip": "10.20.7.42",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-m-farid",
+   "criticality": "medium",
+   "src": "observed"
+  },
+  {
+   "id": "host-ws-sales-17",
+   "name": "WS-SALES-17",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-sal",
+   "site": "site-hq-cairo",
+   "ip": "10.10.7.21",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-ws-sec-03",
+   "name": "WS-SEC-03",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-sec",
+   "site": "site-alex",
+   "ip": "10.20.9.63",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "observed"
+  },
+  {
+   "id": "host-ws-sup-06",
+   "name": "WS-SUP-06",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-ops",
+   "site": "site-alex",
+   "ip": "10.20.8.26",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-a-tarek",
+   "criticality": "medium",
+   "src": "observed"
+  },
+  {
+   "id": "host-ws-temp99",
+   "name": "WS-TEMP99",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.5.110",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-ws-trs-04",
+   "name": "WS-TRS-04",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-fin",
+   "site": "site-hq-cairo",
+   "ip": "10.10.2.168",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  },
+  {
+   "id": "host-ws-trs-07",
+   "name": "WS-TRS-07",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-fin",
+   "site": "site-hq-cairo",
+   "ip": "10.10.2.25",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned"
+  }
+ ],
+ "ips": [
+  {
+   "id": "ip-10-0-5-12",
+   "address": "10.0.5.12",
+   "subnet": "net-10-0-0-0-16",
+   "host": null,
+   "kind": "site",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-1-0-12",
+   "address": "10.1.0.12",
+   "subnet": "net-10-1-0-0-16",
+   "host": null,
+   "kind": "site",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-1-1-12",
+   "address": "10.1.1.12",
+   "subnet": "net-10-1-0-0-16",
+   "host": null,
+   "kind": "site",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-1-5-12",
+   "address": "10.1.5.12",
+   "subnet": "net-10-1-0-0-16",
+   "host": null,
+   "kind": "site",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-0-0",
+   "address": "10.10.0.0",
+   "subnet": "net-10-10-0-0-24",
+   "host": null,
+   "kind": "network",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-0-1",
+   "address": "10.10.0.1",
+   "subnet": "net-10-10-0-0-24",
+   "host": "host-edge-fw-01",
+   "kind": "network",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-0-29",
+   "address": "10.10.0.29",
+   "subnet": "net-10-10-0-0-24",
+   "host": "host-fw-5407",
+   "kind": "network",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-0-54",
+   "address": "10.10.0.54",
+   "subnet": "net-10-10-0-0-24",
+   "host": "host-fw-hq-01",
+   "kind": "network",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-0-86",
+   "address": "10.10.0.86",
+   "subnet": "net-10-10-0-0-24",
+   "host": "host-fw-5402",
+   "kind": "network",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-0-111",
+   "address": "10.10.0.111",
+   "subnet": "net-10-10-0-0-24",
+   "host": "host-fw-br-01",
+   "kind": "network",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-0-114",
+   "address": "10.10.0.114",
+   "subnet": "net-10-10-0-0-24",
+   "host": "host-fw-0445",
+   "kind": "network",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-0-128",
+   "address": "10.10.0.128",
+   "subnet": "net-10-10-0-0-24",
+   "host": "host-fw-edge",
+   "kind": "network",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-0-141",
+   "address": "10.10.0.141",
+   "subnet": "net-10-10-0-0-24",
+   "host": "host-fw-dns-02",
+   "kind": "network",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-0-149",
+   "address": "10.10.0.149",
+   "subnet": "net-10-10-0-0-24",
+   "host": "host-fw-br-03",
+   "kind": "network",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-0-168",
+   "address": "10.10.0.168",
+   "subnet": "net-10-10-0-0-24",
+   "host": "host-fw-br-04",
+   "kind": "network",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-0-187",
+   "address": "10.10.0.187",
+   "subnet": "net-10-10-0-0-24",
+   "host": "host-fw-br-05",
+   "kind": "network",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-0-219",
+   "address": "10.10.0.219",
+   "subnet": "net-10-10-0-0-24",
+   "host": "host-fw-adm-3",
+   "kind": "network",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-10",
+   "address": "10.10.1.10",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-dc-01",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-11",
+   "address": "10.10.1.11",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-dc-02",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-12",
+   "address": "10.10.1.12",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-dc02",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-20",
+   "address": "10.10.1.20",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-srv-dc-bkp-01",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-21",
+   "address": "10.10.1.21",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-srv-file-01",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-25",
+   "address": "10.10.1.25",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-mail-01",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-26",
+   "address": "10.10.1.26",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-jump-02",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-31",
+   "address": "10.10.1.31",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-dc-01",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-41",
+   "address": "10.10.1.41",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-srv-sql-01",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-42",
+   "address": "10.10.1.42",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-srv-app-14",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-43",
+   "address": "10.10.1.43",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-dc-401",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-44",
+   "address": "10.10.1.44",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-srv-mig-01",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-45",
+   "address": "10.10.1.45",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-mail-412",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-46",
+   "address": "10.10.1.46",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-sql-03",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-51",
+   "address": "10.10.1.51",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-srv-sccm-01",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-52",
+   "address": "10.10.1.52",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-bkp-0110",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-57",
+   "address": "10.10.1.57",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-srv-file-04",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-59",
+   "address": "10.10.1.59",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-srv-mon-01",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-61",
+   "address": "10.10.1.61",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-srv-file-01",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-63",
+   "address": "10.10.1.63",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-srv-sql-03",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-67",
+   "address": "10.10.1.67",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-srv-vuln-02",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-68",
+   "address": "10.10.1.68",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-mail-gw",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-70",
+   "address": "10.10.1.70",
+   "subnet": "net-10-10-1-0-24",
+   "host": null,
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-71",
+   "address": "10.10.1.71",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-srv-rds-01",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-76",
+   "address": "10.10.1.76",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-mail-210",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-82",
+   "address": "10.10.1.82",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-srv-aadc-01",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-83",
+   "address": "10.10.1.83",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-ops-srv-10",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-84",
+   "address": "10.10.1.84",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-srv-report-03",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-86",
+   "address": "10.10.1.86",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-srv-vuln-01",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-90",
+   "address": "10.10.1.90",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-srv-auto-01",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-95",
+   "address": "10.10.1.95",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-srv-fs-02",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-97",
+   "address": "10.10.1.97",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-dc-512",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-99",
+   "address": "10.10.1.99",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-srv-file-02",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-101",
+   "address": "10.10.1.101",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-fs-0310",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-102",
+   "address": "10.10.1.102",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-dc-0410",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-105",
+   "address": "10.10.1.105",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-mail-305",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-114",
+   "address": "10.10.1.114",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-srv-pay-01",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-121",
+   "address": "10.10.1.121",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-srv-inv-02",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-122",
+   "address": "10.10.1.122",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-ops-srv-12",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-123",
+   "address": "10.10.1.123",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-srv-mgmt-04",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-126",
+   "address": "10.10.1.126",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-mail-dmarc-01",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-128",
+   "address": "10.10.1.128",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-srv-hr-01",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-130",
+   "address": "10.10.1.130",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-srv-mail-01",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-135",
+   "address": "10.10.1.135",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-srv-ftp-01",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-150",
+   "address": "10.10.1.150",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-srv-dc-03",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-151",
+   "address": "10.10.1.151",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-srv-legal-01",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-154",
+   "address": "10.10.1.154",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-srv-file-03",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-161",
+   "address": "10.10.1.161",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-fs-0350",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-170",
+   "address": "10.10.1.170",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-srv-app-03",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-174",
+   "address": "10.10.1.174",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-app-train-71",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-175",
+   "address": "10.10.1.175",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-fs-0301",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-179",
+   "address": "10.10.1.179",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-app-04",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-184",
+   "address": "10.10.1.184",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-srv-audit-01",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-192",
+   "address": "10.10.1.192",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-srv-scan-01",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-194",
+   "address": "10.10.1.194",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-app-report-02",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-196",
+   "address": "10.10.1.196",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-mail-7712",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-202",
+   "address": "10.10.1.202",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-srv-wec-01",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-207",
+   "address": "10.10.1.207",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-dc01",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-208",
+   "address": "10.10.1.208",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-jump-01",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-211",
+   "address": "10.10.1.211",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-srv-dast-01",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-212",
+   "address": "10.10.1.212",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-srv-bi-04",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-213",
+   "address": "10.10.1.213",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-sql-01",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-217",
+   "address": "10.10.1.217",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-srv-rds-02",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-2-11",
+   "address": "10.10.2.11",
+   "subnet": "net-10-10-2-0-24",
+   "host": "host-srv-file-01",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-2-12",
+   "address": "10.10.2.12",
+   "subnet": "net-10-10-2-0-24",
+   "host": "host-srv-file-01",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-2-13",
+   "address": "10.10.2.13",
+   "subnet": "net-10-10-2-0-24",
+   "host": "host-srv-file-01",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-2-14",
+   "address": "10.10.2.14",
+   "subnet": "net-10-10-2-0-24",
+   "host": "host-srv-file-01",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-2-15",
+   "address": "10.10.2.15",
+   "subnet": "net-10-10-2-0-24",
+   "host": "host-ws-fin-05",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-2-16",
+   "address": "10.10.2.16",
+   "subnet": "net-10-10-2-0-24",
+   "host": "host-ws-fin-06",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-2-17",
+   "address": "10.10.2.17",
+   "subnet": "net-10-10-2-0-24",
+   "host": "host-ws-fin-07",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-2-20",
+   "address": "10.10.2.20",
+   "subnet": "net-10-10-2-0-24",
+   "host": "host-fs-02",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-2-25",
+   "address": "10.10.2.25",
+   "subnet": "net-10-10-2-0-24",
+   "host": "host-ws-trs-07",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-2-33",
+   "address": "10.10.2.33",
+   "subnet": "net-10-10-2-0-24",
+   "host": "host-ws-acc-09",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-2-44",
+   "address": "10.10.2.44",
+   "subnet": "net-10-10-2-0-24",
+   "host": "host-ws-fin-12",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-2-52",
+   "address": "10.10.2.52",
+   "subnet": "net-10-10-2-0-24",
+   "host": "host-ws-fin-30",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-2-89",
+   "address": "10.10.2.89",
+   "subnet": "net-10-10-2-0-24",
+   "host": "host-fin-lt-014",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-2-90",
+   "address": "10.10.2.90",
+   "subnet": "net-10-10-2-0-24",
+   "host": "host-ws-acc-04",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-2-92",
+   "address": "10.10.2.92",
+   "subnet": "net-10-10-2-0-24",
+   "host": "host-lt-ap-04",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-2-104",
+   "address": "10.10.2.104",
+   "subnet": "net-10-10-2-0-24",
+   "host": "host-ws-fin-11",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-2-134",
+   "address": "10.10.2.134",
+   "subnet": "net-10-10-2-0-24",
+   "host": "host-fin-ws-22",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-2-147",
+   "address": "10.10.2.147",
+   "subnet": "net-10-10-2-0-24",
+   "host": "host-fin-lt-052",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-2-148",
+   "address": "10.10.2.148",
+   "subnet": "net-10-10-2-0-24",
+   "host": "host-fin-lt-031",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-2-168",
+   "address": "10.10.2.168",
+   "subnet": "net-10-10-2-0-24",
+   "host": "host-ws-trs-04",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-2-184",
+   "address": "10.10.2.184",
+   "subnet": "net-10-10-2-0-24",
+   "host": "host-fin-lt-022",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-2-190",
+   "address": "10.10.2.190",
+   "subnet": "net-10-10-2-0-24",
+   "host": "host-lt-fin-15",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-3-11",
+   "address": "10.10.3.11",
+   "subnet": "net-10-10-3-0-24",
+   "host": "host-srv-file-01",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-3-12",
+   "address": "10.10.3.12",
+   "subnet": "net-10-10-3-0-24",
+   "host": "host-srv-file-01",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-3-13",
+   "address": "10.10.3.13",
+   "subnet": "net-10-10-3-0-24",
+   "host": "host-srv-file-01",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-3-14",
+   "address": "10.10.3.14",
+   "subnet": "net-10-10-3-0-24",
+   "host": "host-srv-file-01",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-3-15",
+   "address": "10.10.3.15",
+   "subnet": "net-10-10-3-0-24",
+   "host": "host-srv-file-01",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-3-16",
+   "address": "10.10.3.16",
+   "subnet": "net-10-10-3-0-24",
+   "host": "host-ws-mkt-06",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-3-20",
+   "address": "10.10.3.20",
+   "subnet": "net-10-10-3-0-24",
+   "host": "host-fs-01",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-3-21",
+   "address": "10.10.3.21",
+   "subnet": "net-10-10-3-0-24",
+   "host": "host-srv-sql-01",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-3-22",
+   "address": "10.10.3.22",
+   "subnet": "net-10-10-3-0-24",
+   "host": "host-srv-sql-02",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-3-40",
+   "address": "10.10.3.40",
+   "subnet": "net-10-10-3-0-24",
+   "host": null,
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-3-200",
+   "address": "10.10.3.200",
+   "subnet": "net-10-10-3-0-24",
+   "host": "host-dc-01",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-4-11",
+   "address": "10.10.4.11",
+   "subnet": "net-10-10-4-0-24",
+   "host": "host-srv-file-01",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-4-12",
+   "address": "10.10.4.12",
+   "subnet": "net-10-10-4-0-24",
+   "host": "host-srv-file-01",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-4-13",
+   "address": "10.10.4.13",
+   "subnet": "net-10-10-4-0-24",
+   "host": "host-ws-hr-03",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-4-14",
+   "address": "10.10.4.14",
+   "subnet": "net-10-10-4-0-24",
+   "host": "host-srv-file-01",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-4-22",
+   "address": "10.10.4.22",
+   "subnet": "net-10-10-4-0-24",
+   "host": "host-srv-db-02",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-4-27",
+   "address": "10.10.4.27",
+   "subnet": "net-10-10-4-0-24",
+   "host": "host-srv-app-07",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-4-30",
+   "address": "10.10.4.30",
+   "subnet": "net-10-10-4-0-24",
+   "host": "host-hr-ws-03",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-4-31",
+   "address": "10.10.4.31",
+   "subnet": "net-10-10-4-0-24",
+   "host": "host-srv-app-11",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-4-35",
+   "address": "10.10.4.35",
+   "subnet": "net-10-10-4-0-24",
+   "host": "host-srv-app-15",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-4-45",
+   "address": "10.10.4.45",
+   "subnet": "net-10-10-4-0-24",
+   "host": "host-prn-hr-02",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-4-62",
+   "address": "10.10.4.62",
+   "subnet": "net-10-10-4-0-24",
+   "host": "host-ws-hr-21",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-4-114",
+   "address": "10.10.4.114",
+   "subnet": "net-10-10-4-0-24",
+   "host": "host-hr-comms-88",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-4-140",
+   "address": "10.10.4.140",
+   "subnet": "net-10-10-4-0-24",
+   "host": "host-ws-hr-05",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-4-176",
+   "address": "10.10.4.176",
+   "subnet": "net-10-10-4-0-24",
+   "host": "host-lt-hr-07",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-4-211",
+   "address": "10.10.4.211",
+   "subnet": "net-10-10-4-0-24",
+   "host": "host-hr-req-9104",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-5-11",
+   "address": "10.10.5.11",
+   "subnet": "net-10-10-5-0-24",
+   "host": "host-srv-file-01",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-5-12",
+   "address": "10.10.5.12",
+   "subnet": "net-10-10-5-0-24",
+   "host": "host-srv-file-01",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-5-13",
+   "address": "10.10.5.13",
+   "subnet": "net-10-10-5-0-24",
+   "host": "host-srv-file-01",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-5-14",
+   "address": "10.10.5.14",
+   "subnet": "net-10-10-5-0-24",
+   "host": "host-ws-it-04",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-5-17",
+   "address": "10.10.5.17",
+   "subnet": "net-10-10-5-0-24",
+   "host": "host-app-07",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-5-20",
+   "address": "10.10.5.20",
+   "subnet": "net-10-10-5-0-24",
+   "host": "host-desktop-q1",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-5-21",
+   "address": "10.10.5.21",
+   "subnet": "net-10-10-5-0-24",
+   "host": "host-srv-erp-01",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-5-22",
+   "address": "10.10.5.22",
+   "subnet": "net-10-10-5-0-24",
+   "host": "host-srv-app-02",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-5-27",
+   "address": "10.10.5.27",
+   "subnet": "net-10-10-5-0-24",
+   "host": "host-srv-app-07",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-5-29",
+   "address": "10.10.5.29",
+   "subnet": "net-10-10-5-0-24",
+   "host": "host-k8s-0108",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-5-30",
+   "address": "10.10.5.30",
+   "subnet": "net-10-10-5-0-24",
+   "host": null,
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-5-43",
+   "address": "10.10.5.43",
+   "subnet": "net-10-10-5-0-24",
+   "host": "host-ws-hd-02",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-5-100",
+   "address": "10.10.5.100",
+   "subnet": "net-10-10-5-0-24",
+   "host": "host-prn-3f-02",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-5-109",
+   "address": "10.10.5.109",
+   "subnet": "net-10-10-5-0-24",
+   "host": "host-ws-qa-02",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-5-110",
+   "address": "10.10.5.110",
+   "subnet": "net-10-10-5-0-24",
+   "host": "host-ws-temp99",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-5-114",
+   "address": "10.10.5.114",
+   "subnet": "net-10-10-5-0-24",
+   "host": "host-lt-exa-03",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-5-124",
+   "address": "10.10.5.124",
+   "subnet": "net-10-10-5-0-24",
+   "host": "host-vpn-gw-01",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-5-136",
+   "address": "10.10.5.136",
+   "subnet": "net-10-10-5-0-24",
+   "host": "host-vpn-gw",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-5-138",
+   "address": "10.10.5.138",
+   "subnet": "net-10-10-5-0-24",
+   "host": "host-it-lt-004",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-5-146",
+   "address": "10.10.5.146",
+   "subnet": "net-10-10-5-0-24",
+   "host": "host-ws-it-40",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-5-170",
+   "address": "10.10.5.170",
+   "subnet": "net-10-10-5-0-24",
+   "host": "host-ws-it-22",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-5-171",
+   "address": "10.10.5.171",
+   "subnet": "net-10-10-5-0-24",
+   "host": "host-ws-des-15",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-5-176",
+   "address": "10.10.5.176",
+   "subnet": "net-10-10-5-0-24",
+   "host": "host-vpn-0091",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-5-190",
+   "address": "10.10.5.190",
+   "subnet": "net-10-10-5-0-24",
+   "host": "host-ws-it-17",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-5-191",
+   "address": "10.10.5.191",
+   "subnet": "net-10-10-5-0-24",
+   "host": "host-mbp-des-07",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-5-197",
+   "address": "10.10.5.197",
+   "subnet": "net-10-10-5-0-24",
+   "host": "host-mbp-data-03",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-5-211",
+   "address": "10.10.5.211",
+   "subnet": "net-10-10-5-0-24",
+   "host": "host-prn-0102",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-6-11",
+   "address": "10.10.6.11",
+   "subnet": "net-10-10-6-0-24",
+   "host": "host-srv-file-01",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-6-12",
+   "address": "10.10.6.12",
+   "subnet": "net-10-10-6-0-24",
+   "host": "host-srv-file-01",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-6-13",
+   "address": "10.10.6.13",
+   "subnet": "net-10-10-6-0-24",
+   "host": "host-srv-file-01",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-6-14",
+   "address": "10.10.6.14",
+   "subnet": "net-10-10-6-0-24",
+   "host": "host-srv-file-01",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-6-15",
+   "address": "10.10.6.15",
+   "subnet": "net-10-10-6-0-24",
+   "host": "host-srv-file-01",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-6-16",
+   "address": "10.10.6.16",
+   "subnet": "net-10-10-6-0-24",
+   "host": "host-srv-file-01",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-6-17",
+   "address": "10.10.6.17",
+   "subnet": "net-10-10-6-0-24",
+   "host": "host-srv-file-01",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-6-18",
+   "address": "10.10.6.18",
+   "subnet": "net-10-10-6-0-24",
+   "host": "host-srv-file-01",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-6-19",
+   "address": "10.10.6.19",
+   "subnet": "net-10-10-6-0-24",
+   "host": "host-srv-file-01",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-6-20",
+   "address": "10.10.6.20",
+   "subnet": "net-10-10-6-0-24",
+   "host": "host-srv-file-01",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-6-21",
+   "address": "10.10.6.21",
+   "subnet": "net-10-10-6-0-24",
+   "host": "host-srv-file-01",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-6-22",
+   "address": "10.10.6.22",
+   "subnet": "net-10-10-6-0-24",
+   "host": "host-srv-file-01",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-6-23",
+   "address": "10.10.6.23",
+   "subnet": "net-10-10-6-0-24",
+   "host": "host-eng-lt-02",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-6-30",
+   "address": "10.10.6.30",
+   "subnet": "net-10-10-6-0-24",
+   "host": "host-srv-prt-01",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-6-40",
+   "address": "10.10.6.40",
+   "subnet": "net-10-10-6-0-24",
+   "host": null,
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-6-90",
+   "address": "10.10.6.90",
+   "subnet": "net-10-10-6-0-24",
+   "host": "host-mbp-dev-14",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-6-101",
+   "address": "10.10.6.101",
+   "subnet": "net-10-10-6-0-24",
+   "host": "host-ws-eng-44",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-6-158",
+   "address": "10.10.6.158",
+   "subnet": "net-10-10-6-0-24",
+   "host": "host-ws-dev-28",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-6-159",
+   "address": "10.10.6.159",
+   "subnet": "net-10-10-6-0-24",
+   "host": "host-ws-dev-12",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-6-178",
+   "address": "10.10.6.178",
+   "subnet": "net-10-10-6-0-24",
+   "host": "host-ws-dev-11",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-6-187",
+   "address": "10.10.6.187",
+   "subnet": "net-10-10-6-0-24",
+   "host": "host-ws-eng-51",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-6-214",
+   "address": "10.10.6.214",
+   "subnet": "net-10-10-6-0-24",
+   "host": "host-lt-dev-31",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-7-5",
+   "address": "10.10.7.5",
+   "subnet": "net-10-10-7-0-24",
+   "host": "host-srv-rmm-01",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-7-11",
+   "address": "10.10.7.11",
+   "subnet": "net-10-10-7-0-24",
+   "host": "host-ws-sal-01",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-7-12",
+   "address": "10.10.7.12",
+   "subnet": "net-10-10-7-0-24",
+   "host": "host-ws-sal-02",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-7-13",
+   "address": "10.10.7.13",
+   "subnet": "net-10-10-7-0-24",
+   "host": "host-srv-file-01",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-7-14",
+   "address": "10.10.7.14",
+   "subnet": "net-10-10-7-0-24",
+   "host": "host-srv-file-01",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-7-15",
+   "address": "10.10.7.15",
+   "subnet": "net-10-10-7-0-24",
+   "host": "host-srv-file-01",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-7-16",
+   "address": "10.10.7.16",
+   "subnet": "net-10-10-7-0-24",
+   "host": "host-ws-sal-06",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-7-19",
+   "address": "10.10.7.19",
+   "subnet": "net-10-10-7-0-24",
+   "host": "host-ws-sal-09",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-7-21",
+   "address": "10.10.7.21",
+   "subnet": "net-10-10-7-0-24",
+   "host": "host-ws-sales-17",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-7-44",
+   "address": "10.10.7.44",
+   "subnet": "net-10-10-7-0-24",
+   "host": "host-ws-sal-14",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-7-59",
+   "address": "10.10.7.59",
+   "subnet": "net-10-10-7-0-24",
+   "host": "host-ws-sales-11",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-7-124",
+   "address": "10.10.7.124",
+   "subnet": "net-10-10-7-0-24",
+   "host": "host-lt-sal-09",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-7-152",
+   "address": "10.10.7.152",
+   "subnet": "net-10-10-7-0-24",
+   "host": "host-lt-sal-05",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-7-192",
+   "address": "10.10.7.192",
+   "subnet": "net-10-10-7-0-24",
+   "host": "host-ws-sales-03",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-8-5",
+   "address": "10.10.8.5",
+   "subnet": "net-10-10-8-0-24",
+   "host": null,
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-8-6",
+   "address": "10.10.8.6",
+   "subnet": "net-10-10-8-0-24",
+   "host": null,
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-8-7",
+   "address": "10.10.8.7",
+   "subnet": "net-10-10-8-0-24",
+   "host": null,
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-8-11",
+   "address": "10.10.8.11",
+   "subnet": "net-10-10-8-0-24",
+   "host": "host-srv-file-01",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-8-12",
+   "address": "10.10.8.12",
+   "subnet": "net-10-10-8-0-24",
+   "host": "host-ws-ops-02",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-8-13",
+   "address": "10.10.8.13",
+   "subnet": "net-10-10-8-0-24",
+   "host": "host-srv-file-01",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-8-14",
+   "address": "10.10.8.14",
+   "subnet": "net-10-10-8-0-24",
+   "host": "host-srv-file-01",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-8-15",
+   "address": "10.10.8.15",
+   "subnet": "net-10-10-8-0-24",
+   "host": "host-srv-file-01",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-8-16",
+   "address": "10.10.8.16",
+   "subnet": "net-10-10-8-0-24",
+   "host": "host-ws-ops-06",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-8-20",
+   "address": "10.10.8.20",
+   "subnet": "net-10-10-8-0-24",
+   "host": "host-srv-bkp-01",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-8-32",
+   "address": "10.10.8.32",
+   "subnet": "net-10-10-8-0-24",
+   "host": null,
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-8-59",
+   "address": "10.10.8.59",
+   "subnet": "net-10-10-8-0-24",
+   "host": "host-ops-lt-022",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-8-108",
+   "address": "10.10.8.108",
+   "subnet": "net-10-10-8-0-24",
+   "host": "host-ws-log-09",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-8-117",
+   "address": "10.10.8.117",
+   "subnet": "net-10-10-8-0-24",
+   "host": "host-ws-log-02",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-8-121",
+   "address": "10.10.8.121",
+   "subnet": "net-10-10-8-0-24",
+   "host": "host-ws-ops-17",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-8-130",
+   "address": "10.10.8.130",
+   "subnet": "net-10-10-8-0-24",
+   "host": "host-ws-ops-09",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-8-174",
+   "address": "10.10.8.174",
+   "subnet": "net-10-10-8-0-24",
+   "host": "host-ws-log-07",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-9-0",
+   "address": "10.10.9.0",
+   "subnet": "net-10-10-9-0-24",
+   "host": null,
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-9-4",
+   "address": "10.10.9.4",
+   "subnet": "net-10-10-9-0-24",
+   "host": null,
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-9-5",
+   "address": "10.10.9.5",
+   "subnet": "net-10-10-9-0-24",
+   "host": null,
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-9-11",
+   "address": "10.10.9.11",
+   "subnet": "net-10-10-9-0-24",
+   "host": "host-srv-file-01",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-9-12",
+   "address": "10.10.9.12",
+   "subnet": "net-10-10-9-0-24",
+   "host": "host-srv-file-01",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-9-30",
+   "address": "10.10.9.30",
+   "subnet": "net-10-10-9-0-24",
+   "host": null,
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-9-38",
+   "address": "10.10.9.38",
+   "subnet": "net-10-10-9-0-24",
+   "host": "host-ws-leg-09",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-11-102",
+   "address": "10.10.11.102",
+   "subnet": "net-10-10-11-0-24",
+   "host": "host-ws-prc-02",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-11-121",
+   "address": "10.10.11.121",
+   "subnet": "net-10-10-11-0-24",
+   "host": "host-ws-prc-03",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-11-207",
+   "address": "10.10.11.207",
+   "subnet": "net-10-10-11-0-24",
+   "host": "host-ws-prc-05",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-12-44",
+   "address": "10.10.12.44",
+   "subnet": "net-10-10-12-0-24",
+   "host": "host-ws-gst-01",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-12-148",
+   "address": "10.10.12.148",
+   "subnet": "net-10-10-12-0-24",
+   "host": "host-ws-rec-02",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-14-32",
+   "address": "10.10.14.32",
+   "subnet": "net-10-10-14-0-24",
+   "host": "host-ws-exec-02",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-20-100",
+   "address": "10.10.20.100",
+   "subnet": "net-10-10-20-0-24",
+   "host": "host-paw-02",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-20-103",
+   "address": "10.10.20.103",
+   "subnet": "net-10-10-20-0-24",
+   "host": "host-esx-7107",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-20-119",
+   "address": "10.10.20.119",
+   "subnet": "net-10-10-20-0-24",
+   "host": "host-paw-03",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-20-154",
+   "address": "10.10.20.154",
+   "subnet": "net-10-10-20-0-24",
+   "host": "host-esx-0040",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-20-214",
+   "address": "10.10.20.214",
+   "subnet": "net-10-10-20-0-24",
+   "host": "host-paw-04",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-0-0",
+   "address": "10.20.0.0",
+   "subnet": "net-10-20-0-0-24",
+   "host": null,
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-0-1",
+   "address": "10.20.0.1",
+   "subnet": "net-10-20-0-0-24",
+   "host": null,
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-0-5",
+   "address": "10.20.0.5",
+   "subnet": "net-10-20-0-0-24",
+   "host": "host-lnx-jump-01",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-0-11",
+   "address": "10.20.0.11",
+   "subnet": "net-10-20-0-0-24",
+   "host": "host-lnx-web-01",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-0-12",
+   "address": "10.20.0.12",
+   "subnet": "net-10-20-0-0-24",
+   "host": "host-lnx-web-02",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-0-30",
+   "address": "10.20.0.30",
+   "subnet": "net-10-20-0-0-24",
+   "host": "host-lnx-bld-01",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-0-31",
+   "address": "10.20.0.31",
+   "subnet": "net-10-20-0-0-24",
+   "host": "host-lnx-bld-02",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-0-65",
+   "address": "10.20.0.65",
+   "subnet": "net-10-20-0-0-24",
+   "host": "host-lnx-auth-04",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-0-124",
+   "address": "10.20.0.124",
+   "subnet": "net-10-20-0-0-24",
+   "host": "host-lnx-0101",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-0-152",
+   "address": "10.20.0.152",
+   "subnet": "net-10-20-0-0-24",
+   "host": "host-lnx-0233",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-0-172",
+   "address": "10.20.0.172",
+   "subnet": "net-10-20-0-0-24",
+   "host": "host-lnx-0505",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-0-184",
+   "address": "10.20.0.184",
+   "subnet": "net-10-20-0-0-24",
+   "host": "host-lnx-build-01",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-1-0",
+   "address": "10.20.1.0",
+   "subnet": "net-10-20-1-0-24",
+   "host": null,
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-1-10",
+   "address": "10.20.1.10",
+   "subnet": "net-10-20-1-0-24",
+   "host": "host-k8s-node-02",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-1-11",
+   "address": "10.20.1.11",
+   "subnet": "net-10-20-1-0-24",
+   "host": "host-ws-rec-01",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-1-45",
+   "address": "10.20.1.45",
+   "subnet": "net-10-20-1-0-24",
+   "host": "host-ws-hd-05",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-1-72",
+   "address": "10.20.1.72",
+   "subnet": "net-10-20-1-0-24",
+   "host": "host-ws-kiosk-02",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-2-24",
+   "address": "10.20.2.24",
+   "subnet": "net-10-20-2-0-24",
+   "host": "host-ws-leg-04",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-2-44",
+   "address": "10.20.2.44",
+   "subnet": "net-10-20-2-0-24",
+   "host": null,
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-2-47",
+   "address": "10.20.2.47",
+   "subnet": "net-10-20-2-0-24",
+   "host": null,
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-3-1",
+   "address": "10.20.3.1",
+   "subnet": "net-10-20-3-0-24",
+   "host": null,
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-3-15",
+   "address": "10.20.3.15",
+   "subnet": "net-10-20-3-0-24",
+   "host": null,
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-3-27",
+   "address": "10.20.3.27",
+   "subnet": "net-10-20-3-0-24",
+   "host": "host-ws-hr-07",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-3-32",
+   "address": "10.20.3.32",
+   "subnet": "net-10-20-3-0-24",
+   "host": "host-ws-hr-12",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-3-43",
+   "address": "10.20.3.43",
+   "subnet": "net-10-20-3-0-24",
+   "host": "host-lt-it-03",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-3-44",
+   "address": "10.20.3.44",
+   "subnet": "net-10-20-3-0-24",
+   "host": null,
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-3-66",
+   "address": "10.20.3.66",
+   "subnet": "net-10-20-3-0-24",
+   "host": null,
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-3-70",
+   "address": "10.20.3.70",
+   "subnet": "net-10-20-3-0-24",
+   "host": null,
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-3-91",
+   "address": "10.20.3.91",
+   "subnet": "net-10-20-3-0-24",
+   "host": "host-ws-it-14",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-4-0",
+   "address": "10.20.4.0",
+   "subnet": "net-10-20-4-0-24",
+   "host": null,
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-4-13",
+   "address": "10.20.4.13",
+   "subnet": "net-10-20-4-0-24",
+   "host": "host-ws-fin-03",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-4-15",
+   "address": "10.20.4.15",
+   "subnet": "net-10-20-4-0-24",
+   "host": "host-ws-fin-05",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-4-18",
+   "address": "10.20.4.18",
+   "subnet": "net-10-20-4-0-24",
+   "host": "host-ws-acc-08",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-4-19",
+   "address": "10.20.4.19",
+   "subnet": "net-10-20-4-0-24",
+   "host": "host-ws-fin-09",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-4-21",
+   "address": "10.20.4.21",
+   "subnet": "net-10-20-4-0-24",
+   "host": null,
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-4-27",
+   "address": "10.20.4.27",
+   "subnet": "net-10-20-4-0-24",
+   "host": null,
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-4-31",
+   "address": "10.20.4.31",
+   "subnet": "net-10-20-4-0-24",
+   "host": "host-ws-fin-12",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-4-34",
+   "address": "10.20.4.34",
+   "subnet": "net-10-20-4-0-24",
+   "host": "host-ws-fin-14",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-4-40",
+   "address": "10.20.4.40",
+   "subnet": "net-10-20-4-0-24",
+   "host": null,
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-4-52",
+   "address": "10.20.4.52",
+   "subnet": "net-10-20-4-0-24",
+   "host": "host-ws-pur-02",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-4-61",
+   "address": "10.20.4.61",
+   "subnet": "net-10-20-4-0-24",
+   "host": "host-ws-fin-21",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-4-66",
+   "address": "10.20.4.66",
+   "subnet": "net-10-20-4-0-24",
+   "host": "host-lt-acc-06",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-4-70",
+   "address": "10.20.4.70",
+   "subnet": "net-10-20-4-0-24",
+   "host": "host-lt-fin-08",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-4-90",
+   "address": "10.20.4.90",
+   "subnet": "net-10-20-4-0-24",
+   "host": "host-ops-lt-019",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-4-250",
+   "address": "10.20.4.250",
+   "subnet": "net-10-20-4-0-24",
+   "host": null,
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-5-12",
+   "address": "10.20.5.12",
+   "subnet": "net-10-20-5-0-24",
+   "host": null,
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-5-31",
+   "address": "10.20.5.31",
+   "subnet": "net-10-20-5-0-24",
+   "host": "host-ws-prj-11",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-5-33",
+   "address": "10.20.5.33",
+   "subnet": "net-10-20-5-0-24",
+   "host": null,
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-5-43",
+   "address": "10.20.5.43",
+   "subnet": "net-10-20-5-0-24",
+   "host": "host-ws-pr-03",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-5-61",
+   "address": "10.20.5.61",
+   "subnet": "net-10-20-5-0-24",
+   "host": null,
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-5-71",
+   "address": "10.20.5.71",
+   "subnet": "net-10-20-5-0-24",
+   "host": null,
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-5-77",
+   "address": "10.20.5.77",
+   "subnet": "net-10-20-5-0-24",
+   "host": null,
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-6-15",
+   "address": "10.20.6.15",
+   "subnet": "net-10-20-6-0-24",
+   "host": "host-ws-mkt-05",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-6-18",
+   "address": "10.20.6.18",
+   "subnet": "net-10-20-6-0-24",
+   "host": "host-ws-mkt-08",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-6-19",
+   "address": "10.20.6.19",
+   "subnet": "net-10-20-6-0-24",
+   "host": "host-ws-hr-09",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-6-40",
+   "address": "10.20.6.40",
+   "subnet": "net-10-20-6-0-24",
+   "host": null,
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-6-44",
+   "address": "10.20.6.44",
+   "subnet": "net-10-20-6-0-24",
+   "host": "host-ws-mkt-11",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-6-71",
+   "address": "10.20.6.71",
+   "subnet": "net-10-20-6-0-24",
+   "host": null,
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-6-88",
+   "address": "10.20.6.88",
+   "subnet": "net-10-20-6-0-24",
+   "host": "host-ws-hr-04",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-7-6",
+   "address": "10.20.7.6",
+   "subnet": "net-10-20-7-0-24",
+   "host": "host-ws-dev-06",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-7-19",
+   "address": "10.20.7.19",
+   "subnet": "net-10-20-7-0-24",
+   "host": "host-ws-sal-19",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-7-31",
+   "address": "10.20.7.31",
+   "subnet": "net-10-20-7-0-24",
+   "host": null,
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-7-42",
+   "address": "10.20.7.42",
+   "subnet": "net-10-20-7-0-24",
+   "host": "host-ws-mkt-08",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-7-55",
+   "address": "10.20.7.55",
+   "subnet": "net-10-20-7-0-24",
+   "host": null,
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-7-77",
+   "address": "10.20.7.77",
+   "subnet": "net-10-20-7-0-24",
+   "host": null,
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-8-19",
+   "address": "10.20.8.19",
+   "subnet": "net-10-20-8-0-24",
+   "host": "host-ws-ops-19",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-8-26",
+   "address": "10.20.8.26",
+   "subnet": "net-10-20-8-0-24",
+   "host": "host-ws-sup-06",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-8-52",
+   "address": "10.20.8.52",
+   "subnet": "net-10-20-8-0-24",
+   "host": null,
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-8-53",
+   "address": "10.20.8.53",
+   "subnet": "net-10-20-8-0-24",
+   "host": null,
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-8-55",
+   "address": "10.20.8.55",
+   "subnet": "net-10-20-8-0-24",
+   "host": null,
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-8-70",
+   "address": "10.20.8.70",
+   "subnet": "net-10-20-8-0-24",
+   "host": null,
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-9-7",
+   "address": "10.20.9.7",
+   "subnet": "net-10-20-9-0-24",
+   "host": "host-ws-it-07",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-9-12",
+   "address": "10.20.9.12",
+   "subnet": "net-10-20-9-0-24",
+   "host": "host-ws-it-12",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-9-17",
+   "address": "10.20.9.17",
+   "subnet": "net-10-20-9-0-24",
+   "host": "host-ws-eng-03",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-9-18",
+   "address": "10.20.9.18",
+   "subnet": "net-10-20-9-0-24",
+   "host": "host-ws-dev-08",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-9-21",
+   "address": "10.20.9.21",
+   "subnet": "net-10-20-9-0-24",
+   "host": null,
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-9-30",
+   "address": "10.20.9.30",
+   "subnet": "net-10-20-9-0-24",
+   "host": "host-ws-eng-30",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-9-31",
+   "address": "10.20.9.31",
+   "subnet": "net-10-20-9-0-24",
+   "host": "host-ws-it-31",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-9-35",
+   "address": "10.20.9.35",
+   "subnet": "net-10-20-9-0-24",
+   "host": "host-ws-dev-15",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-9-40",
+   "address": "10.20.9.40",
+   "subnet": "net-10-20-9-0-24",
+   "host": null,
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-9-44",
+   "address": "10.20.9.44",
+   "subnet": "net-10-20-9-0-24",
+   "host": null,
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-9-48",
+   "address": "10.20.9.48",
+   "subnet": "net-10-20-9-0-24",
+   "host": null,
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-9-51",
+   "address": "10.20.9.51",
+   "subnet": "net-10-20-9-0-24",
+   "host": "host-lt-eng-11",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-9-63",
+   "address": "10.20.9.63",
+   "subnet": "net-10-20-9-0-24",
+   "host": "host-ws-sec-03",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-9-72",
+   "address": "10.20.9.72",
+   "subnet": "net-10-20-9-0-24",
+   "host": null,
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-9-88",
+   "address": "10.20.9.88",
+   "subnet": "net-10-20-9-0-24",
+   "host": "host-lt-eng-30",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-9-200",
+   "address": "10.20.9.200",
+   "subnet": "net-10-20-9-0-24",
+   "host": null,
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-11-9",
+   "address": "10.20.11.9",
+   "subnet": "net-10-20-11-0-24",
+   "host": "host-ws-log-05",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-12-9",
+   "address": "10.20.12.9",
+   "subnet": "net-10-20-12-0-24",
+   "host": "host-ws-fac-09",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-12-13",
+   "address": "10.20.12.13",
+   "subnet": "net-10-20-12-0-24",
+   "host": "host-ws-leg-03",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-14-22",
+   "address": "10.20.14.22",
+   "subnet": "net-10-20-14-0-24",
+   "host": null,
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-15-7",
+   "address": "10.20.15.7",
+   "subnet": "net-10-20-15-0-24",
+   "host": "host-lt-sal-21",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-30-1",
+   "address": "10.20.30.1",
+   "subnet": "net-10-20-30-0-24",
+   "host": null,
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-20-30-250",
+   "address": "10.20.30.250",
+   "subnet": "net-10-20-30-0-24",
+   "host": null,
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-30-0-21",
+   "address": "10.30.0.21",
+   "subnet": "net-10-30-0-0-16",
+   "host": null,
+   "kind": "dmz",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-30-1-14",
+   "address": "10.30.1.14",
+   "subnet": "net-10-30-0-0-16",
+   "host": "host-srv-web-04",
+   "kind": "dmz",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-30-1-20",
+   "address": "10.30.1.20",
+   "subnet": "net-10-30-0-0-16",
+   "host": "host-srv-web-03",
+   "kind": "dmz",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-30-1-38",
+   "address": "10.30.1.38",
+   "subnet": "net-10-30-0-0-16",
+   "host": "host-srv-web-02",
+   "kind": "dmz",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-30-1-203",
+   "address": "10.30.1.203",
+   "subnet": "net-10-30-0-0-16",
+   "host": "host-web-01",
+   "kind": "dmz",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-30-2-11",
+   "address": "10.30.2.11",
+   "subnet": "net-10-30-0-0-16",
+   "host": null,
+   "kind": "dmz",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-30-2-12",
+   "address": "10.30.2.12",
+   "subnet": "net-10-30-0-0-16",
+   "host": null,
+   "kind": "dmz",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-30-2-14",
+   "address": "10.30.2.14",
+   "subnet": "net-10-30-0-0-16",
+   "host": "host-srv-app-04",
+   "kind": "dmz",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-30-3-20",
+   "address": "10.30.3.20",
+   "subnet": "net-10-30-0-0-16",
+   "host": null,
+   "kind": "dmz",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-30-3-21",
+   "address": "10.30.3.21",
+   "subnet": "net-10-30-0-0-16",
+   "host": "host-app-jv-03",
+   "kind": "dmz",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-30-4-8",
+   "address": "10.30.4.8",
+   "subnet": "net-10-30-0-0-16",
+   "host": null,
+   "kind": "dmz",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-30-5-20",
+   "address": "10.30.5.20",
+   "subnet": "net-10-30-0-0-16",
+   "host": null,
+   "kind": "dmz",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-30-6-14",
+   "address": "10.30.6.14",
+   "subnet": "net-10-30-0-0-16",
+   "host": null,
+   "kind": "dmz",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-30-9-17",
+   "address": "10.30.9.17",
+   "subnet": "net-10-30-0-0-16",
+   "host": null,
+   "kind": "dmz",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-40-0-10",
+   "address": "10.40.0.10",
+   "subnet": "net-10-40-0-0-16",
+   "host": null,
+   "kind": "cloud",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-40-0-11",
+   "address": "10.40.0.11",
+   "subnet": "net-10-40-0-0-16",
+   "host": null,
+   "kind": "cloud",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-40-2-31",
+   "address": "10.40.2.31",
+   "subnet": "net-10-40-0-0-16",
+   "host": null,
+   "kind": "cloud",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-40-2-35",
+   "address": "10.40.2.35",
+   "subnet": "net-10-40-0-0-16",
+   "host": null,
+   "kind": "cloud",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-40-3-1",
+   "address": "10.40.3.1",
+   "subnet": "net-10-40-0-0-16",
+   "host": null,
+   "kind": "cloud",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-40-3-17",
+   "address": "10.40.3.17",
+   "subnet": "net-10-40-0-0-16",
+   "host": "host-fin-ws-17",
+   "kind": "cloud",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-40-3-18",
+   "address": "10.40.3.18",
+   "subnet": "net-10-40-0-0-16",
+   "host": null,
+   "kind": "cloud",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-40-3-33",
+   "address": "10.40.3.33",
+   "subnet": "net-10-40-0-0-16",
+   "host": null,
+   "kind": "cloud",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-40-3-88",
+   "address": "10.40.3.88",
+   "subnet": "net-10-40-0-0-16",
+   "host": "host-fin-ws-09",
+   "kind": "cloud",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-40-5-12",
+   "address": "10.40.5.12",
+   "subnet": "net-10-40-0-0-16",
+   "host": null,
+   "kind": "cloud",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-40-5-19",
+   "address": "10.40.5.19",
+   "subnet": "net-10-40-0-0-16",
+   "host": null,
+   "kind": "cloud",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-40-5-21",
+   "address": "10.40.5.21",
+   "subnet": "net-10-40-0-0-16",
+   "host": null,
+   "kind": "cloud",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-40-6-20",
+   "address": "10.40.6.20",
+   "subnet": "net-10-40-0-0-16",
+   "host": "host-fs-fin-01",
+   "kind": "cloud",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-40-7-10",
+   "address": "10.40.7.10",
+   "subnet": "net-10-40-0-0-16",
+   "host": null,
+   "kind": "cloud",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-40-7-88",
+   "address": "10.40.7.88",
+   "subnet": "net-10-40-0-0-16",
+   "host": "host-app-03",
+   "kind": "cloud",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-40-8-12",
+   "address": "10.40.8.12",
+   "subnet": "net-10-40-0-0-16",
+   "host": "host-ops-ws-12",
+   "kind": "cloud",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-40-9-5",
+   "address": "10.40.9.5",
+   "subnet": "net-10-40-0-0-16",
+   "host": null,
+   "kind": "cloud",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-40-10-4",
+   "address": "10.40.10.4",
+   "subnet": "net-10-40-0-0-16",
+   "host": null,
+   "kind": "cloud",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-42-3-18",
+   "address": "10.42.3.18",
+   "subnet": "net-10-42-0-0-16",
+   "host": null,
+   "kind": "cloud",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-50-3-21",
+   "address": "10.50.3.21",
+   "subnet": "net-10-50-0-0-16",
+   "host": null,
+   "kind": "cloud",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-70-0-21",
+   "address": "10.70.0.21",
+   "subnet": "net-10-70-0-0-16",
+   "host": null,
+   "kind": "iot",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-70-0-22",
+   "address": "10.70.0.22",
+   "subnet": "net-10-70-0-0-16",
+   "host": null,
+   "kind": "iot",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-70-0-30",
+   "address": "10.70.0.30",
+   "subnet": "net-10-70-0-0-16",
+   "host": null,
+   "kind": "iot",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-80-2-13",
+   "address": "10.80.2.13",
+   "subnet": "net-10-80-0-0-16",
+   "host": null,
+   "kind": "ot",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-80-9-40",
+   "address": "10.80.9.40",
+   "subnet": "net-10-80-0-0-16",
+   "host": null,
+   "kind": "ot",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-90-1-13",
+   "address": "10.90.1.13",
+   "subnet": "net-10-90-0-0-16",
+   "host": "host-lab-win-03",
+   "kind": "site",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-90-1-17",
+   "address": "10.90.1.17",
+   "subnet": "net-10-90-0-0-16",
+   "host": "host-lab-win-07",
+   "kind": "site",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-90-1-63",
+   "address": "10.90.1.63",
+   "subnet": "net-10-90-0-0-16",
+   "host": "host-lab-pc-11",
+   "kind": "site",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-90-1-72",
+   "address": "10.90.1.72",
+   "subnet": "net-10-90-0-0-16",
+   "host": "host-lab-pc-07",
+   "kind": "site",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-90-1-88",
+   "address": "10.90.1.88",
+   "subnet": "net-10-90-0-0-16",
+   "host": "host-lab-srv-01",
+   "kind": "site",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-90-1-145",
+   "address": "10.90.1.145",
+   "subnet": "net-10-90-0-0-16",
+   "host": "host-lab-srv-02",
+   "kind": "site",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-90-1-177",
+   "address": "10.90.1.177",
+   "subnet": "net-10-90-0-0-16",
+   "host": "host-lab-win-09",
+   "kind": "site",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-99-0-42",
+   "address": "10.99.0.42",
+   "subnet": "net-10-99-0-0-16",
+   "host": null,
+   "kind": "vpn",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-99-0-77",
+   "address": "10.99.0.77",
+   "subnet": "net-10-99-0-0-16",
+   "host": null,
+   "kind": "vpn",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-99-1-3",
+   "address": "10.99.1.3",
+   "subnet": "net-10-99-0-0-16",
+   "host": "host-lab-pc-3",
+   "kind": "vpn",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-244-1-33",
+   "address": "10.244.1.33",
+   "subnet": "net-10-244-0-0-16",
+   "host": null,
+   "kind": "cloud",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-250-0-12",
+   "address": "10.250.0.12",
+   "subnet": "net-10-250-0-0-16",
+   "host": null,
+   "kind": "vpn",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-250-0-14",
+   "address": "10.250.0.14",
+   "subnet": "net-10-250-0-0-16",
+   "host": "host-dc-02",
+   "kind": "vpn",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-250-0-31",
+   "address": "10.250.0.31",
+   "subnet": "net-10-250-0-0-16",
+   "host": null,
+   "kind": "vpn",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-250-4-19",
+   "address": "10.250.4.19",
+   "subnet": "net-10-250-0-0-16",
+   "host": null,
+   "kind": "vpn",
+   "src": "observed"
+  },
+  {
+   "id": "ip-127-0-0-1",
+   "address": "127.0.0.1",
+   "subnet": "net-127-0-0-0-8",
+   "host": "host-ws-hr-03",
+   "kind": "loopback",
+   "src": "observed"
+  },
+  {
+   "id": "ip-172-16-50-87",
+   "address": "172.16.50.87",
+   "subnet": "net-172-16-50-0-24",
+   "host": null,
+   "kind": "guest",
+   "src": "observed"
+  }
+ ]
+}

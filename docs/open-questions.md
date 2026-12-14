@@ -45,3 +45,9 @@ Revoked or deprecated IDs still used in the content (replacement = MITRE `revoke
 - IndexedDB and `localStorage` behaviour on `file://` in Chromium, Edge and Firefox (per-file origin rules differ).
 - Lighthouse cannot audit `file://`; performance will be reported on the localhost and Pages builds.
 - Exam "copy/screenshot" protection in a browser can only deter, not prevent; document it as such.
+
+## Added in Phase 2
+- **Tactic labels after ATT&CK v20:** technique IDs were remapped, but some case `ttp` text still says "Defense Evasion". In v20 that tactic is split into *Stealth* and *Defense Impairment*. The text is left as is until a reviewer confirms which tactic each case means.
+- **CVE-2027-1180** in S14 is fictional on purpose (the company clock is 2027). It is labelled fictional in the scenario.
+- **Role-named hosts** (`MAIL-GW`, `EDGE-FW`, …) are modelled as appliances in the DMZ or management networks. Confirm this matches the story.
+- **Ratchet items:** see `data/quality/known-violations.json` and the Phase 2 report.

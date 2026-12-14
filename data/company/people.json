@@ -1,0 +1,8574 @@
+{
+ "note": "People, accounts and mailboxes of Dark Souls. `src` as in inventory.json.",
+ "people": [
+  {
+   "id": "per-a-abbas",
+   "name": "A. Abbas",
+   "account": "usr-a-abbas",
+   "dept": "dept-hr",
+   "title": "HR Business Partner",
+   "manager": "per-a-mansour",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-a-badr",
+   "name": "A. Badr",
+   "account": "usr-a-badr",
+   "dept": "dept-hr",
+   "title": "HR Officer",
+   "manager": "per-a-mansour",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-a-fahmy",
+   "name": "A. Fahmy",
+   "account": "usr-a-fahmy",
+   "dept": "dept-eng",
+   "title": "Software Engineer",
+   "manager": "per-a-farouk",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-a-farouk",
+   "name": "A. Farouk",
+   "account": "usr-a-farouk",
+   "dept": "dept-eng",
+   "title": "Engineering Manager",
+   "manager": "per-z-labib",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "lab"
+  },
+  {
+   "id": "per-a-fawzy",
+   "name": "A. Fawzy",
+   "account": "usr-a-fawzy",
+   "dept": "dept-fin",
+   "title": "Accountant",
+   "manager": "per-a-nabil",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-a-gamal",
+   "name": "A. Gamal",
+   "account": "usr-a-gamal",
+   "dept": "dept-prj",
+   "title": "PMO Lead",
+   "manager": "per-z-labib",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-a-habib",
+   "name": "A. Habib",
+   "account": "usr-a-habib",
+   "dept": "dept-mkt",
+   "title": "Digital Marketing Specialist",
+   "manager": "per-f-gamal",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-a-hamed",
+   "name": "A. Hamed",
+   "account": "usr-a-hamed",
+   "dept": "dept-fac",
+   "title": "Facilities Manager",
+   "manager": "per-z-labib",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-a-helmy",
+   "name": "A. Helmy",
+   "account": "usr-a-helmy",
+   "dept": "dept-it",
+   "title": "IT Manager",
+   "manager": "per-cio",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "lab"
+  },
+  {
+   "id": "per-a-kamal",
+   "name": "A. Kamal",
+   "account": "usr-a-kamal",
+   "dept": "dept-ops",
+   "title": "Logistics Coordinator",
+   "manager": "per-v-amin",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-a-kotb",
+   "name": "A. Kotb",
+   "account": "usr-a-kotb",
+   "dept": "dept-mkt",
+   "title": "Digital Marketing Specialist",
+   "manager": "per-f-gamal",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-a-mansour",
+   "name": "A. Mansour",
+   "account": "usr-a-mansour",
+   "dept": "dept-hr",
+   "title": "HR Manager",
+   "manager": "per-z-labib",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "lab"
+  },
+  {
+   "id": "per-a-morad",
+   "name": "A. Morad",
+   "account": "usr-a-morad",
+   "dept": "dept-mkt",
+   "title": "Content Specialist",
+   "manager": "per-f-gamal",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-a-mostafa",
+   "name": "A. Mostafa",
+   "account": "usr-a-mostafa",
+   "dept": "dept-mkt",
+   "title": "Content Specialist",
+   "manager": "per-f-gamal",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-a-nabil",
+   "name": "A. Nabil",
+   "account": "usr-a-nabil",
+   "dept": "dept-fin",
+   "title": "Finance Manager",
+   "manager": "per-cfo",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "lab"
+  },
+  {
+   "id": "per-a-osman",
+   "name": "A. Osman",
+   "account": "usr-a-osman",
+   "dept": "dept-leg",
+   "title": "Compliance Officer",
+   "manager": "per-h-awad",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-a-saeed",
+   "name": "A. Saeed",
+   "account": "usr-a-saeed",
+   "dept": "dept-hr",
+   "title": "HR Officer",
+   "manager": "per-a-mansour",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-a-sami",
+   "name": "A. Sami",
+   "account": "usr-a-sami",
+   "dept": "dept-fac",
+   "title": "Facilities Technician",
+   "manager": "per-a-hamed",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-a-soliman",
+   "name": "A. Soliman",
+   "account": "usr-a-soliman",
+   "dept": "dept-prc",
+   "title": "Procurement Manager",
+   "manager": "per-z-labib",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-a-tarek",
+   "name": "A. Tarek",
+   "account": "usr-a-tarek",
+   "dept": "dept-ops",
+   "title": "Warehouse Supervisor",
+   "manager": "per-v-amin",
+   "site": "site-alex",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-a-wahba",
+   "name": "A. Wahba",
+   "account": "usr-a-wahba",
+   "dept": "dept-hr",
+   "title": "HR Business Partner",
+   "manager": "per-a-mansour",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-b-hassan",
+   "name": "B. Hassan",
+   "account": "usr-b-hassan",
+   "dept": "dept-eng",
+   "title": "Software Engineer",
+   "manager": "per-a-farouk",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-b-nasser",
+   "name": "B. Nasser",
+   "account": "usr-b-nasser",
+   "dept": "dept-eng",
+   "title": "QA Engineer",
+   "manager": "per-a-farouk",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-b-sherif",
+   "name": "B. Sherif",
+   "account": "usr-b-sherif",
+   "dept": "dept-eng",
+   "title": "QA Engineer",
+   "manager": "per-a-farouk",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "lab"
+  },
+  {
+   "id": "per-c-mourad",
+   "name": "C. Mourad",
+   "account": "usr-c-mourad",
+   "dept": "dept-ops",
+   "title": "Dispatcher",
+   "manager": "per-v-amin",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "contractor",
+   "src": "lab"
+  },
+  {
+   "id": "per-cfo",
+   "name": "Rania Sobhy",
+   "account": "usr-cfo",
+   "dept": "dept-exe",
+   "title": "Chief Financial Officer",
+   "manager": "per-z-labib",
+   "site": "site-hq-cairo",
+   "mfa": "fido2",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-cio",
+   "name": "Hesham Fawzy",
+   "account": "usr-cio",
+   "dept": "dept-exe",
+   "title": "Chief Information Officer",
+   "manager": "per-z-labib",
+   "site": "site-hq-cairo",
+   "mfa": "fido2",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-ciso",
+   "name": "Dina Morsy",
+   "account": "usr-ciso",
+   "dept": "dept-exe",
+   "title": "Chief Information Security Officer",
+   "manager": "per-z-labib",
+   "site": "site-hq-cairo",
+   "mfa": "fido2",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-coo",
+   "name": "Adel Shawky",
+   "account": "usr-coo",
+   "dept": "dept-exe",
+   "title": "Chief Operating Officer",
+   "manager": "per-z-labib",
+   "site": "site-hq-cairo",
+   "mfa": "fido2",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-d-ali",
+   "name": "D. Ali",
+   "account": "usr-d-ali",
+   "dept": "dept-fac",
+   "title": "Receptionist",
+   "manager": "per-a-hamed",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-d-ashraf",
+   "name": "D. Ashraf",
+   "account": "usr-d-ashraf",
+   "dept": "dept-prc",
+   "title": "Vendor Management Officer",
+   "manager": "per-a-soliman",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-d-hegazy",
+   "name": "D. Hegazy",
+   "account": "usr-d-hegazy",
+   "dept": "dept-it",
+   "title": "Network Engineer",
+   "manager": "per-a-helmy",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "lab"
+  },
+  {
+   "id": "per-d-kamal",
+   "name": "D. Kamal",
+   "account": "usr-d-kamal",
+   "dept": "dept-fin",
+   "title": "Payroll Officer",
+   "manager": "per-a-nabil",
+   "site": "site-alex",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-d-lotfy",
+   "name": "D. Lotfy",
+   "account": "usr-d-lotfy",
+   "dept": "dept-it",
+   "title": "Network Engineer",
+   "manager": "per-a-helmy",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-d-mahfouz",
+   "name": "D. Mahfouz",
+   "account": "usr-d-mahfouz",
+   "dept": "dept-eng",
+   "title": "Software Engineer",
+   "manager": "per-a-farouk",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-d-mostafa",
+   "name": "D. Mostafa",
+   "account": "usr-d-mostafa",
+   "dept": "dept-fin",
+   "title": "Treasury Analyst",
+   "manager": "per-a-nabil",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "lab"
+  },
+  {
+   "id": "per-d-nabil",
+   "name": "D. Nabil",
+   "account": "usr-d-nabil",
+   "dept": "dept-eng",
+   "title": "Software Engineer",
+   "manager": "per-a-farouk",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-d-sami",
+   "name": "D. Sami",
+   "account": "usr-d-sami",
+   "dept": "dept-prc",
+   "title": "Buyer",
+   "manager": "per-a-soliman",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-d-samy",
+   "name": "D. Samy",
+   "account": "usr-d-samy",
+   "dept": "dept-mkt",
+   "title": "Content Specialist",
+   "manager": "per-f-gamal",
+   "site": "site-alex",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-d-wael",
+   "name": "D. Wael",
+   "account": "usr-d-wael",
+   "dept": "dept-ops",
+   "title": "Dispatcher",
+   "manager": "per-v-amin",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-e-admin",
+   "name": "E. Admin",
+   "account": "usr-e-admin",
+   "dept": "dept-fac",
+   "title": "Receptionist",
+   "manager": "per-a-hamed",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-e-farouk",
+   "name": "E. Farouk",
+   "account": "usr-e-farouk",
+   "dept": "dept-fin",
+   "title": "Treasury Analyst",
+   "manager": "per-a-nabil",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-e-fouad",
+   "name": "E. Fouad",
+   "account": "usr-e-fouad",
+   "dept": "dept-fac",
+   "title": "Receptionist",
+   "manager": "per-a-hamed",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-e-kamel",
+   "name": "E. Kamel",
+   "account": "usr-e-kamel",
+   "dept": "dept-hr",
+   "title": "Recruiter",
+   "manager": "per-a-mansour",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "lab"
+  },
+  {
+   "id": "per-e-salah",
+   "name": "E. Salah",
+   "account": "usr-e-salah",
+   "dept": "dept-eng",
+   "title": "DevOps Engineer",
+   "manager": "per-a-farouk",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-f-adel",
+   "name": "F. Adel",
+   "account": "usr-f-adel",
+   "dept": "dept-fac",
+   "title": "Receptionist",
+   "manager": "per-a-hamed",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-f-gamal",
+   "name": "F. Gamal",
+   "account": "usr-f-gamal",
+   "dept": "dept-mkt",
+   "title": "Marketing Manager",
+   "manager": "per-z-labib",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "lab"
+  },
+  {
+   "id": "per-f-hany",
+   "name": "F. Hany",
+   "account": "usr-f-hany",
+   "dept": "dept-eng",
+   "title": "Software Engineer",
+   "manager": "per-a-farouk",
+   "site": "site-alex",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-f-kamel",
+   "name": "F. Kamel",
+   "account": "usr-f-kamel",
+   "dept": "dept-prj",
+   "title": "Project Manager",
+   "manager": "per-a-gamal",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-f-lotfy",
+   "name": "F. Lotfy",
+   "account": "usr-f-lotfy",
+   "dept": "dept-fin",
+   "title": "Accountant",
+   "manager": "per-a-nabil",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-f-mostafa",
+   "name": "F. Mostafa",
+   "account": "usr-f-mostafa",
+   "dept": "dept-prj",
+   "title": "Business Analyst",
+   "manager": "per-a-gamal",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-f-nour",
+   "name": "F. Nour",
+   "account": "usr-f-nour",
+   "dept": "dept-mkt",
+   "title": "Content Specialist",
+   "manager": "per-f-gamal",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-f-rashed",
+   "name": "F. Rashed",
+   "account": "usr-f-rashed",
+   "dept": "dept-sal",
+   "title": "Sales Executive",
+   "manager": "per-k-nabil",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-f-salem",
+   "name": "F. Salem",
+   "account": "usr-f-salem",
+   "dept": "dept-hr",
+   "title": "HR Officer",
+   "manager": "per-a-mansour",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-f-sami",
+   "name": "F. Sami",
+   "account": "usr-f-sami",
+   "dept": "dept-hr",
+   "title": "HR Business Partner",
+   "manager": "per-a-mansour",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-fw-admin2",
+   "name": "FW. Admin",
+   "account": "usr-fw-admin2",
+   "dept": "dept-fac",
+   "title": "Receptionist",
+   "manager": "per-a-hamed",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-g-hosny",
+   "name": "G. Hosny",
+   "account": "usr-g-hosny",
+   "dept": "dept-it",
+   "title": "Network Engineer",
+   "manager": "per-a-helmy",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-g-saber",
+   "name": "G. Saber",
+   "account": "usr-g-saber",
+   "dept": "dept-prc",
+   "title": "Buyer",
+   "manager": "per-a-soliman",
+   "site": "site-alex",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-g-youssef",
+   "name": "G. Youssef",
+   "account": "usr-g-youssef",
+   "dept": "dept-eng",
+   "title": "DevOps Engineer",
+   "manager": "per-a-farouk",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "lab"
+  },
+  {
+   "id": "per-h-adel",
+   "name": "H. Adel",
+   "account": "usr-h-adel",
+   "dept": "dept-fin",
+   "title": "Accountant",
+   "manager": "per-a-nabil",
+   "site": "site-alex",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-h-awad",
+   "name": "H. Awad",
+   "account": "usr-h-awad",
+   "dept": "dept-leg",
+   "title": "Head of Legal & Compliance",
+   "manager": "per-z-labib",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "lab"
+  },
+  {
+   "id": "per-h-gamal",
+   "name": "H. Gamal",
+   "account": "usr-h-gamal",
+   "dept": "dept-fin",
+   "title": "Payroll Officer",
+   "manager": "per-a-nabil",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-h-lotfy",
+   "name": "H. Lotfy",
+   "account": "usr-h-lotfy",
+   "dept": "dept-fin",
+   "title": "Payroll Officer",
+   "manager": "per-a-nabil",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-h-mansour",
+   "name": "H. Mansour",
+   "account": "usr-h-mansour",
+   "dept": "dept-fin",
+   "title": "Accounts Payable Specialist",
+   "manager": "per-a-nabil",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-h-mostafa",
+   "name": "H. Mostafa",
+   "account": "usr-h-mostafa",
+   "dept": "dept-fin",
+   "title": "Treasury Analyst",
+   "manager": "per-a-nabil",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-h-nabil",
+   "name": "H. Nabil",
+   "account": "usr-h-nabil",
+   "dept": "dept-mkt",
+   "title": "Content Specialist",
+   "manager": "per-f-gamal",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-h-nour",
+   "name": "H. Nour",
+   "account": "usr-h-nour",
+   "dept": "dept-fin",
+   "title": "Accountant",
+   "manager": "per-a-nabil",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-h-osama",
+   "name": "H. Osama",
+   "account": "usr-h-osama",
+   "dept": "dept-it",
+   "title": "Cloud Engineer",
+   "manager": "per-a-helmy",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-h-saeed",
+   "name": "H. Saeed",
+   "account": "usr-h-saeed",
+   "dept": "dept-hr",
+   "title": "HR Business Partner",
+   "manager": "per-a-mansour",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-h-samy",
+   "name": "H. Samy",
+   "account": "usr-h-samy",
+   "dept": "dept-prc",
+   "title": "Buyer",
+   "manager": "per-a-soliman",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-h-selim",
+   "name": "H. Selim",
+   "account": "usr-h-selim",
+   "dept": "dept-ops",
+   "title": "Logistics Coordinator",
+   "manager": "per-v-amin",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-h-taha",
+   "name": "H. Taha",
+   "account": "usr-h-taha",
+   "dept": "dept-prj",
+   "title": "Project Manager",
+   "manager": "per-a-gamal",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-h-tawfik",
+   "name": "H. Tawfik",
+   "account": "usr-h-tawfik",
+   "dept": "dept-prc",
+   "title": "Buyer",
+   "manager": "per-a-soliman",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-h-wahba",
+   "name": "H. Wahba",
+   "account": "usr-h-wahba",
+   "dept": "dept-it",
+   "title": "Service Desk Analyst",
+   "manager": "per-a-helmy",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "lab"
+  },
+  {
+   "id": "per-h-younis",
+   "name": "H. Younis",
+   "account": "usr-h-younis",
+   "dept": "dept-ops",
+   "title": "Dispatcher",
+   "manager": "per-v-amin",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-h-zaki",
+   "name": "H. Zaki",
+   "account": "usr-h-zaki",
+   "dept": "dept-ops",
+   "title": "Warehouse Supervisor",
+   "manager": "per-v-amin",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-hd-amr",
+   "name": "HD. Amr",
+   "account": "usr-hd-amr",
+   "dept": "dept-it",
+   "title": "Network Engineer",
+   "manager": "per-a-helmy",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-hd-karim",
+   "name": "HD. Karim",
+   "account": "usr-hd-karim",
+   "dept": "dept-it",
+   "title": "Network Engineer",
+   "manager": "per-a-helmy",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-i-abbas",
+   "name": "I. Abbas",
+   "account": "usr-i-abbas",
+   "dept": "dept-mkt",
+   "title": "Content Specialist",
+   "manager": "per-f-gamal",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-i-hamdy",
+   "name": "I. Hamdy",
+   "account": "usr-i-hamdy",
+   "dept": "dept-eng",
+   "title": "DevOps Engineer",
+   "manager": "per-a-farouk",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "lab"
+  },
+  {
+   "id": "per-i-mahrous",
+   "name": "I. Mahrous",
+   "account": "usr-i-mahrous",
+   "dept": "dept-leg",
+   "title": "Legal Counsel",
+   "manager": "per-h-awad",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "lab"
+  },
+  {
+   "id": "per-i-nabil",
+   "name": "I. Nabil",
+   "account": "usr-i-nabil",
+   "dept": "dept-fin",
+   "title": "Treasury Analyst",
+   "manager": "per-a-nabil",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-it-auto",
+   "name": "IT. Auto",
+   "account": "usr-it-auto",
+   "dept": "dept-mkt",
+   "title": "Content Specialist",
+   "manager": "per-f-gamal",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-it-desk1",
+   "name": "IT. Desk",
+   "account": "usr-it-desk1",
+   "dept": "dept-fac",
+   "title": "Facilities Technician",
+   "manager": "per-a-hamed",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-it-helpdesk3",
+   "name": "IT. Helpdesk",
+   "account": "usr-it-helpdesk3",
+   "dept": "dept-fac",
+   "title": "Receptionist",
+   "manager": "per-a-hamed",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-it-ops2",
+   "name": "IT. Ops",
+   "account": "usr-it-ops2",
+   "dept": "dept-prj",
+   "title": "Business Analyst",
+   "manager": "per-a-gamal",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-it-support2",
+   "name": "IT. Support",
+   "account": "usr-it-support2",
+   "dept": "dept-fin",
+   "title": "Payroll Officer",
+   "manager": "per-a-nabil",
+   "site": "site-alex",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-it-tech1",
+   "name": "IT. Tech",
+   "account": "usr-it-tech1",
+   "dept": "dept-it",
+   "title": "Systems Administrator",
+   "manager": "per-a-helmy",
+   "site": "site-alex",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-j-atef",
+   "name": "J. Atef",
+   "account": "usr-j-atef",
+   "dept": "dept-leg",
+   "title": "Legal Counsel",
+   "manager": "per-h-awad",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-j-doe",
+   "name": "J. Doe",
+   "account": "usr-j-doe",
+   "dept": "dept-sal",
+   "title": "Account Manager",
+   "manager": "per-k-nabil",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-j-fathy",
+   "name": "J. Fathy",
+   "account": "usr-j-fathy",
+   "dept": "dept-sal",
+   "title": "Account Manager",
+   "manager": "per-k-nabil",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-j-hamdy",
+   "name": "J. Hamdy",
+   "account": "usr-j-hamdy",
+   "dept": "dept-mkt",
+   "title": "Digital Marketing Specialist",
+   "manager": "per-f-gamal",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-j-rafik",
+   "name": "J. Rafik",
+   "account": "usr-j-rafik",
+   "dept": "dept-eng",
+   "title": "QA Engineer",
+   "manager": "per-a-farouk",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "lab"
+  },
+  {
+   "id": "per-k-adel",
+   "name": "K. Adel",
+   "account": "usr-k-adel",
+   "dept": "dept-ops",
+   "title": "Dispatcher",
+   "manager": "per-v-amin",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-k-amr",
+   "name": "K. Amr",
+   "account": "usr-k-amr",
+   "dept": "dept-fin",
+   "title": "Accounts Payable Specialist",
+   "manager": "per-a-nabil",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-k-badr",
+   "name": "K. Badr",
+   "account": "usr-k-badr",
+   "dept": "dept-eng",
+   "title": "Software Engineer",
+   "manager": "per-a-farouk",
+   "site": "site-alex",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-k-fouad",
+   "name": "K. Fouad",
+   "account": "usr-k-fouad",
+   "dept": "dept-fin",
+   "title": "Payroll Officer",
+   "manager": "per-a-nabil",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-k-hosny",
+   "name": "K. Hosny",
+   "account": "usr-k-hosny",
+   "dept": "dept-eng",
+   "title": "Software Engineer",
+   "manager": "per-a-farouk",
+   "site": "site-alex",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-k-leaver",
+   "name": "K. Leaver",
+   "account": "usr-k-leaver",
+   "dept": "dept-sal",
+   "title": "Account Manager",
+   "manager": "per-k-nabil",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "lab"
+  },
+  {
+   "id": "per-k-morsi",
+   "name": "K. Morsi",
+   "account": "usr-k-morsi",
+   "dept": "dept-mkt",
+   "title": "Digital Marketing Specialist",
+   "manager": "per-f-gamal",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-k-morsy",
+   "name": "K. Morsy",
+   "account": "usr-k-morsy",
+   "dept": "dept-eng",
+   "title": "Software Engineer",
+   "manager": "per-a-farouk",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "lab"
+  },
+  {
+   "id": "per-k-mounir",
+   "name": "K. Mounir",
+   "account": "usr-k-mounir",
+   "dept": "dept-fin",
+   "title": "Treasury Analyst",
+   "manager": "per-a-nabil",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-k-nabil",
+   "name": "K. Nabil",
+   "account": "usr-k-nabil",
+   "dept": "dept-sal",
+   "title": "Sales Director",
+   "manager": "per-z-labib",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "lab"
+  },
+  {
+   "id": "per-k-nader",
+   "name": "K. Nader",
+   "account": "usr-k-nader",
+   "dept": "dept-sal",
+   "title": "Sales Executive",
+   "manager": "per-k-nabil",
+   "site": "site-alex",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-k-samir",
+   "name": "K. Samir",
+   "account": "usr-k-samir",
+   "dept": "dept-eng",
+   "title": "DevOps Engineer",
+   "manager": "per-a-farouk",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-k-wahba",
+   "name": "K. Wahba",
+   "account": "usr-k-wahba",
+   "dept": "dept-sal",
+   "title": "Account Manager",
+   "manager": "per-k-nabil",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-k-younes",
+   "name": "K. Younes",
+   "account": "usr-k-younes",
+   "dept": "dept-hr",
+   "title": "Recruiter",
+   "manager": "per-a-mansour",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-k-zaher",
+   "name": "K. Zaher",
+   "account": "usr-k-zaher",
+   "dept": "dept-mkt",
+   "title": "Digital Marketing Specialist",
+   "manager": "per-f-gamal",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-l-essam",
+   "name": "L. Essam",
+   "account": "usr-l-essam",
+   "dept": "dept-prj",
+   "title": "Business Analyst",
+   "manager": "per-a-gamal",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-l-fathy",
+   "name": "L. Fathy",
+   "account": "usr-l-fathy",
+   "dept": "dept-mkt",
+   "title": "Content Specialist",
+   "manager": "per-f-gamal",
+   "site": "site-alex",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-l-gamal",
+   "name": "L. Gamal",
+   "account": "usr-l-gamal",
+   "dept": "dept-fin",
+   "title": "Payroll Officer",
+   "manager": "per-a-nabil",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-l-hamdy",
+   "name": "L. Hamdy",
+   "account": "usr-l-hamdy",
+   "dept": "dept-sal",
+   "title": "Sales Executive",
+   "manager": "per-k-nabil",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-l-hamza",
+   "name": "L. Hamza",
+   "account": "usr-l-hamza",
+   "dept": "dept-fin",
+   "title": "Treasury Analyst",
+   "manager": "per-a-nabil",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-l-hassan",
+   "name": "L. Hassan",
+   "account": "usr-l-hassan",
+   "dept": "dept-fin",
+   "title": "Payroll Officer",
+   "manager": "per-a-nabil",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "lab"
+  },
+  {
+   "id": "per-l-mounir",
+   "name": "L. Mounir",
+   "account": "usr-l-mounir",
+   "dept": "dept-eng",
+   "title": "Software Engineer",
+   "manager": "per-a-farouk",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-l-nour",
+   "name": "L. Nour",
+   "account": "usr-l-nour",
+   "dept": "dept-eng",
+   "title": "DevOps Engineer",
+   "manager": "per-a-farouk",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "lab"
+  },
+  {
+   "id": "per-m-adel",
+   "name": "M. Adel",
+   "account": "usr-m-adel",
+   "dept": "dept-mkt",
+   "title": "Digital Marketing Specialist",
+   "manager": "per-f-gamal",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "lab"
+  },
+  {
+   "id": "per-m-adly",
+   "name": "M. Adly",
+   "account": "usr-m-adly",
+   "dept": "dept-ops",
+   "title": "Logistics Coordinator",
+   "manager": "per-v-amin",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-m-amin",
+   "name": "M. Amin",
+   "account": "usr-m-amin",
+   "dept": "dept-mkt",
+   "title": "Content Specialist",
+   "manager": "per-f-gamal",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-m-anwar",
+   "name": "M. Anwar",
+   "account": "usr-m-anwar",
+   "dept": "dept-fin",
+   "title": "Accountant",
+   "manager": "per-a-nabil",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-m-boslan",
+   "name": "M. Boslan",
+   "account": "usr-m-boslan",
+   "dept": "dept-fin",
+   "title": "Payroll Officer",
+   "manager": "per-a-nabil",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-m-farid",
+   "name": "M. Farid",
+   "account": "usr-m-farid",
+   "dept": "dept-sal",
+   "title": "Sales Executive",
+   "manager": "per-k-nabil",
+   "site": "site-alex",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-m-gaber",
+   "name": "M. Gaber",
+   "account": "usr-m-gaber",
+   "dept": "dept-leg",
+   "title": "Legal Counsel",
+   "manager": "per-h-awad",
+   "site": "site-alex",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-m-gamal",
+   "name": "M. Gamal",
+   "account": "usr-m-gamal",
+   "dept": "dept-hr",
+   "title": "HR Officer",
+   "manager": "per-a-mansour",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-m-habib",
+   "name": "M. Habib",
+   "account": "usr-m-habib",
+   "dept": "dept-fin",
+   "title": "Treasury Analyst",
+   "manager": "per-a-nabil",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-m-hany",
+   "name": "M. Hany",
+   "account": "usr-m-hany",
+   "dept": "dept-prc",
+   "title": "Vendor Management Officer",
+   "manager": "per-a-soliman",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-m-kareem",
+   "name": "M. Kareem",
+   "account": "usr-m-kareem",
+   "dept": "dept-it",
+   "title": "Network Engineer",
+   "manager": "per-a-helmy",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-m-mansour",
+   "name": "M. Mansour",
+   "account": "usr-m-mansour",
+   "dept": "dept-prj",
+   "title": "Project Manager",
+   "manager": "per-a-gamal",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-m-osama",
+   "name": "M. Osama",
+   "account": "usr-m-osama",
+   "dept": "dept-mkt",
+   "title": "Content Specialist",
+   "manager": "per-f-gamal",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-m-osman",
+   "name": "M. Osman",
+   "account": "usr-m-osman",
+   "dept": "dept-fac",
+   "title": "Facilities Technician",
+   "manager": "per-a-hamed",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-m-raafat",
+   "name": "M. Raafat",
+   "account": "usr-m-raafat",
+   "dept": "dept-ops",
+   "title": "Warehouse Supervisor",
+   "manager": "per-v-amin",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-m-rashad",
+   "name": "M. Rashad",
+   "account": "usr-m-rashad",
+   "dept": "dept-fin",
+   "title": "Payroll Officer",
+   "manager": "per-a-nabil",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-m-saeed",
+   "name": "M. Saeed",
+   "account": "usr-m-saeed",
+   "dept": "dept-fin",
+   "title": "Accounts Payable Specialist",
+   "manager": "per-a-nabil",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-m-salah",
+   "name": "M. Salah",
+   "account": "usr-m-salah",
+   "dept": "dept-hr",
+   "title": "HR Business Partner",
+   "manager": "per-a-mansour",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-m-samir",
+   "name": "M. Samir",
+   "account": "usr-m-samir",
+   "dept": "dept-fac",
+   "title": "Facilities Technician",
+   "manager": "per-a-hamed",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-m-tawfik",
+   "name": "M. Tawfik",
+   "account": "usr-m-tawfik",
+   "dept": "dept-eng",
+   "title": "Software Engineer",
+   "manager": "per-a-farouk",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "lab"
+  },
+  {
+   "id": "per-m-wahid",
+   "name": "M. Wahid",
+   "account": "usr-m-wahid",
+   "dept": "dept-mkt",
+   "title": "Content Specialist",
+   "manager": "per-f-gamal",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-m-youssef",
+   "name": "M. Youssef",
+   "account": "usr-m-youssef",
+   "dept": "dept-it",
+   "title": "Service Desk Analyst",
+   "manager": "per-a-helmy",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-m-zaki",
+   "name": "M. Zaki",
+   "account": "usr-m-zaki",
+   "dept": "dept-mkt",
+   "title": "Content Specialist",
+   "manager": "per-f-gamal",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "lab"
+  },
+  {
+   "id": "per-n-adel",
+   "name": "N. Adel",
+   "account": "usr-n-adel",
+   "dept": "dept-fin",
+   "title": "Payroll Officer",
+   "manager": "per-a-nabil",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-n-adly",
+   "name": "N. Adly",
+   "account": "usr-n-adly",
+   "dept": "dept-sal",
+   "title": "Account Manager",
+   "manager": "per-k-nabil",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-n-badr",
+   "name": "N. Badr",
+   "account": "usr-n-badr",
+   "dept": "dept-eng",
+   "title": "DevOps Engineer",
+   "manager": "per-a-farouk",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "lab"
+  },
+  {
+   "id": "per-n-ezz",
+   "name": "N. Ezz",
+   "account": "usr-n-ezz",
+   "dept": "dept-hr",
+   "title": "Recruiter",
+   "manager": "per-a-mansour",
+   "site": "site-alex",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-n-fathy",
+   "name": "N. Fathy",
+   "account": "usr-n-fathy",
+   "dept": "dept-hr",
+   "title": "HR Business Partner",
+   "manager": "per-a-mansour",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "lab"
+  },
+  {
+   "id": "per-n-hamdy",
+   "name": "N. Hamdy",
+   "account": "usr-n-hamdy",
+   "dept": "dept-prc",
+   "title": "Vendor Management Officer",
+   "manager": "per-a-soliman",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-n-ibrahim",
+   "name": "N. Ibrahim",
+   "account": "usr-n-ibrahim",
+   "dept": "dept-mkt",
+   "title": "Content Specialist",
+   "manager": "per-f-gamal",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "lab"
+  },
+  {
+   "id": "per-n-saber",
+   "name": "N. Saber",
+   "account": "usr-n-saber",
+   "dept": "dept-prc",
+   "title": "Vendor Management Officer",
+   "manager": "per-a-soliman",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-n-samir",
+   "name": "N. Samir",
+   "account": "usr-n-samir",
+   "dept": "dept-hr",
+   "title": "HR Business Partner",
+   "manager": "per-a-mansour",
+   "site": "site-alex",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-n-samy",
+   "name": "N. Samy",
+   "account": "usr-n-samy",
+   "dept": "dept-hr",
+   "title": "Recruiter",
+   "manager": "per-a-mansour",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-n-selim",
+   "name": "N. Selim",
+   "account": "usr-n-selim",
+   "dept": "dept-prc",
+   "title": "Buyer",
+   "manager": "per-a-soliman",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-n-tawfik",
+   "name": "N. Tawfik",
+   "account": "usr-n-tawfik",
+   "dept": "dept-prc",
+   "title": "Buyer",
+   "manager": "per-a-soliman",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-n-zaki",
+   "name": "N. Zaki",
+   "account": "usr-n-zaki",
+   "dept": "dept-eng",
+   "title": "Software Engineer",
+   "manager": "per-a-farouk",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-o-badr",
+   "name": "O. Badr",
+   "account": "usr-o-badr",
+   "dept": "dept-mkt",
+   "title": "Content Specialist",
+   "manager": "per-f-gamal",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-o-fares",
+   "name": "O. Fares",
+   "account": "usr-o-fares",
+   "dept": "dept-eng",
+   "title": "QA Engineer",
+   "manager": "per-a-farouk",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-o-hamdy",
+   "name": "O. Hamdy",
+   "account": "usr-o-hamdy",
+   "dept": "dept-ops",
+   "title": "Dispatcher",
+   "manager": "per-v-amin",
+   "site": "site-alex",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-o-kamal",
+   "name": "O. Kamal",
+   "account": "usr-o-kamal",
+   "dept": "dept-eng",
+   "title": "Software Engineer",
+   "manager": "per-a-farouk",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "lab"
+  },
+  {
+   "id": "per-o-kassem",
+   "name": "O. Kassem",
+   "account": "usr-o-kassem",
+   "dept": "dept-fin",
+   "title": "Treasury Analyst",
+   "manager": "per-a-nabil",
+   "site": "site-alex",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-o-lotfy",
+   "name": "O. Lotfy",
+   "account": "usr-o-lotfy",
+   "dept": "dept-eng",
+   "title": "DevOps Engineer",
+   "manager": "per-a-farouk",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-o-rashed",
+   "name": "O. Rashed",
+   "account": "usr-o-rashed",
+   "dept": "dept-eng",
+   "title": "QA Engineer",
+   "manager": "per-a-farouk",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "lab"
+  },
+  {
+   "id": "per-o-saeed",
+   "name": "O. Saeed",
+   "account": "usr-o-saeed",
+   "dept": "dept-hr",
+   "title": "HR Officer",
+   "manager": "per-a-mansour",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-o-younis",
+   "name": "O. Younis",
+   "account": "usr-o-younis",
+   "dept": "dept-fin",
+   "title": "Accountant",
+   "manager": "per-a-nabil",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-p-adly",
+   "name": "P. Adly",
+   "account": "usr-p-adly",
+   "dept": "dept-ops",
+   "title": "Logistics Coordinator",
+   "manager": "per-v-amin",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-p-nour",
+   "name": "P. Nour",
+   "account": "usr-p-nour",
+   "dept": "dept-fin",
+   "title": "Accountant",
+   "manager": "per-a-nabil",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-p-selim",
+   "name": "P. Selim",
+   "account": "usr-p-selim",
+   "dept": "dept-eng",
+   "title": "DevOps Engineer",
+   "manager": "per-a-farouk",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "lab"
+  },
+  {
+   "id": "per-p-yassin",
+   "name": "P. Yassin",
+   "account": "usr-p-yassin",
+   "dept": "dept-it",
+   "title": "Cloud Engineer",
+   "manager": "per-a-helmy",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-p-zaki",
+   "name": "P. Zaki",
+   "account": "usr-p-zaki",
+   "dept": "dept-prj",
+   "title": "Business Analyst",
+   "manager": "per-a-gamal",
+   "site": "site-alex",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-pt-redteam01",
+   "name": "PT. Redteam",
+   "account": "usr-pt-redteam01",
+   "dept": "dept-ops",
+   "title": "Warehouse Supervisor",
+   "manager": "per-v-amin",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-pt-redteam02",
+   "name": "PT. Redteam",
+   "account": "usr-pt-redteam02",
+   "dept": "dept-mkt",
+   "title": "Content Specialist",
+   "manager": "per-f-gamal",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-pt-runner",
+   "name": "PT. Runner",
+   "account": "usr-pt-runner",
+   "dept": "dept-prc",
+   "title": "Buyer",
+   "manager": "per-a-soliman",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-qa-team",
+   "name": "QA. Team",
+   "account": "usr-qa-team",
+   "dept": "dept-eng",
+   "title": "QA Engineer",
+   "manager": "per-a-farouk",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-r-amr",
+   "name": "R. Amr",
+   "account": "usr-r-amr",
+   "dept": "dept-ops",
+   "title": "Dispatcher",
+   "manager": "per-v-amin",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-r-fahmy",
+   "name": "R. Fahmy",
+   "account": "usr-r-fahmy",
+   "dept": "dept-hr",
+   "title": "Recruiter",
+   "manager": "per-a-mansour",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-r-fathy",
+   "name": "R. Fathy",
+   "account": "usr-r-fathy",
+   "dept": "dept-fin",
+   "title": "Payroll Officer",
+   "manager": "per-a-nabil",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-r-fouad",
+   "name": "R. Fouad",
+   "account": "usr-r-fouad",
+   "dept": "dept-it",
+   "title": "Service Desk Analyst",
+   "manager": "per-a-helmy",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-r-galal",
+   "name": "R. Galal",
+   "account": "usr-r-galal",
+   "dept": "dept-fin",
+   "title": "Treasury Analyst",
+   "manager": "per-a-nabil",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-r-gamal",
+   "name": "R. Gamal",
+   "account": "usr-r-gamal",
+   "dept": "dept-mkt",
+   "title": "Content Specialist",
+   "manager": "per-f-gamal",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "lab"
+  },
+  {
+   "id": "per-r-halim",
+   "name": "R. Halim",
+   "account": "usr-r-halim",
+   "dept": "dept-hr",
+   "title": "HR Officer",
+   "manager": "per-a-mansour",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-r-hamed",
+   "name": "R. Hamed",
+   "account": "usr-r-hamed",
+   "dept": "dept-mkt",
+   "title": "Digital Marketing Specialist",
+   "manager": "per-f-gamal",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-r-hany",
+   "name": "R. Hany",
+   "account": "usr-r-hany",
+   "dept": "dept-fin",
+   "title": "Accountant",
+   "manager": "per-a-nabil",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-r-kareem",
+   "name": "R. Kareem",
+   "account": "usr-r-kareem",
+   "dept": "dept-fin",
+   "title": "Accounts Payable Specialist",
+   "manager": "per-a-nabil",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-r-lotfy",
+   "name": "R. Lotfy",
+   "account": "usr-r-lotfy",
+   "dept": "dept-mkt",
+   "title": "Content Specialist",
+   "manager": "per-f-gamal",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-r-mansour",
+   "name": "R. Mansour",
+   "account": "usr-r-mansour",
+   "dept": "dept-fac",
+   "title": "Facilities Technician",
+   "manager": "per-a-hamed",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-r-nabil",
+   "name": "R. Nabil",
+   "account": "usr-r-nabil",
+   "dept": "dept-fin",
+   "title": "Payroll Officer",
+   "manager": "per-a-nabil",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-r-osman",
+   "name": "R. Osman",
+   "account": "usr-r-osman",
+   "dept": "dept-sal",
+   "title": "Account Manager",
+   "manager": "per-k-nabil",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "lab"
+  },
+  {
+   "id": "per-r-rashad",
+   "name": "R. Rashad",
+   "account": "usr-r-rashad",
+   "dept": "dept-prc",
+   "title": "Vendor Management Officer",
+   "manager": "per-a-soliman",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-r-saad",
+   "name": "R. Saad",
+   "account": "usr-r-saad",
+   "dept": "dept-ops",
+   "title": "Warehouse Supervisor",
+   "manager": "per-v-amin",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-r-salah",
+   "name": "R. Salah",
+   "account": "usr-r-salah",
+   "dept": "dept-fin",
+   "title": "Treasury Analyst",
+   "manager": "per-a-nabil",
+   "site": "site-alex",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-r-sami",
+   "name": "R. Sami",
+   "account": "usr-r-sami",
+   "dept": "dept-prc",
+   "title": "Buyer",
+   "manager": "per-a-soliman",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-r-samir",
+   "name": "R. Samir",
+   "account": "usr-r-samir",
+   "dept": "dept-fin",
+   "title": "Payroll Officer",
+   "manager": "per-a-nabil",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "lab"
+  },
+  {
+   "id": "per-r-tawfik",
+   "name": "R. Tawfik",
+   "account": "usr-r-tawfik",
+   "dept": "dept-prj",
+   "title": "Project Manager",
+   "manager": "per-a-gamal",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-r-younis",
+   "name": "R. Younis",
+   "account": "usr-r-younis",
+   "dept": "dept-hr",
+   "title": "HR Officer",
+   "manager": "per-a-mansour",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-s-adel",
+   "name": "S. Adel",
+   "account": "usr-s-adel",
+   "dept": "dept-eng",
+   "title": "QA Engineer",
+   "manager": "per-a-farouk",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-s-badr",
+   "name": "S. Badr",
+   "account": "usr-s-badr",
+   "dept": "dept-hr",
+   "title": "Recruiter",
+   "manager": "per-a-mansour",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-s-fathy",
+   "name": "S. Fathy",
+   "account": "usr-s-fathy",
+   "dept": "dept-hr",
+   "title": "HR Officer",
+   "manager": "per-a-mansour",
+   "site": "site-alex",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-s-fawzy",
+   "name": "S. Fawzy",
+   "account": "usr-s-fawzy",
+   "dept": "dept-fin",
+   "title": "Payroll Officer",
+   "manager": "per-a-nabil",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-s-fouad",
+   "name": "S. Fouad",
+   "account": "usr-s-fouad",
+   "dept": "dept-fin",
+   "title": "Payroll Officer",
+   "manager": "per-a-nabil",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "lab"
+  },
+  {
+   "id": "per-s-gamal",
+   "name": "S. Gamal",
+   "account": "usr-s-gamal",
+   "dept": "dept-fin",
+   "title": "Treasury Analyst",
+   "manager": "per-a-nabil",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-s-hamdy",
+   "name": "S. Hamdy",
+   "account": "usr-s-hamdy",
+   "dept": "dept-fin",
+   "title": "Accountant",
+   "manager": "per-a-nabil",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-s-hany",
+   "name": "S. Hany",
+   "account": "usr-s-hany",
+   "dept": "dept-prj",
+   "title": "Business Analyst",
+   "manager": "per-a-gamal",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-s-hegazy",
+   "name": "S. Hegazy",
+   "account": "usr-s-hegazy",
+   "dept": "dept-sal",
+   "title": "Sales Executive",
+   "manager": "per-k-nabil",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "lab"
+  },
+  {
+   "id": "per-s-lotfy",
+   "name": "S. Lotfy",
+   "account": "usr-s-lotfy",
+   "dept": "dept-hr",
+   "title": "HR Officer",
+   "manager": "per-a-mansour",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "lab"
+  },
+  {
+   "id": "per-s-mahmoud",
+   "name": "S. Mahmoud",
+   "account": "usr-s-mahmoud",
+   "dept": "dept-leg",
+   "title": "Legal Counsel",
+   "manager": "per-h-awad",
+   "site": "site-alex",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-s-morsi",
+   "name": "S. Morsi",
+   "account": "usr-s-morsi",
+   "dept": "dept-fac",
+   "title": "Facilities Technician",
+   "manager": "per-a-hamed",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-s-nabil",
+   "name": "S. Nabil",
+   "account": "usr-s-nabil",
+   "dept": "dept-mkt",
+   "title": "Digital Marketing Specialist",
+   "manager": "per-f-gamal",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-s-reda",
+   "name": "S. Reda",
+   "account": "usr-s-reda",
+   "dept": "dept-fac",
+   "title": "Facilities Technician",
+   "manager": "per-a-hamed",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-s-rizk",
+   "name": "S. Rizk",
+   "account": "usr-s-rizk",
+   "dept": "dept-fac",
+   "title": "Facilities Technician",
+   "manager": "per-a-hamed",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-s-saeed",
+   "name": "S. Saeed",
+   "account": "usr-s-saeed",
+   "dept": "dept-leg",
+   "title": "Compliance Officer",
+   "manager": "per-h-awad",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-s-tarek",
+   "name": "S. Tarek",
+   "account": "usr-s-tarek",
+   "dept": "dept-prc",
+   "title": "Buyer",
+   "manager": "per-a-soliman",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-s-younis",
+   "name": "S. Younis",
+   "account": "usr-s-younis",
+   "dept": "dept-fac",
+   "title": "Receptionist",
+   "manager": "per-a-hamed",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-soc-cti",
+   "name": "Omar Zidan",
+   "account": "usr-soc-cti",
+   "dept": "dept-sec",
+   "title": "Threat Intelligence Analyst",
+   "manager": "per-soc-lead",
+   "site": "site-hq-cairo",
+   "mfa": "fido2",
+   "privileged": true,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-soc-de",
+   "name": "Nour Salah",
+   "account": "usr-soc-de",
+   "dept": "dept-sec",
+   "title": "Detection Engineer",
+   "manager": "per-soc-lead",
+   "site": "site-hq-cairo",
+   "mfa": "fido2",
+   "privileged": true,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-soc-ir",
+   "name": "Karim Lotfy",
+   "account": "usr-soc-ir",
+   "dept": "dept-sec",
+   "title": "Incident Response Lead (L3)",
+   "manager": "per-soc-lead",
+   "site": "site-hq-cairo",
+   "mfa": "fido2",
+   "privileged": true,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-soc-l1a",
+   "name": "Salma Reda",
+   "account": "usr-soc-l1a",
+   "dept": "dept-sec",
+   "title": "SOC Analyst L1",
+   "manager": "per-soc-ir",
+   "site": "site-hq-cairo",
+   "mfa": "fido2",
+   "privileged": true,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-soc-l1b",
+   "name": "Youssef Kamal",
+   "account": "usr-soc-l1b",
+   "dept": "dept-sec",
+   "title": "SOC Analyst L1",
+   "manager": "per-soc-ir",
+   "site": "site-hq-cairo",
+   "mfa": "fido2",
+   "privileged": true,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-soc-l1c",
+   "name": "Farida Nabil",
+   "account": "usr-soc-l1c",
+   "dept": "dept-sec",
+   "title": "SOC Analyst L1",
+   "manager": "per-soc-ir",
+   "site": "site-hq-cairo",
+   "mfa": "fido2",
+   "privileged": true,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-soc-l2a",
+   "name": "Hana Wahba",
+   "account": "usr-soc-l2a",
+   "dept": "dept-sec",
+   "title": "SOC Analyst L2",
+   "manager": "per-soc-ir",
+   "site": "site-hq-cairo",
+   "mfa": "fido2",
+   "privileged": true,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-soc-l2b",
+   "name": "Tarek Galal",
+   "account": "usr-soc-l2b",
+   "dept": "dept-sec",
+   "title": "SOC Analyst L2",
+   "manager": "per-soc-ir",
+   "site": "site-hq-cairo",
+   "mfa": "fido2",
+   "privileged": true,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-soc-lead",
+   "name": "Mariam Fouad",
+   "account": "usr-soc-lead",
+   "dept": "dept-sec",
+   "title": "SOC Manager",
+   "manager": "per-ciso",
+   "site": "site-hq-cairo",
+   "mfa": "fido2",
+   "privileged": true,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-t-abbas",
+   "name": "T. Abbas",
+   "account": "usr-t-abbas",
+   "dept": "dept-leg",
+   "title": "Compliance Officer",
+   "manager": "per-h-awad",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-t-ali",
+   "name": "T. Ali",
+   "account": "usr-t-ali",
+   "dept": "dept-ops",
+   "title": "Warehouse Supervisor",
+   "manager": "per-v-amin",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-t-ezzat",
+   "name": "T. Ezzat",
+   "account": "usr-t-ezzat",
+   "dept": "dept-prc",
+   "title": "Buyer",
+   "manager": "per-a-soliman",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-t-fawzy",
+   "name": "T. Fawzy",
+   "account": "usr-t-fawzy",
+   "dept": "dept-sal",
+   "title": "Sales Executive",
+   "manager": "per-k-nabil",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "lab"
+  },
+  {
+   "id": "per-t-galal",
+   "name": "T. Galal",
+   "account": "usr-t-galal",
+   "dept": "dept-eng",
+   "title": "Software Engineer",
+   "manager": "per-a-farouk",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-t-kamal",
+   "name": "T. Kamal",
+   "account": "usr-t-kamal",
+   "dept": "dept-ops",
+   "title": "Dispatcher",
+   "manager": "per-v-amin",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-t-nabil",
+   "name": "T. Nabil",
+   "account": "usr-t-nabil",
+   "dept": "dept-fin",
+   "title": "Accountant",
+   "manager": "per-a-nabil",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-t-ragab",
+   "name": "T. Ragab",
+   "account": "usr-t-ragab",
+   "dept": "dept-it",
+   "title": "Service Desk Analyst",
+   "manager": "per-a-helmy",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-t-saad",
+   "name": "T. Saad",
+   "account": "usr-t-saad",
+   "dept": "dept-mkt",
+   "title": "Digital Marketing Specialist",
+   "manager": "per-f-gamal",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "lab"
+  },
+  {
+   "id": "per-t-wael",
+   "name": "T. Wael",
+   "account": "usr-t-wael",
+   "dept": "dept-prc",
+   "title": "Vendor Management Officer",
+   "manager": "per-a-soliman",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-u-ghaly",
+   "name": "U. Ghaly",
+   "account": "usr-u-ghaly",
+   "dept": "dept-sal",
+   "title": "Account Manager",
+   "manager": "per-k-nabil",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "lab"
+  },
+  {
+   "id": "per-v-amin",
+   "name": "V. Amin",
+   "account": "usr-v-amin",
+   "dept": "dept-ops",
+   "title": "Operations Manager",
+   "manager": "per-coo",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "lab"
+  },
+  {
+   "id": "per-v-sami",
+   "name": "V. Sami",
+   "account": "usr-v-sami",
+   "dept": "dept-sal",
+   "title": "Account Manager",
+   "manager": "per-k-nabil",
+   "site": "site-alex",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-w-adel",
+   "name": "W. Adel",
+   "account": "usr-w-adel",
+   "dept": "dept-fin",
+   "title": "Treasury Analyst",
+   "manager": "per-a-nabil",
+   "site": "site-alex",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-w-ali",
+   "name": "W. Ali",
+   "account": "usr-w-ali",
+   "dept": "dept-fin",
+   "title": "Accounts Payable Specialist",
+   "manager": "per-a-nabil",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "lab"
+  },
+  {
+   "id": "per-w-amin",
+   "name": "W. Amin",
+   "account": "usr-w-amin",
+   "dept": "dept-fin",
+   "title": "Payroll Officer",
+   "manager": "per-a-nabil",
+   "site": "site-alex",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-w-naguib",
+   "name": "W. Naguib",
+   "account": "usr-w-naguib",
+   "dept": "dept-ops",
+   "title": "Dispatcher",
+   "manager": "per-v-amin",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "lab"
+  },
+  {
+   "id": "per-w-saad",
+   "name": "W. Saad",
+   "account": "usr-w-saad",
+   "dept": "dept-eng",
+   "title": "QA Engineer",
+   "manager": "per-a-farouk",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-w-salem",
+   "name": "W. Salem",
+   "account": "usr-w-salem",
+   "dept": "dept-ops",
+   "title": "Warehouse Supervisor",
+   "manager": "per-v-amin",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-w-selim",
+   "name": "W. Selim",
+   "account": "usr-w-selim",
+   "dept": "dept-mkt",
+   "title": "Digital Marketing Specialist",
+   "manager": "per-f-gamal",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-w-zaki",
+   "name": "W. Zaki",
+   "account": "usr-w-zaki",
+   "dept": "dept-eng",
+   "title": "QA Engineer",
+   "manager": "per-a-farouk",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-x-backup",
+   "name": "X. Backup",
+   "account": "usr-x-backup",
+   "dept": "dept-fin",
+   "title": "Payroll Officer",
+   "manager": "per-a-nabil",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-x-saber",
+   "name": "X. Saber",
+   "account": "usr-x-saber",
+   "dept": "dept-ops",
+   "title": "Logistics Coordinator",
+   "manager": "per-v-amin",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "lab"
+  },
+  {
+   "id": "per-y-ashraf",
+   "name": "Y. Ashraf",
+   "account": "usr-y-ashraf",
+   "dept": "dept-fin",
+   "title": "Accountant",
+   "manager": "per-a-nabil",
+   "site": "site-alex",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-y-fekry",
+   "name": "Y. Fekry",
+   "account": "usr-y-fekry",
+   "dept": "dept-mkt",
+   "title": "Content Specialist",
+   "manager": "per-f-gamal",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-y-habib",
+   "name": "Y. Habib",
+   "account": "usr-y-habib",
+   "dept": "dept-fin",
+   "title": "Treasury Analyst",
+   "manager": "per-a-nabil",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-y-hosny",
+   "name": "Y. Hosny",
+   "account": "usr-y-hosny",
+   "dept": "dept-ops",
+   "title": "Logistics Coordinator",
+   "manager": "per-v-amin",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "lab"
+  },
+  {
+   "id": "per-y-kareem",
+   "name": "Y. Kareem",
+   "account": "usr-y-kareem",
+   "dept": "dept-fac",
+   "title": "Receptionist",
+   "manager": "per-a-hamed",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-y-mansour",
+   "name": "Y. Mansour",
+   "account": "usr-y-mansour",
+   "dept": "dept-sal",
+   "title": "Account Manager",
+   "manager": "per-k-nabil",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-y-nabil",
+   "name": "Y. Nabil",
+   "account": "usr-y-nabil",
+   "dept": "dept-leg",
+   "title": "Compliance Officer",
+   "manager": "per-h-awad",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-y-nasser",
+   "name": "Y. Nasser",
+   "account": "usr-y-nasser",
+   "dept": "dept-it",
+   "title": "Service Desk Analyst",
+   "manager": "per-a-helmy",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-y-osman",
+   "name": "Y. Osman",
+   "account": "usr-y-osman",
+   "dept": "dept-prj",
+   "title": "Business Analyst",
+   "manager": "per-a-gamal",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-y-rashad",
+   "name": "Y. Rashad",
+   "account": "usr-y-rashad",
+   "dept": "dept-prc",
+   "title": "Buyer",
+   "manager": "per-a-soliman",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-y-salem",
+   "name": "Y. Salem",
+   "account": "usr-y-salem",
+   "dept": "dept-it",
+   "title": "Service Desk Analyst",
+   "manager": "per-a-helmy",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "lab"
+  },
+  {
+   "id": "per-y-selim",
+   "name": "Y. Selim",
+   "account": "usr-y-selim",
+   "dept": "dept-sal",
+   "title": "Sales Executive",
+   "manager": "per-k-nabil",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-y-tarek",
+   "name": "Y. Tarek",
+   "account": "usr-y-tarek",
+   "dept": "dept-eng",
+   "title": "DevOps Engineer",
+   "manager": "per-a-farouk",
+   "site": "site-alex",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
+   "id": "per-z-badr",
+   "name": "Z. Badr",
+   "account": "usr-z-badr",
+   "dept": "dept-hr",
+   "title": "HR Officer",
+   "manager": "per-a-mansour",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-z-gamal",
+   "name": "Z. Gamal",
+   "account": "usr-z-gamal",
+   "dept": "dept-mkt",
+   "title": "Content Specialist",
+   "manager": "per-f-gamal",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-z-labib",
+   "name": "Zeyad Labib",
+   "account": "usr-z-labib",
+   "dept": "dept-exe",
+   "title": "Chief Executive Officer",
+   "manager": null,
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "observed"
+  },
+  {
+   "id": "per-z-omar",
+   "name": "Z. Omar",
+   "account": "usr-z-omar",
+   "dept": "dept-ops",
+   "title": "Warehouse Supervisor",
+   "manager": "per-v-amin",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  }
+ ],
+ "accounts": [
+  {
+   "id": "usr-a-abbas",
+   "sam": "a.abbas",
+   "kind": "user",
+   "person": "per-a-abbas",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-hr-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-a-badr",
+   "sam": "a.badr",
+   "kind": "user",
+   "person": "per-a-badr",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-hr-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-a-fahmy",
+   "sam": "a.fahmy",
+   "kind": "user",
+   "person": "per-a-fahmy",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-eng-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-a-farouk",
+   "sam": "a.farouk",
+   "kind": "user",
+   "person": "per-a-farouk",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-eng-users"
+   ],
+   "src": "lab"
+  },
+  {
+   "id": "usr-a-fawzy",
+   "sam": "a.fawzy",
+   "kind": "user",
+   "person": "per-a-fawzy",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fin-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-a-gamal",
+   "sam": "a.gamal",
+   "kind": "user",
+   "person": "per-a-gamal",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-prj-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-a-habib",
+   "sam": "a.habib",
+   "kind": "user",
+   "person": "per-a-habib",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-mkt-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-a-hamed",
+   "sam": "a.hamed",
+   "kind": "user",
+   "person": "per-a-hamed",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fac-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-a-helmy",
+   "sam": "a.helmy",
+   "kind": "user",
+   "person": "per-a-helmy",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-it-users"
+   ],
+   "src": "lab"
+  },
+  {
+   "id": "usr-a-kamal",
+   "sam": "a.kamal",
+   "kind": "user",
+   "person": "per-a-kamal",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-ops-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-a-kotb",
+   "sam": "a.kotb",
+   "kind": "user",
+   "person": "per-a-kotb",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-mkt-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-a-mansour",
+   "sam": "a.mansour",
+   "kind": "user",
+   "person": "per-a-mansour",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-hr-users"
+   ],
+   "src": "lab"
+  },
+  {
+   "id": "usr-a-morad",
+   "sam": "a.morad",
+   "kind": "user",
+   "person": "per-a-morad",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-mkt-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-a-mostafa",
+   "sam": "a.mostafa",
+   "kind": "user",
+   "person": "per-a-mostafa",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-mkt-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-a-nabil",
+   "sam": "a.nabil",
+   "kind": "user",
+   "person": "per-a-nabil",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fin-users"
+   ],
+   "src": "lab"
+  },
+  {
+   "id": "usr-a-osman",
+   "sam": "a.osman",
+   "kind": "user",
+   "person": "per-a-osman",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-leg-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-a-saeed",
+   "sam": "a.saeed",
+   "kind": "user",
+   "person": "per-a-saeed",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-hr-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-a-sami",
+   "sam": "a.sami",
+   "kind": "user",
+   "person": "per-a-sami",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fac-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-a-soliman",
+   "sam": "a.soliman",
+   "kind": "user",
+   "person": "per-a-soliman",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-prc-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-a-tarek",
+   "sam": "a.tarek",
+   "kind": "user",
+   "person": "per-a-tarek",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-ops-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-a-wahba",
+   "sam": "a.wahba",
+   "kind": "user",
+   "person": "per-a-wahba",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-hr-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-adm-backup2",
+   "sam": "adm-backup2",
+   "kind": "admin",
+   "person": null,
+   "owner": "per-a-helmy",
+   "mfa": "fido2",
+   "privileged": true,
+   "groups": [
+    "grp-server-admins"
+   ],
+   "src": "observed+owner-assigned"
+  },
+  {
+   "id": "usr-adm-helpdesk",
+   "sam": "adm.helpdesk",
+   "kind": "admin",
+   "person": null,
+   "owner": "per-h-osama",
+   "mfa": "fido2",
+   "privileged": true,
+   "groups": [
+    "grp-server-admins"
+   ],
+   "src": "observed"
+  },
+  {
+   "id": "usr-adm-hossam",
+   "sam": "adm.hossam",
+   "kind": "admin",
+   "person": null,
+   "owner": "per-h-osama",
+   "mfa": "fido2",
+   "privileged": true,
+   "groups": [
+    "grp-server-admins"
+   ],
+   "src": "observed"
+  },
+  {
+   "id": "usr-adm-hr",
+   "sam": "adm.hr",
+   "kind": "admin",
+   "person": null,
+   "owner": "per-h-osama",
+   "mfa": "fido2",
+   "privileged": true,
+   "groups": [
+    "grp-server-admins"
+   ],
+   "src": "observed"
+  },
+  {
+   "id": "usr-adm-infra",
+   "sam": "adm-infra",
+   "kind": "admin",
+   "person": null,
+   "owner": "per-a-helmy",
+   "mfa": "fido2",
+   "privileged": true,
+   "groups": [
+    "grp-server-admins"
+   ],
+   "src": "observed+owner-assigned"
+  },
+  {
+   "id": "usr-adm-ops1",
+   "sam": "adm-ops1",
+   "kind": "admin",
+   "person": null,
+   "owner": "per-a-helmy",
+   "mfa": "fido2",
+   "privileged": true,
+   "groups": [
+    "grp-server-admins"
+   ],
+   "src": "observed+owner-assigned"
+  },
+  {
+   "id": "usr-adm-print",
+   "sam": "adm.print",
+   "kind": "admin",
+   "person": null,
+   "owner": "per-p-yassin",
+   "mfa": "fido2",
+   "privileged": true,
+   "groups": [
+    "grp-server-admins"
+   ],
+   "src": "observed"
+  },
+  {
+   "id": "usr-adm-rana",
+   "sam": "adm.rana",
+   "kind": "admin",
+   "person": null,
+   "owner": "per-r-fouad",
+   "mfa": "fido2",
+   "privileged": true,
+   "groups": [
+    "grp-server-admins"
+   ],
+   "src": "observed"
+  },
+  {
+   "id": "usr-adm-rasha",
+   "sam": "adm.rasha",
+   "kind": "admin",
+   "person": null,
+   "owner": "per-r-fouad",
+   "mfa": "fido2",
+   "privileged": true,
+   "groups": [
+    "grp-server-admins"
+   ],
+   "src": "observed"
+  },
+  {
+   "id": "usr-adm-salma",
+   "sam": "adm.salma",
+   "kind": "admin",
+   "person": null,
+   "owner": "per-a-helmy",
+   "mfa": "fido2",
+   "privileged": true,
+   "groups": [
+    "grp-server-admins"
+   ],
+   "src": "observed+owner-assigned"
+  },
+  {
+   "id": "usr-adm-sherif",
+   "sam": "adm.sherif",
+   "kind": "admin",
+   "person": null,
+   "owner": "per-a-helmy",
+   "mfa": "fido2",
+   "privileged": true,
+   "groups": [
+    "grp-server-admins"
+   ],
+   "src": "observed+owner-assigned"
+  },
+  {
+   "id": "usr-adm-storage",
+   "sam": "adm.storage",
+   "kind": "admin",
+   "person": null,
+   "owner": "per-a-helmy",
+   "mfa": "fido2",
+   "privileged": true,
+   "groups": [
+    "grp-server-admins"
+   ],
+   "src": "observed+owner-assigned"
+  },
+  {
+   "id": "usr-adm-virt",
+   "sam": "adm.virt",
+   "kind": "admin",
+   "person": null,
+   "owner": "per-a-helmy",
+   "mfa": "fido2",
+   "privileged": true,
+   "groups": [
+    "grp-server-admins"
+   ],
+   "src": "observed+owner-assigned"
+  },
+  {
+   "id": "usr-adm-waleed",
+   "sam": "adm.waleed",
+   "kind": "admin",
+   "person": null,
+   "owner": "per-a-helmy",
+   "mfa": "fido2",
+   "privileged": true,
+   "groups": [
+    "grp-server-admins"
+   ],
+   "src": "observed+owner-assigned"
+  },
+  {
+   "id": "usr-admin-a",
+   "sam": "admin.a",
+   "kind": "admin",
+   "person": null,
+   "owner": "per-a-helmy",
+   "mfa": "fido2",
+   "privileged": true,
+   "groups": [
+    "grp-server-admins"
+   ],
+   "src": "observed"
+  },
+  {
+   "id": "usr-admin-k",
+   "sam": "admin.k",
+   "kind": "admin",
+   "person": null,
+   "owner": "per-a-helmy",
+   "mfa": "fido2",
+   "privileged": true,
+   "groups": [
+    "grp-server-admins"
+   ],
+   "src": "observed+owner-assigned"
+  },
+  {
+   "id": "usr-admin-tmp",
+   "sam": "admin_tmp",
+   "kind": "admin",
+   "person": null,
+   "owner": "per-t-ragab",
+   "mfa": "fido2",
+   "privileged": true,
+   "groups": [
+    "grp-server-admins"
+   ],
+   "src": "observed"
+  },
+  {
+   "id": "usr-admin-tool",
+   "sam": "admin-tool",
+   "kind": "admin",
+   "person": null,
+   "owner": "per-t-ragab",
+   "mfa": "fido2",
+   "privileged": true,
+   "groups": [
+    "grp-server-admins"
+   ],
+   "src": "observed"
+  },
+  {
+   "id": "usr-b-hassan",
+   "sam": "b.hassan",
+   "kind": "user",
+   "person": "per-b-hassan",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-eng-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-b-nasser",
+   "sam": "b.nasser",
+   "kind": "user",
+   "person": "per-b-nasser",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-eng-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-b-sherif",
+   "sam": "b.sherif",
+   "kind": "user",
+   "person": "per-b-sherif",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-eng-users"
+   ],
+   "src": "lab"
+  },
+  {
+   "id": "usr-breakglass-01",
+   "sam": "breakglass-01",
+   "kind": "break-glass",
+   "person": null,
+   "owner": "per-ciso",
+   "mfa": "fido2 (sealed, two-person rule)",
+   "privileged": true,
+   "groups": [
+    "grp-breakglass"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-breakglass-02",
+   "sam": "breakglass-02",
+   "kind": "break-glass",
+   "person": null,
+   "owner": "per-ciso",
+   "mfa": "fido2 (sealed, two-person rule)",
+   "privileged": true,
+   "groups": [
+    "grp-breakglass"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-c-mourad",
+   "sam": "c.mourad",
+   "kind": "user",
+   "person": "per-c-mourad",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-ops-users"
+   ],
+   "src": "lab"
+  },
+  {
+   "id": "usr-cfo",
+   "sam": "cfo",
+   "kind": "user",
+   "person": "per-cfo",
+   "owner": null,
+   "mfa": "fido2",
+   "privileged": false,
+   "groups": [
+    "grp-exe-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-cio",
+   "sam": "cio",
+   "kind": "user",
+   "person": "per-cio",
+   "owner": null,
+   "mfa": "fido2",
+   "privileged": false,
+   "groups": [
+    "grp-exe-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-ciso",
+   "sam": "ciso",
+   "kind": "user",
+   "person": "per-ciso",
+   "owner": null,
+   "mfa": "fido2",
+   "privileged": false,
+   "groups": [
+    "grp-exe-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-coo",
+   "sam": "coo",
+   "kind": "user",
+   "person": "per-coo",
+   "owner": null,
+   "mfa": "fido2",
+   "privileged": false,
+   "groups": [
+    "grp-exe-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-d-ali",
+   "sam": "d.ali",
+   "kind": "user",
+   "person": "per-d-ali",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fac-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-d-ashraf",
+   "sam": "d.ashraf",
+   "kind": "user",
+   "person": "per-d-ashraf",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-prc-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-d-hegazy",
+   "sam": "d.hegazy",
+   "kind": "user",
+   "person": "per-d-hegazy",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-it-users"
+   ],
+   "src": "lab"
+  },
+  {
+   "id": "usr-d-kamal",
+   "sam": "d.kamal",
+   "kind": "user",
+   "person": "per-d-kamal",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fin-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-d-lotfy",
+   "sam": "d.lotfy",
+   "kind": "user",
+   "person": "per-d-lotfy",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-it-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-d-mahfouz",
+   "sam": "d.mahfouz",
+   "kind": "user",
+   "person": "per-d-mahfouz",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-eng-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-d-mostafa",
+   "sam": "d.mostafa",
+   "kind": "user",
+   "person": "per-d-mostafa",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fin-users"
+   ],
+   "src": "lab"
+  },
+  {
+   "id": "usr-d-nabil",
+   "sam": "d.nabil",
+   "kind": "user",
+   "person": "per-d-nabil",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-eng-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-d-sami",
+   "sam": "d.sami",
+   "kind": "user",
+   "person": "per-d-sami",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-prc-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-d-samy",
+   "sam": "d.samy",
+   "kind": "user",
+   "person": "per-d-samy",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-mkt-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-d-wael",
+   "sam": "d.wael",
+   "kind": "user",
+   "person": "per-d-wael",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-ops-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-e-admin",
+   "sam": "e.admin",
+   "kind": "user",
+   "person": "per-e-admin",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fac-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-e-farouk",
+   "sam": "e.farouk",
+   "kind": "user",
+   "person": "per-e-farouk",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fin-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-e-fouad",
+   "sam": "e.fouad",
+   "kind": "user",
+   "person": "per-e-fouad",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fac-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-e-kamel",
+   "sam": "e.kamel",
+   "kind": "user",
+   "person": "per-e-kamel",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-hr-users"
+   ],
+   "src": "lab"
+  },
+  {
+   "id": "usr-e-salah",
+   "sam": "e.salah",
+   "kind": "user",
+   "person": "per-e-salah",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-eng-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-f-adel",
+   "sam": "f.adel",
+   "kind": "user",
+   "person": "per-f-adel",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fac-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-f-gamal",
+   "sam": "f.gamal",
+   "kind": "user",
+   "person": "per-f-gamal",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-mkt-users"
+   ],
+   "src": "lab"
+  },
+  {
+   "id": "usr-f-hany",
+   "sam": "f.hany",
+   "kind": "user",
+   "person": "per-f-hany",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-eng-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-f-kamel",
+   "sam": "f.kamel",
+   "kind": "user",
+   "person": "per-f-kamel",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-prj-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-f-lotfy",
+   "sam": "f.lotfy",
+   "kind": "user",
+   "person": "per-f-lotfy",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fin-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-f-mostafa",
+   "sam": "f.mostafa",
+   "kind": "user",
+   "person": "per-f-mostafa",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-prj-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-f-nour",
+   "sam": "f.nour",
+   "kind": "user",
+   "person": "per-f-nour",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-mkt-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-f-rashed",
+   "sam": "f.rashed",
+   "kind": "user",
+   "person": "per-f-rashed",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-sal-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-f-salem",
+   "sam": "f.salem",
+   "kind": "user",
+   "person": "per-f-salem",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-hr-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-f-sami",
+   "sam": "f.sami",
+   "kind": "user",
+   "person": "per-f-sami",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-hr-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-fw-admin2",
+   "sam": "fw.admin2",
+   "kind": "user",
+   "person": "per-fw-admin2",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fac-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-g-hosny",
+   "sam": "g.hosny",
+   "kind": "user",
+   "person": "per-g-hosny",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-it-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-g-saber",
+   "sam": "g.saber",
+   "kind": "user",
+   "person": "per-g-saber",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-prc-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-g-youssef",
+   "sam": "g.youssef",
+   "kind": "user",
+   "person": "per-g-youssef",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-eng-users"
+   ],
+   "src": "lab"
+  },
+  {
+   "id": "usr-h-adel",
+   "sam": "h.adel",
+   "kind": "user",
+   "person": "per-h-adel",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fin-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-h-awad",
+   "sam": "h.awad",
+   "kind": "user",
+   "person": "per-h-awad",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-leg-users"
+   ],
+   "src": "lab"
+  },
+  {
+   "id": "usr-h-gamal",
+   "sam": "h.gamal",
+   "kind": "user",
+   "person": "per-h-gamal",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fin-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-h-lotfy",
+   "sam": "h.lotfy",
+   "kind": "user",
+   "person": "per-h-lotfy",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fin-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-h-mansour",
+   "sam": "h.mansour",
+   "kind": "user",
+   "person": "per-h-mansour",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fin-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-h-mostafa",
+   "sam": "h.mostafa",
+   "kind": "user",
+   "person": "per-h-mostafa",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fin-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-h-nabil",
+   "sam": "h.nabil",
+   "kind": "user",
+   "person": "per-h-nabil",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-mkt-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-h-nour",
+   "sam": "h.nour",
+   "kind": "user",
+   "person": "per-h-nour",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fin-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-h-osama",
+   "sam": "h.osama",
+   "kind": "user",
+   "person": "per-h-osama",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-it-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-h-saeed",
+   "sam": "h.saeed",
+   "kind": "user",
+   "person": "per-h-saeed",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-hr-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-h-samy",
+   "sam": "h.samy",
+   "kind": "user",
+   "person": "per-h-samy",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-prc-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-h-selim",
+   "sam": "h.selim",
+   "kind": "user",
+   "person": "per-h-selim",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-ops-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-h-taha",
+   "sam": "h.taha",
+   "kind": "user",
+   "person": "per-h-taha",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-prj-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-h-tawfik",
+   "sam": "h.tawfik",
+   "kind": "user",
+   "person": "per-h-tawfik",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-prc-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-h-wahba",
+   "sam": "h.wahba",
+   "kind": "user",
+   "person": "per-h-wahba",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-it-users"
+   ],
+   "src": "lab"
+  },
+  {
+   "id": "usr-h-younis",
+   "sam": "h.younis",
+   "kind": "user",
+   "person": "per-h-younis",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-ops-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-h-zaki",
+   "sam": "h.zaki",
+   "kind": "user",
+   "person": "per-h-zaki",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-ops-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-hd-amr",
+   "sam": "hd.amr",
+   "kind": "user",
+   "person": "per-hd-amr",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-it-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-hd-karim",
+   "sam": "hd.karim",
+   "kind": "user",
+   "person": "per-hd-karim",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-it-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-i-abbas",
+   "sam": "i.abbas",
+   "kind": "user",
+   "person": "per-i-abbas",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-mkt-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-i-hamdy",
+   "sam": "i.hamdy",
+   "kind": "user",
+   "person": "per-i-hamdy",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-eng-users"
+   ],
+   "src": "lab"
+  },
+  {
+   "id": "usr-i-mahrous",
+   "sam": "i.mahrous",
+   "kind": "user",
+   "person": "per-i-mahrous",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-leg-users"
+   ],
+   "src": "lab"
+  },
+  {
+   "id": "usr-i-nabil",
+   "sam": "i.nabil",
+   "kind": "user",
+   "person": "per-i-nabil",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fin-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-it-auto",
+   "sam": "it.auto",
+   "kind": "user",
+   "person": "per-it-auto",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-mkt-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-it-desk1",
+   "sam": "it.desk1",
+   "kind": "user",
+   "person": "per-it-desk1",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fac-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-it-helpdesk3",
+   "sam": "it.helpdesk3",
+   "kind": "user",
+   "person": "per-it-helpdesk3",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fac-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-it-ops2",
+   "sam": "it.ops2",
+   "kind": "user",
+   "person": "per-it-ops2",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-prj-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-it-support2",
+   "sam": "it.support2",
+   "kind": "user",
+   "person": "per-it-support2",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fin-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-it-tech1",
+   "sam": "it.tech1",
+   "kind": "user",
+   "person": "per-it-tech1",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-it-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-j-atef",
+   "sam": "j.atef",
+   "kind": "user",
+   "person": "per-j-atef",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-leg-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-j-doe",
+   "sam": "j.doe",
+   "kind": "user",
+   "person": "per-j-doe",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-sal-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-j-fathy",
+   "sam": "j.fathy",
+   "kind": "user",
+   "person": "per-j-fathy",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-sal-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-j-hamdy",
+   "sam": "j.hamdy",
+   "kind": "user",
+   "person": "per-j-hamdy",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-mkt-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-j-rafik",
+   "sam": "j.rafik",
+   "kind": "user",
+   "person": "per-j-rafik",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-eng-users"
+   ],
+   "src": "lab"
+  },
+  {
+   "id": "usr-k-adel",
+   "sam": "k.adel",
+   "kind": "user",
+   "person": "per-k-adel",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-ops-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-k-amr",
+   "sam": "k.amr",
+   "kind": "user",
+   "person": "per-k-amr",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fin-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-k-badr",
+   "sam": "k.badr",
+   "kind": "user",
+   "person": "per-k-badr",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-eng-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-k-fouad",
+   "sam": "k.fouad",
+   "kind": "user",
+   "person": "per-k-fouad",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fin-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-k-hosny",
+   "sam": "k.hosny",
+   "kind": "user",
+   "person": "per-k-hosny",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-eng-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-k-leaver",
+   "sam": "k.leaver",
+   "kind": "user",
+   "person": "per-k-leaver",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-sal-users"
+   ],
+   "src": "lab"
+  },
+  {
+   "id": "usr-k-morsi",
+   "sam": "k.morsi",
+   "kind": "user",
+   "person": "per-k-morsi",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-mkt-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-k-morsy",
+   "sam": "k.morsy",
+   "kind": "user",
+   "person": "per-k-morsy",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-eng-users"
+   ],
+   "src": "lab"
+  },
+  {
+   "id": "usr-k-mounir",
+   "sam": "k.mounir",
+   "kind": "user",
+   "person": "per-k-mounir",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fin-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-k-nabil",
+   "sam": "k.nabil",
+   "kind": "user",
+   "person": "per-k-nabil",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-sal-users"
+   ],
+   "src": "lab"
+  },
+  {
+   "id": "usr-k-nader",
+   "sam": "k.nader",
+   "kind": "user",
+   "person": "per-k-nader",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-sal-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-k-samir",
+   "sam": "k.samir",
+   "kind": "user",
+   "person": "per-k-samir",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-eng-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-k-wahba",
+   "sam": "k.wahba",
+   "kind": "user",
+   "person": "per-k-wahba",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-sal-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-k-younes",
+   "sam": "k.younes",
+   "kind": "user",
+   "person": "per-k-younes",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-hr-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-k-zaher",
+   "sam": "k.zaher",
+   "kind": "user",
+   "person": "per-k-zaher",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-mkt-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-l-essam",
+   "sam": "l.essam",
+   "kind": "user",
+   "person": "per-l-essam",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-prj-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-l-fathy",
+   "sam": "l.fathy",
+   "kind": "user",
+   "person": "per-l-fathy",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-mkt-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-l-gamal",
+   "sam": "l.gamal",
+   "kind": "user",
+   "person": "per-l-gamal",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fin-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-l-hamdy",
+   "sam": "l.hamdy",
+   "kind": "user",
+   "person": "per-l-hamdy",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-sal-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-l-hamza",
+   "sam": "l.hamza",
+   "kind": "user",
+   "person": "per-l-hamza",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fin-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-l-hassan",
+   "sam": "l.hassan",
+   "kind": "user",
+   "person": "per-l-hassan",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fin-users"
+   ],
+   "src": "lab"
+  },
+  {
+   "id": "usr-l-mounir",
+   "sam": "l.mounir",
+   "kind": "user",
+   "person": "per-l-mounir",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-eng-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-l-nour",
+   "sam": "l.nour",
+   "kind": "user",
+   "person": "per-l-nour",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-eng-users"
+   ],
+   "src": "lab"
+  },
+  {
+   "id": "usr-m-adel",
+   "sam": "m.adel",
+   "kind": "user",
+   "person": "per-m-adel",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-mkt-users"
+   ],
+   "src": "lab"
+  },
+  {
+   "id": "usr-m-adly",
+   "sam": "m.adly",
+   "kind": "user",
+   "person": "per-m-adly",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-ops-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-m-amin",
+   "sam": "m.amin",
+   "kind": "user",
+   "person": "per-m-amin",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-mkt-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-m-anwar",
+   "sam": "m.anwar",
+   "kind": "user",
+   "person": "per-m-anwar",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fin-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-m-boslan",
+   "sam": "m.boslan",
+   "kind": "user",
+   "person": "per-m-boslan",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fin-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-m-farid",
+   "sam": "m.farid",
+   "kind": "user",
+   "person": "per-m-farid",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-sal-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-m-gaber",
+   "sam": "m.gaber",
+   "kind": "user",
+   "person": "per-m-gaber",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-leg-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-m-gamal",
+   "sam": "m.gamal",
+   "kind": "user",
+   "person": "per-m-gamal",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-hr-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-m-habib",
+   "sam": "m.habib",
+   "kind": "user",
+   "person": "per-m-habib",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fin-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-m-hany",
+   "sam": "m.hany",
+   "kind": "user",
+   "person": "per-m-hany",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-prc-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-m-kareem",
+   "sam": "m.kareem",
+   "kind": "user",
+   "person": "per-m-kareem",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-it-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-m-mansour",
+   "sam": "m.mansour",
+   "kind": "user",
+   "person": "per-m-mansour",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-prj-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-m-osama",
+   "sam": "m.osama",
+   "kind": "user",
+   "person": "per-m-osama",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-mkt-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-m-osman",
+   "sam": "m.osman",
+   "kind": "user",
+   "person": "per-m-osman",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fac-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-m-raafat",
+   "sam": "m.raafat",
+   "kind": "user",
+   "person": "per-m-raafat",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-ops-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-m-rashad",
+   "sam": "m.rashad",
+   "kind": "user",
+   "person": "per-m-rashad",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fin-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-m-saeed",
+   "sam": "m.saeed",
+   "kind": "user",
+   "person": "per-m-saeed",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fin-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-m-salah",
+   "sam": "m.salah",
+   "kind": "user",
+   "person": "per-m-salah",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-hr-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-m-samir",
+   "sam": "m.samir",
+   "kind": "user",
+   "person": "per-m-samir",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fac-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-m-tawfik",
+   "sam": "m.tawfik",
+   "kind": "user",
+   "person": "per-m-tawfik",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-eng-users"
+   ],
+   "src": "lab"
+  },
+  {
+   "id": "usr-m-wahid",
+   "sam": "m.wahid",
+   "kind": "user",
+   "person": "per-m-wahid",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-mkt-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-m-youssef",
+   "sam": "m.youssef",
+   "kind": "user",
+   "person": "per-m-youssef",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-it-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-m-zaki",
+   "sam": "m.zaki",
+   "kind": "user",
+   "person": "per-m-zaki",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-mkt-users"
+   ],
+   "src": "lab"
+  },
+  {
+   "id": "usr-n-adel",
+   "sam": "n.adel",
+   "kind": "user",
+   "person": "per-n-adel",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fin-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-n-adly",
+   "sam": "n.adly",
+   "kind": "user",
+   "person": "per-n-adly",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-sal-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-n-badr",
+   "sam": "n.badr",
+   "kind": "user",
+   "person": "per-n-badr",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-eng-users"
+   ],
+   "src": "lab"
+  },
+  {
+   "id": "usr-n-ezz",
+   "sam": "n.ezz",
+   "kind": "user",
+   "person": "per-n-ezz",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-hr-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-n-fathy",
+   "sam": "n.fathy",
+   "kind": "user",
+   "person": "per-n-fathy",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-hr-users"
+   ],
+   "src": "lab"
+  },
+  {
+   "id": "usr-n-hamdy",
+   "sam": "n.hamdy",
+   "kind": "user",
+   "person": "per-n-hamdy",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-prc-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-n-ibrahim",
+   "sam": "n.ibrahim",
+   "kind": "user",
+   "person": "per-n-ibrahim",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-mkt-users"
+   ],
+   "src": "lab"
+  },
+  {
+   "id": "usr-n-saber",
+   "sam": "n.saber",
+   "kind": "user",
+   "person": "per-n-saber",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-prc-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-n-samir",
+   "sam": "n.samir",
+   "kind": "user",
+   "person": "per-n-samir",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-hr-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-n-samy",
+   "sam": "n.samy",
+   "kind": "user",
+   "person": "per-n-samy",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-hr-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-n-selim",
+   "sam": "n.selim",
+   "kind": "user",
+   "person": "per-n-selim",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-prc-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-n-tawfik",
+   "sam": "n.tawfik",
+   "kind": "user",
+   "person": "per-n-tawfik",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-prc-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-n-zaki",
+   "sam": "n.zaki",
+   "kind": "user",
+   "person": "per-n-zaki",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-eng-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-o-badr",
+   "sam": "o.badr",
+   "kind": "user",
+   "person": "per-o-badr",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-mkt-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-o-fares",
+   "sam": "o.fares",
+   "kind": "user",
+   "person": "per-o-fares",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-eng-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-o-hamdy",
+   "sam": "o.hamdy",
+   "kind": "user",
+   "person": "per-o-hamdy",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-ops-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-o-kamal",
+   "sam": "o.kamal",
+   "kind": "user",
+   "person": "per-o-kamal",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-eng-users"
+   ],
+   "src": "lab"
+  },
+  {
+   "id": "usr-o-kassem",
+   "sam": "o.kassem",
+   "kind": "user",
+   "person": "per-o-kassem",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fin-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-o-lotfy",
+   "sam": "o.lotfy",
+   "kind": "user",
+   "person": "per-o-lotfy",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-eng-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-o-rashed",
+   "sam": "o.rashed",
+   "kind": "user",
+   "person": "per-o-rashed",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-eng-users"
+   ],
+   "src": "lab"
+  },
+  {
+   "id": "usr-o-saeed",
+   "sam": "o.saeed",
+   "kind": "user",
+   "person": "per-o-saeed",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-hr-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-o-younis",
+   "sam": "o.younis",
+   "kind": "user",
+   "person": "per-o-younis",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fin-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-p-adly",
+   "sam": "p.adly",
+   "kind": "user",
+   "person": "per-p-adly",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-ops-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-p-nour",
+   "sam": "p.nour",
+   "kind": "user",
+   "person": "per-p-nour",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fin-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-p-selim",
+   "sam": "p.selim",
+   "kind": "user",
+   "person": "per-p-selim",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-eng-users"
+   ],
+   "src": "lab"
+  },
+  {
+   "id": "usr-p-yassin",
+   "sam": "p.yassin",
+   "kind": "user",
+   "person": "per-p-yassin",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-it-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-p-zaki",
+   "sam": "p.zaki",
+   "kind": "user",
+   "person": "per-p-zaki",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-prj-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-pt-redteam01",
+   "sam": "pt.redteam01",
+   "kind": "user",
+   "person": "per-pt-redteam01",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-ops-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-pt-redteam02",
+   "sam": "pt.redteam02",
+   "kind": "user",
+   "person": "per-pt-redteam02",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-mkt-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-pt-runner",
+   "sam": "pt.runner",
+   "kind": "user",
+   "person": "per-pt-runner",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-prc-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-qa-team",
+   "sam": "qa.team",
+   "kind": "user",
+   "person": "per-qa-team",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-eng-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-r-amr",
+   "sam": "r.amr",
+   "kind": "user",
+   "person": "per-r-amr",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-ops-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-r-fahmy",
+   "sam": "r.fahmy",
+   "kind": "user",
+   "person": "per-r-fahmy",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-hr-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-r-fathy",
+   "sam": "r.fathy",
+   "kind": "user",
+   "person": "per-r-fathy",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fin-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-r-fouad",
+   "sam": "r.fouad",
+   "kind": "user",
+   "person": "per-r-fouad",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-it-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-r-galal",
+   "sam": "r.galal",
+   "kind": "user",
+   "person": "per-r-galal",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fin-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-r-gamal",
+   "sam": "r.gamal",
+   "kind": "user",
+   "person": "per-r-gamal",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-mkt-users"
+   ],
+   "src": "lab"
+  },
+  {
+   "id": "usr-r-halim",
+   "sam": "r.halim",
+   "kind": "user",
+   "person": "per-r-halim",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-hr-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-r-hamed",
+   "sam": "r.hamed",
+   "kind": "user",
+   "person": "per-r-hamed",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-mkt-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-r-hany",
+   "sam": "r.hany",
+   "kind": "user",
+   "person": "per-r-hany",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fin-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-r-kareem",
+   "sam": "r.kareem",
+   "kind": "user",
+   "person": "per-r-kareem",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fin-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-r-lotfy",
+   "sam": "r.lotfy",
+   "kind": "user",
+   "person": "per-r-lotfy",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-mkt-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-r-mansour",
+   "sam": "r.mansour",
+   "kind": "user",
+   "person": "per-r-mansour",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fac-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-r-nabil",
+   "sam": "r.nabil",
+   "kind": "user",
+   "person": "per-r-nabil",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fin-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-r-osman",
+   "sam": "r.osman",
+   "kind": "user",
+   "person": "per-r-osman",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-sal-users"
+   ],
+   "src": "lab"
+  },
+  {
+   "id": "usr-r-rashad",
+   "sam": "r.rashad",
+   "kind": "user",
+   "person": "per-r-rashad",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-prc-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-r-saad",
+   "sam": "r.saad",
+   "kind": "user",
+   "person": "per-r-saad",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-ops-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-r-salah",
+   "sam": "r.salah",
+   "kind": "user",
+   "person": "per-r-salah",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fin-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-r-sami",
+   "sam": "r.sami",
+   "kind": "user",
+   "person": "per-r-sami",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-prc-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-r-samir",
+   "sam": "r.samir",
+   "kind": "user",
+   "person": "per-r-samir",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fin-users"
+   ],
+   "src": "lab"
+  },
+  {
+   "id": "usr-r-tawfik",
+   "sam": "r.tawfik",
+   "kind": "user",
+   "person": "per-r-tawfik",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-prj-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-r-younis",
+   "sam": "r.younis",
+   "kind": "user",
+   "person": "per-r-younis",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-hr-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-s-adel",
+   "sam": "s.adel",
+   "kind": "user",
+   "person": "per-s-adel",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-eng-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-s-badr",
+   "sam": "s.badr",
+   "kind": "user",
+   "person": "per-s-badr",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-hr-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-s-fathy",
+   "sam": "s.fathy",
+   "kind": "user",
+   "person": "per-s-fathy",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-hr-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-s-fawzy",
+   "sam": "s.fawzy",
+   "kind": "user",
+   "person": "per-s-fawzy",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fin-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-s-fouad",
+   "sam": "s.fouad",
+   "kind": "user",
+   "person": "per-s-fouad",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fin-users"
+   ],
+   "src": "lab"
+  },
+  {
+   "id": "usr-s-gamal",
+   "sam": "s.gamal",
+   "kind": "user",
+   "person": "per-s-gamal",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fin-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-s-hamdy",
+   "sam": "s.hamdy",
+   "kind": "user",
+   "person": "per-s-hamdy",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fin-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-s-hany",
+   "sam": "s.hany",
+   "kind": "user",
+   "person": "per-s-hany",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-prj-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-s-hegazy",
+   "sam": "s.hegazy",
+   "kind": "user",
+   "person": "per-s-hegazy",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-sal-users"
+   ],
+   "src": "lab"
+  },
+  {
+   "id": "usr-s-lotfy",
+   "sam": "s.lotfy",
+   "kind": "user",
+   "person": "per-s-lotfy",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-hr-users"
+   ],
+   "src": "lab"
+  },
+  {
+   "id": "usr-s-mahmoud",
+   "sam": "s.mahmoud",
+   "kind": "user",
+   "person": "per-s-mahmoud",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-leg-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-s-morsi",
+   "sam": "s.morsi",
+   "kind": "user",
+   "person": "per-s-morsi",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fac-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-s-nabil",
+   "sam": "s.nabil",
+   "kind": "user",
+   "person": "per-s-nabil",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-mkt-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-s-reda",
+   "sam": "s.reda",
+   "kind": "user",
+   "person": "per-s-reda",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fac-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-s-rizk",
+   "sam": "s.rizk",
+   "kind": "user",
+   "person": "per-s-rizk",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fac-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-s-saeed",
+   "sam": "s.saeed",
+   "kind": "user",
+   "person": "per-s-saeed",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-leg-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-s-tarek",
+   "sam": "s.tarek",
+   "kind": "user",
+   "person": "per-s-tarek",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-prc-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-s-younis",
+   "sam": "s.younis",
+   "kind": "user",
+   "person": "per-s-younis",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fac-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-soc-cti",
+   "sam": "soc.cti",
+   "kind": "user",
+   "person": "per-soc-cti",
+   "owner": null,
+   "mfa": "fido2",
+   "privileged": false,
+   "groups": [
+    "grp-sec-users",
+    "grp-soc-analysts"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-soc-de",
+   "sam": "soc.de",
+   "kind": "user",
+   "person": "per-soc-de",
+   "owner": null,
+   "mfa": "fido2",
+   "privileged": false,
+   "groups": [
+    "grp-sec-users",
+    "grp-soc-analysts"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-soc-ir",
+   "sam": "soc.ir",
+   "kind": "user",
+   "person": "per-soc-ir",
+   "owner": null,
+   "mfa": "fido2",
+   "privileged": false,
+   "groups": [
+    "grp-sec-users",
+    "grp-soc-analysts"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-soc-l1a",
+   "sam": "soc.l1a",
+   "kind": "user",
+   "person": "per-soc-l1a",
+   "owner": null,
+   "mfa": "fido2",
+   "privileged": false,
+   "groups": [
+    "grp-sec-users",
+    "grp-soc-analysts"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-soc-l1b",
+   "sam": "soc.l1b",
+   "kind": "user",
+   "person": "per-soc-l1b",
+   "owner": null,
+   "mfa": "fido2",
+   "privileged": false,
+   "groups": [
+    "grp-sec-users",
+    "grp-soc-analysts"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-soc-l1c",
+   "sam": "soc.l1c",
+   "kind": "user",
+   "person": "per-soc-l1c",
+   "owner": null,
+   "mfa": "fido2",
+   "privileged": false,
+   "groups": [
+    "grp-sec-users",
+    "grp-soc-analysts"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-soc-l2a",
+   "sam": "soc.l2a",
+   "kind": "user",
+   "person": "per-soc-l2a",
+   "owner": null,
+   "mfa": "fido2",
+   "privileged": false,
+   "groups": [
+    "grp-sec-users",
+    "grp-soc-analysts"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-soc-l2b",
+   "sam": "soc.l2b",
+   "kind": "user",
+   "person": "per-soc-l2b",
+   "owner": null,
+   "mfa": "fido2",
+   "privileged": false,
+   "groups": [
+    "grp-sec-users",
+    "grp-soc-analysts"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-soc-lead",
+   "sam": "soc.lead",
+   "kind": "user",
+   "person": "per-soc-lead",
+   "owner": null,
+   "mfa": "fido2",
+   "privileged": false,
+   "groups": [
+    "grp-sec-users",
+    "grp-soc-analysts"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-svc-adhealth",
+   "sam": "svc_adhealth",
+   "kind": "service",
+   "person": null,
+   "owner": "per-a-helmy",
+   "mfa": "n/a (non-interactive)",
+   "privileged": false,
+   "groups": [
+    "grp-service-accounts"
+   ],
+   "src": "observed"
+  },
+  {
+   "id": "usr-svc-admt",
+   "sam": "svc_admt",
+   "kind": "service",
+   "person": null,
+   "owner": "per-a-helmy",
+   "mfa": "n/a (non-interactive)",
+   "privileged": false,
+   "groups": [
+    "grp-service-accounts"
+   ],
+   "src": "observed"
+  },
+  {
+   "id": "usr-svc-app",
+   "sam": "svc_app",
+   "kind": "service",
+   "person": null,
+   "owner": "per-a-helmy",
+   "mfa": "n/a (non-interactive)",
+   "privileged": false,
+   "groups": [
+    "grp-service-accounts"
+   ],
+   "src": "observed"
+  },
+  {
+   "id": "usr-svc-backup",
+   "sam": "svc-backup",
+   "kind": "service",
+   "person": null,
+   "owner": "per-a-helmy",
+   "mfa": "n/a (non-interactive)",
+   "privileged": true,
+   "groups": [
+    "grp-service-accounts"
+   ],
+   "src": "observed",
+   "aliases": [
+    "svc_backup"
+   ]
+  },
+  {
+   "id": "usr-svc-backup-sync",
+   "sam": "svc-backup-sync",
+   "kind": "service",
+   "person": null,
+   "owner": "per-a-helmy",
+   "mfa": "n/a (non-interactive)",
+   "privileged": true,
+   "groups": [
+    "grp-service-accounts"
+   ],
+   "src": "observed"
+  },
+  {
+   "id": "usr-svc-backup2",
+   "sam": "svc-backup2",
+   "kind": "service",
+   "person": null,
+   "owner": "per-a-helmy",
+   "mfa": "n/a (non-interactive)",
+   "privileged": true,
+   "groups": [
+    "grp-service-accounts"
+   ],
+   "src": "observed"
+  },
+  {
+   "id": "usr-svc-bi",
+   "sam": "svc_bi",
+   "kind": "service",
+   "person": null,
+   "owner": "per-a-helmy",
+   "mfa": "n/a (non-interactive)",
+   "privileged": false,
+   "groups": [
+    "grp-service-accounts"
+   ],
+   "src": "observed"
+  },
+  {
+   "id": "usr-svc-bkp2",
+   "sam": "svc_bkp2",
+   "kind": "service",
+   "person": null,
+   "owner": "per-a-helmy",
+   "mfa": "n/a (non-interactive)",
+   "privileged": false,
+   "groups": [
+    "grp-service-accounts"
+   ],
+   "src": "observed"
+  },
+  {
+   "id": "usr-svc-build",
+   "sam": "svc_build",
+   "kind": "service",
+   "person": null,
+   "owner": "per-a-helmy",
+   "mfa": "n/a (non-interactive)",
+   "privileged": false,
+   "groups": [
+    "grp-service-accounts"
+   ],
+   "src": "observed"
+  },
+  {
+   "id": "usr-svc-crm",
+   "sam": "svc-crm",
+   "kind": "service",
+   "person": null,
+   "owner": "per-a-helmy",
+   "mfa": "n/a (non-interactive)",
+   "privileged": false,
+   "groups": [
+    "grp-service-accounts"
+   ],
+   "src": "observed"
+  },
+  {
+   "id": "usr-svc-demo",
+   "sam": "svc-demo",
+   "kind": "service",
+   "person": null,
+   "owner": "per-a-helmy",
+   "mfa": "n/a (non-interactive)",
+   "privileged": false,
+   "groups": [
+    "grp-service-accounts"
+   ],
+   "src": "observed"
+  },
+  {
+   "id": "usr-svc-deploy",
+   "sam": "svc_deploy",
+   "kind": "service",
+   "person": null,
+   "owner": "per-a-helmy",
+   "mfa": "n/a (non-interactive)",
+   "privileged": false,
+   "groups": [
+    "grp-service-accounts"
+   ],
+   "src": "observed"
+  },
+  {
+   "id": "usr-svc-dms",
+   "sam": "svc_dms",
+   "kind": "service",
+   "person": null,
+   "owner": "per-a-helmy",
+   "mfa": "n/a (non-interactive)",
+   "privileged": false,
+   "groups": [
+    "grp-service-accounts"
+   ],
+   "src": "observed"
+  },
+  {
+   "id": "usr-svc-erp-admin",
+   "sam": "svc_erp_admin",
+   "kind": "service",
+   "person": null,
+   "owner": "per-a-helmy",
+   "mfa": "n/a (non-interactive)",
+   "privileged": true,
+   "groups": [
+    "grp-service-accounts"
+   ],
+   "src": "observed"
+  },
+  {
+   "id": "usr-svc-files",
+   "sam": "svc_files",
+   "kind": "service",
+   "person": null,
+   "owner": "per-a-helmy",
+   "mfa": "n/a (non-interactive)",
+   "privileged": false,
+   "groups": [
+    "grp-service-accounts"
+   ],
+   "src": "observed"
+  },
+  {
+   "id": "usr-svc-iis",
+   "sam": "svc_iis",
+   "kind": "service",
+   "person": null,
+   "owner": "per-a-helmy",
+   "mfa": "n/a (non-interactive)",
+   "privileged": false,
+   "groups": [
+    "grp-service-accounts"
+   ],
+   "src": "observed"
+  },
+  {
+   "id": "usr-svc-ldap",
+   "sam": "svc_ldap",
+   "kind": "service",
+   "person": null,
+   "owner": "per-a-helmy",
+   "mfa": "n/a (non-interactive)",
+   "privileged": false,
+   "groups": [
+    "grp-service-accounts"
+   ],
+   "src": "observed"
+  },
+  {
+   "id": "usr-svc-legacy",
+   "sam": "svc_legacy",
+   "kind": "service",
+   "person": null,
+   "owner": "per-a-helmy",
+   "mfa": "n/a (non-interactive)",
+   "privileged": false,
+   "groups": [
+    "grp-service-accounts"
+   ],
+   "src": "observed"
+  },
+  {
+   "id": "usr-svc-legacyftp",
+   "sam": "svc_legacyftp",
+   "kind": "service",
+   "person": null,
+   "owner": "per-a-helmy",
+   "mfa": "n/a (non-interactive)",
+   "privileged": false,
+   "groups": [
+    "grp-service-accounts"
+   ],
+   "src": "observed"
+  },
+  {
+   "id": "usr-svc-mail",
+   "sam": "svc_mail",
+   "kind": "service",
+   "person": null,
+   "owner": "per-a-helmy",
+   "mfa": "n/a (non-interactive)",
+   "privileged": false,
+   "groups": [
+    "grp-service-accounts"
+   ],
+   "src": "observed"
+  },
+  {
+   "id": "usr-svc-monitor",
+   "sam": "svc_monitor",
+   "kind": "service",
+   "person": null,
+   "owner": "per-a-helmy",
+   "mfa": "n/a (non-interactive)",
+   "privileged": false,
+   "groups": [
+    "grp-service-accounts"
+   ],
+   "src": "observed"
+  },
+  {
+   "id": "usr-svc-payroll",
+   "sam": "svc_payroll",
+   "kind": "service",
+   "person": null,
+   "owner": "per-a-helmy",
+   "mfa": "n/a (non-interactive)",
+   "privileged": false,
+   "groups": [
+    "grp-service-accounts"
+   ],
+   "src": "observed"
+  },
+  {
+   "id": "usr-svc-print",
+   "sam": "svc_print",
+   "kind": "service",
+   "person": null,
+   "owner": "per-a-helmy",
+   "mfa": "n/a (non-interactive)",
+   "privileged": false,
+   "groups": [
+    "grp-service-accounts"
+   ],
+   "src": "observed"
+  },
+  {
+   "id": "usr-svc-report",
+   "sam": "svc_report",
+   "kind": "service",
+   "person": null,
+   "owner": "per-a-helmy",
+   "mfa": "n/a (non-interactive)",
+   "privileged": false,
+   "groups": [
+    "grp-service-accounts"
+   ],
+   "src": "observed"
+  },
+  {
+   "id": "usr-svc-rmm",
+   "sam": "svc_rmm",
+   "kind": "service",
+   "person": null,
+   "owner": "per-a-helmy",
+   "mfa": "n/a (non-interactive)",
+   "privileged": false,
+   "groups": [
+    "grp-service-accounts"
+   ],
+   "src": "observed"
+  },
+  {
+   "id": "usr-svc-scan",
+   "sam": "svc_scan",
+   "kind": "service",
+   "person": null,
+   "owner": "per-a-helmy",
+   "mfa": "n/a (non-interactive)",
+   "privileged": false,
+   "groups": [
+    "grp-service-accounts"
+   ],
+   "src": "observed"
+  },
+  {
+   "id": "usr-svc-scanner",
+   "sam": "svc-scanner",
+   "kind": "service",
+   "person": null,
+   "owner": "per-a-helmy",
+   "mfa": "n/a (non-interactive)",
+   "privileged": false,
+   "groups": [
+    "grp-service-accounts"
+   ],
+   "src": "observed"
+  },
+  {
+   "id": "usr-svc-sccm",
+   "sam": "svc_sccm",
+   "kind": "service",
+   "person": null,
+   "owner": "per-a-helmy",
+   "mfa": "n/a (non-interactive)",
+   "privileged": true,
+   "groups": [
+    "grp-service-accounts"
+   ],
+   "src": "observed"
+  },
+  {
+   "id": "usr-svc-sql",
+   "sam": "svc-sql",
+   "kind": "service",
+   "person": null,
+   "owner": "per-a-helmy",
+   "mfa": "n/a (non-interactive)",
+   "privileged": true,
+   "groups": [
+    "grp-service-accounts"
+   ],
+   "src": "observed",
+   "aliases": [
+    "svc_sql"
+   ]
+  },
+  {
+   "id": "usr-svc-sqlbackup-old",
+   "sam": "svc_sqlbackup_old",
+   "kind": "service",
+   "person": null,
+   "owner": "per-a-helmy",
+   "mfa": "n/a (non-interactive)",
+   "privileged": true,
+   "groups": [
+    "grp-service-accounts"
+   ],
+   "src": "observed"
+  },
+  {
+   "id": "usr-svc-sync",
+   "sam": "svc_sync",
+   "kind": "service",
+   "person": null,
+   "owner": "per-a-helmy",
+   "mfa": "n/a (non-interactive)",
+   "privileged": false,
+   "groups": [
+    "grp-service-accounts"
+   ],
+   "src": "observed"
+  },
+  {
+   "id": "usr-svc-sync-backup",
+   "sam": "svc-sync-backup",
+   "kind": "service",
+   "person": null,
+   "owner": "per-a-helmy",
+   "mfa": "n/a (non-interactive)",
+   "privileged": true,
+   "groups": [
+    "grp-service-accounts"
+   ],
+   "src": "observed"
+  },
+  {
+   "id": "usr-svc-web",
+   "sam": "svc_web",
+   "kind": "service",
+   "person": null,
+   "owner": "per-a-helmy",
+   "mfa": "n/a (non-interactive)",
+   "privileged": false,
+   "groups": [
+    "grp-service-accounts"
+   ],
+   "src": "observed"
+  },
+  {
+   "id": "usr-t-abbas",
+   "sam": "t.abbas",
+   "kind": "user",
+   "person": "per-t-abbas",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-leg-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-t-ali",
+   "sam": "t.ali",
+   "kind": "user",
+   "person": "per-t-ali",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-ops-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-t-ezzat",
+   "sam": "t.ezzat",
+   "kind": "user",
+   "person": "per-t-ezzat",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-prc-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-t-fawzy",
+   "sam": "t.fawzy",
+   "kind": "user",
+   "person": "per-t-fawzy",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-sal-users"
+   ],
+   "src": "lab"
+  },
+  {
+   "id": "usr-t-galal",
+   "sam": "t.galal",
+   "kind": "user",
+   "person": "per-t-galal",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-eng-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-t-kamal",
+   "sam": "t.kamal",
+   "kind": "user",
+   "person": "per-t-kamal",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-ops-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-t-nabil",
+   "sam": "t.nabil",
+   "kind": "user",
+   "person": "per-t-nabil",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fin-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-t-ragab",
+   "sam": "t.ragab",
+   "kind": "user",
+   "person": "per-t-ragab",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-it-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-t-saad",
+   "sam": "t.saad",
+   "kind": "user",
+   "person": "per-t-saad",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-mkt-users"
+   ],
+   "src": "lab"
+  },
+  {
+   "id": "usr-t-wael",
+   "sam": "t.wael",
+   "kind": "user",
+   "person": "per-t-wael",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-prc-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-u-ghaly",
+   "sam": "u.ghaly",
+   "kind": "user",
+   "person": "per-u-ghaly",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-sal-users"
+   ],
+   "src": "lab"
+  },
+  {
+   "id": "usr-v-amin",
+   "sam": "v.amin",
+   "kind": "user",
+   "person": "per-v-amin",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-ops-users"
+   ],
+   "src": "lab"
+  },
+  {
+   "id": "usr-v-sami",
+   "sam": "v.sami",
+   "kind": "user",
+   "person": "per-v-sami",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-sal-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-w-adel",
+   "sam": "w.adel",
+   "kind": "user",
+   "person": "per-w-adel",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fin-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-w-ali",
+   "sam": "w.ali",
+   "kind": "user",
+   "person": "per-w-ali",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fin-users"
+   ],
+   "src": "lab"
+  },
+  {
+   "id": "usr-w-amin",
+   "sam": "w.amin",
+   "kind": "user",
+   "person": "per-w-amin",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fin-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-w-naguib",
+   "sam": "w.naguib",
+   "kind": "user",
+   "person": "per-w-naguib",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-ops-users"
+   ],
+   "src": "lab"
+  },
+  {
+   "id": "usr-w-saad",
+   "sam": "w.saad",
+   "kind": "user",
+   "person": "per-w-saad",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-eng-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-w-salem",
+   "sam": "w.salem",
+   "kind": "user",
+   "person": "per-w-salem",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-ops-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-w-selim",
+   "sam": "w.selim",
+   "kind": "user",
+   "person": "per-w-selim",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-mkt-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-w-zaki",
+   "sam": "w.zaki",
+   "kind": "user",
+   "person": "per-w-zaki",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-eng-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-x-backup",
+   "sam": "x.backup",
+   "kind": "user",
+   "person": "per-x-backup",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fin-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-x-saber",
+   "sam": "x.saber",
+   "kind": "user",
+   "person": "per-x-saber",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-ops-users"
+   ],
+   "src": "lab"
+  },
+  {
+   "id": "usr-y-ashraf",
+   "sam": "y.ashraf",
+   "kind": "user",
+   "person": "per-y-ashraf",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fin-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-y-fekry",
+   "sam": "y.fekry",
+   "kind": "user",
+   "person": "per-y-fekry",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-mkt-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-y-habib",
+   "sam": "y.habib",
+   "kind": "user",
+   "person": "per-y-habib",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fin-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-y-hosny",
+   "sam": "y.hosny",
+   "kind": "user",
+   "person": "per-y-hosny",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-ops-users"
+   ],
+   "src": "lab"
+  },
+  {
+   "id": "usr-y-kareem",
+   "sam": "y.kareem",
+   "kind": "user",
+   "person": "per-y-kareem",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fac-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-y-mansour",
+   "sam": "y.mansour",
+   "kind": "user",
+   "person": "per-y-mansour",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-sal-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-y-nabil",
+   "sam": "y.nabil",
+   "kind": "user",
+   "person": "per-y-nabil",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-leg-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-y-nasser",
+   "sam": "y.nasser",
+   "kind": "user",
+   "person": "per-y-nasser",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-it-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-y-osman",
+   "sam": "y.osman",
+   "kind": "user",
+   "person": "per-y-osman",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-prj-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-y-rashad",
+   "sam": "y.rashad",
+   "kind": "user",
+   "person": "per-y-rashad",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-prc-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-y-salem",
+   "sam": "y.salem",
+   "kind": "user",
+   "person": "per-y-salem",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-it-users"
+   ],
+   "src": "lab"
+  },
+  {
+   "id": "usr-y-selim",
+   "sam": "y.selim",
+   "kind": "user",
+   "person": "per-y-selim",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-sal-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-y-tarek",
+   "sam": "y.tarek",
+   "kind": "user",
+   "person": "per-y-tarek",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-eng-users"
+   ],
+   "src": "inferred"
+  },
+  {
+   "id": "usr-z-badr",
+   "sam": "z.badr",
+   "kind": "user",
+   "person": "per-z-badr",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-hr-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-z-gamal",
+   "sam": "z.gamal",
+   "kind": "user",
+   "person": "per-z-gamal",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-mkt-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-z-labib",
+   "sam": "z.labib",
+   "kind": "user",
+   "person": "per-z-labib",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-ops-users"
+   ],
+   "src": "lab"
+  },
+  {
+   "id": "usr-z-omar",
+   "sam": "z.omar",
+   "kind": "user",
+   "person": "per-z-omar",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-ops-users"
+   ],
+   "src": "assigned"
+  }
+ ],
+ "mailboxes": [
+  {
+   "id": "mbx-a-abbas-corp-example",
+   "address": "a.abbas@corp.example",
+   "kind": "user",
+   "owner": "per-a-abbas",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-a-badr-corp-example",
+   "address": "a.badr@corp.example",
+   "kind": "user",
+   "owner": "per-a-badr",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-a-fahmy-corp-example",
+   "address": "a.fahmy@corp.example",
+   "kind": "user",
+   "owner": "per-a-fahmy",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-a-gamal-corp-example",
+   "address": "a.gamal@corp.example",
+   "kind": "user",
+   "owner": "per-a-gamal",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-a-habib-corp-example",
+   "address": "a.habib@corp.example",
+   "kind": "user",
+   "owner": "per-a-habib",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-a-helmy-corp-example",
+   "address": "a.helmy@corp.example",
+   "kind": "user",
+   "owner": "per-a-helmy",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-a-morad-corp-example",
+   "address": "a.morad@corp.example",
+   "kind": "user",
+   "owner": "per-a-morad",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-a-mostafa-corp-example",
+   "address": "a.mostafa@corp.example",
+   "kind": "user",
+   "owner": "per-a-mostafa",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-a-nabil-corp-example",
+   "address": "a.nabil@corp.example",
+   "kind": "user",
+   "owner": "per-a-nabil",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-a-osman-corp-example",
+   "address": "a.osman@corp.example",
+   "kind": "user",
+   "owner": "per-a-osman",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-a-saeed-corp-example",
+   "address": "a.saeed@corp.example",
+   "kind": "user",
+   "owner": "per-a-saeed",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-a-soliman-corp-example",
+   "address": "a.soliman@corp.example",
+   "kind": "user",
+   "owner": "per-a-soliman",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-adm-infra-corp-example",
+   "address": "adm-infra@corp.example",
+   "kind": "shared",
+   "owner": null,
+   "src": "observed"
+  },
+  {
+   "id": "mbx-admin-k-corp-example",
+   "address": "admin.k@corp.example",
+   "kind": "shared",
+   "owner": null,
+   "src": "observed"
+  },
+  {
+   "id": "mbx-arch-corp-example",
+   "address": "arch@corp.example",
+   "kind": "shared",
+   "owner": null,
+   "src": "observed"
+  },
+  {
+   "id": "mbx-aws-root-corp-example",
+   "address": "aws-root@corp.example",
+   "kind": "shared",
+   "owner": null,
+   "src": "observed"
+  },
+  {
+   "id": "mbx-b-nasser-corp-example",
+   "address": "b.nasser@corp.example",
+   "kind": "user",
+   "owner": "per-b-nasser",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-brand-team-corp-example",
+   "address": "brand.team@corp.example",
+   "kind": "shared",
+   "owner": null,
+   "src": "observed"
+  },
+  {
+   "id": "mbx-ceo-office-corp-example",
+   "address": "ceo-office@corp.example",
+   "kind": "shared",
+   "owner": null,
+   "src": "observed"
+  },
+  {
+   "id": "mbx-ceo-corp-example",
+   "address": "ceo@corp.example",
+   "kind": "shared",
+   "owner": null,
+   "src": "observed"
+  },
+  {
+   "id": "mbx-cfo-corp-example",
+   "address": "cfo@corp.example",
+   "kind": "shared",
+   "owner": null,
+   "src": "observed"
+  },
+  {
+   "id": "mbx-d-lotfy-corp-example",
+   "address": "d.lotfy@corp.example",
+   "kind": "user",
+   "owner": "per-d-lotfy",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-d-mostafa-corp-example",
+   "address": "d.mostafa@corp.example",
+   "kind": "user",
+   "owner": "per-d-mostafa",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-d-nabil-corp-example",
+   "address": "d.nabil@corp.example",
+   "kind": "user",
+   "owner": "per-d-nabil",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-d-sami-corp-example",
+   "address": "d.sami@corp.example",
+   "kind": "user",
+   "owner": "per-d-sami",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-e-farouk-corp-example",
+   "address": "e.farouk@corp.example",
+   "kind": "user",
+   "owner": "per-e-farouk",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-e-kamel-corp-example",
+   "address": "e.kamel@corp.example",
+   "kind": "user",
+   "owner": "per-e-kamel",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-f-gamal-corp-example",
+   "address": "f.gamal@corp.example",
+   "kind": "user",
+   "owner": "per-f-gamal",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-f-lotfy-corp-example",
+   "address": "f.lotfy@corp.example",
+   "kind": "user",
+   "owner": "per-f-lotfy",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-f-mostafa-corp-example",
+   "address": "f.mostafa@corp.example",
+   "kind": "user",
+   "owner": "per-f-mostafa",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-f-rashed-corp-example",
+   "address": "f.rashed@corp.example",
+   "kind": "user",
+   "owner": "per-f-rashed",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-f-sami-corp-example",
+   "address": "f.sami@corp.example",
+   "kind": "user",
+   "owner": "per-f-sami",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-finance-shared-corp-example",
+   "address": "finance-shared@corp.example",
+   "kind": "shared",
+   "owner": null,
+   "src": "observed"
+  },
+  {
+   "id": "mbx-finance-team-corp-example",
+   "address": "finance-team@corp.example",
+   "kind": "shared",
+   "owner": null,
+   "src": "observed"
+  },
+  {
+   "id": "mbx-g-hosny-corp-example",
+   "address": "g.hosny@corp.example",
+   "kind": "user",
+   "owner": "per-g-hosny",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-h-awad-corp-example",
+   "address": "h.awad@corp.example",
+   "kind": "user",
+   "owner": "per-h-awad",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-h-gamal-corp-example",
+   "address": "h.gamal@corp.example",
+   "kind": "user",
+   "owner": "per-h-gamal",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-h-mansour-corp-example",
+   "address": "h.mansour@corp.example",
+   "kind": "user",
+   "owner": "per-h-mansour",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-h-nabil-corp-example",
+   "address": "h.nabil@corp.example",
+   "kind": "user",
+   "owner": "per-h-nabil",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-h-saeed-corp-example",
+   "address": "h.saeed@corp.example",
+   "kind": "user",
+   "owner": "per-h-saeed",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-h-selim-corp-example",
+   "address": "h.selim@corp.example",
+   "kind": "user",
+   "owner": "per-h-selim",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-h-tawfik-corp-example",
+   "address": "h.tawfik@corp.example",
+   "kind": "user",
+   "owner": "per-h-tawfik",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-h-younis-corp-example",
+   "address": "h.younis@corp.example",
+   "kind": "user",
+   "owner": "per-h-younis",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-h-zaki-corp-example",
+   "address": "h.zaki@corp.example",
+   "kind": "user",
+   "owner": "per-h-zaki",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-helpdesk-corp-example",
+   "address": "helpdesk@corp.example",
+   "kind": "shared",
+   "owner": null,
+   "src": "observed"
+  },
+  {
+   "id": "mbx-hr-corp-example",
+   "address": "hr@corp.example",
+   "kind": "shared",
+   "owner": null,
+   "src": "observed"
+  },
+  {
+   "id": "mbx-i-abbas-corp-example",
+   "address": "i.abbas@corp.example",
+   "kind": "user",
+   "owner": "per-i-abbas",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-i-mahrous-corp-example",
+   "address": "i.mahrous@corp.example",
+   "kind": "user",
+   "owner": "per-i-mahrous",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-i-nabil-corp-example",
+   "address": "i.nabil@corp.example",
+   "kind": "user",
+   "owner": "per-i-nabil",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-it-auto-corp-example",
+   "address": "it.auto@corp.example",
+   "kind": "user",
+   "owner": "per-it-auto",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-it-desk1-corp-example",
+   "address": "it.desk1@corp.example",
+   "kind": "user",
+   "owner": "per-it-desk1",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-it-ops-k-corp-example",
+   "address": "it.ops.k@corp.example",
+   "kind": "shared",
+   "owner": null,
+   "src": "observed"
+  },
+  {
+   "id": "mbx-it-ops2-corp-example",
+   "address": "it.ops2@corp.example",
+   "kind": "user",
+   "owner": "per-it-ops2",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-j-fathy-corp-example",
+   "address": "j.fathy@corp.example",
+   "kind": "user",
+   "owner": "per-j-fathy",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-j-hamdy-corp-example",
+   "address": "j.hamdy@corp.example",
+   "kind": "user",
+   "owner": "per-j-hamdy",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-k-adel-corp-example",
+   "address": "k.adel@corp.example",
+   "kind": "user",
+   "owner": "per-k-adel",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-k-fouad-corp-example",
+   "address": "k.fouad@corp.example",
+   "kind": "user",
+   "owner": "per-k-fouad",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-k-morsy-corp-example",
+   "address": "k.morsy@corp.example",
+   "kind": "user",
+   "owner": "per-k-morsy",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-k-nabil-corp-example",
+   "address": "k.nabil@corp.example",
+   "kind": "user",
+   "owner": "per-k-nabil",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-l-essam-corp-example",
+   "address": "l.essam@corp.example",
+   "kind": "user",
+   "owner": "per-l-essam",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-l-fathy-corp-example",
+   "address": "l.fathy@corp.example",
+   "kind": "user",
+   "owner": "per-l-fathy",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-l-hamdy-corp-example",
+   "address": "l.hamdy@corp.example",
+   "kind": "user",
+   "owner": "per-l-hamdy",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-l-hassan-corp-example",
+   "address": "l.hassan@corp.example",
+   "kind": "user",
+   "owner": "per-l-hassan",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-legacy-scanner-corp-example",
+   "address": "legacy_scanner@corp.example",
+   "kind": "shared",
+   "owner": null,
+   "src": "observed"
+  },
+  {
+   "id": "mbx-m-gamal-corp-example",
+   "address": "m.gamal@corp.example",
+   "kind": "user",
+   "owner": "per-m-gamal",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-m-habib-corp-example",
+   "address": "m.habib@corp.example",
+   "kind": "user",
+   "owner": "per-m-habib",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-m-kareem-corp-example",
+   "address": "m.kareem@corp.example",
+   "kind": "user",
+   "owner": "per-m-kareem",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-m-mansour-corp-example",
+   "address": "m.mansour@corp.example",
+   "kind": "user",
+   "owner": "per-m-mansour",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-m-osama-corp-example",
+   "address": "m.osama@corp.example",
+   "kind": "user",
+   "owner": "per-m-osama",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-m-osman-corp-example",
+   "address": "m.osman@corp.example",
+   "kind": "user",
+   "owner": "per-m-osman",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-m-rashad-corp-example",
+   "address": "m.rashad@corp.example",
+   "kind": "user",
+   "owner": "per-m-rashad",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-m-tawfik-corp-example",
+   "address": "m.tawfik@corp.example",
+   "kind": "user",
+   "owner": "per-m-tawfik",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-m-youssef-corp-example",
+   "address": "m.youssef@corp.example",
+   "kind": "user",
+   "owner": "per-m-youssef",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-m-zaki-corp-example",
+   "address": "m.zaki@corp.example",
+   "kind": "user",
+   "owner": "per-m-zaki",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-n-fathy-corp-example",
+   "address": "n.fathy@corp.example",
+   "kind": "user",
+   "owner": "per-n-fathy",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-n-hamdy-corp-example",
+   "address": "n.hamdy@corp.example",
+   "kind": "user",
+   "owner": "per-n-hamdy",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-n-selim-corp-example",
+   "address": "n.selim@corp.example",
+   "kind": "user",
+   "owner": "per-n-selim",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-n-zaki-corp-example",
+   "address": "n.zaki@corp.example",
+   "kind": "user",
+   "owner": "per-n-zaki",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-o-saeed-corp-example",
+   "address": "o.saeed@corp.example",
+   "kind": "user",
+   "owner": "per-o-saeed",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-o-younis-corp-example",
+   "address": "o.younis@corp.example",
+   "kind": "user",
+   "owner": "per-o-younis",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-ops-contractor3-corp-example",
+   "address": "ops.contractor3@corp.example",
+   "kind": "shared",
+   "owner": null,
+   "src": "observed"
+  },
+  {
+   "id": "mbx-p-selim-corp-example",
+   "address": "p.selim@corp.example",
+   "kind": "user",
+   "owner": "per-p-selim",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-r-halim-corp-example",
+   "address": "r.halim@corp.example",
+   "kind": "user",
+   "owner": "per-r-halim",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-r-kareem-corp-example",
+   "address": "r.kareem@corp.example",
+   "kind": "user",
+   "owner": "per-r-kareem",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-r-lotfy-corp-example",
+   "address": "r.lotfy@corp.example",
+   "kind": "user",
+   "owner": "per-r-lotfy",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-r-mansour-corp-example",
+   "address": "r.mansour@corp.example",
+   "kind": "user",
+   "owner": "per-r-mansour",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-r-osman-corp-example",
+   "address": "r.osman@corp.example",
+   "kind": "user",
+   "owner": "per-r-osman",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-r-rashad-corp-example",
+   "address": "r.rashad@corp.example",
+   "kind": "user",
+   "owner": "per-r-rashad",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-r-sami-corp-example",
+   "address": "r.sami@corp.example",
+   "kind": "user",
+   "owner": "per-r-sami",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-r-tawfik-corp-example",
+   "address": "r.tawfik@corp.example",
+   "kind": "user",
+   "owner": "per-r-tawfik",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-reports-corp-example",
+   "address": "reports@corp.example",
+   "kind": "shared",
+   "owner": null,
+   "src": "observed"
+  },
+  {
+   "id": "mbx-room-3f-corp-example",
+   "address": "room-3f@corp.example",
+   "kind": "shared",
+   "owner": null,
+   "src": "observed"
+  },
+  {
+   "id": "mbx-s-adel-corp-example",
+   "address": "s.adel@corp.example",
+   "kind": "user",
+   "owner": "per-s-adel",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-s-badr-corp-example",
+   "address": "s.badr@corp.example",
+   "kind": "user",
+   "owner": "per-s-badr",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-s-fouad-corp-example",
+   "address": "s.fouad@corp.example",
+   "kind": "user",
+   "owner": "per-s-fouad",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-s-gamal-corp-example",
+   "address": "s.gamal@corp.example",
+   "kind": "user",
+   "owner": "per-s-gamal",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-s-hegazy-corp-example",
+   "address": "s.hegazy@corp.example",
+   "kind": "user",
+   "owner": "per-s-hegazy",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-s-lotfy-corp-example",
+   "address": "s.lotfy@corp.example",
+   "kind": "user",
+   "owner": "per-s-lotfy",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-s-reda-corp-example",
+   "address": "s.reda@corp.example",
+   "kind": "user",
+   "owner": "per-s-reda",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-s-saeed-corp-example",
+   "address": "s.saeed@corp.example",
+   "kind": "user",
+   "owner": "per-s-saeed",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-s-tarek-corp-example",
+   "address": "s.tarek@corp.example",
+   "kind": "user",
+   "owner": "per-s-tarek",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-s-younis-corp-example",
+   "address": "s.younis@corp.example",
+   "kind": "user",
+   "owner": "per-s-younis",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-security-corp-example",
+   "address": "security@corp.example",
+   "kind": "shared",
+   "owner": null,
+   "src": "observed"
+  },
+  {
+   "id": "mbx-servicedesk-corp-example",
+   "address": "servicedesk@corp.example",
+   "kind": "shared",
+   "owner": null,
+   "src": "observed"
+  },
+  {
+   "id": "mbx-svc-reporting-corp-example",
+   "address": "svc_reporting@corp.example",
+   "kind": "shared",
+   "owner": null,
+   "src": "observed"
+  },
+  {
+   "id": "mbx-svc-crm-corp-example",
+   "address": "svc-crm@corp.example",
+   "kind": "shared",
+   "owner": null,
+   "src": "observed"
+  },
+  {
+   "id": "mbx-svc-scanner-corp-example",
+   "address": "svc-scanner@corp.example",
+   "kind": "shared",
+   "owner": null,
+   "src": "observed"
+  },
+  {
+   "id": "mbx-svc-sync-backup-corp-example",
+   "address": "svc-sync-backup@corp.example",
+   "kind": "shared",
+   "owner": null,
+   "src": "observed"
+  },
+  {
+   "id": "mbx-t-abbas-corp-example",
+   "address": "t.abbas@corp.example",
+   "kind": "user",
+   "owner": "per-t-abbas",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-t-ezzat-corp-example",
+   "address": "t.ezzat@corp.example",
+   "kind": "user",
+   "owner": "per-t-ezzat",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-t-nabil-corp-example",
+   "address": "t.nabil@corp.example",
+   "kind": "user",
+   "owner": "per-t-nabil",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-t-saad-corp-example",
+   "address": "t.saad@corp.example",
+   "kind": "user",
+   "owner": "per-t-saad",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-u-ghaly-corp-example",
+   "address": "u.ghaly@corp.example",
+   "kind": "user",
+   "owner": "per-u-ghaly",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-v-amin-corp-example",
+   "address": "v.amin@corp.example",
+   "kind": "user",
+   "owner": "per-v-amin",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-w-ali-corp-example",
+   "address": "w.ali@corp.example",
+   "kind": "user",
+   "owner": "per-w-ali",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-w-selim-corp-example",
+   "address": "w.selim@corp.example",
+   "kind": "user",
+   "owner": "per-w-selim",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-w-zaki-corp-example",
+   "address": "w.zaki@corp.example",
+   "kind": "user",
+   "owner": "per-w-zaki",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-y-habib-corp-example",
+   "address": "y.habib@corp.example",
+   "kind": "user",
+   "owner": "per-y-habib",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-y-hosny-corp-example",
+   "address": "y.hosny@corp.example",
+   "kind": "user",
+   "owner": "per-y-hosny",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-y-kareem-corp-example",
+   "address": "y.kareem@corp.example",
+   "kind": "user",
+   "owner": "per-y-kareem",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-y-mansour-corp-example",
+   "address": "y.mansour@corp.example",
+   "kind": "user",
+   "owner": "per-y-mansour",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-y-nasser-corp-example",
+   "address": "y.nasser@corp.example",
+   "kind": "user",
+   "owner": "per-y-nasser",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-y-osman-corp-example",
+   "address": "y.osman@corp.example",
+   "kind": "user",
+   "owner": "per-y-osman",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-y-rashad-corp-example",
+   "address": "y.rashad@corp.example",
+   "kind": "user",
+   "owner": "per-y-rashad",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-y-salem-corp-example",
+   "address": "y.salem@corp.example",
+   "kind": "user",
+   "owner": "per-y-salem",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-y-selim-corp-example",
+   "address": "y.selim@corp.example",
+   "kind": "user",
+   "owner": "per-y-selim",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-z-badr-corp-example",
+   "address": "z.badr@corp.example",
+   "kind": "user",
+   "owner": "per-z-badr",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-z-gamal-corp-example",
+   "address": "z.gamal@corp.example",
+   "kind": "user",
+   "owner": "per-z-gamal",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-z-labib-corp-example",
+   "address": "z.labib@corp.example",
+   "kind": "user",
+   "owner": "per-z-labib",
+   "src": "observed"
+  }
+ ],
+ "domains": [
+  {
+   "id": "dom-api-staging-corp-example",
+   "name": "api-staging.corp.example",
+   "purpose": "internal service",
+   "src": "observed"
+  },
+  {
+   "id": "dom-backup-corp-example",
+   "name": "backup.corp.example",
+   "purpose": "internal service",
+   "src": "observed"
+  },
+  {
+   "id": "dom-blog-corp-example",
+   "name": "blog.corp.example",
+   "purpose": "internal service",
+   "src": "observed"
+  },
+  {
+   "id": "dom-builds-corp-example",
+   "name": "builds.corp.example",
+   "purpose": "internal service",
+   "src": "observed"
+  },
+  {
+   "id": "dom-ca-01-corp-example",
+   "name": "ca-01.corp.example",
+   "purpose": "internal service",
+   "src": "observed"
+  },
+  {
+   "id": "dom-community-corp-example",
+   "name": "community.corp.example",
+   "purpose": "internal service",
+   "src": "observed"
+  },
+  {
+   "id": "dom-corp-ai-corp-example",
+   "name": "corp-ai.corp.example",
+   "purpose": "internal service",
+   "src": "observed"
+  },
+  {
+   "id": "dom-corp-example",
+   "name": "corp.example",
+   "purpose": "primary mail and AD domain",
+   "src": "observed"
+  },
+  {
+   "id": "dom-docs-corp-example",
+   "name": "docs.corp.example",
+   "purpose": "internal service",
+   "src": "observed"
+  },
+  {
+   "id": "dom-hr-app-corp-example",
+   "name": "hr-app.corp.example",
+   "purpose": "internal service",
+   "src": "observed"
+  },
+  {
+   "id": "dom-hr-corp-example",
+   "name": "hr.corp.example",
+   "purpose": "internal service",
+   "src": "observed"
+  },
+  {
+   "id": "dom-mft-corp-example",
+   "name": "mft.corp.example",
+   "purpose": "internal service",
+   "src": "observed"
+  },
+  {
+   "id": "dom-mx1-corp-example",
+   "name": "mx1.corp.example",
+   "purpose": "internal service",
+   "src": "observed"
+  },
+  {
+   "id": "dom-ntp-corp-example",
+   "name": "ntp.corp.example",
+   "purpose": "internal service",
+   "src": "observed"
+  },
+  {
+   "id": "dom-onedrive-corp-example",
+   "name": "onedrive.corp.example",
+   "purpose": "internal service",
+   "src": "observed"
+  },
+  {
+   "id": "dom-partner-portal-corp-example",
+   "name": "partner-portal.corp.example",
+   "purpose": "internal service",
+   "src": "observed"
+  },
+  {
+   "id": "dom-pkgs-corp-example",
+   "name": "pkgs.corp.example",
+   "purpose": "internal service",
+   "src": "observed"
+  },
+  {
+   "id": "dom-portal-corp-example",
+   "name": "portal.corp.example",
+   "purpose": "internal service",
+   "src": "observed"
+  },
+  {
+   "id": "dom-registry-ml-corp-example",
+   "name": "registry.ml.corp.example",
+   "purpose": "internal service",
+   "src": "observed"
+  },
+  {
+   "id": "dom-shop-corp-example",
+   "name": "shop.corp.example",
+   "purpose": "internal service",
+   "src": "observed"
+  },
+  {
+   "id": "dom-status-corp-example",
+   "name": "status.corp.example",
+   "purpose": "internal service",
+   "src": "observed"
+  },
+  {
+   "id": "dom-vpn-corp-example",
+   "name": "vpn.corp.example",
+   "purpose": "internal service",
+   "src": "observed"
+  },
+  {
+   "id": "dom-www-corp-example",
+   "name": "www.corp.example",
+   "purpose": "internal service",
+   "src": "observed"
+  }
+ ],
+ "groups": [
+  {
+   "id": "grp-it-users",
+   "name": "IT & Infrastructure users",
+   "kind": "security",
+   "privileged": false
+  },
+  {
+   "id": "grp-sec-users",
+   "name": "Information Security (SOC) users",
+   "kind": "security",
+   "privileged": false
+  },
+  {
+   "id": "grp-fin-users",
+   "name": "Finance & Accounting users",
+   "kind": "security",
+   "privileged": false
+  },
+  {
+   "id": "grp-hr-users",
+   "name": "Human Resources users",
+   "kind": "security",
+   "privileged": false
+  },
+  {
+   "id": "grp-eng-users",
+   "name": "Engineering & Product users",
+   "kind": "security",
+   "privileged": false
+  },
+  {
+   "id": "grp-sal-users",
+   "name": "Sales users",
+   "kind": "security",
+   "privileged": false
+  },
+  {
+   "id": "grp-mkt-users",
+   "name": "Marketing & Communications users",
+   "kind": "security",
+   "privileged": false
+  },
+  {
+   "id": "grp-ops-users",
+   "name": "Operations & Logistics users",
+   "kind": "security",
+   "privileged": false
+  },
+  {
+   "id": "grp-leg-users",
+   "name": "Legal & Compliance users",
+   "kind": "security",
+   "privileged": false
+  },
+  {
+   "id": "grp-prc-users",
+   "name": "Procurement users",
+   "kind": "security",
+   "privileged": false
+  },
+  {
+   "id": "grp-fac-users",
+   "name": "Facilities & Reception users",
+   "kind": "security",
+   "privileged": false
+  },
+  {
+   "id": "grp-prj-users",
+   "name": "Projects (PMO) users",
+   "kind": "security",
+   "privileged": false
+  },
+  {
+   "id": "grp-exe-users",
+   "name": "Executive office users",
+   "kind": "security",
+   "privileged": false
+  },
+  {
+   "id": "grp-soc-analysts",
+   "name": "SOC analysts",
+   "kind": "security",
+   "privileged": false
+  },
+  {
+   "id": "grp-server-admins",
+   "name": "Server administrators",
+   "kind": "security",
+   "privileged": true
+  },
+  {
+   "id": "grp-domain-admins",
+   "name": "Domain Admins",
+   "kind": "builtin",
+   "privileged": true
+  },
+  {
+   "id": "grp-service-accounts",
+   "name": "Service accounts",
+   "kind": "security",
+   "privileged": false
+  },
+  {
+   "id": "grp-breakglass",
+   "name": "Break-glass (emergency access)",
+   "kind": "security",
+   "privileged": true
+  }
+ ]
+}

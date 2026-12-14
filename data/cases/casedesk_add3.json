@@ -204,6 +204,12 @@
    "L2",
    "EDR",
    "Credential Access"
+  ],
+  "refs": [
+   "host-ws-dev-06",
+   "ioc-ip-198-51-100-21",
+   "ip-10-20-7-6",
+   "usr-y-tarek"
   ]
  }
 ]

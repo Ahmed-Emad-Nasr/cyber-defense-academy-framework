@@ -232,6 +232,13 @@
    "Execution",
    "Defense Evasion",
    "Persistence"
+  ],
+  "refs": [
+   "host-ws-hr-09",
+   "ioc-ip-203-0-113-77",
+   "ioc-url-1a01b885",
+   "ip-10-20-6-19",
+   "usr-s-fathy"
   ]
  },
  {
@@ -453,6 +460,15 @@
    "SIEM",
    "Credential Access",
    "Persistence"
+  ],
+  "refs": [
+   "dom-ca-01-corp-example",
+   "ip-10-20-8-52",
+   "mbx-adm-infra-corp-example",
+   "mbx-s-adel-corp-example",
+   "usr-adm-infra",
+   "usr-k-morsy",
+   "usr-s-adel"
   ]
  },
  {
@@ -677,6 +693,12 @@
    "NDR",
    "Hunt",
    "Command and Control"
+  ],
+  "refs": [
+   "host-srv-app-04",
+   "ioc-ip-198-51-100-142",
+   "ip-10-30-2-14",
+   "usr-svc-web"
   ]
  },
  {
@@ -895,6 +917,12 @@
    "WAF",
    "Initial Access",
    "Persistence"
+  ],
+  "refs": [
+   "host-dc-01",
+   "host-mail-01",
+   "ioc-ip-203-0-113-200",
+   "ip-10-10-1-25"
   ]
  },
  {
@@ -1058,7 +1086,7 @@
    "T1485 Data destruction",
    "T1561.001 Disk content wipe",
    "T1484.001 Group Policy modification",
-   "T1070.001 Clear Windows event logs"
+   "T1685.005 Clear Windows event logs"
   ],
   "lesson": "Without a ransom note, think wiper. Containment is about the shared mechanism (the GPO), and recovery depends on backups the attacker could not reach.",
   "ar": "الحكم TP: ده wiper مش ransomware: مفيش ملاحظة فدية ولا طريقة دفع. حساب backup مسروق عمل GPO وشغّل أداة بتمسح الـ disk على 14 سيرفر وبعدين مسح اللوجات. أول حاجة نقفل الـ GPO والحساب، نعزل باقي السيرفرات، ونصعّد كـ major incident ونتأكد إن الـ backups مش واصلها الهجوم.",
@@ -1109,7 +1137,7 @@
     1
    ],
    [
-    "T1070.001",
+    "T1685.005",
     "Defense Evasion",
     "Clear Windows event logs",
     1
@@ -1121,6 +1149,11 @@
    "SIEM",
    "Impact",
    "Defense Evasion"
+  ],
+  "refs": [
+   "host-dc-01",
+   "host-srv-fs-02",
+   "usr-svc-bkp2"
   ]
  },
  {
@@ -1280,7 +1313,7 @@
    ]
   ],
   "mitre": [
-   "T1656 Impersonation",
+   "T1684.001 Impersonation",
    "T1566.004 Spearphishing voice"
   ],
   "lesson": "Do not trust the voice. Trust the process: call-back on a known number and a second approver.",
@@ -1314,7 +1347,7 @@
   "rel": [],
   "ttp": [
    [
-    "T1656",
+    "T1684.001",
     "Defense Evasion",
     "Impersonation",
     1
@@ -1331,6 +1364,9 @@
    "L2",
    "User report",
    "Impersonation"
+  ],
+  "refs": [
+   "usr-r-samir"
   ]
  }
 ]

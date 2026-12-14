@@ -347,6 +347,14 @@
    "Initial Access",
    "Execution",
    "Persistence"
+  ],
+  "refs": [
+   "host-ws-fin-12",
+   "ioc-dom-cdn-invoices-example",
+   "ioc-ip-198-51-100-23",
+   "ioc-url-62a1cfea",
+   "ip-10-20-4-31",
+   "usr-n-adel"
   ]
  },
  {
@@ -718,6 +726,12 @@
    "EDR",
    "Defense Evasion",
    "Command and Control"
+  ],
+  "refs": [
+   "host-ws-eng-03",
+   "ioc-ip-203-0-113-77",
+   "ip-10-20-9-17",
+   "usr-k-samir"
   ]
  },
  {
@@ -1017,6 +1031,12 @@
    "Credential Access",
    "Defense Evasion",
    "Initial Access"
+  ],
+  "refs": [
+   "host-srv-file-02",
+   "ip-10-10-2-15",
+   "ip-10-20-6-88",
+   "usr-svc-backup"
   ]
  },
  {
@@ -1340,6 +1360,13 @@
    "Fresher",
    "EDR",
    "Credential Access"
+  ],
+  "refs": [
+   "host-dc-01",
+   "host-dc-02",
+   "host-paw-03",
+   "ip-10-10-1-11",
+   "usr-adm-rana"
   ]
  },
  {
@@ -1635,6 +1662,14 @@
    "Initial Access",
    "Persistence",
    "Defense Evasion"
+  ],
+  "refs": [
+   "host-ws-hr-05",
+   "host-ws-mkt-02",
+   "host-ws-mkt-08",
+   "ip-10-20-7-42",
+   "usr-l-fathy",
+   "usr-s-nabil"
   ]
  },
  {
@@ -1975,6 +2010,19 @@
    "EDR",
    "Defense Evasion",
    "Execution"
+  ],
+  "refs": [
+   "host-ws-fin-07",
+   "host-ws-log-02",
+   "host-ws-log-05",
+   "host-ws-log-09",
+   "ioc-dom-track-parcel-example",
+   "ioc-ip-192-0-2-140",
+   "ioc-url-689ed6e1",
+   "ip-10-20-11-9",
+   "usr-m-adly",
+   "usr-o-hamdy",
+   "usr-r-saad"
   ]
  },
  {
@@ -2179,7 +2227,7 @@
   ],
   "mitre": [
    "T1068 Exploitation for privilege escalation",
-   "T1562.001 Disable security tools",
+   "T1685 Disable or Modify Tools",
    "T1543.003 Windows service",
    "T1021.001 RDP"
   ],
@@ -2293,7 +2341,7 @@
     1
    ],
    [
-    "T1562.001",
+    "T1685",
     "Defense Evasion",
     "Disable security tools",
     1
@@ -2318,6 +2366,12 @@
    "Privilege Escalation",
    "Defense Evasion",
    "Persistence"
+  ],
+  "refs": [
+   "host-srv-app-07",
+   "ip-10-10-5-27",
+   "ip-10-20-3-66",
+   "usr-adm-helpdesk"
   ]
  },
  {
@@ -2586,6 +2640,11 @@
    "Initial Access",
    "Persistence",
    "Credential Access"
+  ],
+  "refs": [
+   "ioc-dom-free-pdf-convert-example",
+   "ioc-ip-198-51-100-61",
+   "ioc-url-0694061b"
   ]
  },
  {
@@ -2897,6 +2956,18 @@
    "Credential Access",
    "Discovery",
    "Execution"
+  ],
+  "refs": [
+   "host-dc-01",
+   "host-ws-sal-14",
+   "ip-10-10-1-10",
+   "ip-10-10-3-20",
+   "ip-10-10-8-5",
+   "ip-10-20-5-71",
+   "mbx-legacy-scanner-corp-example",
+   "mbx-svc-reporting-corp-example",
+   "mbx-y-mansour-corp-example",
+   "usr-y-mansour"
   ]
  },
  {
@@ -3226,6 +3297,15 @@
    "Credential Access",
    "Discovery",
    "Initial Access"
+  ],
+  "refs": [
+   "host-dc-02",
+   "host-srv-ftp-01",
+   "host-ws-ops-02",
+   "ip-10-10-1-11",
+   "ip-10-20-8-53",
+   "usr-svc-legacyftp",
+   "usr-t-kamal"
   ]
  },
  {
@@ -3596,6 +3676,16 @@
    "Credential Access",
    "Initial Access",
    "Lateral Movement"
+  ],
+  "refs": [
+   "host-dc-01",
+   "host-dc-02",
+   "host-ws-gst-01",
+   "ip-10-20-14-22",
+   "usr-a-hamed",
+   "usr-d-ali",
+   "usr-s-reda",
+   "usr-s-rizk"
   ]
  },
  {
@@ -3892,6 +3982,11 @@
   "tags": [
    "Fresher",
    "SIEM"
+  ],
+  "refs": [
+   "host-srv-prt-01",
+   "host-ws-leg-03",
+   "usr-m-gaber"
   ]
  },
  {
@@ -4229,6 +4324,13 @@
    "Persistence",
    "Initial Access",
    "Lateral Movement"
+  ],
+  "refs": [
+   "host-dc-01",
+   "ip-10-10-1-10",
+   "ip-10-20-3-91",
+   "usr-adm-waleed",
+   "usr-it-support2"
   ]
  },
  {
@@ -4507,6 +4609,15 @@
    "SIEM",
    "Credential Access",
    "Initial Access"
+  ],
+  "refs": [
+   "host-dc-01",
+   "host-srv-aadc-01",
+   "host-ws-dev-11",
+   "ip-10-10-1-10",
+   "ip-10-10-3-40",
+   "ip-10-20-2-47",
+   "usr-svc-sync"
   ]
  },
  {
@@ -4801,6 +4912,11 @@
    "SIEM",
    "Credential Access",
    "Lateral Movement"
+  ],
+  "refs": [
+   "dom-corp-example",
+   "host-ws-dev-11",
+   "ip-10-20-2-47"
   ]
  },
  {
@@ -5115,6 +5231,16 @@
    "Initial Access",
    "Credential Access",
    "Lateral Movement"
+  ],
+  "refs": [
+   "host-srv-pay-01",
+   "host-ws-fin-02",
+   "ip-10-10-4-12",
+   "ip-10-20-6-19",
+   "ip-10-20-9-12",
+   "usr-a-fawzy",
+   "usr-h-lotfy",
+   "usr-svc-payroll"
   ]
  },
  {
@@ -5439,6 +5565,16 @@
    "Initial Access",
    "Resource Development",
    "Collection"
+  ],
+  "refs": [
+   "ioc-email-it-helpdesk-corp-examp1e-example",
+   "ioc-ip-203-0-113-150",
+   "ioc-url-c533abe7",
+   "ip-10-20-3-44",
+   "usr-f-nour",
+   "usr-h-taha",
+   "usr-r-amr",
+   "usr-s-hany"
   ]
  },
  {
@@ -5729,6 +5865,11 @@
    "Defense Evasion",
    "Initial Access",
    "Execution"
+  ],
+  "refs": [
+   "ioc-email-accounts-supplier-gulf-example",
+   "ioc-ip-198-51-100-90",
+   "mbx-a-soliman-corp-example"
   ]
  },
  {
@@ -5943,7 +6084,7 @@
   ],
   "mitre": [
    "T1566.003 Phishing via service",
-   "T1656 Impersonation",
+   "T1684.001 Impersonation",
    "T1585.002 Email accounts"
   ],
   "lesson": "BEC has no malware to detect. Process (call-back on a known number) is the control; the SOC supports it.",
@@ -6021,7 +6162,7 @@
     1
    ],
    [
-    "T1656",
+    "T1684.001",
     "Defense Evasion",
     "Impersonation",
     1
@@ -6040,6 +6181,11 @@
    "Initial Access",
    "Defense Evasion",
    "Resource Development"
+  ],
+  "refs": [
+   "ioc-email-k-fathi-ceo-freemail-example",
+   "ioc-email-k-fathi-office-protonmail-example",
+   "usr-m-zaki"
   ]
  },
  {
@@ -6257,7 +6403,7 @@
   ],
   "mitre": [
    "T1534 Internal spearphishing (supplier)",
-   "T1656 Impersonation",
+   "T1684.001 Impersonation",
    "T1114 Email collection (at supplier)"
   ],
   "lesson": "Valid authentication can come from a stolen mailbox. Compare with the sender's own history, not only with the rules.",
@@ -6336,7 +6482,7 @@
     1
    ],
    [
-    "T1656",
+    "T1684.001",
     "Defense Evasion",
     "Impersonation",
     1
@@ -6355,6 +6501,12 @@
    "Lateral Movement",
    "Defense Evasion",
    "Collection"
+  ],
+  "refs": [
+   "ioc-email-billing-nile-steel-example",
+   "ioc-ip-198-51-100-40",
+   "ioc-ip-203-0-113-18",
+   "ioc-ip-203-0-113-5"
   ]
  },
  {
@@ -6638,6 +6790,10 @@
   "tags": [
    "Fresher",
    "SOAR"
+  ],
+  "refs": [
+   "ioc-email-surveys-peoplepulse-example",
+   "ioc-url-39da97a5"
   ]
  },
  {
@@ -6960,6 +7116,15 @@
    "SOAR",
    "Initial Access",
    "Credential Access"
+  ],
+  "refs": [
+   "ioc-dom-m365-secure-login-example",
+   "ioc-email-security-m365-notice-example",
+   "ioc-ip-198-51-100-77",
+   "ioc-url-54bdb276",
+   "usr-h-nour",
+   "usr-j-atef",
+   "usr-w-salem"
   ]
  },
  {
@@ -7226,6 +7391,11 @@
    "Collection",
    "Defense Evasion",
    "Initial Access"
+  ],
+  "refs": [
+   "ioc-email-accts-rv-freemail-example",
+   "ioc-ip-198-51-100-33",
+   "mbx-s-reda-corp-example"
   ]
  },
  {
@@ -7526,6 +7696,14 @@
    "SIEM",
    "Initial Access",
    "Execution"
+  ],
+  "refs": [
+   "ioc-email-payroll-update-freemail-example",
+   "ioc-url-8bd2594d",
+   "usr-a-wahba",
+   "usr-e-fouad",
+   "usr-k-morsi",
+   "usr-n-ibrahim"
   ]
  },
  {
@@ -7818,6 +7996,12 @@
   "tags": [
    "Fresher",
    "Entra ID"
+  ],
+  "refs": [
+   "ioc-ip-203-0-113-60",
+   "mbx-t-ezzat-corp-example",
+   "usr-m-salah",
+   "usr-t-ezzat"
   ]
  },
  {
@@ -8121,6 +8305,11 @@
    "Credential Access",
    "Initial Access",
    "Persistence"
+  ],
+  "refs": [
+   "ioc-ip-198-51-100-140",
+   "mbx-g-hosny-corp-example",
+   "usr-g-hosny"
   ]
  },
  {
@@ -8468,6 +8657,12 @@
    "Credential Access",
    "Lateral Movement",
    "Collection"
+  ],
+  "refs": [
+   "ioc-dom-docs-sign-review-example",
+   "ioc-ip-192-0-2-88",
+   "ioc-ip-203-0-113-210",
+   "mbx-f-rashed-corp-example"
   ]
  },
  {
@@ -8739,6 +8934,12 @@
    "SIEM",
    "Credential Access",
    "Lateral Movement"
+  ],
+  "refs": [
+   "ioc-ip-192-0-2-55",
+   "ioc-url-564b6e40",
+   "mbx-b-nasser-corp-example",
+   "usr-b-nasser"
   ]
  },
  {
@@ -9042,6 +9243,14 @@
    "Credential Access",
    "Initial Access",
    "Collection"
+  ],
+  "refs": [
+   "mbx-a-morad-corp-example",
+   "mbx-svc-crm-corp-example",
+   "mbx-svc-scanner-corp-example",
+   "usr-a-morad",
+   "usr-svc-crm",
+   "usr-svc-scanner"
   ]
  },
  {
@@ -9329,6 +9538,12 @@
    "SIEM",
    "Persistence",
    "Collection"
+  ],
+  "refs": [
+   "ioc-email-consultant-x-partner-mail-example",
+   "ioc-ip-192-0-2-99",
+   "mbx-it-ops2-corp-example",
+   "usr-it-ops2"
   ]
  },
  {
@@ -9620,6 +9835,9 @@
    "UEBA",
    "Collection",
    "Initial Access"
+  ],
+  "refs": [
+   "mbx-e-kamel-corp-example"
   ]
  },
  {
@@ -9807,8 +10025,8 @@
   ],
   "mitre": [
    "T1556.006 Modify authentication process (MFA)",
-   "T1656 Impersonation (helpdesk)",
-   "T1562 Impair defenses"
+   "T1684.001 Impersonation (helpdesk)",
+   "T1685 Disable or Modify Tools"
   ],
   "lesson": "Security controls are only as strong as the process that can change them. Watch the helpdesk path.",
   "ar": "الحكم TP: المدخل الحقيقي مكالمة للهيلب ديسك غيّرت رقم الـ MFA بتاع الأدمن، وبعدها المهاجم قفل سياسة الـ MFA للكل و٩ حسابات دخلوا من غير MFA. أول خطوة نرجّع السياسة وبعدين نحقق.",
@@ -9896,13 +10114,13 @@
     1
    ],
    [
-    "T1656",
+    "T1684.001",
     "Defense Evasion",
     "Impersonation (helpdesk)",
     1
    ],
    [
-    "T1562",
+    "T1685",
     "Defense Evasion",
     "Impair defenses",
     1
@@ -9914,6 +10132,13 @@
    "SIEM",
    "Credential Access",
    "Defense Evasion"
+  ],
+  "refs": [
+   "ioc-ip-203-0-113-177",
+   "mbx-admin-k-corp-example",
+   "usr-admin-k",
+   "usr-p-yassin",
+   "usr-svc-backup"
   ]
  },
  {
@@ -10208,6 +10433,11 @@
    "Credential Access",
    "Initial Access",
    "Discovery"
+  ],
+  "refs": [
+   "ioc-ip-198-51-100-199",
+   "ioc-ip-203-0-113-10",
+   "ip-10-10-9-4"
   ]
  },
  {
@@ -10378,7 +10608,7 @@
    ]
   ],
   "mitre": [
-   "T1562.008 Disable cloud logs",
+   "T1685.002 Disable or Modify Cloud Log",
    "T1578.002 Create cloud instance",
    "T1496 Resource hijacking",
    "T1535 Unused cloud regions"
@@ -10467,7 +10697,7 @@
   "rel": [],
   "ttp": [
    [
-    "T1562.008",
+    "T1685.002",
     "Defense Evasion",
     "Disable cloud logs",
     1
@@ -10497,7 +10727,8 @@
    "SIEM",
    "Defense Evasion",
    "Impact"
-  ]
+  ],
+  "refs": []
  },
  {
   "id": "C03",
@@ -10783,6 +11014,9 @@
    "Fresher",
    "SOAR",
    "Collection"
+  ],
+  "refs": [
+   "ioc-ip-203-0-113-10"
   ]
  },
  {
@@ -11097,6 +11331,11 @@
    "Initial Access",
    "Impact",
    "Defense Evasion"
+  ],
+  "refs": [
+   "ioc-dom-pool-mine-xmr-example",
+   "ioc-ip-192-0-2-170",
+   "ip-10-40-2-31"
   ]
  },
  {
@@ -11352,7 +11591,8 @@
    "SIEM",
    "Execution",
    "Persistence"
-  ]
+  ],
+  "refs": []
  },
  {
   "id": "C06",
@@ -11672,6 +11912,13 @@
    "GuardDuty",
    "Initial Access",
    "Credential Access"
+  ],
+  "refs": [
+   "ioc-ip-192-0-2-230",
+   "ioc-url-5a51dd5f",
+   "ioc-url-e71f47fd",
+   "ioc-url-ec840946",
+   "ip-10-40-3-18"
   ]
  },
  {
@@ -11947,6 +12194,12 @@
    "Persistence",
    "Credential Access",
    "Initial Access"
+  ],
+  "refs": [
+   "ioc-ip-198-51-100-215",
+   "ip-10-40-5-12",
+   "ip-10-40-6-20",
+   "usr-p-yassin"
   ]
  },
  {
@@ -12251,6 +12504,9 @@
    "IMS",
    "Reconnaissance",
    "Credential Access"
+  ],
+  "refs": [
+   "ioc-ip-203-0-113-240"
   ]
  },
  {
@@ -12621,6 +12877,13 @@
    "Command and Control",
    "Defense Evasion",
    "Exfiltration"
+  ],
+  "refs": [
+   "host-ws-hr-04",
+   "ioc-dom-update-cdn-sync-example",
+   "ioc-ip-198-51-100-48",
+   "ip-10-20-4-31",
+   "ip-10-20-6-88"
   ]
  },
  {
@@ -12932,6 +13195,14 @@
    "SIEM",
    "Command and Control",
    "Exfiltration"
+  ],
+  "refs": [
+   "dom-corp-example",
+   "dom-ntp-corp-example",
+   "host-srv-db-02",
+   "ioc-dom-t-cdn-metrics-example",
+   "ioc-dom-windowsupdate-example",
+   "ip-10-10-4-22"
   ]
  },
  {
@@ -13257,6 +13528,17 @@
    "SIEM",
    "Command and Control",
    "Persistence"
+  ],
+  "refs": [
+   "host-lt-sal-21",
+   "ioc-dom-hwpqzklrtbnu-example",
+   "ioc-dom-pvdkzqtnxbe-example",
+   "ioc-dom-qkrvzpexmto-example",
+   "ioc-dom-rtqbnmswoplke-example",
+   "ioc-dom-zxlmvoeqpaa-example",
+   "ioc-ip-192-0-2-66",
+   "ip-10-20-15-7",
+   "usr-v-sami"
   ]
  },
  {
@@ -13542,6 +13824,13 @@
    "Exfiltration",
    "Collection",
    "Defense Evasion"
+  ],
+  "refs": [
+   "host-srv-file-01",
+   "ioc-dom-upload-share-drop-example",
+   "ioc-ip-203-0-113-99",
+   "ip-10-10-2-14",
+   "usr-svc-backup"
   ]
  },
  {
@@ -13883,6 +14172,13 @@
    "Fresher",
    "SIEM",
    "Discovery"
+  ],
+  "refs": [
+   "host-srv-vuln-01",
+   "ip-10-10-0-0",
+   "ip-10-10-8-5",
+   "ip-10-20-0-0",
+   "usr-svc-scan"
   ]
  },
  {
@@ -14176,6 +14472,13 @@
    "Zeek",
    "Command and Control",
    "Defense Evasion"
+  ],
+  "refs": [
+   "host-ws-eng-08",
+   "ioc-hash-a0e9f5d64349fb13",
+   "ioc-hash-ae4edc6faf64d083",
+   "ioc-ip-203-0-113-141",
+   "ip-10-20-9-40"
   ]
  },
  {
@@ -14467,6 +14770,15 @@
    "SIEM",
    "Credential Access",
    "Initial Access"
+  ],
+  "refs": [
+   "host-lt-fin-15",
+   "host-lt-hr-07",
+   "host-lt-it-03",
+   "host-lt-sal-09",
+   "ip-10-10-1-20",
+   "ip-10-20-30-1",
+   "ip-10-20-30-250"
   ]
  },
  {
@@ -14787,6 +15099,19 @@
    "Firewall",
    "Credential Access",
    "Initial Access"
+  ],
+  "refs": [
+   "host-fw-0445",
+   "host-ws-fin-06",
+   "host-ws-fin-09",
+   "host-ws-leg-02",
+   "ioc-ip-198-51-100-77",
+   "usr-k-mounir",
+   "usr-l-hamza",
+   "usr-m-gaber",
+   "usr-o-kassem",
+   "usr-r-galal",
+   "usr-s-fawzy"
   ]
  },
  {
@@ -15100,6 +15425,10 @@
    "WAF",
    "Initial Access",
    "Collection"
+  ],
+  "refs": [
+   "dom-portal-corp-example",
+   "ioc-ip-203-0-113-25"
   ]
  },
  {
@@ -15411,6 +15740,11 @@
    "Persistence",
    "Initial Access",
    "Command and Control"
+  ],
+  "refs": [
+   "host-srv-web-04",
+   "ioc-ip-192-0-2-144",
+   "ip-10-30-1-14"
   ]
  },
  {
@@ -15758,6 +16092,11 @@
    "SIEM",
    "Initial Access",
    "Command and Control"
+  ],
+  "refs": [
+   "host-srv-app-11",
+   "ioc-ip-198-51-100-9",
+   "ip-10-30-2-11"
   ]
  },
  {
@@ -16044,6 +16383,9 @@
    "Credential Access",
    "Initial Access",
    "Command and Control"
+  ],
+  "refs": [
+   "ioc-dom-api-shop-example"
   ]
  },
  {
@@ -16331,6 +16673,10 @@
    "WAF",
    "Initial Access",
    "Discovery"
+  ],
+  "refs": [
+   "dom-docs-corp-example",
+   "ioc-ip-198-51-100-180"
   ]
  },
  {
@@ -16588,6 +16934,13 @@
   "tags": [
    "Fresher",
    "SOAR"
+  ],
+  "refs": [
+   "dom-status-corp-example",
+   "ioc-dom-monitor-vendor-example",
+   "ioc-ip-192-0-2-31",
+   "ioc-ip-192-0-2-32",
+   "ioc-ip-192-0-2-33"
   ]
  },
  {
@@ -16842,6 +17195,13 @@
    "Initial Access",
    "Credential Access",
    "Discovery"
+  ],
+  "refs": [
+   "dom-community-corp-example",
+   "ioc-ip-203-0-113-66",
+   "ioc-url-c45e817f",
+   "ioc-url-ea914fe2",
+   "ip-10-30-5-20"
   ]
  },
  {
@@ -17134,6 +17494,13 @@
    "Credential Access",
    "Reconnaissance",
    "Initial Access"
+  ],
+  "refs": [
+   "ioc-ip-192-0-2-77",
+   "ioc-ip-192-0-2-78",
+   "ioc-ip-198-51-100-4",
+   "ioc-ip-203-0-113-9",
+   "ioc-url-a46c66fb"
   ]
  },
  {
@@ -17496,6 +17863,17 @@
    "Lateral Movement",
    "Execution",
    "Initial Access"
+  ],
+  "refs": [
+   "host-srv-app-02",
+   "host-srv-bkp-01",
+   "host-srv-file-01",
+   "host-srv-file-02",
+   "host-srv-hr-01",
+   "host-srv-sql-01",
+   "host-srv-web-02",
+   "ip-10-10-2-15",
+   "usr-svc-backup"
   ]
  },
  {
@@ -17832,6 +18210,15 @@
    "EDR",
    "Execution",
    "Lateral Movement"
+  ],
+  "refs": [
+   "host-ws-fin-05",
+   "host-ws-it-14",
+   "ioc-ip-203-0-113-77",
+   "ip-10-20-3-91",
+   "ip-10-20-4-15",
+   "usr-adm-waleed",
+   "usr-f-hany"
   ]
  },
  {
@@ -18164,6 +18551,15 @@
    "Initial Access",
    "Lateral Movement",
    "Credential Access"
+  ],
+  "refs": [
+   "host-srv-sql-01",
+   "host-ws-it-03",
+   "host-ws-mkt-08",
+   "ioc-ip-192-0-2-150",
+   "ip-10-99-0-42",
+   "usr-it-tech1",
+   "usr-l-fathy"
   ]
  },
  {
@@ -18482,6 +18878,16 @@
    "SIEM",
    "Lateral Movement",
    "Credential Access"
+  ],
+  "refs": [
+   "host-paw-02",
+   "host-srv-file-01",
+   "host-srv-hr-01",
+   "host-ws-hr-04",
+   "ip-10-1-5-12",
+   "ip-10-10-6-12",
+   "ip-10-20-6-88",
+   "usr-adm-hr"
   ]
  },
  {
@@ -18782,6 +19188,11 @@
    "Fresher",
    "IMS",
    "Lateral Movement"
+  ],
+  "refs": [
+   "host-srv-rmm-01",
+   "ip-10-10-7-5",
+   "usr-svc-rmm"
   ]
  },
  {
@@ -19035,6 +19446,12 @@
    "Persistence",
    "Defense Evasion",
    "Lateral Movement"
+  ],
+  "refs": [
+   "host-srv-sql-01",
+   "host-srv-sql-02",
+   "host-ws-dev-11",
+   "ip-10-20-2-47"
   ]
  },
  {
@@ -19342,6 +19759,10 @@
    "Lateral Movement",
    "Credential Access",
    "Privilege Escalation"
+  ],
+  "refs": [
+   "host-lnx-0233",
+   "ip-10-30-4-8"
   ]
  },
  {
@@ -19657,6 +20078,13 @@
    "Lateral Movement",
    "Defense Evasion",
    "Initial Access"
+  ],
+  "refs": [
+   "host-srv-app-02",
+   "host-srv-file-02",
+   "ip-10-10-2-15",
+   "ip-10-10-5-22",
+   "usr-svc-backup"
   ]
  },
  {
@@ -19950,6 +20378,11 @@
    "Persistence",
    "Defense Evasion",
    "Execution"
+  ],
+  "refs": [
+   "host-lt-acc-06",
+   "ip-10-20-4-66",
+   "usr-w-adel"
   ]
  },
  {
@@ -20253,6 +20686,12 @@
    "Persistence",
    "Defense Evasion",
    "Initial Access"
+  ],
+  "refs": [
+   "host-srv-prt-01",
+   "ip-10-10-6-30",
+   "ip-10-20-14-22",
+   "usr-adm-print"
   ]
  },
  {
@@ -20529,6 +20968,15 @@
    "Persistence",
    "Execution",
    "Defense Evasion"
+  ],
+  "refs": [
+   "host-ws-hr-02",
+   "host-ws-hr-04",
+   "host-ws-hr-07",
+   "ip-10-20-6-88",
+   "usr-n-samir",
+   "usr-n-samy",
+   "usr-r-fahmy"
   ]
  },
  {
@@ -20819,6 +21267,9 @@
    "Fresher",
    "SOAR",
    "Persistence"
+  ],
+  "refs": [
+   "ioc-dom-updates-pdfvendor-example"
   ]
  },
  {
@@ -21085,6 +21536,11 @@
    "FIM",
    "Persistence",
    "Initial Access"
+  ],
+  "refs": [
+   "ioc-ip-198-51-100-120",
+   "ioc-url-544f71e7",
+   "ip-10-40-2-35"
   ]
  },
  {
@@ -21397,6 +21853,10 @@
    "SIEM",
    "Persistence",
    "Defense Evasion"
+  ],
+  "refs": [
+   "host-ws-fin-05",
+   "ip-10-20-4-15"
   ]
  },
  {
@@ -21615,7 +22075,7 @@
   "mitre": [
    "T1548.002 Bypass UAC",
    "T1112 Modify registry",
-   "T1562.001 Disable or modify tools"
+   "T1685 Disable or Modify Tools"
   ],
   "lesson": "An incident is closed when the threat is gone, not when the ticket is. Verify eradication.",
   "ar": "الحكم TP: المالوير بتاع قضية DGA ما اتشالش، وعمل hijack لمفتاح ms-settings، ففودهيلبر اللي بيترفع تلقائي شغّل PowerShell بصلاحية أدمن، واستثنى C:\\ من Defender. الجهاز ده يتعمله reimage.",
@@ -21728,7 +22188,7 @@
     1
    ],
    [
-    "T1562.001",
+    "T1685",
     "Defense Evasion",
     "Disable or modify tools",
     1
@@ -21740,6 +22200,11 @@
    "EDR",
    "Privilege Escalation",
    "Defense Evasion"
+  ],
+  "refs": [
+   "host-lt-sal-21",
+   "ip-10-20-15-7",
+   "usr-v-sami"
   ]
  },
  {
@@ -22039,7 +22504,8 @@
    "Fresher",
    "IMS",
    "Persistence"
-  ]
+  ],
+  "refs": []
  },
  {
   "id": "X01",
@@ -22368,6 +22834,12 @@
    "SIEM",
    "Impact",
    "Initial Access"
+  ],
+  "refs": [
+   "host-srv-file-03",
+   "ip-10-10-2-15",
+   "ip-10-10-2-16",
+   "usr-adm-storage"
   ]
  },
  {
@@ -22689,6 +23161,12 @@
    "Fresher",
    "SIEM",
    "Impact"
+  ],
+  "refs": [
+   "host-fs-0301",
+   "host-srv-file-03",
+   "ip-10-10-2-16",
+   "usr-adm-storage"
   ]
  },
  {
@@ -23046,6 +23524,15 @@
    "Fresher",
    "SIEM",
    "Impact"
+  ],
+  "refs": [
+   "host-bkp-0110",
+   "host-srv-bkp-01",
+   "host-ws-it-14",
+   "ip-10-10-8-20",
+   "ip-10-20-3-91",
+   "usr-adm-waleed",
+   "usr-svc-backup"
   ]
  },
  {
@@ -23379,6 +23866,11 @@
    "Fresher",
    "EDR",
    "Discovery"
+  ],
+  "refs": [
+   "host-ws-it-14",
+   "ip-10-20-3-91",
+   "usr-adm-waleed"
   ]
  },
  {
@@ -23715,6 +24207,11 @@
    "IMS",
    "Impact",
    "Initial Access"
+  ],
+  "refs": [
+   "host-lt-eng-30",
+   "ip-10-20-9-88",
+   "usr-k-badr"
   ]
  },
  {
@@ -24033,6 +24530,13 @@
    "Exfiltration",
    "Defense Evasion",
    "Impact"
+  ],
+  "refs": [
+   "host-fs-0301",
+   "host-srv-file-03",
+   "ioc-dom-store-backup-example",
+   "ip-10-10-2-16",
+   "usr-adm-storage"
   ]
  },
  {
@@ -24294,6 +24798,9 @@
   "tags": [
    "Fresher",
    "SIEM"
+  ],
+  "refs": [
+   "host-fs-0350"
   ]
  },
  {
@@ -24569,6 +25076,11 @@
    "Impact",
    "Lateral Movement",
    "Initial Access"
+  ],
+  "refs": [
+   "host-esx-0040",
+   "ip-10-20-3-91",
+   "usr-adm-virt"
   ]
  },
  {
@@ -24850,6 +25362,10 @@
    "Exfiltration",
    "Defense Evasion",
    "Collection"
+  ],
+  "refs": [
+   "ioc-email-hnabil-home-freemail-example",
+   "mbx-h-nabil-corp-example"
   ]
  },
  {
@@ -25144,6 +25660,12 @@
    "EDR",
    "Exfiltration",
    "Collection"
+  ],
+  "refs": [
+   "host-dc-0410",
+   "host-lt-eng-11",
+   "ip-10-20-9-51",
+   "usr-s-mahmoud"
   ]
  },
  {
@@ -25433,6 +25955,11 @@
    "SIEM",
    "Collection",
    "Exfiltration"
+  ],
+  "refs": [
+   "host-prn-0102",
+   "host-prn-hr-02",
+   "usr-a-kamal"
   ]
  },
  {
@@ -25727,6 +26254,12 @@
    "External monitor",
    "Exfiltration",
    "Credential Access"
+  ],
+  "refs": [
+   "ioc-dom-github-example",
+   "ioc-ip-198-51-100-200",
+   "mbx-m-osama-corp-example",
+   "usr-m-osama"
   ]
  },
  {
@@ -26013,7 +26546,8 @@
   "tags": [
    "Fresher",
    "IMS"
-  ]
+  ],
+  "refs": []
  },
  {
   "id": "D06",
@@ -26307,6 +26841,12 @@
    "EDR",
    "Exfiltration",
    "Lateral Movement"
+  ],
+  "refs": [
+   "host-lt-fin-08",
+   "ioc-email-rsalah-personal-freemail-example",
+   "ip-10-20-4-70",
+   "usr-r-salah"
   ]
  },
  {
@@ -26655,6 +27195,13 @@
    "Collection",
    "Exfiltration",
    "Initial Access"
+  ],
+  "refs": [
+   "host-ws-leg-03",
+   "ioc-dom-transfer-files-example",
+   "ip-10-20-12-13",
+   "ip-10-99-0-77",
+   "usr-m-gaber"
   ]
  },
  {
@@ -26931,6 +27478,11 @@
    "Fresher",
    "SIEM",
    "Initial Access"
+  ],
+  "refs": [
+   "host-ws-prc-02",
+   "ioc-ip-192-0-2-214",
+   "usr-y-tarek"
   ]
  },
  {
@@ -27251,6 +27803,14 @@
    "Credential Access",
    "Initial Access",
    "Command and Control"
+  ],
+  "refs": [
+   "host-lnx-0101",
+   "ioc-ip-192-0-2-17",
+   "ioc-ip-198-51-100-199",
+   "ioc-ip-203-0-113-30",
+   "ioc-url-3ba7ed32",
+   "ip-10-40-7-10"
   ]
  },
  {
@@ -27499,6 +28059,10 @@
    "FIM",
    "Privilege Escalation",
    "Initial Access"
+  ],
+  "refs": [
+   "ip-10-30-4-8",
+   "ip-10-40-3-33"
   ]
  },
  {
@@ -27787,6 +28351,10 @@
    "Impact",
    "Persistence",
    "Defense Evasion"
+  ],
+  "refs": [
+   "ioc-ip-203-0-113-233",
+   "ip-10-40-5-19"
   ]
  },
  {
@@ -28131,6 +28699,10 @@
    "Initial Access",
    "Execution",
    "Credential Access"
+  ],
+  "refs": [
+   "ioc-ip-192-0-2-185",
+   "ip-10-30-2-12"
   ]
  },
  {
@@ -28419,6 +28991,12 @@
    "SIEM",
    "Persistence",
    "Defense Evasion"
+  ],
+  "refs": [
+   "host-lnx-0505",
+   "ioc-ip-203-0-113-77",
+   "ip-10-30-4-8",
+   "ip-10-40-3-33"
   ]
  },
  {
@@ -28716,6 +29294,10 @@
    "Fresher",
    "SOAR",
    "Lateral Movement"
+  ],
+  "refs": [
+   "host-lnx-0233",
+   "ip-10-10-9-30"
   ]
  },
  {
@@ -28977,6 +29559,9 @@
    "Privilege Escalation",
    "Persistence",
    "Credential Access"
+  ],
+  "refs": [
+   "ip-10-30-6-14"
   ]
  },
  {
@@ -29271,6 +29856,11 @@
    "SIEM",
    "Execution",
    "Credential Access"
+  ],
+  "refs": [
+   "host-k8s-0108",
+   "ioc-ip-198-51-100-66",
+   "ip-10-50-3-21"
   ]
  },
  {
@@ -29585,6 +30175,12 @@
    "Fresher",
    "SIEM",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-hr-app-corp-example",
+   "host-srv-dast-01",
+   "ip-10-10-6-40",
+   "ip-10-10-8-6"
   ]
  },
  {
@@ -29852,7 +30448,8 @@
    "Fresher",
    "EDR",
    "Execution"
-  ]
+  ],
+  "refs": []
  },
  {
   "id": "F03",
@@ -30135,6 +30732,10 @@
   "tags": [
    "Fresher",
    "Entra ID"
+  ],
+  "refs": [
+   "host-lt-sal-05",
+   "mbx-a-fahmy-corp-example"
   ]
  },
  {
@@ -30417,6 +31018,11 @@
   "tags": [
    "Fresher",
    "IMS"
+  ],
+  "refs": [
+   "host-lt-it-03",
+   "ip-10-20-3-43",
+   "usr-it-tech1"
   ]
  },
  {
@@ -30659,6 +31265,12 @@
   "tags": [
    "Fresher",
    "SIEM"
+  ],
+  "refs": [
+   "host-fw-br-01",
+   "host-fw-br-03",
+   "host-fw-br-04",
+   "host-fw-hq-01"
   ]
  },
  {
@@ -30925,6 +31537,11 @@
   "tags": [
    "Fresher",
    "SOAR"
+  ],
+  "refs": [
+   "ioc-dom-cdn-static-assets-example",
+   "ioc-dom-fonts-cdn-example",
+   "ioc-ip-198-51-100-10"
   ]
  },
  {
@@ -31199,6 +31816,11 @@
   "tags": [
    "Fresher",
    "SIEM"
+  ],
+  "refs": [
+   "host-srv-audit-01",
+   "ip-10-10-8-7",
+   "usr-svc-sqlbackup-old"
   ]
  },
  {
@@ -31480,6 +32102,11 @@
   "tags": [
    "Fresher",
    "SIEM"
+  ],
+  "refs": [
+   "host-dc-01",
+   "host-dc-02",
+   "host-srv-wec-01"
   ]
  },
  {
@@ -31794,6 +32421,11 @@
    "Initial Access",
    "Persistence",
    "Collection"
+  ],
+  "refs": [
+   "host-vpn-0091",
+   "ioc-ip-192-0-2-77",
+   "ioc-ip-203-0-113-2"
   ]
  },
  {
@@ -32062,6 +32694,11 @@
   "tags": [
    "Fresher",
    "OT IDS"
+  ],
+  "refs": [
+   "host-eng-lt-02",
+   "ip-10-80-2-13",
+   "ip-10-80-9-40"
   ]
  },
  {
@@ -32391,6 +33028,15 @@
    "Initial Access",
    "Reconnaissance",
    "Resource Development"
+  ],
+  "refs": [
+   "ioc-ip-192-0-2-14",
+   "ioc-ip-198-51-100-140",
+   "ioc-ip-203-0-113-250",
+   "ioc-ip-203-0-113-7",
+   "ip-10-70-0-21",
+   "ip-10-70-0-22",
+   "ip-10-70-0-30"
   ]
  },
  {
@@ -32711,6 +33357,11 @@
    "Initial Access",
    "Persistence",
    "Collection"
+  ],
+  "refs": [
+   "dom-mft-corp-example",
+   "ioc-ip-198-51-100-161",
+   "ip-10-30-3-20"
   ]
  },
  {
@@ -33024,6 +33675,12 @@
    "Initial Access",
    "Command and Control",
    "Discovery"
+  ],
+  "refs": [
+   "host-srv-app-07",
+   "host-srv-dc-bkp-01",
+   "host-srv-sql-02",
+   "ioc-dom-avsvc-telemetry-example"
   ]
  },
  {
@@ -33242,7 +33899,7 @@
    ]
   ],
   "mitre": [
-   "T1656 Impersonation",
+   "T1684.001 Impersonation",
    "T1598.004 Spearphishing voice",
    "T1556.006 MFA modification (attempt)"
   ],
@@ -33313,7 +33970,7 @@
   ],
   "ttp": [
    [
-    "T1656",
+    "T1684.001",
     "Defense Evasion",
     "Impersonation",
     1
@@ -33338,6 +33995,9 @@
    "Defense Evasion",
    "Reconnaissance",
    "Credential Access"
+  ],
+  "refs": [
+   "usr-h-mostafa"
   ]
  },
  {
@@ -33635,6 +34295,9 @@
    "Initial Access",
    "Defense Evasion",
    "Discovery"
+  ],
+  "refs": [
+   "ip-10-20-0-0"
   ]
  },
  {
@@ -33952,6 +34615,13 @@
    "Fresher",
    "SIEM",
    "Impact"
+  ],
+  "refs": [
+   "ioc-dom-www-shop-example",
+   "ioc-ip-192-0-2-201",
+   "ioc-ip-198-51-100-7",
+   "ioc-ip-198-51-100-90",
+   "ioc-ip-203-0-113-44"
   ]
  },
  {
@@ -34201,6 +34871,10 @@
   "tags": [
    "Fresher",
    "Purple team"
+  ],
+  "refs": [
+   "host-lab-win-07",
+   "ip-10-90-1-17"
   ]
  },
  {
@@ -34457,7 +35131,8 @@
    "Fresher",
    "SIEM",
    "Execution"
-  ]
+  ],
+  "refs": []
  },
  {
   "id": "S03",
@@ -34691,6 +35366,9 @@
    "Fresher",
    "Post-incident review",
    "Impact"
+  ],
+  "refs": [
+   "host-lab-win-09"
   ]
  },
  {
@@ -35013,6 +35691,10 @@
    "Fresher",
    "SIEM",
    "Credential Access"
+  ],
+  "refs": [
+   "host-srv-file-02",
+   "host-ws-hr-04"
   ]
  },
  {
@@ -35259,6 +35941,11 @@
    "Fresher",
    "Detection request",
    "Credential Access"
+  ],
+  "refs": [
+   "ip-10-20-14-22",
+   "usr-d-ali",
+   "usr-s-reda"
   ]
  },
  {
@@ -35569,6 +36256,11 @@
    "User report",
    "Lateral Movement",
    "Initial Access"
+  ],
+  "refs": [
+   "ioc-ip-192-0-2-209",
+   "ioc-url-619d90b5",
+   "mbx-t-ezzat-corp-example"
   ]
  },
  {
@@ -35861,6 +36553,11 @@
    "SIEM",
    "Defense Evasion",
    "Persistence"
+  ],
+  "refs": [
+   "host-ws-fin-09",
+   "ip-10-20-4-19",
+   "usr-o-kassem"
   ]
  },
  {
@@ -36136,6 +36833,11 @@
    "Fresher",
    "SIEM",
    "Persistence"
+  ],
+  "refs": [
+   "host-lab-win-03",
+   "ip-10-90-1-13",
+   "usr-pt-runner"
   ]
  },
  {
@@ -36474,6 +37176,13 @@
    "Initial Access",
    "Execution",
    "Defense Evasion"
+  ],
+  "refs": [
+   "host-ws-sales-12",
+   "ioc-ip-203-0-113-71",
+   "ioc-url-3d475bb0",
+   "ip-10-20-7-42",
+   "usr-m-farid"
   ]
  },
  {
@@ -36795,6 +37504,13 @@
    "Initial Access",
    "Execution",
    "Discovery"
+  ],
+  "refs": [
+   "host-ws-hr-07",
+   "ioc-dom-news-portal-example",
+   "ioc-url-0f60f4ac",
+   "ip-10-20-3-27",
+   "usr-n-samir"
   ]
  },
  {
@@ -37110,6 +37826,12 @@
    "L1",
    "EDR",
    "Persistence"
+  ],
+  "refs": [
+   "host-ws-acc-03",
+   "ioc-dom-ads-track-example",
+   "ip-10-20-4-13",
+   "usr-h-adel"
   ]
  },
  {
@@ -37425,6 +38147,12 @@
    "Execution",
    "Credential Access",
    "Exfiltration"
+  ],
+  "refs": [
+   "host-ws-dev-08",
+   "ioc-dom-api-telegram-example",
+   "ip-10-20-9-18",
+   "usr-k-hosny"
   ]
  },
  {
@@ -37742,6 +38470,11 @@
    "Command and Control",
    "Defense Evasion",
    "Initial Access"
+  ],
+  "refs": [
+   "host-ws-rec-01",
+   "ioc-url-9d62f2e7",
+   "ip-10-20-1-11"
   ]
  },
  {
@@ -37928,7 +38661,7 @@
    ]
   ],
   "mitre": [
-   "T1562.001 Impair defenses: disable tools",
+   "T1685 Impair defenses: disable tools",
    "T1047 WMI",
    "T1078 Valid accounts"
   ],
@@ -38039,7 +38772,7 @@
   ],
   "ttp": [
    [
-    "T1562.001",
+    "T1685",
     "Defense Evasion",
     "Impair defenses: disable tools",
     1
@@ -38064,6 +38797,15 @@
    "Defense Evasion",
    "Execution",
    "Initial Access"
+  ],
+  "refs": [
+   "host-ws-fin-02",
+   "host-ws-fin-09",
+   "host-ws-fin-14",
+   "host-ws-it-40",
+   "ip-10-20-4-34",
+   "ip-10-20-9-40",
+   "usr-it-support2"
   ]
  },
  {
@@ -38337,6 +39079,12 @@
    "L1",
    "EDR",
    "Execution"
+  ],
+  "refs": [
+   "dom-pkgs-corp-example",
+   "ioc-url-d0f815ee",
+   "ip-10-10-5-20",
+   "usr-svc-build"
   ]
  },
  {
@@ -38640,6 +39388,11 @@
    "Command and Control",
    "Initial Access",
    "Impact"
+  ],
+  "refs": [
+   "host-ws-acc-08",
+   "ip-10-20-4-18",
+   "usr-y-ashraf"
   ]
  },
  {
@@ -38945,6 +39698,19 @@
    "L1",
    "User report",
    "Initial Access"
+  ],
+  "refs": [
+   "ioc-dom-docs-cloudshare-example",
+   "ioc-email-a-kareem-partner-firm-example",
+   "ioc-url-02574b10",
+   "ip-10-20-4-21",
+   "ip-10-20-4-40",
+   "ip-10-20-5-12",
+   "ip-10-20-5-33",
+   "usr-n-tawfik",
+   "usr-o-badr",
+   "usr-r-fouad",
+   "usr-s-hamdy"
   ]
  },
  {
@@ -39191,6 +39957,11 @@
    "Email gateway",
    "Initial Access",
    "Collection"
+  ],
+  "refs": [
+   "ioc-email-voicemail-vm-notify-example",
+   "ioc-url-e63d88e5",
+   "mbx-d-nabil-corp-example"
   ]
  },
  {
@@ -39456,6 +40227,14 @@
   "tags": [
    "L1",
    "User reports"
+  ],
+  "refs": [
+   "dom-hr-corp-example",
+   "host-hr-comms-88",
+   "ioc-dom-corp-updates-example",
+   "ioc-dom-esp-mailer-example",
+   "ioc-dom-trk-esp-mailer-example",
+   "ioc-email-news-mail-corp-updates-example"
   ]
  },
  {
@@ -39764,6 +40543,12 @@
    "Initial Access",
    "Credential Access",
    "Defense Evasion"
+  ],
+  "refs": [
+   "ioc-ip-203-0-113-140",
+   "usr-r-mansour",
+   "usr-s-lotfy",
+   "usr-t-wael"
   ]
  },
  {
@@ -39980,7 +40765,7 @@
   ],
   "mitre": [
    "T1534 Internal-style phishing (impersonation)",
-   "T1656 Impersonation"
+   "T1684.001 Impersonation"
   ],
   "lesson": "Some phishing has nothing to scan. Process (call-back) is the control, and the user is the sensor.",
   "ar": "الحكم محاولة (TPA): حد عمل إيميل مجاني باسم المدير وطلب من ٤ سكرتارية يشتروا gift cards. واحدة ردّت تسأل، بس محدش اشترى. مفيش لينك ولا مرفق نفحصه، الحماية هنا إجراء: أي طلب فلوس لازم مكالمة تأكيد.",
@@ -40055,7 +40840,7 @@
     1
    ],
    [
-    "T1656",
+    "T1684.001",
     "Defense Evasion",
     "Impersonation",
     1
@@ -40067,6 +40852,10 @@
    "User report",
    "Lateral Movement",
    "Defense Evasion"
+  ],
+  "refs": [
+   "ioc-email-karim-saleh-corp-freemail-example",
+   "mbx-l-essam-corp-example"
   ]
  },
  {
@@ -40335,6 +41124,10 @@
   "tags": [
    "L1",
    "Proxy"
+  ],
+  "refs": [
+   "ioc-dom-secure-parcel-track-example",
+   "ioc-ip-198-51-100-60"
   ]
  },
  {
@@ -40551,7 +41344,7 @@
    ]
   ],
   "mitre": [
-   "T1656 Impersonation",
+   "T1684.001 Impersonation",
    "T1566 Phishing"
   ],
   "lesson": "A blocked attack is still a true positive. Record it: it shows who is targeted and proves the control works.",
@@ -40657,7 +41450,7 @@
   ],
   "ttp": [
    [
-    "T1656",
+    "T1684.001",
     "Defense Evasion",
     "Impersonation",
     1
@@ -40675,6 +41468,15 @@
    "Email gateway",
    "Defense Evasion",
    "Initial Access"
+  ],
+  "refs": [
+   "ioc-email-bounce-mx-relay-example",
+   "ioc-email-ceo-office-outlook-mail-example",
+   "ioc-email-cfo-office-mailbox-example",
+   "ioc-ip-192-0-2-12",
+   "ioc-ip-198-51-100-201",
+   "mbx-ceo-corp-example",
+   "mbx-finance-team-corp-example"
   ]
  },
  {
@@ -40981,6 +41783,10 @@
    "Initial Access",
    "Credential Access",
    "Collection"
+  ],
+  "refs": [
+   "ioc-ip-203-0-113-155",
+   "mbx-f-mostafa-corp-example"
   ]
  },
  {
@@ -41275,6 +42081,9 @@
    "SIEM",
    "Initial Access",
    "Collection"
+  ],
+  "refs": [
+   "usr-a-helmy"
   ]
  },
  {
@@ -41562,6 +42371,16 @@
    "L1",
    "SIEM",
    "Initial Access"
+  ],
+  "refs": [
+   "host-dc01",
+   "host-dc02",
+   "host-paw-03",
+   "host-srv-file-01",
+   "host-ws-it-14",
+   "host-ws-it-22",
+   "usr-adm-sherif",
+   "usr-adm-waleed"
   ]
  },
  {
@@ -41844,6 +42663,9 @@
    "L1",
    "SIEM",
    "Persistence"
+  ],
+  "refs": [
+   "usr-hd-amr"
   ]
  },
  {
@@ -42118,6 +42940,15 @@
    "Credential Access",
    "Initial Access",
    "Lateral Movement"
+  ],
+  "refs": [
+   "dom-corp-example",
+   "host-srv-app-03",
+   "host-ws-fin-02",
+   "host-ws-fin-05",
+   "host-ws-mkt-05",
+   "ip-10-20-6-15",
+   "usr-r-lotfy"
   ]
  },
  {
@@ -42304,7 +43135,7 @@
    ]
   ],
   "mitre": [
-   "T1656 Impersonation",
+   "T1684.001 Impersonation",
    "T1098.005 Device registration",
    "T1078.004 Cloud accounts"
   ],
@@ -42370,7 +43201,7 @@
   "rel": [],
   "ttp": [
    [
-    "T1656",
+    "T1684.001",
     "Defense Evasion",
     "Impersonation",
     1
@@ -42395,6 +43226,11 @@
    "Defense Evasion",
    "Persistence",
    "Initial Access"
+  ],
+  "refs": [
+   "ioc-ip-192-0-2-188",
+   "mbx-h-gamal-corp-example",
+   "usr-h-gamal"
   ]
  },
  {
@@ -42703,6 +43539,12 @@
    "Entra ID",
    "Initial Access",
    "Credential Access"
+  ],
+  "refs": [
+   "ioc-ip-192-0-2-240",
+   "ioc-ip-198-51-100-13",
+   "ioc-ip-203-0-113-9",
+   "mbx-m-youssef-corp-example"
   ]
  },
  {
@@ -42972,6 +43814,11 @@
   "tags": [
    "L1",
    "SIEM"
+  ],
+  "refs": [
+   "host-ws-eng-30",
+   "ip-10-20-9-30",
+   "usr-w-saad"
   ]
  },
  {
@@ -43301,6 +44148,17 @@
    "Credential Access",
    "Initial Access",
    "Lateral Movement"
+  ],
+  "refs": [
+   "host-srv-app-03",
+   "host-srv-file-02",
+   "host-srv-hr-01",
+   "host-srv-sql-01",
+   "host-srv-sql-02",
+   "host-srv-vuln-01",
+   "host-ws-it-17",
+   "usr-svc-scan",
+   "usr-t-ragab"
   ]
  },
  {
@@ -43603,6 +44461,11 @@
   "tags": [
    "L1",
    "IDS"
+  ],
+  "refs": [
+   "host-ws-eng-44",
+   "ip-10-20-9-44",
+   "usr-b-hassan"
   ]
  },
  {
@@ -43917,6 +44780,11 @@
    "Firewall",
    "Reconnaissance",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-vpn-corp-example",
+   "host-fw-5402",
+   "ioc-ip-192-0-2-10"
   ]
  },
  {
@@ -44170,6 +45038,13 @@
    "Command and Control",
    "Persistence",
    "Execution"
+  ],
+  "refs": [
+   "host-srv-app-07",
+   "ioc-dom-paste-bin-example",
+   "ioc-dom-windowsupdate-example",
+   "ioc-url-c9295060",
+   "ip-10-10-4-27"
   ]
  },
  {
@@ -44460,6 +45335,13 @@
    "Initial Access",
    "Credential Access",
    "Persistence"
+  ],
+  "refs": [
+   "host-srv-report-03",
+   "ioc-ip-192-0-2-33",
+   "ioc-ip-203-0-113-207",
+   "ip-10-10-6-13",
+   "usr-fw-admin2"
   ]
  },
  {
@@ -44700,6 +45582,10 @@
   "tags": [
    "L1",
    "NDR"
+  ],
+  "refs": [
+   "host-prn-3f-02",
+   "ip-10-20-3-1"
   ]
  },
  {
@@ -44969,6 +45855,10 @@
    "SIEM",
    "Discovery",
    "Initial Access"
+  ],
+  "refs": [
+   "ip-10-10-0-0",
+   "ip-172-16-50-87"
   ]
  },
  {
@@ -45298,6 +46188,15 @@
    "Persistence",
    "Defense Evasion",
    "Impact"
+  ],
+  "refs": [
+   "host-fw-5407",
+   "host-srv-mail-01",
+   "host-ws-ops-19",
+   "ioc-ip-192-0-2-40",
+   "ip-10-10-5-11",
+   "ip-10-20-8-19",
+   "usr-p-adly"
   ]
  },
  {
@@ -45581,6 +46480,10 @@
   "tags": [
    "L1",
    "NDR"
+  ],
+  "refs": [
+   "ioc-ip-198-51-100-1",
+   "ip-10-1-1-12"
   ]
  },
  {
@@ -45840,6 +46743,10 @@
    "Initial Access",
    "Persistence",
    "Exfiltration"
+  ],
+  "refs": [
+   "ioc-ip-203-0-113-91",
+   "mbx-aws-root-corp-example"
   ]
  },
  {
@@ -46134,6 +47041,11 @@
    "L1",
    "Cloud posture",
    "Initial Access"
+  ],
+  "refs": [
+   "ioc-ip-198-51-100-140",
+   "mbx-y-nasser-corp-example",
+   "usr-y-nasser"
   ]
  },
  {
@@ -46422,6 +47334,14 @@
    "L1",
    "M365 DLP",
    "Collection"
+  ],
+  "refs": [
+   "ioc-ip-192-0-2-61",
+   "ioc-ip-198-51-100-77",
+   "ioc-ip-203-0-113-18",
+   "ip-10-20-2-44",
+   "mbx-e-farouk-corp-example",
+   "usr-e-farouk"
   ]
  },
  {
@@ -46714,6 +47634,11 @@
    "Credential Access",
    "Initial Access",
    "Impact"
+  ],
+  "refs": [
+   "ioc-dom-pool-minecoin-example",
+   "ioc-ip-198-51-100-230",
+   "ip-10-20-9-21"
   ]
  },
  {
@@ -46897,7 +47822,7 @@
   "mitre": [
    "T1566.003 Spearphishing via service",
    "T1218.005 Mshta",
-   "T1656 Impersonation"
+   "T1684.001 Impersonation"
   ],
   "lesson": "Phishing moves to wherever people trust. Collaboration tools need the same controls as email.",
   "ar": "الحكم TP: مهاجم عمل tenant خارجي على Teams باسم 'IT Helpdesk' وبعت ZIP لـ ٨ موظفين. واحد شغّل الـ shortcut، فاشتغل mshta بسكريبت من بره ونزّل loader. الـ IT الحقيقي عمره ما يكلّمك من tenant خارجي.",
@@ -47003,7 +47928,7 @@
     1
    ],
    [
-    "T1656",
+    "T1684.001",
     "Defense Evasion",
     "Impersonation",
     1
@@ -47015,6 +47940,11 @@
    "User report",
    "Initial Access",
    "Defense Evasion"
+  ],
+  "refs": [
+   "ioc-email-helpdesk-itsupport-corp-example",
+   "ioc-url-0cd3aff9",
+   "usr-r-sami"
   ]
  },
  {
@@ -47297,6 +48227,11 @@
    "Secret scanning",
    "Credential Access",
    "Reconnaissance"
+  ],
+  "refs": [
+   "ioc-dom-github-like-example",
+   "ioc-ip-192-0-2-211",
+   "usr-z-omar"
   ]
  },
  {
@@ -47576,7 +48511,8 @@
   "tags": [
    "L1",
    "Entra ID"
-  ]
+  ],
+  "refs": []
  },
  {
   "id": "CL08",
@@ -47836,7 +48772,8 @@
    "L1",
    "AWS IAM Access Analyzer",
    "Initial Access"
-  ]
+  ],
+  "refs": []
  },
  {
   "id": "HU01",
@@ -48052,7 +48989,7 @@
    ]
   ],
   "mitre": [
-   "T1574.002 DLL side-loading",
+   "T1574.001 DLL (side-loading)",
    "T1566.001 Spearphishing attachment",
    "T1547.001 Run keys"
   ],
@@ -48127,7 +49064,7 @@
   ],
   "ttp": [
    [
-    "T1574.002",
+    "T1574.001",
     "Defense Evasion",
     "DLL side-loading",
     1
@@ -48152,6 +49089,12 @@
    "Defense Evasion",
    "Initial Access",
    "Persistence"
+  ],
+  "refs": [
+   "host-ws-leg-04",
+   "ioc-ip-198-51-100-66",
+   "ip-10-20-2-24",
+   "usr-s-mahmoud"
   ]
  },
  {
@@ -48429,6 +49372,12 @@
    "SIEM",
    "Persistence",
    "Execution"
+  ],
+  "refs": [
+   "host-ws-prj-11",
+   "ioc-url-eac0ad5f",
+   "ip-10-20-5-31",
+   "usr-p-zaki"
   ]
  },
  {
@@ -48761,6 +49710,13 @@
    "Defense Evasion",
    "Execution",
    "Discovery"
+  ],
+  "refs": [
+   "host-ws-sup-06",
+   "ioc-dom-cdn-sct-example",
+   "ioc-url-a33f4d85",
+   "ip-10-20-8-26",
+   "usr-a-tarek"
   ]
  },
  {
@@ -49046,6 +50002,13 @@
    "Defender ASR",
    "Initial Access",
    "Defense Evasion"
+  ],
+  "refs": [
+   "host-ws-pur-02",
+   "ioc-email-purchasing-vendor-orders-example",
+   "ioc-url-e914f6bd",
+   "ip-10-20-4-52",
+   "usr-g-saber"
   ]
  },
  {
@@ -49355,6 +50318,10 @@
    "SIEM",
    "Defense Evasion",
    "Command and Control"
+  ],
+  "refs": [
+   "host-srv-prt-01",
+   "ioc-ip-203-0-113-122"
   ]
  },
  {
@@ -49642,6 +50609,13 @@
    "Command and Control",
    "Lateral Movement",
    "Persistence"
+  ],
+  "refs": [
+   "host-srv-file-02",
+   "host-srv-sql-02",
+   "host-srv-web-03",
+   "ip-10-10-2-13",
+   "ip-10-10-3-22"
   ]
  },
  {
@@ -49975,6 +50949,12 @@
    "EDR",
    "Defense Evasion",
    "Command and Control"
+  ],
+  "refs": [
+   "host-ws-fin-21",
+   "ioc-ip-192-0-2-199",
+   "ip-10-20-4-61",
+   "usr-d-kamal"
   ]
  },
  {
@@ -50271,6 +51251,9 @@
    "L2",
    "SIEM",
    "Persistence"
+  ],
+  "refs": [
+   "dom-corp-example"
   ]
  },
  {
@@ -50534,6 +51517,13 @@
    "Persistence",
    "Defense Evasion",
    "Initial Access"
+  ],
+  "refs": [
+   "host-dc02",
+   "host-ws-it-31",
+   "ip-10-20-9-31",
+   "usr-adm-hossam",
+   "usr-svc-print"
   ]
  },
  {
@@ -50833,6 +51823,12 @@
    "Credential Access",
    "Persistence",
    "Lateral Movement"
+  ],
+  "refs": [
+   "host-srv-hr-01",
+   "host-ws-hd-05",
+   "ip-10-20-1-45",
+   "usr-h-osama"
   ]
  },
  {
@@ -51134,6 +52130,11 @@
    "L2",
    "SIEM",
    "Credential Access"
+  ],
+  "refs": [
+   "host-dc01",
+   "host-ws-kiosk-02",
+   "ip-10-20-1-72"
   ]
  },
  {
@@ -51402,6 +52403,10 @@
    "Privilege Escalation",
    "Persistence",
    "Execution"
+  ],
+  "refs": [
+   "host-srv-mgmt-04",
+   "ioc-ip-203-0-113-177"
   ]
  },
  {
@@ -51661,6 +52666,11 @@
    "L2",
    "SIEM",
    "Privilege Escalation"
+  ],
+  "refs": [
+   "host-srv-mig-01",
+   "usr-a-sami",
+   "usr-svc-admt"
   ]
  },
  {
@@ -51950,6 +52960,15 @@
    "SIEM",
    "Credential Access",
    "Lateral Movement"
+  ],
+  "refs": [
+   "host-srv-sql-01",
+   "host-ws-sales-17",
+   "ip-10-10-3-21",
+   "ip-10-20-3-15",
+   "ip-10-20-7-77",
+   "usr-svc-app",
+   "usr-svc-sql"
   ]
  },
  {
@@ -52266,6 +53285,10 @@
    "L2",
    "SIEM",
    "Discovery"
+  ],
+  "refs": [
+   "host-ws-sec-03",
+   "ip-10-20-9-63"
   ]
  },
  {
@@ -52551,6 +53574,12 @@
    "Persistence",
    "Privilege Escalation",
    "Credential Access"
+  ],
+  "refs": [
+   "host-srv-file-03",
+   "host-ws-temp99",
+   "ip-10-20-6-40",
+   "usr-n-adly"
   ]
  },
  {
@@ -52805,6 +53834,9 @@
    "Initial Access",
    "Persistence",
    "Privilege Escalation"
+  ],
+  "refs": [
+   "ip-10-42-3-18"
   ]
  },
  {
@@ -53129,6 +54161,9 @@
    "K8s audit",
    "Initial Access",
    "Credential Access"
+  ],
+  "refs": [
+   "ip-10-244-1-33"
   ]
  },
  {
@@ -53412,7 +54447,8 @@
    "L2",
    "AWS",
    "Execution"
-  ]
+  ],
+  "refs": []
  },
  {
   "id": "CN04",
@@ -53660,6 +54696,11 @@
    "Azure Activity",
    "Initial Access",
    "Persistence"
+  ],
+  "refs": [
+   "ioc-ip-198-51-100-144",
+   "mbx-ops-contractor3-corp-example",
+   "usr-svc-backup-sync"
   ]
  },
  {
@@ -53940,6 +54981,10 @@
    "AWS",
    "Exfiltration",
    "Initial Access"
+  ],
+  "refs": [
+   "ioc-ip-203-0-113-48",
+   "usr-k-wahba"
   ]
  },
  {
@@ -54221,6 +55266,10 @@
    "GCP",
    "Persistence",
    "Collection"
+  ],
+  "refs": [
+   "ioc-email-etl-runner-data-lake-prod-iam",
+   "usr-m-saeed"
   ]
  },
  {
@@ -54499,6 +55548,9 @@
    "Collection",
    "Credential Access",
    "Initial Access"
+  ],
+  "refs": [
+   "ioc-ip-198-51-100-17"
   ]
  },
  {
@@ -54815,6 +55867,10 @@
    "Execution",
    "Privilege Escalation",
    "Persistence"
+  ],
+  "refs": [
+   "ioc-ip-203-0-113-205",
+   "ip-10-10-8-32"
   ]
  },
  {
@@ -55106,6 +56162,9 @@
    "API gateway",
    "Initial Access",
    "Collection"
+  ],
+  "refs": [
+   "ioc-ip-198-51-100-71"
   ]
  },
  {
@@ -55354,6 +56413,11 @@
    "App log",
    "Initial Access",
    "Credential Access"
+  ],
+  "refs": [
+   "dom-partner-portal-corp-example",
+   "ioc-email-ahmed-k-vendor-example",
+   "ioc-ip-192-0-2-230"
   ]
  },
  {
@@ -55631,6 +56695,12 @@
    "EDR",
    "Initial Access",
    "Credential Access"
+  ],
+  "refs": [
+   "host-ws-dev-15",
+   "ioc-url-2b04c483",
+   "ip-10-20-9-35",
+   "usr-f-hany"
   ]
  },
  {
@@ -55875,7 +56945,8 @@
    "CI audit",
    "Initial Access",
    "Credential Access"
-  ]
+  ],
+  "refs": []
  },
  {
   "id": "AP05",
@@ -56181,6 +57252,10 @@
    "Fraud desk",
    "Credential Access",
    "Initial Access"
+  ],
+  "refs": [
+   "ioc-dom-rewards-corp-shop-example",
+   "ioc-email-new-mail-drop-example"
   ]
  },
  {
@@ -56410,6 +57485,12 @@
   "tags": [
    "L2",
    "WAF"
+  ],
+  "refs": [
+   "dom-blog-corp-example",
+   "host-ws-dev-28",
+   "ip-10-20-9-48",
+   "usr-l-mounir"
   ]
  },
  {
@@ -56657,6 +57738,11 @@
    "CSP reports",
    "Initial Access",
    "Collection"
+  ],
+  "refs": [
+   "dom-shop-corp-example",
+   "ioc-dom-chat-widget-vendor-example",
+   "ioc-url-14bb9531"
   ]
  },
  {
@@ -56952,6 +58038,9 @@
    "Payment provider",
    "Credential Access",
    "Initial Access"
+  ],
+  "refs": [
+   "ioc-ip-203-0-113-214"
   ]
  },
  {
@@ -57247,6 +58336,11 @@
    "Credential Access",
    "Lateral Movement",
    "Initial Access"
+  ],
+  "refs": [
+   "host-ws-hd-02",
+   "ioc-ip-203-0-113-61",
+   "usr-hd-karim"
   ]
  },
  {
@@ -57572,6 +58666,12 @@
    "SIEM",
    "Discovery",
    "Credential Access"
+  ],
+  "refs": [
+   "host-srv-vuln-01",
+   "ip-10-10-9-5",
+   "ip-10-250-4-19",
+   "usr-hd-karim"
   ]
  },
  {
@@ -57852,6 +58952,10 @@
    "Password manager",
    "Credential Access",
    "Initial Access"
+  ],
+  "refs": [
+   "ip-10-20-1-0",
+   "ip-10-250-4-19"
   ]
  },
  {
@@ -58160,6 +59264,11 @@
    "Lateral Movement",
    "Impact",
    "Initial Access"
+  ],
+  "refs": [
+   "host-jump-01",
+   "host-srv-bkp-01",
+   "ip-10-250-4-19"
   ]
  },
  {
@@ -58444,6 +59553,11 @@
    "Entra audit",
    "Persistence",
    "Lateral Movement"
+  ],
+  "refs": [
+   "host-jump-01",
+   "ioc-ip-198-51-100-150",
+   "ip-10-10-6-20"
   ]
  },
  {
@@ -58763,6 +59877,12 @@
    "EDR + Firewall",
    "Collection",
    "Exfiltration"
+  ],
+  "refs": [
+   "host-jump-01",
+   "host-srv-file-01",
+   "ioc-url-07987cd5",
+   "ip-10-10-4-11"
   ]
  },
  {
@@ -58950,7 +60070,7 @@
   ],
   "mitre": [
    "T1484.001 Group policy modification",
-   "T1562.001 Disable security tools",
+   "T1685 Disable or Modify Tools",
    "T1486 Data encrypted for impact (attempt)"
   ],
   "lesson": "Contain the capability, not the machine you saw. The attacker's power came from the credential set, which worked anywhere.",
@@ -59021,7 +60141,7 @@
     1
    ],
    [
-    "T1562.001",
+    "T1685",
     "Defense Evasion",
     "Disable security tools",
     1
@@ -59040,6 +60160,11 @@
    "Privilege Escalation",
    "Defense Evasion",
    "Impact"
+  ],
+  "refs": [
+   "host-esx-7107",
+   "host-jump-01",
+   "host-jump-02"
   ]
  },
  {
@@ -59393,6 +60518,9 @@
    "Credential Access",
    "Discovery",
    "Lateral Movement"
+  ],
+  "refs": [
+   "host-jump-02"
   ]
  },
  {
@@ -59574,7 +60702,7 @@
    ]
   ],
   "mitre": [
-   "T1562.001 Disable security tools",
+   "T1685 Disable or Modify Tools",
    "T1003.001 LSASS memory",
    "T1070.004 File deletion"
   ],
@@ -59658,7 +60786,7 @@
   "rel": [],
   "ttp": [
    [
-    "T1562.001",
+    "T1685",
     "Defense Evasion",
     "Disable security tools",
     1
@@ -59682,6 +60810,11 @@
    "DFIR triage",
    "Defense Evasion",
    "Credential Access"
+  ],
+  "refs": [
+   "host-ws-fin-30",
+   "ip-10-20-4-70",
+   "usr-m-anwar"
   ]
  },
  {
@@ -59987,6 +61120,13 @@
    "Command and Control",
    "Defense Evasion",
    "Initial Access"
+  ],
+  "refs": [
+   "host-srv-app-11",
+   "host-srv-app-14",
+   "host-srv-web-02",
+   "ioc-ip-192-0-2-45",
+   "ip-10-10-4-31"
   ]
  },
  {
@@ -60247,6 +61387,9 @@
    "DFIR",
    "Defense Evasion",
    "Credential Access"
+  ],
+  "refs": [
+   "host-srv-dc-03"
   ]
  },
  {
@@ -60534,6 +61677,11 @@
    "DFIR",
    "Exfiltration",
    "Defense Evasion"
+  ],
+  "refs": [
+   "host-ws-eng-51",
+   "ioc-dom-storage-api-example",
+   "usr-t-galal"
   ]
  },
  {
@@ -60819,6 +61967,10 @@
    "DFIR",
    "Defense Evasion",
    "Command and Control"
+  ],
+  "refs": [
+   "host-ws-leg-09",
+   "ioc-ip-198-51-100-84"
   ]
  },
  {
@@ -61097,6 +62249,13 @@
   "tags": [
    "L3",
    "EDR"
+  ],
+  "refs": [
+   "host-ws-it-12",
+   "ioc-url-327aef10",
+   "ioc-url-60bb9151",
+   "ip-10-20-9-12",
+   "usr-s-fathy"
   ]
  },
  {
@@ -61304,7 +62463,7 @@
    ]
   ],
   "mitre": [
-   "T1070.001 Clear Windows event logs (benign)"
+   "T1685.005 Clear Windows event logs (benign)"
   ],
   "lesson": "Forwarding logs off the host makes 'cleared' survivable. Verify completeness before closing.",
   "ar": "الحكم Benign TP: الأدمن مسح لوج الـ Security لأنه كان مليان وبيضيّع أحداث، وده جوه change معتمد ومن PAW. كل الأحداث كانت متبعتة للـ SIEM قبلها والأرقام المتسلسلة كاملة. بعت اللوجات بره الجهاز بيخلّي المسح مش كارثة.",
@@ -61369,7 +62528,7 @@
   "rel": [],
   "ttp": [
    [
-    "T1070.001",
+    "T1685.005",
     "Defense Evasion",
     "Clear Windows event logs (benign)",
     1
@@ -61380,6 +62539,12 @@
    "L3",
    "SIEM",
    "Defense Evasion"
+  ],
+  "refs": [
+   "host-paw-02",
+   "host-srv-file-04",
+   "ip-10-10-4-14",
+   "usr-adm-rasha"
   ]
  },
  {
@@ -61633,6 +62798,11 @@
   "tags": [
    "L3",
    "HR request"
+  ],
+  "refs": [
+   "host-ws-acc-11",
+   "ip-10-20-4-31",
+   "usr-w-amin"
   ]
  },
  {
@@ -61793,7 +62963,7 @@
    ]
   ],
   "mitre": [
-   "T1562.001 Disable or modify tools (AMSI)",
+   "T1685 Disable or Modify Tools (AMSI)",
    "T1059.001 PowerShell",
    "T1027 Obfuscated files"
   ],
@@ -61890,7 +63060,7 @@
   "rel": [],
   "ttp": [
    [
-    "T1562.001",
+    "T1685",
     "Defense Evasion",
     "Disable or modify tools (AMSI)",
     1
@@ -61914,6 +63084,12 @@
    "SIEM",
    "Defense Evasion",
    "Execution"
+  ],
+  "refs": [
+   "host-ws-mkt-08",
+   "ioc-url-c7615fa9",
+   "ip-10-20-6-18",
+   "usr-y-fekry"
   ]
  },
  {
@@ -62095,8 +63271,8 @@
    ]
   ],
   "mitre": [
-   "T1562.006 Indicator blocking",
-   "T1562.001 Disable tools",
+   "T1685 Disable or Modify Tools (indicator blocking)",
+   "T1685 Disable tools",
    "T1218.011 Rundll32"
   ],
   "lesson": "Watch for missing data, not only for bad data. Silence from a live host is a signal.",
@@ -62180,13 +63356,13 @@
   "rel": [],
   "ttp": [
    [
-    "T1562.006",
+    "T1685",
     "Defense Evasion",
     "Indicator blocking",
     1
    ],
    [
-    "T1562.001",
+    "T1685",
     "Defense Evasion",
     "Disable tools",
     1
@@ -62203,6 +63379,11 @@
    "L3",
    "SIEM",
    "Defense Evasion"
+  ],
+  "refs": [
+   "host-srv-erp-01",
+   "ip-10-10-5-21",
+   "usr-svc-erp-admin"
   ]
  },
  {
@@ -62493,6 +63674,10 @@
    "L3",
    "SIEM",
    "Persistence"
+  ],
+  "refs": [
+   "host-ws-exec-02",
+   "ioc-ip-203-0-113-33"
   ]
  },
  {
@@ -62791,6 +63976,9 @@
    "L3",
    "SIEM",
    "Persistence"
+  ],
+  "refs": [
+   "host-srv-rds-02"
   ]
  },
  {
@@ -63059,6 +64247,10 @@
    "SIEM",
    "Persistence",
    "Credential Access"
+  ],
+  "refs": [
+   "host-srv-app-15",
+   "ip-10-10-4-35"
   ]
  },
  {
@@ -63355,6 +64547,11 @@
    "SIEM",
    "Privilege Escalation",
    "Execution"
+  ],
+  "refs": [
+   "host-ws-pr-03",
+   "ioc-ip-198-51-100-208",
+   "ip-10-20-5-43"
   ]
  },
  {
@@ -63645,7 +64842,8 @@
    "L3",
    "SIEM",
    "Persistence"
-  ]
+  ],
+  "refs": []
  },
  {
   "id": "EV08",
@@ -63898,6 +65096,12 @@
    "EDR",
    "Defense Evasion",
    "Execution"
+  ],
+  "refs": [
+   "host-ws-hr-12",
+   "ioc-ip-192-0-2-97",
+   "ip-10-20-3-32",
+   "usr-n-ezz"
   ]
  },
  {
@@ -64092,7 +65296,7 @@
    ]
   ],
   "mitre": [
-   "T1574.002 DLL side-loading",
+   "T1574.001 DLL (side-loading)",
    "T1071.001 Web protocols",
    "T1071 C2 (report mapping)"
   ],
@@ -64179,7 +65383,7 @@
   ],
   "ttp": [
    [
-    "T1574.002",
+    "T1574.001",
     "Defense Evasion",
     "DLL side-loading",
     1
@@ -64203,6 +65407,11 @@
    "TI",
    "Defense Evasion",
    "Command and Control"
+  ],
+  "refs": [
+   "host-ws-trs-04",
+   "host-ws-trs-07",
+   "ioc-dom-cdn-copperlamp-example"
   ]
  },
  {
@@ -64509,6 +65718,11 @@
    "SIEM",
    "Command and Control",
    "Defense Evasion"
+  ],
+  "refs": [
+   "host-srv-vuln-01",
+   "host-ws-log-07",
+   "ioc-dom-regional-news-feed-example"
   ]
  },
  {
@@ -64816,6 +66030,11 @@
    "L3",
    "Post-incident review",
    "Credential Access"
+  ],
+  "refs": [
+   "usr-a-kotb",
+   "usr-h-samy",
+   "usr-p-nour"
   ]
  },
  {
@@ -65047,7 +66266,8 @@
   "tags": [
    "L3",
    "SIEM"
-  ]
+  ],
+  "refs": []
  },
  {
   "id": "DE05",
@@ -65366,7 +66586,8 @@
    "Coverage review",
    "Defense Evasion",
    "Credential Access"
-  ]
+  ],
+  "refs": []
  },
  {
   "id": "DE06",
@@ -65672,6 +66893,16 @@
    "Detection request",
    "Command and Control",
    "Exfiltration"
+  ],
+  "refs": [
+   "host-srv-mon-01",
+   "host-ws-eng-02",
+   "host-ws-hr-09",
+   "host-ws-log-07",
+   "ioc-dom-license-cadtool-example",
+   "ioc-dom-regional-news-feed-example",
+   "ioc-dom-status-vendor-example",
+   "ioc-dom-tiles-weather-example"
   ]
  },
  {
@@ -65940,6 +67171,9 @@
   "tags": [
    "L3",
    "UEBA"
+  ],
+  "refs": [
+   "usr-s-rizk"
   ]
  },
  {
@@ -66223,6 +67457,9 @@
    "Collection",
    "Credential Access",
    "Initial Access"
+  ],
+  "refs": [
+   "ioc-ip-203-0-113-120"
   ]
  },
  {
@@ -66500,6 +67737,12 @@
    "Impact",
    "Execution",
    "Lateral Movement"
+  ],
+  "refs": [
+   "host-lab-pc-07",
+   "host-lab-pc-11",
+   "host-lab-srv-01",
+   "host-lab-srv-02"
   ]
  },
  {
@@ -66803,6 +68046,12 @@
    "NDR",
    "Defense Evasion",
    "Command and Control"
+  ],
+  "refs": [
+   "host-ws-des-15",
+   "ip-10-20-7-31",
+   "ip-10-20-7-55",
+   "usr-k-zaher"
   ]
  },
  {
@@ -67088,6 +68337,10 @@
    "Entra ID",
    "Lateral Movement",
    "Defense Evasion"
+  ],
+  "refs": [
+   "ioc-ip-198-51-100-240",
+   "mbx-ceo-corp-example"
   ]
  },
  {
@@ -67383,6 +68636,10 @@
   "tags": [
    "L3",
    "Request"
+  ],
+  "refs": [
+   "host-hr-req-9104",
+   "usr-e-salah"
   ]
  },
  {
@@ -67686,7 +68943,8 @@
    "L3",
    "Third-party notice",
    "Initial Access"
-  ]
+  ],
+  "refs": []
  },
  {
   "id": "IC06",
@@ -67961,6 +69219,13 @@
    "Credential Access",
    "Initial Access",
    "Lateral Movement"
+  ],
+  "refs": [
+   "host-srv-bi-04",
+   "host-srv-sql-03",
+   "host-srv-vuln-02",
+   "ip-10-10-9-0",
+   "usr-svc-bi"
   ]
  },
  {
@@ -68207,6 +69472,10 @@
   "tags": [
    "L3",
    "Ethics hotline"
+  ],
+  "refs": [
+   "usr-r-hamed",
+   "usr-svc-backup"
   ]
  },
  {
@@ -68519,6 +69788,12 @@
    "Persistence",
    "Defense Evasion",
    "Initial Access"
+  ],
+  "refs": [
+   "host-ws-fin-21",
+   "ioc-dom-img-cdn-static-example",
+   "usr-d-kamal",
+   "usr-x-backup"
   ]
  },
  {
@@ -68803,6 +70078,10 @@
    "L1",
    "NDR",
    "Command and Control"
+  ],
+  "refs": [
+   "ioc-dom-telemetry-backupvendor-example",
+   "ioc-ip-198-51-100-124"
   ]
  },
  {
@@ -69081,6 +70360,11 @@
    "L1",
    "EDR",
    "Impact"
+  ],
+  "refs": [
+   "host-fs-0310",
+   "host-srv-legal-01",
+   "usr-svc-dms"
   ]
  },
  {
@@ -69285,7 +70569,7 @@
    ]
   ],
   "mitre": [
-   "T1574.002 DLL side-loading (tested, not present)"
+   "T1574.001 DLL (side-loading) (tested, not present)"
   ],
   "lesson": "Compare the signer of the program with the signer of the DLL. Same vendor, same package: normal. Different or unsigned: investigate.",
   "ar": "الحكم FP: الـ installer المعتمد اتشغّل من Software Center، وفك ملفاته في %TEMP% وحمّل الـ DLL بتاعه هو، والاتنين بنفس توقيع الشركة، والـ hash مطابق للكتالوج. الـ side-loading الحقيقي يعني برنامج موثوق بيحمّل DLL حد تاني.",
@@ -69365,7 +70649,7 @@
   "rel": [],
   "ttp": [
    [
-    "T1574.002",
+    "T1574.001",
     "Defense Evasion",
     "DLL side-loading (tested, not present)",
     0
@@ -69376,6 +70660,10 @@
    "L1",
    "EDR",
    "Defense Evasion"
+  ],
+  "refs": [
+   "host-ws-hr-21",
+   "usr-r-younis"
   ]
  },
  {
@@ -69659,6 +70947,9 @@
    "L1",
    "Sysmon",
    "Credential Access"
+  ],
+  "refs": [
+   "ioc-dom-cloud-newedr-example"
   ]
  },
  {
@@ -69963,6 +71254,11 @@
    "L1",
    "IDS",
    "Discovery"
+  ],
+  "refs": [
+   "host-srv-inv-02",
+   "ip-10-20-4-0",
+   "ip-10-20-4-250"
   ]
  },
  {
@@ -70229,6 +71525,11 @@
    "L1",
    "Proxy",
    "Exfiltration"
+  ],
+  "refs": [
+   "ioc-dom-transfer-creativeshare-example",
+   "ioc-email-studio-agency-partner-example",
+   "usr-m-wahid"
   ]
  },
  {
@@ -70486,6 +71787,11 @@
    "L1",
    "UEBA",
    "Initial Access"
+  ],
+  "refs": [
+   "host-dc-02",
+   "host-paw-04",
+   "usr-adm-salma"
   ]
  },
  {
@@ -70770,6 +72076,10 @@
    "L1",
    "Phish report button",
    "Initial Access"
+  ],
+  "refs": [
+   "ioc-email-dse-esign-vendor-example",
+   "ioc-url-905ba19e"
   ]
  },
  {
@@ -71093,6 +72403,13 @@
    "Okta-style IdP",
    "Credential Access",
    "Persistence"
+  ],
+  "refs": [
+   "ioc-ip-198-51-100-205",
+   "ip-10-1-0-12",
+   "mbx-it-ops-k-corp-example",
+   "mbx-svc-sync-backup-corp-example",
+   "usr-svc-sync-backup"
   ]
  },
  {
@@ -71349,6 +72666,11 @@
    "L2",
    "Google Workspace",
    "Collection"
+  ],
+  "refs": [
+   "ioc-email-salma-adel-home-freemail-example",
+   "mbx-s-adel-corp-example",
+   "usr-s-adel"
   ]
  },
  {
@@ -71639,6 +72961,12 @@
    "Execution",
    "Collection",
    "Persistence"
+  ],
+  "refs": [
+   "host-mbp-des-07",
+   "ioc-dom-zoom-update-mac-example",
+   "ioc-ip-203-0-113-149",
+   "usr-n-saber"
   ]
  },
  {
@@ -71891,6 +73219,12 @@
    "L2",
    "macOS EDR",
    "Defense Evasion"
+  ],
+  "refs": [
+   "dom-api-staging-corp-example",
+   "dom-builds-corp-example",
+   "host-mbp-dev-14",
+   "usr-o-fares"
   ]
  },
  {
@@ -72183,6 +73517,9 @@
    "L2",
    "MDM",
    "Privilege Escalation"
+  ],
+  "refs": [
+   "mbx-cfo-corp-example"
   ]
  },
  {
@@ -72459,6 +73796,10 @@
    "L2",
    "Cloud storage",
    "Collection"
+  ],
+  "refs": [
+   "dom-corp-example",
+   "mbx-brand-team-corp-example"
   ]
  },
  {
@@ -72786,6 +74127,11 @@
    "Initial Access",
    "Credential Access",
    "Exfiltration"
+  ],
+  "refs": [
+   "host-mbp-data-03",
+   "ioc-dom-paste-drop-example",
+   "usr-k-amr"
   ]
  },
  {
@@ -73061,6 +74407,10 @@
    "L2",
    "Mobile threat defence",
    "Initial Access"
+  ],
+  "refs": [
+   "ioc-dom-parcel-redelivery-example",
+   "usr-h-mostafa"
   ]
  },
  {
@@ -73387,6 +74737,12 @@
    "NDR",
    "Command and Control",
    "Lateral Movement"
+  ],
+  "refs": [
+   "host-ws-fac-09",
+   "ioc-ip-198-51-100-163",
+   "ip-10-20-12-9",
+   "usr-m-tawfik"
   ]
  },
  {
@@ -73648,6 +75004,9 @@
    "L2",
    "TI match",
    "Defense Evasion"
+  ],
+  "refs": [
+   "ioc-dom-update-pdfvendor-example"
   ]
  },
  {
@@ -73915,6 +75274,10 @@
    "L2",
    "Email gateway sandbox",
    "Defense Evasion"
+  ],
+  "refs": [
+   "mbx-it-auto-corp-example",
+   "mbx-it-desk1-corp-example"
   ]
  },
  {
@@ -74226,6 +75589,12 @@
    "Credential Access",
    "Initial Access",
    "Execution"
+  ],
+  "refs": [
+   "host-fw-br-05",
+   "host-lt-exa-03",
+   "ioc-ip-192-0-2-95",
+   "usr-f-kamel"
   ]
  },
  {
@@ -74501,6 +75870,13 @@
    "L2",
    "NDR",
    "Credential Access"
+  ],
+  "refs": [
+   "host-srv-scan-01",
+   "ip-10-10-5-30",
+   "ip-10-20-3-70",
+   "ip-10-20-6-71",
+   "ip-10-20-9-72"
   ]
  },
  {
@@ -74827,6 +76203,11 @@
    "Initial Access",
    "Defense Evasion",
    "Persistence"
+  ],
+  "refs": [
+   "host-ws-prc-05",
+   "ioc-email-sales-supplier-quotes-example",
+   "usr-d-ashraf"
   ]
  },
  {
@@ -75102,6 +76483,13 @@
    "L2",
    "NDR",
    "Command and Control"
+  ],
+  "refs": [
+   "host-srv-auto-01",
+   "ioc-dom-api-monitor-example",
+   "ioc-dom-api-ticketing-example",
+   "ioc-hash-3b5074b1b5d032e5",
+   "usr-it-auto"
   ]
  },
  {
@@ -75390,6 +76778,9 @@
    "L2",
    "Proxy",
    "Resource Development"
+  ],
+  "refs": [
+   "ioc-dom-summer-launch-corp-example"
   ]
  },
  {
@@ -75709,6 +77100,11 @@
    "Entra ID",
    "Initial Access",
    "Credential Access"
+  ],
+  "refs": [
+   "ioc-dom-login-corp-docs-example",
+   "ioc-ip-203-0-113-36",
+   "mbx-r-halim-corp-example"
   ]
  },
  {
@@ -75980,6 +77376,10 @@
    "Exchange Online",
    "Defense Evasion",
    "Collection"
+  ],
+  "refs": [
+   "ioc-ip-198-51-100-214",
+   "mbx-r-halim-corp-example"
   ]
  },
  {
@@ -76315,6 +77715,11 @@
    "L3",
    "Entra ID Protection",
    "Lateral Movement"
+  ],
+  "refs": [
+   "ioc-ip-198-51-100-214",
+   "ioc-ip-203-0-113-36",
+   "mbx-r-halim-corp-example"
   ]
  },
  {
@@ -76608,6 +78013,13 @@
    "Exchange Online",
    "Lateral Movement",
    "Impact"
+  ],
+  "refs": [
+   "ioc-email-ap-customer-alpha-example",
+   "ioc-email-billing-gamma-foods-example",
+   "ioc-email-finance-beta-retail-example",
+   "ioc-ip-198-51-100-214",
+   "mbx-r-halim-corp-example"
   ]
  },
  {
@@ -76941,6 +78353,12 @@
    "Credential Access",
    "Persistence",
    "Lateral Movement"
+  ],
+  "refs": [
+   "ioc-ip-198-51-100-214",
+   "ioc-ip-203-0-113-218",
+   "mbx-r-halim-corp-example",
+   "usr-r-halim"
   ]
  },
  {
@@ -77256,6 +78674,11 @@
    "L3",
    "Entra ID Protection",
    "Initial Access"
+  ],
+  "refs": [
+   "host-lt-ap-04",
+   "ioc-ip-203-0-113-36",
+   "mbx-r-halim-corp-example"
   ]
  },
  {
@@ -77560,6 +78983,11 @@
    "L3",
    "SharePoint",
    "Collection"
+  ],
+  "refs": [
+   "host-lt-ap-04",
+   "ip-10-30-2-14",
+   "mbx-r-halim-corp-example"
   ]
  },
  {
@@ -77924,7 +79352,8 @@
    "L3",
    "Finance",
    "Impact"
-  ]
+  ],
+  "refs": []
  },
  {
   "id": "MT01",
@@ -78222,6 +79651,12 @@
    "Phish report + Entra sign-in",
    "Initial Access",
    "Credential Access"
+  ],
+  "refs": [
+   "ioc-email-facilities-corp-parking-portal-example",
+   "ioc-ip-198-51-100-233",
+   "ioc-url-d3f63264",
+   "mbx-a-saeed-corp-example"
   ]
  },
  {
@@ -78517,6 +79952,11 @@
    "L2",
    "Browser DLP",
    "Exfiltration"
+  ],
+  "refs": [
+   "dom-corp-ai-corp-example",
+   "ioc-dom-chat-public-ai-example",
+   "usr-y-nabil"
   ]
  },
  {
@@ -78754,7 +80194,8 @@
    "AI chatbot",
    "AI / ML (ATLAS)",
    "Collection"
-  ]
+  ],
+  "refs": []
  },
  {
   "id": "MT04",
@@ -79016,7 +80457,8 @@
    "L2",
    "Entra ID",
    "Credential Access"
-  ]
+  ],
+  "refs": []
  },
  {
   "id": "MT05",
@@ -79297,6 +80739,9 @@
    "L2",
    "AI assistant audit",
    "Collection"
+  ],
+  "refs": [
+   "usr-k-younes"
   ]
  },
  {
@@ -79545,6 +80990,11 @@
    "AI / ML (ATLAS)",
    "Execution",
    "Credential Access"
+  ],
+  "refs": [
+   "host-lt-dev-31",
+   "ioc-url-8512dae8",
+   "usr-o-lotfy"
   ]
  },
  {
@@ -79822,6 +81272,10 @@
    "Persistence",
    "Credential Access",
    "Initial Access"
+  ],
+  "refs": [
+   "ioc-dom-api-aiwriter-example",
+   "ioc-dom-collect-aiwriter-cdn-example"
   ]
  },
  {
@@ -80083,6 +81537,10 @@
    "L2",
    "Model scanner",
    "AI / ML (ATLAS)"
+  ],
+  "refs": [
+   "dom-registry-ml-corp-example",
+   "usr-s-morsi"
   ]
  },
  {
@@ -80390,6 +81848,11 @@
    "Initial Access",
    "Defense Evasion",
    "Collection"
+  ],
+  "refs": [
+   "ioc-email-voicemail-pbx-notify-example",
+   "usr-h-selim",
+   "usr-m-raafat"
   ]
  },
  {
@@ -80670,6 +82133,12 @@
    "L1",
    "EDR",
    "Execution"
+  ],
+  "refs": [
+   "host-ws-mkt-11",
+   "ioc-dom-free-office-tools-example",
+   "ip-10-20-6-44",
+   "usr-d-samy"
   ]
  },
  {
@@ -80960,6 +82429,10 @@
    "L1",
    "Entra ID",
    "Initial Access"
+  ],
+  "refs": [
+   "ioc-ip-192-0-2-80",
+   "mbx-a-mostafa-corp-example"
   ]
  },
  {
@@ -81265,6 +82738,11 @@
    "L1",
    "SIEM",
    "Persistence"
+  ],
+  "refs": [
+   "host-ws-rec-02",
+   "ip-10-20-9-12",
+   "usr-it-helpdesk3"
   ]
  },
  {
@@ -81541,6 +83019,10 @@
    "WAF + web logs",
    "Reconnaissance",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-www-corp-example",
+   "ioc-ip-203-0-113-200"
   ]
  },
  {
@@ -81858,6 +83340,12 @@
    "Persistence",
    "Defense Evasion",
    "Execution"
+  ],
+  "refs": [
+   "host-ws-sal-19",
+   "ioc-ip-198-51-100-77",
+   "ip-10-20-7-19",
+   "usr-k-nader"
   ]
  },
  {
@@ -82161,6 +83649,13 @@
    "SIEM",
    "Credential Access",
    "Discovery"
+  ],
+  "refs": [
+   "host-dc-01",
+   "host-ws-eng-04",
+   "ip-10-20-5-61",
+   "usr-e-salah",
+   "usr-svc-print"
   ]
  },
  {
@@ -82444,6 +83939,11 @@
    "Collection",
    "Defense Evasion",
    "Credential Access"
+  ],
+  "refs": [
+   "ioc-email-ar-desk-mailbox-pro-example",
+   "ioc-ip-198-51-100-150",
+   "mbx-s-tarek-corp-example"
   ]
  },
  {
@@ -82751,6 +84251,12 @@
    "Command and Control",
    "Initial Access",
    "Impact"
+  ],
+  "refs": [
+   "host-ws-fin-03",
+   "ioc-dom-qa-support-portal-example",
+   "ip-10-20-4-13",
+   "usr-l-gamal"
   ]
  },
  {
@@ -83019,6 +84525,11 @@
    "L2",
    "CSPM",
    "Collection"
+  ],
+  "refs": [
+   "ioc-ip-192-0-2-144",
+   "ioc-ip-198-51-100-9",
+   "usr-d-wael"
   ]
  },
  {
@@ -83306,6 +84817,15 @@
    "SIEM",
    "Credential Access",
    "Lateral Movement"
+  ],
+  "refs": [
+   "host-fs-01",
+   "host-fs-02",
+   "host-sql-01",
+   "host-ws-ops-02",
+   "ip-10-10-3-20",
+   "ip-10-20-8-55",
+   "usr-adm-hossam"
   ]
  },
  {
@@ -83514,7 +85034,7 @@
   ],
   "mitre": [
    "T1068 Exploitation for privilege escalation",
-   "T1562.001 Disable or modify tools",
+   "T1685 Disable or Modify Tools",
    "T1543.003 Windows service"
   ],
   "lesson": "A healthy-looking console can hide a blind host. Treat 'sensor stopped' after a suspicious event as an attack, and move to evidence the attacker cannot switch off.",
@@ -83598,7 +85118,7 @@
     1
    ],
    [
-    "T1562.001",
+    "T1685",
     "Defense Evasion",
     "Disable or modify tools",
     1
@@ -83617,6 +85137,11 @@
    "Privilege Escalation",
    "Defense Evasion",
    "Persistence"
+  ],
+  "refs": [
+   "host-app-07",
+   "ioc-ip-203-0-113-61",
+   "ip-10-10-5-17"
   ]
  },
  {
@@ -83935,6 +85460,11 @@
    "Threat hunt",
    "Execution",
    "Persistence"
+  ],
+  "refs": [
+   "dom-backup-corp-example",
+   "host-sql-03",
+   "ip-10-10-6-13"
   ]
  },
  {
@@ -84253,6 +85783,11 @@
    "Impact",
    "Exfiltration",
    "Initial Access"
+  ],
+  "refs": [
+   "ioc-ip-198-51-100-230",
+   "ip-10-20-8-70",
+   "usr-svc-scan"
   ]
  },
  {
@@ -84405,7 +85940,7 @@
    ]
   ],
   "mitre": [
-   "T1562.006 Indicator blocking (risk if abused)"
+   "T1685 Disable or Modify Tools (indicator blocking) (risk if abused)"
   ],
   "lesson": "Silence is a finding. Monitor that each source keeps sending events, not just that the host answers ping.",
   "ar": "الحكم GAP: مفيش هجوم، شهادة الـ forwarder على DC02 خلصت يوم 07-01 فبقالنا 6 أيام مش شايفين الـ DC ده، والقاعدة كانت بتشيّك الـ ping بس. جدّد الشهادة، صدّر الـ Security.evtx المحلي قبل ما يتمسح، دوّر في الـ 6 أيام، واعمل قاعدة 'مفيش events لمدة ساعة'.",
@@ -84489,7 +86024,7 @@
   "rel": [],
   "ttp": [
    [
-    "T1562.006",
+    "T1685",
     "Defense Evasion",
     "Indicator blocking (risk if abused)",
     1
@@ -84500,6 +86035,10 @@
    "L3",
    "SIEM health review",
    "Defense Evasion"
+  ],
+  "refs": [
+   "host-dc02",
+   "ip-10-10-1-12"
   ]
  },
  {
@@ -84529,7 +86068,7 @@
    ],
    [
     "TECHNIQUE",
-    "T1574.002"
+    "T1574.001"
    ],
    [
     "DATA",
@@ -84734,7 +86273,7 @@
    ]
   ],
   "mitre": [
-   "T1574.002 DLL side-loading",
+   "T1574.001 DLL (side-loading)",
    "T1071.001 Web protocols"
   ],
   "lesson": "Intel earns a hunt when it is about you and you can act on it. Record the data gaps you hit, not just the findings.",
@@ -84749,7 +86288,7 @@
   "rule": "HUNT-2027-019  Intel-driven hunt (ISAC)",
   "ttp": [
    [
-    "T1574.002",
+    "T1574.001",
     "Defense Evasion",
     "DLL side-loading",
     1
@@ -84770,6 +86309,11 @@
    "Hunt request",
    "Defense Evasion",
    "Command and Control"
+  ],
+  "refs": [
+   "host-ops-lt-019",
+   "host-ops-lt-022",
+   "ioc-ip-198-51-100-71"
   ]
  },
  {
@@ -85037,6 +86581,9 @@
    "L1",
    "Dark-web monitor",
    "Initial Access"
+  ],
+  "refs": [
+   "dom-corp-example"
   ]
  },
  {
@@ -85287,6 +86834,9 @@
   "tags": [
    "L2",
    "TIP score"
+  ],
+  "refs": [
+   "ioc-ip-192-0-2-200"
   ]
  },
  {
@@ -85528,6 +87078,13 @@
    "Hunt",
    "Command and Control",
    "Persistence"
+  ],
+  "refs": [
+   "host-ws-fin-04",
+   "host-ws-it-02",
+   "ioc-url-d11a9ea5",
+   "usr-l-hassan",
+   "usr-y-salem"
   ]
  },
  {
@@ -85853,6 +87410,10 @@
    "Hunt review",
    "Command and Control",
    "Collection"
+  ],
+  "refs": [
+   "host-ws-sal-04",
+   "ioc-ip-203-0-113-140"
   ]
  },
  {
@@ -86128,6 +87689,11 @@
    "Hunt",
    "Initial Access",
    "Command and Control"
+  ],
+  "refs": [
+   "host-srv-mon-01",
+   "ioc-dom-avsvc-telemetry-example",
+   "ioc-dom-vendor-example"
   ]
  },
  {
@@ -86363,6 +87929,13 @@
    "Hunt",
    "Command and Control",
    "Persistence"
+  ],
+  "refs": [
+   "host-ws-ops-02",
+   "ioc-dom-cdn-sync-check-example",
+   "ioc-dom-telemetry-os-vendor-example",
+   "ip-10-10-8-12",
+   "usr-w-naguib"
   ]
  },
  {
@@ -86617,6 +88190,11 @@
    "Hunt",
    "Command and Control",
    "Exfiltration"
+  ],
+  "refs": [
+   "host-ops-lt-019",
+   "ioc-dom-data-sync-example",
+   "ip-10-20-4-90"
   ]
  },
  {
@@ -86862,6 +88440,9 @@
   "tags": [
    "L1",
    "IDS"
+  ],
+  "refs": [
+   "ip-10-20-0-1"
   ]
  },
  {
@@ -87095,6 +88676,11 @@
    "L2",
    "Hunt",
    "Exfiltration"
+  ],
+  "refs": [
+   "host-ws-fin-07",
+   "ioc-ip-198-51-100-9",
+   "ip-10-10-2-17"
   ]
  },
  {
@@ -87325,6 +88911,12 @@
    "Hunt",
    "Reconnaissance",
    "Discovery"
+  ],
+  "refs": [
+   "host-dc-01",
+   "host-ws-eng-09",
+   "ip-10-10-6-19",
+   "usr-n-badr"
   ]
  },
  {
@@ -87579,6 +89171,10 @@
   "tags": [
    "L1",
    "SIEM"
+  ],
+  "refs": [
+   "host-srv-bkp-01",
+   "ioc-dom-backup-vault-example"
   ]
  },
  {
@@ -87845,6 +89441,15 @@
    "Hunt",
    "Credential Access",
    "Lateral Movement"
+  ],
+  "refs": [
+   "host-srv-app-01",
+   "host-srv-bkp-01",
+   "host-srv-file-01",
+   "host-ws-leg-02",
+   "ip-10-10-9-12",
+   "usr-i-mahrous",
+   "usr-svc-backup"
   ]
  },
  {
@@ -88074,6 +89679,13 @@
    "Hunt",
    "Execution",
    "Lateral Movement"
+  ],
+  "refs": [
+   "host-fin-lt-052",
+   "host-it-lt-004",
+   "host-ops-srv-12",
+   "ioc-ip-203-0-113-25",
+   "ioc-url-74113755"
   ]
  },
  {
@@ -88401,6 +90013,10 @@
    "Hunt",
    "Defense Evasion",
    "Execution"
+  ],
+  "refs": [
+   "host-ws-mkt-05",
+   "ioc-ip-198-51-100-144"
   ]
  },
  {
@@ -88611,6 +90227,11 @@
    "L2",
    "Hunt",
    "Persistence"
+  ],
+  "refs": [
+   "host-ops-srv-12",
+   "usr-k-fouad",
+   "usr-svc-deploy"
   ]
  },
  {
@@ -88828,7 +90449,7 @@
    ]
   ],
   "mitre": [
-   "T1562.001 Disable or modify tools",
+   "T1685 Disable or Modify Tools",
    "T1071.001 Web protocols"
   ],
   "lesson": "No events does not mean nothing happened. Monitor that every source keeps sending.",
@@ -88842,7 +90463,7 @@
   "rule": "HUNT-2027-040  Coverage review",
   "ttp": [
    [
-    "T1562.001",
+    "T1685",
     "Defense Evasion",
     "Disable tools",
     1
@@ -88863,6 +90484,12 @@
    "Hunt review",
    "Defense Evasion",
    "Command and Control"
+  ],
+  "refs": [
+   "host-ws-sal-09",
+   "ioc-ip-203-0-113-25",
+   "ip-10-10-7-19",
+   "usr-u-ghaly"
   ]
  },
  {
@@ -89123,7 +90750,8 @@
   "tags": [
    "L1",
    "Hunt"
-  ]
+  ],
+  "refs": []
  },
  {
   "id": "DC01",
@@ -89408,6 +91036,13 @@
    "L2",
    "Hunt",
    "Initial Access"
+  ],
+  "refs": [
+   "ioc-email-billing-nile-invoice-portal-example",
+   "usr-h-mostafa",
+   "usr-r-samir",
+   "usr-s-fouad",
+   "usr-w-ali"
   ]
  },
  {
@@ -89688,6 +91323,16 @@
    "L2",
    "Hunt",
    "Execution"
+  ],
+  "refs": [
+   "host-fin-lt-014",
+   "host-fin-lt-022",
+   "host-fin-lt-031",
+   "host-fin-lt-052",
+   "usr-h-mostafa",
+   "usr-r-samir",
+   "usr-s-fouad",
+   "usr-w-ali"
   ]
  },
  {
@@ -89967,6 +91612,12 @@
    "L2",
    "Hunt",
    "Command and Control"
+  ],
+  "refs": [
+   "host-fin-lt-052",
+   "host-ops-srv-12",
+   "ioc-dom-login-secure-check-example",
+   "ioc-ip-203-0-113-25"
   ]
  },
  {
@@ -90191,6 +91842,12 @@
    "L2",
    "Hunt",
    "Persistence"
+  ],
+  "refs": [
+   "host-fin-lt-052",
+   "host-ops-srv-12",
+   "usr-h-mostafa",
+   "usr-k-fouad"
   ]
  },
  {
@@ -90443,6 +92100,15 @@
    "Hunt",
    "Credential Access",
    "Defense Evasion"
+  ],
+  "refs": [
+   "host-fin-lt-052",
+   "host-fs-01",
+   "host-fs-02",
+   "host-ops-srv-10",
+   "host-ops-srv-12",
+   "usr-h-mostafa",
+   "usr-k-fouad"
   ]
  },
  {
@@ -90741,6 +92407,11 @@
    "Hunt",
    "Collection",
    "Exfiltration"
+  ],
+  "refs": [
+   "host-ops-srv-12",
+   "ioc-dom-files-share-example",
+   "ioc-url-ff3dd83f"
   ]
  },
  {
@@ -90980,6 +92651,9 @@
    "L2",
    "Switch log",
    "Credential Access"
+  ],
+  "refs": [
+   "ip-10-40-3-1"
   ]
  },
  {
@@ -91193,7 +92867,8 @@
    "SNMP trap",
    "Credential Access",
    "Discovery"
-  ]
+  ],
+  "refs": []
  },
  {
   "id": "IN03",
@@ -91409,6 +93084,11 @@
    "Zeek",
    "Command and Control",
    "Exfiltration"
+  ],
+  "refs": [
+   "host-fin-ws-09",
+   "ioc-ip-203-0-113-19",
+   "ip-10-40-3-88"
   ]
  },
  {
@@ -91628,6 +93308,10 @@
    "Device log",
    "Credential Access",
    "Persistence"
+  ],
+  "refs": [
+   "ip-10-40-5-21",
+   "ip-10-40-9-5"
   ]
  },
  {
@@ -91822,6 +93506,14 @@
    "L1",
    "DNS log",
    "Reconnaissance"
+  ],
+  "refs": [
+   "ioc-dom-delta-example",
+   "ioc-dom-legacy-admin-delta-example",
+   "ioc-dom-mail-delta-example",
+   "ioc-dom-vpn-delta-example",
+   "ioc-ip-198-51-100-77",
+   "ioc-ip-203-0-113-53"
   ]
  },
  {
@@ -92050,6 +93742,12 @@
    "L2",
    "Load balancer",
    "Impact"
+  ],
+  "refs": [
+   "ioc-dom-vpn-delta-example",
+   "ioc-ip-198-51-100-140",
+   "ioc-ip-198-51-100-141",
+   "ioc-ip-203-0-113-10"
   ]
  },
  {
@@ -92295,6 +93993,9 @@
    "Sysmon",
    "Privilege Escalation",
    "Credential Access"
+  ],
+  "refs": [
+   "usr-r-samir"
   ]
  },
  {
@@ -92504,6 +94205,10 @@
    "EDR",
    "Privilege Escalation",
    "Persistence"
+  ],
+  "refs": [
+   "ioc-ip-198-51-100-61",
+   "usr-svc-web"
   ]
  },
  {
@@ -92745,6 +94450,18 @@
    "L2",
    "Security log",
    "Credential Access"
+  ],
+  "refs": [
+   "host-fin-ws-17",
+   "host-fs-01",
+   "host-sql-01",
+   "ioc-dom-sql-01-delta-example",
+   "ip-10-40-10-4",
+   "ip-10-40-3-17",
+   "usr-r-samir",
+   "usr-svc-backup",
+   "usr-svc-iis",
+   "usr-svc-sql"
   ]
  },
  {
@@ -93015,6 +94732,14 @@
    "Security log",
    "Lateral Movement",
    "Credential Access"
+  ],
+  "refs": [
+   "host-app-03",
+   "host-fin-ws-17",
+   "host-fs-01",
+   "host-sql-01",
+   "ip-10-40-3-17",
+   "usr-adm-ops1"
   ]
  },
  {
@@ -93187,7 +94912,7 @@
   "mitre": [
    "T1003.006 DCSync",
    "T1136.002 Domain account",
-   "T1070.001 Clear Windows event logs"
+   "T1685.005 Clear Windows event logs"
   ],
   "lesson": "If logs are forwarded, clearing them only proves intent.",
   "ar": "الحكم TP: طلب replication من سيرفر مش DC يعني DCSync وكل الهاشات اتسحبت. بعدها اتعمل Domain Admin جديد واتمسح اللوج. krbtgt مرتين.",
@@ -93212,7 +94937,7 @@
     1
    ],
    [
-    "T1070.001",
+    "T1685.005",
     "Defense Evasion",
     "Clear event logs",
     1
@@ -93237,6 +94962,15 @@
    "Credential Access",
    "Persistence",
    "Defense Evasion"
+  ],
+  "refs": [
+   "host-app-03",
+   "host-dc02",
+   "ip-10-40-0-10",
+   "ip-10-40-0-11",
+   "ip-10-40-7-88",
+   "usr-adm-ops1",
+   "usr-svc-report"
   ]
  },
  {
@@ -93463,6 +95197,9 @@
    "L2",
    "WMI-Activity",
    "Persistence"
+  ],
+  "refs": [
+   "ioc-url-ba592151"
   ]
  },
  {
@@ -93673,6 +95410,12 @@
    "SiLK",
    "Collection",
    "Exfiltration"
+  ],
+  "refs": [
+   "host-fs-fin-01",
+   "ioc-ip-203-0-113-88",
+   "ip-10-40-6-20",
+   "usr-svc-report"
   ]
  },
  {
@@ -93959,6 +95702,12 @@
    "Analytics",
    "Command and Control",
    "Persistence"
+  ],
+  "refs": [
+   "host-ops-ws-12",
+   "ioc-dom-cdn-sync-check-example",
+   "ioc-ip-198-51-100-61",
+   "ip-10-40-8-12"
   ]
  },
  {
@@ -94116,8 +95865,8 @@
    ]
   ],
   "mitre": [
-   "T1070.001 Clear Windows event logs",
-   "T1562.002 Disable Windows event logging"
+   "T1685.005 Clear Windows event logs",
+   "T1685.001 Disable or Modify Windows Event Log"
   ],
   "lesson": "Forward logs before you need them; then clearing is evidence, not loss.",
   "ar": "الحكم TP: اللوج اتمسح بعد ما سياسة الأوديت اتغيرت، بس النسخة اللي في الـ SIEM فيها كل حاجة قبل كده.",
@@ -94129,13 +95878,13 @@
   "rule": "SIEM-1102  Security log cleared on a DC",
   "ttp": [
    [
-    "T1070.001",
+    "T1685.005",
     "Defense Evasion",
     "Clear event logs",
     1
    ],
    [
-    "T1562.002",
+    "T1685.001",
     "Defense Evasion",
     "Disable logging",
     1
@@ -94154,6 +95903,11 @@
    "L2",
    "Security log",
    "Defense Evasion"
+  ],
+  "refs": [
+   "host-dc02",
+   "ip-10-40-7-88",
+   "usr-adm-ops1"
   ]
  },
  {
@@ -94394,6 +96148,11 @@
    "GRR",
    "Persistence",
    "Defense Evasion"
+  ],
+  "refs": [
+   "host-fin-ws-17",
+   "host-fin-ws-22",
+   "host-hr-ws-03"
   ]
  },
  {
@@ -94618,6 +96377,9 @@
    "Velociraptor",
    "Persistence",
    "Execution"
+  ],
+  "refs": [
+   "host-srv-app-07"
   ]
  },
  {
@@ -94839,7 +96601,8 @@
    "L3",
    "IR lead",
    "Reporting"
-  ]
+  ],
+  "refs": []
  },
  {
   "id": "OD01",
@@ -95090,6 +96853,14 @@
    "L1",
    "Mail gateway",
    "Initial Access"
+  ],
+  "refs": [
+   "host-mail-7712",
+   "ioc-dom-delta-example",
+   "ioc-email-billing-delta-frieght-example",
+   "usr-m-hany",
+   "usr-r-samir",
+   "usr-s-adel"
   ]
  },
  {
@@ -95321,6 +97092,12 @@
    "L2",
    "EDR",
    "Execution"
+  ],
+  "refs": [
+   "host-fin-ws-17",
+   "ioc-ip-198-51-100-61",
+   "ioc-url-0fa58b15",
+   "usr-r-samir"
   ]
  },
  {
@@ -95522,6 +97299,10 @@
    "Sysmon",
    "Privilege Escalation",
    "Credential Access"
+  ],
+  "refs": [
+   "host-fin-ws-17",
+   "usr-adm-ops1"
   ]
  },
  {
@@ -95767,6 +97548,16 @@
    "SIEM",
    "Lateral Movement",
    "Persistence"
+  ],
+  "refs": [
+   "host-app-03",
+   "host-app-04",
+   "host-fin-ws-17",
+   "host-fs-01",
+   "host-fs-fin-01",
+   "host-sql-01",
+   "host-srv-app-07",
+   "usr-adm-ops1"
   ]
  },
  {
@@ -95971,7 +97762,7 @@
   "mitre": [
    "T1003.006 DCSync",
    "T1136.002 Domain account",
-   "T1070.001 Clear event logs"
+   "T1685.005 Clear event logs"
   ],
   "lesson": "After DCSync, recover the domain, not just the accounts you saw.",
   "ar": "الحكم TP: DCSync يعني كل الهاشات بقت مع المهاجم ومنها krbtgt. الريكفري لازم يبقى على الدومين كله وkrbtgt مرتين.",
@@ -96013,6 +97804,14 @@
    "Security log",
    "Credential Access",
    "Persistence"
+  ],
+  "refs": [
+   "host-app-03",
+   "host-dc02",
+   "host-fs-fin-01",
+   "ip-10-40-7-88",
+   "usr-adm-ops1",
+   "usr-svc-report"
   ]
  },
  {
@@ -96247,6 +98046,11 @@
    "Flows + GRR hunt",
    "Exfiltration",
    "Persistence"
+  ],
+  "refs": [
+   "host-fs-fin-01",
+   "ioc-ip-203-0-113-88",
+   "usr-svc-report"
   ]
  },
  {
@@ -96508,6 +98312,11 @@
    "Discovery",
    "Command and Control",
    "Exfiltration"
+  ],
+  "refs": [
+   "host-fs-02",
+   "ip-10-10-2-20",
+   "usr-svc-backup"
   ]
  },
  {
@@ -96619,7 +98428,7 @@
     [
      "11:05:12",
      "svc_sql",
-     "151.101.1.69:443",
+     "203.0.113.213:443",
      "web-browsing",
      "allow",
      "3.1 MB"
@@ -96764,6 +98573,13 @@
    "Command and Control",
    "Exfiltration",
    "Defense Evasion"
+  ],
+  "refs": [
+   "host-sql-03",
+   "ioc-ip-203-0-113-213",
+   "ioc-ip-203-0-113-50",
+   "ip-10-30-9-17",
+   "usr-svc-sql"
   ]
  },
  {
@@ -96793,7 +98609,7 @@
    ],
    [
     "DESTINATION",
-    "45.67.230.12 : 53/udp"
+    "203.0.113.212 : 53/udp"
    ],
    [
     "SESSIONS",
@@ -96816,7 +98632,7 @@
   "obs": [
    [
     "IP",
-    "45.67.230.12",
+    "203.0.113.212",
     "Not a public resolver · hosting ASN"
    ],
    [
@@ -96878,7 +98694,7 @@
     ],
     [
      "LAB-PC-3",
-     "45.67.230.12",
+     "203.0.113.212",
      "53/udp",
      "18,220"
     ]
@@ -96944,7 +98760,7 @@
    ],
    [
     "CONTAIN",
-    "Block 45.67.230.12 and cdn-stat[.]net; isolate LAB-PC-3 at the switch port."
+    "Block 203.0.113.212 and cdn-stat[.]net; isolate LAB-PC-3 at the switch port."
    ],
    [
     "OWNER",
@@ -96952,7 +98768,7 @@
    ],
    [
     "SCOPE",
-    "Search all hosts for cdn-stat[.]net and for 45.67.230.12."
+    "Search all hosts for cdn-stat[.]net and for 203.0.113.212."
    ],
    [
     "FIX",
@@ -96985,7 +98801,7 @@
   ],
   "rawsrc": "Zeek dns.log (JSON)",
   "raw": [
-   "{\"ts\":\"2026-11-21T09:20:01.442Z\",\"id.orig_h\":\"10.99.1.3\",\"id.resp_h\":\"45.67.230.12\",",
+   "{\"ts\":\"2026-11-21T09:20:01.442Z\",\"id.orig_h\":\"10.99.1.3\",\"id.resp_h\":\"203.0.113.212\",",
    "\"query\":\"a9f3c07be1….d.cdn-stat.net\",\"qtype_name\":\"TXT\",\"rcode_name\":\"NOERROR\",",
    "\"answers\":[\"MzQ1NiBiYXNlNjQgY2h1bmsuLi4=\"],\"TTLs\":[0]}"
   ],
@@ -96999,6 +98815,16 @@
    "Firewall analytics",
    "Command and Control",
    "Exfiltration"
+  ],
+  "refs": [
+   "host-fw-dns-02",
+   "host-lab-pc-3",
+   "host-ws-dev-12",
+   "host-ws-hr-07",
+   "ioc-ip-1-1-1-1",
+   "ioc-ip-203-0-113-212",
+   "ioc-ip-8-8-8-8",
+   "ip-10-99-1-3"
   ]
  },
  {
@@ -97190,7 +99016,7 @@
   ],
   "mitre": [
    "T1566.002 Spearphishing link",
-   "T1656 Impersonation"
+   "T1684.001 Impersonation"
   ],
   "lesson": "Read the verdicts the mail server already wrote — and make the gateway act on them.",
   "ar": "الحكم TP: الإيميل بيقول PayPal بس الـ SPF softfail والـ DKIM مش موجود والـ DMARC fail، والـ Message-ID من جهاز Windows على VPS. اتسلّم بس لأن الـ gateway مش بيطبّق DMARC.",
@@ -97202,7 +99028,7 @@
     1
    ],
    [
-    "T1656",
+    "T1684.001",
     "Defense Evasion",
     "Impersonation",
     1
@@ -97226,6 +99052,14 @@
    "User report",
    "Initial Access",
    "Defense Evasion"
+  ],
+  "refs": [
+   "host-mail-dmarc-01",
+   "ioc-email-billing-invoices-paypa1-com",
+   "ioc-email-service-paypal-com",
+   "ioc-ip-203-0-113-80",
+   "usr-h-adel",
+   "usr-m-samir"
   ]
  },
  {
@@ -97463,6 +99297,12 @@
    "Credential Access",
    "Initial Access",
    "Execution"
+  ],
+  "refs": [
+   "host-lnx-auth-04",
+   "ioc-ip-198-51-100-77",
+   "ioc-ip-203-0-113-9",
+   "ip-10-0-5-12"
   ]
  },
  {
@@ -97685,6 +99525,10 @@
    "SIEM",
    "Execution",
    "Defense Evasion"
+  ],
+  "refs": [
+   "host-ws-hr-07",
+   "usr-h-adel"
   ]
  },
  {
@@ -97906,6 +99750,10 @@
    "EDR",
    "Defense Evasion",
    "Persistence"
+  ],
+  "refs": [
+   "host-ws-fin-03",
+   "usr-r-fathy"
   ]
  },
  {
@@ -98112,6 +99960,12 @@
    "L1",
    "SIEM",
    "Credential Access"
+  ],
+  "refs": [
+   "host-dc01",
+   "ip-10-20-9-200",
+   "usr-pt-redteam01",
+   "usr-pt-redteam02"
   ]
  }
 ]

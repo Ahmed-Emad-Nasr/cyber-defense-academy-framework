@@ -1,0 +1,370 @@
+{
+ "legalEntity": {
+  "id": "org-darksouls",
+  "name": "Dark Souls Trading & Distribution S.A.E. (fictional)",
+  "industry": "B2B trading and distribution with a customer portal, ERP and logistics",
+  "founded": 2009,
+  "employees": 640,
+  "modelledPeople": 258,
+  "hq": "site-hq-cairo",
+  "primaryDomain": "corp.example"
+ },
+ "sites": [
+  {
+   "id": "site-hq-cairo",
+   "name": "Headquarters",
+   "city": "Cairo (New Cairo)",
+   "type": "head office",
+   "supernet": "10.10.0.0/16",
+   "timezone": "Africa/Cairo"
+  },
+  {
+   "id": "site-alex",
+   "name": "Alexandria regional office & server room",
+   "city": "Alexandria",
+   "type": "regional office",
+   "supernet": "10.20.0.0/16",
+   "timezone": "Africa/Cairo"
+  },
+  {
+   "id": "site-dmz",
+   "name": "Internet DMZ (HQ data centre)",
+   "city": "Cairo",
+   "type": "DMZ",
+   "supernet": "10.30.0.0/16",
+   "timezone": "UTC"
+  },
+  {
+   "id": "site-cloud-aws",
+   "name": "Cloud (AWS-style VPC, eu region)",
+   "city": "—",
+   "type": "cloud",
+   "supernet": "10.40.0.0/16",
+   "timezone": "UTC"
+  },
+  {
+   "id": "site-cloud-k8s",
+   "name": "Container platform (cluster VPC)",
+   "city": "—",
+   "type": "cloud",
+   "supernet": "10.50.0.0/16",
+   "timezone": "UTC"
+  },
+  {
+   "id": "site-partners",
+   "name": "Partner extranet (site-to-site VPN)",
+   "city": "—",
+   "type": "extranet",
+   "supernet": "10.60.0.0/16",
+   "timezone": "UTC"
+  },
+  {
+   "id": "site-iot",
+   "name": "Building IoT (cameras, badge readers)",
+   "city": "Cairo",
+   "type": "IoT",
+   "supernet": "10.70.0.0/16",
+   "timezone": "Africa/Cairo"
+  },
+  {
+   "id": "site-ot",
+   "name": "Logistics hub automation (OT)",
+   "city": "10th of Ramadan (warehouse)",
+   "type": "OT",
+   "supernet": "10.80.0.0/16",
+   "timezone": "Africa/Cairo"
+  },
+  {
+   "id": "site-lab",
+   "name": "Security training lab",
+   "city": "Cairo",
+   "type": "lab",
+   "supernet": "10.90.0.0/16",
+   "timezone": "Africa/Cairo"
+  },
+  {
+   "id": "site-vpn",
+   "name": "Remote-access VPN",
+   "city": "—",
+   "type": "VPN pool",
+   "supernet": "10.99.0.0/16",
+   "timezone": "UTC"
+  },
+  {
+   "id": "site-mgmt",
+   "name": "Infrastructure management network (PAWs, network management)",
+   "city": "Cairo",
+   "type": "management",
+   "supernet": "10.1.0.0/16",
+   "timezone": "Africa/Cairo"
+  },
+  {
+   "id": "site-legacy-dc",
+   "name": "Legacy data-centre range (pre-2025 hosting, being migrated)",
+   "city": "Cairo",
+   "type": "data centre",
+   "supernet": "10.0.0.0/16",
+   "timezone": "Africa/Cairo"
+  },
+  {
+   "id": "site-vpn-admin",
+   "name": "Admin VPN (privileged access)",
+   "city": "—",
+   "type": "VPN pool",
+   "supernet": "10.250.0.0/16",
+   "timezone": "UTC"
+  }
+ ],
+ "departments": [
+  {
+   "id": "dept-it",
+   "code": "IT",
+   "name": "IT & Infrastructure",
+   "head": "per-a-helmy",
+   "modelledHeadcount": 16,
+   "vlan": 5,
+   "aliases": [
+    "HD",
+    "SRV"
+   ]
+  },
+  {
+   "id": "dept-sec",
+   "code": "SEC",
+   "name": "Information Security (SOC)",
+   "head": "per-soc-lead",
+   "modelledHeadcount": 9,
+   "vlan": 10,
+   "aliases": [
+    "SOC"
+   ]
+  },
+  {
+   "id": "dept-fin",
+   "code": "FIN",
+   "name": "Finance & Accounting",
+   "head": "per-a-nabil",
+   "modelledHeadcount": 47,
+   "vlan": 2,
+   "aliases": [
+    "ACC",
+    "TRS",
+    "PAY",
+    "AP"
+   ]
+  },
+  {
+   "id": "dept-hr",
+   "code": "HR",
+   "name": "Human Resources",
+   "head": "per-a-mansour",
+   "modelledHeadcount": 24,
+   "vlan": 4,
+   "aliases": []
+  },
+  {
+   "id": "dept-eng",
+   "code": "ENG",
+   "name": "Engineering & Product",
+   "head": "per-a-farouk",
+   "modelledHeadcount": 32,
+   "vlan": 6,
+   "aliases": [
+    "DEV",
+    "BLD",
+    "BUILD"
+   ]
+  },
+  {
+   "id": "dept-sal",
+   "code": "SAL",
+   "name": "Sales",
+   "head": "per-k-nabil",
+   "modelledHeadcount": 17,
+   "vlan": 7,
+   "aliases": [
+    "SALES"
+   ]
+  },
+  {
+   "id": "dept-mkt",
+   "code": "MKT",
+   "name": "Marketing & Communications",
+   "head": "per-f-gamal",
+   "modelledHeadcount": 30,
+   "vlan": 3,
+   "aliases": [
+    "PR"
+   ]
+  },
+  {
+   "id": "dept-ops",
+   "code": "OPS",
+   "name": "Operations & Logistics",
+   "head": "per-v-amin",
+   "modelledHeadcount": 23,
+   "vlan": 8,
+   "aliases": [
+    "LOG",
+    "SUP",
+    "WH"
+   ]
+  },
+  {
+   "id": "dept-leg",
+   "code": "LEG",
+   "name": "Legal & Compliance",
+   "head": "per-h-awad",
+   "modelledHeadcount": 9,
+   "vlan": 9,
+   "aliases": []
+  },
+  {
+   "id": "dept-prc",
+   "code": "PRC",
+   "name": "Procurement",
+   "head": "per-a-soliman",
+   "modelledHeadcount": 18,
+   "vlan": 11,
+   "aliases": [
+    "PUR"
+   ]
+  },
+  {
+   "id": "dept-fac",
+   "code": "FAC",
+   "name": "Facilities & Reception",
+   "head": "per-a-hamed",
+   "modelledHeadcount": 17,
+   "vlan": 12,
+   "aliases": [
+    "REC",
+    "KIOSK",
+    "GST"
+   ]
+  },
+  {
+   "id": "dept-prj",
+   "code": "PRJ",
+   "name": "Projects (PMO)",
+   "head": "per-a-gamal",
+   "modelledHeadcount": 11,
+   "vlan": 13,
+   "aliases": []
+  },
+  {
+   "id": "dept-exe",
+   "code": "EXE",
+   "name": "Executive office",
+   "head": "per-z-labib",
+   "modelledHeadcount": 5,
+   "vlan": 14,
+   "aliases": [
+    "EXEC",
+    "CEO"
+   ]
+  }
+ ],
+ "workingHours": {
+  "timezone": "Africa/Cairo",
+  "week": "Sunday–Thursday",
+  "hours": "09:00–17:00",
+  "note": "Operations and the SOC run 24×7."
+ },
+ "socShifts": [
+  {
+   "id": "shift-day",
+   "name": "Day",
+   "hours": "07:00–15:00",
+   "lead": "per-soc-l2a",
+   "analysts": [
+    "per-soc-l1a",
+    "per-soc-l1b"
+   ]
+  },
+  {
+   "id": "shift-evening",
+   "name": "Evening",
+   "hours": "15:00–23:00",
+   "lead": "per-soc-l2b",
+   "analysts": [
+    "per-soc-l1c"
+   ]
+  },
+  {
+   "id": "shift-night",
+   "name": "Night",
+   "hours": "23:00–07:00",
+   "lead": "per-soc-ir",
+   "analysts": [
+    "per-soc-l1b"
+   ],
+   "note": "on-call model: one analyst on site, L3 on call"
+  }
+ ],
+ "onCall": [
+  {
+   "role": "IR lead (L3)",
+   "primary": "per-soc-ir",
+   "backup": "per-soc-lead",
+   "rota": "weekly, handover Sunday 09:00"
+  },
+  {
+   "role": "IT infrastructure",
+   "primary": "per-a-helmy",
+   "backup": null,
+   "rota": "weekly"
+  },
+  {
+   "role": "Executive escalation",
+   "primary": "per-ciso",
+   "backup": "per-cio",
+   "rota": "always"
+  }
+ ],
+ "businessCalendar": [
+  {
+   "id": "cal-patch",
+   "name": "Monthly patch window",
+   "rule": "second Tuesday of the month + 7 days, 22:00–02:00 local",
+   "owner": "per-a-helmy"
+  },
+  {
+   "id": "cal-payroll",
+   "name": "Payroll run",
+   "rule": "25th of each month",
+   "owner": "per-a-nabil"
+  },
+  {
+   "id": "cal-quarter-close",
+   "name": "Quarter close (change freeze)",
+   "rule": "last 5 working days of each quarter",
+   "owner": "per-cfo"
+  },
+  {
+   "id": "cal-backup-test",
+   "name": "Restore test",
+   "rule": "first Monday of each quarter",
+   "owner": "per-a-helmy"
+  },
+  {
+   "id": "cal-phish-sim",
+   "name": "Phishing simulation",
+   "rule": "once per quarter, announced to IT and SOC only",
+   "owner": "per-ciso"
+  }
+ ],
+ "holidays": [
+  {
+   "id": "hol-company-day",
+   "name": "Company day (office closed)",
+   "date": "every 1 October"
+  },
+  {
+   "id": "hol-year-end",
+   "name": "Year-end closure",
+   "date": "31 December"
+  }
+ ],
+ "note": "Public holidays are not modelled; dates above are fictional company rules."
+}

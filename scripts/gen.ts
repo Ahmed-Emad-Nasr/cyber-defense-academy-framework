@@ -13,6 +13,7 @@ import { fileURLToPath } from "node:url";
 import * as esbuild from "esbuild";
 import { loadData, validateSchemas } from "./check-data.ts";
 import { runIntegrity } from "./checks/integrity.ts";
+import { buildRegistry, TYPE_INFO, scenarioEntityId } from "../src/lib/entities/registry.ts";
 
 export const ROOT = path.resolve(import.meta.dirname, "..");
 const LEG = path.join(ROOT, "legacy");
@@ -76,6 +77,16 @@ export function generateLegacyData(data: Record<string, any>) {
     write(`assets/${file}.js`, js);
   }
 
+  /* entity index for the CaseDesk entities panel: labels of every entity a case or scenario references */
+  const reg = buildRegistry(data);
+  const used = new Set<string>();
+  const scen: Record<string, string[]> = {};
+  for (const o of data["cases/_order.json"].files) for (const c of data[`cases/${o.file}.json`]) { (c.refs ?? []).forEach((r: string) => used.add(r)); used.add(`case-${c.id.toLowerCase()}`); }
+  for (const s of data["sim/scenarios.json"]) { const ids = [...new Set<string>(s.alerts.flatMap((a: any) => a.refs ?? []))].sort(); scen[s.id] = ids; ids.forEach(r => used.add(r)); used.add(scenarioEntityId(s.id)); }
+  const e: Record<string, [string, string]> = {};
+  for (const id of [...used].sort()) { const x = reg.entities.get(id); if (x) e[id] = [TYPE_INFO[x.type].path, x.label]; }
+  write("assets/data/entity-index.js", `${COPYRIGHT}\nwindow.CDA_ENTITIES=${json({ e, s: scen })};\n`);
+
   /* Practice modules */
   for (let n = 1; n <= 12; n++) write(`data/m${n}.js`, `${COPYRIGHT}window.DQ=window.DQ||{};window.DQ[${n}]=${json(data[`practice/m${n}.json`])};\n`);
   write("data/advanced.js", `${COPYRIGHT}\nwindow.DQ_ADVANCED=${json(data["practice/advanced.json"])};\n`);
@@ -87,7 +98,9 @@ export async function bundleClient(outRoot = PUB) {
     external: ["js-yaml"], jsx: "automatic", jsxImportSource: "preact", logLevel: "warning",
   };
   await esbuild.build({ ...common, entryPoints: [path.join(ROOT, "src/client/legacy-lib.entry.ts")], outfile: path.join(outRoot, "assets/lib/cda-lib.js"), banner: { js: COPYRIGHT } });
-  await esbuild.build({ ...common, entryPoints: [path.join(ROOT, "src/client/route-index.entry.tsx")], outfile: path.join(outRoot, "assets/islands/route-index.js"), banner: { js: COPYRIGHT } });
+  for (const [entry, out] of [["route-index.entry.tsx", "route-index.js"], ["entity-search.entry.tsx", "entity-search.js"], ["entity-page.entry.ts", "entity.js"], ["entity-panel.entry.ts", "entity-panel.js"]]) {
+    await esbuild.build({ ...common, entryPoints: [path.join(ROOT, "src/client", entry)], outfile: path.join(outRoot, "assets/islands", out), banner: { js: COPYRIGHT } });
+  }
 }
 
 /** Service worker: precache the app shell found in `dir`; cache name changes whenever a shell file changes. */

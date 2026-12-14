@@ -1,0 +1,19 @@
+---
+/** List of all entities of one type. */
+import Base from "../../layouts/Base.astro";
+import { load, TYPE_INFO, type EType } from "../../data/load.ts";
+export function getStaticPaths() {
+  const { reg } = load();
+  const types = new Set([...reg.entities.values()].map(e => e.type));
+  return [...types].map(t => ({ params: { type: TYPE_INFO[t].path }, props: { t } }));
+}
+const t = Astro.props.t as EType;
+const { reg } = load();
+const list = [...reg.entities.values()].filter(e => e.type === t).sort((a, b) => a.label.localeCompare(b.label, "en", { numeric: true }));
+---
+<Base title={TYPE_INFO[t].plural} root="../">
+  <p><a href="../entities.html">Entities</a> › {TYPE_INFO[t].plural}</p>
+  <h1>{TYPE_INFO[t].plural} <small>({list.length})</small></h1>
+  <ul class="el">{list.map(e => <li><a href={`${TYPE_INFO[t].path}/${e.id}.html`}>{e.label}</a>{e.sub && <span style="color:var(--sub)"> · {e.sub}</span>}</li>)}</ul>
+  <style is:global>.el{columns:2 340px;padding-left:18px}.el li{break-inside:avoid;overflow-wrap:anywhere;margin:2px 0}</style>
+</Base>

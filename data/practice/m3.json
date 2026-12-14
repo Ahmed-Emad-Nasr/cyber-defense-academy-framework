@@ -2486,7 +2486,7 @@
       {
        "t": "para",
        "q": "List your next actions in order, and map the activity to MITRE ATT&CK.",
-       "m": "Next actions:\n• Delete rule #301, block 203.0.113.140\n• Disable it.helpdesk2, reset\n• Retire the shared 'admin' login\n• Check HR-FS for RDP logons\n\nATT&CK: T1562.004 Modify Firewall · T1078 Valid Accounts"
+       "m": "Next actions:\n• Delete rule #301, block 203.0.113.140\n• Disable it.helpdesk2, reset\n• Retire the shared 'admin' login\n• Check HR-FS for RDP logons\n\nATT&CK: T1686 Disable or Modify System Firewall · T1078 Valid Accounts"
       }
      ],
      "wt": [
@@ -4985,7 +4985,7 @@
       {
        "t": "para",
        "q": "List your next actions in order, and map the activity to MITRE ATT&CK.",
-       "m": "Next actions:\n• Tell finance: do not pay\n• Block c0rp-example.com + reply-to\n• Search for same sender org-wide\n• Remind call-back rule\n\nATT&CK: T1566 Phishing · T1656 Impersonation"
+       "m": "Next actions:\n• Tell finance: do not pay\n• Block c0rp-example.com + reply-to\n• Search for same sender org-wide\n• Remind call-back rule\n\nATT&CK: T1566 Phishing · T1684.001 Impersonation"
       }
      ],
      "wt": [
@@ -14497,7 +14497,7 @@
       {
        "t": "para",
        "q": "List your next actions in order, and map the activity to MITRE ATT&CK.",
-       "m": "Next actions:\n• Isolate WS-ENG-12 via network\n• Treat as pre-ransomware: hunt\n• Enable driver blocklist + HVCI\n• Find svc.exe origin\n\nATT&CK: T1068 Exploitation for PrivEsc · T1562.001 Disable Tools"
+       "m": "Next actions:\n• Isolate WS-ENG-12 via network\n• Treat as pre-ransomware: hunt\n• Enable driver blocklist + HVCI\n• Find svc.exe origin\n\nATT&CK: T1068 Exploitation for PrivEsc · T1685 Disable Tools"
       }
      ],
      "wt": [
@@ -16764,7 +16764,7 @@
       {
        "t": "para",
        "q": "List your next actions in order, and map the activity to MITRE ATT&CK.",
-       "m": "Next actions:\n• Escalate to IR (ransomware)\n• Isolate FS-01 + WS-HR-12\n• Preserve SIEM copy (legal hold)\n• Fix NTP on FS-01\n• Alert on 1102 everywhere\n\nATT&CK: T1070.001 Clear Windows Event Logs · T1486 Data Encrypted for Impact"
+       "m": "Next actions:\n• Escalate to IR (ransomware)\n• Isolate FS-01 + WS-HR-12\n• Preserve SIEM copy (legal hold)\n• Fix NTP on FS-01\n• Alert on 1102 everywhere\n\nATT&CK: T1685.005 Clear Windows Event Logs · T1486 Data Encrypted for Impact"
       }
      ],
      "wt": [
@@ -16804,7 +16804,7 @@
       {
        "t": "para",
        "q": "List your next actions in order, and map the activity to MITRE ATT&CK.",
-       "m": "Next actions:\n• Restore syslog target, export local logs\n• Remove rule #301\n• Lock it.helpdesk2, check jump host\n• Alert on logging-config changes\n\nATT&CK: T1562.006 Indicator Blocking · T1562.004 Modify Firewall"
+       "m": "Next actions:\n• Restore syslog target, export local logs\n• Remove rule #301\n• Lock it.helpdesk2, check jump host\n• Alert on logging-config changes\n\nATT&CK: T1685 Disable or Modify Tools (indicator blocking) · T1686 Disable or Modify System Firewall"
       }
      ],
      "wt": [
@@ -29803,7 +29803,7 @@
       {
        "t": "para",
        "q": "List your next actions in order, and map the activity to MITRE ATT&CK.",
-       "m": "Next actions:\n• Re-enable trail, then revoke key\n• Revert hr-data bucket policy\n• Check data-plane reads\n• Rotate all CI secrets\n\nATT&CK: T1562.008 Disable Cloud Logs · T1552.001 Credentials in Files"
+       "m": "Next actions:\n• Re-enable trail, then revoke key\n• Revert hr-data bucket policy\n• Check data-plane reads\n• Rotate all CI secrets\n\nATT&CK: T1685.002 Disable or Modify Cloud Log · T1552.001 Credentials in Files"
       }
      ],
      "wt": [

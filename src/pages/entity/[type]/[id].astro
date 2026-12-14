@@ -1,0 +1,92 @@
+---
+/** One page per entity: overview, relationships (+ graph), timeline, related alerts & cases, detections, indicators, assets, notes. */
+import Base from "../../../layouts/Base.astro";
+import EntityGraph from "../../../components/EntityGraph.astro";
+import { load, neighbours, relations, recordTime, appLink, TYPE_INFO, type Entity } from "../../../data/load.ts";
+
+export function getStaticPaths() {
+  const { reg } = load();
+  return [...reg.entities.values()].map(e => ({ params: { type: TYPE_INFO[e.type].path, id: e.id }, props: { id: e.id } }));
+}
+const { reg } = load();
+const e = reg.entities.get(Astro.props.id)!;
+const root = "../../";
+const href = (x: Entity) => `${root}entity/${TYPE_INFO[x.type].path}/${x.id}.html`;
+const nb = neighbours(reg, e.id);
+const { byEntity, byRecord } = relations();
+const isRecord = e.type === "alert" || e.type === "case";
+// a person is referenced through their identities (accounts, mailboxes) and the device they use
+const via = e.type === "person" ? nb.filter(n => n.dir === "out" && (n.rel === "owns" || n.rel === "uses") && ["account", "mailbox", "host"].includes(n.e.type)).map(n => n.e.id) : [];
+const recordIds = isRecord ? [e.id] : [...new Set([...[e.id, ...via].flatMap(x => byEntity.get(x) ?? []), ...nb.filter(n => n.e.type === "alert" || n.e.type === "case").map(n => n.e.id)])];
+const records = recordIds.map(id => reg.entities.get(id)!).filter(Boolean).map(r => ({ r, t: recordTime(r) })).sort((a, b) => (a.t ?? "").localeCompare(b.t ?? ""));
+const co = new Map<string, number>();
+for (const { r } of records) for (const x of byRecord.get(r.id) ?? []) if (x !== e.id && !via.includes(x)) co.set(x, (co.get(x) ?? 0) + 1);
+const coList = (types: string[]) => [...co].map(([id, n]) => ({ x: reg.entities.get(id)!, n })).filter(o => o.x && types.includes(o.x.type)).sort((a, b) => b.n - a.n || a.x.label.localeCompare(b.x.label));
+const indicators = e.type === "indicator" ? [] : coList(["indicator"]);
+const assets = coList(["host", "ip", "account", "person", "mailbox", "domain"]);
+const rules = [...new Set(records.map(({ r }) => r.data.rule).filter(Boolean))].sort();
+const LIMIT = 200;
+const hidden = new Set(["id", "src", "refs", "note"]);
+const fields = Object.entries(e.data ?? {}).filter(([k, v]) => !hidden.has(k) && v !== null && v !== "" && (typeof v !== "object" || (Array.isArray(v) && v.length > 0 && v.every((x: any) => typeof x !== "object"))));
+const val = (v: any) => Array.isArray(v) ? v : [v];
+const app = appLink(e);
+const groups = new Map<string, typeof nb>();
+for (const n of nb) { const k = (n.dir === "out" ? "" : "← ") + n.rel + " · " + TYPE_INFO[n.e.type].plural.toLowerCase(); groups.set(k, [...(groups.get(k) ?? []), n]); }
+---
+<Base title={e.label} root={root} noindex>
+  <p class="crumb"><a href={`${root}entities.html`}>Entities</a> › <a href={`${root}entity/${TYPE_INFO[e.type].path}.html`}>{TYPE_INFO[e.type].plural}</a></p>
+  <h1 class="et">{e.label}</h1>
+  <p class="mut"><code>{e.id}</code> · {e.type}{e.sub ? ` · ${e.sub}` : ""}{e.data?.src ? ` · source: ${e.data.src}` : ""}</p>
+  {app && <p><a class="btn" href={root + app}>Open in CaseDesk →</a></p>}
+  <nav class="tabs" aria-label="Sections">
+    <a href="#overview">Overview</a><a href="#relationships">Relationships ({nb.length})</a><a href="#timeline">Timeline ({records.length})</a><a href="#records">Alerts &amp; cases ({records.length})</a><a href="#detections">Detections ({rules.length})</a><a href="#indicators">Indicators ({indicators.length})</a><a href="#assets">Assets ({assets.length})</a><a href="#notes">Notes</a>
+  </nav>
+  <section id="overview" class="tab">
+    <h2>Overview</h2>
+    <table class="kv">{fields.map(([k, v]) => <tr><th>{k}</th><td>{val(v).map((x: any, i: number) => <>{i ? ", " : ""}{typeof x === "string" && reg.entities.has(x) ? <a href={href(reg.entities.get(x)!)}>{reg.entities.get(x)!.label}</a> : String(x)}</>)}</td></tr>)}</table>
+    {e.data?.leases?.length > 0 && <><h3>Earlier addresses</h3><ul>{e.data.leases.map((l: any) => <li><code>{l.ip}</code> — seen in {l.seenIn.map((r: string, i: number) => <>{i ? ", " : ""}{reg.entities.has(r) ? <a href={href(reg.entities.get(r)!)}>{reg.entities.get(r)!.label.split(" · ")[0]}</a> : r}</>)}</li>)}</ul></>}
+  </section>
+  <section id="relationships" class="tab">
+    <h2>Relationships</h2>
+    {nb.length ? <EntityGraph center={e} items={nb} root={root} /> : <p class="mut">No relationships.</p>}
+    {[...groups].map(([g, list]) => <details open={list.length <= 30}><summary>{g} ({list.length})</summary><ul>{list.slice(0, LIMIT).map(n => <li><a href={href(n.e)}>{n.e.label}</a>{n.e.sub && <span class="mut"> · {n.e.sub}</span>}</li>)}</ul>{list.length > LIMIT && <p class="mut">… and {list.length - LIMIT} more</p>}</details>)}
+  </section>
+  <section id="timeline" class="tab">
+    <h2>Timeline</h2>
+    {records.length ? <ol class="tl">{records.slice(0, LIMIT).map(({ r, t }) => <li><time>{t ? t.replace("T", " ").replace(/:\d\dZ|Z$/, " UTC").replace(/\.000/, "") : "time not stated"}</time> <a href={href(r)}>{r.label}</a></li>)}</ol> : <p class="mut">No dated events reference this entity.</p>}
+  </section>
+  <section id="records" class="tab">
+    <h2>Related alerts &amp; cases</h2>
+    {records.length ? <ul>{records.slice(0, LIMIT).map(({ r }) => <li><a href={href(r)}>{r.label}</a> <span class="mut">· {r.sub}</span> {appLink(r) && <a class="mut" href={root + appLink(r)}>open ↗</a>}</li>)}</ul> : <p class="mut">None.</p>}
+    {records.length > LIMIT && <p class="mut">… and {records.length - LIMIT} more</p>}
+  </section>
+  <section id="detections" class="tab">
+    <h2>Related detections</h2>
+    <p class="mut">Rules that fired in the related alerts and cases. The detection library with ADS documents arrives in Phase 5.</p>
+    {rules.length ? <ul>{rules.map(r => <li>{r}</li>)}</ul> : <p class="mut">None.</p>}
+  </section>
+  <section id="indicators" class="tab">
+    <h2>Related indicators</h2>
+    {indicators.length ? <ul>{indicators.slice(0, LIMIT).map(o => <li><a href={href(o.x)}>{o.x.label}</a> <span class="mut">· {o.x.sub} · together in {o.n} record{o.n > 1 ? "s" : ""}</span></li>)}</ul> : <p class="mut">None.</p>}
+  </section>
+  <section id="assets" class="tab">
+    <h2>Related assets &amp; identities</h2>
+    {assets.length ? <ul>{assets.slice(0, LIMIT).map(o => <li><a href={href(o.x)}>{o.x.label}</a> <span class="mut">· {o.x.type} · together in {o.n} record{o.n > 1 ? "s" : ""}</span></li>)}</ul> : <p class="mut">None.</p>}
+  </section>
+  <section id="notes" class="tab">
+    <h2>Notes</h2>
+    <p class="mut">Your notes stay in this browser.</p>
+    <textarea class="notes" data-entity={e.id} rows="6" aria-label="Notes"></textarea>
+  </section>
+  <script is:inline src={`${root}assets/islands/entity.js`}></script>
+  <style is:global>
+    .crumb{margin:0 0 6px;color:var(--sub)}.et{margin:.2em 0;overflow-wrap:anywhere}.mut{color:var(--sub)}.btn{display:inline-block;padding:8px 14px;border:1px solid var(--act);border-radius:8px;text-decoration:none}
+    .tabs{display:flex;gap:4px;flex-wrap:wrap;margin:16px 0;border-bottom:1px solid var(--line)}.tabs a{padding:8px 10px;text-decoration:none;color:var(--text);border-radius:6px 6px 0 0}.tabs a:hover{background:var(--panel)}
+    .tab{display:none}.tab:target{display:block}body:not(:has(.tab:target)) #overview{display:block}
+    .kv{border-collapse:collapse;width:100%}.kv th,.kv td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;overflow-wrap:anywhere}.kv th{color:var(--sub);font-weight:500;width:28%}
+    details{border:1px solid var(--line);border-radius:8px;margin:8px 0;background:var(--panel)}summary{padding:8px 12px;cursor:pointer}details ul{margin:0;padding:0 12px 10px 30px}li{overflow-wrap:anywhere}
+    .eg{width:100%;max-width:760px;height:auto;background:var(--panel);border-radius:10px;border:1px solid var(--line)}.eg-l{font-size:11px;fill:var(--text)}.eg-c{font-size:13px;font-weight:700;fill:var(--text)}.eg-rel{font-size:9px;fill:var(--sub)}
+    .tl{padding-left:20px}.tl time{font:13px "JetBrains Mono",monospace;color:var(--sub);margin-right:8px}
+    .notes{width:100%;font:inherit;padding:10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--text)}
+  </style>
+</Base>

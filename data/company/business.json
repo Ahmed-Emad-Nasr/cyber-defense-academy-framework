@@ -1,0 +1,213 @@
+{
+ "products": [
+  {
+   "id": "prd-distribution",
+   "name": "Wholesale distribution (electronics, office supplies)"
+  },
+  {
+   "id": "prd-portal",
+   "name": "Customer ordering portal"
+  },
+  {
+   "id": "prd-logistics",
+   "name": "Same-week delivery & warehousing"
+  }
+ ],
+ "services": [
+  {
+   "id": "svc-portal",
+   "name": "Customer portal",
+   "tier": 1,
+   "rto": "4h",
+   "rpo": "15m",
+   "owner": "per-a-farouk",
+   "dependsOn": [
+    "host-lnx-web-01",
+    "host-lnx-web-02",
+    "host-srv-sql-01",
+    "svc-identity"
+   ]
+  },
+  {
+   "id": "svc-erp",
+   "name": "ERP (orders, invoicing, stock)",
+   "tier": 1,
+   "rto": "4h",
+   "rpo": "15m",
+   "owner": "per-a-nabil",
+   "dependsOn": [
+    "host-srv-app-01",
+    "host-srv-sql-01",
+    "svc-identity"
+   ]
+  },
+  {
+   "id": "svc-payroll",
+   "name": "Payroll",
+   "tier": 2,
+   "rto": "24h",
+   "rpo": "24h",
+   "owner": "per-a-nabil",
+   "dependsOn": [
+    "host-srv-app-01",
+    "svc-identity"
+   ]
+  },
+  {
+   "id": "svc-mail",
+   "name": "Email & collaboration",
+   "tier": 1,
+   "rto": "8h",
+   "rpo": "1h",
+   "owner": "per-a-helmy",
+   "dependsOn": [
+    "svc-identity"
+   ]
+  },
+  {
+   "id": "svc-identity",
+   "name": "Identity (Active Directory + cloud identity provider)",
+   "tier": 0,
+   "rto": "2h",
+   "rpo": "1h",
+   "owner": "per-a-helmy",
+   "dependsOn": [
+    "host-dc-01",
+    "host-dc-02"
+   ]
+  },
+  {
+   "id": "svc-files",
+   "name": "File shares",
+   "tier": 2,
+   "rto": "24h",
+   "rpo": "4h",
+   "owner": "per-a-helmy",
+   "dependsOn": [
+    "host-srv-file-01",
+    "svc-identity"
+   ]
+  },
+  {
+   "id": "svc-backup",
+   "name": "Backup & recovery",
+   "tier": 0,
+   "rto": "4h",
+   "rpo": "24h",
+   "owner": "per-a-helmy",
+   "dependsOn": [
+    "host-srv-bkp-01"
+   ]
+  },
+  {
+   "id": "svc-wms",
+   "name": "Warehouse management & dispatch",
+   "tier": 1,
+   "rto": "8h",
+   "rpo": "1h",
+   "owner": "per-v-amin",
+   "dependsOn": [
+    "svc-erp"
+   ]
+  },
+  {
+   "id": "svc-build",
+   "name": "Build & release pipeline",
+   "tier": 2,
+   "rto": "48h",
+   "rpo": "24h",
+   "owner": "per-a-farouk",
+   "dependsOn": [
+    "host-lnx-build-01",
+    "host-lnx-jump-01"
+   ]
+  }
+ ],
+ "processes": [
+  {
+   "id": "proc-o2c",
+   "name": "Order to cash",
+   "owner": "per-a-nabil",
+   "services": [
+    "svc-portal",
+    "svc-erp",
+    "svc-wms"
+   ],
+   "depts": [
+    "dept-sal",
+    "dept-fin",
+    "dept-ops"
+   ]
+  },
+  {
+   "id": "proc-p2p",
+   "name": "Procure to pay",
+   "owner": "per-a-soliman",
+   "services": [
+    "svc-erp",
+    "svc-mail"
+   ],
+   "depts": [
+    "dept-prc",
+    "dept-fin"
+   ]
+  },
+  {
+   "id": "proc-payroll",
+   "name": "Payroll",
+   "owner": "per-a-nabil",
+   "services": [
+    "svc-payroll"
+   ],
+   "depts": [
+    "dept-hr",
+    "dept-fin"
+   ]
+  },
+  {
+   "id": "proc-onboarding",
+   "name": "Customer onboarding",
+   "owner": "per-k-nabil",
+   "services": [
+    "svc-portal",
+    "svc-erp"
+   ],
+   "depts": [
+    "dept-sal",
+    "dept-leg"
+   ]
+  },
+  {
+   "id": "proc-release",
+   "name": "Release management",
+   "owner": "per-a-farouk",
+   "services": [
+    "svc-build",
+    "svc-portal"
+   ],
+   "depts": [
+    "dept-eng",
+    "dept-it"
+   ]
+  },
+  {
+   "id": "proc-jml",
+   "name": "Joiners, movers, leavers",
+   "owner": "per-a-mansour",
+   "services": [
+    "svc-identity"
+   ],
+   "depts": [
+    "dept-hr",
+    "dept-it"
+   ]
+  }
+ ],
+ "crownJewels": [
+  "svc-identity",
+  "svc-erp",
+  "svc-backup",
+  "svc-portal"
+ ],
+ "note": "Customers, suppliers and partners are in vendors.json (third parties) and the indicators the content names."
+}

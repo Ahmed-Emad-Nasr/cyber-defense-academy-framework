@@ -1,0 +1,33 @@
+---
+/** Company profile: organisation, sites, departments, services and their dependencies, SOC shifts, calendar. */
+import Base from "../layouts/Base.astro";
+import { load } from "../data/load.ts";
+const { data, reg } = load();
+const org = data["company/organisation.json"], biz = data["company/business.json"], gov = data["company/governance.json"], clock = data["company/clock.json"];
+const name = (id: string | null) => (id && reg.entities.get(id)?.label) || id || "—";
+const link = (id: string | null) => { const e = id && reg.entities.get(id); return e ? `entity/${e.type === "hr-event" ? "hr-event" : e.type}/${e.id}.html` : null; };
+const cfg = data["company/company.config.json"];
+---
+<Base title="Company profile" root="">
+  <h1>{cfg.displayName}</h1>
+  <p>{org.legalEntity.name} · {org.legalEntity.industry}. Domain <code>{cfg.primaryDomain}</code>. {org.legalEntity.employees} employees ({org.legalEntity.modelledPeople} modelled). Company time zone {org.workingHours.timezone}; company clock starts at <code id="clock" data-epoch={clock.epoch} data-tz={clock.timezone}>{clock.epoch}</code>.</p>
+  <h2>Sites</h2>
+  <table class="kv"><tr><th>Site</th><th>Type</th><th>Network</th></tr>{org.sites.map((s: any) => <tr><td><a href={link(s.id)!}>{s.name}</a></td><td>{s.type}</td><td><code>{s.supernet}</code></td></tr>)}</table>
+  <h2>Departments</h2>
+  <table class="kv"><tr><th>Department</th><th>Head</th><th>People</th></tr>{org.departments.map((x: any) => <tr><td><a href={link(x.id)!}>{x.name}</a></td><td>{x.head ? <a href={link(x.head)!}>{name(x.head)}</a> : "—"}</td><td>{x.modelledHeadcount}</td></tr>)}</table>
+  <h2>Business services</h2>
+  <table class="kv"><tr><th>Service</th><th>Tier</th><th>RTO / RPO</th><th>Owner</th><th>Depends on</th></tr>{biz.services.map((s: any) => <tr><td><a href={link(s.id)!}>{s.name}</a></td><td>{s.tier}</td><td>{s.rto} / {s.rpo}</td><td><a href={link(s.owner)!}>{name(s.owner)}</a></td><td>{s.dependsOn.map((x: string, i: number) => <>{i ? ", " : ""}<a href={link(x)!}>{name(x)}</a></>)}</td></tr>)}</table>
+  <p>Crown jewels: {biz.crownJewels.map((x: string, i: number) => <>{i ? ", " : ""}<a href={link(x)!}>{name(x)}</a></>)}.</p>
+  <h2>SOC shifts &amp; on-call</h2>
+  <ul>{org.socShifts.map((s: any) => <li><b>{s.name}</b> {s.hours} — lead <a href={link(s.lead)!}>{name(s.lead)}</a></li>)}</ul>
+  <ul>{org.onCall.map((o: any) => <li>{o.role}: <a href={link(o.primary)!}>{name(o.primary)}</a>{o.backup && <> (backup <a href={link(o.backup)!}>{name(o.backup)}</a>)</>} · {o.rota}</li>)}</ul>
+  <h2>Business calendar</h2>
+  <ul>{org.businessCalendar.map((c: any) => <li>{c.name}: {c.rule}</li>)}</ul>
+  <h2>Governance</h2>
+  <p>{gov.policies.length} policies · {gov.controls.length} mapped controls · {gov.risks.length} risks · {gov.changes.length} change tickets · {gov.hrEvents.length} HR events — browse them in <a href="entities.html">entities</a>.</p>
+  <script is:inline>
+    (function(){var el=document.getElementById("clock");if(!el)return;try{var k="soc-clock",s=JSON.parse(localStorage.getItem(k)||"null");if(!s){s={startedReal:Date.now(),epoch:el.dataset.epoch,speed:1};localStorage.setItem(k,JSON.stringify(s))}
+    var tick=function(){var d=new Date(Date.parse(s.epoch)+(Date.now()-s.startedReal)*s.speed);el.textContent=d.toLocaleString("en-GB",{timeZone:el.dataset.tz,dateStyle:"medium",timeStyle:"short"})+" (company time)"};tick();setInterval(tick,30000)}catch(e){}})();
+  </script>
+  <style is:global>.kv{border-collapse:collapse;width:100%;display:block;overflow-x:auto}.kv th,.kv td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.kv th{color:var(--sub);font-weight:500}</style>
+</Base>

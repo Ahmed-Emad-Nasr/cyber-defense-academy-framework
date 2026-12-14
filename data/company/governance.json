@@ -1,0 +1,787 @@
+{
+ "policies": [
+  {
+   "id": "pol-aup",
+   "name": "Acceptable Use Policy",
+   "owner": "per-ciso",
+   "version": "3.2",
+   "review": "annual",
+   "controls": [
+    "ctl-iso-a-5-10"
+   ]
+  },
+  {
+   "id": "pol-access",
+   "name": "Access Control Policy",
+   "owner": "per-ciso",
+   "version": "4.0",
+   "review": "annual",
+   "controls": [
+    "ctl-iso-a-5-15",
+    "ctl-soc2-cc6-1"
+   ]
+  },
+  {
+   "id": "pol-ir",
+   "name": "Incident Response Policy & Plan",
+   "owner": "per-ciso",
+   "version": "2.4",
+   "review": "annual + after major incidents",
+   "controls": [
+    "ctl-iso-a-5-24",
+    "ctl-iso-a-5-25",
+    "ctl-iso-a-5-26",
+    "ctl-iso-a-5-27",
+    "ctl-iso-a-5-28",
+    "ctl-soc2-cc7-3",
+    "ctl-soc2-cc7-4"
+   ]
+  },
+  {
+   "id": "pol-change",
+   "name": "Change Management Policy",
+   "owner": "per-cio",
+   "version": "2.1",
+   "review": "annual",
+   "controls": [
+    "ctl-iso-a-8-32",
+    "ctl-soc2-cc8-1"
+   ]
+  },
+  {
+   "id": "pol-backup",
+   "name": "Backup Policy",
+   "owner": "per-cio",
+   "version": "1.8",
+   "review": "annual",
+   "controls": [
+    "ctl-iso-a-8-13",
+    "ctl-soc2-a1-2"
+   ]
+  },
+  {
+   "id": "pol-classification",
+   "name": "Data Classification Policy",
+   "owner": "per-ciso",
+   "version": "1.5",
+   "review": "annual",
+   "controls": [
+    "ctl-iso-a-5-12"
+   ]
+  },
+  {
+   "id": "pol-logging",
+   "name": "Logging & Monitoring Standard",
+   "owner": "per-soc-lead",
+   "version": "1.3",
+   "review": "annual",
+   "controls": [
+    "ctl-iso-a-8-15",
+    "ctl-iso-a-8-16",
+    "ctl-soc2-cc7-2"
+   ]
+  }
+ ],
+ "controls": [
+  {
+   "id": "ctl-iso-a-5-10",
+   "framework": "ISO/IEC 27001:2022",
+   "ref": "A.5.10",
+   "title": "Acceptable use of information and other associated assets"
+  },
+  {
+   "id": "ctl-iso-a-5-12",
+   "framework": "ISO/IEC 27001:2022",
+   "ref": "A.5.12",
+   "title": "Classification of information"
+  },
+  {
+   "id": "ctl-iso-a-5-15",
+   "framework": "ISO/IEC 27001:2022",
+   "ref": "A.5.15",
+   "title": "Access control"
+  },
+  {
+   "id": "ctl-iso-a-5-24",
+   "framework": "ISO/IEC 27001:2022",
+   "ref": "A.5.24",
+   "title": "Information security incident management planning and preparation"
+  },
+  {
+   "id": "ctl-iso-a-5-25",
+   "framework": "ISO/IEC 27001:2022",
+   "ref": "A.5.25",
+   "title": "Assessment and decision on information security events"
+  },
+  {
+   "id": "ctl-iso-a-5-26",
+   "framework": "ISO/IEC 27001:2022",
+   "ref": "A.5.26",
+   "title": "Response to information security incidents"
+  },
+  {
+   "id": "ctl-iso-a-5-27",
+   "framework": "ISO/IEC 27001:2022",
+   "ref": "A.5.27",
+   "title": "Learning from information security incidents"
+  },
+  {
+   "id": "ctl-iso-a-5-28",
+   "framework": "ISO/IEC 27001:2022",
+   "ref": "A.5.28",
+   "title": "Collection of evidence"
+  },
+  {
+   "id": "ctl-iso-a-8-13",
+   "framework": "ISO/IEC 27001:2022",
+   "ref": "A.8.13",
+   "title": "Information backup"
+  },
+  {
+   "id": "ctl-iso-a-8-15",
+   "framework": "ISO/IEC 27001:2022",
+   "ref": "A.8.15",
+   "title": "Logging"
+  },
+  {
+   "id": "ctl-iso-a-8-16",
+   "framework": "ISO/IEC 27001:2022",
+   "ref": "A.8.16",
+   "title": "Monitoring activities"
+  },
+  {
+   "id": "ctl-iso-a-8-32",
+   "framework": "ISO/IEC 27001:2022",
+   "ref": "A.8.32",
+   "title": "Change management"
+  },
+  {
+   "id": "ctl-soc2-cc6-1",
+   "framework": "SOC 2 (2017 TSC)",
+   "ref": "CC6.1",
+   "title": "Logical access security software, infrastructure and architectures"
+  },
+  {
+   "id": "ctl-soc2-cc7-2",
+   "framework": "SOC 2 (2017 TSC)",
+   "ref": "CC7.2",
+   "title": "Monitoring system components for anomalies"
+  },
+  {
+   "id": "ctl-soc2-cc7-3",
+   "framework": "SOC 2 (2017 TSC)",
+   "ref": "CC7.3",
+   "title": "Evaluating security events"
+  },
+  {
+   "id": "ctl-soc2-cc7-4",
+   "framework": "SOC 2 (2017 TSC)",
+   "ref": "CC7.4",
+   "title": "Responding to security incidents"
+  },
+  {
+   "id": "ctl-soc2-cc8-1",
+   "framework": "SOC 2 (2017 TSC)",
+   "ref": "CC8.1",
+   "title": "Change management"
+  },
+  {
+   "id": "ctl-soc2-a1-2",
+   "framework": "SOC 2 (2017 TSC)",
+   "ref": "A1.2",
+   "title": "Environmental protections, software, data backup and recovery infrastructure"
+  }
+ ],
+ "risks": [
+  {
+   "id": "risk-ransomware",
+   "title": "Ransomware encrypts ERP and file servers",
+   "owner": "per-cio",
+   "likelihood": 3,
+   "impact": 5,
+   "assets": [
+    "svc-erp",
+    "svc-files",
+    "svc-backup"
+   ],
+   "treatment": "EDR on all servers, immutable backups, tested restores"
+  },
+  {
+   "id": "risk-bec",
+   "title": "Business email compromise leads to fraudulent supplier payment",
+   "owner": "per-cfo",
+   "likelihood": 4,
+   "impact": 4,
+   "assets": [
+    "svc-mail",
+    "proc-p2p"
+   ],
+   "treatment": "Call-back verification for bank-detail changes, MFA, mail filtering"
+  },
+  {
+   "id": "risk-identity",
+   "title": "Compromise of a privileged identity (AD or cloud)",
+   "owner": "per-ciso",
+   "likelihood": 3,
+   "impact": 5,
+   "assets": [
+    "svc-identity"
+   ],
+   "treatment": "Tiering, PAWs, FIDO2 for admins, break-glass monitoring"
+  },
+  {
+   "id": "risk-portal",
+   "title": "Internet-facing portal vulnerability exploited",
+   "owner": "per-a-farouk",
+   "likelihood": 3,
+   "impact": 4,
+   "assets": [
+    "svc-portal"
+   ],
+   "treatment": "WAF, patch SLA 7 days for critical, quarterly pentest"
+  },
+  {
+   "id": "risk-insider",
+   "title": "Data theft by a leaver or privileged insider",
+   "owner": "per-a-mansour",
+   "likelihood": 2,
+   "impact": 4,
+   "assets": [
+    "svc-files",
+    "proc-jml"
+   ],
+   "treatment": "Leaver checklist, DLP, access reviews"
+  },
+  {
+   "id": "risk-supplier",
+   "title": "Compromised supplier or partner connection",
+   "owner": "per-a-soliman",
+   "likelihood": 3,
+   "impact": 3,
+   "assets": [
+    "site-partners"
+   ],
+   "treatment": "Third-party tiering, partner VPN segmentation"
+  }
+ ],
+ "changes": [
+  {
+   "id": "chg-1900",
+   "ticket": "CHG-1900",
+   "summary": "Job 'NightlyCustomerBackup' 01:00 daily · owner svc_backup · dest \\\\SRV-BKP-01 · approved CHG-1900 (2025)",
+   "requester": "per-a-helmy",
+   "approver": "per-cio",
+   "approverSrc": "assigned",
+   "status": "completed",
+   "risk": "medium",
+   "records": [
+    "case-ic07"
+   ]
+  },
+  {
+   "id": "chg-20931",
+   "ticket": "CHG-20931",
+   "summary": "Owner: T1 a.mostafa · Opened 14:03 · Resolved 14:26 · Linked: CHG-20931, EDR-1312",
+   "requester": "per-a-helmy",
+   "approver": "per-cio",
+   "approverSrc": "assigned",
+   "status": "completed",
+   "risk": "medium",
+   "records": [
+    "case-e04"
+   ]
+  },
+  {
+   "id": "chg-21410",
+   "ticket": "CHG-21410",
+   "summary": "Owner: T1 r.sayed · Linked: CHG-21410, LAT-0310 · 18 min to close",
+   "requester": "per-a-helmy",
+   "approver": "per-cio",
+   "approverSrc": "assigned",
+   "status": "completed",
+   "risk": "medium",
+   "records": [
+    "case-l05"
+   ]
+  },
+  {
+   "id": "chg-21502",
+   "ticket": "CHG-21502",
+   "summary": "Owner: T1 h.adly · Linked: CHG-21502, Intune app 4.2 · 25 min",
+   "requester": "per-a-helmy",
+   "approver": "per-cio",
+   "approverSrc": "assigned",
+   "status": "completed",
+   "risk": "medium",
+   "records": [
+    "case-r08"
+   ]
+  },
+  {
+   "id": "chg-2201",
+   "ticket": "CHG-2201",
+   "summary": "The source IP and time match change CHG-2201.",
+   "requester": "per-a-helmy",
+   "approver": "per-cio",
+   "approverSrc": "assigned",
+   "status": "completed",
+   "risk": "medium",
+   "records": [
+    "case-eb12"
+   ]
+  },
+  {
+   "id": "chg-2211",
+   "ticket": "CHG-2211",
+   "summary": "sqlservr.exe starting cmd.exe usually means xp_cmdshell abuse, but here it is a SQL Agent job added by CHG-2211, running the same signed vendor binary every night and talking only to the internal backup server.",
+   "requester": "per-a-helmy",
+   "approver": "per-cio",
+   "approverSrc": "assigned",
+   "status": "completed",
+   "risk": "medium",
+   "records": [
+    "case-qn03"
+   ]
+  },
+  {
+   "id": "chg-2290",
+   "ticket": "CHG-2290",
+   "summary": "The download cradle was Chocolatey, launched by Ansible during approved change CHG-2290, fetching a signed script from the internal mirror only.",
+   "requester": "per-a-helmy",
+   "approver": "per-cio",
+   "approverSrc": "assigned",
+   "status": "completed",
+   "risk": "medium",
+   "records": [
+    "case-ep07"
+   ]
+  },
+  {
+   "id": "chg-2291",
+   "ticket": "CHG-2291",
+   "summary": "Match the change ticket CHG-2291.",
+   "requester": "per-a-helmy",
+   "approver": "per-cio",
+   "approverSrc": "assigned",
+   "status": "completed",
+   "risk": "medium",
+   "records": [
+    "case-pa006"
+   ]
+  },
+  {
+   "id": "chg-2301",
+   "ticket": "CHG-2301",
+   "summary": "The script is signed, run by an IT admin and covered by change CHG-2301.",
+   "requester": "per-a-helmy",
+   "approver": "per-cio",
+   "approverSrc": "assigned",
+   "status": "completed",
+   "risk": "medium",
+   "records": [
+    "case-eb06"
+   ]
+  },
+  {
+   "id": "chg-2441",
+   "ticket": "CHG-2441",
+   "summary": "opened 15:02 · owner: soc.t1.omnia · linked: CHG-2441 · vendor contract VND-118",
+   "requester": "per-a-helmy",
+   "approver": "per-cio",
+   "approverSrc": "assigned",
+   "status": "completed",
+   "risk": "medium",
+   "records": [
+    "case-cl08"
+   ]
+  },
+  {
+   "id": "chg-2510",
+   "ticket": "CHG-2510",
+   "summary": "CHG-2510 window and service account match.",
+   "requester": "per-a-helmy",
+   "approver": "per-cio",
+   "approverSrc": "assigned",
+   "status": "completed",
+   "risk": "medium",
+   "records": [
+    "case-ad05"
+   ]
+  },
+  {
+   "id": "chg-2577",
+   "ticket": "CHG-2577",
+   "summary": "opened 16:01 · owner: soc.t3.ali · linked: CHG-2577 · WEF sequence check attached",
+   "requester": "per-a-helmy",
+   "approver": "per-cio",
+   "approverSrc": "assigned",
+   "status": "completed",
+   "risk": "medium",
+   "records": [
+    "case-fr07"
+   ]
+  },
+  {
+   "id": "chg-2602",
+   "ticket": "CHG-2602",
+   "summary": "VPN 9.2, deployed by Intune under CHG-2602, registers a signed netsh helper in its Program Files folder. Hash matches vendor package on all hosts.",
+   "requester": "per-a-helmy",
+   "approver": "per-cio",
+   "approverSrc": "assigned",
+   "status": "completed",
+   "risk": "medium",
+   "records": [
+    "case-ev07"
+   ]
+  },
+  {
+   "id": "chg-2630",
+   "ticket": "CHG-2630",
+   "summary": "02:20-03:00 SRV-VULN-02 → 10.10.9.0/24 · 508 alerts (port scan, SMB probe, web probe) · CHG-2630",
+   "requester": "per-a-helmy",
+   "approver": "per-cio",
+   "approverSrc": "assigned",
+   "status": "completed",
+   "risk": "medium",
+   "records": [
+    "case-ic06"
+   ]
+  },
+  {
+   "id": "chg-3101",
+   "ticket": "CHG-3101",
+   "summary": "CHG-3101: v8.2 rollout started 18:00.",
+   "requester": "per-a-helmy",
+   "approver": "per-cio",
+   "approverSrc": "assigned",
+   "status": "completed",
+   "risk": "medium",
+   "records": [
+    "case-bn01"
+   ]
+  },
+  {
+   "id": "chg-3120",
+   "ticket": "CHG-3120",
+   "summary": "CHG-3120 window 02:00-03:00.",
+   "requester": "per-a-helmy",
+   "approver": "per-cio",
+   "approverSrc": "assigned",
+   "status": "completed",
+   "risk": "medium",
+   "records": [
+    "case-bn02"
+   ]
+  },
+  {
+   "id": "chg-3133",
+   "ticket": "CHG-3133",
+   "summary": "CHG-3133 EDR pilot, 20 hosts",
+   "requester": "per-a-helmy",
+   "approver": "per-cio",
+   "approverSrc": "assigned",
+   "status": "completed",
+   "risk": "medium",
+   "records": [
+    "case-bn04"
+   ]
+  },
+  {
+   "id": "chg-3141",
+   "ticket": "CHG-3141",
+   "summary": "The sweep comes from the newly deployed IT inventory collector under CHG-3141 and only uses ARP, ICMP and read-only SNMP; the host was simply not yet in the CMDB.",
+   "requester": "per-a-helmy",
+   "approver": "per-cio",
+   "approverSrc": "assigned",
+   "status": "completed",
+   "risk": "medium",
+   "records": [
+    "case-bn05"
+   ]
+  },
+  {
+   "id": "chg-3150",
+   "ticket": "CHG-3150",
+   "summary": "The logon is the on-call admin using a smartcard from a privileged access workstation during CHG-3150, and EDR shows only Windows Update and a reboot.",
+   "requester": "per-a-helmy",
+   "approver": "per-cio",
+   "approverSrc": "assigned",
+   "status": "completed",
+   "risk": "medium",
+   "records": [
+    "case-bn07"
+   ]
+  },
+  {
+   "id": "chg-3310",
+   "ticket": "CHG-3310",
+   "summary": "The added permission was requested by the verified publisher for a planned feature and granted by an IAM admin under CHG-3310; the app's API calls stay on calendar endpoints.",
+   "requester": "per-a-helmy",
+   "approver": "per-cio",
+   "approverSrc": "assigned",
+   "status": "completed",
+   "risk": "medium",
+   "records": [
+    "case-mt04"
+   ]
+  },
+  {
+   "id": "chg-3321",
+   "ticket": "CHG-3321",
+   "summary": "Change CHG-3321 covers patching WS-IT-02 and a short AV stop by y.salem (Notes for this shift). The service restarted ten minutes later.",
+   "requester": "per-a-helmy",
+   "approver": "per-cio",
+   "approverSrc": "assigned",
+   "status": "completed",
+   "risk": "medium",
+   "records": [
+    "scenario-s30"
+   ]
+  },
+  {
+   "id": "chg-3340",
+   "ticket": "CHG-3340",
+   "summary": "Change CHG-3340 opens RDP for the vendor session booked for 21 June and the rule is scoped to the vendor IP in the ticket.",
+   "requester": "per-a-helmy",
+   "approver": "per-cio",
+   "approverSrc": "assigned",
+   "status": "completed",
+   "risk": "medium",
+   "records": [
+    "scenario-s30"
+   ]
+  },
+  {
+   "id": "chg-3355",
+   "ticket": "CHG-3355",
+   "summary": "a.helmy activated the role for the approved change CHG-3355 during working hours from the corporate IP with MFA.",
+   "requester": "per-a-helmy",
+   "approver": "per-ciso",
+   "approverSrc": "assigned",
+   "status": "completed",
+   "risk": "high",
+   "records": [
+    "scenario-s32"
+   ]
+  },
+  {
+   "id": "chg-3358",
+   "ticket": "CHG-3358",
+   "summary": "CHG-3358 excludes the reporting service account from MFA because it cannot do interactive sign-in. The change was approved and the account is restricted to the reporting server.",
+   "requester": "per-a-helmy",
+   "approver": "per-ciso",
+   "approverSrc": "assigned",
+   "status": "completed",
+   "risk": "high",
+   "records": [
+    "scenario-s32"
+   ]
+  },
+  {
+   "id": "chg-3360",
+   "ticket": "CHG-3360",
+   "summary": "The finance integration owner rotated the secret of Expense-Sync during the scheduled yearly renewal recorded in CHG-3360.",
+   "requester": "per-a-helmy",
+   "approver": "per-cio",
+   "approverSrc": "assigned",
+   "status": "completed",
+   "risk": "medium",
+   "records": [
+    "scenario-s32"
+   ]
+  },
+  {
+   "id": "chg-3401",
+   "ticket": "CHG-3401",
+   "summary": "6 July: the data team publishes the public-datasets container for a conference (change CHG-3401). Everything else must stay private.",
+   "requester": "per-a-helmy",
+   "approver": "per-cio",
+   "approverSrc": "assigned",
+   "status": "completed",
+   "risk": "medium",
+   "records": [
+    "scenario-s34"
+   ]
+  },
+  {
+   "id": "chg-3412",
+   "ticket": "CHG-3412",
+   "summary": "The task belongs to change CHG-3412 and was created by the on-call admin, not the person under investigation.",
+   "requester": "per-a-helmy",
+   "approver": "per-cio",
+   "approverSrc": "assigned",
+   "status": "completed",
+   "risk": "medium",
+   "records": [
+    "scenario-s44"
+   ]
+  },
+  {
+   "id": "chg-4471",
+   "ticket": "CHG-4471",
+   "summary": "y.salem (IT) installs the patch for change CHG-4471 on SRV-APP-01 with PsExec from his own workstation, with Kerberos, in the announced window (Documentation · notes).",
+   "requester": "per-a-helmy",
+   "approver": "per-cio",
+   "approverSrc": "assigned",
+   "status": "completed",
+   "risk": "medium",
+   "records": [
+    "scenario-s5"
+   ]
+  },
+  {
+   "id": "chg-4480",
+   "ticket": "CHG-4480",
+   "summary": "Planned change CHG-4480: break-glass accounts are excluded from MFA by design, by the admin who activated PIM for it.",
+   "requester": "per-a-helmy",
+   "approver": "per-ciso",
+   "approverSrc": "assigned",
+   "status": "completed",
+   "risk": "high",
+   "records": [
+    "scenario-s7"
+   ]
+  },
+  {
+   "id": "chg-4502",
+   "ticket": "CHG-4502",
+   "summary": "Change CHG-4502 adds the monitoring service user through Ansible; nologin shell, created by the playbook.",
+   "requester": "per-a-helmy",
+   "approver": "per-cio",
+   "approverSrc": "assigned",
+   "status": "completed",
+   "risk": "medium",
+   "records": [
+    "scenario-s11"
+   ]
+  },
+  {
+   "id": "chg-4510",
+   "ticket": "CHG-4510",
+   "summary": "An IT admin checks the new issuing-CA certificate and its revocation lists for CHG-4510 (Documentation · notes). -verify -urlfetch only checks; nothing is written or run.",
+   "requester": "per-a-helmy",
+   "approver": "per-cio",
+   "approverSrc": "assigned",
+   "status": "completed",
+   "risk": "medium",
+   "records": [
+    "scenario-s18"
+   ]
+  },
+  {
+   "id": "chg-5521",
+   "ticket": "CHG-5521",
+   "summary": "CHG-5521 · approved internal pentest 24–28 Nov",
+   "requester": "per-a-helmy",
+   "approver": "per-cio",
+   "approverSrc": "assigned",
+   "status": "completed",
+   "risk": "medium",
+   "records": [
+    "case-dd08"
+   ]
+  },
+  {
+   "id": "chg-7712",
+   "ticket": "CHG-7712",
+   "summary": "Owner: T1 v.amin · Opened 07:30 · Resolved 07:52 · Linked: CHG-7712",
+   "requester": "per-a-helmy",
+   "approver": "per-cio",
+   "approverSrc": "assigned",
+   "status": "completed",
+   "risk": "medium",
+   "records": [
+    "case-hn06"
+   ]
+  },
+  {
+   "id": "chg-7801",
+   "ticket": "CHG-7801",
+   "summary": "Owner: T1 x.saber · Opened 02:05 · Resolved 02:20 · Linked: CHG-7801",
+   "requester": "per-a-helmy",
+   "approver": "per-cio",
+   "approverSrc": "assigned",
+   "status": "completed",
+   "risk": "medium",
+   "records": [
+    "case-hn03"
+   ]
+  },
+  {
+   "id": "chg-7820",
+   "ticket": "CHG-7820",
+   "summary": "SQLAgentHelper: signed, SCCM, CHG-7820.",
+   "requester": "per-a-helmy",
+   "approver": "per-cio",
+   "approverSrc": "assigned",
+   "status": "completed",
+   "risk": "medium",
+   "records": [
+    "case-he04"
+   ]
+  }
+ ],
+ "hrEvents": [
+  {
+   "id": "hr-0505",
+   "ticket": "HR-0505",
+   "type": "case",
+   "summary": "HR-0505 Sensitive data surfaced by AI assistant",
+   "owner": "per-a-mansour",
+   "records": [
+    "case-mt05"
+   ]
+  },
+  {
+   "id": "hr-4471",
+   "ticket": "HR-4471",
+   "type": "case",
+   "summary": "08:00 ticket HR-4471 approved by HR lead",
+   "owner": "per-a-mansour",
+   "records": [
+    "case-eb04"
+   ]
+  },
+  {
+   "id": "hr-5204",
+   "ticket": "HR-5204",
+   "type": "case",
+   "summary": "HR-5204 Salary paid to unknown account",
+   "owner": "per-a-mansour",
+   "records": [
+    "case-ph04"
+   ]
+  },
+  {
+   "id": "hr-5512",
+   "ticket": "HR-5512",
+   "type": "joiner",
+   "summary": "29 June: Rana Gamal starts in Marketing (ticket HR-5512). Ahmed Nabil moves from Sales to Finance (HR-5514).",
+   "owner": "per-a-mansour",
+   "records": [
+    "scenario-s33"
+   ]
+  },
+  {
+   "id": "hr-5514",
+   "ticket": "HR-5514",
+   "type": "joiner",
+   "summary": "29 June: Rana Gamal starts in Marketing (ticket HR-5512). Ahmed Nabil moves from Sales to Finance (HR-5514).",
+   "owner": "per-a-mansour",
+   "records": [
+    "scenario-s33"
+   ]
+  },
+  {
+   "id": "hr-5601",
+   "ticket": "HR-5601",
+   "type": "leaver",
+   "summary": "14 September: HR records that the infrastructure admin y.hosny resigned two days ago (HR-5601) and his notice period is under dispute.",
+   "owner": "per-a-mansour",
+   "records": [
+    "scenario-s44"
+   ]
+  }
+ ],
+ "note": "Control references are ISO/IEC 27001:2022 Annex A and SOC 2 2017 Trust Services Criteria. Change approvers are assigned (content rarely names them)."
+}

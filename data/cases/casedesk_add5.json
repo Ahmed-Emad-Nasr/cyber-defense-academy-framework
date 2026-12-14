@@ -208,6 +208,11 @@
    "Identity",
    "Cloud",
    "Audit"
+  ],
+  "refs": [
+   "ioc-dom-training-example",
+   "ioc-email-archive-outside-example",
+   "usr-m-amin"
   ]
  },
  {
@@ -365,7 +370,7 @@
    ]
   ],
   "mitre": [
-   "T1562 Impair Defenses"
+   "T1685 Disable or Modify Tools"
   ],
   "lesson": "An evidence-handling gap is a limitation to disclose and remediate, not proof of malicious activity. Recovery needs technical and business validation.",
   "ar": "إعادة تشغيل الخادم والاستعادة مثبتتان، لكن السبب وحالة النظام قبل الاستعادة غير محسومين. نقص بيانات التسليم لا يثبت العبث؛ نحفظ السجلات المركزية ونوثق الفجوة ونتحقق من الخدمة قبل إعلان التعافي.",
@@ -400,7 +405,7 @@
   "rel": [],
   "ttp": [
    [
-    "T1562",
+    "T1685",
     "Defense Evasion",
     "Impair Defenses",
     0
@@ -412,6 +417,10 @@
    "DFIR",
    "Evidence",
    "Recovery"
+  ],
+  "refs": [
+   "host-app-07",
+   "ip-10-20-4-27"
   ]
  },
  {
@@ -616,6 +625,10 @@
    "Cloud",
    "GRC",
    "Data"
+  ],
+  "refs": [
+   "host-cloud-330",
+   "usr-d-mahfouz"
   ]
  },
  {
@@ -810,6 +823,7 @@
    "L2",
    "Audit",
    "Evidence"
-  ]
+  ],
+  "refs": []
  }
 ]

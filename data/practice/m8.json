@@ -19715,7 +19715,7 @@
       },
       {
        "t": "mc",
-       "q": "MITRE ATT&CK — Top Techniques per Tactic: which Tactic fits this (top techniques): “T1070 — Indicator Removal (log clearing) T1027 — Obfuscated Files T1218 — LOLBins (regsvr32, mshta, certutil) T1562 — Impair Defenses”?",
+       "q": "MITRE ATT&CK — Top Techniques per Tactic: which Tactic fits this (top techniques): “T1070 — Indicator Removal (log clearing) T1027 — Obfuscated Files T1218 — LOLBins (regsvr32, mshta, certutil) T1685 — Impair Defenses”?",
        "o": [
         "Command & Control TA0011",
         "Defense Evasion TA0005",
@@ -19723,7 +19723,7 @@
         "Initial Access TA0001"
        ],
        "a": 1,
-       "w": "Defense Evasion TA0005 — T1070 — Indicator Removal (log clearing) T1027 — Obfuscated Files T1218 — LOLBins (regsvr32, mshta, certutil) T1562 — Impair Defenses (Event 1102/4719 (log clear), Sysmon 1 for LOLBins, AV/EDR disable alerts)",
+       "w": "Defense Evasion TA0005 — T1070 — Indicator Removal (log clearing) T1027 — Obfuscated Files T1218 — LOLBins (regsvr32, mshta, certutil) T1685 — Impair Defenses (Event 1102/4719 (log clear), Sysmon 1 for LOLBins, AV/EDR disable alerts)",
        "wn": {
         "0": "Command & Control TA0011 is: T1071.001 — C2 over HTTPS T1071.004 — DNS Tunneling T1095 — Non-Standard Port T1572 — Protocol Tunneling",
         "2": "Lateral Movement TA0008 is: T1021.001 — RDP T1021.002 — SMB/Windows Admin Shares T1021.006 — WinRM T1550.002 — Pass-the-Hash T1570 — Lateral Tool Transfer",
@@ -19742,7 +19742,7 @@
        "a": 0,
        "w": "Credential Access TA0006 — T1003.001 — LSASS Dump (Mimikatz) T1110 — Brute Force T1558.003 — Kerberoasting T1550.002 — Pass-the-Hash T1555 — Credentials from Browser (Sysmon 10 (LSASS access), Event 4625 volume, Event 4769 (Kerberoasting), Event 4624 Type 3 with NTLM)",
        "wn": {
-        "1": "Defense Evasion TA0005 is: T1070 — Indicator Removal (log clearing) T1027 — Obfuscated Files T1218 — LOLBins (regsvr32, mshta, certutil) T1562 — Impair Defenses",
+        "1": "Defense Evasion TA0005 is: T1070 — Indicator Removal (log clearing) T1027 — Obfuscated Files T1218 — LOLBins (regsvr32, mshta, certutil) T1685 — Impair Defenses",
         "2": "Persistence TA0003 is: T1547.001 — Registry Run Keys T1053.005 — Scheduled Task T1136 — New Account T1543 — Create Service T1505",
         "3": "Exfiltration TA0010 is: T1048 — Exfil over Alternative Protocol T1567 — Exfil to Cloud T1041 — Exfil over C2 Channel"
        }
@@ -19777,7 +19777,7 @@
        "w": "Lateral Movement TA0008 — T1021.001 — RDP T1021.002 — SMB/Windows Admin Shares T1021.006 — WinRM T1550.002 — Pass-the-Hash T1570 — Lateral Tool Transfer (Event 4624 Type 10 (RDP), Type 3 from workstation→workstation, Event 5140 (share access), Sysmon 3 (network))",
        "wn": {
         "0": "Command & Control TA0011 is: T1071.001 — C2 over HTTPS T1071.004 — DNS Tunneling T1095 — Non-Standard Port T1572 — Protocol Tunneling",
-        "1": "Defense Evasion TA0005 is: T1070 — Indicator Removal (log clearing) T1027 — Obfuscated Files T1218 — LOLBins (regsvr32, mshta, certutil) T1562 — Impair Defenses",
+        "1": "Defense Evasion TA0005 is: T1070 — Indicator Removal (log clearing) T1027 — Obfuscated Files T1218 — LOLBins (regsvr32, mshta, certutil) T1685 — Impair Defenses",
         "2": "Privilege Escalation TA0004 is: T1068 — Exploit Vulnerability T1134 — Token Impersonation T1548 — UAC Bypass T1546 — Event Triggered Execution"
        }
       },
@@ -19829,7 +19829,7 @@
        "wn": {
         "0": "Command & Control TA0011 is: T1071.001 — C2 over HTTPS T1071.004 — DNS Tunneling T1095 — Non-Standard Port T1572 — Protocol Tunneling",
         "2": "Impact TA0040 is: T1486 — Data Encrypted (Ransomware) T1485 — Data Destruction T1489 — Service Stop T1490 — Shadow Copy Delete",
-        "3": "Defense Evasion TA0005 is: T1070 — Indicator Removal (log clearing) T1027 — Obfuscated Files T1218 — LOLBins (regsvr32, mshta, certutil) T1562 — Impair Defenses"
+        "3": "Defense Evasion TA0005 is: T1070 — Indicator Removal (log clearing) T1027 — Obfuscated Files T1218 — LOLBins (regsvr32, mshta, certutil) T1685 — Impair Defenses"
        }
       },
       {

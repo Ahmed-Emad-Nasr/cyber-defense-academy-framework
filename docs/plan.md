@@ -1,6 +1,6 @@
 # Plan · Cyber Defense Academy Framework → Astro "company-in-a-box" SOC platform
 
-Status: **Phase 0 ✅ · Phase 1 ✅ · Phase 2 ✅ · Phase 3 ✅ · Phase 4 ✅ · Phase 5 ✅ (decisions D1–D8 approved 2026-12-14; owner asked for phase-by-phase work, continuing automatically after each verified gate). Reports: `docs/report.md`.**
+Status: **Phase 0 ✅ · Phase 1 ✅ · Phase 2 ✅ · Phase 3 ✅ · Phase 4 ✅ · Phase 5 ✅ · Phase 6 ✅ (decisions D1–D8 approved 2026-12-14; owner asked for phase-by-phase work, continuing automatically after each verified gate). Reports: `docs/report.md`.**
 Every phase ends with: `npm test`, `npm run check:data` (from Phase 2), Playwright smoke, and a short report (what changed, tests, unverified items, next risks). One branch per phase.
 
 ## 1. Target architecture

@@ -236,3 +236,35 @@ Summaries for 484 cases and 296 alerts must draw their who/where from the CMDB a
 - Backtests use the simulator's labelled estates (≈16 k events) and a 3-day baseline; noise/day is indicative, not a production forecast.
 - 684 catalogue entries have no executable rule yet; they are listed as the backlog rather than claimed.
 - Drafts live in this browser only (export with *Download .yml* or the Study Center backup, which includes `soc-*` keys).
+
+## Phase 6 report — threat intelligence platform at scale
+
+**Gate: every indicator an alert names is in the TIP with a non-contradicting verdict, the lab TIP and the TIP agree, and every sighting is a real log row containing the value — met.** Enforced by `npm run check:data` (`scripts/checks/ti.ts`, with negative tests) and unit and browser tests.
+
+### What it does
+- **Data** (`npm run migrate:company` now ends with `scripts/migrate/ti-build.ts`; byte-identical on re-run):
+  - `ti/indicators.json` — the 694 Phase 2 indicators (IDs kept) plus 27 file names/paths that alerts name; verdict from the lab TIP, else the alert/case evidence and the sandbox;
+  - `ti/intel.json` — 2,499 intelligence indicators of 18 types (IPv4/IPv6, domains, URLs, emails, MD5/SHA-1/SHA-256/ssdeep, file names, registry keys, mutexes, JA3/JA3S, user agents, real catalogued CVEs, YARA and Sigma references), each tied to campaigns, actor, malware and ATT&CK;
+  - `ti/objects.json` — 8 actors, 8 intrusion sets, 44 campaigns (36 seen in the simulator scenarios, 8 reported by partners and not yet seen — hunting leads), 18 malware families and tools, infrastructure clusters, 44 reports, 1,254 typed relationships;
+  - `ti/enrichment.json` — ASN/geo (RFC 5398 documentation ASNs, invented providers), WHOIS-style registration, passive DNS, certificates, sandbox reports;
+  - `ti/feeds.json` — 8 feeds with Admiralty reliability, 4,614 reports in 41 weekly batches, and a 35-entry allow-list derived from known-good values.
+- **Lifecycle:** first/last seen, valid-until by type (network indicators age fast, hashes slowly), revocation with reason, allow-listing; confidence = best source (Admiralty) + corroboration + sightings, decayed by half-life; score = verdict × confidence (0 when revoked or allow-listed).
+- **Sightings** are computed by indexing every row of the simulator estates and the query-lab estate: 272 indicators are sighted; the check re-reads each row and fails if the value is not in it.
+- **Library** (`src/lib/ti/`): classify / defang / refang / extract; STIX 2.1 export and import (deterministic UUIDv5 IDs, predefined TLP markings, patterns for every type, sightings, relationships, reports); MISP event JSON export/import; CSV; feed quality and ingestion; detection-rule drafts.
+- **Pages** (offline, precached): `tip.html` (overview, bulk lookup with defanged input, defang/refang, hunting leads, detection suggestions, feed quality), `tip/indicators.html` (filters kept in the address, watchlist, STIX/MISP/CSV export, file import with preview and deduplication, *Suggest a detection rule* → opens the Phase 5 editor with a draft that lints clean), `tip/indicator.html#id` (enrichment panels, real log rows, related indicators, campaign, reports, detections), `tip/actors.html`, `tip/reports.html`, `tip/feeds.html` (measured quality, week-by-week ingestion simulator, allow-list). Indicator entity pages link to the TIP; the main navigation gains *Detections* and *TIP*.
+
+### Bugs and inconsistencies found (with evidence) and fixed
+1. **75 indicators named by simulator alerts were not in the TIP** (e.g. `Delivery_Notice_8841.docm`, `C:\Users\Public\p.exe`). File names and paths are now catalogued (27 values); hosts, users, commands and internal values are correctly not treated as indicators.
+2. **5 true-positive alerts named values the lab TIP marks clean or unknown** (e.g. `upload.personal-drive.example` in the insider scenario). A clean reputation is right — the service is legitimate but misused — so these carry `role: legitimate service misused` and the SOC-sighting claim is *suspicious*, not *malicious*. The check allows exactly this case and nothing else.
+3. **Duplicate intelligence**: CVEs and library-rule references were first emitted once per campaign (dozens of copies). They are now one indicator linked to several campaigns.
+4. **RFC 5737 is nearly exhausted** (640 of 762 addresses already used by the content). Intelligence infrastructure uses 104 new IPv4 addresses and 436 IPv6 addresses in 2001:db8::/32; the generator fails if it would reuse an address that appears anywhere in the content.
+5. **Bulk lookup** missed a URL whose domain was known; it now reports the host's verdict.
+
+### Tests
+- `npm test`: 9 new TIP tests (scale and type coverage; gate passes and catches three planted errors; alert/verdict consistency; classify/defang/extract; RFC 4122 UUIDv5 vector; STIX determinism, reference integrity and round trip; MISP round trip; feed quality and ingestion counts; Admiralty and decay; drafted rules lint clean for 8 indicator types).
+- Browser smoke: 10 new tests × desktop and mobile (6 pages load with no errors or sideways scroll; defanged bulk lookup; deep-link filter → watch → STIX download → rule draft opens in the editor; MISP import preview with dedup; real log rows and passive DNS; ingestion).
+
+### Limits (stated, not hidden)
+- Sightings exist only for values that occur in the simulator and query-lab logs; intelligence for campaigns not yet seen has none by design.
+- Real malware/tool names are used where the content already did (QakBot, Agent Tesla) or for common tooling (Mimikatz, Impacket, XMRig, AnyDesk, Rclone); their attribution to the fictional actors is part of the story.
+- STIX export uses the STIX 2.1 predefined TLP 1.0 markings; TLP:CLEAR is exported as TLP:WHITE and AMBER+STRICT as AMBER.

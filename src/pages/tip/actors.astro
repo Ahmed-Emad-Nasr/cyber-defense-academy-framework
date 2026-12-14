@@ -1,0 +1,27 @@
+---
+/** Actors, intrusion sets, campaigns, malware & tools, infrastructure — with ATT&CK and links to scenarios, rules, indicators. */
+import Base from "../../layouts/Base.astro";
+import TipNav from "../../components/TipNav.astro";
+import { tip } from "../../data/tip.ts";
+const { O, list, attackName } = tip();
+const count = (c: string) => list.filter(i => i.campaign === c || i.campaigns?.includes(c)).length;
+const sighted = (c: string) => list.filter(i => (i.campaign === c || i.campaigns?.includes(c)) && i.sightings?.length).length;
+const rulesFor = (c: string) => O.relationships.filter((r: any) => r.type === "detects" && r.target === c).map((r: any) => r.source);
+---
+<Base title="Actors & campaigns" root="../" wide>
+  <h1>Actors & campaigns</h1>
+  <TipNav root="../" here="tip/actors.html" />
+  <p>Eight fictional actors, each with an intrusion set, campaigns, malware and tools and a hosting cluster. Real malware and tool names (QakBot, Agent Tesla, Mimikatz, Impacket, XMRig, AnyDesk, Rclone) are marked; attribution to these fictional actors is part of the training story.</p>
+  {O.actors.map((a: any) => { const cs = O.campaigns.filter((c: any) => c.actor === a.id), ms = O.malware.filter((m: any) => m.actor === a.id), is = O.intrusionSets.find((s: any) => s.actor === a.id), inf = O.infrastructure.find((x: any) => x.actor === a.id); return <section id={a.id} style="margin-bottom:28px">
+    <h2>{a.name} <span class="mut">{a.code} · {a.aliases.join(", ")}</span></h2>
+    <p>{a.description}</p>
+    <p class="mut">Motivation: {a.motivation} · sophistication: {a.sophistication} · intrusion set {is?.name} ({is?.firstSeen.slice(0, 10)} → {is?.lastSeen.slice(0, 10)}) · targets {a.sectors.join(", ")} in {a.regions.join(", ")}</p>
+    <p>{a.techniques.map((t: string) => <span class="chip" title={attackName(t)}>{t} {attackName(t)}</span>)}</p>
+    <p><b>Malware & tools:</b> {ms.map((m: any) => <span class="chip" title={m.techniques.join(", ")}>{m.name}{m.real ? " (real)" : ""} · {m.types.join(", ")}</span>)}</p>
+    {inf && <p><b>Infrastructure:</b> {inf.name} — {inf.ips} IPv4, {inf.domains} domains, ASNs {inf.asns.map((n: number) => `AS${n}`).join(", ")} (documentation ASNs, fictional providers)</p>}
+    <div class="tw"><table class="t"><tr><th>Campaign</th><th>Window</th><th>Objective</th><th>In Dark Souls</th><th class="n">Indicators</th><th class="n">Sighted</th><th>Library rules</th></tr>
+      {cs.map((c: any) => <tr id={c.id}><td><b>{c.name}</b><br /><a class="mut" href={`reports.html#rep-${c.id.slice(5)}`}>report</a></td><td>{c.firstSeen.slice(0, 10)} → {c.lastSeen.slice(0, 10)}</td><td>{c.objective}</td>
+        <td>{c.scenario ? <a href={`../entity/scenario/scenario-${c.scenario.toLowerCase()}.html`}>scenario {c.scenario}</a> : <span class="warn">not seen yet</span>}</td>
+        <td class="n"><a href={`indicators.html#campaign=${c.id}`}>{count(c.id)}</a></td><td class="n">{sighted(c.id)}</td><td>{rulesFor(c.id).map((r: string) => <a class="chip" href={`../detections/rule/${r}.html`}>{r}</a>)}</td></tr>)}
+    </table></div></section>; })}
+</Base>

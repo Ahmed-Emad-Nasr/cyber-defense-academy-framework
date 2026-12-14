@@ -1,0 +1,12 @@
+---
+import Base from "../../layouts/Base.astro";
+import TipNav from "../../components/TipNav.astro";
+---
+<Base title="TIP indicators" root="../" wide>
+  <h1>Indicators</h1>
+  <TipNav root="../" here="tip/indicators.html" />
+  <p>Every indicator with its verdict, lifecycle status, confidence (source reliability × corroboration × age decay) and score. Filters are kept in the address, so a filtered view can be bookmarked or shared. Select rows to watch them, export them (STIX 2.1, MISP JSON, CSV) or draft a detection rule; import feeds from a file into this browser's TIP.</p>
+  <div id="tip-browser"><p class="mut">Loading the TIP…</p></div>
+  <script is:inline>window.CDA_ROOT="../";</script>
+  <script is:inline src="../assets/islands/tip.js"></script>
+</Base>

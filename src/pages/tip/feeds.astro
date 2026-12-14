@@ -1,0 +1,27 @@
+---
+/** Feeds: reliability, measured quality, allow-list and the ingestion simulator. */
+import Base from "../../layouts/Base.astro";
+import TipNav from "../../components/TipNav.astro";
+import { tip } from "../../data/tip.ts";
+const { quality, F } = tip();
+const pct = (x: number) => Math.round(100 * x) + "%";
+---
+<Base title="TIP feeds" root="../" wide>
+  <h1>Feeds & quality</h1>
+  <TipNav root="../" here="tip/feeds.html" />
+  <p>Quality is measured, not declared: <b>accuracy</b> (claims that match the consolidated verdict), <b>false positives</b> (allow-listed values reported as malicious), <b>freshness</b> (entries still valid at the company clock), <b>uniqueness</b> (entries no other feed has) and <b>timeliness</b> (days reported before the first sighting). Score = 45% accuracy + 20% FP + 20% freshness + 15% uniqueness. Reliability and credibility use the Admiralty code (A–F, 1–6).</p>
+  <div class="cards">{quality.map(({ f, q }: any) => <div class="card" id={f.id}>
+    <h3>{f.name}</h3><p class="mut">{f.kind} · Admiralty {f.reliability}{f.credibility} · {q.entries} reports</p><p>{f.desc}</p>
+    <table class="t"><tr><td>Score</td><td><b class={q.score >= 85 ? "ok" : q.score >= 70 ? "warn" : "bad"}>{q.score}/100</b></td></tr><tr><td>Accuracy</td><td>{pct(q.accuracy)}</td></tr><tr><td>False positives</td><td>{(100 * q.fpRate).toFixed(1)}%</td></tr><tr><td>Freshness</td><td>{pct(q.freshness)}</td></tr><tr><td>Uniqueness</td><td>{pct(q.uniqueness)}</td></tr><tr><td>Timeliness</td><td>{q.timeliness === null ? "no sightings to compare" : `${q.timeliness.toFixed(1)} days`}</td></tr></table>
+    {q.notes.length > 0 && <ul class="warn">{q.notes.map((n: string) => <li>{n}</li>)}</ul>}
+    <p><a href={`indicators.html#feed=${f.id}`}>Its indicators →</a></p></div>)}</div>
+
+  <h2 id="ingest">Ingestion simulator</h2>
+  <div id="tip-ingest"><p class="mut">The simulator needs JavaScript.</p></div>
+
+  <h2 id="allowlist">Allow-list ({F.allowlist.length})</h2>
+  <p>Values that must never raise an alert or be blocked, each with a reason, an owner and a review date. Feeds that report them as malicious lose quality points; ingestion rejects those reports.</p>
+  <div class="tw"><table class="t"><tr><th>Value</th><th>Match</th><th>Reason</th><th>Owner</th><th>Review</th></tr>{F.allowlist.map((a: any) => <tr><td><code>{a.value}</code></td><td>{a.match}</td><td>{a.reason}</td><td><a href={`../entity/person/${a.owner}.html`}>{a.owner}</a></td><td>{a.review}</td></tr>)}</table></div>
+  <script is:inline>window.CDA_ROOT="../";</script>
+  <script is:inline src="../assets/islands/tip.js"></script>
+</Base>

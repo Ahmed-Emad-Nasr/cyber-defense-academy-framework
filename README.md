@@ -87,6 +87,7 @@ The full documentation in Arabic follows below.
 | [`study.html`](./study.html) | Study Center: مراجعة متباعدة، بطاقات، تدريب كتابي، ملاحظات وروابط محفوظة، ونسخ احتياطي. |
 | [`foundations.html`](./foundations.html) | ثمانية دروس تأسيسية وجدول دراسة تقديري للمبتدئين. |
 | [`company.html`](./company.html) · [`entities.html`](./entities.html) | الشركة الوهمية Dark Souls وكل كياناتها (أشخاص، حسابات، أجهزة، شبكات، خدمات…) مع صفحة لكل كيان وبحث شامل. |
+| [`tip.html`](./tip.html) | منصة الـ Threat Intelligence: آلاف المؤشرات بأنواعها، الفاعلين والحملات والتقارير، الـ enrichment (WHOIS، passive DNS، ASN، شهادات، sandbox)، الـ sightings في اللوجز الحقيقية، تقييم جودة الـ feeds ومحاكي الـ ingestion، bulk lookup وdefang، وتصدير/استيراد STIX 2.1 وMISP وCSV، واقتراح قاعدة detection من أي مؤشر. |
 | [`detections.html`](./detections.html) | مكتبة الـ detections: قواعد Sigma/SPL بالـ ADS، heat map للـ ATT&CK، كتالوج كل قواعد التنبيهات، محرر قواعد بيعمل backtest وتقييم وإصدارات جوه المتصفح، واختبارات التحقق. |
 | [`cmdb.html`](./cmdb.html) | الـ CMDB: الجرد، تغطية اللوجز والـ detections، لوحات EDR/patch/backup، المخاطر، الثغرات، الاعتماديات، الشبكة، السحابة، الهوية، البيانات وأدوات الأمن. |
 | [`labs.html`](./labs.html) | دليل وتنزيل ملفات التدريب مع تصفية بحسب المستوى والنوع والبحث. |

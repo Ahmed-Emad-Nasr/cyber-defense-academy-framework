@@ -45,6 +45,7 @@ for (const n of nb) { const k = (n.dir === "out" ? "" : "← ") + n.rel + " · "
 <Base title={e.label} root={root} noindex>
   <p class="crumb"><a href={`${root}entities.html`}>Entities</a> › <a href={`${root}entity/${TYPE_INFO[e.type].path}.html`}>{TYPE_INFO[e.type].plural}</a></p>
   <h1 class="et">{e.label}</h1>
+  {e.type === "indicator" && <p><a href={`${root}tip/indicator.html#${e.id}`}>Open in the threat intelligence platform →</a> <span class="mut">(enrichment, sightings, campaign, feeds)</span></p>}
   <p class="mut"><code>{e.id}</code> · {e.type}{e.sub ? ` · ${e.sub}` : ""}{e.data?.src ? ` · source: ${e.data.src}` : ""}</p>
   {app && <p><a class="btn" href={root + app}>Open in CaseDesk →</a></p>}
   <nav class="tabs" aria-label="Sections">

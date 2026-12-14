@@ -121,7 +121,20 @@ export const Governance = z.looseObject({
   changes: z.array(z.looseObject({ id: id("chg-"), ticket: z.string().regex(/^CHG-\d+$/), approver: id("per-"), requester: id("per-"), records: z.array(z.string()) })),
   hrEvents: z.array(z.looseObject({ id: id("hr-"), type: z.enum(["joiner", "mover", "leaver", "case"]) })),
 });
-export const Indicators = z.looseObject({ indicators: z.array(z.looseObject({ id: id("ioc-"), type: z.enum(["ip", "domain", "url", "email", "sha256", "sha1", "md5"]), value: nonEmpty, verdict: z.enum(["malicious", "suspicious", "clean", "unknown"]), sources: z.array(z.string()), synthetic: z.literal(true) })) });
+const ITYPE = z.enum(["ip", "ipv6", "domain", "url", "email", "md5", "sha1", "sha256", "ssdeep", "filename", "filepath", "registry", "mutex", "ja3", "ja3s", "user-agent", "cve", "yara", "sigma"]);
+const ISO = z.iso.datetime();
+const TLP = z.enum(["TLP:CLEAR", "TLP:GREEN", "TLP:AMBER", "TLP:AMBER+STRICT", "TLP:RED"]);
+/** TIP fields every indicator carries from Phase 6 (observed and intel) */
+const TipFields = { firstSeen: ISO, lastSeen: ISO, validUntil: ISO, tlp: TLP, feeds: z.array(z.string().regex(/^feed-/)), sightings: z.array(z.string().regex(/^(S\d+|LAB):[A-Za-z]+:\d+$/)).optional(),
+  revoked: z.looseObject({ at: ISO, reason: nonEmpty }).optional(), campaign: z.string().regex(/^camp-/).nullable().optional(), actor: z.string().regex(/^TA-CD-\d\d$/).nullable().optional() };
+export const Indicators = z.looseObject({ indicators: z.array(z.looseObject({ id: id("ioc-"), type: ITYPE, value: nonEmpty, verdict: z.enum(["malicious", "suspicious", "clean", "unknown"]), sources: z.array(z.string()), synthetic: z.literal(true), ...TipFields })) });
+export const Intel = z.looseObject({ indicators: z.array(z.looseObject({ id: id("ioc-"), type: ITYPE, value: nonEmpty, verdict: z.enum(["malicious", "reference"]), src: z.literal("intel"), synthetic: z.literal(true), campaigns: z.array(z.string().regex(/^camp-/)).min(1), techniques: z.array(z.string().regex(/^T\d{4}(\.\d{3})?$/)), ...TipFields })) });
+export const TiObjects = z.looseObject({ asOf: ISO, actors: z.array(z.looseObject({ id: id("ta-"), name: nonEmpty, techniques: z.array(str) })).min(1), intrusionSets: z.array(z.looseObject({ id: id("is-"), actor: id("ta-") })),
+  campaigns: z.array(z.looseObject({ id: id("camp-"), name: nonEmpty, actor: id("ta-"), firstSeen: ISO, lastSeen: ISO, techniques: z.array(str), seenInCompany: z.boolean() })), malware: z.array(z.looseObject({ id: z.string().regex(/^(mal|tool)-/), name: nonEmpty, kind: z.enum(["malware", "tool"]), real: z.boolean() })),
+  infrastructure: z.array(z.looseObject({ id: id("infra-") })), reports: z.array(z.looseObject({ id: id("rep-"), title: nonEmpty, tlp: TLP, campaign: id("camp-"), summary: nonEmpty })), relationships: z.array(z.looseObject({ source: nonEmpty, type: z.enum(["attributed-to", "uses", "indicates", "detects", "observed-in", "resolves-to", "targets"]), target: nonEmpty })) });
+export const TiFeeds = z.looseObject({ feeds: z.array(z.looseObject({ id: id("feed-"), name: nonEmpty, reliability: z.enum(["A", "B", "C", "D", "E", "F"]), credibility: z.number().int().min(1).max(6) })), allowlist: z.array(z.looseObject({ value: nonEmpty, match: z.enum(["exact", "suffix"]), reason: nonEmpty, owner: id("per-"), review: z.iso.date() })),
+  entries: z.array(z.looseObject({ feed: id("feed-"), value: nonEmpty, type: ITYPE, claim: z.enum(["malicious", "suspicious", "clean"]), reported: ISO, batch: z.number().int().min(0) })) });
+export const TiEnrichment = z.looseObject({ asns: z.array(z.looseObject({ asn: z.number().int().refine(n => (n >= 64496 && n <= 64511) || (n >= 65536 && n <= 65551), "documentation ASNs only (RFC 5398)"), org: nonEmpty })), ips: z.record(z.string(), z.looseObject({ asn: z.number() })), domains: z.record(z.string(), z.looseObject({ registrar: nonEmpty, pdns: z.array(z.looseObject({ value: nonEmpty })) })), certs: z.record(z.string(), z.looseObject({ subject: nonEmpty })), files: z.record(z.string(), z.looseObject({ sha256: z.string().regex(/^[a-f0-9]{64}$/) })) });
 
 /* ---------------- CMDB (Phase 3) ---------------- */
 const CRIT = z.enum(["critical", "high", "medium", "low"]);
@@ -179,6 +192,10 @@ export const DATA_FILES: Record<string, z.ZodType> = {
   "company/governance.json": Governance,
   "company/clock.json": z.looseObject({ timezone: nonEmpty, epoch: z.iso.datetime(), speed: z.number().positive() }),
   "ti/indicators.json": Indicators,
+  "ti/intel.json": Intel,
+  "ti/objects.json": TiObjects,
+  "ti/feeds.json": TiFeeds,
+  "ti/enrichment.json": TiEnrichment,
   "assets/cmdb.json": Cmdb,
   "kb/cve-reference.json": z.looseObject({ cves: z.array(z.looseObject({ cve: z.string().regex(/^CVE-\d{4}-\d{4,7}$/), title: nonEmpty })) }),
   "assets/log-sources.json": LogSources,

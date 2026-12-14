@@ -1,0 +1,16 @@
+---
+import Base from "../../layouts/Base.astro";
+import TipNav from "../../components/TipNav.astro";
+import { tip } from "../../data/tip.ts";
+const { O } = tip();
+const feeds = new Map(tip().F.feeds.map((f: any) => [f.id, f.name]));
+---
+<Base title="TIP reports" root="../" wide>
+  <h1>Intelligence reports</h1>
+  <TipNav root="../" here="tip/reports.html" />
+  <p>{O.reports.length} campaign reports, newest first. Respect the TLP marking when sharing: TLP:AMBER stays inside Dark Souls and the clients who need it; TLP:GREEN may go to the community; TLP:CLEAR is public.</p>
+  {[...O.reports].sort((a: any, b: any) => b.published.localeCompare(a.published)).map((r: any) => <article id={r.id} class="card" style="margin-bottom:12px">
+    <h3>{r.title}</h3><p class="mut">{r.published} · {r.tlp} · source: {feeds.get(r.source)}</p><p>{r.summary}</p>
+    <b>Recommended actions</b><ul>{r.recommendations.map((x: string) => <li>{x}</li>)}</ul>
+    <p><a href={`indicators.html#campaign=${r.campaign}`}>Indicators of this campaign (export as STIX or MISP from there) →</a> · <a href={`actors.html#${r.campaign}`}>campaign</a></p></article>)}
+</Base>

@@ -1,0 +1,56 @@
+---
+/** TIP overview: intelligence at a glance, bulk lookup & defang, hunting leads and detection suggestions. */
+import Base from "../layouts/Base.astro";
+import TipNav from "../components/TipNav.astro";
+import { tip } from "../data/tip.ts";
+import { TYPE_LABEL } from "../lib/ti/classify.ts";
+import { RULE_TYPES } from "../lib/ti/rule.ts";
+const { list, O, quality } = tip();
+const by = (k: (i: any) => string) => { const m = new Map<string, number>(); for (const i of list) m.set(k(i), (m.get(k(i)) ?? 0) + 1); return m; };
+const status = by(i => i.status), types = [...by(i => i.type)].sort((a, b) => b[1] - a[1]);
+const sighted = list.filter(i => i.sightings?.length);
+const malSighted = sighted.filter(i => i.verdict === "malicious" && i.status === "active");
+const unseen = O.campaigns.filter((c: any) => !c.seenInCompany);
+// detection suggestions: active malicious indicators sighted in our logs, of a type a rule can match, grouped by campaign
+const sugg = new Map<string, number>(); for (const i of malSighted) if (RULE_TYPES.includes(i.type)) sugg.set(i.campaign ?? "(no campaign)", (sugg.get(i.campaign ?? "(no campaign)") ?? 0) + 1);
+const kpi: [string, string | number, string][] = [
+  ["Indicators", list.length.toLocaleString("en"), `${list.filter(i => i.origin === "observed").length} observed in Dark Souls · ${list.filter(i => i.origin === "intel").length} intelligence`],
+  ["Active", (status.get("active") ?? 0).toLocaleString("en"), `${status.get("expired") ?? 0} expired · ${status.get("revoked") ?? 0} revoked · ${status.get("allow-listed") ?? 0} allow-listed`],
+  ["Sighted in our logs", sighted.length, `${malSighted.length} active malicious`],
+  ["Actors · campaigns", `${O.actors.length} · ${O.campaigns.length}`, `${unseen.length} campaigns not yet seen here`],
+  ["Malware & tools", O.malware.length, `${O.malware.filter((m: any) => m.real).length} real families/tools, the rest fictional`],
+  ["Feeds", quality.length, `quality ${Math.min(...quality.map((x: any) => x.q.score))}–${Math.max(...quality.map((x: any) => x.q.score))}/100`],
+];
+---
+<Base title="Threat intelligence" root="" wide>
+  <h1>Threat intelligence platform</h1>
+  <TipNav root="" here="tip.html" />
+  <p>Intelligence on the actors that target Dark Souls, consistent with the rest of the company: every indicator an alert names is here with a matching verdict, and every sighting is a real row in the collected logs. All values are fictional (RFC 5737 / RFC 3849 addresses, <code>.example</code> domains, synthetic hashes); ATT&CK IDs and CVEs are real. The company clock is <code>{O.asOf}</code>; expiry and confidence decay are measured from it.</p>
+  <div class="kpis">{kpi.map(([l, v, s]) => <div class="kpi"><b>{v}</b>{l}<br /><span>{s}</span></div>)}</div>
+
+  <h2 id="lookup">Bulk lookup & defang</h2>
+  <div id="tip-tools"><p class="mut">The lookup needs JavaScript. Browse the <a href="tip/indicators.html">indicator list</a> instead.</p></div>
+
+  <h2>Indicator types</h2>
+  <p>{types.map(([t, n]) => <a class="chip" href={`tip/indicators.html#type=${t}`}>{TYPE_LABEL[t as keyof typeof TYPE_LABEL] ?? t} {n}</a>)}</p>
+
+  <div class="cols">
+    <section><h2>Hunting leads</h2>
+      <p>Campaigns partners reported that have <b>not</b> been seen in Dark Souls. Bulk-look-up their indicators in the SIEM before they reach us.</p>
+      <div class="tw"><table class="t"><tr><th>Campaign</th><th>Actor</th><th class="n">Indicators</th><th>Last seen</th></tr>
+        {unseen.map((c: any) => <tr><td><a href={`tip/actors.html#${c.id}`}>{c.name}</a></td><td>{O.actors.find((a: any) => a.id === c.actor)?.name}</td><td class="n"><a href={`tip/indicators.html#campaign=${c.id}`}>{list.filter(i => i.campaign === c.id || i.campaigns?.includes(c.id)).length}</a></td><td>{c.lastSeen.slice(0, 10)}</td></tr>)}
+      </table></div></section>
+    <section><h2>Detection suggestions</h2>
+      <p>Active malicious indicators that already appear in our logs, by campaign. Open the list and press <b>Suggest a detection rule</b> to get a draft in the rule editor with a backtest.</p>
+      <div class="tw"><table class="t"><tr><th>Campaign</th><th class="n">Matchable sighted indicators</th></tr>
+        {[...sugg].sort((a, b) => b[1] - a[1]).map(([c, n]) => <tr><td>{c.startsWith("camp-") ? <a href={`tip/indicators.html#campaign=${c}&sighted=yes&verdict=malicious&status=active`}>{O.campaigns.find((x: any) => x.id === c)?.name}</a> : <a href="tip/indicators.html#sighted=yes&verdict=malicious&status=active">{c}</a>}</td><td class="n">{n}</td></tr>)}
+      </table></div></section>
+  </div>
+
+  <h2>Feed quality</h2>
+  <div class="tw"><table class="t"><tr><th>Feed</th><th>Kind</th><th>Admiralty</th><th class="n">Reports</th><th class="n">Score</th><th>Notes</th></tr>
+    {quality.map(({ f, q }: any) => <tr><td><a href={`tip/feeds.html#${f.id}`}>{f.name}</a></td><td>{f.kind}</td><td>{f.reliability}{f.credibility}</td><td class="n">{q.entries}</td><td class="n"><b class={q.score >= 85 ? "ok" : q.score >= 70 ? "warn" : "bad"}>{q.score}</b></td><td class="mut">{q.notes.join("; ") || "—"}</td></tr>)}
+  </table></div>
+  <script is:inline>window.CDA_ROOT="";</script>
+  <script is:inline src="assets/islands/tip.js"></script>
+</Base>

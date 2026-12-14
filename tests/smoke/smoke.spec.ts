@@ -348,3 +348,67 @@ test.describe("Phase 5: detection library (file://)", () => {
     expect(errors).toEqual([]);
   });
 });
+
+test.describe("Phase 6: threat intelligence platform (file://)", () => {
+  for (const p of ["tip.html", "tip/indicators.html", "tip/indicator.html#ioc-ip-203-0-113-94", "tip/actors.html", "tip/reports.html", "tip/feeds.html"]) test(`loads ${p} with no errors`, async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto(FILE + p);
+    await page.waitForTimeout(300);
+    await expect(page.locator("nav.cn a").first()).toBeVisible();
+    expect(errors).toEqual([]);
+    const w = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
+    expect(w[0], "page itself does not scroll sideways").toBeLessThanOrEqual(w[1] + 1);
+  });
+
+  test("bulk lookup understands defanged text and explains unknowns", async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto(FILE + "tip.html");
+    await page.getByLabel("Indicators to look up").fill("callback to 203.0.113[.]94 and hxxps://m365-account-alerts[.]example/renew\nnothing-here-zz.example");
+    await expect(page.locator("#lookup-table tr")).toHaveCount(4);
+    await expect(page.locator("#lookup-table")).toContainText("malicious");
+    await expect(page.locator("#lookup-table")).toContainText("its host");
+    await expect(page.locator("#lookup-table")).toContainText("unknown, not clean");
+    expect(errors).toEqual([]);
+  });
+
+  test("indicators: filter by deep link, watch, export STIX, draft a rule into the editor", async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto(FILE + "tip/indicators.html#type=domain&sighted=yes&verdict=malicious&status=active");
+    await expect(page.locator("#tip-table tr[data-row]").first()).toBeVisible();
+    await page.locator("#tip-table tr[data-row] input[type=checkbox]").first().check();
+    await page.getByRole("button", { name: "Watch", exact: true }).click();
+    expect(Object.keys((await page.evaluate(() => JSON.parse(localStorage.getItem("soc-tip") || "{}"))).watch).length).toBe(1);
+    const [dl] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: "Export STIX 2.1" }).click()]);
+    const b = JSON.parse(fs.readFileSync(await dl.path(), "utf8"));
+    expect(b.type).toBe("bundle"); expect(b.objects.some((o: any) => o.type === "indicator")).toBe(true);
+    await page.getByRole("button", { name: "Suggest a detection rule" }).click();
+    await page.waitForURL(/detections\/editor\.html#det-9\d\d$/);
+    await expect(page.getByLabel("Rule YAML")).toHaveValue(/logsource: \{ category: dns \}/);
+    expect(errors).toEqual([]);
+  });
+
+  test("import a MISP file: preview with deduplication, then the indicators appear as imported", async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto(FILE + "tip/indicators.html");
+    const misp = { Event: { info: "t", Attribute: [{ type: "domain", value: "brand-new-zz.example", to_ids: true }, { type: "ip-dst", value: "203.0.113.94" }, { type: "nonsense", value: "x" }] } };
+    await page.locator("input[type=file]").setInputFiles({ name: "feed.json", mimeType: "application/json", buffer: Buffer.from(JSON.stringify(misp)) });
+    await expect(page.getByText(/Import preview: 1 new indicator\(s\), 1 already in the TIP/)).toBeVisible();
+    await page.getByRole("button", { name: "Add to my TIP" }).click();
+    await page.getByLabel("Origin").selectOption("imported");
+    await expect(page.locator("#tip-table tr[data-row]")).toHaveCount(1);
+    expect(errors).toEqual([]);
+  });
+
+  test("indicator page shows enrichment and real log rows; feeds page ingests a batch", async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto(FILE + "tip/indicator.html#ioc-ip-203-0-113-94");
+    await expect(page.getByText("url=http://203.0.113.94/t.txt").first()).toBeVisible();
+    const dom = await page.evaluate(() => (window as any).CDA_TIP.intel.find((i: any) => i.type === "domain").id);
+    await page.goto(FILE + "tip/indicator.html#" + dom);
+    await expect(page.getByRole("heading", { name: "Passive DNS" })).toBeVisible();
+    await page.goto(FILE + "tip/feeds.html");
+    await page.getByRole("button", { name: /Ingest week 1 of/ }).click();
+    await expect(page.locator("#ingest-table tr").nth(1)).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+});

@@ -1,0 +1,10 @@
+---
+import Base from "../../layouts/Base.astro";
+import TipNav from "../../components/TipNav.astro";
+---
+<Base title="TIP indicator" root="../" wide>
+  <TipNav root="../" here="" />
+  <div id="tip-detail"><p class="mut">Loading the TIP…</p></div>
+  <script is:inline>window.CDA_ROOT="../";</script>
+  <script is:inline src="../assets/islands/tip.js"></script>
+</Base>

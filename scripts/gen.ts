@@ -108,6 +108,15 @@ export function generateLegacyData(data: Record<string, any>) {
     write("assets/data/detection-tests.json", JSON.stringify({ note: "Cyber Defense Academy Framework — detection emulation & validation test cases (generated).", tests: testCases() }, null, 1) + "\n");
   }
 
+  /* Phase 6: TIP data for the browser islands (indicator browser, detail, bulk lookup, ingestion) */
+  {
+    const att = { ...data["attack/attack.json"].mobile.techniques, ...data["attack/attack.json"].enterprise.techniques };
+    write("assets/data/tip.js", `${COPYRIGHT}\nwindow.CDA_TIP=${json({
+      observed: data["ti/indicators.json"].indicators, intel: data["ti/intel.json"].indicators, objects: data["ti/objects.json"],
+      feeds: data["ti/feeds.json"], enrichment: data["ti/enrichment.json"], attack: Object.fromEntries(Object.entries(att).map(([k, v]: [string, any]) => [k, v.name])),
+    })};\n`);
+  }
+
   /* Practice modules */
   for (let n = 1; n <= 12; n++) write(`data/m${n}.js`, `${COPYRIGHT}window.DQ=window.DQ||{};window.DQ[${n}]=${json(data[`practice/m${n}.json`])};\n`);
   write("data/advanced.js", `${COPYRIGHT}\nwindow.DQ_ADVANCED=${json(data["practice/advanced.json"])};\n`);
@@ -119,7 +128,7 @@ export async function bundleClient(outRoot = PUB) {
     external: ["js-yaml"], jsx: "automatic", jsxImportSource: "preact", logLevel: "warning",
   };
   await esbuild.build({ ...common, entryPoints: [path.join(ROOT, "src/client/legacy-lib.entry.ts")], outfile: path.join(outRoot, "assets/lib/cda-lib.js"), banner: { js: COPYRIGHT } });
-  for (const [entry, out] of [["route-index.entry.tsx", "route-index.js"], ["entity-search.entry.tsx", "entity-search.js"], ["entity-page.entry.ts", "entity.js"], ["entity-panel.entry.ts", "entity-panel.js"], ["cmdb-table.entry.tsx", "cmdb-table.js"], ["summary.entry.ts", "summary.js"], ["detections.entry.ts", "detections.js"]]) {
+  for (const [entry, out] of [["route-index.entry.tsx", "route-index.js"], ["entity-search.entry.tsx", "entity-search.js"], ["entity-page.entry.ts", "entity.js"], ["entity-panel.entry.ts", "entity-panel.js"], ["cmdb-table.entry.tsx", "cmdb-table.js"], ["summary.entry.ts", "summary.js"], ["detections.entry.ts", "detections.js"], ["tip.entry.tsx", "tip.js"]]) {
     await esbuild.build({ ...common, entryPoints: [path.join(ROOT, "src/client", entry)], outfile: path.join(outRoot, "assets/islands", out), banner: { js: COPYRIGHT } });
   }
   // the rule editor bundles its own js-yaml (load + dump); the legacy yaml-lite.js only parses
@@ -135,6 +144,7 @@ export function writeServiceWorker(dir: string) {
     ...fs.readdirSync(dir).filter(f => f.endsWith(".html") && f !== "404.html" && !fs.readFileSync(path.join(dir, f), "utf8").slice(0, 1200).includes('<meta name="cda-route" content="redirect">')).sort((a, b) => (a === "index.html" ? -1 : b === "index.html" ? 1 : a.localeCompare(b, "en", { numeric: true }))),
     ...list("cmdb", /\.html$/).sort(), // CMDB pages work offline after the first visit
     ...list("detections", /\.html$/).sort(), // detection library, rule pages, editor
+    ...list("tip", /\.html$/).sort(), // threat intelligence platform
     "manifest.webmanifest", "imgs/app-icon.svg",
     ...list("assets", /\.(js|css|woff2)$/).sort(),
     ...list("data", /^m\d+\.js$|^advanced\.js$/).sort((a, b) => a.localeCompare(b, "en", { numeric: true })),

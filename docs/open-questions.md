@@ -66,3 +66,9 @@ Revoked or deprecated IDs still used in the content (replacement = MITRE `revoke
 - **Rule owner and dates:** library rules are owned by the fictional detection-engineering team (`per-soc-de`), with changelog dates in the company's 2026–2027 timeline. Confirm the team name you want in class.
 - **Positive tests rely on `covers`** (alert names). When a simulator alert is renamed, update the rule's `covers` or CI will report "no positive test alerts".
 - **Baseline noise** is measured on the 3-day query-lab estate; if a longer baseline is added later, thresholds may need re-tuning.
+
+## Added in Phase 6
+- **IPv4 documentation space:** only 21 RFC 5737 addresses remain unused. New scenarios should prefer IPv6 (2001:db8::/32) or reuse an existing intel address on purpose.
+- **Fictional CVE-2027-1180** (S14) is still not in the TIP, because the TIP only accepts catalogued, real CVEs. It joins the TIP when the Phase 3 proposal (use CVE-2019-11510) is approved.
+- **Actor mapping for S24–S45:** the legacy CaseDesk TIP attributes only S1–S23 to actors. Phase 6 extends this by theme (e.g. S31 Kerberoasting → Midnight Loom). The insider, policy and availability scenarios (S8, S22, S24, S32, S33, S36, S40, S43, S44) have no external actor. Confirm.
+- **Case-derived verdicts:** like the legacy CaseDesk TIP, indicators from cases take the verdict analysts reached in that case. This means the TIP shows a past case's conclusion, which is how a real TIP works. Confirm that this is acceptable for the exam cases.

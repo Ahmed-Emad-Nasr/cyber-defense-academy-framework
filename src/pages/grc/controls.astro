@@ -1,0 +1,25 @@
+---
+import Base from "../../layouts/Base.astro";
+import GrcNav from "../../components/GrcNav.astro";
+import { grc } from "../../data/grc.ts";
+const { results, cov, fw, data, label } = grc();
+const k = (s: string) => s.split(" ")[0];
+const C = new Map(data["grc/controls.json"].controls.map((c: any) => [c.id, c]));
+---
+<Base title="Controls & frameworks" root="../" wide>
+  <h1>Controls & frameworks</h1>
+  <GrcNav root="../" here="grc/controls.html" />
+  <p>The unified control library: each control has an objective, an owner, a test and mappings to ISO/IEC 27001:2022, NIST CSF 2.0, NIST SP 800-53 Rev. 5, CIS Controls v8, SOC 2, PCI DSS v4.0, GDPR and Egypt's PDPL (Law 151/2020). Status comes from the test result; "manual" tests show the tester's evidence.</p>
+  <h2>Cross-framework matrix</h2>
+  <div class="tw"><table class="t mx"><tr><th>Control</th><th>Status</th>{fw.map((f: any) => <th>{f.id}</th>)}</tr>
+    {results.map((r: any) => <tr><td><a href={`#${r.id}`}>{r.title}</a></td><td><span class={`pill p-${k(r.status)}`}>{r.status}</span></td>{fw.map((f: any) => <td class="c">{(r.mappings[f.id] ?? []).join(", ") || <span class="mut">—</span>}</td>)}</tr>)}</table></div>
+  <h2>Control details</h2>
+  {results.map((r: any) => { const c: any = C.get(r.id); return <section id={r.id} class="card" style="margin-bottom:10px"><h3>{r.title} <span class={`pill p-${k(r.status)}`}>{r.status}</span></h3>
+    <p>{c.objective}</p><p class="mut">Owner <a href={`../entity/person/${r.owner}.html`}>{label(r.owner)}</a> · {c.frequency} · test: {r.method}</p>
+    <p><b>Result:</b> {r.detail}{r.target !== null && <span class="mut"> (target {r.target})</span>}</p>
+    {c.aliases.length > 0 && <p class="mut">Replaces the framework-specific controls {c.aliases.map((a: string) => <a class="chip" href={`../entity/control/${a}.html`}>{a}</a>)}</p>}</section>; })}
+  <h2>Coverage and gaps per framework</h2>
+  {cov.map((f: any) => <section id={`fw-${f.id}`}><h3>{f.name} <span class="mut">{f.version}</span></h3><p class="mut">Source: {fw.find((x: any) => x.id === f.id).source}</p>
+    <p>{f.rows.map((x: any) => <span class={`chip e-${k(x.status)}`} title={x.controls.join(", ")}>{x.ref}</span>)}</p>
+    <p class="mut">Mapped requirements are those the library addresses; anything not listed here is not covered by a Dark Souls control yet — a gap for the compliance team to assess.</p></section>)}
+</Base>

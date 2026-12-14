@@ -1,0 +1,17 @@
+---
+import Base from "../../layouts/Base.astro";
+import GrcNav from "../../components/GrcNav.astro";
+import { grc } from "../../data/grc.ts";
+const { data, clock } = grc();
+const V = data["grc/vendors.json"].vendors;
+const cur = (d: string | null) => d && Date.parse(clock) - Date.parse(d) <= 365 * 864e5;
+---
+<Base title="Third-party risk" root="../" wide>
+  <h1>Third-party risk</h1>
+  <GrcNav root="../" here="grc/vendors.html" />
+  <p>Vendors are tiered by access and data: tier 1 needs a due-diligence questionnaire (DDQ) every 12 months, a security annex, a right to audit and a breach-notification clause. Incidents involving a vendor are linked here — the BEC look-alike of Supplier One is the classic case.</p>
+  <div class="tw"><table class="t" id="vendor-table"><tr><th>Vendor</th><th>Tier</th><th>Service · data · access</th><th>DDQ</th><th>Breach notice</th><th>Audit right</th><th>Security annex</th><th>Incidents</th></tr>
+    {V.map((v: any) => <tr><td><b>{v.name}</b></td><td>{v.tier}</td><td>{v.service}<br /><span class="mut">{v.data} · {v.access}</span></td><td class={v.tier === 1 && !cur(v.ddq) ? "bad" : ""}>{v.ddq ?? "none"}{v.tier === 1 && !cur(v.ddq) && " — overdue"}</td>
+      <td class={v.tier === 1 && (!v.contract.breachNoticeHours || v.contract.breachNoticeHours > 72) ? "bad" : ""}>{v.contract.breachNoticeHours ? `${v.contract.breachNoticeHours} h` : "none"}</td><td>{v.contract.rightToAudit ? "yes" : "no"}</td><td>{v.contract.securityAnnex ? "yes" : "no"}</td><td>{v.incidents.join("; ") || "—"}</td></tr>)}</table></div>
+  <p class="mut">A breach-notice period longer than 72 hours would make it hard to meet GDPR Art. 33 and PDPL Art. 7 when a processor is breached; tier-1 contracts should ask for 24–48 hours.</p>
+</Base>

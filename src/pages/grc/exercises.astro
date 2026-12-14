@@ -1,0 +1,16 @@
+---
+import Base from "../../layouts/Base.astro";
+import GrcNav from "../../components/GrcNav.astro";
+---
+<Base title="GRC exercises" root="../" wide>
+  <h1>GRC exercises</h1>
+  <GrcNav root="../" here="grc/exercises.html" />
+  <p>Write, then score against the rubric. Your drafts stay in this browser.</p>
+  <h2>1. Write the risk statement</h2>
+  <p>Scenario: the finance team pays suppliers from email instructions; a look-alike supplier domain already reached the AP mailbox (see the Supplier One vendor record). Write one risk statement: cause → event → consequence, the asset or process, likelihood and impact, and the owner or treatment.</p>
+  <div class="ex" data-kind="risk"></div>
+  <h2>2. Assess a control</h2>
+  <p>Assess <a href="controls.html#ctl-dsc-06">MFA for administrative access</a>: state the objective, comment on design and on operating effectiveness, cite evidence (numbers from the control page), conclude, and recommend.</p>
+  <div class="ex" data-kind="control"></div>
+  <script is:inline src="../assets/islands/grc.js"></script>
+</Base>

@@ -1,0 +1,18 @@
+---
+import Base from "../../layouts/Base.astro";
+import GrcNav from "../../components/GrcNav.astro";
+import { grc } from "../../data/grc.ts";
+const { data, label, clock } = grc();
+const R = data["grc/resilience.json"], inv = data["assets/inventory.json"].hosts;
+const last = (s: string) => R.drTests.filter((t: any) => t.service === s).sort((a: any, b: any) => b.date.localeCompare(a.date))[0];
+---
+<Base title="Resilience" root="../" wide>
+  <h1>Business continuity and disaster recovery</h1>
+  <GrcNav root="../" here="grc/resilience.html" />
+  <h2>Business impact analysis</h2>
+  <div class="tw"><table class="t"><tr><th>Service</th><th>RTO</th><th>RPO</th><th>Max tolerable downtime</th><th>Impact</th><th>Servers (backup)</th><th>Last DR test</th></tr>
+    {R.bia.map((b: any) => { const t = last(b.service), hs = inv.filter((h: any) => h.service === b.service && h.class === "server"); const stale = !t || Date.parse(clock) - Date.parse(t.date) > 365 * 864e5; return <tr><td><a href={`../entity/service/${b.service}.html`}>{label(b.service)}</a></td><td>{b.rto}</td><td>{b.rpo}</td><td>{b.mtpd}</td><td>{b.impact}</td>
+      <td>{hs.length ? `${hs.filter((h: any) => h.backup?.covered).length}/${hs.length} covered` : "—"}</td><td class={!t || t.result !== "passed" || stale ? "bad" : "ok"}>{t ? `${t.date} ${t.result} (RTO ${t.achievedRto}, RPO ${t.achievedRpo})${stale ? " — older than 12 months" : ""}` : "never tested"}</td></tr>; })}</table></div>
+  <h2>DR tests</h2><ul>{R.drTests.map((t: any) => <li><b>{t.id}</b> {label(t.service)} — {t.date} — {t.result}{t.note ? ` — ${t.note}` : ""}</li>)}</ul>
+  <h2>Exercises</h2><ul>{R.exercises.map((x: any) => <li><b>{x.title}</b> — {x.date} — {x.participants} — {x.actions} follow-up actions</li>)}</ul>
+</Base>

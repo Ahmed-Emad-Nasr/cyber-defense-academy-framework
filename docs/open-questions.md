@@ -76,3 +76,8 @@ Revoked or deprecated IDs still used in the content (replacement = MITRE `revoke
 ## Added in Phase 7
 - **CA-01 vs the sign-in logs:** CA-01 "Require MFA (all users)" is enabled in the CMDB, but 1,035 of 1,404 sign-ins in the logs are single-factor. Choose one: (a) say in the story that CA-01 was enabled after these logs; (b) set CA-01 to report-only; (c) regenerate the sign-in rows with MFA (this changes several scenarios).
 - **Console clock:** dashboards measure SLA at the latest alert in the selected range plus 30 minutes. The live wall replays scenario time. Confirm this matches how you teach SLAs.
+
+## Added in Phase 9
+- **NIST CSF 2.0** is mapped at category level (e.g. PR.AA, DE.CM). Ask a reviewer to add subcategory IDs if you want that depth.
+- **PDPL data-subject request deadline:** the Executive Regulations set the response period. It was not verified here, so the privacy page shows only the GDPR one-month rule.
+- **Server log coverage (14/95)** reflects which servers appear in the simulator and lab estates. Decide whether the story should say most servers are not yet onboarded to the SIEM, or whether that control should count CMDB log-source onboarding instead.

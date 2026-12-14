@@ -1,0 +1,143 @@
+{
+ "note": "Third-party register (Phase 9, fictional vendors). Tier 1 = critical access or sensitive data; due-diligence (DDQ) reviews are current for 12 months.",
+ "vendors": [
+  {
+   "id": "vnd-supplier-one",
+   "name": "Supplier One (fictional)",
+   "service": "Raw materials supplier",
+   "tier": 1,
+   "data": "Payment details, contacts",
+   "access": "Email, supplier portal",
+   "ddq": "2026-11-20",
+   "contract": {
+    "breachNoticeHours": 24,
+    "rightToAudit": true,
+    "securityAnnex": true
+   },
+   "sla": "Portal 99.5%",
+   "incidents": [
+    "supp1ier-one.example look-alike domain used in BEC (S3)"
+   ]
+  },
+  {
+   "id": "vnd-fastship",
+   "name": "FastShip Logistics (fictional)",
+   "service": "Delivery and customs",
+   "tier": 1,
+   "data": "Customer names and addresses",
+   "access": "Partner VPN, EDI",
+   "ddq": "2025-12-01",
+   "contract": {
+    "breachNoticeHours": 72,
+    "rightToAudit": false,
+    "securityAnnex": true
+   },
+   "sla": "EDI 99%",
+   "incidents": [
+    "fastship-track.example phishing lure"
+   ]
+  },
+  {
+   "id": "vnd-msp-it",
+   "name": "Northline Managed IT (fictional MSP)",
+   "service": "After-hours infrastructure support",
+   "tier": 1,
+   "data": "Admin access to servers",
+   "access": "Jump host with PAM",
+   "ddq": "2027-01-15",
+   "contract": {
+    "breachNoticeHours": 24,
+    "rightToAudit": true,
+    "securityAnnex": true
+   },
+   "sla": "P1 response 30 min",
+   "incidents": []
+  },
+  {
+   "id": "vnd-crm",
+   "name": "CRM SaaS provider (fictional)",
+   "service": "saas-crm",
+   "tier": 2,
+   "data": "Customer contacts, deals",
+   "access": "SSO",
+   "ddq": "2026-06-10",
+   "contract": {
+    "breachNoticeHours": 48,
+    "rightToAudit": false,
+    "securityAnnex": true
+   },
+   "sla": "99.9%",
+   "incidents": []
+  },
+  {
+   "id": "vnd-hris",
+   "name": "HRIS SaaS provider (fictional)",
+   "service": "saas-hris",
+   "tier": 1,
+   "data": "Employee personal and payroll data",
+   "access": "SSO",
+   "ddq": "2026-03-30",
+   "contract": {
+    "breachNoticeHours": 72,
+    "rightToAudit": false,
+    "securityAnnex": true
+   },
+   "sla": "99.9%",
+   "incidents": []
+  },
+  {
+   "id": "vnd-esign",
+   "name": "E-signature SaaS provider (fictional)",
+   "service": "saas-esign",
+   "tier": 2,
+   "data": "Contracts",
+   "access": "SSO",
+   "ddq": "2026-09-01",
+   "contract": {
+    "breachNoticeHours": 72,
+    "rightToAudit": false,
+    "securityAnnex": false
+   },
+   "sla": "99.9%",
+   "incidents": [
+    "esign-verify-docs.example look-alike in phishing"
+   ]
+  },
+  {
+   "id": "vnd-pdfviewer",
+   "name": "PDF Viewer Pro publisher (fictional)",
+   "service": "saas-pdf-viewer-pro",
+   "tier": 3,
+   "data": "Mailbox and files via OAuth",
+   "access": "OAuth consent",
+   "ddq": null,
+   "contract": {
+    "breachNoticeHours": null,
+    "rightToAudit": false,
+    "securityAnnex": false
+   },
+   "sla": "none",
+   "incidents": [
+    "Malicious OAuth app \u2014 consent revoked after investigation"
+   ]
+  },
+  {
+   "id": "vnd-cleaning",
+   "name": "Facility cleaning contractor (fictional)",
+   "service": "Office cleaning",
+   "tier": 3,
+   "data": "None (physical access)",
+   "access": "Badges",
+   "ddq": "2026-02-01",
+   "contract": {
+    "breachNoticeHours": null,
+    "rightToAudit": false,
+    "securityAnnex": false
+   },
+   "sla": "n/a",
+   "incidents": [
+    "Cleaning staff entered the server room (S43)"
+   ]
+  }
+ ]
+}

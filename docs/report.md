@@ -322,3 +322,32 @@ Summaries for 484 cases and 296 alerts must draw their who/where from the CMDB a
 ### Tests
 - `npm test`: 3 new — Linux shell results equal direct counts on the real rows; Windows PowerShell count equals the Event Viewer count; the labs gate passes and catches a dead help command.
 - Browser smoke: 8 new × desktop and mobile — 5 pages load cleanly; Windows XML view, evidence, PowerShell and a graded task that survives a reload; Linux pipes and the evidence-protection refusal; a purple lab played to the model answer.
+
+## Phase 9 report — GRC workspace
+
+**Gate: one control library mapped to eight frameworks, effectiveness computed from data, issues raised from failing controls, a risk register linked both ways to controls and incidents — met.**
+
+### What it does
+- **Control library** (`data/grc/controls.json`, 22 controls; the 18 Phase 2 framework-specific controls are kept as aliases). Each control maps to ISO/IEC 27001:2022 Annex A, NIST CSF 2.0, NIST SP 800-53 Rev. 5, CIS Controls v8, SOC 2 (2017 TSC), PCI DSS v4.0, GDPR and Egypt's PDPL (Law 151/2020). Every control has a test. 18 tests are computed from data (`src/lib/grc/model.ts`): CMDB EDR/patch/backup/encryption, overdue findings outside approved exceptions, privileged-account MFA, server log coverage, change approvals, policy acknowledgements, training, vendor reviews, DPIAs, PDPC transfer licences, DR tests and exception validity. The rest are manual tests with the tester's evidence. Result now: 9 effective, 6 partially effective, 7 not effective.
+- **Assurance:** the audit plan, control tests, issues raised automatically from every control that is not effective (owner, corrective-action plan, due 30 or 60 days), external requests and exceptions.
+- **Policies:** version, review cycle, approval workflow and acknowledgement rate.
+- **Risk register:** inherent L×I. Residual likelihood falls by up to two steps with the effectiveness of the risk's treating controls and rises with confirmed incidents — including alerts the learner closes as TP in the SOC consoles (live, in the browser). Also: a heat map, appetite (residual ≤ 10) and risk acceptances with expiry (the CMDB exceptions).
+- **Third parties:** tiers, DDQ currency, breach-notice terms, audit rights, linked incidents (Supplier One look-alike BEC, the malicious OAuth app).
+- **Privacy:** the DPO (PDPL Art. 8), RoPA, DPIAs, cross-border transfers with PDPC licences (Art. 14/15) and data-subject requests. A **breach notification clock** computes the GDPR Art. 33 (72 h) and PDPL Art. 7 (72 h) deadlines, plus data subjects within three Egyptian working days of the PDPC report (Executive Regulations, Decree 816/2025, Art. 5).
+- **Resilience:** BIA (RTO/RPO/MTPD) per service with backup coverage from the CMDB, DR tests, tabletop exercises.
+- **Exercises:** *write the risk statement* and *assess a control*, each with a rubric score.
+
+### Verification
+- ISO/IEC 27001:2022, NIST CSF 2.0, SP 800-53 Rev. 5, CIS v8, SOC 2, PCI DSS v4.0 and GDPR identifiers were mapped from the published catalogues at the level of confidence each allows. NIST CSF is mapped at category level (e.g. PR.AA) rather than guessing subcategory numbers. The `check:data` gate rejects malformed or impossible IDs (e.g. ISO A.5.38+, CIS > 18, PCI > 12).
+- Egypt PDPL details were checked against current legal summaries (Dec 2026): Art. 7 (72 h to the PDPC), Art. 8 (DPO), Art. 14–15 (transfers), and the Executive Regulations issued by Decree 816/2025.
+
+### Findings the model surfaced (real gaps in the fictional company, kept on purpose)
+- **Vulnerability SLA:** 19 findings are past due outside any exception.
+- **Server logging:** only 14 of 95 servers produced events in the collected estates.
+- **DR tests:** four services have no passed DR test in 12 months; the identity service's last test failed.
+- **Privacy:** the CRM transfer to the US has no PDPC licence; the internal AI assistant has no DPIA.
+- **Vendors:** two tier-1 vendors are past their annual review.
+
+### Tests
+- `npm test`: 6 new — computed results change when the data changes; issues and coverage; residual risk responds to controls and incidents; breach deadlines incl. the Egyptian Fri–Sat weekend; rubrics; gate with negative tests.
+- Browser smoke: 10 new × desktop and mobile — 8 pages; breach clock; exercise scoring persisting across a reload; residual risk updated from SOC actions.

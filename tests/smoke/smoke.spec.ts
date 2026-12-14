@@ -521,3 +521,39 @@ test.describe("Phase 8: VMs and labs (file://)", () => {
     expect(errors).toEqual([]);
   });
 });
+
+test.describe("Phase 9: GRC workspace (file://)", () => {
+  for (const p of ["grc.html", "grc/controls.html", "grc/risks.html", "grc/governance.html", "grc/vendors.html", "grc/privacy.html", "grc/resilience.html", "grc/exercises.html"]) test(`loads ${p} with no errors`, async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto(FILE + p);
+    await page.waitForTimeout(300);
+    expect(errors).toEqual([]);
+    const w = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
+    expect(w[0], "page itself does not scroll sideways").toBeLessThanOrEqual(w[1] + 1);
+  });
+
+  test("breach clock computes deadlines; exercises score and persist", async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto(FILE + "grc/privacy.html");
+    await page.locator("#bAware").fill("2027-04-15T10:00");
+    await expect(page.locator("#breach-table")).toContainText("2027-04-18 10:00 UTC");
+    await page.goto(FILE + "grc/exercises.html");
+    await page.getByLabel("Risk statement").fill("Because finance pays suppliers from email without a call-back, an attacker could cause a fraudulent payment leading to financial loss. Likelihood 4, impact 4. Owner: CFO, mitigate with verification.");
+    await page.locator(".ex[data-kind=risk] button").click();
+    await expect(page.locator(".ex[data-kind=risk] .score")).toContainText("/100");
+    await page.reload();
+    await expect(page.getByLabel("Risk statement")).toHaveValue(/fraudulent payment/);
+    expect(errors).toEqual([]);
+  });
+
+  test("incidents confirmed in the SOC consoles raise residual risk", async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto(FILE + "grc/risks.html");
+    const ks = await page.evaluate(() => Object.entries(JSON.parse(document.getElementById("risk-live")!.dataset.alerts!)).filter(([, v]: any) => v.includes("svc-files")).map(([k]) => k).slice(0, 6));
+    expect(ks.length).toBeGreaterThan(2);
+    await page.evaluate(ks => localStorage.setItem("soc-actions", JSON.stringify(ks.map((k: string, i: number) => ({ id: "t" + i, t: i, by: "t", kind: "close", target: k, verdict: "TP" })))), ks);
+    await page.reload();
+    await expect(page.locator('tr[data-risk="risk-ransomware"] .inc')).toContainText("incident(s) you confirmed");
+    expect(errors).toEqual([]);
+  });
+});

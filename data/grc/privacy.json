@@ -1,0 +1,142 @@
+{
+ "note": "Privacy registers (Phase 9, fictional). Deadlines in the breach workflow are computed from the time the company became aware: GDPR Art. 33 \u2014 72 h to the supervisory authority; Egypt PDPL Art. 7 \u2014 72 h to the PDPC, then data subjects within three working days (Executive Regulations Art. 5).",
+ "ropa": [
+  {
+   "id": "pa-payroll",
+   "activity": "Payroll and HR administration",
+   "dept": "dept-hr",
+   "subjects": "Employees",
+   "data": "Identity, bank details, salary, national ID",
+   "basis": "Contract / legal obligation",
+   "retention": "Employment + 10 years",
+   "systems": [
+    "saas-hris"
+   ],
+   "highRisk": true,
+   "dpia": "dpia-01"
+  },
+  {
+   "id": "pa-portal",
+   "activity": "Customer portal accounts and orders",
+   "dept": "dept-sal",
+   "subjects": "Customer contacts",
+   "data": "Name, email, phone, delivery address",
+   "basis": "Contract",
+   "retention": "Account life + 3 years",
+   "systems": [
+    "svc-portal"
+   ],
+   "highRisk": false,
+   "dpia": null
+  },
+  {
+   "id": "pa-marketing",
+   "activity": "Newsletter and marketing email",
+   "dept": "dept-mkt",
+   "subjects": "Prospects and customers",
+   "data": "Name, email, preferences",
+   "basis": "Consent",
+   "retention": "Until consent withdrawn",
+   "systems": [
+    "saas-bulk-mailer"
+   ],
+   "highRisk": false,
+   "dpia": null
+  },
+  {
+   "id": "pa-cctv",
+   "activity": "CCTV and badge access",
+   "dept": "dept-it",
+   "subjects": "Staff and visitors",
+   "data": "Images, badge events",
+   "basis": "Legitimate interest",
+   "retention": "30 days (badge 1 year)",
+   "systems": [
+    "svc-facilities"
+   ],
+   "highRisk": true,
+   "dpia": "dpia-02"
+  },
+  {
+   "id": "pa-ai",
+   "activity": "Internal AI assistant over company documents",
+   "dept": "dept-it",
+   "subjects": "Staff, customers named in documents",
+   "data": "Any data in indexed documents",
+   "basis": "Legitimate interest",
+   "retention": "Index rebuilt monthly",
+   "systems": [
+    "svc-internal-apps"
+   ],
+   "highRisk": true,
+   "dpia": null
+  }
+ ],
+ "dpias": [
+  {
+   "id": "dpia-01",
+   "activity": "pa-payroll",
+   "status": "approved",
+   "date": "2026-08-10",
+   "residual": "low"
+  },
+  {
+   "id": "dpia-02",
+   "activity": "pa-cctv",
+   "status": "approved",
+   "date": "2026-05-02",
+   "residual": "medium"
+  }
+ ],
+ "transfers": [
+  {
+   "id": "tr-01",
+   "data": "HR records (HRIS)",
+   "to": "EU (provider region)",
+   "basis": "Contract + PDPC licence",
+   "licence": "PDPC licence on file (fictional ref EG-TR-2026-118)"
+  },
+  {
+   "id": "tr-02",
+   "data": "CRM contacts",
+   "to": "United States (provider region)",
+   "basis": "Standard contractual clauses",
+   "licence": null
+  },
+  {
+   "id": "tr-03",
+   "data": "Backups",
+   "to": "Cloud region me-central (fictional)",
+   "basis": "Contract",
+   "licence": "PDPC licence on file (fictional ref EG-TR-2026-121)"
+  }
+ ],
+ "dsrs": [
+  {
+   "id": "dsr-01",
+   "type": "access",
+   "received": "2027-03-20",
+   "law": "GDPR",
+   "status": "closed",
+   "closed": "2027-04-05"
+  },
+  {
+   "id": "dsr-02",
+   "type": "erasure",
+   "received": "2027-04-02",
+   "law": "GDPR",
+   "status": "open"
+  },
+  {
+   "id": "dsr-03",
+   "type": "rectification",
+   "received": "2027-04-08",
+   "law": "PDPL",
+   "status": "open"
+  }
+ ],
+ "dpo": {
+  "person": "per-a-osman",
+  "note": "Compliance Officer A. Osman is the appointed Data Protection Officer (PDPL Art. 8)."
+ }
+}

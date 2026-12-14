@@ -1,0 +1,98 @@
+{
+ "note": "Resilience (Phase 9, fictional): business impact analysis per business service, DR tests, backup restore checks and exercises.",
+ "bia": [
+  {
+   "service": "svc-erp",
+   "rto": "4h",
+   "rpo": "1h",
+   "mtpd": "24h",
+   "impact": "Orders, invoicing and stock stop"
+  },
+  {
+   "service": "svc-mail",
+   "rto": "8h",
+   "rpo": "4h",
+   "mtpd": "72h",
+   "impact": "Customer and supplier communication"
+  },
+  {
+   "service": "svc-portal",
+   "rto": "8h",
+   "rpo": "1h",
+   "mtpd": "48h",
+   "impact": "Customer ordering"
+  },
+  {
+   "service": "svc-files",
+   "rto": "24h",
+   "rpo": "24h",
+   "mtpd": "5d",
+   "impact": "Shared documents"
+  },
+  {
+   "service": "svc-identity",
+   "rto": "2h",
+   "rpo": "1h",
+   "mtpd": "8h",
+   "impact": "Nobody can sign in"
+  },
+  {
+   "service": "svc-backup",
+   "rto": "24h",
+   "rpo": "24h",
+   "mtpd": "5d",
+   "impact": "Recovery capability"
+  }
+ ],
+ "drTests": [
+  {
+   "id": "dr-2026-1",
+   "service": "svc-erp",
+   "date": "2026-10-18",
+   "result": "passed",
+   "achievedRto": "3h10m",
+   "achievedRpo": "40m"
+  },
+  {
+   "id": "dr-2026-2",
+   "service": "svc-identity",
+   "date": "2026-07-04",
+   "result": "failed",
+   "achievedRto": "5h",
+   "achievedRpo": "1h",
+   "note": "Second DC restore needed a manual metadata clean-up"
+  },
+  {
+   "id": "dr-2025-3",
+   "service": "svc-mail",
+   "date": "2025-11-12",
+   "result": "passed",
+   "achievedRto": "6h",
+   "achievedRpo": "2h"
+  },
+  {
+   "id": "dr-2026-4",
+   "service": "svc-portal",
+   "date": "2026-12-06",
+   "result": "passed",
+   "achievedRto": "4h",
+   "achievedRpo": "55m"
+  }
+ ],
+ "exercises": [
+  {
+   "id": "ttx-2026-2",
+   "title": "Tabletop: ransomware on the file servers",
+   "date": "2026-11-25",
+   "participants": "CIO, CISO, SOC lead, legal, comms",
+   "actions": 3
+  },
+  {
+   "id": "ttx-2026-1",
+   "title": "Tabletop: supplier BEC and payment fraud",
+   "date": "2026-05-14",
+   "participants": "CFO, finance, SOC",
+   "actions": 2
+  }
+ ]
+}

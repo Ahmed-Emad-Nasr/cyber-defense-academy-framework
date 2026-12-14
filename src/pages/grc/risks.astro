@@ -1,0 +1,25 @@
+---
+import Base from "../../layouts/Base.astro";
+import GrcNav from "../../components/GrcNav.astro";
+import { grc } from "../../data/grc.ts";
+import { APPETITE } from "../../lib/grc/model.ts";
+const { risks, label, data } = grc();
+const k = (s: string) => s.split(" ")[0];
+const svcOf = new Map(data["assets/inventory.json"].hosts.map((h: any) => [h.id, h.service]));
+const alertSvc = Object.fromEntries(data["sim/scenarios.json"].flatMap((sc: any) => sc.alerts.map((a: any) => [`${sc.id}#${a.id}`, [...new Set((a.refs ?? []).map((r: string) => svcOf.get(r) ?? (r.startsWith("svc-") ? r : null)).filter(Boolean))]])).filter(([, v]: any) => v.length));
+const heat = (l: number, i: number) => risks.filter((r: any) => r.residualLikelihood === l && r.impact === i);
+---
+<Base title="Risk register" root="../" wide>
+  <h1>Risk register</h1>
+  <GrcNav root="../" here="grc/risks.html" />
+  <p>Inherent risk is likelihood × impact before controls. Residual likelihood drops by up to two steps as the treating controls become effective, and rises again with confirmed incidents — including the ones <b>you</b> confirm in the SOC consoles (closing an alert as TP that touches the risk's services). Risk appetite: residual ≤ {APPETITE}; above it the risk needs treatment or a time-limited acceptance.</p>
+  <div id="risk-live" data-risks={JSON.stringify(risks.map((r: any) => ({ id: r.id, l: r.residualLikelihood, i: r.impact, assets: r.assets })))} data-alerts={JSON.stringify(alertSvc)}></div>
+  <div class="cols"><section><h2>Residual heat map</h2><div class="heat5"><div></div>{[1, 2, 3, 4, 5].map(i => <div class="mut">I{i}</div>)}
+    {[5, 4, 3, 2, 1].map(l => <><div class="mut">L{l}</div>{[1, 2, 3, 4, 5].map(i => { const rs = heat(l, i); return <div style={`background:${l * i > 15 ? "rgba(248,113,113,.45)" : l * i > APPETITE ? "rgba(251,146,60,.35)" : l * i > 5 ? "rgba(251,191,36,.25)" : "rgba(74,222,128,.2)"}`} title={rs.map((r: any) => r.title).join("; ")}>{rs.length || ""}</div>; })}</>)}</div></section>
+    <section><h2>KRIs and acceptances</h2><ul>{risks.flatMap((r: any) => r.acceptances.map((a: any) => <li><b>{a.id}</b> accepts part of “{r.title}” until {a.expires} ({a.expired ? <span class="bad">expired</span> : "valid"}) — approved by {label(a.approver)}</li>))}</ul></section></div>
+  <div class="tw"><table class="t" id="risk-table"><tr><th>Risk</th><th>Owner</th><th class="n">Inherent</th><th class="n">Residual</th><th>Treating controls</th><th>Treatment</th></tr>
+    {risks.map((r: any) => <tr id={r.id} data-risk={r.id}><td><a href={`../entity/risk/${r.id}.html`}>{r.title}</a><br /><span class="mut">{r.assets.map((a: string) => label(a)).join(", ")}</span></td><td>{label(r.owner)}</td><td class="n">{r.likelihood}×{r.impact} = <b>{r.inherent}</b></td>
+      <td class={`n ${r.overAppetite ? "bad" : "ok"}`}><span class="res">{r.residualLikelihood}×{r.impact} = <b>{r.residual}</b></span><br /><span class="mut inc"></span></td>
+      <td>{r.controls.map((c: any) => <a class={`chip e-${k(c.status)}`} href={`controls.html#${c.id}`}>{c.title}</a>)}</td><td>{r.treatment}</td></tr>)}</table></div>
+  <script is:inline src="../assets/islands/grc.js"></script>
+</Base>

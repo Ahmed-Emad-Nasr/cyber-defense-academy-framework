@@ -135,7 +135,7 @@ export async function bundleClient(outRoot = PUB) {
     external: ["js-yaml"], jsx: "automatic", jsxImportSource: "preact", logLevel: "warning",
   };
   await esbuild.build({ ...common, entryPoints: [path.join(ROOT, "src/client/legacy-lib.entry.ts")], outfile: path.join(outRoot, "assets/lib/cda-lib.js"), banner: { js: COPYRIGHT } });
-  for (const [entry, out] of [["route-index.entry.tsx", "route-index.js"], ["entity-search.entry.tsx", "entity-search.js"], ["entity-page.entry.ts", "entity.js"], ["entity-panel.entry.ts", "entity-panel.js"], ["cmdb-table.entry.tsx", "cmdb-table.js"], ["summary.entry.ts", "summary.js"], ["detections.entry.ts", "detections.js"], ["tip.entry.tsx", "tip.js"], ["soc.entry.tsx", "soc.js"], ["vm.entry.tsx", "vm.js"]]) {
+  for (const [entry, out] of [["route-index.entry.tsx", "route-index.js"], ["entity-search.entry.tsx", "entity-search.js"], ["entity-page.entry.ts", "entity.js"], ["entity-panel.entry.ts", "entity-panel.js"], ["cmdb-table.entry.tsx", "cmdb-table.js"], ["summary.entry.ts", "summary.js"], ["detections.entry.ts", "detections.js"], ["tip.entry.tsx", "tip.js"], ["soc.entry.tsx", "soc.js"], ["vm.entry.tsx", "vm.js"], ["grc.entry.ts", "grc.js"]]) {
     await esbuild.build({ ...common, entryPoints: [path.join(ROOT, "src/client", entry)], outfile: path.join(outRoot, "assets/islands", out), banner: { js: COPYRIGHT } });
   }
   // the rule editor bundles its own js-yaml (load + dump); the legacy yaml-lite.js only parses
@@ -154,6 +154,7 @@ export function writeServiceWorker(dir: string) {
     ...list("tip", /\.html$/).sort(), // threat intelligence platform
     ...list("soc", /\.html$/).sort(), // SOC consoles
     ...list("vm", /\.html$/).sort(), // VMs and labs
+    ...list("grc", /\.html$/).sort(), // GRC workspace
     "manifest.webmanifest", "imgs/app-icon.svg",
     ...list("assets", /\.(js|css|woff2)$/).sort(),
     ...list("data", /^m\d+\.js$|^advanced\.js$/).sort((a, b) => a.localeCompare(b, "en", { numeric: true })),

@@ -1,0 +1,737 @@
+{
+ "note": "Unified control library (Phase 9): one control, mapped to several frameworks. Effectiveness is computed from the company data where a metric exists; 'manual' controls carry the tester's evidence. Aliases keep the Phase 2 framework-specific control IDs.",
+ "controls": [
+  {
+   "id": "ctl-dsc-01",
+   "title": "Asset inventory",
+   "objective": "Every device, application and cloud resource is in the CMDB with an owner and criticality.",
+   "owner": "per-a-helmy",
+   "frequency": "continuous",
+   "mappings": {
+    "iso27001": [
+     "A.5.9"
+    ],
+    "nistcsf": [
+     "ID.AM"
+    ],
+    "nist80053": [
+     "CM-8"
+    ],
+    "cis8": [
+     "1.1"
+    ],
+    "soc2": [
+     "CC6.1"
+    ],
+    "pcidss4": [
+     "12.5.1"
+    ]
+   },
+   "test": {
+    "metric": "inventory-owned",
+    "target": 1.0,
+    "method": "Share of CMDB assets with an owner"
+   },
+   "aliases": []
+  },
+  {
+   "id": "ctl-dsc-02",
+   "title": "Endpoint protection on all supported devices",
+   "objective": "Every supported endpoint and server runs a healthy EDR sensor.",
+   "owner": "per-soc-lead",
+   "frequency": "continuous",
+   "mappings": {
+    "iso27001": [
+     "A.8.7"
+    ],
+    "nistcsf": [
+     "DE.CM"
+    ],
+    "nist80053": [
+     "SI-3",
+     "SI-4"
+    ],
+    "cis8": [
+     "10.1"
+    ],
+    "soc2": [
+     "CC6.8"
+    ],
+    "pcidss4": [
+     "5.2.1"
+    ]
+   },
+   "test": {
+    "metric": "edr-healthy",
+    "target": "policy.edrTarget",
+    "method": "Share of agent-capable hosts with a healthy sensor (CMDB)"
+   },
+   "aliases": [
+    "ctl-soc2-cc7-2"
+   ]
+  },
+  {
+   "id": "ctl-dsc-03",
+   "title": "Patch and vulnerability remediation within SLA",
+   "objective": "Vulnerabilities are fixed within the SLA for their severity; exceptions are approved and time-limited.",
+   "owner": "per-a-helmy",
+   "frequency": "monthly",
+   "mappings": {
+    "iso27001": [
+     "A.8.8"
+    ],
+    "nistcsf": [
+     "ID.RA",
+     "PR.PS"
+    ],
+    "nist80053": [
+     "RA-5",
+     "SI-2"
+    ],
+    "cis8": [
+     "7.1"
+    ],
+    "soc2": [
+     "CC7.1"
+    ],
+    "pcidss4": [
+     "6.3.3",
+     "11.3.1"
+    ]
+   },
+   "test": {
+    "metric": "vuln-sla",
+    "target": 0,
+    "method": "Open findings past their due date at the company clock (excluding approved exceptions)"
+   },
+   "aliases": []
+  },
+  {
+   "id": "ctl-dsc-04",
+   "title": "Patch level current",
+   "objective": "Operating systems are on the current monthly patch level.",
+   "owner": "per-a-helmy",
+   "frequency": "monthly",
+   "mappings": {
+    "iso27001": [
+     "A.8.8"
+    ],
+    "nistcsf": [
+     "PR.PS"
+    ],
+    "nist80053": [
+     "SI-2"
+    ],
+    "cis8": [
+     "7.3"
+    ],
+    "pcidss4": [
+     "6.3.3"
+    ]
+   },
+   "test": {
+    "metric": "patch-current",
+    "target": "policy.patchTarget",
+    "method": "Share of patchable hosts on the current level (CMDB)"
+   },
+   "aliases": []
+  },
+  {
+   "id": "ctl-dsc-05",
+   "title": "Backups of critical servers",
+   "objective": "Every server holding business data is in a backup job and restores are tested.",
+   "owner": "per-cio",
+   "frequency": "daily",
+   "mappings": {
+    "iso27001": [
+     "A.8.13"
+    ],
+    "nistcsf": [
+     "PR.DS"
+    ],
+    "nist80053": [
+     "CP-9"
+    ],
+    "cis8": [
+     "11.2"
+    ],
+    "soc2": [
+     "A1.2"
+    ],
+    "pcidss4": [
+     "12.10.1"
+    ]
+   },
+   "test": {
+    "metric": "backup-covered",
+    "target": 0.95,
+    "method": "Share of servers covered by a backup job (CMDB)"
+   },
+   "aliases": [
+    "ctl-iso-a-8-13",
+    "ctl-soc2-a1-2"
+   ]
+  },
+  {
+   "id": "ctl-dsc-06",
+   "title": "MFA for administrative access",
+   "objective": "Every privileged account uses phishing-resistant or app-based MFA.",
+   "owner": "per-ciso",
+   "frequency": "continuous",
+   "mappings": {
+    "iso27001": [
+     "A.8.5",
+     "A.8.2"
+    ],
+    "nistcsf": [
+     "PR.AA"
+    ],
+    "nist80053": [
+     "IA-2",
+     "AC-6"
+    ],
+    "cis8": [
+     "6.5"
+    ],
+    "soc2": [
+     "CC6.1"
+    ],
+    "pcidss4": [
+     "8.4.2"
+    ]
+   },
+   "test": {
+    "metric": "admin-mfa",
+    "target": 1.0,
+    "method": "Share of privileged accounts with MFA other than none/SMS (directory)"
+   },
+   "aliases": [
+    "ctl-iso-a-5-15",
+    "ctl-soc2-cc6-1"
+   ]
+  },
+  {
+   "id": "ctl-dsc-07",
+   "title": "Logging of security-relevant events",
+   "objective": "Security events from every critical system reach the SIEM.",
+   "owner": "per-soc-lead",
+   "frequency": "continuous",
+   "mappings": {
+    "iso27001": [
+     "A.8.15"
+    ],
+    "nistcsf": [
+     "DE.CM"
+    ],
+    "nist80053": [
+     "AU-2",
+     "AU-6"
+    ],
+    "cis8": [
+     "8.2"
+    ],
+    "soc2": [
+     "CC7.2"
+    ],
+    "pcidss4": [
+     "10.2.1"
+    ]
+   },
+   "test": {
+    "metric": "server-logging",
+    "target": 0.95,
+    "method": "Share of servers whose logs reached the SIEM (observed rows per asset)"
+   },
+   "aliases": [
+    "ctl-iso-a-8-15"
+   ]
+  },
+  {
+   "id": "ctl-dsc-08",
+   "title": "Security monitoring and alert triage",
+   "objective": "Alerts are triaged within the SLA by the 24\u00d77 SOC.",
+   "owner": "per-soc-lead",
+   "frequency": "continuous",
+   "mappings": {
+    "iso27001": [
+     "A.8.16",
+     "A.5.25"
+    ],
+    "nistcsf": [
+     "DE.AE"
+    ],
+    "nist80053": [
+     "SI-4",
+     "IR-4"
+    ],
+    "cis8": [
+     "13.1"
+    ],
+    "soc2": [
+     "CC7.2",
+     "CC7.3"
+    ],
+    "pcidss4": [
+     "10.4.1"
+    ]
+   },
+   "test": {
+    "metric": "manual",
+    "status": "effective",
+    "evidence": "Shift rota with L1/L2/L3 coverage (organisation.json); alert SLAs defined per severity",
+    "method": "Review shift coverage and SLA definitions"
+   },
+   "aliases": [
+    "ctl-iso-a-8-16",
+    "ctl-iso-a-5-25",
+    "ctl-soc2-cc7-3"
+   ]
+  },
+  {
+   "id": "ctl-dsc-09",
+   "title": "Incident response plan and exercises",
+   "objective": "An incident response plan exists, is approved, and is exercised at least yearly.",
+   "owner": "per-ciso",
+   "frequency": "annual",
+   "mappings": {
+    "iso27001": [
+     "A.5.24",
+     "A.5.26"
+    ],
+    "nistcsf": [
+     "RS.MA"
+    ],
+    "nist80053": [
+     "IR-4",
+     "IR-8"
+    ],
+    "cis8": [
+     "17.1"
+    ],
+    "soc2": [
+     "CC7.4"
+    ],
+    "pcidss4": [
+     "12.10.1"
+    ]
+   },
+   "test": {
+    "metric": "tabletop-12m",
+    "target": 1,
+    "method": "At least one tabletop or live exercise in the last 12 months (resilience register)"
+   },
+   "aliases": [
+    "ctl-iso-a-5-24",
+    "ctl-iso-a-5-26",
+    "ctl-soc2-cc7-4"
+   ]
+  },
+  {
+   "id": "ctl-dsc-10",
+   "title": "Lessons learned feed detections",
+   "objective": "Every major incident ends with a review whose actions change detections or controls.",
+   "owner": "per-soc-lead",
+   "frequency": "after incidents",
+   "mappings": {
+    "iso27001": [
+     "A.5.27"
+    ],
+    "nistcsf": [
+     "ID.IM"
+    ],
+    "nist80053": [
+     "IR-4"
+    ],
+    "soc2": [
+     "CC7.5"
+    ]
+   },
+   "test": {
+    "metric": "manual",
+    "status": "partially effective",
+    "evidence": "Detection library changelogs cite cases (e.g. det-001 v1 after case EDR-1207); not every case has a review record",
+    "method": "Sample five major cases for a lessons-learned record"
+   },
+   "aliases": [
+    "ctl-iso-a-5-27"
+   ]
+  },
+  {
+   "id": "ctl-dsc-11",
+   "title": "Evidence handling and chain of custody",
+   "objective": "Evidence is collected, hashed and logged with custody records.",
+   "owner": "per-soc-ir",
+   "frequency": "per incident",
+   "mappings": {
+    "iso27001": [
+     "A.5.28"
+    ],
+    "nistcsf": [
+     "RS.AN"
+    ],
+    "nist80053": [
+     "IR-4",
+     "AU-9"
+    ]
+   },
+   "test": {
+    "metric": "manual",
+    "status": "effective",
+    "evidence": "DFIR labs and the VM evidence registers record hashes and collectors",
+    "method": "Inspect two evidence registers"
+   },
+   "aliases": [
+    "ctl-iso-a-5-28"
+   ]
+  },
+  {
+   "id": "ctl-dsc-12",
+   "title": "Change management",
+   "objective": "Changes are requested, risk-rated and approved before implementation.",
+   "owner": "per-cio",
+   "frequency": "per change",
+   "mappings": {
+    "iso27001": [
+     "A.8.32"
+    ],
+    "nistcsf": [
+     "PR.PS"
+    ],
+    "nist80053": [
+     "CM-3"
+    ],
+    "cis8": [
+     "4.1"
+    ],
+    "soc2": [
+     "CC8.1"
+    ],
+    "pcidss4": [
+     "6.5.1"
+    ]
+   },
+   "test": {
+    "metric": "changes-approved",
+    "target": 1.0,
+    "method": "Share of change tickets with an approver (governance)"
+   },
+   "aliases": [
+    "ctl-iso-a-8-32",
+    "ctl-soc2-cc8-1"
+   ]
+  },
+  {
+   "id": "ctl-dsc-13",
+   "title": "Acceptable use and classification",
+   "objective": "Users accept the acceptable-use policy and label data by classification.",
+   "owner": "per-ciso",
+   "frequency": "annual",
+   "mappings": {
+    "iso27001": [
+     "A.5.10",
+     "A.5.12"
+    ],
+    "nistcsf": [
+     "GV.PO"
+    ],
+    "nist80053": [
+     "PL-4"
+    ],
+    "cis8": [
+     "3.7"
+    ],
+    "soc2": [
+     "CC2.2"
+    ]
+   },
+   "test": {
+    "metric": "attestation",
+    "policy": "pol-aup",
+    "target": 0.95,
+    "method": "Policy acknowledgement completion"
+   },
+   "aliases": [
+    "ctl-iso-a-5-10",
+    "ctl-iso-a-5-12"
+   ]
+  },
+  {
+   "id": "ctl-dsc-14",
+   "title": "Security awareness and phishing simulation",
+   "objective": "Staff complete annual training; phishing-simulation click rates fall.",
+   "owner": "per-ciso",
+   "frequency": "annual",
+   "mappings": {
+    "iso27001": [
+     "A.6.3"
+    ],
+    "nistcsf": [
+     "PR.AT"
+    ],
+    "nist80053": [
+     "AT-2"
+    ],
+    "cis8": [
+     "14.1"
+    ],
+    "soc2": [
+     "CC2.2"
+    ],
+    "pcidss4": [
+     "12.6.1",
+     "5.4.1"
+    ]
+   },
+   "test": {
+    "metric": "training",
+    "target": 0.9,
+    "method": "Training completion across departments (awareness register)"
+   },
+   "aliases": []
+  },
+  {
+   "id": "ctl-dsc-15",
+   "title": "Supplier security",
+   "objective": "Critical suppliers are assessed before contract and reviewed yearly; contracts carry breach-notification terms.",
+   "owner": "per-cfo",
+   "frequency": "annual",
+   "mappings": {
+    "iso27001": [
+     "A.5.19",
+     "A.5.21"
+    ],
+    "nistcsf": [
+     "GV.SC"
+    ],
+    "nist80053": [
+     "SA-9",
+     "SR-6"
+    ],
+    "cis8": [
+     "15.1"
+    ],
+    "soc2": [
+     "CC9.2"
+    ],
+    "pcidss4": [
+     "12.8.1"
+    ],
+    "gdpr": [
+     "Art. 28"
+    ]
+   },
+   "test": {
+    "metric": "vendor-reviewed",
+    "target": 1.0,
+    "method": "Share of tier-1 vendors with a current due-diligence review"
+   },
+   "aliases": []
+  },
+  {
+   "id": "ctl-dsc-16",
+   "title": "Personal data breach notification",
+   "objective": "Breaches of personal data are assessed and notified within the legal deadlines.",
+   "owner": "per-a-osman",
+   "frequency": "per incident",
+   "mappings": {
+    "iso27001": [
+     "A.5.34",
+     "A.5.24"
+    ],
+    "nistcsf": [
+     "RS.CO"
+    ],
+    "nist80053": [
+     "IR-6"
+    ],
+    "gdpr": [
+     "Art. 33",
+     "Art. 34"
+    ],
+    "egpdpl": [
+     "Art. 7"
+    ]
+   },
+   "test": {
+    "metric": "breach-clocks",
+    "target": 0,
+    "method": "Breach decisions past their notification deadline (privacy register)"
+   },
+   "aliases": []
+  },
+  {
+   "id": "ctl-dsc-17",
+   "title": "Records of processing and DPIAs",
+   "objective": "Processing activities are recorded; high-risk processing has a DPIA.",
+   "owner": "per-a-osman",
+   "frequency": "annual",
+   "mappings": {
+    "iso27001": [
+     "A.5.34"
+    ],
+    "nistcsf": [
+     "GV.PO"
+    ],
+    "gdpr": [
+     "Art. 30",
+     "Art. 35"
+    ],
+    "egpdpl": [
+     "Art. 8"
+    ]
+   },
+   "test": {
+    "metric": "dpia",
+    "target": 1.0,
+    "method": "High-risk processing activities with a completed DPIA"
+   },
+   "aliases": []
+  },
+  {
+   "id": "ctl-dsc-18",
+   "title": "Cross-border transfers",
+   "objective": "Personal data leaves Egypt or the EU only with a legal basis and, in Egypt, a PDPC licence.",
+   "owner": "per-a-osman",
+   "frequency": "per transfer",
+   "mappings": {
+    "iso27001": [
+     "A.5.34"
+    ],
+    "gdpr": [
+     "Art. 44",
+     "Art. 46"
+    ],
+    "egpdpl": [
+     "Art. 14",
+     "Art. 15"
+    ]
+   },
+   "test": {
+    "metric": "transfers",
+    "target": 1.0,
+    "method": "Transfers with a documented legal basis/licence"
+   },
+   "aliases": []
+  },
+  {
+   "id": "ctl-dsc-19",
+   "title": "Business continuity and DR testing",
+   "objective": "Critical services have RTO/RPO, plans, and a DR test in the last 12 months that met them.",
+   "owner": "per-cio",
+   "frequency": "annual",
+   "mappings": {
+    "iso27001": [
+     "A.5.29",
+     "A.5.30"
+    ],
+    "nistcsf": [
+     "RC.RP"
+    ],
+    "nist80053": [
+     "CP-2",
+     "CP-4"
+    ],
+    "soc2": [
+     "A1.3"
+    ],
+    "pcidss4": [
+     "12.10.2"
+    ]
+   },
+   "test": {
+    "metric": "dr-tested",
+    "target": 1.0,
+    "method": "Critical services with a passed DR test in the last 12 months"
+   },
+   "aliases": []
+  },
+  {
+   "id": "ctl-dsc-20",
+   "title": "Encryption of portable devices",
+   "objective": "Laptops, workstations and kiosks use full-disk encryption.",
+   "owner": "per-a-helmy",
+   "frequency": "continuous",
+   "mappings": {
+    "iso27001": [
+     "A.8.1"
+    ],
+    "nistcsf": [
+     "PR.DS"
+    ],
+    "nist80053": [
+     "SC-28"
+    ],
+    "cis8": [
+     "3.6"
+    ],
+    "pcidss4": [
+     "3.5.1"
+    ],
+    "gdpr": [
+     "Art. 32"
+    ]
+   },
+   "test": {
+    "metric": "encryption",
+    "target": 0.98,
+    "method": "Share of portable devices with disk encryption (CMDB)"
+   },
+   "aliases": []
+  },
+  {
+   "id": "ctl-dsc-21",
+   "title": "Exceptions are approved and time-limited",
+   "objective": "Every control exception has an approver, compensating controls and an expiry that has not passed.",
+   "owner": "per-ciso",
+   "frequency": "monthly",
+   "mappings": {
+    "iso27001": [
+     "A.5.31"
+    ],
+    "nistcsf": [
+     "GV.RM"
+    ],
+    "nist80053": [
+     "PM-9"
+    ],
+    "soc2": [
+     "CC3.2"
+    ]
+   },
+   "test": {
+    "metric": "exceptions-valid",
+    "target": 1.0,
+    "method": "Exceptions with approver, compensating controls and a future expiry (CMDB)"
+   },
+   "aliases": []
+  },
+  {
+   "id": "ctl-dsc-22",
+   "title": "Threat intelligence informs defence",
+   "objective": "Relevant threat intelligence is collected, assessed and turned into detections.",
+   "owner": "per-soc-lead",
+   "frequency": "continuous",
+   "mappings": {
+    "iso27001": [
+     "A.5.7"
+    ],
+    "nistcsf": [
+     "ID.RA"
+    ],
+    "nist80053": [
+     "PM-16"
+    ],
+    "soc2": [
+     "CC3.2"
+    ]
+   },
+   "test": {
+    "metric": "manual",
+    "status": "effective",
+    "evidence": "TIP with measured feed quality and indicator-to-rule drafts",
+    "method": "Review TIP feed quality and rules created from intelligence"
+   },
+   "aliases": []
+  }
+ ]
+}

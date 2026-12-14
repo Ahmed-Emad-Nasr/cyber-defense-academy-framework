@@ -1,0 +1,22 @@
+---
+import Base from "../../layouts/Base.astro";
+import GrcNav from "../../components/GrcNav.astro";
+import { grc } from "../../data/grc.ts";
+const { data, label } = grc();
+const P = data["grc/privacy.json"];
+---
+<Base title="Privacy" root="../" wide>
+  <h1>Privacy</h1>
+  <GrcNav root="../" here="grc/privacy.html" />
+  <p>Data Protection Officer: <a href={`../entity/person/${P.dpo.person}.html`}>{label(P.dpo.person)}</a> — {P.dpo.note}</p>
+  <h2 id="breach">Breach notification decision</h2>
+  <div id="breach-tool" class="card"><p class="mut">The breach clock needs JavaScript.</p></div>
+  <h2>Record of processing activities</h2>
+  <div class="tw"><table class="t"><tr><th>Activity</th><th>Department</th><th>Data subjects · data</th><th>Legal basis</th><th>Retention</th><th>Risk</th><th>DPIA</th></tr>{P.ropa.map((r: any) => <tr><td>{r.activity}</td><td>{label(r.dept)}</td><td>{r.subjects} · {r.data}</td><td>{r.basis}</td><td>{r.retention}</td><td>{r.highRisk ? "high" : "normal"}</td><td class={r.highRisk && !r.dpia ? "bad" : ""}>{r.dpia ?? (r.highRisk ? "missing" : "—")}</td></tr>)}</table></div>
+  <h2>Cross-border transfers</h2>
+  <div class="tw"><table class="t"><tr><th>Data</th><th>Destination</th><th>Basis</th><th>PDPC licence (Art. 14)</th></tr>{P.transfers.map((t: any) => <tr><td>{t.data}</td><td>{t.to}</td><td>{t.basis}</td><td class={!t.licence ? "bad" : ""}>{t.licence ?? "missing — a transfer out of Egypt needs a licence unless an Art. 15 exception applies"}</td></tr>)}</table></div>
+  <h2>Data-subject requests</h2>
+  <div class="tw"><table class="t"><tr><th>Request</th><th>Type</th><th>Law</th><th>Received</th><th>Status</th></tr>{P.dsrs.map((x: any) => <tr><td>{x.id}</td><td>{x.type}</td><td>{x.law}</td><td>{x.received}</td><td>{x.status}{x.closed ? ` (${x.closed})` : ""}</td></tr>)}</table></div>
+  <p class="mut">GDPR Art. 12(3): answer within one month of receipt (extendable by two months for complex requests). The PDPL request deadline is set by the Executive Regulations — see docs/open-questions.md.</p>
+  <script is:inline src="../assets/islands/grc.js"></script>
+</Base>

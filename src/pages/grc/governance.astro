@@ -1,0 +1,28 @@
+---
+import Base from "../../layouts/Base.astro";
+import GrcNav from "../../components/GrcNav.astro";
+import { grc } from "../../data/grc.ts";
+const { data, issues, label, results } = grc();
+const G = data["company/governance.json"], A = data["grc/assurance.json"];
+const att = (p: string) => A.attestations.find((a: any) => a.policy === p);
+const pct = (a: number, b: number) => `${Math.round((100 * a) / b)}%`;
+---
+<Base title="Policies & assurance" root="../" wide>
+  <h1>Policies & assurance</h1>
+  <GrcNav root="../" here="grc/governance.html" />
+  <h2>Policy library</h2>
+  <div class="tw"><table class="t"><tr><th>Policy</th><th>Owner</th><th>Version</th><th>Review cycle</th><th>Approval</th><th>Attestation</th><th>Controls</th></tr>
+    {G.policies.map((p: any) => { const a = att(p.id); return <tr><td><a href={`../entity/policy/${p.id}.html`}>{p.name}</a></td><td>{label(p.owner)}</td><td>{p.version}</td><td>{p.review}</td><td>approved by {label(p.owner === "per-ciso" ? "per-cio" : "per-ciso")}</td><td>{a ? <span class={a.acknowledged / a.target >= 0.95 ? "ok" : "warn"}>{a.acknowledged}/{a.target} ({pct(a.acknowledged, a.target)})</span> : <span class="mut">not required</span>}</td><td>{p.controls.map((c: string) => <a class="chip" href={`../entity/control/${c}.html`}>{c.replace(/^ctl-/, "")}</a>)}</td></tr>; })}</table></div>
+  <p class="mut">Approval workflow: owner drafts → second line (CISO or CIO) approves → staff acknowledge. Policies are reviewed on their cycle and after major incidents.</p>
+  <h2 id="audits">Audit plan</h2>
+  <div class="tw"><table class="t"><tr><th>Audit</th><th>Window</th><th>Status</th><th>Scope</th></tr>{A.audits.map((a: any) => <tr><td>{a.title}</td><td>{a.window}</td><td>{a.status}</td><td>{Array.isArray(a.scope) ? a.scope.map((c: string) => <a class="chip" href={`controls.html#${c}`}>{results.find((r: any) => r.id === c)?.title}</a>) : a.scope}</td></tr>)}</table></div>
+  <h2 id="tests">Control tests</h2>
+  <div class="tw"><table class="t"><tr><th>Control</th><th>Method</th><th>Result</th><th>Evidence</th></tr>{results.map((r: any) => <tr><td><a href={`controls.html#${r.id}`}>{r.title}</a></td><td>{r.method}</td><td class={`e-${r.status.split(" ")[0]}`}>{r.status}</td><td class="mut">{r.detail}</td></tr>)}</table></div>
+  <h2 id="issues">Issues and corrective actions ({issues.length})</h2>
+  <p>Raised automatically from every control that is not effective; each has an owner, a corrective-action plan and a due date (30 days for high, 60 for medium).</p>
+  <div class="tw"><table class="t" id="issue-table"><tr><th>Issue</th><th>Severity</th><th>Finding</th><th>Owner</th><th>Due</th><th>Corrective action</th></tr>{issues.map((i: any) => <tr><td><b>{i.id}</b> {i.title}</td><td class={i.severity === "high" ? "bad" : "warn"}>{i.severity}</td><td>{i.finding}</td><td>{label(i.owner)}</td><td>{i.due}</td><td>{i.cap}</td></tr>)}</table></div>
+  <h2>External requests</h2>
+  <div class="tw"><table class="t"><tr><th>From</th><th>Request</th><th>Due</th><th>Control</th></tr>{A.requests.map((r: any) => <tr><td>{r.from}</td><td>{r.ask}</td><td>{r.due}</td><td><a href={`controls.html#${r.control}`}>{results.find((x: any) => x.id === r.control)?.title}</a></td></tr>)}</table></div>
+  <h2>Exceptions</h2>
+  <div class="tw"><table class="t"><tr><th>Exception</th><th>Findings</th><th>Compensating controls</th><th>Approved</th><th>Expires</th></tr>{data["assets/cmdb.json"].exceptions.map((e: any) => <tr><td><b>{e.id}</b> {e.reason}</td><td>{e.findings.join(", ")}</td><td>{e.compensating.join("; ")}</td><td>{e.approved} by {label(e.approver)}</td><td>{e.expires}</td></tr>)}</table></div>
+</Base>

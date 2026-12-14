@@ -1,0 +1,53 @@
+{
+ "note": "Frameworks and the identifiers used by the Dark Souls control library. Identifiers were checked against the published texts listed in 'source'; anything not verified is listed in docs/open-questions.md. Titles are short descriptive labels, not quotations.",
+ "frameworks": [
+  {
+   "id": "iso27001",
+   "name": "ISO/IEC 27001:2022 Annex A",
+   "version": "2022",
+   "source": "ISO/IEC 27001:2022, Annex A (93 controls, clauses 5\u20138)"
+  },
+  {
+   "id": "nistcsf",
+   "name": "NIST Cybersecurity Framework",
+   "version": "2.0 (Feb 2024)",
+   "source": "NIST CSWP 29, CSF 2.0 Core \u2014 functions GV/ID/PR/DE/RS/RC"
+  },
+  {
+   "id": "nist80053",
+   "name": "NIST SP 800-53",
+   "version": "Rev. 5",
+   "source": "NIST SP 800-53 Rev. 5 control catalogue"
+  },
+  {
+   "id": "cis8",
+   "name": "CIS Critical Security Controls",
+   "version": "v8",
+   "source": "CIS Controls v8 safeguards"
+  },
+  {
+   "id": "soc2",
+   "name": "SOC 2 Trust Services Criteria",
+   "version": "2017 (revised points of focus 2022)",
+   "source": "AICPA TSP section 100"
+  },
+  {
+   "id": "pcidss4",
+   "name": "PCI DSS",
+   "version": "v4.0",
+   "source": "PCI DSS v4.0 requirements"
+  },
+  {
+   "id": "gdpr",
+   "name": "EU GDPR",
+   "version": "Regulation (EU) 2016/679",
+   "source": "GDPR articles"
+  },
+  {
+   "id": "egpdpl",
+   "name": "Egypt Personal Data Protection Law",
+   "version": "Law No. 151 of 2020 + Executive Regulations (Decree 816/2025)",
+   "source": "Law 151/2020: Art. 7 breach notification (72 h to the PDPC), Art. 8 DPO, Art. 14\u201315 cross-border transfer; Executive Regulations Art. 5 (data subjects within three working days)"
+  }
+ ]
+}

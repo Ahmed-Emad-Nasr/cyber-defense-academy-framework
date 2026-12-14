@@ -1,0 +1,27 @@
+---
+/** GRC overview: control effectiveness, framework coverage, risks over appetite, open issues, vendors, privacy. */
+import Base from "../layouts/Base.astro";
+import GrcNav from "../components/GrcNav.astro";
+import { grc } from "../data/grc.ts";
+const { results, issues, cov, risks, data, clock } = grc();
+const k = (s: string) => s.split(" ")[0];
+const eff = results.filter((r: any) => r.status === "effective").length;
+const V = data["grc/vendors.json"].vendors, P = data["grc/privacy.json"];
+---
+<Base title="GRC" root="" wide>
+  <h1>Governance, risk and compliance</h1>
+  <GrcNav root="" here="grc.html" />
+  <p>One control library mapped to eight frameworks. Each control's effectiveness is computed from the company's own data (CMDB, directory, change tickets, vendor and privacy registers). A failing control opens an audit issue, and residual risk follows the controls that treat it. Company clock: <code>{clock}</code>.</p>
+  <div class="kpis">
+    <a class="kpi" href="grc/controls.html"><b>{eff}/{results.length}</b>controls effective<br /><span>{results.filter((r: any) => r.status === "not effective").length} not effective</span></a>
+    <a class="kpi" href="grc/governance.html#issues"><b>{issues.length}</b>open audit issues<br /><span>{issues.filter((i: any) => i.severity === "high").length} high</span></a>
+    <a class="kpi" href="grc/risks.html"><b>{risks.filter((r: any) => r.overAppetite).length}/{risks.length}</b>risks over appetite<br /><span>residual L×I above 10</span></a>
+    <a class="kpi" href="grc/vendors.html"><b>{V.filter((v: any) => v.tier === 1).length}</b>tier-1 vendors<br /><span>{V.filter((v: any) => v.incidents.length).length} linked to incidents</span></a>
+    <a class="kpi" href="grc/privacy.html"><b>{P.ropa.length}</b>processing activities<br /><span>{P.dsrs.filter((x: any) => x.status === "open").length} open data-subject requests</span></a>
+  </div>
+  <h2>Framework coverage</h2>
+  <div class="tw"><table class="t"><tr><th>Framework</th><th>Version</th><th class="n">Requirements mapped</th><th class="n">Effective</th><th>Coverage</th></tr>
+    {cov.map((f: any) => <tr><td><a href={`grc/controls.html#fw-${f.id}`}>{f.name}</a></td><td>{f.version}</td><td class="n">{f.rows.length}</td><td class="n">{f.effective}</td><td><div class="bar"><i style={`width:${f.rows.length ? (100 * f.effective) / f.rows.length : 0}%`} /></div></td></tr>)}</table></div>
+  <h2>Controls needing attention</h2>
+  <div class="tw"><table class="t"><tr><th>Control</th><th>Status</th><th>Finding</th><th>Owner</th></tr>{results.filter((r: any) => r.status !== "effective").map((r: any) => <tr><td><a href={`grc/controls.html#${r.id}`}>{r.title}</a></td><td class={`e-${k(r.status)}`}>{r.status}</td><td>{r.detail}</td><td><a href={`entity/person/${r.owner}.html`}>{grc().label(r.owner)}</a></td></tr>)}</table></div>
+</Base>

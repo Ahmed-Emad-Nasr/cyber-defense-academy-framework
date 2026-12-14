@@ -1,0 +1,112 @@
+{
+ "note": "Awareness and compliance (Phase 9, fictional figures): training completion and phishing-simulation results by department; policy acknowledgements.",
+ "training": [
+  {
+   "dept": "dept-hr",
+   "assigned": 22,
+   "completed": 21
+  },
+  {
+   "dept": "dept-fin",
+   "assigned": 31,
+   "completed": 26
+  },
+  {
+   "dept": "dept-sal",
+   "assigned": 48,
+   "completed": 45
+  },
+  {
+   "dept": "dept-it",
+   "assigned": 35,
+   "completed": 35
+  },
+  {
+   "dept": "dept-mkt",
+   "assigned": 18,
+   "completed": 14
+  },
+  {
+   "dept": "dept-ops",
+   "assigned": 64,
+   "completed": 55
+  }
+ ],
+ "phishSim": [
+  {
+   "campaign": "2026-Q4 invoice lure",
+   "sent": 250,
+   "clicked": 21,
+   "reported": 88
+  },
+  {
+   "campaign": "2027-Q1 MFA reset lure",
+   "sent": 250,
+   "clicked": 14,
+   "reported": 112
+  }
+ ],
+ "attestations": [
+  {
+   "policy": "pol-aup",
+   "target": 258,
+   "acknowledged": 243
+  },
+  {
+   "policy": "pol-access",
+   "target": 40,
+   "acknowledged": 40
+  },
+  {
+   "policy": "pol-classification",
+   "target": 258,
+   "acknowledged": 201
+  }
+ ],
+ "audits": [
+  {
+   "id": "aud-2027-1",
+   "title": "Internal audit: access management (ISO A.5.15, A.8.2, A.8.5)",
+   "window": "2027-Q2",
+   "status": "in fieldwork",
+   "scope": [
+    "ctl-dsc-06",
+    "ctl-dsc-01"
+   ]
+  },
+  {
+   "id": "aud-2027-2",
+   "title": "Internal audit: vulnerability management",
+   "window": "2027-Q3",
+   "status": "planned",
+   "scope": [
+    "ctl-dsc-03",
+    "ctl-dsc-04",
+    "ctl-dsc-21"
+   ]
+  },
+  {
+   "id": "aud-ext-2027",
+   "title": "External: ISO/IEC 27001 surveillance audit",
+   "window": "2027-Q4",
+   "status": "planned",
+   "scope": "all"
+  }
+ ],
+ "requests": [
+  {
+   "id": "req-01",
+   "from": "External auditor",
+   "ask": "Evidence of DR test for the identity service",
+   "due": "2027-05-15",
+   "control": "ctl-dsc-19"
+  },
+  {
+   "id": "req-02",
+   "from": "Customer security review",
+   "ask": "Breach-notification clause and incident process",
+   "due": "2027-04-30",
+   "control": "ctl-dsc-16"
+  }
+ ]
+}

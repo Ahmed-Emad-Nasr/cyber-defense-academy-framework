@@ -4,7 +4,7 @@
 
 **Live demo:** https://ahmed-emad-nasr.github.io/cyber-defense-academy-framework/
 
-An offline-first cybersecurity training platform covering SOC operations, incident response, threat hunting, digital forensics, detection engineering, and governance, risk and compliance (GRC). It runs entirely in the browser: no backend, no database, no build step. Progress is saved locally, and the site can be installed as a PWA and used without internet after the first visit.
+An offline-first cybersecurity training platform covering SOC operations, incident response, threat hunting, digital forensics, detection engineering, and governance, risk and compliance (GRC). It runs entirely in the browser: no backend, no database. A build step (`npm run build`, Astro) produces the static site in `dist/`. Progress is saved locally, and the site can be installed as a PWA and used without internet after the first visit.
 
 ![Practice home](docs/screenshots/practice.png)
 
@@ -29,11 +29,13 @@ The platform is being rebuilt as an Astro-based, company-in-a-box SOC academy. S
 
 ## Tech
 
-Vanilla HTML, CSS, and JavaScript with no runtime dependencies. A service worker provides offline caching. `npm test` (Node.js built-in test runner) checks content integrity and JavaScript syntax, and GitHub Actions runs it before every deployment to GitHub Pages.
+Astro 7 (static output) + TypeScript + Preact islands bundled as classic scripts, so the built site also works from `file://`. Content lives in `data/` (JSON validated by Zod); the legacy apps in `legacy/` are assembled with it at build time. Engines (query engine, header analyser, grading, storage) are TypeScript modules in `src/lib/`. A generated service worker provides offline caching. CI: typecheck → `npm run check:data` → `npm run build` → `npm test` → Playwright smoke (desktop + mobile, `file://` and offline) → deploy `dist/`.
 
 ## Run locally
 
-Open `index.html` in a modern browser. For offline mode with the service worker, run `start-offline.cmd` (requires Node.js or Python 3) and open the printed `localhost` address.
+No install: download the **cyber-defense-academy-offline** artifact from the latest GitHub Actions run, unzip it, and open `dist/index.html`.
+
+From source (Node.js ≥ 22.23): `npm install`, `npm run build`, then open `dist/index.html`, or run `start-offline.cmd` / `npm run preview` for localhost mode with the service worker.
 
 ## Notes
 
@@ -51,21 +53,22 @@ The full documentation in Arabic follows below.
 
 ## التشغيل
 
-1. افتح [`index.html`](./index.html) في متصفح حديث، ويفضّل Chromium.
+1. **بدون تثبيت:** نزّل artifact اسمه **cyber-defense-academy-offline** من آخر تشغيل في تبويب **Actions**، فكه، وافتح `dist/index.html`.
+   **من الكود:** ثبّت Node.js 22.23 أو أحدث، ثم `npm install` و`npm run build`، وافتح `dist/index.html`.
 2. صفحة Practice هي البوابة التي تحتوي على الموديولات والأسئلة؛ لذلك رابط **Practice questions** المحلي يرجع إلى هذه الصفحة.
 3. التنقل بين التطبيقات يتم من الشريط العلوي أو شريط الموبايل. داخل كل تطبيق، تغيّر روابط `#...` الصفحة الفرعية دون إعادة تحميل المستند.
-4. لا يلزم تثبيت Node.js أو تشغيل build لتصفّح المحتوى الأساسي.
+4. كل الصفحات لها كمان عناوين حقيقية (مثل `casedesk/tip/mitre.html` و`casedesk/cases/PA027.html` و`practice/m/10/18.html`) وقائمة بحث بكل الصفحات في `routes.html`؛ الروابط القديمة `#...` شغالة زي ما هي.
 
 يمكن فتح الموقع من مجلد محلي أو وضعه على استضافة ملفات ثابتة. عند الانتقال بين `file://` و`http(s)://` أو تغيير المتصفح/المسار، قد لا يظهر التقدم المحفوظ سابقاً؛ التخزين مرتبط بالمتصفح ومصدر الصفحة.
 
 ## الرفع إلى GitHub Pages
 
-المشروع static ولا يحتاج build أو dependencies خارجية. ملف `.github/workflows/pages.yml` يشغّل `npm test` عند كل push وpull request، ويفحص JavaScript، ثم ينشر تلقائياً بعد نجاح التحقق عند push إلى الفرع الافتراضي.
+ملف `.github/workflows/pages.yml` عند كل push وpull request: يثبّت الحزم، يعمل typecheck، يتحقق من البيانات (`npm run check:data`)، يبني (`npm run build`)، يشغّل `npm test` واختبارات المتصفح (كمبيوتر وموبايل، `file://` ودون اتصال)، ثم ينشر `dist/` تلقائياً عند push إلى الفرع الافتراضي، وينشر كمان نسخة offline للتحميل.
 
 1. ارفع ملفات المشروع إلى مستودع GitHub.
 2. من **Settings → Pages → Build and deployment** اختر **GitHub Actions** كمصدر النشر.
 3. ادفع إلى الفرع الافتراضي؛ تابع التحقق والنشر من تبويب **Actions**، ثم افتح الرابط الظاهر في **Settings → Pages**.
-4. محلياً، شغّل `npm test` باستخدام Node.js 24 للتحقق قبل الرفع.
+4. محلياً قبل الرفع: `npm run check:data` ثم `npm run build` ثم `npm test` (و`npm run test:smoke` لاختبارات المتصفح).
 
 المسارات النسبية في الموقع تسمح باستضافته على نطاق GitHub Pages أو تحت مسار مستودع. HTTPS على Pages يفعّل تسجيل Service Worker؛ يجب زيارة الصفحات والملفات الكبيرة مرة واحدة أثناء الاتصال حتى تُتاح لاحقاً دون إنترنت. التقدم يبقى محلياً في المتصفح ولا يُرفع إلى GitHub.
 
@@ -186,7 +189,7 @@ The full documentation in Arabic follows below.
 ## العمل دون إنترنت وحدوده
 
 - الواجهات والبيانات والخطوط الأساسية محلية؛ لا توجد قاعدة بيانات أو خدمة SIEM خارجية.
-- للاستخدام المباشر، افتح `index.html` من المجلد. هذا الوضع لا يحتاج خادماً ولا يفعّل Service Worker.
+- للاستخدام المباشر، افتح `dist/index.html` (بعد `npm run build` أو من حزمة offline). هذا الوضع لا يحتاج خادماً ولا يفعّل Service Worker.
 - لوضع localhost الاختياري، شغّل `start-offline.cmd` (أو مرّر رقماً كمنفذ، مثل `start-offline.cmd 8765`). يحتاج Node.js أو Python 3؛ الخادم يستمع على هذا الجهاز فقط (`127.0.0.1`) ويفتح الموقع في المتصفح. أغلق نافذة الخادم لإيقافه.
 - عند أول زيارة عبر localhost أو استضافة HTTPS مثل GitHub Pages، يخزّن Service Worker صفحات التطبيق وملفات JavaScript والخطوط محلياً؛ ملفات التدريب الكبيرة تُخزّن عند فتحها أو تنزيلها أول مرة. بعد ذلك يمكن استخدام هذه المواد دون اتصال ما دامت بيانات الموقع وذاكرة المتصفح لم تُمسح.
 - تعرض صفحة Training Files حالة الاتصال/الكاش، وتُظهر checksums للحزمة الجديدة؛ ملفات الكاش الاختيارية لا تصبح متاحة دون اتصال قبل طلبها بنجاح مرة واحدة.
@@ -210,11 +213,13 @@ The full documentation in Arabic follows below.
 
 ## تعديل المحتوى
 
-- بيانات Practice موجودة في `data/m1.js` إلى `data/m12.js`، مع metadata والفهرسة في `index.html` و`assets/app.js`.
-- بيانات الحالات الأساسية والإضافات في `assets/casedesk_data.js` و`assets/casedesk_add*.js`. احفظ توافق الحقول المشتركة المستخدمة في العرض والتقييم.
-- بيانات Workbench في `assets/wb_data.js` و`assets/wb_add*.js`، ومحرك الواجهة في `assets/wb.js`.
-- بيانات GRC في `assets/grc_lab_data.js` و`assets/grc_lab_data2.js`، ومحركها في `assets/grc_lab.js`.
+- **مصدر البيانات الوحيد هو `data/`** (JSON). ملفات `data/m*.js` و`assets/casedesk_*.js` وبيانات `investigations.html` بتتولد منه عند `npm run build` — عدّل `data/` مش الملفات المتولدة. `npm run check:data` بيرفض أي ملف مش مطابق للـ schema (`src/schemas`) أو فيه ID مكرر أو مرجع ناقص.
+- بيانات Practice في `data/practice/m1.json` إلى `m12.json`، مع metadata والفهرسة في `legacy/index.html` و`legacy/assets/app.js`.
+- الحالات في `data/cases/*.json` (ملف لكل مصدر قديم، والترتيب في `data/cases/_order.json`). الـ Simulator في `data/sim/`، والـ TI في `data/ti/`، والأصول في `data/assets/`.
+- محرك الاستعلام ومحلل الهيدرز والتقييم وطبقة التخزين في `src/lib/` (TypeScript) ومغطيين باختبارات.
+- بيانات Workbench في `legacy/assets/wb_data.js` و`assets/wb_add*.js`، ومحرك الواجهة في `assets/wb.js`.
+- بيانات GRC في `legacy/assets/grc_lab_data.js` و`legacy/assets/grc_lab_data2.js`، ومحركها في `legacy/assets/grc_lab.js`.
 - Study Center يعيد استخدام بيانات Practice؛ لا تنسخ الأسئلة إليه.
-- دليل التدريب يعتمد على `labs/manifest.js` والملفات داخل مجلد `labs/`.
-- الواجهات تستورد ملفات JavaScript مباشرة. يوجد `package.json` بأمر موحد `npm test`، دون build pipeline أو dependencies خارجية؛ يشمل الاختبارات المستقلة `tests/yaml-lite.test.js` و`tests/advanced-content.test.js` و`tests/expanded-practice.test.js` و`tests/training-integrity.test.js` و`tests/coach.test.js` و`tests/static-hosting.test.js` و`tests/js-syntax.test.js`.
+- دليل التدريب يعتمد على `legacy/labs/manifest.js` والملفات داخل مجلد `legacy/labs/`.
+- الاختبارات: `tests/legacy/*.test.cjs` (الاختبارات الأصلية، بقت بتفحص الموقع المبني `dist/`)، `tests/characterisation.test.ts` (الكود الجديد بيطلع نفس نتايج الكود القديم بالظبط)، `tests/migration.test.ts` (نفس الـ IDs والأعداد زي ما كانت)، `tests/unit/*`، و`tests/smoke/` (Playwright). تفاصيل كل مرحلة في [`docs/report.md`](docs/report.md).
 

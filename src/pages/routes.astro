@@ -1,0 +1,20 @@
+---
+/** Site map: every real route, searchable. The search box is a Preact island bundled as a classic script. */
+import Base from "../layouts/Base.astro";
+import { RouteIndex } from "../islands/RouteIndex.tsx";
+import { buildRoutes } from "../routes.ts";
+
+const routes = buildRoutes().map(r => ({ href: `${r.path}.html`, title: r.title, group: r.group, target: r.target }));
+---
+<Base title="All pages" root="">
+  <h1>All pages</h1>
+  <p>Every page of the academy has a real address. Old bookmarks with <code>#…</code> links still work.</p>
+  <div id="route-index"><RouteIndex routes={routes} /></div>
+  <script is:inline type="application/json" id="route-index-data" set:html={JSON.stringify(routes).replace(/</g, "\\u003c")}></script>
+  <script is:inline src="assets/islands/route-index.js"></script>
+  <style is:global>
+    .ri-search{display:flex;flex-direction:column;gap:6px;margin:18px 0}.ri-search input{font:inherit;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--text)}
+    .ri details{border:1px solid var(--line);border-radius:8px;margin:8px 0;background:var(--panel)}.ri summary{padding:10px 14px;cursor:pointer;font-weight:600}
+    .ri ul{margin:0;padding:0 14px 12px 30px}.ri li{margin:3px 0;overflow-wrap:anywhere}.ri-count{color:var(--sub);margin:0}
+  </style>
+</Base>

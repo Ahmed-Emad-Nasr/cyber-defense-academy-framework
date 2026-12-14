@@ -1,0 +1,37 @@
+{
+ "note": "Legacy file each case came from, in load order. scripts/gen.ts regenerates assets/<file>.js from cases/<file>.json.",
+ "files": [
+  {
+   "file": "casedesk_data",
+   "count": 343
+  },
+  {
+   "file": "casedesk_add",
+   "count": 6
+  },
+  {
+   "file": "casedesk_add2",
+   "count": 7
+  },
+  {
+   "file": "casedesk_add3",
+   "count": 1
+  },
+  {
+   "file": "casedesk_add4",
+   "count": 20
+  },
+  {
+   "file": "casedesk_add5",
+   "count": 4
+  },
+  {
+   "file": "casedesk_add6",
+   "count": 3
+  },
+  {
+   "file": "casedesk_phish100",
+   "count": 100
+  }
+ ]
+}

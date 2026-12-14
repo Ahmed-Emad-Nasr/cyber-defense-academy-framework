@@ -1,0 +1,34 @@
+{
+ "note": "Key order of the legacy dataL block; used by scripts/gen.ts to reassemble it. Do not edit by hand.",
+ "dataL": [
+  "assets",
+  "estate",
+  "ch",
+  "hunts",
+  "dfir",
+  "study",
+  "sim"
+ ],
+ "sim": [
+  "scenarios",
+  "mail",
+  "ti",
+  "sandbox",
+  "urls",
+  "docs",
+  "playbooks"
+ ],
+ "study": [
+  "events",
+  "gloss",
+  "syntax",
+  "certs",
+  "links",
+  "catlink"
+ ],
+ "assets": [
+  "users",
+  "servers",
+  "linux"
+ ]
+}

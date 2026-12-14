@@ -19,6 +19,10 @@ node_modules/
 .cache/
 coverage/
 dist/
+.build/
+.astro/
+test-results/
+playwright-report/
 build/
 _site/
 

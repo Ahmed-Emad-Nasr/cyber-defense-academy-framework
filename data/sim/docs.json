@@ -1,0 +1,206 @@
+{
+ "company": [
+  [
+   "About",
+   "corp.example is a 41-person logistics company in Cairo (offices in Building B). Departments: Finance, Sales, Marketing, HR, Legal, Engineering, Operations, IT. All mail passes through the gateway mx1.corp.example; staff use Outlook and Outlook Web."
+  ],
+  [
+   "Executives",
+   "CEO Zeyad Labib (z.labib@corp.example) · CFO Dina Mostafa (d.mostafa@corp.example) · Head of Sales Karim Nabil (k.nabil@corp.example). Executives never ask for gift cards or payments by email."
+  ],
+  [
+   "Finance control FIN-07",
+   "Any change of vendor bank details must be confirmed by calling the vendor on the number already on file, before the change is saved in the ERP."
+  ],
+  [
+   "Classification",
+   "True positive = malicious activity or a real policy violation, whether or not it succeeded (a blocked attack is still a true positive). False positive = the activity is legitimate: approved vendor or tool, internal service, announced change or test, normal business."
+  ],
+  [
+   "Escalation policy",
+   "Escalate a true positive to Tier 2 when any of these is true: a user interacted and it was not blocked (opened, clicked through, entered credentials, replied, acted); code executed on a host; an account, key, token or host is compromised (including a valid password seen in a blocked sign-in); data left the company; a payment, bank detail, permission or resource was changed; the activity is still going on. Do not escalate a true positive when it failed or was blocked and nothing follows from the same source: block, purge, notify and close. Never escalate a false positive."
+  ],
+  [
+   "Network",
+   "Proxy 10.10.1.20 · workstations WS-<DEPT>-<NN> on 10.10.<dept>.0/24 · servers 10.10.1.0/24 · DMZ/Linux 10.20.0.0/24 · VPN pool 10.250.0.0/24 · corporate egress 192.0.2.10 · CI NAT 192.0.2.50."
+  ],
+  [
+   "Estate",
+   "Windows domain CORP (DC-01, DC-02), file, SQL, app, SCCM and backup servers; Linux web, jump and build servers; AWS account 111122223333 (eu-central-1 only); Microsoft Entra ID tenant corp.example; EdgeGate VPN."
+  ]
+ ],
+ "vendors": [
+  [
+   "supplier-one.example",
+   "Supplier One · freight supplier · invoices AP monthly (billing@)"
+  ],
+  [
+   "supplier-one-eu.example",
+   "Supplier One EU subsidiary · statements · approved 2025"
+  ],
+  [
+   "ledger-audit.example",
+   "Ledger Audit · external auditor · FY2026 engagement from 1 April 2027 · sends encrypted ZIPs, password in a separate email"
+  ],
+  [
+   "agency-share.example",
+   "Agency Share · creative agency · shares files from upload.agency-share.example"
+  ],
+  [
+   "brightpath-catering.example",
+   "Brightpath Catering · onboarded 8 April 2027 (PR-2291)"
+  ],
+  [
+   "esign.saas.example",
+   "Approved e-signature provider (Legal, HR)"
+  ],
+  [
+   "bulk.mailer-saas.example",
+   "Approved bulk-mail platform (HR, Marketing newsletters)"
+  ],
+  [
+   "industry-weekly.example",
+   "Newsletter subscription (Marketing, Sales)"
+  ],
+  [
+   "office.example · microsoftonline.example",
+   "Microsoft 365 (Teams, Exchange, sign-in)"
+  ],
+  [
+   "rd-pro.example",
+   "RemoteDesk Pro · approved RMM for IT only"
+  ],
+  [
+   "code-host.example",
+   "Source-code hosting (git over SSH, 198.51.100.20)"
+  ],
+  [
+   "avvendor.example",
+   "AVVendor antivirus (reputation lookups via DNS)"
+  ],
+  [
+   "scanguard (198.51.100.180)",
+   "Quarterly external vulnerability scans"
+  ],
+  [
+   "BackupCo",
+   "Backup agent on SRV-BKP-01 (vendor cloud 198.51.100.124)"
+  ],
+  [
+   "benefits-portal.example",
+   "Benefits portal · HR · enrolment 10 to 14 May 2027"
+  ],
+  [
+   "checkin.eventhub.example",
+   "EventHub · Summit 2027 check-in QR · Marketing"
+  ],
+  [
+   "status.corp-monitor.example",
+   "Monitoring service · health queries every minute from SRV-APP-01"
+  ]
+ ],
+ "internal": [
+  [
+   "helpdesk@corp.example",
+   "IT ticketing notifications (display name 'IT Helpdesk')"
+  ],
+  [
+   "hr@corp.example",
+   "HR newsletters, sent through bulk.mailer-saas.example"
+  ],
+  [
+   "all-staff@corp.example",
+   "Distribution list"
+  ],
+  [
+   "svc_backup",
+   "Backup service account · logs on to all servers from SRV-BKP-01"
+  ],
+  [
+   "ansible",
+   "Linux automation account · nightly patching with sudo"
+  ],
+  [
+   "ci-deployer",
+   "AWS CI user (Terraform) · weekly key rotation"
+  ],
+  [
+   "breakglass-01",
+   "Emergency AWS/Entra account · used only in announced DR tests"
+  ],
+  [
+   "WS-IT-01 · C:\\Tools",
+   "Detection lab files kept by a.helmy (never run on the production network)"
+  ],
+  [
+   "ENG-884",
+   "Miner detection test on WS-ENG-09 (1 June, 1 hour)"
+  ],
+  [
+   "CHG-3321",
+   "Patch WS-IT-02 with a 10-minute AV stop on 8 June"
+  ],
+  [
+   "CHG-3340",
+   "Vendor RDP window, 21 June, scoped to the vendor IP"
+  ],
+  [
+   "CHG-3355",
+   "Global Administrator activation for a.helmy (22 June, working hours)"
+  ],
+  [
+   "CHG-3358",
+   "Exclude svc_report from the MFA policy (cannot sign in interactively)"
+  ],
+  [
+   "CHG-3360",
+   "Yearly secret renewal for the Expense-Sync app"
+  ],
+  [
+   "HR-5512",
+   "Rana Gamal starts in Marketing on 29 June"
+  ],
+  [
+   "HR-5514",
+   "Ahmed Nabil moves from Sales to Finance"
+  ],
+  [
+   "c.mourad",
+   "Contractor · contract ended 25 June, account should be disabled"
+  ],
+  [
+   "IT-8841",
+   "Read-only access for r.gamal to the marketing shared mailbox"
+  ],
+  [
+   "CHG-3401",
+   "Publish public-datasets container for the conference (6 July)"
+  ],
+  [
+   "PRJ-221",
+   "Customer portal launch: opens 443 on nsg-web"
+  ],
+  [
+   "Release 4.12",
+   "Deployed 17 August 09:05"
+  ],
+  [
+   "B1021",
+   "Cleaning crew badge · server room Thursdays 17:00"
+  ],
+  [
+   "HR-5601",
+   "y.hosny resigned; notice period disputed; handle with HR and Legal"
+  ],
+  [
+   "PatchAgent",
+   "Patching tool: service PatchAgent and task WeeklyUpdate on every workstation"
+  ]
+ ],
+ "notices": [
+  [
+   "Scenario notes",
+   "Each simulation has its own notes (changes, travel, tests). Read them on the Documentation tab before you triage."
+  ]
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "note": "Training files precached for offline use, in addition to the app shell found by scripts/gen.ts.",
+ "files": [
+  "labs/advanced_dns_txt_anomaly.pcap",
+  "labs/advanced_periodic_https.pcap",
+  "labs/advanced_network_scan.pcap",
+  "labs/advanced_identity_timeline.log",
+  "labs/advanced_dns_timeline.log",
+  "labs/advanced_asset_inventory.csv",
+  "labs/advanced_change_audit.log",
+  "labs/advanced_sysmon_process_chain.csv",
+  "labs/advanced_identity_auth.csv",
+  "labs/advanced_cloud_audit.jsonl",
+  "labs/advanced_mail_trace.csv",
+  "labs/advanced_proxy_dns.log",
+  "labs/advanced_dfir_chain.csv",
+  "labs/advanced_linux_auth.log",
+  "labs/advanced_vulnerability_queue.csv",
+  "labs/advanced_backup_recovery.log",
+  "labs/basic_network_flows.csv",
+  "labs/basic_dns_baseline.log",
+  "labs/junior_windows_events.csv",
+  "labs/junior_sysmon_process_tree.csv",
+  "labs/junior_linux_auth.log",
+  "labs/junior_email_triage.csv",
+  "labs/junior_asset_inventory.csv",
+  "labs/junior_handover_timeline.csv",
+  "labs/network_proxy_access.csv",
+  "labs/network_ids_alerts.jsonl",
+  "labs/identity_ad_events.csv",
+  "labs/network_defense_capstone.csv"
+ ]
+}

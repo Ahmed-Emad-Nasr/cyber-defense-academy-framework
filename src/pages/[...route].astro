@@ -1,0 +1,21 @@
+---
+/** One static page per legacy hash route (see src/routes.ts). Forwards to the legacy app with a relative URL. */
+import { buildRoutes, rootPrefix } from "../routes.ts";
+
+export function getStaticPaths() {
+  return buildRoutes().map(r => ({ params: { route: r.path }, props: { r } }));
+}
+const { r } = Astro.props;
+const root = rootPrefix(r.path);
+const dest = root + r.target;
+---
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{r.title} · Cyber Defense Academy Framework</title>
+<meta name="robots" content="noindex">
+<meta name="cda-route" content="redirect">
+<meta http-equiv="refresh" content={`0; url=${dest}`}>
+<script is:inline define:vars={{ dest }}>location.replace(dest)</script>
+</head><body style="background:#151C2B;color:#E8ECF4;font:16px system-ui;padding:24px">
+<p>Opening <a href={dest} style="color:#A3EA2A">{r.title}</a>…</p>
+</body></html>

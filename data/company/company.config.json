@@ -1,0 +1,6 @@
+{
+ "displayName": "Dark Souls",
+ "primaryDomain": "corp.example",
+ "domainAliases": [],
+ "note": "displayName is shown in the UI. primaryDomain stays corp.example until a deliberate rename; check:data reports any leftover domain after a rename."
+}

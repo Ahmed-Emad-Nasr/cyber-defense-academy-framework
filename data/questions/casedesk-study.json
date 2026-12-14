@@ -1,0 +1,1848 @@
+[
+ {
+  "topic": "Prioritising a busy queue",
+  "q": "Forty alerts are waiting and you are alone on shift. How do you decide what to open first?",
+  "a": "Rank by potential impact and confidence, not by arrival time. Look first at alerts on crown-jewel assets (DCs, payment, privileged identities), alerts that show progression (execution, credential access, lateral movement, exfiltration) and anything with a confirmed success such as a logon after failures. Group duplicates by entity so one incident is one ticket. Park low-confidence, low-impact noise with a note. Re-sort every 30 minutes because new alerts change the picture.",
+  "pts": [
+   "Impact × confidence, not FIFO",
+   "Group by host, user and IOC",
+   "Successes and progression beat attempts"
+  ],
+  "fu": "Which single alert type would make you drop everything else, and why?",
+  "ar": "رتّب حسب التأثير والثقة مش حسب الوقت: الأصول المهمة والهجوم اللي بيتقدّم والنجاح بعد الفشل الأول، وجمّع الإنذارات المتكررة في تيكت واحد.",
+  "level": "Tier 2",
+  "n": 1,
+  "id": "Q01"
+ },
+ {
+  "topic": "TP, benign TP or false positive?",
+  "q": "Explain the difference between a false positive and a benign true positive, with an example of each.",
+  "a": "A false positive means the detection logic matched something it was not meant to catch: a brute-force rule firing on one user's stale saved password is not brute force. A benign true positive means the rule worked as intended and the activity really happened, but it was approved: an encoded PowerShell from the software deployment tool. The difference matters for the fix: FPs need the rule changed; BTPs need a narrow, documented exception or nothing at all.",
+  "pts": [
+   "FP = rule logic wrong",
+   "BTP = rule right, activity approved",
+   "Different fix: tune vs. document/except"
+  ],
+  "fu": "How do you make sure a BTP exception does not become a blind spot?",
+  "ar": "الـ FP يعني القاعدة نفسها غلطت، والـ Benign TP يعني القاعدة صح والنشاط حصل بس مسموح. الأول بنعدّل القاعدة، والتاني بنوثّقه أو نعمل استثناء ضيق.",
+  "level": "Tier 2",
+  "n": 2,
+  "id": "Q02"
+ },
+ {
+  "topic": "Encoded PowerShell",
+  "q": "You see powershell.exe with -enc on a workstation. Walk through your investigation.",
+  "a": "Decode the command first: base64 then UTF-16LE. Read what it does: download, execute in memory, discovery, persistence. Then check the parent (Office, browser, wscript and mshta are suspicious; SCCM or Intune usually are not), the user and host context, network connections made, and any files or registry keys written. Script-block logging (4104) shows de-obfuscated content. Scope by hashing the command line and searching across hosts.",
+  "pts": [
+   "Decode (base64 → UTF-16LE)",
+   "Parent process decides a lot",
+   "4104 + network + persistence check"
+  ],
+  "fu": "Why might the decoded content still be obfuscated, and what then?",
+  "ar": "فك الـ base64 الأول وشوف بيعمل إيه، وبعدين بص على الأب واليوزر والشبكة والملفات. لوج 4104 بيوريك الكود بعد فك التمويه.",
+  "level": "Tier 2",
+  "n": 3,
+  "id": "Q03"
+ },
+ {
+  "topic": "Kerberoasting",
+  "q": "How do you detect Kerberoasting, and what do you do once you find it?",
+  "a": "Look for event 4769 bursts from one account requesting many service tickets in a short time, especially with RC4 encryption (0x17) against accounts that normally use AES. Honey SPN accounts give high-confidence alerts. Response: identify the requesting host and account, contain them, and assume the requested service-account hashes are being cracked offline: reset those service accounts with long random passwords, prefer gMSA, and remove unnecessary SPNs.",
+  "pts": [
+   "4769 volume + RC4 0x17",
+   "Honey SPN for high confidence",
+   "Rotate requested service accounts"
+  ],
+  "fu": "Why does resetting the requesting user's password not solve the problem?",
+  "ar": "بنشوف 4769 كتير من حساب واحد بتشفير RC4. التذاكر بتتكسر offline، فلازم نغيّر باسوردات حسابات الخدمة اللي اتطلبت، ويستحسن gMSA.",
+  "level": "Tier 2",
+  "n": 4,
+  "id": "Q04"
+ },
+ {
+  "topic": "Pass-the-hash signs",
+  "q": "What evidence points to pass-the-hash rather than a normal logon?",
+  "a": "On the target: 4624 logon type 3 using NTLM where Kerberos is expected, often from a workstation that never connects there, with the same local admin account across many hosts. On the source: LSASS access before the activity, and 4648 or tools touching credential stores. Patterns such as one account logging on to many hosts in minutes, or NTLM for domain admins, are strong signals. Confirm with EDR process data, not one event alone.",
+  "pts": [
+   "NTLM type 3 where Kerberos expected",
+   "Unusual source → many targets",
+   "LSASS access on the source"
+  ],
+  "fu": "Which defensive controls make pass-the-hash much harder?",
+  "ar": "logon نوع 3 بـ NTLM في مكان المفروض Kerberos، من جهاز غريب لأجهزة كتير، وقبلها حد قرا LSASS. ماتحكمش من حدث واحد.",
+  "level": "Tier 2",
+  "n": 5,
+  "id": "Q05"
+ },
+ {
+  "topic": "PsExec-style lateral movement",
+  "q": "Which artefacts does PsExec-style remote execution leave, and where?",
+  "a": "On the target: event 7045 (new service installed), a service binary written to ADMIN$ (C:\\Windows), 5140/5145 share access to ADMIN$ and IPC$, a 4624 type 3 logon, and the service process spawning cmd or the payload. Named pipes such as PSEXESVC appear in Sysmon 17/18. On the source: the tool's execution, prefetch and the outbound SMB connection. Renamed tools change names but not the pattern of service + share + logon.",
+  "pts": [
+   "7045 + ADMIN$ write on target",
+   "4624 type 3 + 5145 share access",
+   "Pattern survives renaming"
+  ],
+  "fu": "How would WMI-based execution look different?",
+  "ar": "على الجهاز الهدف: service جديدة 7045، وملف في ADMIN$، ولوجن نوع 3، ودخول على الشير. حتى لو الأداة اتغيّر اسمها، النمط ده بيفضل.",
+  "level": "Tier 2",
+  "n": 6,
+  "id": "Q06"
+ },
+ {
+  "topic": "Scoping a phishing incident",
+  "q": "A user clicked a phishing link. How do you scope the incident beyond that one user?",
+  "a": "Use message trace to find every recipient of the same sender, subject, URL or attachment hash, and purge the message. Use proxy and DNS logs to find who visited the URL, and which of them sent a POST (credentials) or downloaded a file. For credential victims, check sign-ins from new IPs, inbox rules, MFA changes and OAuth consents. For file victims, check EDR execution. Finally block the domain and sender and feed IOCs to detection.",
+  "pts": [
+   "Message trace → purge all copies",
+   "Proxy: visits vs. POSTs vs. downloads",
+   "Per victim: sign-ins, rules, MFA, apps"
+  ],
+  "fu": "Why is a POST in proxy logs more important than a GET?",
+  "ar": "message trace يجيب كل اللي استلموا ونمسح الإيميل، والبروكسي يوضح مين فتح ومين بعت POST (يعني كتب الباسورد)، ولكل ضحية نراجع الـ sign-ins والـ rules والـ MFA.",
+  "level": "Tier 2",
+  "n": 7,
+  "id": "Q07"
+ },
+ {
+  "topic": "Beaconing",
+  "q": "How do you recognise command-and-control beaconing in network data?",
+  "a": "Look for regular connections from a host to one destination over a long period: similar intervals (even with jitter), small and stable request/response sizes, rare destinations, new domains and odd user agents. Long-lived low-volume sessions are another form. Validate on the endpoint: which process owns the connection, is it signed, does it run from a user-writable path? Exclude known update and telemetry services by signer or domain, not by host.",
+  "pts": [
+   "Regular contact, stable sizes",
+   "Rare/new destination, odd UA",
+   "Confirm owning process on EDR"
+  ],
+  "fu": "How does jitter change your detection approach?",
+  "ar": "اتصالات منتظمة لنفس الوجهة لفترة طويلة بأحجام صغيرة ثابتة ودومين نادر أو جديد، وبعدين نتأكد من البروسيس على الـ EDR.",
+  "level": "Tier 2",
+  "n": 8,
+  "id": "Q08"
+ },
+ {
+  "topic": "DNS tunnelling",
+  "q": "What are the indicators of DNS tunnelling, and how do you confirm it?",
+  "a": "Long, high-entropy subdomain labels, many unique subdomains under one parent domain, unusual record types such as TXT or NULL in volume, high query rates from one host and low TTL responses. Confirm by grouping queries per host and parent domain, measuring entropy and volume, and identifying the process that makes the queries on the endpoint. Check whether hosts bypass the internal resolver, which itself is suspicious.",
+  "pts": [
+   "Long, random labels; many unique names",
+   "TXT/NULL volume, one parent domain",
+   "Find the process; check resolver bypass"
+  ],
+  "fu": "Why do some legitimate services look like tunnelling?",
+  "ar": "أسامي subdomains طويلة وعشوائية وكتيرة تحت دومين واحد، وأنواع زي TXT بكميات كبيرة. نجمع حسب الجهاز والدومين ونلاقي البروسيس.",
+  "level": "Tier 2",
+  "n": 9,
+  "id": "Q09"
+ },
+ {
+  "topic": "Impossible travel",
+  "q": "How do you triage an impossible-travel alert?",
+  "a": "First check whether either location is an artefact: corporate VPN, proxy or cloud egress, mobile carrier gateways, or IPv6 geo errors. Then compare devices, user agents, MFA method and session IDs: the same session token in two places suggests token theft. Look at what happened after the suspicious sign-in: mailbox rules, file downloads, MFA registration. Contact the user through a known channel if signals stay mixed.",
+  "pts": [
+   "Rule out VPN/egress/geo errors",
+   "Same token in two places = theft",
+   "Post-login actions decide severity"
+  ],
+  "fu": "Why is impossible travel weak for service principals?",
+  "ar": "الأول اتأكد إن مفيش VPN أو proxy أو غلط في الـ geo، وبعدين قارن الأجهزة والـ session، والأهم اللي حصل بعد الدخول.",
+  "level": "Tier 2",
+  "n": 10,
+  "id": "Q10"
+ },
+ {
+  "topic": "MFA fatigue",
+  "q": "What does an MFA fatigue attack look like in the logs, and how do you respond?",
+  "a": "Repeated MFA push requests in a short time for one user, usually after a correct password, often at night, followed by an approval. The password is already known, so reset it and revoke sessions even if all prompts were denied. If one was approved, treat it as an account takeover: check new MFA methods, inbox rules, OAuth apps and data access. Long-term: number matching, limits on prompts and phishing-resistant MFA.",
+  "pts": [
+   "Many pushes after correct password",
+   "Denied all? Still reset: password known",
+   "Number matching / FIDO2"
+  ],
+  "fu": "Which log field shows that the password step succeeded?",
+  "ar": "pushes كتير ورا بعض بعد باسورد صح، وغالبًا بالليل. حتى لو اليوزر رفض كله لازم نغيّر الباسورد لأن المهاجم عارفه.",
+  "level": "Tier 2",
+  "n": 11,
+  "id": "Q11"
+ },
+ {
+  "topic": "OAuth consent phishing",
+  "q": "A user granted permissions to an unknown OAuth app. Why is this dangerous and what do you do?",
+  "a": "The app receives tokens that work without the user's password and survive password resets. With scopes like Mail.Read or offline_access it can read data for months. Response: revoke the consent and the app's tokens, disable or delete the service principal, review what it accessed (Graph activity, mailbox audit), check other users who consented, and restrict user consent to verified publishers with an admin approval flow.",
+  "pts": [
+   "Tokens survive password resets",
+   "Revoke consent + review Graph access",
+   "Restrict user consent"
+  ],
+  "fu": "How do you find every user who consented to the same app?",
+  "ar": "الـ app بياخد tokens شغّالة من غير باسورد وبتفضل حتى بعد تغييره. نلغي الموافقة والـ tokens ونراجع وصل لإيه ونقفل موافقة اليوزرز.",
+  "level": "Tier 2",
+  "n": 12,
+  "id": "Q12"
+ },
+ {
+  "topic": "Web shells",
+  "q": "How do you detect and confirm a web shell on a web server?",
+  "a": "Endpoint: the web server worker (w3wp, httpd, php-fpm, java) spawning shells or system tools such as cmd, powershell or whoami. File: new script files in web directories, especially with odd names or timestamps. Web logs: POST requests to a rarely used file from a few IPs, sometimes with encoded parameters. Confirm by reviewing the file content safely and correlating its creation time with exploit traffic.",
+  "pts": [
+   "Worker process → shell",
+   "New script in web root",
+   "Rare file + POSTs from few IPs"
+  ],
+  "fu": "Why do you keep the web shell file before removing it?",
+  "ar": "بروسيس الويب سيرفر بيشغّل cmd أو powershell، وملف سكريبت جديد في فولدر الويب، وطلبات POST لملف نادر من IPs قليلة.",
+  "level": "Tier 2",
+  "n": 13,
+  "id": "Q13"
+ },
+ {
+  "topic": "Ransomware early warning",
+  "q": "Which signs appear before ransomware encryption, and why do they matter?",
+  "a": "Typical precursors: credential dumping, AD discovery, remote execution to many hosts, disabling security tools or backups, deleting shadow copies, large data staging and exfiltration, and new admin accounts or GPO changes. They often appear hours or days before encryption. Catching them gives time to contain the identity and infrastructure before impact, which is far cheaper than recovery.",
+  "pts": [
+   "Discovery, credential access, spread",
+   "Backup/AV tampering, shadow copies",
+   "Exfil often comes first"
+  ],
+  "fu": "Which one of these would you page on-call for at 3 a.m.?",
+  "ar": "قبل التشفير بيحصل سرقة باسوردات و recon وانتشار وقفل الأنتي فيرس والباك أب ومسح الـ shadow copies وتسريب داتا. لو مسكناهم بدري بنوفّر كتير.",
+  "level": "Tier 2",
+  "n": 14,
+  "id": "Q14"
+ },
+ {
+  "topic": "Windows persistence checklist",
+  "q": "List the Windows persistence locations you check during clean-up.",
+  "a": "Run and RunOnce keys (HKLM and every HKCU), Startup folders for all users, scheduled tasks, services and drivers, WMI event subscriptions, COM hijacks under HKCU\\Software\\Classes, IFEO debuggers and accessibility binaries, Winlogon and LSA values (Shell, Userinit, Security Packages, Notification Packages), BITS jobs, Office add-ins and templates, browser extensions, and new local or domain accounts. Check every profile, not only the logged-on user.",
+  "pts": [
+   "Run keys, tasks, services, WMI",
+   "COM, IFEO, LSA, Winlogon, BITS",
+   "Every user profile + new accounts"
+  ],
+  "fu": "Which tool would you use to sweep these at scale?",
+  "ar": "Run keys وتاسكات وخدمات و WMI و COM و IFEO وقيم LSA و Winlogon و BITS وإضافات Office والمتصفح والحسابات الجديدة، ولكل بروفايل مش اليوزر الحالي بس.",
+  "level": "Tier 2",
+  "n": 15,
+  "id": "Q15"
+ },
+ {
+  "topic": "LOLBins",
+  "q": "What are LOLBins, and how do you detect their abuse without drowning in noise?",
+  "a": "Living-off-the-land binaries are trusted, signed system tools (certutil, mshta, regsvr32, rundll32, msbuild, bitsadmin) used by attackers to download, execute or bypass controls. Detect behaviour, not names: network connections from tools that rarely use the network, unusual parents (Office → mshta), command-line patterns (URLs, scriptlets), and execution on hosts whose role does not need the tool. Baseline per role.",
+  "pts": [
+   "Signed tools, abused behaviour",
+   "Network + parent + command line",
+   "Context: role of the host"
+  ],
+  "fu": "Give one LOLBin that is normal on developers' machines but not on HR laptops.",
+  "ar": "أدوات ويندوز موقّعة بيستخدمها المهاجم للتنزيل أو التشغيل. نكشف السلوك مش الاسم: اتصال شبكة غريب، أب غريب، أو تشغيل على جهاز دوره مايحتاجهاش.",
+  "level": "Tier 2",
+  "n": 16,
+  "id": "Q16"
+ },
+ {
+  "topic": "Process injection",
+  "q": "What signs suggest process injection on an endpoint?",
+  "a": "A normal process doing abnormal things: notepad or explorer making network connections, executable memory regions not backed by a file (RWX, MZ header in memory), CreateRemoteThread or similar API events between unrelated processes, a short-lived parent that exits right after starting the target, and missing or unusual module lists. Memory analysis (malfind) confirms it and lets you extract the payload.",
+  "pts": [
+   "Normal process, abnormal network",
+   "Unbacked RWX memory",
+   "Cross-process thread creation"
+  ],
+  "fu": "Why should you avoid rebooting the host before collection?",
+  "ar": "بروسيس عادي بيعمل حاجة مش عادية زي notepad بيكلّم الإنترنت، وذاكرة RWX مش مربوطة بملف، وthread اتعمل من بروسيس تاني. الـ memory analysis بيأكد.",
+  "level": "Tier 2",
+  "n": 17,
+  "id": "Q17"
+ },
+ {
+  "topic": "Linux compromise triage",
+  "q": "A Linux server may be compromised. What do you check first?",
+  "a": "Authentication: /var/log/auth.log or secure for SSH successes after failures and new keys in authorized_keys. Persistence: cron (system and user), systemd units and timers, rc files, ld.so.preload, new users and sudoers changes. Processes and network: unknown processes, deleted binaries still running, outbound connections. Shell histories and recently modified files in /tmp, /dev/shm and web roots. Collect before cleaning.",
+  "pts": [
+   "auth.log + authorized_keys",
+   "cron, systemd, sudoers, preload",
+   "Processes, sockets, /tmp, /dev/shm"
+  ],
+  "fu": "How do you spot a process whose binary was deleted?",
+  "ar": "نبص على لوجات الدخول ومفاتيح SSH، والـ cron و systemd و sudoers، والبروسيسات والاتصالات، والملفات في /tmp و /dev/shm. نجمع الأدلة قبل التنضيف.",
+  "level": "Tier 2",
+  "n": 18,
+  "id": "Q18"
+ },
+ {
+  "topic": "Compromised cloud access key",
+  "q": "An AWS access key is used from an unknown IP. What is your response?",
+  "a": "Deactivate the key immediately (do not delete it yet, so evidence stays linked). Pull every CloudTrail event for the key across all regions: what was listed, created, changed or read. Look for persistence: new users, keys, roles, trust policies, Lambda functions, EC2 key pairs. Check data-access logs for S3 reads. Fix the root cause (key in code, laptop, CI) and move to short-lived credentials.",
+  "pts": [
+   "Deactivate key; keep evidence",
+   "CloudTrail, all regions",
+   "Hunt cloud persistence"
+  ],
+  "fu": "Why check all regions, not only the usual one?",
+  "ar": "نوقّف المفتاح فورًا، ونسحب كل CloudTrail ليه في كل الـ regions، وندوّر على persistence زي يوزرز أو مفاتيح أو roles جديدة، ونصلّح مصدر التسريب.",
+  "level": "Tier 2",
+  "n": 19,
+  "id": "Q19"
+ },
+ {
+  "topic": "Choosing a containment action",
+  "q": "How do you choose between isolating a host, blocking an IP and disabling an account?",
+  "a": "Contain what gives the attacker power. If the threat is on one host (malware, beacon), isolate the host, keeping it on for evidence. If the attacker uses an identity from many places, disable or reset the account and revoke sessions; host isolation alone will not help. Blocking an IP is cheap but easily bypassed, so use it with other actions. Consider business impact, evidence preservation and whether the attacker will notice.",
+  "pts": [
+   "Host threat → isolate host",
+   "Identity threat → disable + revoke",
+   "IP blocks are supplementary"
+  ],
+  "fu": "When might you delay containment on purpose?",
+  "ar": "نحتوي اللي بيدّي المهاجم القوة: لو المشكلة في جهاز نعزله، لو في حساب نقفله ونلغي الـ sessions. بلوك الـ IP رخيص بس سهل يتلف حواليه.",
+  "level": "Tier 2",
+  "n": 20,
+  "id": "Q20"
+ },
+ {
+  "topic": "Order of volatility",
+  "q": "What is the order of volatility, and how does it change your actions on a live host?",
+  "a": "Collect the most volatile evidence first: memory and running processes, network connections, then temporary files, disk, logs and backups. In practice: isolate the network but keep the machine running, capture memory and live triage data, then collect disk artefacts. Rebooting or 'cleaning' first destroys injected code, connections and encryption keys that may exist only in RAM.",
+  "pts": [
+   "Memory → processes/network → disk → logs",
+   "Isolate network, keep power",
+   "Never 'clean' before collecting"
+  ],
+  "fu": "When is it acceptable to power off immediately?",
+  "ar": "نجمع الأكتر تطايرًا الأول: الرامات والبروسيسات والاتصالات، وبعدين الديسك واللوجات. نعزل الشبكة ونسيب الجهاز شغّال.",
+  "level": "Tier 2",
+  "n": 21,
+  "id": "Q21"
+ },
+ {
+  "topic": "A good incident ticket",
+  "q": "What makes an incident ticket useful to the next analyst or to management?",
+  "a": "A one-line summary with the verdict, a timeline in UTC, affected assets and identities, IOCs, the evidence for each conclusion (query or screenshot reference), actions taken with times and who approved them, open questions, and the next steps with owners. Separate facts from assumptions. Someone reading it at 3 a.m. should understand the state without calling you.",
+  "pts": [
+   "Verdict + UTC timeline",
+   "Evidence behind each claim",
+   "Facts vs. assumptions; next steps"
+  ],
+  "fu": "What do you avoid writing in a ticket that HR or Legal may read?",
+  "ar": "ملخص بالحكم، timeline بالـ UTC، الأصول والحسابات، الـ IOCs، دليل لكل استنتاج، الإجراءات ومين وافق، والخطوات الجاية. نفصل الحقيقة عن الافتراض.",
+  "level": "Tier 2",
+  "n": 22,
+  "id": "Q22"
+ },
+ {
+  "topic": "Sigma basics",
+  "q": "What is a Sigma rule, and how do you tune one safely?",
+  "a": "Sigma is a vendor-neutral YAML format for detections: logsource, detection selections and filters, condition, level and metadata. It is converted to SIEM queries by a backend. Tune with data: measure hits over 30 days, find the benign sources, and exclude them by stable properties (signer, parent path, specific host group) rather than broad ones. Backtest that known true positives still match, and record the reason for each exclusion.",
+  "pts": [
+   "Logsource + selections + condition",
+   "Exclude by stable properties",
+   "Backtest TPs after tuning"
+  ],
+  "fu": "Why is excluding by process name alone risky?",
+  "ar": "Sigma صيغة YAML محايدة للقواعد بتتحوّل لـ query. نظبطها بالداتا ونستثني بخصائص ثابتة زي التوقيع والمسار، ونتأكد إن الـ TP لسه بيتمسك.",
+  "level": "Tier 2",
+  "n": 23,
+  "id": "Q23"
+ },
+ {
+  "topic": "Enrichment limits",
+  "q": "Which enrichment sources do you use, and what are their limits?",
+  "a": "Threat-intel reputation, WHOIS and domain age, passive DNS, ASN and geolocation, sandbox results, asset inventory and identity context (role, owner, HR status). Limits: reputation lags new infrastructure, shared hosting and CDNs create false hits, geolocation is approximate, sandboxes miss environment-aware malware, and inventories go stale. Treat enrichment as context to weigh, never as a verdict.",
+  "pts": [
+   "TI, WHOIS, pDNS, ASN, sandbox",
+   "Asset + identity context",
+   "Context, not a verdict"
+  ],
+  "fu": "Why can a 'clean' reputation be meaningless for a new domain?",
+  "ar": "سمعة الدومين وعمره و passive DNS والـ ASN والـ sandbox وبيانات الأصول. كلها سياق مش حكم: السمعة بتتأخر والـ geo تقريبي والـ sandbox ممكن يتخدع.",
+  "level": "Tier 2",
+  "n": 24,
+  "id": "Q24"
+ },
+ {
+  "topic": "When to escalate",
+  "q": "When should a Tier 2 analyst escalate to incident response or Tier 3?",
+  "a": "Escalate when the impact or scope exceeds one contained endpoint: privileged or domain-level compromise, multiple hosts or identities, confirmed data exfiltration, production or safety-critical systems, legal or regulatory exposure, or when you need skills or authority you do not have (forensics, takedown, shutdown decisions). Escalate early with what you know; waiting for certainty costs time.",
+  "pts": [
+   "Privileged/domain compromise",
+   "Spread, exfil, critical systems",
+   "Escalate early with facts"
+  ],
+  "fu": "What do you hand over in the first five minutes of an escalation?",
+  "ar": "نصعّد لما الموضوع يكبر عن جهاز واحد: حساب مميز، أجهزة كتير، تسريب داتا، أنظمة حساسة، أو محتاجين صلاحية أو مهارة مش عندنا. نصعّد بدري بالحقايق.",
+  "level": "Tier 2",
+  "n": 25,
+  "id": "Q25"
+ },
+ {
+  "topic": "Exfiltration indicators",
+  "q": "Which signals suggest data exfiltration, and how do you estimate what left?",
+  "a": "Large outbound transfers to new destinations or cloud storage, archives created before transfers (7z, rar, password-protected), tools such as rclone or curl uploads, unusual hours, DNS or ICMP volume anomalies, and mass downloads from SharePoint or databases. Estimate by combining bytes out (proxy, firewall, SRUM) with the source data: archive names and sizes, file access logs, and staging folders.",
+  "pts": [
+   "Volume to new/cloud destinations",
+   "Staging: archives, rclone, curl",
+   "Bytes out + source file evidence"
+  ],
+  "fu": "Why can proxy logs underestimate exfiltration from laptops?",
+  "ar": "نقل كبير لوجهات جديدة أو كلاود، أرشيفات قبل الرفع، أدوات زي rclone. نقدّر اللي خرج من البايتات (بروكسي، فايروول، SRUM) مع ملفات المصدر.",
+  "level": "Tier 2",
+  "n": 26,
+  "id": "Q26"
+ },
+ {
+  "topic": "Insider cases",
+  "q": "How does handling an insider case differ from an external attack?",
+  "a": "The subject is an employee with legitimate access, so intent is hard to prove and fairness, privacy and legal process matter. Work under HR and Legal direction with approved scope, keep the case need-to-know, collect neutral facts (what, when, how much, where), preserve evidence, and avoid tipping off or confronting the person. Technical containment happens only when the business owners decide.",
+  "pts": [
+   "HR + Legal own decisions",
+   "Neutral facts, need-to-know",
+   "No tipping off, preserve evidence"
+  ],
+  "fu": "What should the SOC never do in an insider investigation?",
+  "ar": "الشخص عنده صلاحية حقيقية فالنية صعب تتثبت. نشتغل بتوجيه HR والقانونية، ونجمع حقايق محايدة في دايرة صغيرة، ومانواجهش الشخص.",
+  "level": "Tier 2",
+  "n": 27,
+  "id": "Q27"
+ },
+ {
+  "topic": "Reading SPF, DKIM, DMARC",
+  "q": "How do you read SPF, DKIM and DMARC results when analysing a suspicious email?",
+  "a": "SPF checks whether the sending IP is allowed for the envelope (Return-Path) domain. DKIM checks a signature from the signing domain. DMARC requires SPF or DKIM to pass and align with the visible From domain, and states a policy. A pass only proves the mail came from that domain's infrastructure: a free-mail or compromised account passes everything. Always compare From, Reply-To and Return-Path.",
+  "pts": [
+   "SPF = IP for envelope domain",
+   "DMARC = alignment with From",
+   "Pass ≠ legitimate sender intent"
+  ],
+  "fu": "How can an email pass DMARC and still be phishing?",
+  "ar": "SPF بيتأكد من IP المرسل، و DKIM من التوقيع، و DMARC من تطابقهم مع الـ From. النجاح بيثبت المصدر بس، مش إن الإيميل سليم.",
+  "level": "Tier 2",
+  "n": 28,
+  "id": "Q28"
+ },
+ {
+  "topic": "Must-know Windows events",
+  "q": "Name the Windows Security events you rely on most, and what each tells you.",
+  "a": "4624/4625 logon success and failure (check logon type and auth package), 4648 explicit credentials, 4672 special privileges, 4688 process creation, 4720 user created, 4728/4732/4756 added to groups, 4740 lockout, 4768/4769/4771 Kerberos TGT, service ticket and pre-auth failure, 7045 service installed, 4698 scheduled task created, 5136 directory object changed, 1102 security log cleared.",
+  "pts": [
+   "Logons: 4624/4625/4648/4672",
+   "Changes: 4720/4728/4698/7045/5136",
+   "Kerberos: 4768/4769/4771; 1102"
+  ],
+  "fu": "Which logon types matter most for lateral movement?",
+  "ar": "4624 و 4625 للدخول، 4688 للبروسيسات، 4720 و 4728 للحسابات والجروبات، 4768 و 4769 لـ Kerberos، 7045 للخدمات، 4698 للتاسكات، 5136 لتغيير AD، 1102 لمسح اللوج.",
+  "level": "Tier 2",
+  "n": 29,
+  "id": "Q29"
+ },
+ {
+  "topic": "Using MITRE ATT&CK well",
+  "q": "How do you use MITRE ATT&CK in daily SOC work without it becoming decoration?",
+  "a": "Map each confirmed behaviour in a case to a technique, so you can see the stage of the attack and predict the next likely steps. Use the mapping to search for related techniques the attacker usually chains (credential access after discovery, for example), to report coverage gaps, and to link cases into campaigns. Avoid tagging every alert with many techniques; map evidence, not guesses.",
+  "pts": [
+   "Map evidence, not guesses",
+   "Predict and hunt next steps",
+   "Coverage and campaign linking"
+  ],
+  "fu": "How would ATT&CK mapping change your next query in a live case?",
+  "ar": "نربط كل سلوك مثبت بتقنية علشان نعرف المرحلة ونتوقع الخطوة الجاية وندوّر عليها، ونعرف الثغرات في التغطية. نربط الدليل مش التخمين.",
+  "level": "Tier 2",
+  "n": 30,
+  "id": "Q30"
+ },
+ {
+  "topic": "Writing a hunt hypothesis",
+  "q": "How do you turn a threat report into a hunting hypothesis you can actually test?",
+  "a": "Pick one behaviour from the report and phrase it as a testable statement about your environment: 'if actor X used signed-updater sideloading here, we will see a signed EXE in a user-writable path loading an unsigned DLL from the same folder.' Define the data source, the query, the expected volume of benign matches and how you will separate them. Time-box the hunt, record results, and turn useful queries into detections.",
+  "pts": [
+   "One behaviour, testable statement",
+   "Data source + query + benign baseline",
+   "Outcome: finding, gap or new rule"
+  ],
+  "fu": "What do you report when a hunt finds nothing?",
+  "ar": "خد سلوك واحد من التقرير وحوّله لجملة تتختبر في بيئتك، وحدد مصدر الداتا والـ query والطبيعي المتوقع. الهانت بيخلص بنتيجة أو ثغرة أو قاعدة جديدة.",
+  "level": "Tier 3",
+  "n": 31,
+  "id": "Q31"
+ },
+ {
+  "topic": "Golden tickets",
+  "q": "How do you detect a golden ticket, and why does recovery require rotating krbtgt twice?",
+  "a": "Golden tickets are TGTs forged with the krbtgt hash, so the DC never issued them. Signs: service ticket requests (4769) without a matching earlier TGT request (4768) for that session, tickets with unusual lifetimes or encryption, logons for accounts that do not exist or are disabled, and anomalies in PAC data. krbtgt keeps the current and previous password, so tickets signed with the old one stay valid until a second rotation, spaced by replication and ticket lifetime.",
+  "pts": [
+   "TGT never issued: 4769 without 4768",
+   "Odd lifetime, encryption, PAC",
+   "krbtgt stores two keys → rotate twice"
+  ],
+  "fu": "Why wait between the two rotations?",
+  "ar": "الـ golden ticket متزوّر بهاش krbtgt فالـ DC عمره ما إدّاه. krbtgt بيحتفظ بالباسورد الحالي والقديم، فلازم نغيّره مرتين بفاصل علشان التذاكر القديمة تبطل.",
+  "level": "Tier 3",
+  "n": 32,
+  "id": "Q32"
+ },
+ {
+  "topic": "DCSync",
+  "q": "How do you detect DCSync, and what does a confirmed DCSync mean for the incident?",
+  "a": "DCSync uses directory replication requests (DRSUAPI GetNCChanges). Detect with event 4662 showing replication GUIDs (1131f6aa…, 1131f6ad…) used by accounts that are not domain controllers, or network detection of DRSUAPI traffic from non-DC IPs. A confirmed DCSync means the attacker may hold every password hash, including krbtgt: treat the domain as compromised, plan full credential rotation and krbtgt reset, and hunt persistence.",
+  "pts": [
+   "4662 replication rights by non-DC",
+   "DRSUAPI from non-DC IP",
+   "Assume all hashes stolen"
+  ],
+  "fu": "Which accounts legitimately hold replication rights?",
+  "ar": "الـ DCSync بيستخدم طلبات replication. نكشفه بـ 4662 بحقوق الـ replication من حساب مش DC. لو اتأكد، نعتبر كل الهاشات اتسرقت والدومين كله في خطر.",
+  "level": "Tier 3",
+  "n": 33,
+  "id": "Q33"
+ },
+ {
+  "topic": "AD CS abuse",
+  "q": "What is a vulnerable certificate template (ESC1) and how do you detect its abuse?",
+  "a": "ESC1 is a template that allows enrolment by low-privileged users, permits client authentication, and lets the requester supply the subject (SAN). An attacker requests a certificate as a domain admin and authenticates with PKINIT. Detect via CA logs (4886/4887) where the requested SAN differs from the requester, followed by 4768 with certificate pre-auth for a privileged account. Fix templates and revoke issued certificates.",
+  "pts": [
+   "Enrollee supplies SAN + client auth",
+   "4887 SAN ≠ requester",
+   "Then PKINIT 4768 as admin"
+  ],
+  "fu": "Why does resetting the admin's password not invalidate the certificate?",
+  "ar": "template ضعيف بيسمح لأي يوزر يطلب شهادة باسم أي حد ويستخدمها للدخول. نكشفه لما الـ SAN يختلف عن الطالب وبعده TGT بالشهادة لأدمن. نلغي الشهادات ونصلّح الـ template.",
+  "level": "Tier 3",
+  "n": 34,
+  "id": "Q34"
+ },
+ {
+  "topic": "NTDS.dit theft",
+  "q": "How can an attacker steal NTDS.dit, and what traces does it leave?",
+  "a": "Common methods: ntdsutil 'ifm' creation, volume shadow copies followed by copying ntds.dit and the SYSTEM hive, or backup tools. Traces: process creation for ntdsutil, vssadmin or diskshadow on a DC, shadow copy creation events, large file copies from \\Windows\\NTDS or shadow paths, and archives leaving the DC. Like DCSync, success means all hashes are compromised.",
+  "pts": [
+   "ntdsutil ifm, VSS + copy, SYSTEM hive",
+   "Process + VSS events on DC",
+   "Treat as full credential compromise"
+  ],
+  "fu": "Why do attackers need the SYSTEM hive as well?",
+  "ar": "بيسرقوه بـ ntdsutil أو shadow copy ونسخ الملف مع SYSTEM hive. الأثر: أوامر دي على الـ DC وملفات كبيرة خارجة منه. النجاح معناه كل الهاشات راحت.",
+  "level": "Tier 3",
+  "n": 35,
+  "id": "Q35"
+ },
+ {
+  "topic": "Memory forensics workflow",
+  "q": "Describe a practical memory analysis workflow on a suspected implant.",
+  "a": "Acquire memory with a trusted tool and hash the image. Profile the OS. List processes (pslist, pstree, psscan for hidden ones), network connections (netscan), command lines and loaded modules. Hunt injection with malfind and look for unbacked executable regions. Dump suspicious regions, run YARA and strings, extract configuration such as C2 and sleep. Correlate findings with disk and logs to build the timeline.",
+  "pts": [
+   "Acquire + hash; processes + netscan",
+   "malfind, unbacked RWX, YARA",
+   "Extract config; correlate timeline"
+  ],
+  "fu": "Why compare pslist with psscan output?",
+  "ar": "ناخد الـ memory image ونعمل hash، وبعدين البروسيسات والاتصالات، وندوّر على injection بـ malfind، ونطلّع الإعدادات زي الـ C2، ونربطها بالديسك واللوجات.",
+  "level": "Tier 3",
+  "n": 36,
+  "id": "Q36"
+ },
+ {
+  "topic": "Building a forensic timeline",
+  "q": "Which artefacts do you combine to build a Windows forensic timeline?",
+  "a": "File system: $MFT with $SI and $FN times, USN journal, $LogFile. Execution: prefetch, Amcache, Shimcache, SRUM, BAM. User activity: LNK files, jump lists, shellbags, browser history, RecentDocs. System: event logs, registry key last-write times, scheduled task XML, service keys. Normalise to UTC, mark the evidence source for each entry, and interpret carefully: some artefacts show presence, not execution.",
+  "pts": [
+   "MFT/USN, prefetch, Amcache, SRUM",
+   "LNK, jump lists, shellbags",
+   "UTC + source per entry"
+  ],
+  "fu": "Which of these proves execution and which only presence?",
+  "ar": "نجمع MFT و USN و prefetch و Amcache و SRUM و LNK و shellbags واللوجات، ونحوّل كله لـ UTC ونكتب مصدر كل سطر. فيه artefacts بتثبت وجود الملف بس مش تشغيله.",
+  "level": "Tier 3",
+  "n": 37,
+  "id": "Q37"
+ },
+ {
+  "topic": "Timestomping",
+  "q": "How do you detect timestomping on NTFS?",
+  "a": "Compare $STANDARD_INFORMATION timestamps with $FILE_NAME timestamps in the MFT: user-mode tools easily change $SI but rarely $FN. Look for $SI earlier than $FN creation, zeroed sub-second values, timestamps that predate the OS install, and disagreement with the USN journal creation record. Neighbouring files and prefetch or event log times help confirm the real creation time.",
+  "pts": [
+   "$SI vs $FN disagreement",
+   "Zero sub-seconds; pre-install dates",
+   "USN journal for real creation"
+  ],
+  "fu": "Why is $FN harder for an attacker to modify?",
+  "ar": "نقارن تواريخ $SI بـ $FN في الـ MFT. الأدوات بتغيّر $SI بسهولة بس $FN صعب. ثواني كسرية صفر أو تاريخ قبل تثبيت الويندوز علامات واضحة، والـ USN بيقول الحقيقة.",
+  "level": "Tier 3",
+  "n": 38,
+  "id": "Q38"
+ },
+ {
+  "topic": "EDR tampering and BYOVD",
+  "q": "How do attackers disable EDR, and how do you notice it?",
+  "a": "Methods: stopping or uninstalling services with admin rights, abusing a vulnerable signed driver (bring your own vulnerable driver) to kill protected processes, unloading minifilter drivers, blocking agent traffic, or tampering with ETW. Notice it through silence: agent heartbeat without telemetry, telemetry drop from one host, driver load events for known-vulnerable drivers, service changes, and tamper-protection alerts. Treat a blind host as compromised.",
+  "pts": [
+   "Service stop, BYOVD, filter unload",
+   "Silence = signal; driver load events",
+   "Blind host = assume compromise"
+  ],
+  "fu": "Which data source still works if the EDR on the host is dead?",
+  "ar": "بيقفلوا الخدمة أو يستخدموا درايفر موقّع فيه ثغرة يقتل الـ EDR. بنلاحظ من السكوت: الجهاز شغّال بس مفيش telemetry. أي جهاز أعمى نعتبره مخترق.",
+  "level": "Tier 3",
+  "n": 39,
+  "id": "Q39"
+ },
+ {
+  "topic": "AMSI and ETW bypasses",
+  "q": "What are AMSI and ETW bypasses, and how can you still detect them?",
+  "a": "AMSI lets security products scan scripts before execution; bypasses patch AmsiScanBuffer or set amsiInitFailed. ETW feeds telemetry; bypasses patch EtwEventWrite. Detection: script-block logging (4104) often captures the bypass code itself, memory scanning finds patched functions, kernel-level telemetry still records process and network activity, and the sudden absence of expected events from a process is a signal.",
+  "pts": [
+   "AMSI: scan before run; ETW: telemetry",
+   "4104 captures bypass strings",
+   "Layered/kernel telemetry still sees"
+  ],
+  "fu": "Why is layered logging the real defence here?",
+  "ar": "AMSI بيفحص السكريبتات و ETW بيبعت telemetry، والمهاجم بيعطّلهم بـ patch. بس لوج 4104 غالبًا بيسجّل كود التعطيل نفسه، والكيرنل لسه شايف.",
+  "level": "Tier 3",
+  "n": 40,
+  "id": "Q40"
+ },
+ {
+  "topic": "Cloud identity persistence",
+  "q": "Where can an attacker hide persistence in Entra ID / Microsoft 365?",
+  "a": "New credentials (secrets or certificates) on existing app registrations or service principals, malicious OAuth app consents, new federation or custom domain trust, added MFA methods, conditional access exclusions, new privileged role assignments (including PIM eligibility), guest accounts, mailbox forwarding and inbox rules, and automation (runbooks, logic apps). Password resets touch none of these, so each must be reviewed during eradication.",
+  "pts": [
+   "App secrets/certs, consents",
+   "Federation, CA exclusions, roles",
+   "MFA methods, mail rules, automation"
+  ],
+  "fu": "Which of these would you check first after a Global Admin compromise?",
+  "ar": "secrets جديدة على apps، موافقات OAuth، federation، استثناءات conditional access، أدوار، طرق MFA، قواعد إيميل، و runbooks. تغيير الباسورد مش بيشيل أي حاجة منهم.",
+  "level": "Tier 3",
+  "n": 41,
+  "id": "Q41"
+ },
+ {
+  "topic": "AWS privilege escalation",
+  "q": "Give examples of AWS privilege-escalation paths and how you would detect them.",
+  "a": "iam:CreatePolicyVersion or AttachUserPolicy on oneself, iam:PassRole with ec2:RunInstances or lambda:CreateFunction to run code as a stronger role, CreateAccessKey for another user, UpdateAssumeRolePolicy to trust an external principal. Detect in CloudTrail: IAM write events by non-admin principals, PassRole followed by compute creation, role trust changes, and new keys for other identities. Use access analyzer and least privilege to remove the paths.",
+  "pts": [
+   "Policy self-attach, PassRole + compute",
+   "Keys for other users, trust edits",
+   "CloudTrail IAM writes by non-admins"
+  ],
+  "fu": "Why is iam:PassRole so powerful?",
+  "ar": "أمثلة: يضيف policy لنفسه، أو PassRole مع إنشاء EC2 أو Lambda يشتغل بـ role أقوى، أو مفاتيح لحد تاني. نكشفها من CloudTrail: تعديلات IAM من حد مش أدمن.",
+  "level": "Tier 3",
+  "n": 42,
+  "id": "Q42"
+ },
+ {
+  "topic": "Kubernetes incident response",
+  "q": "How do you respond to a compromised pod in Kubernetes?",
+  "a": "Preserve first: capture the pod spec, logs, events and, if possible, a container filesystem snapshot. Isolate with a network policy and cordon the node rather than deleting the pod. Investigate the audit log for actions by the pod's service account, secrets accessed, exec sessions and RBAC changes. Check the node for escape (privileged containers, host mounts). Rotate exposed secrets, fix the entry point and redeploy from a clean image.",
+  "pts": [
+   "Preserve before delete",
+   "Network policy + cordon node",
+   "Audit SA actions, secrets, RBAC"
+  ],
+  "fu": "Why is deleting the pod the worst first step?",
+  "ar": "نحفظ الأدلة الأول، نعزل بـ network policy ونعمل cordon للـ node بدل ما نمسح الـ pod، ونراجع الـ audit log والـ secrets والـ RBAC، ونتأكد مفيش هروب للـ host.",
+  "level": "Tier 3",
+  "n": 43,
+  "id": "Q43"
+ },
+ {
+  "topic": "Detection-as-code lifecycle",
+  "q": "Describe a detection-as-code lifecycle from idea to retirement.",
+  "a": "Requirement (threat, gap or incident) → research and data check → rule written in version control with metadata (ATT&CK, owner, severity, test data) → peer review → automated tests in CI against true-positive and benign samples → staged deployment with volume monitoring → runbook linked → periodic review of performance and exclusions → retirement when the threat or data source changes. Every change is reviewed and reversible.",
+  "pts": [
+   "Version control + metadata + tests",
+   "CI with TP and benign samples",
+   "Monitor, review, retire"
+  ],
+  "fu": "What test would have caught the ECS field-name break in S01?",
+  "ar": "فكرة ← نتأكد من الداتا ← القاعدة في Git مع بياناتها ← review ← اختبارات تلقائية بداتا حقيقية ← نشر تدريجي ← runbook ← مراجعة دورية ← إلغاء لما تبطل لازمة.",
+  "level": "Tier 3",
+  "n": 44,
+  "id": "Q44"
+ },
+ {
+  "topic": "Measuring detection coverage",
+  "q": "How do you measure detection coverage honestly?",
+  "a": "Map detections to ATT&CK techniques relevant to your threat model, then mark each as tested (validated recently by purple team or replay), untested (rule exists), no rule, or no data. Weight by threat relevance and asset criticality. Report the tested percentage, not the rule count. Re-test regularly because data sources, field names and agents change and silently break rules.",
+  "pts": [
+   "Relevant techniques only",
+   "Tested / untested / no rule / no data",
+   "Report tested %, re-test often"
+  ],
+  "fu": "Why is the number of rules a misleading metric?",
+  "ar": "نربط القواعد بتقنيات ATT&CK المهمة لينا، ونصنّف كل تقنية: متجربة، موجودة ومش متجربة، من غير قاعدة، من غير داتا. نقول نسبة المتجرب بس.",
+  "level": "Tier 3",
+  "n": 45,
+  "id": "Q45"
+ },
+ {
+  "topic": "Tuning without blind spots",
+  "q": "How do you reduce false positives without creating blind spots?",
+  "a": "Understand why the benign matches happen, then exclude the narrowest stable property (signed binary + path, specific service account + host group) and keep the technique covered elsewhere. Split rules by context (high severity for risky parents, low for others) instead of disabling. Backtest known true positives, add expiry or review dates to exclusions, and alert when excluded entities behave differently.",
+  "pts": [
+   "Narrow, stable exclusions",
+   "Split by context, don't disable",
+   "Backtest TPs; expiring exclusions"
+  ],
+  "fu": "Give an example of an exclusion that is too broad.",
+  "ar": "نفهم سبب الـ FP ونستثني أضيق خاصية ثابتة، ونقسم القاعدة حسب السياق بدل ما نقفلها، ونتأكد إن الـ TP لسه بيتمسك، والاستثناء ليه تاريخ مراجعة.",
+  "level": "Tier 3",
+  "n": 46,
+  "id": "Q46"
+ },
+ {
+  "topic": "Pyramid of pain",
+  "q": "Explain the pyramid of pain and how it shapes your detection strategy.",
+  "a": "Indicators differ in how costly they are for attackers to change: hashes and IPs are trivial, domains slightly harder, network and host artefacts harder, tools harder still, and TTPs (behaviours) the hardest. Detections built on behaviours last longer and catch variants. Use IOCs for quick retro-hunts and blocking, but invest engineering time in behaviour-based detections.",
+  "pts": [
+   "Hash/IP easy → TTP hard to change",
+   "IOCs: fast, short-lived",
+   "Invest in behaviour detections"
+  ],
+  "fu": "Where do user-agent strings and JA3 fingerprints sit, and why?",
+  "ar": "الهاش والـ IP سهل المهاجم يغيّرهم، والسلوك (TTPs) أصعب حاجة. القواعد اللي على السلوك بتعيش أكتر، والـ IOCs مفيدة للبحث السريع.",
+  "level": "Tier 3",
+  "n": 47,
+  "id": "Q47"
+ },
+ {
+  "topic": "Safe malware triage",
+  "q": "How do you triage a suspicious binary safely and quickly?",
+  "a": "Work in an isolated analysis VM with no corporate credentials. Start static: hashes, file type, signature, strings, imports, packer indicators, embedded URLs. Check intelligence for the hash. Then dynamic analysis in a sandbox or controlled VM with network simulation, capturing process, file, registry and network behaviour. Extract IOCs and behaviours for detection; document limits such as anti-analysis checks.",
+  "pts": [
+   "Isolated lab, no corp creds",
+   "Static first, then dynamic",
+   "Output: IOCs + behaviours + limits"
+  ],
+  "fu": "Why might a sandbox report 'clean' for real malware?",
+  "ar": "في VM معزولة، نبدأ static (هاش، توقيع، strings، imports)، وبعدين dynamic في sandbox. نطلّع IOCs وسلوكيات للقواعد ونكتب حدود التحليل.",
+  "level": "Tier 3",
+  "n": 48,
+  "id": "Q48"
+ },
+ {
+  "topic": "Ransomware recovery order",
+  "q": "After a ransomware attack, in what order do you recover, and why?",
+  "a": "First regain trust in identity: clean or rebuild domain controllers, rotate privileged credentials and krbtgt, remove attacker access. Then restore core infrastructure (DNS, DHCP, backup systems) and security tooling, then business-critical applications by priority, then the rest. Restore from backups taken before the intrusion start, not just before encryption, and scan them. Recovering apps on a compromised identity layer invites re-encryption.",
+  "pts": [
+   "Identity and DCs first",
+   "Infra + security tools, then apps",
+   "Backups from before intrusion start"
+  ],
+  "fu": "Why is 'before encryption' the wrong backup point?",
+  "ar": "نرجّع الثقة في الهوية الأول (الـ DCs والباسوردات و krbtgt)، وبعدين البنية الأساسية وأدوات الأمان، وبعدين التطبيقات حسب الأهمية، من باك أب قبل بداية الاختراق مش قبل التشفير.",
+  "level": "Tier 3",
+  "n": 49,
+  "id": "Q49"
+ },
+ {
+  "topic": "BEC investigation in M365",
+  "q": "How do you investigate business email compromise in Microsoft 365?",
+  "a": "Establish the access window from sign-in logs (IPs, user agents, token reuse). From the unified audit log, review MailItemsAccessed, Send, inbox rule creation, forwarding changes, and OAuth consents. Identify which messages were read or sent, and which external parties received fraudulent requests. Revoke sessions, reset, remove rules and apps, notify affected partners and finance, and preserve logs since retention is limited.",
+  "pts": [
+   "Sign-in window, token reuse",
+   "UAL: MailItemsAccessed, rules, sends",
+   "Notify partners/finance; preserve logs"
+  ],
+  "fu": "Why is MailItemsAccessed so important for breach scoping?",
+  "ar": "نحدد فترة الوصول من الـ sign-ins، ومن الـ audit log نشوف قرا إيه وبعت إيه وعمل قواعد ولا لأ، ونبلّغ الشركاء والمالية، ونحفظ اللوجات قبل ما تتمسح.",
+  "level": "Tier 3",
+  "n": 50,
+  "id": "Q50"
+ },
+ {
+  "topic": "Supply-chain compromise",
+  "q": "A vendor's signed software update is malicious. How do you respond?",
+  "a": "Identify every host with the affected version (inventory, EDR, software metadata). Block the update source and malicious hashes, isolate hosts that executed post-install behaviour, and hunt for second-stage activity rather than only the dropper. Coordinate with the vendor for IOCs and a clean version. Review what privileges the software had: management agents may give the attacker broad reach.",
+  "pts": [
+   "Find every affected version",
+   "Hunt second-stage behaviour",
+   "Assess the software's privileges"
+  ],
+  "fu": "Why is the trust level of the software part of the scope?",
+  "ar": "نلاقي كل الأجهزة اللي عليها النسخة، نوقف مصدر التحديث، ونعزل اللي ظهر عليه سلوك غريب، وندوّر على المرحلة التانية، ونشوف البرنامج ده كان عنده صلاحيات قد إيه.",
+  "level": "Tier 3",
+  "n": 51,
+  "id": "Q51"
+ },
+ {
+  "topic": "Attack-path graphs",
+  "q": "How can defenders use attack-path tools like BloodHound?",
+  "a": "Collect AD relationships (sessions, group membership, ACLs, delegation) and look for short paths from ordinary users or exposed hosts to Tier 0. Prioritise fixes that cut many paths: remove excessive ACL rights, clean admin sessions on workstations, fix delegation and old GPO rights. During an incident, use the graph to predict where an attacker with a stolen account can go next and watch those hops.",
+  "pts": [
+   "Find short paths to Tier 0",
+   "Fix choke points first",
+   "Predict next hops in incidents"
+  ],
+  "fu": "Why is an admin session on a workstation an attack path?",
+  "ar": "نجمع علاقات AD ونشوف أقصر طريق من يوزر عادي للـ Tier 0، ونصلّح النقط اللي بتقطع طرق كتير. وفي الحادثة نتوقع المهاجم رايح فين.",
+  "level": "Tier 3",
+  "n": 52,
+  "id": "Q52"
+ },
+ {
+  "topic": "Quantifying exfiltration",
+  "q": "Legal asks: exactly what data was stolen? How do you answer?",
+  "a": "Combine three views: what the attacker accessed (file, database and mailbox audit logs), what was staged (archives, their names, sizes and file lists if recoverable), and what left (proxy, firewall, SRUM, cloud logs by bytes and destination). Match sizes and timing. State confidence levels and gaps explicitly: 'confirmed', 'likely', 'possible'. Over-precise claims without evidence are a legal risk.",
+  "pts": [
+   "Accessed + staged + transferred",
+   "Match sizes and times",
+   "State confidence and gaps"
+  ],
+  "fu": "What do you say when logs for part of the period are missing?",
+  "ar": "نجمع تلات حاجات: وصل لإيه، جهّز إيه (الأرشيفات)، وخرج إيه (البايتات). نطابق الأحجام والأوقات ونقول درجة التأكد والثغرات بوضوح.",
+  "level": "Tier 3",
+  "n": 53,
+  "id": "Q53"
+ },
+ {
+  "topic": "Network forensics",
+  "q": "When do you use full packet capture versus flow or Zeek logs?",
+  "a": "Flow and Zeek logs are cheap, long-retention and good for scoping: who talked to whom, how much, when, which protocol metadata (DNS, TLS SNI, HTTP). Full packet capture is expensive and short-lived but shows content: exact payloads, exfiltrated data, exploit attempts on cleartext protocols. Use metadata to find the moment, then pcap (if retained) to prove the content.",
+  "pts": [
+   "Zeek/flow: scope, long retention",
+   "PCAP: content, short retention",
+   "Metadata first, pcap to prove"
+  ],
+  "fu": "How does TLS limit what pcap can show?",
+  "ar": "الـ flow و Zeek رخاص ومحفوظين مدة طويلة وكويسين للنطاق، والـ pcap غالي وقصير بس بيوريك المحتوى. نستخدم الـ metadata نلاقي اللحظة والـ pcap يثبت.",
+  "level": "Tier 3",
+  "n": 54,
+  "id": "Q54"
+ },
+ {
+  "topic": "Encrypted traffic visibility",
+  "q": "Most traffic is TLS. What can you still detect without decryption?",
+  "a": "SNI and certificate details (issuer, age, self-signed), JA3/JA4 client and JA3S server fingerprints, destination reputation and age, timing and size patterns (beaconing), connection duration, and certificate reuse across infrastructure. Endpoint telemetry links connections to processes. Decryption at a proxy adds content but raises privacy and breakage trade-offs, so apply it selectively.",
+  "pts": [
+   "SNI, certs, JA3/JA4",
+   "Timing, sizes, durations",
+   "Process link from EDR"
+  ],
+  "fu": "Why is a fingerprint match alone not enough for a verdict?",
+  "ar": "من غير فك تشفير نقدر نشوف الـ SNI والشهادة و JA3/JA4 والتوقيت والأحجام، والـ EDR بيربط الاتصال بالبروسيس. الفك ممكن بس بحذر بسبب الخصوصية.",
+  "level": "Tier 3",
+  "n": 55,
+  "id": "Q55"
+ },
+ {
+  "topic": "Purple teaming",
+  "q": "How do you run a purple-team exercise that improves detection?",
+  "a": "Agree on scope and techniques from your threat model. The red side executes each technique in a controlled way with timestamps; the blue side checks in real time whether telemetry exists, whether a rule fired, and how long triage took. Record results per technique (detected, logged-only, missed), fix gaps immediately where possible, and re-test. The output is improved rules and data, not a score.",
+  "pts": [
+   "Threat-model-driven techniques",
+   "Telemetry → rule → triage per step",
+   "Fix and re-test gaps"
+  ],
+  "fu": "What is the difference between 'logged' and 'detected'?",
+  "ar": "نختار تقنيات من الـ threat model، والفريق الأحمر ينفّذ بتوقيت، والأزرق يشوف فيه داتا؟ القاعدة اشتغلت؟ أخدنا قد إيه؟ نصلّح الثغرات ونعيد الاختبار.",
+  "level": "Tier 3",
+  "n": 56,
+  "id": "Q56"
+ },
+ {
+  "topic": "Root cause analysis",
+  "q": "How do you find the real root cause of an incident?",
+  "a": "Work backwards from the earliest confirmed attacker activity to the initial access, then ask why that path existed: a missing patch, a weak process, an exception nobody reviewed, a missing control. Separate the trigger (phishing email) from contributing causes (no MFA, local admin, no egress control). Use evidence, not assumptions, and express the cause as something fixable with an owner.",
+  "pts": [
+   "Trace back to initial access",
+   "Trigger vs. contributing causes",
+   "Fixable, owned actions"
+  ],
+  "fu": "Why is 'user clicked a link' rarely the root cause?",
+  "ar": "نرجع من أول نشاط مؤكد لنقطة الدخول، ونسأل ليه الطريق ده كان مفتوح. نفرّق بين الشرارة (إيميل) والأسباب المساعدة (مفيش MFA، صلاحيات زيادة).",
+  "level": "Tier 3",
+  "n": 57,
+  "id": "Q57"
+ },
+ {
+  "topic": "Eradication exit criteria",
+  "q": "How do you decide an intrusion is eradicated?",
+  "a": "Define criteria before declaring it: all compromised credentials rotated (including service accounts and krbtgt where relevant), all known persistence removed and hunted for across on-premises and cloud, attacker infrastructure blocked, affected hosts rebuilt or verified, entry point fixed, and a monitoring period with enhanced detections and no new activity. Business pressure does not change the criteria.",
+  "pts": [
+   "Credentials rotated, persistence hunted",
+   "Entry fixed, hosts rebuilt",
+   "Watch period with no activity"
+  ],
+  "fu": "Who should own the decision to declare eradication?",
+  "ar": "نحدد شروط قبل ما نعلن الانتهاء: كل الباسوردات اتغيّرت، كل الـ persistence اتشال واتدوّر عليه، نقطة الدخول اتقفلت، وفترة مراقبة من غير نشاط.",
+  "level": "Tier 3",
+  "n": 58,
+  "id": "Q58"
+ },
+ {
+  "topic": "Managing log-source gaps",
+  "q": "How do you manage visibility gaps in your log sources?",
+  "a": "Keep an inventory of expected sources per asset type with expected volume, then alert on silence, volume drops, parsing failures and time skew. Track known gaps (systems without logs, short retention) in a risk register with owners. During investigations, state gaps clearly in conclusions. Test new sources with known events before trusting rules that depend on them.",
+  "pts": [
+   "Inventory + expected volume",
+   "Alert on silence, drops, parse errors",
+   "Gaps in risk register and reports"
+  ],
+  "fu": "How did the time-zone problem in DE04 slip through?",
+  "ar": "نعمل inventory للمصادر المتوقعة وحجمها، وننبّه على السكوت أو قلة الحجم أو مشاكل الـ parsing والتوقيت، والثغرات المعروفة تتسجل كخطر بصاحب.",
+  "level": "Tier 3",
+  "n": 59,
+  "id": "Q59"
+ },
+ {
+  "topic": "Stacking and baselining",
+  "q": "How do you hunt living-off-the-land activity across thousands of hosts?",
+  "a": "Use stacking: count occurrences of a property (parent-child pair, path, command line pattern, user agent, scheduled task name) across the estate and investigate the rare ones. Baseline by host role, since developer and server behaviour differ from office laptops. Combine rarity with risk (network activity, user-writable paths, unsigned modules). Turn stable findings into detections with role-aware logic.",
+  "pts": [
+   "Count and inspect the rare",
+   "Baseline per role",
+   "Rarity × risk → detection"
+  ],
+  "fu": "Why does stacking struggle in very small environments?",
+  "ar": "نعدّ كل قيمة (أب وابن، مسار، user agent) على كل الأجهزة ونبص على النادر، ونعمل baseline حسب دور الجهاز، ونجمع الندرة مع الخطر.",
+  "level": "Tier 3",
+  "n": 60,
+  "id": "Q60"
+ },
+ {
+  "topic": "Designing SOC tiers",
+  "q": "How would you design the tiering model for a 12-person SOC?",
+  "a": "Organise by outcomes, not just escalation: Tier 1 triages with playbooks and clear escalation criteria; Tier 2 investigates and contains; Tier 3 handles incident response, hunting and forensics; detection engineering is a defined function with time protected from the queue. Rotate people across functions to grow skills and reduce burnout. Make ownership explicit for each alert type, and design so that automation absorbs repetitive triage.",
+  "pts": [
+   "Tiers by outcome + clear escalation",
+   "Protected detection-engineering time",
+   "Rotation and automation"
+  ],
+  "fu": "What changes when you add a 24/7 requirement?",
+  "ar": "نقسّم حسب النتيجة: Tier 1 فرز بـ playbooks، Tier 2 تحقيق واحتواء، Tier 3 استجابة و hunting و forensics، ووقت محمي للـ detection engineering، مع تدوير الناس.",
+  "level": "Senior",
+  "n": 61,
+  "id": "Q61"
+ },
+ {
+  "topic": "SOC metrics that matter",
+  "q": "Which SOC metrics would you report, and which can mislead?",
+  "a": "Useful: time to detect and contain for confirmed incidents, detection coverage tested against relevant techniques, true-positive rate per rule, percentage of incidents found by our detections versus third parties, and analyst workload/burnout indicators. Misleading if used alone: number of alerts closed, mean time to close (encourages bulk closing), and count of rules. Pair every metric with a quality check.",
+  "pts": [
+   "MTTD/MTTC on real incidents",
+   "Tested coverage, TP rate per rule",
+   "Volume metrics drive bad behaviour"
+  ],
+  "fu": "How would you stop 'mean time to close' from rewarding sloppy work?",
+  "ar": "المهم: وقت الاكتشاف والاحتواء للحوادث الحقيقية، التغطية المتجربة، نسبة الـ TP لكل قاعدة. عدد الإنذارات المقفولة لوحده بيشجّع على القفل العشوائي.",
+  "level": "Senior",
+  "n": 62,
+  "id": "Q62"
+ },
+ {
+  "topic": "Playbooks that work",
+  "q": "What makes a playbook genuinely useful to analysts?",
+  "a": "It starts from a decision, not a tool: what you must determine (real? scope? impact?), the evidence that answers each question, and the actions allowed at each level with approvals. It includes benign explanations to rule out, escalation triggers, communication steps and links to queries. It is short, versioned, tested in exercises and updated after every incident that exposed a gap.",
+  "pts": [
+   "Decisions and evidence, not clicks",
+   "Benign checks + escalation triggers",
+   "Versioned, exercised, updated"
+  ],
+  "fu": "How do you know a playbook is out of date?",
+  "ar": "الـ playbook الكويس بيبدأ بالقرار المطلوب والدليل اللي يجاوب عليه والإجراءات المسموحة، وفيه الاحتمالات السليمة ومتى نصعّد، وبيتحدث بعد كل حادثة.",
+  "level": "Senior",
+  "n": 63,
+  "id": "Q63"
+ },
+ {
+  "topic": "What to automate",
+  "q": "What should a SOAR automate, and what should stay with a human?",
+  "a": "Automate enrichment, deduplication, evidence collection, notifications and low-risk reversible actions with clear conditions (quarantine an email, revoke a session for confirmed token theft). Keep humans for actions with business impact or ambiguity: isolating critical servers, disabling executives, legal or HR steps. Build in approval gates, logging and easy rollback, and measure automation errors like any other control.",
+  "pts": [
+   "Enrich, dedupe, collect, notify",
+   "Reversible low-risk actions",
+   "Humans for impact and ambiguity"
+  ],
+  "fu": "What safeguard prevents a playbook from isolating every server?",
+  "ar": "الأتمتة للإثراء وجمع الأدلة والإشعارات والإجراءات البسيطة اللي ترجع. القرارات اللي ليها تأثير على البيزنس أو فيها غموض تفضل للإنسان، مع موافقات و rollback.",
+  "level": "Senior",
+  "n": 64,
+  "id": "Q64"
+ },
+ {
+  "topic": "SIEM data strategy",
+  "q": "Your SIEM costs are exploding. How do you redesign the data strategy?",
+  "a": "Start from use cases: which detections and investigations need which fields. Keep high-value security data (identity, EDR, DNS, proxy, cloud control plane) hot; move verbose or rarely queried data to cheaper storage tiers with search on demand; filter or summarise noisy sources at collection. Remove duplicates and unused fields. Measure cost per use case and review quarterly, without cutting data that investigations depend on.",
+  "pts": [
+   "Use cases drive data",
+   "Hot vs. cold tiers",
+   "Filter at source; review cost per use case"
+  ],
+  "fu": "Which log source would you never move to cold storage, and why?",
+  "ar": "نبدأ من الـ use cases: محتاجين أنهي حقول؟ الداتا المهمة تفضل سريعة، والكتير اللي نادر نبحث فيه يروح تخزين أرخص، ونفلتر الضوضاء من المصدر.",
+  "level": "Senior",
+  "n": 65,
+  "id": "Q65"
+ },
+ {
+  "topic": "Prioritising use cases",
+  "q": "How do you decide which detections to build next?",
+  "a": "Combine threat relevance (who targets organisations like ours and with which techniques), asset criticality, current coverage gaps, data availability and effort. Incidents and near misses jump the queue. Express priorities as risk reduction for specific scenarios (ransomware precursors on servers, identity takeover of finance) rather than technique counts, and agree them with stakeholders.",
+  "pts": [
+   "Threat relevance × asset criticality",
+   "Gap + data availability + effort",
+   "Incidents and near misses first"
+  ],
+  "fu": "How do you handle a request for a detection with no data source?",
+  "ar": "نجمع مدى صلة التهديد بينا وأهمية الأصل والثغرة الحالية وتوفر الداتا والمجهود. الحوادث والحاجات اللي كانت قريبة تحصل ليها الأولوية.",
+  "level": "Senior",
+  "n": 66,
+  "id": "Q66"
+ },
+ {
+  "topic": "Major incident command",
+  "q": "How do you structure command during a major incident?",
+  "a": "Name an incident commander who coordinates and decides, separate from the technical lead who directs investigation. Assign scribe, communications and liaison roles (legal, HR, business, vendors). Run regular stand-ups with a shared status: known facts, current hypothesis, actions with owners, decisions needed. Use a separate, possibly out-of-band communication channel if the attacker may read email or chat.",
+  "pts": [
+   "IC separate from technical lead",
+   "Scribe, comms, liaison roles",
+   "Fixed cadence; out-of-band channels"
+  ],
+  "fu": "Why might you avoid the normal corporate chat during an incident?",
+  "ar": "incident commander بيقرر وينسّق، منفصل عن القائد التقني، ومعاهم كاتب وتواصل وحلقة وصل مع القانونية والبيزنس، واجتماعات منتظمة، وقناة تواصل بديلة لو المهاجم ممكن يقرأ.",
+  "level": "Senior",
+  "n": 67,
+  "id": "Q67"
+ },
+ {
+  "topic": "Briefing executives",
+  "q": "How do you brief executives during an active incident?",
+  "a": "Lead with business impact and decisions needed, not technical detail. State what is known, what is not yet known and when you expect to know more. Give options with consequences (for example, isolate the plant network: four hours of downtime versus risk of spread). Keep updates on a predictable schedule, use plain language and avoid speculation; written summaries prevent misquotes.",
+  "pts": [
+   "Impact + decisions first",
+   "Known / unknown / next update",
+   "Options with consequences"
+  ],
+  "fu": "How do you answer 'are we hacked or not?' when you are not sure yet?",
+  "ar": "نبدأ بتأثير البيزنس والقرارات المطلوبة، ونقول المعروف والمش معروف وإمتى هنعرف، ونقدّم اختيارات بنتايجها، بمواعيد ثابتة ولغة بسيطة.",
+  "level": "Senior",
+  "n": 68,
+  "id": "Q68"
+ },
+ {
+  "topic": "Breach notification",
+  "q": "What is the SOC lead's role in breach notification decisions?",
+  "a": "The decision belongs to Legal, privacy and leadership, often under regulatory deadlines. The SOC's job is to provide accurate, timely facts: what data, how many people, when it started, confidence levels and gaps. Start the clock awareness early by involving Legal as soon as personal or regulated data may be affected. Never promise customers or regulators conclusions the evidence does not support.",
+  "pts": [
+   "Legal/privacy decide",
+   "SOC gives facts + confidence",
+   "Involve Legal early (deadlines)"
+  ],
+  "fu": "Why is 'we found no evidence' different from 'no data was taken'?",
+  "ar": "القرار للقانونية والخصوصية والإدارة، ودور الـ SOC حقايق دقيقة بسرعة: أنهي داتا، كام شخص، من إمتى، ودرجة التأكد. ندخّل القانونية بدري بسبب المواعيد.",
+  "level": "Senior",
+  "n": 69,
+  "id": "Q69"
+ },
+ {
+  "topic": "Containment vs. business",
+  "q": "The business refuses to take a compromised server offline. What do you do?",
+  "a": "Make the risk concrete: what the attacker can do from that server, the likely timeline and the cost if they succeed. Offer alternatives that reduce risk while keeping service: network restrictions, credential rotation, blocking egress, enhanced monitoring, a short maintenance window. Escalate to the person with authority under the incident policy, and document the decision and who accepted the risk.",
+  "pts": [
+   "Concrete risk, not fear",
+   "Partial containment options",
+   "Escalate + document risk acceptance"
+  ],
+  "fu": "How did IC03 apply this with the CEO?",
+  "ar": "نوضّح الخطر بشكل ملموس، ونقدّم بدائل تقلل الخطر وتحافظ على الخدمة، ونصعّد للشخص صاحب الصلاحية، ونوثّق مين قبل الخطر.",
+  "level": "Senior",
+  "n": 70,
+  "id": "Q70"
+ },
+ {
+  "topic": "Third-party incidents",
+  "q": "How do you prepare for incidents that start at a vendor?",
+  "a": "Before: inventory vendors with access to data or systems, define logging you keep on their access (VPN, SFTP, APIs), set contract clauses for notification time, log sharing and cooperation, and use least privilege and separate accounts. During: verify the notice, scope your own exposure from your logs, rotate shared credentials, request the vendor's evidence, and involve Legal for contractual and notification duties.",
+  "pts": [
+   "Inventory + least privilege",
+   "Our own logs of vendor access",
+   "Contract: notify, share logs"
+  ],
+  "fu": "Which clause would have helped most in IC05?",
+  "ar": "قبلها: نعرف كل مورّد عنده وصل، ونحتفظ بلوجات وصوله، ونحط في العقد مدة الإبلاغ ومشاركة اللوجات. وقتها: نحدد تعرّضنا من لوجاتنا ونغيّر الأسرار المشتركة.",
+  "level": "Senior",
+  "n": 71,
+  "id": "Q71"
+ },
+ {
+  "topic": "Building a hunting program",
+  "q": "How would you build a threat-hunting program from scratch?",
+  "a": "Define purpose (find what detections miss, improve detections), make sure core data exists, and allocate protected time. Use a backlog of hypotheses from threat intel, incidents and ATT&CK gaps. Standardise each hunt: hypothesis, data, queries, findings, outcome. Measure outcomes such as incidents found, detections created and visibility gaps closed, not hours spent. Share results with the detection and IR teams.",
+  "pts": [
+   "Purpose + data + protected time",
+   "Hypothesis backlog, standard format",
+   "Measure detections and gaps closed"
+  ],
+  "fu": "How do you stop hunting from becoming random searching?",
+  "ar": "نحدد الهدف، نتأكد من الداتا، ونحمي وقت للهانت، وقايمة فرضيات من الـ intel والحوادث، وكل هانت بنفس الشكل، ونقيس بالقواعد والثغرات اللي اتقفلت.",
+  "level": "Senior",
+  "n": 72,
+  "id": "Q72"
+ },
+ {
+  "topic": "Insider-risk program",
+  "q": "How do you build an insider-risk capability that is effective and fair?",
+  "a": "Set it up with HR, Legal and privacy: written policy, purpose, approved data sources and access controls on the program itself. Focus on high-risk moments (leavers, privileged roles, sensitive data) and on behaviour, not personal characteristics. Use triage thresholds and require approvals before deeper review. Communicate the program transparently to staff, and audit the investigators.",
+  "pts": [
+   "HR + Legal + privacy governance",
+   "Behaviour at high-risk moments",
+   "Approvals, transparency, audits"
+  ],
+  "fu": "Why should the program itself be audited?",
+  "ar": "نبنيه مع HR والقانونية والخصوصية بسياسة مكتوبة، ونركّز على السلوك في الأوقات الخطرة زي المغادرين، بموافقات قبل أي مراجعة عميقة، ونراجع المحققين نفسهم.",
+  "level": "Senior",
+  "n": 73,
+  "id": "Q73"
+ },
+ {
+  "topic": "Developing analysts",
+  "q": "How do you develop analysts and prevent burnout in a SOC?",
+  "a": "Reduce noise first: alert fatigue is the main burnout driver. Give clear growth paths with skills per tier, pair juniors with seniors on real cases, run regular case reviews and exercises, rotate people into hunting and engineering, and protect learning time. Recognise good investigations, not ticket counts. Watch workload and shift patterns, and make it safe to say 'I am not sure'.",
+  "pts": [
+   "Cut noise: main burnout cause",
+   "Growth paths, pairing, rotation",
+   "Reward quality; psychological safety"
+  ],
+  "fu": "Which metric would warn you about burnout early?",
+  "ar": "نقلل الضوضاء الأول لأنها السبب الأكبر للإرهاق، ونحط مسارات نمو، ونخلي الجديد مع القديم، ونبدّل الناس على الـ hunting والهندسة، ونقدّر الجودة مش العدد.",
+  "level": "Senior",
+  "n": 74,
+  "id": "Q74"
+ },
+ {
+  "topic": "Shift handover",
+  "q": "What makes a good shift handover?",
+  "a": "A written, consistent format: open incidents with status, owner and next action; things being watched and why; pending approvals or callbacks; system issues (log source down, tool degraded); and scheduled events such as tests or changes. Hand over verbally for anything critical and confirm the receiver understood. A handover is complete when the next shift can act without calling you.",
+  "pts": [
+   "Open cases + next actions",
+   "Watch items, system issues, schedule",
+   "Verbal confirm for critical items"
+  ],
+  "fu": "Which item was missing in a case from this deck that a handover would have caught?",
+  "ar": "شكل مكتوب ثابت: الحوادث المفتوحة وحالتها ومين ماسكها والخطوة الجاية، والحاجات اللي بنراقبها، ومشاكل الأنظمة، والأحداث المجدولة، وتأكيد شفهي للمهم.",
+  "level": "Senior",
+  "n": 75,
+  "id": "Q75"
+ },
+ {
+  "topic": "Alert fatigue",
+  "q": "Your analysts close 70% of alerts in under a minute. What do you do?",
+  "a": "Treat it as a detection quality problem. Measure true-positive rate per rule and the time spent on each. Retire or rewrite rules with near-zero value, tune noisy ones with narrow exclusions, merge related alerts into incidents, and automate enrichment so decisions are faster. Review a sample of fast-closed alerts for missed true positives. Set a target such as: every alert should be worth reading.",
+  "pts": [
+   "TP rate and effort per rule",
+   "Retire, tune, merge, enrich",
+   "Sample fast closes for misses"
+  ],
+  "fu": "Which rule from the student deck is the classic example?",
+  "ar": "دي مشكلة جودة قواعد: نقيس نسبة الـ TP لكل قاعدة، نلغي أو نعيد كتابة اللي ملهاش قيمة، نظبط الدوشة، ونراجع عينة من اللي اتقفل بسرعة نشوف فيه حاجة فاتت.",
+  "level": "Senior",
+  "n": 76,
+  "id": "Q76"
+ },
+ {
+  "topic": "Tabletop exercises",
+  "q": "How do you run a tabletop exercise that changes something?",
+  "a": "Pick a realistic scenario tied to current risks, invite the real decision makers (IT, legal, comms, business owners), and inject information in stages with decisions required at each. Test specific assumptions: who can isolate a plant, who talks to regulators, where backups are. Capture gaps with owners and dates, and follow up. A tabletop without action items was a meeting, not an exercise.",
+  "pts": [
+   "Realistic, current scenario",
+   "Real decision makers, staged injects",
+   "Gaps → owners + dates"
+  ],
+  "fu": "Which scenario from Night Tide would you use for executives?",
+  "ar": "سيناريو واقعي مرتبط بالمخاطر الحالية، مع أصحاب القرار الحقيقيين، ومعلومات بتنزل على مراحل ومطلوب قرار في كل مرحلة، والثغرات ليها صاحب وميعاد.",
+  "level": "Senior",
+  "n": 77,
+  "id": "Q77"
+ },
+ {
+  "topic": "Blameless reviews",
+  "q": "How do you run a post-incident review without blame but with accountability?",
+  "a": "Focus on how the system allowed the incident: decisions made with the information available at the time, gaps in controls, process and tooling. Build a factual timeline first, then ask what helped, what hindered and what was missing. Produce a small number of concrete actions with owners and deadlines, track them to closure, and share lessons broadly. Accountability lives in the actions, not in blame.",
+  "pts": [
+   "Timeline before judgement",
+   "System gaps, not individuals",
+   "Few owned actions, tracked"
+  ],
+  "fu": "How do you handle a review where one person clearly made a mistake?",
+  "ar": "نركّز على النظام اللي سمح بالحادثة مش على الأشخاص، نبدأ بـ timeline، ونطلع بإجراءات قليلة ليها صاحب وميعاد ونتابعها. المحاسبة في التنفيذ مش في اللوم.",
+  "level": "Senior",
+  "n": 78,
+  "id": "Q78"
+ },
+ {
+  "topic": "Evaluating security tools",
+  "q": "How do you evaluate an EDR or SIEM before buying it?",
+  "a": "Define requirements from your use cases and environment (OS mix, cloud, scale, retention, integrations, team skills). Run a proof of value on your own data and hosts, including purple-team techniques relevant to you, and measure detection, telemetry depth, false positives, response actions, query speed and analyst experience. Check total cost, support, data location and exit options before deciding.",
+  "pts": [
+   "Requirements from use cases",
+   "PoV on your data + purple tests",
+   "Total cost, support, exit"
+  ],
+  "fu": "Why is a vendor demo on their lab data not enough?",
+  "ar": "نحدد المتطلبات من الـ use cases وبيئتنا، ونجرّب على داتا وأجهزة عندنا ومعاها اختبارات purple team، ونقيس الكشف والـ FP وسرعة البحث والتكلفة الكلية.",
+  "level": "Senior",
+  "n": 79,
+  "id": "Q79"
+ },
+ {
+  "topic": "Cloud monitoring strategy",
+  "q": "What does a cloud security monitoring strategy need to cover?",
+  "a": "Control-plane logs from every account and region (CloudTrail, Activity logs, audit logs) collected centrally and protected from tampering; identity logs; data-access logs for sensitive stores; workload telemetry (EDR on instances, container runtime, Kubernetes audit); posture findings for misconfiguration; and detections for identity abuse, privilege escalation, data sharing and logging changes. Guardrails prevent what detection would only report.",
+  "pts": [
+   "All accounts/regions, central + protected",
+   "Identity, data access, workloads",
+   "Guardrails + detections together"
+  ],
+  "fu": "Which cloud action would you treat as critical every time?",
+  "ar": "لوجات الـ control plane من كل حساب و region في مكان مركزي محمي، ولوجات الهوية والوصول للداتا الحساسة، و telemetry للـ workloads، ومعاهم guardrails تمنع بدل ما نكتشف بس.",
+  "level": "Senior",
+  "n": 80,
+  "id": "Q80"
+ },
+ {
+  "topic": "Zero trust and the SOC",
+  "q": "How does a zero-trust architecture change SOC work?",
+  "a": "Identity, device and policy decisions become the main telemetry: every access request is logged with context. The SOC shifts from perimeter alerts to identity and session analytics, device health signals and policy changes. Containment becomes faster (revoke sessions, block devices by policy). New risks appear: policy misconfiguration and exclusions become high-value targets, so monitor changes to access policies closely.",
+  "pts": [
+   "Access decisions = core telemetry",
+   "Identity/session analytics",
+   "Watch policy changes and exclusions"
+  ],
+  "fu": "Why is a conditional-access exclusion a SOC alert?",
+  "ar": "قرارات الوصول بقت هي الـ telemetry الأساسية، والـ SOC بيركّز على الهوية والـ sessions وصحة الأجهزة، والاحتواء أسرع. بس تعديل الـ policies والاستثناءات بقى هدف لازم نراقبه.",
+  "level": "Senior",
+  "n": 81,
+  "id": "Q81"
+ },
+ {
+  "topic": "Log retention policy",
+  "q": "How do you decide how long to keep security logs?",
+  "a": "Balance investigation needs, regulation and cost. Attackers often dwell for weeks or months, and third-party breaches surface late, so keep key security sources (identity, EDR, DNS, proxy, cloud control plane, VPN, file transfer) for at least a year, hot for the most queried window and cold for the rest. Legal holds override deletion. Document the policy and the gaps it creates.",
+  "pts": [
+   "Dwell time + late discovery",
+   "≥ 12 months for key sources",
+   "Hot/cold tiers; legal holds"
+  ],
+  "fu": "Which case in this deck was decided by retention length?",
+  "ar": "نوازن بين احتياج التحقيق والقوانين والتكلفة. المهاجم ممكن يقعد شهور، فالمصادر المهمة تتحفظ سنة على الأقل، جزء سريع وجزء أرخص، والـ legal hold فوق أي حذف.",
+  "level": "Senior",
+  "n": 82,
+  "id": "Q82"
+ },
+ {
+  "topic": "Deception",
+  "q": "When is deception (honeytokens, canaries) worth it, and how do you deploy it?",
+  "a": "Deception gives very high-confidence alerts with little noise, ideal for detecting discovery and credential theft. Place tokens where attackers look: fake credentials in scripts or repos, honey service accounts with SPNs, decoy files on shares, fake cloud keys. Make sure nothing legitimate touches them, monitor them centrally, and write a response playbook for each type. Rotate placements over time.",
+  "pts": [
+   "High confidence, low noise",
+   "Place where attackers look",
+   "Unique, monitored, with playbooks"
+  ],
+  "fu": "What did the canary in DE08 reveal beyond the key itself?",
+  "ar": "الـ deception بيدّي إنذارات أكيدة جدًا من غير دوشة. نحط الطُعم في الأماكن اللي المهاجم بيدوّر فيها، ونتأكد إن محدش شرعي بيلمسه، ولكل نوع playbook.",
+  "level": "Senior",
+  "n": 83,
+  "id": "Q83"
+ },
+ {
+  "topic": "Red-team governance",
+  "q": "How do you govern red-team and purple-team work so it helps rather than disrupts?",
+  "a": "Agree rules of engagement: scope, objectives, out-of-bounds systems, timing, data handling and emergency stop. Decide whether the SOC is informed (purple) or blind (red) and have a trusted agent who can deconflict real incidents. Require detailed timelines from the red side, run a joint debrief per technique, and feed outcomes into detection backlog and control fixes.",
+  "pts": [
+   "Rules of engagement + stop",
+   "Trusted agent for deconfliction",
+   "Joint debrief → backlog"
+  ],
+  "fu": "How do you deconflict a red-team action from a real attacker?",
+  "ar": "قواعد اشتباك مكتوبة: النطاق والأهداف والممنوعات وزرار إيقاف، وشخص موثوق يفرّق بين التمرين والهجوم الحقيقي، ومراجعة مشتركة تطلع بقواعد وإصلاحات.",
+  "level": "Senior",
+  "n": 84,
+  "id": "Q84"
+ },
+ {
+  "topic": "Speaking the language of risk",
+  "q": "How do you justify SOC investment to a board?",
+  "a": "Translate capabilities into business scenarios and outcomes: 'today we would detect ransomware precursors on servers in about 6 hours; with this investment, under 30 minutes, which reduces expected impact by X.' Use incidents, near misses, tested coverage and benchmarks rather than alert counts. Present options with costs and residual risk, and link to the organisation's risk register and regulatory duties.",
+  "pts": [
+   "Scenarios and outcomes, not tools",
+   "Evidence: incidents, coverage tests",
+   "Options with cost + residual risk"
+  ],
+  "fu": "Which metric would a CFO understand fastest?",
+  "ar": "نترجم القدرات لسيناريوهات بيزنس ونتايج: هنكتشف في قد إيه دلوقتي وقد إيه بعد الاستثمار، بأدلة من حوادث واختبارات تغطية، مع اختيارات بتكلفتها والخطر المتبقي.",
+  "level": "Senior",
+  "n": 85,
+  "id": "Q85"
+ },
+ {
+  "topic": "MSSP or in-house",
+  "q": "When would you choose an MSSP over an in-house SOC, or a hybrid?",
+  "a": "An MSSP suits 24/7 coverage needs with limited staff, standard environments and budget constraints, but knows your business context less and may be slow on custom response. In-house gives context, speed and custom detections at higher cost. Hybrid is common: MSSP for 24/7 monitoring and Tier 1, in-house for incident response, detection engineering and business-critical decisions. Contracts must define response authority and data access.",
+  "pts": [
+   "MSSP: coverage, cost; less context",
+   "In-house: context, speed, cost",
+   "Hybrid with clear authority"
+  ],
+  "fu": "What must the contract say about who can isolate your hosts?",
+  "ar": "الـ MSSP مناسب لتغطية ٢٤ ساعة بفريق صغير بس معرفته بالبيزنس أقل. الداخلي أسرع وأعمق بس أغلى. الهجين شائع، والعقد لازم يحدد مين يقرر الاحتواء.",
+  "level": "Senior",
+  "n": 86,
+  "id": "Q86"
+ },
+ {
+  "topic": "AI in the SOC",
+  "q": "How can AI assistants help a SOC, and what risks must you manage?",
+  "a": "Useful for summarising alerts and cases, drafting queries, explaining scripts, enrichment, and report writing, which speeds triage and helps juniors learn. Risks: confident but wrong answers, sensitive data leaving approved boundaries, prompt injection from attacker-controlled content (emails, logs), and over-reliance that weakens skills. Keep humans accountable for verdicts, verify outputs against evidence, and control data handling.",
+  "pts": [
+   "Summaries, queries, explanations",
+   "Wrong answers, data leaks, injection",
+   "Human verdicts; verify; data controls"
+  ],
+  "fu": "How could an attacker abuse an AI assistant that reads phishing emails?",
+  "ar": "مفيد في التلخيص وكتابة الـ queries وشرح السكريبتات والتقارير. المخاطر: إجابات غلط بثقة، تسريب داتا، و prompt injection من محتوى المهاجم. الحكم النهائي للإنسان بعد التأكد.",
+  "level": "Senior",
+  "n": 87,
+  "id": "Q87"
+ },
+ {
+  "topic": "Ransomware readiness",
+  "q": "What would a ransomware-readiness program include?",
+  "a": "Prevention: MFA everywhere (especially remote access and admins), patching of edge devices, least privilege, tiered admin model, application control. Detection: precursors (credential access, discovery, backup tampering, mass remote execution). Resilience: immutable and offline backups tested by restoring, documented recovery order, out-of-band communications. Response: playbooks, decision authority, legal and negotiation stance agreed in advance, and exercises.",
+  "pts": [
+   "Prevent: MFA, patch edge, least privilege",
+   "Detect precursors; immutable backups",
+   "Recovery order, authority, exercises"
+  ],
+  "fu": "Why test backups by restoring, not by checking job status?",
+  "ar": "منع (MFA وتحديث أجهزة الحافة وأقل صلاحيات)، واكتشاف العلامات المبكرة، وباك أب immutable متجرب بالاسترجاع، وترتيب استرجاع موثّق، وقرارات متفق عليها قبلها، وتمارين.",
+  "level": "Senior",
+  "n": 88,
+  "id": "Q88"
+ },
+ {
+  "topic": "Identity threat detection",
+  "q": "How would you build identity threat detection and response (ITDR)?",
+  "a": "Collect sign-in, directory change, privileged access and token telemetry from on-premises AD and cloud identity providers. Detect credential abuse (spraying, stuffing, token replay), privilege changes (group, role, ACL, delegation, key credentials), persistence (app credentials, federation, MFA methods) and recovery-path abuse (helpdesk resets). Response must include session and token revocation, not just password resets, plus hygiene fixes for attack paths.",
+  "pts": [
+   "AD + cloud identity telemetry",
+   "Abuse, privilege, persistence, recovery",
+   "Revoke tokens; fix attack paths"
+  ],
+  "fu": "Which Night Tide stages would ITDR have caught?",
+  "ar": "نجمع لوجات الدخول وتغييرات الـ directory والصلاحيات والـ tokens من AD والكلاود، ونكشف سوء الاستخدام وتغيير الصلاحيات والـ persistence، والرد يشمل إلغاء الـ tokens مش الباسورد بس.",
+  "level": "Senior",
+  "n": 89,
+  "id": "Q89"
+ },
+ {
+  "topic": "Building detection engineering",
+  "q": "How would you build a detection engineering team inside a SOC?",
+  "a": "Start with a small team with protected time and a clear mandate: own detection quality end to end. Introduce detection-as-code with version control, testing and review; a backlog fed by incidents, hunts, threat intel and analyst feedback; and metrics such as tested coverage, true-positive rate and time from idea to production. Keep a tight loop with analysts: every noisy alert is a ticket, every missed detection is a priority.",
+  "pts": [
+   "Mandate + protected time",
+   "Detection-as-code + backlog",
+   "Tight loop with analysts"
+  ],
+  "fu": "What is the first rule you would review in a new job, and why?",
+  "ar": "فريق صغير بوقت محمي ومسؤولية واضحة عن جودة القواعد، بـ detection-as-code واختبارات و review، وقايمة شغل من الحوادث والـ hunts والمحللين، وتواصل قريب مع الـ analysts.",
+  "level": "Senior",
+  "n": 90,
+  "id": "Q90"
+ },
+ {
+  "topic": "Reading a sender properly",
+  "q": "A message shows 'Karim Fathi (CEO)'. How do you check who really sent it?",
+  "a": "Separate three things: the display name (free text anyone can set), the From address and the envelope sender in Return-Path. Read the real address and its domain, compare it with the person's known corporate address, then compare From with Return-Path and Reply-To. A familiar name with an unfamiliar domain is an impersonation until proven otherwise. Also read the Received lines to see which server really handed the message to you.",
+  "pts": [
+   "Display name proves nothing",
+   "Compare From, Return-Path and Reply-To",
+   "Judge the domain, not the name"
+  ],
+  "fu": "A message passes SPF, DKIM and DMARC but is from a free-mail address. Is it safe?",
+  "ar": "الاسم المعروض أي حد يكتبه. اقرا العنوان الحقيقي ودومينه وقارنه بـ Return-Path وReply-To. اسم معروف مع دومين غريب يعني انتحال.",
+  "level": "Tier 1",
+  "tag": "phishing",
+  "n": 91,
+  "id": "Q91"
+ },
+ {
+  "topic": "SPF, DKIM and DMARC in one minute",
+  "q": "Explain SPF, DKIM and DMARC to a new colleague.",
+  "a": "SPF is a DNS record listing the servers allowed to send for the envelope sender domain. DKIM is a signature added by the sending domain; the receiver checks it with a public key in DNS, so it proves the signed parts were not altered and that the signing domain authorised them. DMARC ties them to the visible From domain: at least one of SPF or DKIM must pass and be aligned with the From domain, and the domain owner publishes a policy (none, quarantine or reject) for failures.",
+  "pts": [
+   "SPF = which servers",
+   "DKIM = signed message",
+   "DMARC = alignment plus policy"
+  ],
+  "fu": "Why can a phishing mail from an attacker-owned domain still pass all three?",
+  "ar": "SPF يحدد السيرفرات المسموحة، وDKIM توقيع على الرسالة، وDMARC بيربطهم بدومين From ويحدد السياسة. المهاجم اللي يمتلك دومين ممكن يظبط التلاتة له.",
+  "level": "Tier 1",
+  "tag": "phishing",
+  "n": 92,
+  "id": "Q92"
+ },
+ {
+  "topic": "What a failed SPF does and does not mean",
+  "q": "SPF failed on a message. Is it phishing?",
+  "a": "A failure means the sending IP is not authorised for the envelope sender domain. It is a strong clue when the domain is one you expect to be well configured, but not proof: forwarding and mailing lists often break SPF, and some legitimate senders have incomplete records. Look at DKIM and DMARC, the domain age, the content and the links before deciding.",
+  "pts": [
+   "SPF fail is a clue, not a verdict",
+   "Forwarding can break SPF",
+   "Combine with DKIM, DMARC and content"
+  ],
+  "fu": "What result would worry you more: SPF fail on a stranger or SPF pass on a look-alike domain?",
+  "ar": "فشل SPF مؤشر مش حكم. التحويل بيكسره أحيانًا. بصّ على DKIM وDMARC وعمر الدومين والمحتوى.",
+  "level": "Tier 1",
+  "tag": "phishing",
+  "n": 93,
+  "id": "Q93"
+ },
+ {
+  "topic": "Inspecting a link without clicking",
+  "q": "How do you check a link safely?",
+  "a": "Hover or long-press to read the real target, and compare it with the text shown. Read the domain right to left from the first single slash: the registrable domain is what matters, not words in front of it. Look for raw IP addresses, '@' tricks, punycode (xn--), look-alike spellings, link shorteners and very new domains. Then check reputation and open the URL only in a sandbox or a URL-analysis tool, never in the production browser.",
+  "pts": [
+   "Read the registrable domain",
+   "Expand shorteners safely",
+   "Detonate in a sandbox, do not click"
+  ],
+  "fu": "A link text says portal.corp.example but the target is portal.corp.example.login-check.example. Which domain is real?",
+  "ar": "اقرا الدومين الأساسي مش الكلام اللي قدامه. وسّع الروابط المختصرة في sandbox ومتفتحش لينك مشبوه من متصفحك.",
+  "level": "Tier 1",
+  "tag": "phishing",
+  "n": 94,
+  "id": "Q94"
+ },
+ {
+  "topic": "Dangerous attachments",
+  "q": "Which attachment types deserve extra suspicion and why?",
+  "a": "Executables and scripts (.exe, .js, .vbs, .lnk), macro-enabled Office files (.docm, .xlsm), disk images and archives (.iso, .img, .zip, .rar) especially when password protected, HTML files that can contain login forms or build files locally, and OneNote files with embedded objects. Double extensions such as invoice.pdf.exe hide the real type. A PDF can still carry a link to a credential page. The question is always what the file asks the user to do.",
+  "pts": [
+   "Check the real extension",
+   "Macros plus 'enable content' is a red flag",
+   "Encrypted archives cannot be scanned"
+  ],
+  "fu": "Why is an ISO attachment a problem for Mark-of-the-Web checks?",
+  "ar": "الملفات التنفيذية والماكرو وISO وHTML وOneNote هي الأخطر. الامتداد المزدوج بيخبي النوع الحقيقي.",
+  "level": "Tier 1",
+  "tag": "phishing",
+  "n": 95,
+  "id": "Q95"
+ },
+ {
+  "topic": "Phish, spam or benign?",
+  "q": "How do you separate phishing from spam and from legitimate bulk mail?",
+  "a": "Ask what the message wants. Phishing tries to obtain credentials, money or code execution through deception. Spam is unwanted advertising without deception about identity. Legitimate bulk mail is something the user asked for and passes authentication from a consistent sender. Record the reason in the ticket because the response differs: phishing triggers a search for other victims, spam usually only a block.",
+  "pts": [
+   "Intent decides the category",
+   "Check whether the user subscribed",
+   "Record the reason"
+  ],
+  "fu": "What label do you use when a rule fires correctly but the mail is harmless?",
+  "ar": "اسأل الإيميل عايز إيه: سرقة بيانات أو فلوس أو تشغيل كود = phishing. إعلان مزعج = spam. رسالة طلبها اليوزر = legitimate.",
+  "level": "Tier 1",
+  "tag": "phishing",
+  "n": 96,
+  "id": "Q96"
+ },
+ {
+  "topic": "Language red flags",
+  "q": "Which wording patterns make you suspicious, and which are weak signals?",
+  "a": "Strong patterns are a manufactured deadline, a threat of account closure or legal action, secrecy ('do not tell anyone'), a request to bypass normal process (gift cards, new bank account, urgent wire) and generic greetings from a service that knows your name. Poor spelling is a weak signal: well-written messages are common now. Judge the request and the channel, not the grammar.",
+  "pts": [
+   "Urgency and fear are pressure tools",
+   "Secrecy and process bypass are strong",
+   "Good grammar proves nothing"
+  ],
+  "fu": "Why do attackers prefer Friday afternoon requests?",
+  "ar": "الاستعجال والتهديد والسرّية وتخطي الإجراءات علامات قوية. الأخطاء الإملائية علامة ضعيفة.",
+  "level": "Tier 1",
+  "tag": "phishing",
+  "n": 97,
+  "id": "Q97"
+ },
+ {
+  "topic": "First steps on a reported email",
+  "q": "A user reports a suspicious email. What do you do first?",
+  "a": "Do not interact with the content. Preserve the original message with headers, then read sender, headers, links and attachments from the report. Check whether the user clicked, opened or replied, because that decides urgency. Search for the same sender, subject or link in other mailboxes. Only then decide the verdict and thank the user. Escalate immediately if credentials were entered or a file was run.",
+  "pts": [
+   "Preserve, then read",
+   "Ask what the user did",
+   "Search for other recipients"
+  ],
+  "fu": "Which one question changes the priority most?",
+  "ar": "احتفظ بالرسالة الأصلية بالـ headers، اسأل اليوزر عمل إيه (ضغط ولا فتح ولا رد)، وابحث عن باقي المستلمين.",
+  "level": "Tier 1",
+  "tag": "phishing",
+  "n": 98,
+  "id": "Q98"
+ },
+ {
+  "topic": "Recognising a phishing simulation",
+  "q": "How do you tell a planned phishing exercise from a real attack?",
+  "a": "Check the campaign calendar and the awareness team's channel, look for the agreed marker such as a custom header, confirm the sending infrastructure belongs to the approved vendor and look at the landing page, which often states it is a test. If any of these is missing, treat it as real until the owner confirms through a trusted channel. Reporting a simulation is a success, not a false alarm.",
+  "pts": [
+   "Calendar and header markers",
+   "Confirm through the owner",
+   "Treat as real until verified"
+  ],
+  "fu": "A vendor was not on the allow-list. Who fixes that and when?",
+  "ar": "راجع تقويم الحملات والـ header المتفق عليه وأكد من فريق الـ awareness. لو مش متأكد اعتبرها حقيقية.",
+  "level": "Tier 1",
+  "tag": "phishing",
+  "n": 99,
+  "id": "Q99"
+ },
+ {
+  "topic": "When is a false positive safe to close?",
+  "q": "What evidence lets you close a phishing alert as a false positive?",
+  "a": "You need positive evidence, not only the absence of evil: authentication passes and aligns, the sender is known or the user asked for the mail, links go to the expected host, attachments are clean in the sandbox and business records match (a real PO, a real ticket). Write the reason and, if a rule keeps misfiring, propose a tuning change rather than just closing.",
+  "pts": [
+   "Positive evidence, not only silence",
+   "Match business records",
+   "Propose tuning"
+  ],
+  "fu": "What if the evidence is mixed?",
+  "ar": "اقفل FP بس لما يكون فيه دليل إيجابي: توثيق ناجح، مرسل معروف، لينك متوقع، ومرفق نضيف، وسجل مطابق.",
+  "level": "Tier 1",
+  "tag": "phishing",
+  "n": 100,
+  "id": "Q100"
+ },
+ {
+  "topic": "Escalating at the right moment",
+  "q": "When should an L1 analyst escalate a phishing alert?",
+  "a": "Escalate when the user entered credentials, opened an attachment that executed anything, replied with sensitive information, when many users clicked, when the target is an executive or finance team with a payment pending, or when you cannot explain a sign-in after the click. Hand over the timeline, indicators and what you already contained.",
+  "pts": [
+   "Credentials or execution = escalate",
+   "Targeted or high-value = escalate",
+   "Hand over a timeline"
+  ],
+  "fu": "What belongs in the escalation note?",
+  "ar": "صعّد لو اليوزر كتب باسورد أو شغّل ملف أو فيه دفع جاي أو حملة كبيرة. ابعت timeline ومؤشرات.",
+  "level": "Tier 1",
+  "tag": "phishing",
+  "n": 101,
+  "id": "Q101"
+ },
+ {
+  "topic": "Click versus submit",
+  "q": "How do you prove whether a user only clicked or also submitted credentials?",
+  "a": "Use proxy or web-gateway logs: a GET to the phishing URL shows a visit, a POST to the same host shows a form submission. Then look at identity logs for a sign-in from a new IP, country or user agent within minutes. Without a POST, the account is probably not compromised, but still monitor it. With a POST followed by an unfamiliar sign-in, treat the account as compromised.",
+  "pts": [
+   "GET is a visit, POST is a submit",
+   "Check IdP sign-ins after the POST",
+   "Monitor even without a POST"
+  ],
+  "fu": "What if the page used JavaScript and sent data to a different host?",
+  "ar": "GET معناها زيارة وPOST معناها إرسال بيانات. بعدها شوف سجل الدخول من IP جديد.",
+  "level": "Tier 2",
+  "tag": "phishing",
+  "n": 102,
+  "id": "Q102"
+ },
+ {
+  "topic": "First actions after a credential phish",
+  "q": "A password was entered on a phishing page. What are your first five actions?",
+  "a": "Revoke the user's sessions and tokens, reset the password, review MFA methods and remove any the attacker added, check inbox rules, forwarding and delegates, then search sign-in and mailbox audit logs for what the attacker did. Block the phishing domain and the attacker IP and purge the message from other mailboxes. Preserve logs before changing anything that would overwrite them.",
+  "pts": [
+   "Revoke sessions and tokens, then reset",
+   "Check MFA methods and rules",
+   "Preserve logs"
+  ],
+  "fu": "Why is a password reset alone not enough?",
+  "ar": "ألغي الجلسات والـ tokens وغيّر الباسورد وراجع طرق MFA والـ rules وسجلات الدخول واحتفظ بالسجلات.",
+  "level": "Tier 2",
+  "tag": "phishing",
+  "n": 103,
+  "id": "Q103"
+ },
+ {
+  "topic": "Inbox rules and forwarding",
+  "q": "Why do you always check mailbox rules after an account compromise?",
+  "a": "Attackers create rules to hide replies (move or delete), to forward mail with keywords such as invoice or payment, and to keep access after a password reset. Rules and forwarding addresses persist until removed. List all rules, delegates and forwarding on the mailbox, remove malicious ones and search the tenant for the same destination address.",
+  "pts": [
+   "Rules persist after resets",
+   "Look for external forwards and deletes",
+   "Search the tenant for the same destination"
+  ],
+  "fu": "Where else can mail be redirected besides inbox rules?",
+  "ar": "الـ rules بتفضل بعد تغيير الباسورد. راجع الـ forwarding والـ delegates وابحث عن نفس العنوان في الـ tenant.",
+  "level": "Tier 2",
+  "tag": "phishing",
+  "n": 104,
+  "id": "Q104"
+ },
+ {
+  "topic": "Scoping a campaign",
+  "q": "One phishing mail was reported. How do you find every recipient?",
+  "a": "Search the message trace or gateway for the sender address, the envelope sender, the subject, the link domain or URL and the attachment hash, because attackers vary subjects and senders. Count recipients, deliveries, clicks and submissions. Purge all copies, then check proxy and identity logs for each clicker. Document the numbers.",
+  "pts": [
+   "Search by sender, subject, URL and hash",
+   "Measure recipients, clicks, submits",
+   "Purge, then check each clicker"
+  ],
+  "fu": "What if the attacker rotates the subject and sender per recipient?",
+  "ar": "ابحث بالمرسل والموضوع واللينك والهاش. احسب المستلمين والضغطات والإدخالات ثم امسح وراجع كل واحد ضغط.",
+  "level": "Tier 2",
+  "tag": "phishing",
+  "n": 105,
+  "id": "Q105"
+ },
+ {
+  "topic": "QR code phishing",
+  "q": "Why can QR code phishing bypass proxy and URL scanning?",
+  "a": "The URL is inside an image, so gateways that extract text links may see nothing, and the user often scans with a personal phone that is outside corporate proxy and EDR visibility. Detection moves to identity logs (sign-ins from mobile carriers or hosting IPs after the scan), image analysis that decodes QR codes at the gateway and user awareness.",
+  "pts": [
+   "URL is hidden in an image",
+   "Scan often happens on an unmanaged phone",
+   "Use identity logs and QR decoding"
+  ],
+  "fu": "Which log gives you the first evidence of a successful QR phish?",
+  "ar": "الرابط جوه صورة والمسح بيحصل على موبايل شخصي، فالـ proxy ما بيشوفش. الدليل في سجلات الهوية.",
+  "level": "Tier 2",
+  "tag": "phishing",
+  "n": 106,
+  "id": "Q106"
+ },
+ {
+  "topic": "Reading a sandbox report",
+  "q": "What do you extract from a sandbox report for a malicious attachment?",
+  "a": "File hashes, the process tree, dropped files and paths, persistence such as run keys or scheduled tasks, network indicators (domains, IPs, URLs, JA3), mutexes and the final verdict with the evidence behind it. Convert them into blocks and hunts and note what the sandbox could not see (for example behaviour that needs user interaction or specific dates).",
+  "pts": [
+   "Process tree and dropped files",
+   "Network and persistence indicators",
+   "Note the sandbox limits"
+  ],
+  "fu": "A sandbox says clean but the file asks to enable macros. What now?",
+  "ar": "استخرج الهاش وشجرة العمليات والملفات والـ persistence ومؤشرات الشبكة وحوّلها لـ blocks وhunts.",
+  "level": "Tier 2",
+  "tag": "phishing",
+  "n": 107,
+  "id": "Q107"
+ },
+ {
+  "topic": "Detecting a reply-chain hijack",
+  "q": "How can you tell that a reply inside a genuine thread is malicious?",
+  "a": "Authentication usually passes because the real mailbox sent it. Look at the content: a short out-of-character message, a new link or attachment, a request to change payment details, replies that arrive at unusual times, a different sending IP or client in the headers and a link domain unrelated to the sender. Confirm with the sender through a separate channel and tell the partner their mailbox may be compromised.",
+  "pts": [
+   "Authentication passing proves little",
+   "Check link domain and IP",
+   "Confirm by phone"
+  ],
+  "fu": "What do you tell the partner and in what order?",
+  "ar": "التوثيق بيعدي لأن الحساب الحقيقي هو اللي بعت. بص على اللينك والـ IP وأكد بالتليفون.",
+  "level": "Tier 2",
+  "tag": "phishing",
+  "n": 108,
+  "id": "Q108"
+ },
+ {
+  "topic": "Adversary-in-the-middle phishing",
+  "q": "How does AiTM phishing defeat MFA, and how do you respond?",
+  "a": "A reverse proxy shows the real login page and relays the password and the MFA response to the genuine service, then steals the session cookie. Because the session is valid, the attacker needs no further MFA until it expires. Indicators are a sign-in that satisfied MFA followed by session use from another IP or user agent, and impossible travel. Respond by revoking all refresh tokens and sessions, resetting the password, removing attacker MFA methods and blocking the proxy domain. Long term use phishing-resistant authentication such as FIDO2 or passkeys, which are bound to the real site, and token protection where available.",
+  "pts": [
+   "Session cookie theft, not code theft",
+   "Revoke tokens, not only passwords",
+   "FIDO2 binds the credential to the site"
+  ],
+  "fu": "Why does number matching not stop AiTM?",
+  "ar": "الـ proxy بيعدّي الباسورد والـ MFA للخدمة الحقيقية وبيسرق الجلسة. الحل: ألغي الـ tokens واستخدم FIDO2.",
+  "level": "Tier 3",
+  "tag": "phishing",
+  "n": 109,
+  "id": "Q109"
+ },
+ {
+  "topic": "OAuth consent phishing",
+  "q": "How is response to consent phishing different from credential phishing?",
+  "a": "No password is stolen: the user grants an application permissions such as reading mail with offline access, so the app keeps working through refresh tokens even after a password reset. Response is to review the consent and the app, delete the consent grants and the service principal, revoke refresh tokens, review what the app accessed through audit logs and restrict user consent to verified publishers or an approval workflow.",
+  "pts": [
+   "Password reset does not remove a grant",
+   "Remove the consent and the app",
+   "Restrict future consent"
+  ],
+  "fu": "How do you detect a tenant-wide application permission abuse?",
+  "ar": "ما فيش باسورد اتسرق: اليوزر أدّى صلاحيات لتطبيق. لازم تلغي الـ consent وتمسح الـ app وتقيّد الـ consent.",
+  "level": "Tier 3",
+  "tag": "phishing",
+  "n": 110,
+  "id": "Q110"
+ },
+ {
+  "topic": "Business email compromise and payment recall",
+  "q": "A payment was made to a fraudulent account. What is your timeline?",
+  "a": "Time matters most. Within the first hours contact the bank's fraud team to request a recall or freeze, give the transaction details and fraud indication, and file a report with the cybercrime unit. In parallel preserve the email thread, approvals and bank messages, inform Finance leadership, Legal and the insurer according to the policy, check for mailbox compromise on both sides and block the sending infrastructure. Introduce call-back verification for bank changes.",
+  "pts": [
+   "Call the bank first",
+   "Preserve evidence and inform Legal",
+   "Fix the process afterwards"
+  ],
+  "fu": "The payment left five days ago. What changes?",
+  "ar": "الوقت أهم حاجة: كلم فريق الاحتيال في البنك فورًا، ابلغ الجهة المختصة، واحفظ الأدلة وبلّغ القانوني والتأمين.",
+  "level": "Tier 3",
+  "tag": "phishing",
+  "n": 111,
+  "id": "Q111"
+ },
+ {
+  "topic": "Clustering phishing infrastructure",
+  "q": "How do you connect many alerts to one phishing campaign?",
+  "a": "Group by shared features: the same TLS certificate or issuer pattern, hosting IPs and ASNs, registrar and registration time, page content hash, form field names, JavaScript hash, URL path pattern and sending infrastructure. One cluster lets you block all current domains, search certificate transparency for new ones and share indicators with partners. Record the confidence of each link.",
+  "pts": [
+   "Cluster by certificate, hosting and page",
+   "Search for new domains with the same traits",
+   "State the confidence"
+  ],
+  "fu": "Two domains share a hosting IP only. How confident are you?",
+  "ar": "اربط التنبيهات بالشهادة والاستضافة ومحتوى الصفحة وأسماء الحقول. ده بيخليك تبلوك كل الدومينات وتتوقع الجاي.",
+  "level": "Tier 3",
+  "tag": "phishing",
+  "n": 112,
+  "id": "Q112"
+ },
+ {
+  "topic": "HTML smuggling and ISO chains",
+  "q": "Why does the gateway miss HTML smuggling and what do you check on the endpoint?",
+  "a": "The payload is assembled by JavaScript inside the browser from an embedded blob, so the gateway only sees an HTML file. On the endpoint look for a new ISO or archive written by the browser, an image mount event, a shortcut or script launched from the mounted drive, rundll32 or similar loading a DLL and the first network connection. Isolate, preserve the file and hunt for the same chain.",
+  "pts": [
+   "Payload is built locally",
+   "Look for mount, LNK and rundll32",
+   "Hunt for the same chain"
+  ],
+  "fu": "Which control would block ISO mounting for most users?",
+  "ar": "الـ payload بيتبني في المتصفح، فالجيت واي مش شايفه. دوّر على mount وLNK وrundll32 على الجهاز.",
+  "level": "Tier 3",
+  "tag": "phishing",
+  "n": 113,
+  "id": "Q113"
+ },
+ {
+  "topic": "Compromised partner mailbox",
+  "q": "A trusted partner is sending malicious mail. How do you handle the relationship and the controls?",
+  "a": "Contain on your side first: purge, block the link domain and review who clicked. Contact the partner through a known number and share indicators. Consider a temporary stricter policy for their mail (attachment holds, link rewriting, banners) and watch for follow-on activity. Resume normal handling only after they attest remediation. Record the event in vendor risk management.",
+  "pts": [
+   "Contain first, then contact",
+   "Use a known phone number",
+   "Temporary stricter policy"
+  ],
+  "fu": "What contract clauses help?",
+  "ar": "احتوي من ناحيتك الأول ثم كلم الشريك على رقم معروف وطبّق سياسة أشد مؤقتًا لحد ما يؤكد الإصلاح.",
+  "level": "Tier 3",
+  "tag": "phishing",
+  "n": 114,
+  "id": "Q114"
+ },
+ {
+  "topic": "Detection engineering for phishing",
+  "q": "How do you build a phishing detection that survives rotating domains?",
+  "a": "Prefer stable behaviour: page template features, script hashes, form field names, header anomalies, sender and recipient patterns, authentication outcomes combined with content. Backtest on weeks of historical mail, measure true and false positives, deploy in alert mode first, tune exceptions, then enforce. Document the logic and review it regularly because kits change.",
+  "pts": [
+   "Detect templates, not domains",
+   "Backtest before enforcing",
+   "Alert mode first"
+  ],
+  "fu": "What false-positive rate is acceptable for quarantine?",
+  "ar": "اكتب الكشف على سلوك ثابت (template) مش دومين. جرّبه على بيانات قديمة وابدأ alert mode قبل الـ enforce.",
+  "level": "Tier 3",
+  "tag": "phishing",
+  "n": 115,
+  "id": "Q115"
+ },
+ {
+  "topic": "DMARC rollout",
+  "q": "How do you move a domain from p=none to p=reject safely?",
+  "a": "Publish a DMARC record with aggregate reporting, inventory every legitimate sender (mail platform, marketing tools, ticketing, third parties), align SPF and DKIM for each, then raise the policy step by step to quarantine (with a percentage) and then reject while reviewing reports. Watch the SPF lookup limit of ten DNS lookups. Communicate with business owners before each step and keep a rollback.",
+  "pts": [
+   "Inventory senders first",
+   "Quarantine in stages, then reject",
+   "Mind the SPF lookup limit"
+  ],
+  "fu": "What do you do with a forgotten sender that breaks at reject?",
+  "ar": "سجّل كل المرسلين الشرعيين ووفّق SPF وDKIM لكل واحد ثم ارفع السياسة على مراحل واتابع التقارير.",
+  "level": "Senior",
+  "tag": "phishing",
+  "n": 116,
+  "id": "Q116"
+ },
+ {
+  "topic": "Global password reset decision",
+  "q": "After several compromised accounts, should you force a global password reset?",
+  "a": "Decide on evidence: number and role of compromised accounts, whether privileged or directory accounts are involved, signs of credential or hash exposure, attacker dwell time and the operational cost. Options are targeted reset, privileged-first reset or global reset in phases. Prepare the helpdesk, communications and MFA review, record the decision with the approver and review progress daily.",
+  "pts": [
+   "Decide from scope and privilege",
+   "Phase the reset and prepare support",
+   "Record the decision and approver"
+  ],
+  "fu": "What would push you from targeted to global?",
+  "ar": "القرار مبني على النطاق والصلاحيات واحتمال تسريب الهاشات والتكلفة. اكتب الخيارات والموافقة.",
+  "level": "Senior",
+  "tag": "phishing",
+  "n": 117,
+  "id": "Q117"
+ },
+ {
+  "topic": "Phishing metrics that help",
+  "q": "Which phishing metrics would you report, and which would you avoid?",
+  "a": "Useful: report rate, time from delivery to report, time to purge, time to contain a compromised account, repeat-victim trends, detection coverage and incidents by technique. Avoid using click rate alone to blame individuals, because it discourages reporting. Pair every metric with an action owner and a target.",
+  "pts": [
+   "Report rate and time to purge",
+   "Avoid blame metrics",
+   "Every metric has an owner"
+  ],
+  "fu": "A good simulation result and a bad real incident. How do you explain it?",
+  "ar": "قيس معدل التبليغ ووقت الحذف والاحتواء. متستخدمش معدل الضغط للوم الأفراد.",
+  "level": "Senior",
+  "tag": "phishing",
+  "n": 118,
+  "id": "Q118"
+ },
+ {
+  "topic": "Phishing-resistant MFA roadmap",
+  "q": "How do you plan a move to phishing-resistant authentication?",
+  "a": "Start with administrators and executives, then finance and HR, then everyone. Pilot hardware keys or passkeys, define recovery paths, enforce with conditional access for covered groups, disable weaker methods for them and train the helpdesk. Measure coverage and the drop in token-theft incidents.",
+  "pts": [
+   "Order the rollout by risk",
+   "Plan recovery and support",
+   "Disable weaker methods for covered groups"
+  ],
+  "fu": "What do you do about contractors and shared accounts?",
+  "ar": "ابدأ بالأدمن والتنفيذيين ثم المالية والـ HR ثم الكل، مع خطة استرجاع ودعم وإيقاف الطرق الضعيفة.",
+  "level": "Senior",
+  "tag": "phishing",
+  "n": 119,
+  "id": "Q119"
+ },
+ {
+  "topic": "Legal duties after a mailbox compromise",
+  "q": "An executive mailbox was accessed for weeks. How do you work with Legal?",
+  "a": "Preserve audit logs and put the mailbox on legal hold, use access audit data to list what was read, classify by sensitivity and jurisdiction, and let Legal and the data protection officer decide notification duties and timelines. Keep communication factual and restricted, avoid speculation and keep a decision log.",
+  "pts": [
+   "Preserve, then scope with audit data",
+   "Legal decides notification",
+   "Keep a decision log"
+  ],
+  "fu": "What if audit data is incomplete?",
+  "ar": "احفظ سجلات التدقيق واستخدمها لتحديد المقروء وصنّف الحساسية وسيب القانوني يقرر الإخطار.",
+  "level": "Senior",
+  "tag": "phishing",
+  "n": 120,
+  "id": "Q120"
+ },
+ {
+  "topic": "Running a phishing tabletop",
+  "q": "How do you run a useful phishing tabletop or a red-team exercise?",
+  "a": "Agree objectives and rules of engagement in writing with a named trusted agent and an out-of-band channel, define safe boundaries (no real customer data, no real payments), inject realistic events at set times, record decisions and timings, and finish with a debrief that turns gaps into owned actions. Treat unannounced exercises as real until the trusted agent confirms.",
+  "pts": [
+   "Written rules and a trusted agent",
+   "Record decisions and timing",
+   "Debrief into owned actions"
+  ],
+  "fu": "How do you avoid exercises causing real outages?",
+  "ar": "اتفق على قواعد الاشتباك كتابيًا ووجود trusted agent، وسجّل القرارات والأوقات واختم بـ debrief فيه إجراءات ليها مسؤول.",
+  "level": "Senior",
+  "tag": "phishing",
+  "n": 121,
+  "id": "Q121"
+ }
+]

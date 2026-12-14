@@ -1,0 +1,391 @@
+{
+ "users": [
+  {
+   "u": "a.helmy",
+   "dept": "IT",
+   "host": "WS-IT-01",
+   "ip": "10.10.5.11",
+   "upn": "a.helmy@corp.example",
+   "home": "192.0.2.193"
+  },
+  {
+   "u": "y.salem",
+   "dept": "IT",
+   "host": "WS-IT-02",
+   "ip": "10.10.5.12",
+   "upn": "y.salem@corp.example",
+   "home": "192.0.2.128"
+  },
+  {
+   "u": "h.wahba",
+   "dept": "IT",
+   "host": "WS-IT-03",
+   "ip": "10.10.5.13",
+   "upn": "h.wahba@corp.example",
+   "home": "192.0.2.192"
+  },
+  {
+   "u": "k.nabil",
+   "dept": "SAL",
+   "host": "WS-SAL-01",
+   "ip": "10.10.7.11",
+   "upn": "k.nabil@corp.example",
+   "home": "192.0.2.120"
+  },
+  {
+   "u": "s.fouad",
+   "dept": "FIN",
+   "host": "WS-FIN-01",
+   "ip": "10.10.2.11",
+   "upn": "s.fouad@corp.example",
+   "home": "192.0.2.115"
+  },
+  {
+   "u": "r.samir",
+   "dept": "FIN",
+   "host": "WS-FIN-02",
+   "ip": "10.10.2.12",
+   "upn": "r.samir@corp.example",
+   "home": "192.0.2.162"
+  },
+  {
+   "u": "d.mostafa",
+   "dept": "FIN",
+   "host": "WS-FIN-03",
+   "ip": "10.10.2.13",
+   "upn": "d.mostafa@corp.example",
+   "home": "192.0.2.106"
+  },
+  {
+   "u": "l.hassan",
+   "dept": "FIN",
+   "host": "WS-FIN-04",
+   "ip": "10.10.2.14",
+   "upn": "l.hassan@corp.example",
+   "home": "192.0.2.139"
+  },
+  {
+   "u": "w.ali",
+   "dept": "FIN",
+   "host": "WS-FIN-05",
+   "ip": "10.10.2.15",
+   "upn": "w.ali@corp.example",
+   "home": "192.0.2.206"
+  },
+  {
+   "u": "m.adel",
+   "dept": "MKT",
+   "host": "WS-MKT-03",
+   "ip": "10.10.3.13",
+   "upn": "m.adel@corp.example",
+   "home": "192.0.2.170"
+  },
+  {
+   "u": "m.zaki",
+   "dept": "MKT",
+   "host": "WS-MKT-01",
+   "ip": "10.10.3.11",
+   "upn": "m.zaki@corp.example",
+   "home": "192.0.2.148"
+  },
+  {
+   "u": "n.ibrahim",
+   "dept": "MKT",
+   "host": "WS-MKT-02",
+   "ip": "10.10.3.12",
+   "upn": "n.ibrahim@corp.example",
+   "home": "192.0.2.118"
+  },
+  {
+   "u": "f.gamal",
+   "dept": "MKT",
+   "host": "WS-MKT-04",
+   "ip": "10.10.3.14",
+   "upn": "f.gamal@corp.example",
+   "home": "192.0.2.173"
+  },
+  {
+   "u": "t.saad",
+   "dept": "MKT",
+   "host": "WS-MKT-05",
+   "ip": "10.10.3.15",
+   "upn": "t.saad@corp.example",
+   "home": "192.0.2.196"
+  },
+  {
+   "u": "n.fathy",
+   "dept": "HR",
+   "host": "WS-HR-04",
+   "ip": "10.10.4.14",
+   "upn": "n.fathy@corp.example",
+   "home": "192.0.2.157"
+  },
+  {
+   "u": "a.mansour",
+   "dept": "HR",
+   "host": "WS-HR-01",
+   "ip": "10.10.4.11",
+   "upn": "a.mansour@corp.example",
+   "home": "192.0.2.154"
+  },
+  {
+   "u": "s.lotfy",
+   "dept": "HR",
+   "host": "WS-HR-02",
+   "ip": "10.10.4.12",
+   "upn": "s.lotfy@corp.example",
+   "home": "192.0.2.194"
+  },
+  {
+   "u": "e.kamel",
+   "dept": "HR",
+   "host": "WS-HR-03",
+   "ip": "10.10.4.13",
+   "upn": "e.kamel@corp.example",
+   "home": "192.0.2.114"
+  },
+  {
+   "u": "o.kamal",
+   "dept": "ENG",
+   "host": "WS-ENG-11",
+   "ip": "10.10.6.21",
+   "upn": "o.kamal@corp.example",
+   "home": "192.0.2.183"
+  },
+  {
+   "u": "b.sherif",
+   "dept": "ENG",
+   "host": "WS-ENG-01",
+   "ip": "10.10.6.11",
+   "upn": "b.sherif@corp.example",
+   "home": "192.0.2.104"
+  },
+  {
+   "u": "a.farouk",
+   "dept": "ENG",
+   "host": "WS-ENG-02",
+   "ip": "10.10.6.12",
+   "upn": "a.farouk@corp.example",
+   "home": "192.0.2.219"
+  },
+  {
+   "u": "g.youssef",
+   "dept": "ENG",
+   "host": "WS-ENG-03",
+   "ip": "10.10.6.13",
+   "upn": "g.youssef@corp.example",
+   "home": "192.0.2.210"
+  },
+  {
+   "u": "i.hamdy",
+   "dept": "ENG",
+   "host": "WS-ENG-04",
+   "ip": "10.10.6.14",
+   "upn": "i.hamdy@corp.example",
+   "home": "192.0.2.109"
+  },
+  {
+   "u": "j.rafik",
+   "dept": "ENG",
+   "host": "WS-ENG-05",
+   "ip": "10.10.6.15",
+   "upn": "j.rafik@corp.example",
+   "home": "192.0.2.132"
+  },
+  {
+   "u": "k.morsy",
+   "dept": "ENG",
+   "host": "WS-ENG-06",
+   "ip": "10.10.6.16",
+   "upn": "k.morsy@corp.example",
+   "home": "192.0.2.164"
+  },
+  {
+   "u": "l.nour",
+   "dept": "ENG",
+   "host": "WS-ENG-07",
+   "ip": "10.10.6.17",
+   "upn": "l.nour@corp.example",
+   "home": "192.0.2.194"
+  },
+  {
+   "u": "m.tawfik",
+   "dept": "ENG",
+   "host": "WS-ENG-08",
+   "ip": "10.10.6.18",
+   "upn": "m.tawfik@corp.example",
+   "home": "192.0.2.167"
+  },
+  {
+   "u": "n.badr",
+   "dept": "ENG",
+   "host": "WS-ENG-09",
+   "ip": "10.10.6.19",
+   "upn": "n.badr@corp.example",
+   "home": "192.0.2.154"
+  },
+  {
+   "u": "o.rashed",
+   "dept": "ENG",
+   "host": "WS-ENG-10",
+   "ip": "10.10.6.20",
+   "upn": "o.rashed@corp.example",
+   "home": "192.0.2.199"
+  },
+  {
+   "u": "p.selim",
+   "dept": "ENG",
+   "host": "WS-ENG-12",
+   "ip": "10.10.6.22",
+   "upn": "p.selim@corp.example",
+   "home": "192.0.2.162"
+  },
+  {
+   "u": "r.osman",
+   "dept": "SAL",
+   "host": "WS-SAL-02",
+   "ip": "10.10.7.12",
+   "upn": "r.osman@corp.example",
+   "home": "192.0.2.150"
+  },
+  {
+   "u": "s.hegazy",
+   "dept": "SAL",
+   "host": "WS-SAL-03",
+   "ip": "10.10.7.13",
+   "upn": "s.hegazy@corp.example",
+   "home": "192.0.2.197"
+  },
+  {
+   "u": "t.fawzy",
+   "dept": "SAL",
+   "host": "WS-SAL-04",
+   "ip": "10.10.7.14",
+   "upn": "t.fawzy@corp.example",
+   "home": "192.0.2.113"
+  },
+  {
+   "u": "u.ghaly",
+   "dept": "SAL",
+   "host": "WS-SAL-05",
+   "ip": "10.10.7.15",
+   "upn": "u.ghaly@corp.example",
+   "home": "192.0.2.122"
+  },
+  {
+   "u": "v.amin",
+   "dept": "OPS",
+   "host": "WS-OPS-01",
+   "ip": "10.10.8.11",
+   "upn": "v.amin@corp.example",
+   "home": "192.0.2.163"
+  },
+  {
+   "u": "w.naguib",
+   "dept": "OPS",
+   "host": "WS-OPS-02",
+   "ip": "10.10.8.12",
+   "upn": "w.naguib@corp.example",
+   "home": "192.0.2.103"
+  },
+  {
+   "u": "x.saber",
+   "dept": "OPS",
+   "host": "WS-OPS-03",
+   "ip": "10.10.8.13",
+   "upn": "x.saber@corp.example",
+   "home": "192.0.2.115"
+  },
+  {
+   "u": "y.hosny",
+   "dept": "OPS",
+   "host": "WS-OPS-04",
+   "ip": "10.10.8.14",
+   "upn": "y.hosny@corp.example",
+   "home": "192.0.2.125"
+  },
+  {
+   "u": "z.labib",
+   "dept": "OPS",
+   "host": "WS-OPS-05",
+   "ip": "10.10.8.15",
+   "upn": "z.labib@corp.example",
+   "home": "192.0.2.142"
+  },
+  {
+   "u": "h.awad",
+   "dept": "LEG",
+   "host": "WS-LEG-01",
+   "ip": "10.10.9.11",
+   "upn": "h.awad@corp.example",
+   "home": "192.0.2.207"
+  },
+  {
+   "u": "i.mahrous",
+   "dept": "LEG",
+   "host": "WS-LEG-02",
+   "ip": "10.10.9.12",
+   "upn": "i.mahrous@corp.example",
+   "home": "192.0.2.160"
+  },
+  {
+   "u": "a.nabil",
+   "dept": "Finance",
+   "host": "WS-FIN-06",
+   "ip": "10.10.2.16",
+   "upn": "a.nabil@corp.example",
+   "home": "203.0.113.154"
+  },
+  {
+   "u": "c.mourad",
+   "dept": "Contractors",
+   "host": "WS-OPS-06",
+   "ip": "10.10.8.16",
+   "upn": "c.mourad@corp.example",
+   "home": "203.0.113.142"
+  },
+  {
+   "u": "d.hegazy",
+   "dept": "Cloud Platform",
+   "host": "WS-IT-04",
+   "ip": "10.10.5.14",
+   "upn": "d.hegazy@corp.example",
+   "home": "203.0.113.187"
+  },
+  {
+   "u": "k.leaver",
+   "dept": "Sales",
+   "host": "WS-SAL-06",
+   "ip": "10.10.7.16",
+   "upn": "k.leaver@corp.example",
+   "home": "198.51.100.167"
+  },
+  {
+   "u": "r.gamal",
+   "dept": "Marketing",
+   "host": "WS-MKT-06",
+   "ip": "10.10.3.16",
+   "upn": "r.gamal@corp.example",
+   "home": "198.51.100.46"
+  }
+ ],
+ "servers": {
+  "DC-01": "10.10.1.10",
+  "DC-02": "10.10.1.11",
+  "SRV-FILE-01": "10.10.1.21",
+  "SRV-APP-01": "10.10.1.31",
+  "SRV-SQL-01": "10.10.1.41",
+  "SRV-SCCM-01": "10.10.1.51",
+  "SRV-BKP-01": "10.10.1.61",
+  "SRV-RDS-01": "10.10.1.71",
+  "EDGE-FW-01": "10.10.0.1"
+ },
+ "linux": {
+  "LNX-WEB-01": "10.20.0.11",
+  "LNX-WEB-02": "10.20.0.12",
+  "LNX-JUMP-01": "10.20.0.5",
+  "LNX-BLD-01": "10.20.0.30",
+  "LNX-BLD-02": "10.20.0.31",
+  "K8S-NODE-02": "10.20.1.10"
+ }
+}

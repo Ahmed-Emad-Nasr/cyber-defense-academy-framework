@@ -1,0 +1,271 @@
+{
+ "S1": {
+  "m1": {
+   "h": "Return-Path: <Industry Weekly <news@industry-weekly.example>>\nReceived: from mta3.industry-weekly.example (mta3.industry-weekly.example [198.51.100.30]) by mx1.corp.example; Mon, 12 Apr 2027 07:58:10 +0000\nAuthentication-Results: mx1.corp.example; spf=pass smtp.mailfrom=industry-weekly.example>; dkim=pass; dmarc=pass header.from=industry-weekly.example>\nFrom: Industry Weekly <news@industry-weekly.example>\nTo: undisclosed-recipients\nSubject: Industry Weekly: AI in logistics, port congestion update\nDate: Mon, 12 Apr 2027 07:58:10 +0000\nList-Unsubscribe: <https://industry-weekly.example/u>\nMIME-Version: 1.0",
+   "body": "This week: how ports in the Red Sea are using AI to cut congestion, and what it means for regional carriers.\n\nRead the article: https://industry-weekly.example/2027/04/ai-in-logistics\n\nYou are receiving this because you subscribed with your work address. Unsubscribe: https://industry-weekly.example/u",
+   "att": []
+  },
+  "m2": {
+   "h": "Return-Path: <Microsoft 365 <no-reply@m365-account-alerts.example>>\nReceived: from mail.m365-account-alerts.example (mail.m365-account-alerts.example [203.0.113.94]) by mx1.corp.example; Mon, 12 Apr 2027 08:02:40 +0000\nAuthentication-Results: mx1.corp.example; spf=softfail smtp.mailfrom=m365-account-alerts.example>; dkim=none; dmarc=fail header.from=m365-account-alerts.example>\nFrom: Microsoft 365 <no-reply@m365-account-alerts.example>\nTo: h.awad@corp.example\nReply-To: support@m365-account-alerts.example\nSubject: Your password expires today\nDate: Mon, 12 Apr 2027 08:02:40 +0000\nMIME-Version: 1.0",
+   "body": "Microsoft 365\n\nThe password for h.awad@corp.example expires today.\nTo keep your current password and avoid losing access to email, confirm it now:\n\n[ Keep current password ]  →  https://m365-account-alerts.example/renew?u=h.awad\n\nIf you do not act within 24 hours your mailbox will be suspended.\n\nMicrosoft Corporation",
+   "att": []
+  },
+  "m4": {
+   "h": "Return-Path: <Supplier One Billing <billing@supplier-one.example>>\nReceived: from smtp.supplier-one.example (smtp.supplier-one.example [198.51.100.40]) by mx1.corp.example; Mon, 12 Apr 2027 08:07:50 +0000\nAuthentication-Results: mx1.corp.example; spf=pass smtp.mailfrom=supplier-one.example>; dkim=pass; dmarc=pass header.from=supplier-one.example>\nFrom: Supplier One Billing <billing@supplier-one.example>\nTo: l.hassan@corp.example\nSubject: Invoice INV-2027-0412\nDate: Mon, 12 Apr 2027 08:07:50 +0000\nMIME-Version: 1.0",
+   "body": "Dear Accounts Payable,\n\nPlease find attached invoice INV-2027-0412 for the March shipments (PO 7781). Payment terms: 30 days to the account on file.\n\nKind regards,\nSupplier One Billing",
+   "att": [
+    [
+     "Invoice_INV-2027-0412.pdf",
+     "fa5cf3f39bf710d9b2b7e93da5018afe583e789d489b7c4c0e2d2fa5de572d35",
+     "184 KB"
+    ]
+   ]
+  },
+  "m5": {
+   "h": "Return-Path: <bounce-hr@bulk.mailer-saas.example>\nReceived: from out7.bulk.mailer-saas.example (out7.bulk.mailer-saas.example [198.51.100.61]) by mx1.corp.example; Mon, 12 Apr 2027 08:09:30 +0000\nAuthentication-Results: mx1.corp.example; spf=pass smtp.mailfrom=bulk.mailer-saas.example; dkim=pass; dmarc=pass header.from=corp.example>\nFrom: Corp HR <hr@corp.example>\nTo: all-staff@corp.example\nReply-To: noreply@bulk.mailer-saas.example\nSubject: April wellbeing newsletter\nDate: Mon, 12 Apr 2027 08:09:30 +0000\nMIME-Version: 1.0",
+   "body": "Hello everyone,\n\nThis month: the new hybrid-work guidelines, the Ramadan schedule, and our step challenge results.\n\nRead more: https://bulk.mailer-saas.example/c/hr-april\n\nHR Team",
+   "att": []
+  },
+  "m6": {
+   "h": "Return-Path: <FastShip Delivery <notifications@fastship-delivery.example>>\nReceived: from vps-22.hostingco.example (vps-22.hostingco.example [203.0.113.58]) by mx1.corp.example; Mon, 12 Apr 2027 08:09:00 +0000\nAuthentication-Results: mx1.corp.example; spf=softfail smtp.mailfrom=fastship-delivery.example>; dkim=none; dmarc=fail header.from=fastship-delivery.example>\nFrom: FastShip Delivery <notifications@fastship-delivery.example>\nTo: w.ali@corp.example\nSubject: Delivery failed - action needed (AWB 8841)\nDate: Mon, 12 Apr 2027 08:09:00 +0000\nMIME-Version: 1.0",
+   "body": "Dear customer,\n\nWe could not deliver your parcel (AWB 8841) because the address is incomplete.\nOpen the attached notice and click 'Enable content' to confirm your address, otherwise the parcel will be returned.\n\nFastShip Customer Care",
+   "att": [
+    [
+     "Delivery_Notice_8841.docm",
+     "0ab94d4cd5e3be4776fa3ec85526d1088e7c4958006163ee500ec36156b1c92b",
+     "61 KB"
+    ]
+   ]
+  },
+  "m7": {
+   "h": "Return-Path: <eSign via Legal <dse_na@esign.saas.example>>\nReceived: from mail.esign.saas.example (mail.esign.saas.example [198.51.100.71]) by mx1.corp.example; Mon, 12 Apr 2027 08:13:30 +0000\nAuthentication-Results: mx1.corp.example; spf=pass smtp.mailfrom=esign.saas.example>; dkim=pass; dmarc=pass header.from=esign.saas.example>\nFrom: eSign via Legal <dse_na@esign.saas.example>\nTo: z.labib@corp.example\nSubject: Please sign: Office lease renewal 2027\nDate: Mon, 12 Apr 2027 08:13:30 +0000\nMIME-Version: 1.0",
+   "body": "Corp Legal sent you a document to review and sign: Office lease renewal 2027 (Building B).\n\nREVIEW DOCUMENT → https://esign.saas.example/signing/8f2a71\n\nThis message was sent by Corp Legal through eSign.",
+   "att": []
+  }
+ },
+ "S2": {
+  "m1": {
+   "h": "Return-Path: <SharePoint Online <sharing@sharepoint-docs-portal.example>>\nReceived: from mx.mailgun-like.example (mx.mailgun-like.example [203.0.113.83]) by mx1.corp.example; Tue, 13 Apr 2027 08:58:30 +0000\nAuthentication-Results: mx1.corp.example; spf=pass smtp.mailfrom=sharepoint-docs-portal.example>; dkim=none; dmarc=none header.from=sharepoint-docs-portal.example>\nFrom: SharePoint Online <sharing@sharepoint-docs-portal.example>\nTo: r.osman@corp.example\nSubject: Karim Nabil shared 'Q2 Commission Plan' with you\nDate: Tue, 13 Apr 2027 08:58:30 +0000\nMIME-Version: 1.0",
+   "body": "Karim Nabil shared a file with you\n\nQ2 Commission Plan.xlsx\n\"Please review before Thursday's call.\"\n\n[ Open ] → https://sharepoint-docs-portal.example/s/Q2-Commission\n\nMicrosoft respects your privacy.",
+   "att": []
+  },
+  "m3": {
+   "h": "Return-Path: <Brightpath Catering <events@brightpath-catering.example>>\nReceived: from smtp.brightpath-catering.example (smtp.brightpath-catering.example [198.51.100.92]) by mx1.corp.example; Tue, 13 Apr 2027 09:09:00 +0000\nAuthentication-Results: mx1.corp.example; spf=pass smtp.mailfrom=brightpath-catering.example>; dkim=pass; dmarc=pass header.from=brightpath-catering.example>\nFrom: Brightpath Catering <events@brightpath-catering.example>\nTo: e.kamel@corp.example\nSubject: Catering menu for the May town hall\nDate: Tue, 13 Apr 2027 09:09:00 +0000\nMIME-Version: 1.0",
+   "body": "Hi Eman,\n\nAs discussed with Procurement, attached is our proposed menu for the town hall on 6 May (120 guests). Let us know about dietary needs by Friday.\n\nBest,\nBrightpath Events",
+   "att": [
+    [
+     "Brightpath_Menu_May.pdf",
+     "398991009da1d251792eb353a0b7b185bc83e71e12e489e73228b554fc6cebc5",
+     "420 KB"
+    ]
+   ]
+  },
+  "m4": {
+   "h": "Return-Path: <Microsoft Teams <no-reply@email.teams.office.example>>\nReceived: from mail-out.office.example (mail-out.office.example [198.51.100.12]) by mx1.corp.example; Tue, 13 Apr 2027 09:12:00 +0000\nAuthentication-Results: mx1.corp.example; spf=pass smtp.mailfrom=email.teams.office.example>; dkim=pass; dmarc=pass header.from=email.teams.office.example>\nFrom: Microsoft Teams <no-reply@email.teams.office.example>\nTo: t.saad@corp.example\nSubject: You have 3 missed messages in Teams\nDate: Tue, 13 Apr 2027 09:12:00 +0000\nMIME-Version: 1.0",
+   "body": "Your teammates are trying to reach you.\n\nNada Ibrahim: 'Can you send the April numbers?'\n+2 more\n\n[ Open Teams ] → https://teams.office.example/l/chat/19:4c1e",
+   "att": []
+  },
+  "m5": {
+   "h": "Return-Path: <IT Service Desk <it@phishsim-training.example>>\nReceived: from send.phishsim-training.example (send.phishsim-training.example [198.51.100.150]) by mx1.corp.example; Tue, 13 Apr 2027 09:20:00 +0000\nAuthentication-Results: mx1.corp.example; spf=pass smtp.mailfrom=phishsim-training.example>; dkim=pass; dmarc=pass header.from=phishsim-training.example>\nFrom: IT Service Desk <it@phishsim-training.example>\nTo: e.kamel@corp.example\nSubject: Action required: MFA re-enrolment\nDate: Tue, 13 Apr 2027 09:20:00 +0000\nX-PhishSim-Campaign: 2027Q2-MFA\nMIME-Version: 1.0",
+   "body": "Our MFA provider is changing. Re-enrol your phone within 24 hours to keep access:\n\n→ https://phishsim-training.example/c/mfa-2027q2?id=e.kamel\n\nIT Service Desk",
+   "att": []
+  },
+  "m7": {
+   "h": "Return-Path: <Rami Osman <r.osman@corp.example>>\nReceived: from mail.corp.example (mail.corp.example [192.0.2.10]) by mx1.corp.example; Tue, 13 Apr 2027 09:34:00 +0000\nAuthentication-Results: mx1.corp.example; spf=pass smtp.mailfrom=corp.example>; dkim=pass; dmarc=pass header.from=corp.example>\nFrom: Rami Osman <r.osman@corp.example>\nTo: accounts@client-three.example (+37)\nSubject: Updated invoice portal - please log in to view\nDate: Tue, 13 Apr 2027 09:34:00 +0000\nX-MS-Exchange-Organization-OriginalClientIPAddress: 203.0.113.140\nX-Client: Outlook Web\nMIME-Version: 1.0",
+   "body": "Hello,\n\nWe moved our invoices to a new secure portal. Please log in with your email to view your April statement:\n\nhttps://sharepoint-docs-portal.example/s/inv-portal\n\nThanks,\nRami Osman · Sales",
+   "att": []
+  },
+  "m8": {
+   "h": "Return-Path: <Voicemail Center <voicemail@vm-notify-center.example>>\nReceived: from vps-80.hostingco.example (vps-80.hostingco.example [203.0.113.61]) by mx1.corp.example; Tue, 13 Apr 2027 09:37:00 +0000\nAuthentication-Results: mx1.corp.example; spf=fail smtp.mailfrom=vm-notify-center.example>; dkim=none; dmarc=fail header.from=vm-notify-center.example>\nFrom: Voicemail Center <voicemail@vm-notify-center.example>\nTo: y.hosny@corp.example\nSubject: Voicemail received (0:42) from +20 2 2574 ****\nDate: Tue, 13 Apr 2027 09:37:00 +0000\nMIME-Version: 1.0",
+   "body": "You have a new voicemail (0:42).\nOpen the attachment to listen.",
+   "att": [
+    [
+     "VM_0413.html",
+     "96dbeac2799eb1ad9011fccb93c61aa508da76f32866e676a141eae29cf8079b",
+     "9 KB"
+    ]
+   ]
+  }
+ },
+ "S3": {
+  "m1": {
+   "h": "Return-Path: <Supplier One Accounts <accounts@supp1ier-one.example>>\nReceived: from mail.supp1ier-one.example (mail.supp1ier-one.example [203.0.113.120]) by mx1.corp.example; Wed, 14 Apr 2027 09:41:00 +0000\nAuthentication-Results: mx1.corp.example; spf=pass smtp.mailfrom=supp1ier-one.example>; dkim=pass; dmarc=pass header.from=supp1ier-one.example>\nFrom: Supplier One Accounts <accounts@supp1ier-one.example>\nTo: l.hassan@corp.example\nSubject: Updated bank details for April payment\nDate: Wed, 14 Apr 2027 09:41:00 +0000\nMIME-Version: 1.0",
+   "body": "Dear Layla,\n\nFollowing our bank migration, please use the account in the attached letter for the April payment and all future invoices. The old account will be closed this week.\n\nPlease confirm once updated.\n\nRegards,\nSupplier One Accounts",
+   "att": [
+    [
+     "New_Bank_Letter.pdf",
+     "cc5088cb73d03b3d4781984c292350063e916061bd37231f7dbe839a96ed44d2",
+     "96 KB"
+    ]
+   ]
+  },
+  "m4": {
+   "h": "Return-Path: <Supplier One EU <ap@supplier-one-eu.example>>\nReceived: from smtp.supplier-one-eu.example (smtp.supplier-one-eu.example [198.51.100.41]) by mx1.corp.example; Wed, 14 Apr 2027 09:58:00 +0000\nAuthentication-Results: mx1.corp.example; spf=pass smtp.mailfrom=supplier-one-eu.example>; dkim=pass; dmarc=pass header.from=supplier-one-eu.example>\nFrom: Supplier One EU <ap@supplier-one-eu.example>\nTo: l.hassan@corp.example\nSubject: Statement March 2027\nDate: Wed, 14 Apr 2027 09:58:00 +0000\nMIME-Version: 1.0",
+   "body": "Dear customer,\n\nPlease find your account statement for March 2027 attached. No action needed if the balance is correct.\n\nSupplier One EU · Accounts Receivable",
+   "att": [
+    [
+     "Statement_March_2027.pdf",
+     "35f1322f2f4f01e6affff031792e94b01607a527c2337a6a27c8c8bccdae5183",
+     "120 KB"
+    ]
+   ]
+  },
+  "m6": {
+   "h": "Return-Path: <Zeyad Labib <zeyad.labib.ceo@freemail.example>>\nReceived: from smtp.freemail.example (smtp.freemail.example [198.51.100.200]) by mx1.corp.example; Wed, 14 Apr 2027 10:06:30 +0000\nAuthentication-Results: mx1.corp.example; spf=pass smtp.mailfrom=freemail.example>; dkim=pass; dmarc=pass header.from=freemail.example>\nFrom: Zeyad Labib <zeyad.labib.ceo@freemail.example>\nTo: d.mostafa@corp.example\nSubject: Quick favour - are you at your desk?\nDate: Wed, 14 Apr 2027 10:06:30 +0000\nMIME-Version: 1.0",
+   "body": "Dina,\n\nI'm in a board meeting and can't talk. I need 10 gift cards (EGP 5,000 each) for a client today. Buy them and send me the codes by email. I'll explain later.\n\nZeyad\nSent from my phone",
+   "att": []
+  },
+  "m7": {
+   "h": "Return-Path: <IT Helpdesk <helpdesk@corp.example>>\nReceived: from helpdesk.corp.example (helpdesk.corp.example [10.10.1.80]) by mx1.corp.example; Wed, 14 Apr 2027 10:09:00 +0000\nAuthentication-Results: mx1.corp.example; spf=pass smtp.mailfrom=corp.example>; dkim=pass; dmarc=pass header.from=corp.example>\nFrom: IT Helpdesk <helpdesk@corp.example>\nTo: t.saad@corp.example\nSubject: Ticket #44120 updated: laptop docking station\nDate: Wed, 14 Apr 2027 10:09:00 +0000\nMIME-Version: 1.0",
+   "body": "Your ticket #44120 was updated.\nStatus: Waiting for parts\nView: https://helpdesk.corp.example/t/44120",
+   "att": []
+  },
+  "m8": {
+   "h": "Return-Path: <Ledger Audit <audit@ledger-audit.example>>\nReceived: from smtp.ledger-audit.example (smtp.ledger-audit.example [198.51.100.33]) by mx1.corp.example; Wed, 14 Apr 2027 10:12:00 +0000\nAuthentication-Results: mx1.corp.example; spf=pass smtp.mailfrom=ledger-audit.example>; dkim=pass; dmarc=pass header.from=ledger-audit.example>\nFrom: Ledger Audit <audit@ledger-audit.example>\nTo: d.mostafa@corp.example\nSubject: Audit request list FY2026\nDate: Wed, 14 Apr 2027 10:12:00 +0000\nMIME-Version: 1.0",
+   "body": "Dear Dina,\n\nAs agreed in our kick-off, attached is the encrypted request list. The password follows in a separate email.\n\nKind regards,\nLedger Audit · FY2026 engagement team",
+   "att": [
+    [
+     "Audit_Requests.zip",
+     "daf4d3cb3a9391c52be9c3d1c179a8f9d917deecf34214f35af21c9c04f16eb9",
+     "38 KB (encrypted)"
+    ]
+   ]
+  },
+  "m9": {
+   "h": "Return-Path: <Secure Docs <docs@esign-verify-docs.example>>\nReceived: from mail.esign-verify-docs.example (mail.esign-verify-docs.example [203.0.113.176]) by mx1.corp.example; Wed, 14 Apr 2027 10:13:00 +0000\nAuthentication-Results: mx1.corp.example; spf=pass smtp.mailfrom=esign-verify-docs.example>; dkim=none; dmarc=none header.from=esign-verify-docs.example>\nFrom: Secure Docs <docs@esign-verify-docs.example>\nTo: s.hegazy@corp.example\nSubject: You have a secure document waiting\nDate: Wed, 14 Apr 2027 10:13:00 +0000\nMIME-Version: 1.0",
+   "body": "A document has been shared with you securely.\n\nTo view it, sign in with your work account and allow the PDF viewer:\n→ https://esign-verify-docs.example/d/71ac",
+   "att": []
+  },
+  "m10": {
+   "h": "Return-Path: <Agency Share Studio <studio@agency-share.example>>\nReceived: from mail.agency-share.example (mail.agency-share.example [198.51.100.88]) by mx1.corp.example; Wed, 14 Apr 2027 10:24:00 +0000\nAuthentication-Results: mx1.corp.example; spf=pass smtp.mailfrom=agency-share.example>; dkim=pass; dmarc=pass header.from=agency-share.example>\nFrom: Agency Share Studio <studio@agency-share.example>\nTo: m.zaki@corp.example\nSubject: Final ad cuts for review\nDate: Wed, 14 Apr 2027 10:24:00 +0000\nMIME-Version: 1.0",
+   "body": "Hi Mona,\n\nThe three final cuts are up on our portal: https://upload.agency-share.example/p/8812\nLink expires in 7 days.\n\nStudio team",
+   "att": []
+  }
+ },
+ "S19": {
+  "m1": {
+   "h": "Return-Path: <CRM SaaS Offers <deals@crm.saas.example>>\nReceived: from mta1.crm.saas.example (mta1.crm.saas.example [198.51.100.151]) by mx1.corp.example; Mon, 3 May 2027 08:05:00 +0000\nAuthentication-Results: mx1.corp.example; spf=pass smtp.mailfrom=crm.saas.example>; dkim=pass; dmarc=pass header.from=crm.saas.example>\nFrom: CRM SaaS Offers <deals@crm.saas.example>\nTo: i.mahrous@corp.example\nSubject: Spring offers: 20% off premium seats\nDate: Mon, 3 May 2027 08:05:00 +0000\nList-Unsubscribe: <https://crm.saas.example/u>\nMIME-Version: 1.0",
+   "body": "Upgrade your team to Premium this spring and save 20%.\n\nSee the offer: https://crm.saas.example/offers/spring\n\nYou receive this because your company uses CRM SaaS. Unsubscribe: https://crm.saas.example/u",
+   "att": []
+  },
+  "m2": {
+   "h": "Return-Path: <Microsoft Security <security@m365-mfa-renew.example>>\nReceived: from smtp.m365-mfa-renew.example (smtp.m365-mfa-renew.example [203.0.113.126]) by mx1.corp.example; Mon, 3 May 2027 08:12:00 +0000\nAuthentication-Results: mx1.corp.example; spf=pass smtp.mailfrom=m365-mfa-renew.example>; dkim=none; dmarc=none header.from=m365-mfa-renew.example>\nFrom: Microsoft Security <security@m365-mfa-renew.example>\nTo: i.hamdy@corp.example\nSubject: Action required: re-register MFA before 5 May\nDate: Mon, 3 May 2027 08:12:00 +0000\nMIME-Version: 1.0",
+   "body": "Your multi-factor authentication expires on 5 May.\nScan the QR code in the attached document with your phone camera to re-register.\n\nMicrosoft 365 Security",
+   "att": [
+    [
+     "MFA_Reenrollment.pdf",
+     "82fb4922a90fd3debe6a30cf56296b83bc0026a74e91463e22dcd35341970cfa",
+     "88 KB · 1 page with a QR code"
+    ]
+   ]
+  },
+  "m3": {
+   "h": "Return-Path: <Phone System <voicemail@corp-phone-system.example>>\nReceived: from vps-7.hostingco.example (vps-7.hostingco.example [203.0.113.127]) by mx1.corp.example; Mon, 3 May 2027 08:20:00 +0000\nAuthentication-Results: mx1.corp.example; spf=fail smtp.mailfrom=corp-phone-system.example>; dkim=none; dmarc=fail header.from=corp-phone-system.example>\nFrom: Phone System <voicemail@corp-phone-system.example>\nTo: b.sherif@corp.example\nSubject: New voicemail (0:48) from +20 2 2555 0101\nDate: Mon, 3 May 2027 08:20:00 +0000\nMIME-Version: 1.0",
+   "body": "You have a new voicemail.\nLength: 0:48\nOpen the attached file to listen. You will need to sign in with your work account.",
+   "att": [
+    [
+     "VM_0503_0048.html",
+     "f90ca35b1077528b31360d3fe3d1b3da6d48535eaa12b67a2d42e66d5f58de2e",
+     "6 KB · HTML"
+    ]
+   ]
+  },
+  "m4": {
+   "h": "Return-Path: <IT Helpdesk <helpdesk@corp.example>>\nReceived: from srv-app-01.corp.example (srv-app-01.corp.example [10.10.1.31]) by mx1.corp.example; Mon, 3 May 2027 08:35:00 +0000\nAuthentication-Results: mx1.corp.example; spf=pass smtp.mailfrom=corp.example>; dkim=pass; dmarc=pass header.from=corp.example>\nFrom: IT Helpdesk <helpdesk@corp.example>\nTo: g.youssef@corp.example\nSubject: Your password expires in 5 days\nDate: Mon, 3 May 2027 08:35:00 +0000\nMIME-Version: 1.0",
+   "body": "Hello,\n\nYour Windows password expires in 5 days. Press Ctrl+Alt+Del on your PC and choose 'Change a password', or use https://intranet.corp.example/password from the office.\n\nIT Helpdesk (ticket system notice)",
+   "att": []
+  },
+  "m5": {
+   "h": "Return-Path: <OneDrive <storage@onedrive-quota-alert.example>>\nReceived: from mx.onedrive-quota-alert.example (mx.onedrive-quota-alert.example [203.0.113.128]) by mx1.corp.example; Mon, 3 May 2027 08:40:00 +0000\nAuthentication-Results: mx1.corp.example; spf=softfail smtp.mailfrom=onedrive-quota-alert.example>; dkim=none; dmarc=fail header.from=onedrive-quota-alert.example>\nFrom: OneDrive <storage@onedrive-quota-alert.example>\nTo: a.farouk@corp.example\nSubject: Your OneDrive is 99% full: files will be deleted\nDate: Mon, 3 May 2027 08:40:00 +0000\nMIME-Version: 1.0",
+   "body": "Your storage is almost full (99%).\nFiles added after today will be deleted.\n\nGet 100 GB free → https://onedrive-quota-alert.example/upgrade\n\nMicrosoft OneDrive",
+   "att": []
+  },
+  "m6": {
+   "h": "Return-Path: <Mohamed Tawfik <mohamed.tawfik.personal@freemail.example>>\nReceived: from smtp.freemail.example (smtp.freemail.example [198.51.100.143]) by mx1.corp.example; Mon, 3 May 2027 08:44:00 +0000\nAuthentication-Results: mx1.corp.example; spf=pass smtp.mailfrom=freemail.example>; dkim=pass; dmarc=pass header.from=freemail.example>\nFrom: Mohamed Tawfik <mohamed.tawfik.personal@freemail.example>\nTo: a.mansour@corp.example\nSubject: Salary account change\nDate: Mon, 3 May 2027 08:44:00 +0000\nMIME-Version: 1.0",
+   "body": "Hi,\n\nI changed my bank. Please update my salary account before this month's payroll:\nBank: Nile Commercial Bank\nIBAN: EG00 0000 0000 0000 0000 0000 0001\n\nI am out of the office today so I cannot use my work email.\nThanks,\nMohamed Tawfik (Engineering)",
+   "att": []
+  }
+ },
+ "S25": {
+  "m1": {
+   "h": "Return-Path: <Facilities Team <permits@parking-permit-renew.example>>\nReceived: from mail.parking-permit-renew.example (mail.parking-permit-renew.example [203.0.113.47]) by mx1.corp.example; Tue, 04 May 2027 07:58:11 +0000\nAuthentication-Results: mx1.corp.example; spf=fail smtp.mailfrom=parking-permit-renew.example>; dkim=none; dmarc=fail header.from=parking-permit-renew.example>\nFrom: Facilities Team <permits@parking-permit-renew.example>\nTo: n.fathy@corp.example\nSubject: Renew your parking permit by Friday\nDate: Tue, 04 May 2027 07:58:11 +0000\nMIME-Version: 1.0",
+   "body": "[image: parking permit renewal form]\n\nScan the QR code to renew before Friday.\n\n(The message body contains only an image with a QR code.)",
+   "att": []
+  },
+  "m2": {
+   "h": "Return-Path: <Benefits Team <hr-benefits@benefit-enrol-update.example>>\nReceived: from mail.benefit-enrol-update.example (mail.benefit-enrol-update.example [203.0.113.60]) by mx1.corp.example; Tue, 04 May 2027 07:51:02 +0000\nAuthentication-Results: mx1.corp.example; spf=fail smtp.mailfrom=benefit-enrol-update.example>; dkim=none; dmarc=fail header.from=benefit-enrol-update.example>\nFrom: Benefits Team <hr-benefits@benefit-enrol-update.example>\nTo: r.samir@corp.example\nSubject: Confirm your benefits election\nDate: Tue, 04 May 2027 07:51:02 +0000\nMIME-Version: 1.0",
+   "body": "[image: QR code]\n\nScan to confirm your 2027 benefits election.",
+   "att": []
+  },
+  "m3": {
+   "h": "Return-Path: <HR <hr@corp.example>>\nReceived: from mail.corp.example (mail.corp.example [192.0.2.30]) by mx1.corp.example; Tue, 04 May 2027 08:20:00 +0000\nAuthentication-Results: mx1.corp.example; spf=pass smtp.mailfrom=corp.example>; dkim=pass; dmarc=pass header.from=corp.example>\nFrom: HR <hr@corp.example>\nTo: e.kamel@corp.example\nSubject: Benefits enrolment opens Monday\nDate: Tue, 04 May 2027 08:20:00 +0000\nMIME-Version: 1.0",
+   "body": "Enrolment runs 10 to 14 May. Scan the QR code in the attached PDF or visit benefits-portal.example.",
+   "att": [
+    [
+     "Benefits_Enrolment_2027.pdf",
+     "b424fc7dcee173d903053c7f2950ff56f9a3d79838167eb06e9c05492b965c6b",
+     "210 KB · 1 page with a QR code"
+    ]
+   ]
+  },
+  "m4": {
+   "h": "Return-Path: <Summit 2027 <checkin@checkin.eventhub.example>>\nReceived: from mail.checkin.eventhub.example (mail.checkin.eventhub.example [198.51.100.31]) by mx1.corp.example; Tue, 04 May 2027 08:40:10 +0000\nAuthentication-Results: mx1.corp.example; spf=pass smtp.mailfrom=checkin.eventhub.example>; dkim=pass; dmarc=pass header.from=checkin.eventhub.example>\nFrom: Summit 2027 <checkin@checkin.eventhub.example>\nTo: m.zaki@corp.example\nSubject: Your Summit 2027 check-in code\nDate: Tue, 04 May 2027 08:40:10 +0000\nMIME-Version: 1.0",
+   "body": "Show this QR code at the registration desk on 20 May.\n\n[ QR code ]",
+   "att": []
+  }
+ },
+ "S26": {
+  "m1": {
+   "h": "Return-Path: <Freight Docs <docs@freight-docs-delivery.example>>\nReceived: from mail.freight-docs-delivery.example (mail.freight-docs-delivery.example [198.51.100.176]) by mx1.corp.example; Thu, 13 May 2027 07:40:00 +0000\nAuthentication-Results: mx1.corp.example; spf=fail smtp.mailfrom=freight-docs-delivery.example>; dkim=none; dmarc=fail header.from=freight-docs-delivery.example>\nFrom: Freight Docs <docs@freight-docs-delivery.example>\nTo: w.ali@corp.example\nSubject: Container release documents\nDate: Thu, 13 May 2027 07:40:00 +0000\nMIME-Version: 1.0",
+   "body": "Please open the attached image to view the release documents for container MSKU-77410.",
+   "att": [
+    [
+     "Release_Docs.iso",
+     "220f38608d1d4dd28abd7f33eaffdaf104d46e2ae8c0e2197a58fc4615f38b56",
+     "1.3 MB · contains Docs.lnk and helper.dll"
+    ]
+   ]
+  },
+  "m4": {
+   "h": "Return-Path: <Courier <track@courier-status-update.example>>\nReceived: from mail.courier-status-update.example (mail.courier-status-update.example [203.0.113.71]) by mx1.corp.example; Thu, 13 May 2027 08:25:00 +0000\nAuthentication-Results: mx1.corp.example; spf=fail smtp.mailfrom=courier-status-update.example>; dkim=none; dmarc=fail header.from=courier-status-update.example>\nFrom: Courier <track@courier-status-update.example>\nTo: x.saber@corp.example\nSubject: Delivery documents attached\nDate: Thu, 13 May 2027 08:25:00 +0000\nMIME-Version: 1.0",
+   "body": "Open the attached HTML file in your browser to see the delivery documents.",
+   "att": [
+    [
+     "Delivery_Docs.html",
+     "4a632d1fc01c83d6051e63f2a7bf1a76bc47ac5b6725a0251e19dddecbf5d094",
+     "41 KB · base64 blob builds a ZIP"
+    ]
+   ]
+  },
+  "m5": {
+   "h": "Return-Path: <Ledger Audit <pbc@ledger-audit.example>>\nReceived: from mail.ledger-audit.example (mail.ledger-audit.example [198.51.100.40]) by mx1.corp.example; Thu, 13 May 2027 08:31:00 +0000\nAuthentication-Results: mx1.corp.example; spf=pass smtp.mailfrom=ledger-audit.example>; dkim=pass; dmarc=pass header.from=ledger-audit.example>\nFrom: Ledger Audit <pbc@ledger-audit.example>\nTo: s.fouad@corp.example\nSubject: Audit request list\nDate: Thu, 13 May 2027 08:31:00 +0000\nMIME-Version: 1.0",
+   "body": "Attached is the encrypted request list. The password follows in a separate email.",
+   "att": [
+    [
+     "FY2026_PBC.zip",
+     "913cbe914c81abab4e8282609171e32ccfeb530653a5792a82229735eb4c5995",
+     "1.1 MB · encrypted"
+    ]
+   ]
+  }
+ },
+ "S27": {},
+ "S28": {},
+ "S29": {},
+ "S30": {},
+ "S31": {},
+ "S32": {},
+ "S33": {},
+ "S34": {},
+ "S35": {},
+ "S36": {},
+ "S37": {},
+ "S38": {},
+ "S39": {},
+ "S40": {},
+ "S41": {},
+ "S42": {},
+ "S43": {},
+ "S44": {},
+ "S45": {}
+}

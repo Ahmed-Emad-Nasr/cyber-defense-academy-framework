@@ -22,8 +22,36 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 24
-      - name: Run tests and JavaScript syntax checks
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Type-check
+        run: npm run typecheck
+      - name: Validate data (schemas and integrity)
+        run: npm run check:data
+      - name: Build the site (Astro + generated legacy apps)
+        run: npm run build
+      - name: Unit, characterisation, migration and site tests
         run: npm test
+      - name: Browser smoke tests (file:// and offline, desktop and mobile)
+        run: |
+          npx playwright install --with-deps chromium
+          npm run test:smoke
+      - name: Upload the built site
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-dist
+          path: dist
+          retention-days: 7
+      - name: Upload the offline package (unzip and open index.html)
+        uses: actions/upload-artifact@v4
+        with:
+          name: cyber-defense-academy-offline
+          path: |
+            dist
+            start-offline.cmd
+            offline-server.cjs
+          retention-days: 30
 
   deploy:
     if: github.event_name != 'pull_request' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
@@ -37,14 +65,17 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Check out source
-        uses: actions/checkout@v4
+      - name: Download the built site
+        uses: actions/download-artifact@v4
+        with:
+          name: site-dist
+          path: dist
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload static site
         uses: actions/upload-pages-artifact@v3
         with:
-          path: .
+          path: dist
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5

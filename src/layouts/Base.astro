@@ -1,0 +1,34 @@
+---
+/** Shared shell for Astro pages. All URLs are relative (`root`) so pages work on file:// and under any base path. */
+interface Props { title: string; root: string; description?: string; noindex?: boolean }
+const { title, root, description = "Cyber Defense Academy Framework — offline SOC, IR, threat hunting, detection engineering and GRC training.", noindex = false } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title} · Cyber Defense Academy Framework</title>
+<meta name="description" content={description}>
+{noindex && <meta name="robots" content="noindex">}
+<link rel="icon" href={`${root}imgs/app-icon.svg`} type="image/svg+xml">
+<link rel="stylesheet" href={`${root}assets/fonts.css`}>
+<script is:inline>try{document.documentElement.dataset.theme=localStorage.getItem("soc-ims-theme")||"dark"}catch(e){}</script>
+<style is:global>
+:root{--bg:#151C2B;--panel:#1C2538;--text:#E8ECF4;--sub:#9EA9BF;--act:#A3EA2A;--line:#2B3650}
+:root[data-theme=light]{--bg:#F6F7FB;--panel:#fff;--text:#152033;--sub:#5A6680;--act:#4D7C0F;--line:#DCE1EC}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Inter,"IBM Plex Sans Arabic",system-ui,sans-serif}
+a{color:var(--act)}code{font:13px "JetBrains Mono",monospace;color:var(--sub)}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 18px 64px}
+header.top{display:flex;gap:16px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:14px 18px}
+header.top b{font-size:17px}header.top nav{display:flex;gap:14px;flex-wrap:wrap}header.top nav a{color:var(--text);text-decoration:none}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--panel);padding:8px;z-index:9}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><b>Cyber Defense Academy Framework</b>
+<nav aria-label="Main"><a href={`${root}index.html`}>Practice</a><a href={`${root}investigations.html`}>CaseDesk</a><a href={`${root}workbench.html`}>Workbench</a><a href={`${root}grc_lab.html`}>GRC Lab</a><a href={`${root}study.html`}>Study</a><a href={`${root}routes.html`}>All pages</a></nav></header>
+<main id="main" class="wrap"><slot /></main>
+</body>
+</html>

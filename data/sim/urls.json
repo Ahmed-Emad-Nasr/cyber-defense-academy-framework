@@ -1,0 +1,58 @@
+{
+ "https://m365-account-alerts.example/renew": [
+  "https://m365-account-alerts.example/renew?u=… → 200",
+  "Fake 'Microsoft 365' page asking for the current password. Form posts to /api/keep.php on the same domain. Page title: 'Sign in to your account'."
+ ],
+ "https://industry-weekly.example/2027/04/ai-in-logistics": [
+  "200 · no redirects",
+  "News article. No forms."
+ ],
+ "http://198.51.100.77/upd.ps1": [
+  "200 · text/plain · 4 KB",
+  "PowerShell: disables AMSI, then loops: Invoke-WebRequest https://fastship-track.example/c every 60 s and executes the response."
+ ],
+ "https://esign.saas.example/signing/8f2a71": [
+  "200",
+  "eSign document view: 'Office lease renewal 2027 · sent by Corp Legal'."
+ ],
+ "https://sharepoint-docs-portal.example/s/Q2-Commission": [
+  "https://sharepoint-docs-portal.example/s/Q2-Commission → 200 → POST /login → POST /mfa → 302 https://sharepoint.corp.example",
+  "SharePoint-styled login page asking for email, password, then a 6-digit code; afterwards redirects to the real SharePoint so the user does not notice."
+ ],
+ "https://teams.office.example/l/chat/19:4c1e": [
+  "302 → https://teams.office.example/_#/conversations",
+  "Microsoft Teams web."
+ ],
+ "https://phishsim-training.example/c/mfa-2027q2": [
+  "200",
+  "Landing page: 'This was a simulated phishing email from your IT team. Learn how to spot it.'"
+ ],
+ "https://esign-verify-docs.example/d/71ac": [
+  "https://esign-verify-docs.example/d/71ac → 302 → https://login.microsoftonline.example/common/oauth2/authorize?client_id=6c1f…&scope=Mail.Read Mail.Send offline_access",
+  "Consent page for app 'PDF Viewer Pro' (publisher unverified) requesting read and send mail and offline access."
+ ],
+ "https://upload.agency-share.example/p/8812": [
+  "200",
+  "Agency file portal: three video files, login required for upload only."
+ ],
+ "https://helpdesk.corp.example/t/44120": [
+  "200 (internal)",
+  "Ticket #44120 · docking station replacement."
+ ],
+ "https://bulk.mailer-saas.example/c/hr-april": [
+  "302 → https://intranet.corp.example/hr/newsletter-april",
+  "Click-tracking redirect to the intranet newsletter."
+ ],
+ "https://voicemail-audio-portal.example/l": [
+  "voicemail-audio-portal.example/l → /auth (POST)",
+  "Fake Microsoft 365 sign-in with an audio-player picture; posts username and password to /auth."
+ ],
+ "https://onedrive-quota-alert.example/upgrade": [
+  "onedrive-quota-alert.example/upgrade",
+  "Fake OneDrive upgrade page asking for Microsoft 365 credentials."
+ ],
+ "https://mfa-reset-verify.example/u": [
+  "https://mfa-reset-verify.example/u → 200",
+  "Fake 'authenticator expires' page that asks for the work email and password. Domain registered 3 days ago."
+ ]
+}

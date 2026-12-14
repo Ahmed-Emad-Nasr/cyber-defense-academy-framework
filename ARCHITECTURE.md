@@ -38,7 +38,7 @@ flowchart TD
     SM --> PD
     L --> LD[labs/manifest.js + labs files]
     O --> SW[service-worker.js + manifest.webmanifest]
-    O --> OS[offline-server.js]
+    O --> OS[offline-server.cjs]
 
     P <--> LS[(Browser localStorage)]
     X <--> LS
@@ -128,7 +128,7 @@ Practice_Site/
 ├── module1.html ... module12.html
 ├── manifest.webmanifest       # إعدادات التثبيت كـPWA بمسارات نسبية
 ├── service-worker.js          # تخزين shell والموارد المستخدمة محلياً
-├── offline-server.js          # خادم static مربوط بـ127.0.0.1
+├── offline-server.cjs          # خادم static مربوط بـ127.0.0.1
 ├── start-offline.cmd          # مشغل localhost الاختياري على Windows
 ├── data/
 │   ├── m1.js ... m12.js       # محتوى الموديولات، window.DQ[id]
@@ -287,3 +287,30 @@ Practice_Site/
 - حفظ التقدم وإعادة تحميل الصفحة.
 - تحميل بيانات الموديولات والملفات المحلية.
 
+
+## Phase 1 layout (Astro) — 2026-12-14
+
+```
+data/                 single source of truth (JSON, Zod-validated): company, assets, cases, sim, ti, kb, training, questions, practice
+src/schemas/          Zod schemas for every data file (npm run check:data)
+src/lib/              TypeScript engines: query-engine, header-analyser, grading, storage (versioned migrations)
+src/islands/          Preact components (server-rendered by Astro, hydrated by classic scripts → works on file://)
+src/client/           esbuild entries → legacy/assets/lib/cda-lib.js and assets/islands/*.js (IIFE)
+src/pages/            Astro pages: routes.html (searchable site map) + one forwarding page per legacy hash route
+src/routes.ts         route table (909 pages)
+legacy/               the existing apps, unchanged; investigations.template.html + service-worker.template.js are filled at build
+scripts/gen.ts        data/ + legacy/ → .build/public (Astro publicDir); generates legacy data files, bundles, service worker
+scripts/build.ts      gen → astro build → checks (no root-absolute URLs) → dist/
+tests/                legacy (on dist/), characterisation, migration, unit, smoke (Playwright)
+```
+
+```mermaid
+flowchart LR
+  D[data/*.json] -->|Zod + integrity| G[scripts/gen.ts]
+  L[legacy/] --> G
+  S[src/lib *.ts] -->|esbuild IIFE| G
+  G --> P[.build/public]
+  P --> A[astro build]
+  AP[src/pages + islands] --> A
+  A --> DIST[dist/ — file://, localhost, GitHub Pages]
+```

@@ -1,0 +1,3518 @@
+[
+ {
+  "id": "EB01",
+  "title": "A newsletter from an odd-looking domain",
+  "lead": "Tier 0, first shift. A newsletter from an odd-looking domain.",
+  "src": "SIEM",
+  "alert": [
+   [
+    "ALERT",
+    "MAIL-210 External sender, rare TLD"
+   ],
+   [
+    "SEVERITY",
+    "LOW"
+   ],
+   [
+    "TIME",
+    "2027-06-01 09:12:00 UTC"
+   ],
+   [
+    "HOST",
+    "MAIL-GW"
+   ],
+   [
+    "USER",
+    "a.sami"
+   ],
+   [
+    "SENDER",
+    "news@conf-eg.info"
+   ],
+   [
+    "AUTH",
+    "SPF pass, DKIM pass"
+   ],
+   [
+    "CONTENT",
+    "Conference discount and unsubscribe link"
+   ]
+  ],
+  "hl": [
+   5,
+   6,
+   7
+  ],
+  "obs": [
+   [
+    "SENDER",
+    "news@conf-eg.info",
+    ""
+   ],
+   [
+    "AUTH",
+    "SPF pass, DKIM pass",
+    ""
+   ],
+   [
+    "CONTENT",
+    "Conference discount and unsubscribe link",
+    ""
+   ]
+  ],
+  "tasks": [
+   "What is the alert saying?",
+   "Which evidence supports it or weakens it?",
+   "What is your verdict and what do you do next?"
+  ],
+  "view": {
+   "k": "table",
+   "t": "What the logs show",
+   "l": "Events around the alert.",
+   "win": "SIEM · events",
+   "vname": "EVENTS",
+   "filter": "last 15 min",
+   "cols": [
+    "time",
+    "source",
+    "detail"
+   ],
+   "ws": [
+    1,
+    1,
+    1
+   ],
+   "rows": [
+    [
+     "09:10",
+     "mail gw",
+     "delivered to a.sami"
+    ],
+    [
+     "09:10",
+     "auth",
+     "SPF pass, DKIM pass, DMARC pass"
+    ],
+    [
+     "08:55",
+     "user",
+     "a.sami registered for the conference"
+    ]
+   ],
+   "hl": [
+    0,
+    1
+   ]
+  },
+  "notice": "Authentication passes and the user asked for this mail. Only the rare domain triggered the rule.",
+  "verdict": [
+   "FP",
+   "Newsletter the user signed up for"
+  ],
+  "why": "No attachment, no credential request, authentication passes and the user registered with this organiser.",
+  "path": [
+   [
+    "READ",
+    "Read sender, subject and links without clicking."
+   ],
+   [
+    "CHECK",
+    "Check SPF, DKIM and DMARC: all pass."
+   ],
+   [
+    "DECIDE",
+    "Verdict: false positive."
+   ],
+   [
+    "ACT",
+    "Close with a reason and suggest tuning for known conference vendors."
+   ]
+  ],
+  "mitre": [
+   "T1566 Phishing"
+  ],
+  "lesson": "A rare domain alone is not proof. Check authentication and whether the user expected the mail.",
+  "ar": "الحكم FP: نشرة من منظم مؤتمر اليوزر سجّل فيه، والـ SPF وDKIM بيعدّوا. الدومين الغريب هو السبب الوحيد.",
+  "ed": "a",
+  "cat": "SOC L1 Basics: First Alerts",
+  "tier": 0,
+  "n": 1,
+  "rawsrc": "SIEM events",
+  "raw": [
+   "09:10  mail gw  delivered to a.sami",
+   "09:10  auth  SPF pass, DKIM pass, DMARC pass",
+   "08:55  user  a.sami registered for the conference"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "Raw lines",
+   "l": "The same events as plain text.",
+   "win": "SIEM events",
+   "lines": [
+    "09:10  mail gw  delivered to a.sami",
+    "09:10  auth  SPF pass, DKIM pass, DMARC pass",
+    "08:55  user  a.sami registered for the conference"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "LOW",
+  "rule": "MAIL-210 External sender, rare TLD",
+  "rel": [],
+  "ttp": [
+   [
+    "T1566",
+    "Initial Access",
+    "Phishing",
+    1
+   ]
+  ],
+  "grp": "SOC L1 Basics: First Alerts",
+  "tags": [
+   "L1",
+   "Fresher"
+  ]
+ },
+ {
+  "id": "EB02",
+  "title": "A parcel notice with a look-alike link",
+  "lead": "Tier 0, first shift. A parcel notice with a look-alike link.",
+  "src": "SIEM",
+  "alert": [
+   [
+    "ALERT",
+    "MAIL-305 Link to newly registered domain"
+   ],
+   [
+    "SEVERITY",
+    "MEDIUM"
+   ],
+   [
+    "TIME",
+    "2027-06-01 09:12:00 UTC"
+   ],
+   [
+    "HOST",
+    "MAIL-GW"
+   ],
+   [
+    "USER",
+    "r.hany"
+   ],
+   [
+    "SENDER",
+    "delivery@parcel-notice.example"
+   ],
+   [
+    "LINK",
+    "hxxp://parcel-n0tice.example/track"
+   ],
+   [
+    "DOMAIN AGE",
+    "2 days"
+   ]
+  ],
+  "hl": [
+   5,
+   6,
+   7
+  ],
+  "obs": [
+   [
+    "SENDER",
+    "delivery@parcel-notice.example",
+    ""
+   ],
+   [
+    "LINK",
+    "hxxp://parcel-n0tice.example/track",
+    ""
+   ],
+   [
+    "DOMAIN AGE",
+    "2 days",
+    ""
+   ]
+  ],
+  "tasks": [
+   "What is the alert saying?",
+   "Which evidence supports it or weakens it?",
+   "What is your verdict and what do you do next?"
+  ],
+  "view": {
+   "k": "table",
+   "t": "What the logs show",
+   "l": "Events around the alert.",
+   "win": "SIEM · events",
+   "vname": "EVENTS",
+   "filter": "last 15 min",
+   "cols": [
+    "time",
+    "source",
+    "detail"
+   ],
+   "ws": [
+    1,
+    1,
+    1
+   ],
+   "rows": [
+    [
+     "10:01",
+     "mail gw",
+     "delivered to r.hany"
+    ],
+    [
+     "10:01",
+     "auth",
+     "SPF fail"
+    ],
+    [
+     "10:20",
+     "proxy",
+     "no visit to the link domain"
+    ]
+   ],
+   "hl": [
+    0,
+    1
+   ]
+  },
+  "notice": "The link domain is two days old and authentication fails, but nobody clicked.",
+  "verdict": [
+   "TPA",
+   "Phishing attempt, not clicked"
+  ],
+  "why": "SPF fails, the domain imitates a carrier and was registered two days ago. The proxy shows no visit.",
+  "path": [
+   [
+    "READ",
+    "Read the sender and hover the link: the domain spells 'notice' with a zero."
+   ],
+   [
+    "CHECK",
+    "Check authentication and domain age."
+   ],
+   [
+    "DECIDE",
+    "Verdict: phishing attempt, no click."
+   ],
+   [
+    "ACT",
+    "Purge the mail from all mailboxes and block the domain."
+   ]
+  ],
+  "mitre": [
+   "T1566.002 Spearphishing link"
+  ],
+  "lesson": "Check the proxy: no click means attempt, a click means investigate the user.",
+  "ar": "الحكم TPA: إيميل فيه لينك لدومين متسجل من يومين والـ SPF فاشل، بس ماحدش دخل اللينك. نمسح الإيميل ونحظر الدومين.",
+  "ed": "a",
+  "cat": "SOC L1 Basics: First Alerts",
+  "tier": 0,
+  "n": 2,
+  "rawsrc": "SIEM events",
+  "raw": [
+   "10:01  mail gw  delivered to r.hany",
+   "10:01  auth  SPF fail",
+   "10:20  proxy  no visit to the link domain"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "Raw lines",
+   "l": "The same events as plain text.",
+   "win": "SIEM events",
+   "lines": [
+    "10:01  mail gw  delivered to r.hany",
+    "10:01  auth  SPF fail",
+    "10:20  proxy  no visit to the link domain"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "MEDIUM",
+  "rule": "MAIL-305 Link to newly registered domain",
+  "rel": [],
+  "ttp": [
+   [
+    "T1566.002",
+    "Initial Access",
+    "Spearphishing link",
+    1
+   ]
+  ],
+  "grp": "SOC L1 Basics: First Alerts",
+  "tags": [
+   "L1",
+   "Fresher"
+  ]
+ },
+ {
+  "id": "EB03",
+  "title": "An invoice with a macro-enabled attachment",
+  "lead": "Tier 0, first shift. An invoice with a macro-enabled attachment.",
+  "src": "SIEM",
+  "alert": [
+   [
+    "ALERT",
+    "MAIL-412 Macro-enabled attachment from unknown sender"
+   ],
+   [
+    "SEVERITY",
+    "HIGH"
+   ],
+   [
+    "TIME",
+    "2027-06-01 09:12:00 UTC"
+   ],
+   [
+    "HOST",
+    "MAIL-GW"
+   ],
+   [
+    "USER",
+    "f.adel"
+   ],
+   [
+    "SENDER",
+    "billing@vendor-pay.example"
+   ],
+   [
+    "ATTACHMENT",
+    "Invoice_0612.docm"
+   ],
+   [
+    "SANDBOX",
+    "macro runs PowerShell"
+   ]
+  ],
+  "hl": [
+   5,
+   6,
+   7
+  ],
+  "obs": [
+   [
+    "SENDER",
+    "billing@vendor-pay.example",
+    ""
+   ],
+   [
+    "ATTACHMENT",
+    "Invoice_0612.docm",
+    ""
+   ],
+   [
+    "SANDBOX",
+    "macro runs PowerShell",
+    ""
+   ]
+  ],
+  "tasks": [
+   "What is the alert saying?",
+   "Which evidence supports it or weakens it?",
+   "What is your verdict and what do you do next?"
+  ],
+  "view": {
+   "k": "table",
+   "t": "What the logs show",
+   "l": "Events around the alert.",
+   "win": "SIEM · events",
+   "vname": "EVENTS",
+   "filter": "last 15 min",
+   "cols": [
+    "time",
+    "source",
+    "detail"
+   ],
+   "ws": [
+    1,
+    1,
+    1
+   ],
+   "rows": [
+    [
+     "11:00",
+     "mail gw",
+     "delivered to f.adel"
+    ],
+    [
+     "11:01",
+     "sandbox",
+     "macro starts powershell.exe"
+    ],
+    [
+     "11:30",
+     "edr",
+     "attachment not opened on f.adel's PC"
+    ]
+   ],
+   "hl": [
+    0,
+    1
+   ]
+  },
+  "notice": "The sandbox shows the macro is malicious. EDR shows the user did not open it.",
+  "verdict": [
+   "TPA",
+   "Malicious attachment delivered, not opened"
+  ],
+  "why": "The sandbox confirms malicious behaviour and the endpoint log shows the file was never opened.",
+  "path": [
+   [
+    "READ",
+    "Read the sender and the attachment type: .docm can run macros."
+   ],
+   [
+    "CHECK",
+    "Check the sandbox result and whether anyone opened it."
+   ],
+   [
+    "DECIDE",
+    "Verdict: attack attempt, not opened."
+   ],
+   [
+    "ACT",
+    "Purge the mail, block the sender and tell the user."
+   ]
+  ],
+  "mitre": [
+   "T1566.001 Spearphishing attachment",
+   "T1204.002 Malicious file"
+  ],
+  "lesson": "Macro-enabled files from unknown senders are high risk. Always check if it was opened.",
+  "ar": "الحكم TPA: مرفق docm خبيث لكن اليوزر ماافتحوش. نمسح الإيميل ونحظر المرسل.",
+  "ed": "a",
+  "cat": "SOC L1 Basics: First Alerts",
+  "tier": 0,
+  "n": 3,
+  "rawsrc": "SIEM events",
+  "raw": [
+   "11:00  mail gw  delivered to f.adel",
+   "11:01  sandbox  macro starts powershell.exe",
+   "11:30  edr  attachment not opened on f.adel's PC"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "Raw lines",
+   "l": "The same events as plain text.",
+   "win": "SIEM events",
+   "lines": [
+    "11:00  mail gw  delivered to f.adel",
+    "11:01  sandbox  macro starts powershell.exe",
+    "11:30  edr  attachment not opened on f.adel's PC"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "HIGH",
+  "rule": "MAIL-412 Macro-enabled attachment from unknown sender",
+  "rel": [],
+  "ttp": [
+   [
+    "T1566.001",
+    "Initial Access",
+    "Spearphishing attachment",
+    1
+   ],
+   [
+    "T1204.002",
+    "Execution",
+    "Malicious file",
+    1
+   ]
+  ],
+  "grp": "SOC L1 Basics: First Alerts",
+  "tags": [
+   "L1",
+   "Fresher"
+  ]
+ },
+ {
+  "id": "EB04",
+  "title": "An internal survey sent through a vendor",
+  "lead": "Tier 0, first shift. An internal survey sent through a vendor.",
+  "src": "SIEM",
+  "alert": [
+   [
+    "ALERT",
+    "MAIL-210 External sender, link to survey site"
+   ],
+   [
+    "SEVERITY",
+    "LOW"
+   ],
+   [
+    "TIME",
+    "2027-06-01 09:12:00 UTC"
+   ],
+   [
+    "HOST",
+    "MAIL-GW"
+   ],
+   [
+    "USER",
+    "all-staff"
+   ],
+   [
+    "SENDER",
+    "hr@corp.example via survey-tool.example"
+   ],
+   [
+    "AUTH",
+    "SPF pass, DKIM pass"
+   ],
+   [
+    "TICKET",
+    "HR-4471 announced the survey"
+   ]
+  ],
+  "hl": [
+   5,
+   6,
+   7
+  ],
+  "obs": [
+   [
+    "SENDER",
+    "hr@corp.example via survey-tool.example",
+    ""
+   ],
+   [
+    "AUTH",
+    "SPF pass, DKIM pass",
+    ""
+   ],
+   [
+    "TICKET",
+    "HR-4471 announced the survey",
+    ""
+   ]
+  ],
+  "tasks": [
+   "What is the alert saying?",
+   "Which evidence supports it or weakens it?",
+   "What is your verdict and what do you do next?"
+  ],
+  "view": {
+   "k": "table",
+   "t": "What the logs show",
+   "l": "Events around the alert.",
+   "win": "SIEM · events",
+   "vname": "EVENTS",
+   "filter": "last 15 min",
+   "cols": [
+    "time",
+    "source",
+    "detail"
+   ],
+   "ws": [
+    1,
+    1,
+    1
+   ],
+   "rows": [
+    [
+     "08:30",
+     "mail gw",
+     "sent to 120 staff"
+    ],
+    [
+     "08:30",
+     "auth",
+     "SPF, DKIM, DMARC pass"
+    ],
+    [
+     "08:00",
+     "ticket",
+     "HR-4471 approved by HR lead"
+    ]
+   ],
+   "hl": [
+    0,
+    1
+   ]
+  },
+  "notice": "The survey was announced and approved. The rule fired because the link is external.",
+  "verdict": [
+   "BTP",
+   "Approved HR survey"
+  ],
+  "why": "There is an approved ticket, authentication passes and the vendor is on the allowed list.",
+  "path": [
+   [
+    "READ",
+    "Read sender and link target."
+   ],
+   [
+    "CHECK",
+    "Search for an approved ticket or announcement."
+   ],
+   [
+    "DECIDE",
+    "Verdict: benign true positive."
+   ],
+   [
+    "ACT",
+    "Close and note the ticket number."
+   ]
+  ],
+  "mitre": [
+   "T1566 Phishing"
+  ],
+  "lesson": "Rule right, activity approved. Always look for the ticket.",
+  "ar": "الحكم BTP: استبيان HR معتمد بتذكرة، والـ alert اشتغل بس عشان اللينك خارجي.",
+  "ed": "a",
+  "cat": "SOC L1 Basics: First Alerts",
+  "tier": 0,
+  "n": 4,
+  "rawsrc": "SIEM events",
+  "raw": [
+   "08:30  mail gw  sent to 120 staff",
+   "08:30  auth  SPF, DKIM, DMARC pass",
+   "08:00  ticket  HR-4471 approved by HR lead"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "Raw lines",
+   "l": "The same events as plain text.",
+   "win": "SIEM events",
+   "lines": [
+    "08:30  mail gw  sent to 120 staff",
+    "08:30  auth  SPF, DKIM, DMARC pass",
+    "08:00  ticket  HR-4471 approved by HR lead"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "LOW",
+  "rule": "MAIL-210 External sender, link to survey site",
+  "rel": [],
+  "ttp": [
+   [
+    "T1566",
+    "Initial Access",
+    "Phishing",
+    1
+   ]
+  ],
+  "grp": "SOC L1 Basics: First Alerts",
+  "tags": [
+   "L1",
+   "Fresher"
+  ]
+ },
+ {
+  "id": "EB05",
+  "title": "Word started a command prompt",
+  "lead": "Tier 0, first shift. Word started a command prompt.",
+  "src": "SIEM",
+  "alert": [
+   [
+    "ALERT",
+    "EDR-120 Office application spawned cmd.exe"
+   ],
+   [
+    "SEVERITY",
+    "HIGH"
+   ],
+   [
+    "TIME",
+    "2027-06-01 09:12:00 UTC"
+   ],
+   [
+    "HOST",
+    "WS-FIN-12"
+   ],
+   [
+    "USER",
+    "n.adel"
+   ],
+   [
+    "PARENT",
+    "WINWORD.EXE"
+   ],
+   [
+    "CHILD",
+    "cmd.exe /c powershell -w hidden -enc ..."
+   ],
+   [
+    "FILE",
+    "Remittance_Oct.docm"
+   ]
+  ],
+  "hl": [
+   5,
+   6,
+   7
+  ],
+  "obs": [
+   [
+    "PARENT",
+    "WINWORD.EXE",
+    ""
+   ],
+   [
+    "CHILD",
+    "cmd.exe /c powershell -w hidden -enc ...",
+    ""
+   ],
+   [
+    "FILE",
+    "Remittance_Oct.docm",
+    ""
+   ]
+  ],
+  "tasks": [
+   "What is the alert saying?",
+   "Which evidence supports it or weakens it?",
+   "What is your verdict and what do you do next?"
+  ],
+  "view": {
+   "k": "table",
+   "t": "What the logs show",
+   "l": "Events around the alert.",
+   "win": "SIEM · events",
+   "vname": "EVENTS",
+   "filter": "last 15 min",
+   "cols": [
+    "time",
+    "source",
+    "detail"
+   ],
+   "ws": [
+    1,
+    1,
+    1
+   ],
+   "rows": [
+    [
+     "09:41",
+     "edr",
+     "WINWORD.EXE opened Remittance_Oct.docm"
+    ],
+    [
+     "09:41",
+     "edr",
+     "WINWORD.EXE started cmd.exe"
+    ],
+    [
+     "09:42",
+     "edr",
+     "cmd.exe started powershell.exe hidden"
+    ]
+   ],
+   "hl": [
+    0,
+    1
+   ]
+  },
+  "notice": "Word does not normally start a shell. A hidden PowerShell with an encoded command follows.",
+  "verdict": [
+   "TP",
+   "Macro launched a hidden PowerShell"
+  ],
+  "why": "Office to cmd to hidden encoded PowerShell is a classic malicious macro chain.",
+  "path": [
+   [
+    "READ",
+    "Write down parent, child and the command line."
+   ],
+   [
+    "CHECK",
+    "Decode the encoded command and check what the child did next."
+   ],
+   [
+    "DECIDE",
+    "Verdict: true positive."
+   ],
+   [
+    "ACT",
+    "Isolate the host and escalate to L2 with the process tree."
+   ]
+  ],
+  "mitre": [
+   "T1059.001 PowerShell",
+   "T1204.002 Malicious file"
+  ],
+  "lesson": "Office applications starting shells is rarely legitimate.",
+  "ar": "الحكم TP: Word شغّل cmd وبعدها PowerShell مخفي بأمر مشفّر. نعزل الجهاز ونصعّد.",
+  "ed": "a",
+  "cat": "SOC L1 Basics: First Alerts",
+  "tier": 0,
+  "n": 5,
+  "rawsrc": "SIEM events",
+  "raw": [
+   "09:41  edr  WINWORD.EXE opened Remittance_Oct.docm",
+   "09:41  edr  WINWORD.EXE started cmd.exe",
+   "09:42  edr  cmd.exe started powershell.exe hidden"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "Raw lines",
+   "l": "The same events as plain text.",
+   "win": "SIEM events",
+   "lines": [
+    "09:41  edr  WINWORD.EXE opened Remittance_Oct.docm",
+    "09:41  edr  WINWORD.EXE started cmd.exe",
+    "09:42  edr  cmd.exe started powershell.exe hidden"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "HIGH",
+  "rule": "EDR-120 Office application spawned cmd.exe",
+  "rel": [],
+  "ttp": [
+   [
+    "T1059.001",
+    "Execution",
+    "PowerShell",
+    1
+   ],
+   [
+    "T1204.002",
+    "Execution",
+    "Malicious file",
+    1
+   ]
+  ],
+  "grp": "SOC L1 Basics: First Alerts",
+  "tags": [
+   "L1",
+   "Fresher"
+  ]
+ },
+ {
+  "id": "EB06",
+  "title": "An admin ran a PowerShell inventory script",
+  "lead": "Tier 0, first shift. An admin ran a PowerShell inventory script.",
+  "src": "SIEM",
+  "alert": [
+   [
+    "ALERT",
+    "EDR-130 PowerShell with long command line"
+   ],
+   [
+    "SEVERITY",
+    "MEDIUM"
+   ],
+   [
+    "TIME",
+    "2027-06-01 09:12:00 UTC"
+   ],
+   [
+    "HOST",
+    "WS-IT-02"
+   ],
+   [
+    "USER",
+    "a.helmy"
+   ],
+   [
+    "PARENT",
+    "explorer.exe"
+   ],
+   [
+    "CHILD",
+    "powershell.exe -File C:\\IT\\inventory.ps1"
+   ],
+   [
+    "SIGNED",
+    "yes, signed by corp IT"
+   ]
+  ],
+  "hl": [
+   5,
+   6,
+   7
+  ],
+  "obs": [
+   [
+    "PARENT",
+    "explorer.exe",
+    ""
+   ],
+   [
+    "CHILD",
+    "powershell.exe -File C:\\IT\\inventory.ps1",
+    ""
+   ],
+   [
+    "SIGNED",
+    "yes, signed by corp IT",
+    ""
+   ]
+  ],
+  "tasks": [
+   "What is the alert saying?",
+   "Which evidence supports it or weakens it?",
+   "What is your verdict and what do you do next?"
+  ],
+  "view": {
+   "k": "table",
+   "t": "What the logs show",
+   "l": "Events around the alert.",
+   "win": "SIEM · events",
+   "vname": "EVENTS",
+   "filter": "last 15 min",
+   "cols": [
+    "time",
+    "source",
+    "detail"
+   ],
+   "ws": [
+    1,
+    1,
+    1
+   ],
+   "rows": [
+    [
+     "14:05",
+     "edr",
+     "a.helmy ran inventory.ps1"
+    ],
+    [
+     "14:05",
+     "change",
+     "CHG-2301 asset inventory, IT Ops"
+    ],
+    [
+     "14:06",
+     "edr",
+     "script wrote C:\\IT\\out.csv only"
+    ]
+   ],
+   "hl": [
+    0,
+    1
+   ]
+  },
+  "notice": "The script is signed, run by an IT admin and covered by change CHG-2301.",
+  "verdict": [
+   "BTP",
+   "Approved admin script"
+  ],
+  "why": "A named admin ran a signed script documented in a change ticket.",
+  "path": [
+   [
+    "READ",
+    "Read the full command line and the script path."
+   ],
+   [
+    "CHECK",
+    "Check the signature, the user and the change calendar."
+   ],
+   [
+    "DECIDE",
+    "Verdict: benign true positive."
+   ],
+   [
+    "ACT",
+    "Close with the change number."
+   ]
+  ],
+  "mitre": [
+   "T1059.001 PowerShell"
+  ],
+  "lesson": "Context decides. Same tool, different intent.",
+  "ar": "الحكم BTP: أدمن شغّل سكريبت موقّع ومعاه تذكرة تغيير.",
+  "ed": "a",
+  "cat": "SOC L1 Basics: First Alerts",
+  "tier": 0,
+  "n": 6,
+  "rawsrc": "SIEM events",
+  "raw": [
+   "14:05  edr  a.helmy ran inventory.ps1",
+   "14:05  change  CHG-2301 asset inventory, IT Ops",
+   "14:06  edr  script wrote C:\\IT\\out.csv only"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "Raw lines",
+   "l": "The same events as plain text.",
+   "win": "SIEM events",
+   "lines": [
+    "14:05  edr  a.helmy ran inventory.ps1",
+    "14:05  change  CHG-2301 asset inventory, IT Ops",
+    "14:06  edr  script wrote C:\\IT\\out.csv only"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "MEDIUM",
+  "rule": "EDR-130 PowerShell with long command line",
+  "rel": [],
+  "ttp": [
+   [
+    "T1059.001",
+    "Execution",
+    "PowerShell",
+    1
+   ]
+  ],
+  "grp": "SOC L1 Basics: First Alerts",
+  "tags": [
+   "L1",
+   "Fresher"
+  ]
+ },
+ {
+  "id": "EB07",
+  "title": "Outlook opened a browser",
+  "lead": "Tier 0, first shift. Outlook opened a browser.",
+  "src": "SIEM",
+  "alert": [
+   [
+    "ALERT",
+    "EDR-118 Unusual parent-child: outlook.exe to chrome.exe"
+   ],
+   [
+    "SEVERITY",
+    "LOW"
+   ],
+   [
+    "TIME",
+    "2027-06-01 09:12:00 UTC"
+   ],
+   [
+    "HOST",
+    "WS-HR-04"
+   ],
+   [
+    "USER",
+    "m.salah"
+   ],
+   [
+    "PARENT",
+    "OUTLOOK.EXE"
+   ],
+   [
+    "CHILD",
+    "chrome.exe https://intranet.corp.example/policy"
+   ],
+   [
+    "SIGNED",
+    "Google LLC"
+   ]
+  ],
+  "hl": [
+   5,
+   6,
+   7
+  ],
+  "obs": [
+   [
+    "PARENT",
+    "OUTLOOK.EXE",
+    ""
+   ],
+   [
+    "CHILD",
+    "chrome.exe https://intranet.corp.example/policy",
+    ""
+   ],
+   [
+    "SIGNED",
+    "Google LLC",
+    ""
+   ]
+  ],
+  "tasks": [
+   "What is the alert saying?",
+   "Which evidence supports it or weakens it?",
+   "What is your verdict and what do you do next?"
+  ],
+  "view": {
+   "k": "table",
+   "t": "What the logs show",
+   "l": "Events around the alert.",
+   "win": "SIEM · events",
+   "vname": "EVENTS",
+   "filter": "last 15 min",
+   "cols": [
+    "time",
+    "source",
+    "detail"
+   ],
+   "ws": [
+    1,
+    1,
+    1
+   ],
+   "rows": [
+    [
+     "10:15",
+     "edr",
+     "user clicked a link in Outlook"
+    ],
+    [
+     "10:15",
+     "edr",
+     "chrome.exe opened intranet page"
+    ],
+    [
+     "10:15",
+     "proxy",
+     "allowed, internal site"
+    ]
+   ],
+   "hl": [
+    0,
+    1
+   ]
+  },
+  "notice": "Clicking a link in Outlook opens the default browser. That is normal.",
+  "verdict": [
+   "FP",
+   "Normal link click"
+  ],
+  "why": "The child is the user's browser opening an internal site.",
+  "path": [
+   [
+    "READ",
+    "Read parent, child and the URL."
+   ],
+   [
+    "CHECK",
+    "Check the destination: internal and allowed."
+   ],
+   [
+    "DECIDE",
+    "Verdict: false positive."
+   ],
+   [
+    "ACT",
+    "Close and suggest tuning the rule."
+   ]
+  ],
+  "mitre": [
+   "T1204.001 Malicious link"
+  ],
+  "lesson": "Not every unusual pair is bad. Read the destination.",
+  "ar": "الحكم FP: اليوزر ضغط لينك في Outlook ففتح المتصفح على موقع داخلي. ده طبيعي.",
+  "ed": "a",
+  "cat": "SOC L1 Basics: First Alerts",
+  "tier": 0,
+  "n": 7,
+  "rawsrc": "SIEM events",
+  "raw": [
+   "10:15  edr  user clicked a link in Outlook",
+   "10:15  edr  chrome.exe opened intranet page",
+   "10:15  proxy  allowed, internal site"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "Raw lines",
+   "l": "The same events as plain text.",
+   "win": "SIEM events",
+   "lines": [
+    "10:15  edr  user clicked a link in Outlook",
+    "10:15  edr  chrome.exe opened intranet page",
+    "10:15  proxy  allowed, internal site"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "LOW",
+  "rule": "EDR-118 Unusual parent-child: outlook.exe to chrome.exe",
+  "rel": [],
+  "ttp": [
+   [
+    "T1204.001",
+    "Execution",
+    "Malicious link",
+    1
+   ]
+  ],
+  "grp": "SOC L1 Basics: First Alerts",
+  "tags": [
+   "L1",
+   "Fresher"
+  ]
+ },
+ {
+  "id": "EB08",
+  "title": "svchost.exe running from a user's Temp folder",
+  "lead": "Tier 0, first shift. svchost.exe running from a user's Temp folder.",
+  "src": "SIEM",
+  "alert": [
+   [
+    "ALERT",
+    "EDR-210 System binary name in unusual path"
+   ],
+   [
+    "SEVERITY",
+    "HIGH"
+   ],
+   [
+    "TIME",
+    "2027-06-01 09:12:00 UTC"
+   ],
+   [
+    "HOST",
+    "WS-SALES-03"
+   ],
+   [
+    "USER",
+    "k.morsy"
+   ],
+   [
+    "PATH",
+    "C:\\Users\\k.morsy\\AppData\\Local\\Temp\\svchost.exe"
+   ],
+   [
+    "SIGNED",
+    "no"
+   ],
+   [
+    "NETWORK",
+    "connects to 203.0.113.50:443"
+   ]
+  ],
+  "hl": [
+   5,
+   6,
+   7
+  ],
+  "obs": [
+   [
+    "PATH",
+    "C:\\Users\\k.morsy\\AppData\\Local\\Temp\\svchost.exe",
+    ""
+   ],
+   [
+    "SIGNED",
+    "no",
+    ""
+   ],
+   [
+    "NETWORK",
+    "connects to 203.0.113.50:443",
+    ""
+   ]
+  ],
+  "tasks": [
+   "What is the alert saying?",
+   "Which evidence supports it or weakens it?",
+   "What is your verdict and what do you do next?"
+  ],
+  "view": {
+   "k": "table",
+   "t": "What the logs show",
+   "l": "Events around the alert.",
+   "win": "SIEM · events",
+   "vname": "EVENTS",
+   "filter": "last 15 min",
+   "cols": [
+    "time",
+    "source",
+    "detail"
+   ],
+   "ws": [
+    1,
+    1,
+    1
+   ],
+   "rows": [
+    [
+     "13:20",
+     "edr",
+     "svchost.exe created in Temp"
+    ],
+    [
+     "13:21",
+     "edr",
+     "started by explorer.exe"
+    ],
+    [
+     "13:21",
+     "net",
+     "connection to 203.0.113.50:443"
+    ]
+   ],
+   "hl": [
+    0,
+    1
+   ]
+  },
+  "notice": "The real svchost.exe lives in System32 and is signed. This copy is not.",
+  "verdict": [
+   "TP",
+   "Masquerading malware"
+  ],
+  "why": "Wrong path, unsigned and calling out to an unknown IP.",
+  "path": [
+   [
+    "READ",
+    "Read the path and signature."
+   ],
+   [
+    "CHECK",
+    "Compare with the real svchost.exe location."
+   ],
+   [
+    "DECIDE",
+    "Verdict: true positive."
+   ],
+   [
+    "ACT",
+    "Isolate the host and escalate."
+   ]
+  ],
+  "mitre": [
+   "T1036.005 Match legitimate name"
+  ],
+  "lesson": "Check the path: names can be copied, locations are harder to fake.",
+  "ar": "الحكم TP: svchost مزيّف في Temp وغير موقّع بيتصل بـ IP غريب. نعزل ونصعّد.",
+  "ed": "a",
+  "cat": "SOC L1 Basics: First Alerts",
+  "tier": 0,
+  "n": 8,
+  "rawsrc": "SIEM events",
+  "raw": [
+   "13:20  edr  svchost.exe created in Temp",
+   "13:21  edr  started by explorer.exe",
+   "13:21  net  connection to 203.0.113.50:443"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "Raw lines",
+   "l": "The same events as plain text.",
+   "win": "SIEM events",
+   "lines": [
+    "13:20  edr  svchost.exe created in Temp",
+    "13:21  edr  started by explorer.exe",
+    "13:21  net  connection to 203.0.113.50:443"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "HIGH",
+  "rule": "EDR-210 System binary name in unusual path",
+  "rel": [],
+  "ttp": [
+   [
+    "T1036.005",
+    "Defense Evasion",
+    "Match legitimate name",
+    1
+   ]
+  ],
+  "grp": "SOC L1 Basics: First Alerts",
+  "tags": [
+   "L1",
+   "Fresher"
+  ]
+ },
+ {
+  "id": "EB09",
+  "title": "Five failed logons, then a success",
+  "lead": "Tier 0, first shift. Five failed logons, then a success.",
+  "src": "SIEM",
+  "alert": [
+   [
+    "ALERT",
+    "AD-4625 Multiple failed logons"
+   ],
+   [
+    "SEVERITY",
+    "LOW"
+   ],
+   [
+    "TIME",
+    "2027-06-01 09:12:00 UTC"
+   ],
+   [
+    "HOST",
+    "WS-OPS-09"
+   ],
+   [
+    "USER",
+    "t.ali"
+   ],
+   [
+    "FAILED",
+    "5 in 2 minutes"
+   ],
+   [
+    "SOURCE",
+    "WS-OPS-09, t.ali's own laptop"
+   ],
+   [
+    "THEN",
+    "4624 success"
+   ]
+  ],
+  "hl": [
+   5,
+   6,
+   7
+  ],
+  "obs": [
+   [
+    "FAILED",
+    "5 in 2 minutes",
+    ""
+   ],
+   [
+    "SOURCE",
+    "WS-OPS-09, t.ali's own laptop",
+    ""
+   ],
+   [
+    "THEN",
+    "4624 success",
+    ""
+   ]
+  ],
+  "tasks": [
+   "What is the alert saying?",
+   "Which evidence supports it or weakens it?",
+   "What is your verdict and what do you do next?"
+  ],
+  "view": {
+   "k": "table",
+   "t": "What the logs show",
+   "l": "Events around the alert.",
+   "win": "SIEM · events",
+   "vname": "EVENTS",
+   "filter": "last 15 min",
+   "cols": [
+    "time",
+    "source",
+    "detail"
+   ],
+   "ws": [
+    1,
+    1,
+    1
+   ],
+   "rows": [
+    [
+     "08:44",
+     "ad",
+     "4625 x5 for t.ali"
+    ],
+    [
+     "08:46",
+     "ad",
+     "4624 success for t.ali"
+    ],
+    [
+     "08:47",
+     "ad",
+     "no other accounts affected"
+    ]
+   ],
+   "hl": [
+    0,
+    1
+   ]
+  },
+  "notice": "One user, own device, a quick success. Typing error after a password change.",
+  "verdict": [
+   "FP",
+   "User mistyped the password"
+  ],
+  "why": "One account, one device, success right after, no spread.",
+  "path": [
+   [
+    "READ",
+    "Read how many failures and for which account."
+   ],
+   [
+    "CHECK",
+    "Check the source and what happened after."
+   ],
+   [
+    "DECIDE",
+    "Verdict: false positive."
+   ],
+   [
+    "ACT",
+    "Close with a short reason."
+   ]
+  ],
+  "mitre": [
+   "T1110 Brute force"
+  ],
+  "lesson": "Failures followed by a normal success from the same device are usually typos.",
+  "ar": "الحكم FP: يوزر غلط في الباسورد كذا مرة وبعدين دخل من نفس جهازه.",
+  "ed": "a",
+  "cat": "SOC L1 Basics: First Alerts",
+  "tier": 0,
+  "n": 9,
+  "rawsrc": "SIEM events",
+  "raw": [
+   "08:44  ad  4625 x5 for t.ali",
+   "08:46  ad  4624 success for t.ali",
+   "08:47  ad  no other accounts affected"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "Raw lines",
+   "l": "The same events as plain text.",
+   "win": "SIEM events",
+   "lines": [
+    "08:44  ad  4625 x5 for t.ali",
+    "08:46  ad  4624 success for t.ali",
+    "08:47  ad  no other accounts affected"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "LOW",
+  "rule": "AD-4625 Multiple failed logons",
+  "rel": [],
+  "ttp": [
+   [
+    "T1110",
+    "Credential Access",
+    "Brute force",
+    1
+   ]
+  ],
+  "grp": "SOC L1 Basics: First Alerts",
+  "tags": [
+   "L1",
+   "Fresher"
+  ]
+ },
+ {
+  "id": "EB10",
+  "title": "Two hundred failed logons on the admin account",
+  "lead": "Tier 0, first shift. Two hundred failed logons on the admin account.",
+  "src": "SIEM",
+  "alert": [
+   [
+    "ALERT",
+    "AD-4625 Failed logons, internet source"
+   ],
+   [
+    "SEVERITY",
+    "HIGH"
+   ],
+   [
+    "TIME",
+    "2027-06-01 09:12:00 UTC"
+   ],
+   [
+    "HOST",
+    "VPN-GW"
+   ],
+   [
+    "USER",
+    "administrator"
+   ],
+   [
+    "FAILED",
+    "214 in 10 minutes"
+   ],
+   [
+    "SOURCE",
+    "198.51.100.80 (internet)"
+   ],
+   [
+    "SUCCESS",
+    "none"
+   ]
+  ],
+  "hl": [
+   5,
+   6,
+   7
+  ],
+  "obs": [
+   [
+    "FAILED",
+    "214 in 10 minutes",
+    ""
+   ],
+   [
+    "SOURCE",
+    "198.51.100.80 (internet)",
+    ""
+   ],
+   [
+    "SUCCESS",
+    "none",
+    ""
+   ]
+  ],
+  "tasks": [
+   "What is the alert saying?",
+   "Which evidence supports it or weakens it?",
+   "What is your verdict and what do you do next?"
+  ],
+  "view": {
+   "k": "table",
+   "t": "What the logs show",
+   "l": "Events around the alert.",
+   "win": "SIEM · events",
+   "vname": "EVENTS",
+   "filter": "last 15 min",
+   "cols": [
+    "time",
+    "source",
+    "detail"
+   ],
+   "ws": [
+    1,
+    1,
+    1
+   ],
+   "rows": [
+    [
+     "02:10",
+     "vpn",
+     "214 failed logons for administrator"
+    ],
+    [
+     "02:10",
+     "vpn",
+     "source 198.51.100.80"
+    ],
+    [
+     "02:21",
+     "vpn",
+     "no success from this source"
+    ]
+   ],
+   "hl": [
+    0,
+    1
+   ]
+  },
+  "notice": "An internet source guessing the administrator password. No success.",
+  "verdict": [
+   "TPA",
+   "Brute force, no success"
+  ],
+  "why": "High volume, one external source, administrator account, no successful logon.",
+  "path": [
+   [
+    "READ",
+    "Count failures and read the source."
+   ],
+   [
+    "CHECK",
+    "Search for a success from the same source."
+   ],
+   [
+    "DECIDE",
+    "Verdict: attack attempt, not successful."
+   ],
+   [
+    "ACT",
+    "Block the IP, confirm the account is locked and enable MFA."
+   ]
+  ],
+  "mitre": [
+   "T1110.001 Password guessing"
+  ],
+  "lesson": "Always search for a success after failures.",
+  "ar": "الحكم TPA: تخمين باسورد من الإنترنت على administrator ومفيش نجاح. نحظر الـ IP.",
+  "ed": "a",
+  "cat": "SOC L1 Basics: First Alerts",
+  "tier": 0,
+  "n": 10,
+  "rawsrc": "SIEM events",
+  "raw": [
+   "02:10  vpn  214 failed logons for administrator",
+   "02:10  vpn  source 198.51.100.80",
+   "02:21  vpn  no success from this source"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "Raw lines",
+   "l": "The same events as plain text.",
+   "win": "SIEM events",
+   "lines": [
+    "02:10  vpn  214 failed logons for administrator",
+    "02:10  vpn  source 198.51.100.80",
+    "02:21  vpn  no success from this source"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "HIGH",
+  "rule": "AD-4625 Failed logons, internet source",
+  "rel": [],
+  "ttp": [
+   [
+    "T1110.001",
+    "Credential Access",
+    "Password guessing",
+    1
+   ]
+  ],
+  "grp": "SOC L1 Basics: First Alerts",
+  "tags": [
+   "L1",
+   "Fresher"
+  ]
+ },
+ {
+  "id": "EB11",
+  "title": "A service account logged on interactively at 3 AM",
+  "lead": "Tier 0, first shift. A service account logged on interactively at 3 AM.",
+  "src": "SIEM",
+  "alert": [
+   [
+    "ALERT",
+    "AD-4624 Interactive logon by service account"
+   ],
+   [
+    "SEVERITY",
+    "HIGH"
+   ],
+   [
+    "TIME",
+    "2027-06-01 09:12:00 UTC"
+   ],
+   [
+    "HOST",
+    "SRV-APP-02"
+   ],
+   [
+    "USER",
+    "svc_backup"
+   ],
+   [
+    "TIME",
+    "03:12"
+   ],
+   [
+    "LOGON TYPE",
+    "10 (remote desktop)"
+   ],
+   [
+    "SOURCE",
+    "203.0.113.60"
+   ]
+  ],
+  "hl": [
+   5,
+   6,
+   7
+  ],
+  "obs": [
+   [
+    "TIME",
+    "03:12",
+    ""
+   ],
+   [
+    "LOGON TYPE",
+    "10 (remote desktop)",
+    ""
+   ],
+   [
+    "SOURCE",
+    "203.0.113.60",
+    ""
+   ]
+  ],
+  "tasks": [
+   "What is the alert saying?",
+   "Which evidence supports it or weakens it?",
+   "What is your verdict and what do you do next?"
+  ],
+  "view": {
+   "k": "table",
+   "t": "What the logs show",
+   "l": "Events around the alert.",
+   "win": "SIEM · events",
+   "vname": "EVENTS",
+   "filter": "last 15 min",
+   "cols": [
+    "time",
+    "source",
+    "detail"
+   ],
+   "ws": [
+    1,
+    1,
+    1
+   ],
+   "rows": [
+    [
+     "03:12",
+     "ad",
+     "4624 type 10 svc_backup"
+    ],
+    [
+     "03:12",
+     "rdp",
+     "source 203.0.113.60"
+    ],
+    [
+     "03:15",
+     "edr",
+     "net user /domain run"
+    ]
+   ],
+   "hl": [
+    0,
+    1
+   ]
+  },
+  "notice": "Service accounts should not log on interactively. The source is external.",
+  "verdict": [
+   "TP",
+   "Service account misuse"
+  ],
+  "why": "Interactive logon, odd hour, external source, then discovery commands.",
+  "path": [
+   [
+    "READ",
+    "Read the account, time and logon type."
+   ],
+   [
+    "CHECK",
+    "Check the source and follow-up commands."
+   ],
+   [
+    "DECIDE",
+    "Verdict: true positive."
+   ],
+   [
+    "ACT",
+    "Disable the account, isolate the server, escalate."
+   ]
+  ],
+  "mitre": [
+   "T1078 Valid accounts"
+  ],
+  "lesson": "Service accounts have predictable behaviour. Any change is a signal.",
+  "ar": "الحكم TP: حساب خدمة دخل RDP الساعة 3 الفجر من IP خارجي. نقفل الحساب ونصعّد.",
+  "ed": "a",
+  "cat": "SOC L1 Basics: First Alerts",
+  "tier": 0,
+  "n": 11,
+  "rawsrc": "SIEM events",
+  "raw": [
+   "03:12  ad  4624 type 10 svc_backup",
+   "03:12  rdp  source 203.0.113.60",
+   "03:15  edr  net user /domain run"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "Raw lines",
+   "l": "The same events as plain text.",
+   "win": "SIEM events",
+   "lines": [
+    "03:12  ad  4624 type 10 svc_backup",
+    "03:12  rdp  source 203.0.113.60",
+    "03:15  edr  net user /domain run"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "HIGH",
+  "rule": "AD-4624 Interactive logon by service account",
+  "rel": [],
+  "ttp": [
+   [
+    "T1078",
+    "Defense Evasion",
+    "Valid accounts",
+    1
+   ]
+  ],
+  "grp": "SOC L1 Basics: First Alerts",
+  "tags": [
+   "L1",
+   "Fresher"
+  ]
+ },
+ {
+  "id": "EB12",
+  "title": "A port scan from the vulnerability scanner",
+  "lead": "Tier 0, first shift. A port scan from the vulnerability scanner.",
+  "src": "SIEM",
+  "alert": [
+   [
+    "ALERT",
+    "NET-201 Port scan detected"
+   ],
+   [
+    "SEVERITY",
+    "LOW"
+   ],
+   [
+    "TIME",
+    "2027-06-01 09:12:00 UTC"
+   ],
+   [
+    "HOST",
+    "SCAN-01"
+   ],
+   [
+    "USER",
+    "svc_scan"
+   ],
+   [
+    "SOURCE",
+    "10.10.9.5 (SCAN-01)"
+   ],
+   [
+    "TARGETS",
+    "120 hosts"
+   ],
+   [
+    "WINDOW",
+    "Friday 22:00 weekly"
+   ]
+  ],
+  "hl": [
+   5,
+   6,
+   7
+  ],
+  "obs": [
+   [
+    "SOURCE",
+    "10.10.9.5 (SCAN-01)",
+    ""
+   ],
+   [
+    "TARGETS",
+    "120 hosts",
+    ""
+   ],
+   [
+    "WINDOW",
+    "Friday 22:00 weekly",
+    ""
+   ]
+  ],
+  "tasks": [
+   "What is the alert saying?",
+   "Which evidence supports it or weakens it?",
+   "What is your verdict and what do you do next?"
+  ],
+  "view": {
+   "k": "table",
+   "t": "What the logs show",
+   "l": "Events around the alert.",
+   "win": "SIEM · events",
+   "vname": "EVENTS",
+   "filter": "last 15 min",
+   "cols": [
+    "time",
+    "source",
+    "detail"
+   ],
+   "ws": [
+    1,
+    1,
+    1
+   ],
+   "rows": [
+    [
+     "22:00",
+     "ids",
+     "SYN to many ports from 10.10.9.5"
+    ],
+    [
+     "22:00",
+     "change",
+     "CHG-2201 weekly scan approved"
+    ],
+    [
+     "22:30",
+     "ids",
+     "scan ended"
+    ]
+   ],
+   "hl": [
+    0,
+    1
+   ]
+  },
+  "notice": "The source is the approved scanner running in its window.",
+  "verdict": [
+   "BTP",
+   "Approved vulnerability scan"
+  ],
+  "why": "The source IP and time match change CHG-2201.",
+  "path": [
+   [
+    "READ",
+    "Read the source and the scan pattern."
+   ],
+   [
+    "CHECK",
+    "Check the change calendar."
+   ],
+   [
+    "DECIDE",
+    "Verdict: benign true positive."
+   ],
+   [
+    "ACT",
+    "Close and add the scanner to the allow list if missing."
+   ]
+  ],
+  "mitre": [
+   "T1046 Network service discovery"
+  ],
+  "lesson": "Know your scanners and their windows.",
+  "ar": "الحكم BTP: الاسكان جاي من جهاز الـ vulnerability scan المعتمد في ميعاده.",
+  "ed": "a",
+  "cat": "SOC L1 Basics: First Alerts",
+  "tier": 0,
+  "n": 12,
+  "rawsrc": "SIEM events",
+  "raw": [
+   "22:00  ids  SYN to many ports from 10.10.9.5",
+   "22:00  change  CHG-2201 weekly scan approved",
+   "22:30  ids  scan ended"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "Raw lines",
+   "l": "The same events as plain text.",
+   "win": "SIEM events",
+   "lines": [
+    "22:00  ids  SYN to many ports from 10.10.9.5",
+    "22:00  change  CHG-2201 weekly scan approved",
+    "22:30  ids  scan ended"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "LOW",
+  "rule": "NET-201 Port scan detected",
+  "rel": [],
+  "ttp": [
+   [
+    "T1046",
+    "Discovery",
+    "Network service discovery",
+    1
+   ]
+  ],
+  "grp": "SOC L1 Basics: First Alerts",
+  "tags": [
+   "L1",
+   "Fresher"
+  ]
+ },
+ {
+  "id": "EB13",
+  "title": "A scan from the internet, blocked at the edge",
+  "lead": "Tier 0, first shift. A scan from the internet, blocked at the edge.",
+  "src": "SIEM",
+  "alert": [
+   [
+    "ALERT",
+    "NET-210 Inbound scan"
+   ],
+   [
+    "SEVERITY",
+    "LOW"
+   ],
+   [
+    "TIME",
+    "2027-06-01 09:12:00 UTC"
+   ],
+   [
+    "HOST",
+    "FW-EDGE"
+   ],
+   [
+    "USER",
+    "n/a"
+   ],
+   [
+    "SOURCE",
+    "192.0.2.77"
+   ],
+   [
+    "DENIED",
+    "1,800 attempts"
+   ],
+   [
+    "ALLOWED",
+    "0"
+   ]
+  ],
+  "hl": [
+   5,
+   6,
+   7
+  ],
+  "obs": [
+   [
+    "SOURCE",
+    "192.0.2.77",
+    ""
+   ],
+   [
+    "DENIED",
+    "1,800 attempts",
+    ""
+   ],
+   [
+    "ALLOWED",
+    "0",
+    ""
+   ]
+  ],
+  "tasks": [
+   "What is the alert saying?",
+   "Which evidence supports it or weakens it?",
+   "What is your verdict and what do you do next?"
+  ],
+  "view": {
+   "k": "table",
+   "t": "What the logs show",
+   "l": "Events around the alert.",
+   "win": "SIEM · events",
+   "vname": "EVENTS",
+   "filter": "last 15 min",
+   "cols": [
+    "time",
+    "source",
+    "detail"
+   ],
+   "ws": [
+    1,
+    1,
+    1
+   ],
+   "rows": [
+    [
+     "05:00",
+     "fw",
+     "1800 denies from 192.0.2.77"
+    ],
+    [
+     "05:01",
+     "fw",
+     "no allow from this source"
+    ],
+    [
+     "05:05",
+     "fw",
+     "scan stopped"
+    ]
+   ],
+   "hl": [
+    0,
+    1
+   ]
+  },
+  "notice": "Internet scanning happens constantly. The firewall denied all of it.",
+  "verdict": [
+   "TPA",
+   "Blocked reconnaissance"
+  ],
+  "why": "Many denied probes and no allowed connection.",
+  "path": [
+   [
+    "READ",
+    "Read the source and the action."
+   ],
+   [
+    "CHECK",
+    "Check for any allowed connection from the same IP."
+   ],
+   [
+    "DECIDE",
+    "Verdict: blocked reconnaissance."
+   ],
+   [
+    "ACT",
+    "Note it, block the IP if policy says so and close."
+   ]
+  ],
+  "mitre": [
+   "T1595 Active scanning"
+  ],
+  "lesson": "Blocked noise is low priority, but always check nothing was allowed.",
+  "ar": "الحكم TPA: مسح من الإنترنت اتحظر بالكامل. نسجّل ونقفل.",
+  "ed": "a",
+  "cat": "SOC L1 Basics: First Alerts",
+  "tier": 0,
+  "n": 13,
+  "rawsrc": "SIEM events",
+  "raw": [
+   "05:00  fw  1800 denies from 192.0.2.77",
+   "05:01  fw  no allow from this source",
+   "05:05  fw  scan stopped"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "Raw lines",
+   "l": "The same events as plain text.",
+   "win": "SIEM events",
+   "lines": [
+    "05:00  fw  1800 denies from 192.0.2.77",
+    "05:01  fw  no allow from this source",
+    "05:05  fw  scan stopped"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "LOW",
+  "rule": "NET-210 Inbound scan",
+  "rel": [],
+  "ttp": [
+   [
+    "T1595",
+    "Reconnaissance",
+    "Active scanning",
+    1
+   ]
+  ],
+  "grp": "SOC L1 Basics: First Alerts",
+  "tags": [
+   "L1",
+   "Fresher"
+  ]
+ },
+ {
+  "id": "EB14",
+  "title": "A workstation contacted a known bad IP",
+  "lead": "Tier 0, first shift. A workstation contacted a known bad IP.",
+  "src": "SIEM",
+  "alert": [
+   [
+    "ALERT",
+    "TI-500 Connection to IP on threat feed"
+   ],
+   [
+    "SEVERITY",
+    "HIGH"
+   ],
+   [
+    "TIME",
+    "2027-06-01 09:12:00 UTC"
+   ],
+   [
+    "HOST",
+    "WS-ENG-05"
+   ],
+   [
+    "USER",
+    "y.tarek"
+   ],
+   [
+    "DEST",
+    "198.51.100.20:443"
+   ],
+   [
+    "FEED",
+    "malware C2 list"
+   ],
+   [
+    "PROCESS",
+    "chrome_update.exe"
+   ]
+  ],
+  "hl": [
+   5,
+   6,
+   7
+  ],
+  "obs": [
+   [
+    "DEST",
+    "198.51.100.20:443",
+    ""
+   ],
+   [
+    "FEED",
+    "malware C2 list",
+    ""
+   ],
+   [
+    "PROCESS",
+    "chrome_update.exe",
+    ""
+   ]
+  ],
+  "tasks": [
+   "What is the alert saying?",
+   "Which evidence supports it or weakens it?",
+   "What is your verdict and what do you do next?"
+  ],
+  "view": {
+   "k": "table",
+   "t": "What the logs show",
+   "l": "Events around the alert.",
+   "win": "SIEM · events",
+   "vname": "EVENTS",
+   "filter": "last 15 min",
+   "cols": [
+    "time",
+    "source",
+    "detail"
+   ],
+   "ws": [
+    1,
+    1,
+    1
+   ],
+   "rows": [
+    [
+     "11:10",
+     "fw",
+     "WS-ENG-05 to 198.51.100.20:443"
+    ],
+    [
+     "11:10",
+     "ti",
+     "IP listed as malware C2"
+    ],
+    [
+     "11:11",
+     "edr",
+     "process chrome_update.exe, unsigned"
+    ]
+   ],
+   "hl": [
+    0,
+    1
+   ]
+  },
+  "notice": "A feed-listed IP, an unsigned process with a browser-like name.",
+  "verdict": [
+   "TP",
+   "Malware calling its server"
+  ],
+  "why": "Threat feed match plus an unsigned fake updater process.",
+  "path": [
+   [
+    "READ",
+    "Read the destination and the process."
+   ],
+   [
+    "CHECK",
+    "Check reputation and the process signature."
+   ],
+   [
+    "DECIDE",
+    "Verdict: true positive."
+   ],
+   [
+    "ACT",
+    "Isolate the host, block the IP and escalate."
+   ]
+  ],
+  "mitre": [
+   "T1071.001 Web protocols"
+  ],
+  "lesson": "Combine network evidence with the process that made the connection.",
+  "ar": "الحكم TP: الجهاز بيكلم IP في قايمة C2 من برنامج مش موقّع. نعزل ونحظر.",
+  "ed": "a",
+  "cat": "SOC L1 Basics: First Alerts",
+  "tier": 0,
+  "n": 14,
+  "rawsrc": "SIEM events",
+  "raw": [
+   "11:10  fw  WS-ENG-05 to 198.51.100.20:443",
+   "11:10  ti  IP listed as malware C2",
+   "11:11  edr  process chrome_update.exe, unsigned"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "Raw lines",
+   "l": "The same events as plain text.",
+   "win": "SIEM events",
+   "lines": [
+    "11:10  fw  WS-ENG-05 to 198.51.100.20:443",
+    "11:10  ti  IP listed as malware C2",
+    "11:11  edr  process chrome_update.exe, unsigned"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "HIGH",
+  "rule": "TI-500 Connection to IP on threat feed",
+  "rel": [],
+  "ttp": [
+   [
+    "T1071.001",
+    "Command and Control",
+    "Web protocols",
+    1
+   ]
+  ],
+  "grp": "SOC L1 Basics: First Alerts",
+  "tags": [
+   "L1",
+   "Fresher"
+  ]
+ },
+ {
+  "id": "EB15",
+  "title": "An antivirus test file",
+  "lead": "Tier 0, first shift. An antivirus test file.",
+  "src": "SIEM",
+  "alert": [
+   [
+    "ALERT",
+    "AV-101 EICAR test string detected"
+   ],
+   [
+    "SEVERITY",
+    "LOW"
+   ],
+   [
+    "TIME",
+    "2027-06-01 09:12:00 UTC"
+   ],
+   [
+    "HOST",
+    "WS-QA-02"
+   ],
+   [
+    "USER",
+    "qa.team"
+   ],
+   [
+    "FILE",
+    "eicar.com"
+   ],
+   [
+    "ACTION",
+    "quarantined"
+   ],
+   [
+    "OWNER",
+    "QA team"
+   ]
+  ],
+  "hl": [
+   5,
+   6,
+   7
+  ],
+  "obs": [
+   [
+    "FILE",
+    "eicar.com",
+    ""
+   ],
+   [
+    "ACTION",
+    "quarantined",
+    ""
+   ],
+   [
+    "OWNER",
+    "QA team",
+    ""
+   ]
+  ],
+  "tasks": [
+   "What is the alert saying?",
+   "Which evidence supports it or weakens it?",
+   "What is your verdict and what do you do next?"
+  ],
+  "view": {
+   "k": "table",
+   "t": "What the logs show",
+   "l": "Events around the alert.",
+   "win": "SIEM · events",
+   "vname": "EVENTS",
+   "filter": "last 15 min",
+   "cols": [
+    "time",
+    "source",
+    "detail"
+   ],
+   "ws": [
+    1,
+    1,
+    1
+   ],
+   "rows": [
+    [
+     "15:00",
+     "av",
+     "EICAR detected and quarantined"
+    ],
+    [
+     "15:00",
+     "ticket",
+     "QA weekly AV test"
+    ],
+    [
+     "15:01",
+     "edr",
+     "no other activity"
+    ]
+   ],
+   "hl": [
+    0,
+    1
+   ]
+  },
+  "notice": "EICAR is a harmless standard test file used to check antivirus.",
+  "verdict": [
+   "BTP",
+   "Planned antivirus test"
+  ],
+  "why": "The EICAR test string, the QA team and the weekly test schedule.",
+  "path": [
+   [
+    "READ",
+    "Read the file name and detection."
+   ],
+   [
+    "CHECK",
+    "Check who runs tests and when."
+   ],
+   [
+    "DECIDE",
+    "Verdict: benign true positive."
+   ],
+   [
+    "ACT",
+    "Close with a note."
+   ]
+  ],
+  "mitre": [
+   "T1204 User execution"
+  ],
+  "lesson": "EICAR is not malware, it is a test. Verify who ran it.",
+  "ar": "الحكم BTP: ملف EICAR اختبار عادي من فريق QA.",
+  "ed": "a",
+  "cat": "SOC L1 Basics: First Alerts",
+  "tier": 0,
+  "n": 15,
+  "rawsrc": "SIEM events",
+  "raw": [
+   "15:00  av  EICAR detected and quarantined",
+   "15:00  ticket  QA weekly AV test",
+   "15:01  edr  no other activity"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "Raw lines",
+   "l": "The same events as plain text.",
+   "win": "SIEM events",
+   "lines": [
+    "15:00  av  EICAR detected and quarantined",
+    "15:00  ticket  QA weekly AV test",
+    "15:01  edr  no other activity"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "LOW",
+  "rule": "AV-101 EICAR test string detected",
+  "rel": [],
+  "ttp": [
+   [
+    "T1204",
+    "Execution",
+    "User execution",
+    1
+   ]
+  ],
+  "grp": "SOC L1 Basics: First Alerts",
+  "tags": [
+   "L1",
+   "Fresher"
+  ]
+ },
+ {
+  "id": "EB16",
+  "title": "Antivirus removed a trojan",
+  "lead": "Tier 0, first shift. Antivirus removed a trojan.",
+  "src": "SIEM",
+  "alert": [
+   [
+    "ALERT",
+    "AV-210 Trojan quarantined"
+   ],
+   [
+    "SEVERITY",
+    "MEDIUM"
+   ],
+   [
+    "TIME",
+    "2027-06-01 09:12:00 UTC"
+   ],
+   [
+    "HOST",
+    "WS-HR-07"
+   ],
+   [
+    "USER",
+    "s.fathy"
+   ],
+   [
+    "DETECTION",
+    "Trojan.Generic"
+   ],
+   [
+    "ACTION",
+    "quarantined"
+   ],
+   [
+    "SOURCE",
+    "download from a free-software site"
+   ]
+  ],
+  "hl": [
+   5,
+   6,
+   7
+  ],
+  "obs": [
+   [
+    "DETECTION",
+    "Trojan.Generic",
+    ""
+   ],
+   [
+    "ACTION",
+    "quarantined",
+    ""
+   ],
+   [
+    "SOURCE",
+    "download from a free-software site",
+    ""
+   ]
+  ],
+  "tasks": [
+   "What is the alert saying?",
+   "Which evidence supports it or weakens it?",
+   "What is your verdict and what do you do next?"
+  ],
+  "view": {
+   "k": "table",
+   "t": "What the logs show",
+   "l": "Events around the alert.",
+   "win": "SIEM · events",
+   "vname": "EVENTS",
+   "filter": "last 15 min",
+   "cols": [
+    "time",
+    "source",
+    "detail"
+   ],
+   "ws": [
+    1,
+    1,
+    1
+   ],
+   "rows": [
+    [
+     "16:20",
+     "av",
+     "Trojan.Generic quarantined"
+    ],
+    [
+     "16:19",
+     "proxy",
+     "download from freesoft.example"
+    ],
+    [
+     "16:21",
+     "edr",
+     "no process started, no network"
+    ]
+   ],
+   "hl": [
+    0,
+    1
+   ]
+  },
+  "notice": "Blocked before it ran. Still worth checking that it left nothing behind.",
+  "verdict": [
+   "TPC",
+   "Malware contained by antivirus"
+  ],
+  "why": "The file was quarantined and the endpoint shows no execution or network.",
+  "path": [
+   [
+    "READ",
+    "Read detection and action."
+   ],
+   [
+    "CHECK",
+    "Check for execution, network or other files."
+   ],
+   [
+    "DECIDE",
+    "Verdict: contained."
+   ],
+   [
+    "ACT",
+    "Reinforce the policy and close with the file hash noted."
+   ]
+  ],
+  "mitre": [
+   "T1189 Drive-by compromise"
+  ],
+  "lesson": "A quarantine is good news, but verify nothing ran.",
+  "ar": "الحكم TPC: الأنتي فيروس حجر الملف قبل ما يشتغل ومفيش أثر. نتأكد ونقفل.",
+  "ed": "a",
+  "cat": "SOC L1 Basics: First Alerts",
+  "tier": 0,
+  "n": 16,
+  "rawsrc": "SIEM events",
+  "raw": [
+   "16:20  av  Trojan.Generic quarantined",
+   "16:19  proxy  download from freesoft.example",
+   "16:21  edr  no process started, no network"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "Raw lines",
+   "l": "The same events as plain text.",
+   "win": "SIEM events",
+   "lines": [
+    "16:20  av  Trojan.Generic quarantined",
+    "16:19  proxy  download from freesoft.example",
+    "16:21  edr  no process started, no network"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "MEDIUM",
+  "rule": "AV-210 Trojan quarantined",
+  "rel": [],
+  "ttp": [
+   [
+    "T1189",
+    "Initial Access",
+    "Drive-by compromise",
+    1
+   ]
+  ],
+  "grp": "SOC L1 Basics: First Alerts",
+  "tags": [
+   "L1",
+   "Fresher"
+  ]
+ },
+ {
+  "id": "EB17",
+  "title": "A USB drive on a finance PC",
+  "lead": "Tier 0, first shift. A USB drive on a finance PC.",
+  "src": "SIEM",
+  "alert": [
+   [
+    "ALERT",
+    "DLP-040 USB mass storage connected"
+   ],
+   [
+    "SEVERITY",
+    "MEDIUM"
+   ],
+   [
+    "TIME",
+    "2027-06-01 09:12:00 UTC"
+   ],
+   [
+    "HOST",
+    "WS-FIN-07"
+   ],
+   [
+    "USER",
+    "m.boslan"
+   ],
+   [
+    "DEVICE",
+    "USB mass storage 32 GB"
+   ],
+   [
+    "POLICY",
+    "USB blocked on Finance"
+   ],
+   [
+    "FILES COPIED",
+    "0 (blocked)"
+   ]
+  ],
+  "hl": [
+   5,
+   6,
+   7
+  ],
+  "obs": [
+   [
+    "DEVICE",
+    "USB mass storage 32 GB",
+    ""
+   ],
+   [
+    "POLICY",
+    "USB blocked on Finance",
+    ""
+   ],
+   [
+    "FILES COPIED",
+    "0 (blocked)",
+    ""
+   ]
+  ],
+  "tasks": [
+   "What is the alert saying?",
+   "Which evidence supports it or weakens it?",
+   "What is your verdict and what do you do next?"
+  ],
+  "view": {
+   "k": "table",
+   "t": "What the logs show",
+   "l": "Events around the alert.",
+   "win": "SIEM · events",
+   "vname": "EVENTS",
+   "filter": "last 15 min",
+   "cols": [
+    "time",
+    "source",
+    "detail"
+   ],
+   "ws": [
+    1,
+    1,
+    1
+   ],
+   "rows": [
+    [
+     "12:02",
+     "edr",
+     "USB inserted"
+    ],
+    [
+     "12:02",
+     "dlp",
+     "write blocked by policy"
+    ],
+    [
+     "12:03",
+     "edr",
+     "device removed"
+    ]
+   ],
+   "hl": [
+    0,
+    1
+   ]
+  },
+  "notice": "The policy blocked it. It still counts as a policy violation to report.",
+  "verdict": [
+   "POL",
+   "Policy violation, blocked"
+  ],
+  "why": "The device was blocked by control and no data moved.",
+  "path": [
+   [
+    "READ",
+    "Read the device and the policy."
+   ],
+   [
+    "CHECK",
+    "Check whether any file was copied."
+   ],
+   [
+    "DECIDE",
+    "Verdict: policy violation."
+   ],
+   [
+    "ACT",
+    "Tell the manager and record it."
+   ]
+  ],
+  "mitre": [
+   "T1052.001 Exfiltration over USB"
+  ],
+  "lesson": "Policy violations are tracked even when blocked.",
+  "ar": "الحكم POL: USB على جهاز مالية والسياسة منعته. نبلّغ المدير ونسجّل.",
+  "ed": "a",
+  "cat": "SOC L1 Basics: First Alerts",
+  "tier": 0,
+  "n": 17,
+  "rawsrc": "SIEM events",
+  "raw": [
+   "12:02  edr  USB inserted",
+   "12:02  dlp  write blocked by policy",
+   "12:03  edr  device removed"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "Raw lines",
+   "l": "The same events as plain text.",
+   "win": "SIEM events",
+   "lines": [
+    "12:02  edr  USB inserted",
+    "12:02  dlp  write blocked by policy",
+    "12:03  edr  device removed"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "MEDIUM",
+  "rule": "DLP-040 USB mass storage connected",
+  "rel": [],
+  "ttp": [
+   [
+    "T1052.001",
+    "Exfiltration",
+    "Exfiltration over USB",
+    1
+   ]
+  ],
+  "grp": "SOC L1 Basics: First Alerts",
+  "tags": [
+   "L1",
+   "Fresher"
+  ]
+ },
+ {
+  "id": "EB18",
+  "title": "A cloud storage bucket made public",
+  "lead": "Tier 0, first shift. A cloud storage bucket made public.",
+  "src": "SIEM",
+  "alert": [
+   [
+    "ALERT",
+    "CLOUD-330 Bucket policy changed to public"
+   ],
+   [
+    "SEVERITY",
+    "HIGH"
+   ],
+   [
+    "TIME",
+    "2027-06-01 09:12:00 UTC"
+   ],
+   [
+    "HOST",
+    "cloud"
+   ],
+   [
+    "USER",
+    "dev.ops"
+   ],
+   [
+    "BUCKET",
+    "exports-prod"
+   ],
+   [
+    "CHANGE",
+    "public read enabled"
+   ],
+   [
+    "CONTENT",
+    "customer exports"
+   ]
+  ],
+  "hl": [
+   5,
+   6,
+   7
+  ],
+  "obs": [
+   [
+    "BUCKET",
+    "exports-prod",
+    ""
+   ],
+   [
+    "CHANGE",
+    "public read enabled",
+    ""
+   ],
+   [
+    "CONTENT",
+    "customer exports",
+    ""
+   ]
+  ],
+  "tasks": [
+   "What is the alert saying?",
+   "Which evidence supports it or weakens it?",
+   "What is your verdict and what do you do next?"
+  ],
+  "view": {
+   "k": "table",
+   "t": "What the logs show",
+   "l": "Events around the alert.",
+   "win": "SIEM · events",
+   "vname": "EVENTS",
+   "filter": "last 15 min",
+   "cols": [
+    "time",
+    "source",
+    "detail"
+   ],
+   "ws": [
+    1,
+    1,
+    1
+   ],
+   "rows": [
+    [
+     "09:55",
+     "cloud",
+     "put-bucket-policy: public read"
+    ],
+    [
+     "09:56",
+     "cloud",
+     "bucket holds customer exports"
+    ],
+    [
+     "10:30",
+     "cloud",
+     "first external read"
+    ]
+   ],
+   "hl": [
+    0,
+    1
+   ]
+  },
+  "notice": "A bucket with customer data became publicly readable.",
+  "verdict": [
+   "POL",
+   "Misconfiguration exposing data"
+  ],
+  "why": "Public read on a bucket with customer data, and an external read already happened.",
+  "path": [
+   [
+    "READ",
+    "Read the bucket and the change."
+   ],
+   [
+    "CHECK",
+    "Check the content and any external reads."
+   ],
+   [
+    "DECIDE",
+    "Verdict: policy violation with exposure risk."
+   ],
+   [
+    "ACT",
+    "Block public access now and escalate to the data owner."
+   ]
+  ],
+  "mitre": [
+   "T1530 Data from cloud storage"
+  ],
+  "lesson": "Fix first (remove public access), then investigate who read it.",
+  "ar": "الحكم POL: bucket فيه بيانات عملاء اتفتح للعامة وفي قراءة خارجية. نقفل الوصول ونصعّد.",
+  "ed": "a",
+  "cat": "SOC L1 Basics: First Alerts",
+  "tier": 0,
+  "n": 18,
+  "rawsrc": "SIEM events",
+  "raw": [
+   "09:55  cloud  put-bucket-policy: public read",
+   "09:56  cloud  bucket holds customer exports",
+   "10:30  cloud  first external read"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "Raw lines",
+   "l": "The same events as plain text.",
+   "win": "SIEM events",
+   "lines": [
+    "09:55  cloud  put-bucket-policy: public read",
+    "09:56  cloud  bucket holds customer exports",
+    "10:30  cloud  first external read"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "HIGH",
+  "rule": "CLOUD-330 Bucket policy changed to public",
+  "rel": [],
+  "ttp": [
+   [
+    "T1530",
+    "Collection",
+    "Data from cloud storage",
+    1
+   ]
+  ],
+  "grp": "SOC L1 Basics: First Alerts",
+  "tags": [
+   "L1",
+   "Fresher"
+  ]
+ },
+ {
+  "id": "EB19",
+  "title": "An injection string that returned success",
+  "lead": "Tier 0, first shift. An injection string that returned success.",
+  "src": "SIEM",
+  "alert": [
+   [
+    "ALERT",
+    "WAF-220 SQL injection pattern"
+   ],
+   [
+    "SEVERITY",
+    "HIGH"
+   ],
+   [
+    "TIME",
+    "2027-06-01 09:12:00 UTC"
+   ],
+   [
+    "HOST",
+    "WEB-01"
+   ],
+   [
+    "USER",
+    "n/a"
+   ],
+   [
+    "REQUEST",
+    "/products?id",
+    "1' OR '1'",
+    "'1"
+   ],
+   [
+    "STATUS",
+    "200"
+   ],
+   [
+    "SOURCE",
+    "198.51.100.66"
+   ]
+  ],
+  "hl": [
+   5,
+   6,
+   7
+  ],
+  "obs": [
+   [
+    "REQUEST",
+    "/products?id",
+    ""
+   ],
+   [
+    "STATUS",
+    "200",
+    ""
+   ],
+   [
+    "SOURCE",
+    "198.51.100.66",
+    ""
+   ]
+  ],
+  "tasks": [
+   "What is the alert saying?",
+   "Which evidence supports it or weakens it?",
+   "What is your verdict and what do you do next?"
+  ],
+  "view": {
+   "k": "table",
+   "t": "What the logs show",
+   "l": "Events around the alert.",
+   "win": "SIEM · events",
+   "vname": "EVENTS",
+   "filter": "last 15 min",
+   "cols": [
+    "time",
+    "source",
+    "detail"
+   ],
+   "ws": [
+    1,
+    1,
+    1
+   ],
+   "rows": [
+    [
+     "14:00",
+     "waf",
+     "SQL injection pattern from 198.51.100.66"
+    ],
+    [
+     "14:00",
+     "web",
+     "response 200, 4.2 KB"
+    ],
+    [
+     "14:01",
+     "web",
+     "same source tries UNION SELECT"
+    ]
+   ],
+   "hl": [
+    0,
+    1
+   ]
+  },
+  "notice": "A 200 response to an injection string means the application may be vulnerable.",
+  "verdict": [
+   "TP",
+   "Successful SQL injection probing"
+  ],
+  "why": "The request returned 200 with data and the source continued with more injection.",
+  "path": [
+   [
+    "READ",
+    "Read the request and the response code."
+   ],
+   [
+    "CHECK",
+    "List all requests from the source."
+   ],
+   [
+    "DECIDE",
+    "Verdict: true positive."
+   ],
+   [
+    "ACT",
+    "Block the IP, escalate to the web team and preserve logs."
+   ]
+  ],
+  "mitre": [
+   "T1190 Exploit public-facing application"
+  ],
+  "lesson": "Look at the response code, not only the attack string.",
+  "ar": "الحكم TP: حقن SQL رجّع 200 والمهاجم كمّل. نحظر الـ IP ونصعّد لفريق الويب.",
+  "ed": "a",
+  "cat": "SOC L1 Basics: First Alerts",
+  "tier": 0,
+  "n": 19,
+  "rawsrc": "SIEM events",
+  "raw": [
+   "14:00  waf  SQL injection pattern from 198.51.100.66",
+   "14:00  web  response 200, 4.2 KB",
+   "14:01  web  same source tries UNION SELECT"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "Raw lines",
+   "l": "The same events as plain text.",
+   "win": "SIEM events",
+   "lines": [
+    "14:00  waf  SQL injection pattern from 198.51.100.66",
+    "14:00  web  response 200, 4.2 KB",
+    "14:01  web  same source tries UNION SELECT"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "HIGH",
+  "rule": "WAF-220 SQL injection pattern",
+  "rel": [],
+  "ttp": [
+   [
+    "T1190",
+    "Initial Access",
+    "Exploit public-facing application",
+    1
+   ]
+  ],
+  "grp": "SOC L1 Basics: First Alerts",
+  "tags": [
+   "L1",
+   "Fresher"
+  ]
+ },
+ {
+  "id": "EB20",
+  "title": "A new global administrator at midnight",
+  "lead": "Tier 0, first shift. A new global administrator at midnight.",
+  "src": "SIEM",
+  "alert": [
+   [
+    "ALERT",
+    "CLOUD-410 New privileged role assignment"
+   ],
+   [
+    "SEVERITY",
+    "HIGH"
+   ],
+   [
+    "TIME",
+    "2027-06-01 09:12:00 UTC"
+   ],
+   [
+    "HOST",
+    "M365"
+   ],
+   [
+    "USER",
+    "admin.tmp"
+   ],
+   [
+    "ROLE",
+    "Global Administrator"
+   ],
+   [
+    "ASSIGNED BY",
+    "j.doe (Sales)"
+   ],
+   [
+    "TIME",
+    "00:14, no ticket"
+   ]
+  ],
+  "hl": [
+   5,
+   6,
+   7
+  ],
+  "obs": [
+   [
+    "ROLE",
+    "Global Administrator",
+    ""
+   ],
+   [
+    "ASSIGNED BY",
+    "j.doe (Sales)",
+    ""
+   ],
+   [
+    "TIME",
+    "00:14, no ticket",
+    ""
+   ]
+  ],
+  "tasks": [
+   "What is the alert saying?",
+   "Which evidence supports it or weakens it?",
+   "What is your verdict and what do you do next?"
+  ],
+  "view": {
+   "k": "table",
+   "t": "What the logs show",
+   "l": "Events around the alert.",
+   "win": "SIEM · events",
+   "vname": "EVENTS",
+   "filter": "last 15 min",
+   "cols": [
+    "time",
+    "source",
+    "detail"
+   ],
+   "ws": [
+    1,
+    1,
+    1
+   ],
+   "rows": [
+    [
+     "00:14",
+     "m365",
+     "role added for admin.tmp"
+    ],
+    [
+     "00:14",
+     "m365",
+     "actor j.doe, Sales"
+    ],
+    [
+     "00:20",
+     "m365",
+     "admin.tmp signs in from 203.0.113.90"
+    ]
+   ],
+   "hl": [
+    0,
+    1
+   ]
+  },
+  "notice": "A Sales user created a Global Administrator at midnight without a ticket.",
+  "verdict": [
+   "TP",
+   "Privilege abuse or account takeover"
+  ],
+  "why": "Unexpected actor, no ticket, odd hour and an external first sign-in.",
+  "path": [
+   [
+    "READ",
+    "Read who changed what and when."
+   ],
+   [
+    "CHECK",
+    "Search for a ticket and check the new account's sign-ins."
+   ],
+   [
+    "DECIDE",
+    "Verdict: true positive."
+   ],
+   [
+    "ACT",
+    "Disable both accounts, revoke sessions and escalate."
+   ]
+  ],
+  "mitre": [
+   "T1098 Account manipulation"
+  ],
+  "lesson": "Privileged role changes need a ticket and an expected actor.",
+  "ar": "الحكم TP: يوزر مبيعات ضاف Global Admin بالليل من غير تذكرة. نقفل الحسابين ونصعّد.",
+  "ed": "a",
+  "cat": "SOC L1 Basics: First Alerts",
+  "tier": 0,
+  "n": 20,
+  "rawsrc": "SIEM events",
+  "raw": [
+   "00:14  m365  role added for admin.tmp",
+   "00:14  m365  actor j.doe, Sales",
+   "00:20  m365  admin.tmp signs in from 203.0.113.90"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "Raw lines",
+   "l": "The same events as plain text.",
+   "win": "SIEM events",
+   "lines": [
+    "00:14  m365  role added for admin.tmp",
+    "00:14  m365  actor j.doe, Sales",
+    "00:20  m365  admin.tmp signs in from 203.0.113.90"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "HIGH",
+  "rule": "CLOUD-410 New privileged role assignment",
+  "rel": [],
+  "ttp": [
+   [
+    "T1098",
+    "Persistence",
+    "Account manipulation",
+    1
+   ]
+  ],
+  "grp": "SOC L1 Basics: First Alerts",
+  "tags": [
+   "L1",
+   "Fresher"
+  ]
+ }
+]

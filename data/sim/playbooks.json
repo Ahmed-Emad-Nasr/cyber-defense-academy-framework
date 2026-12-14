@@ -1,0 +1,120 @@
+[
+ [
+  "Phishing email",
+  [
+   "Read the alert and open the email: From, Return-Path, Reply-To, Received IP, SPF/DKIM/DMARC.",
+   "Is the sender an approved vendor, an internal service or a notice in the documentation? If yes and authentication passes, it is likely a false positive.",
+   "Look up every domain, URL, IP and attachment hash in Threat Intel; detonate attachments in the Sandbox; open links in the URL analyser.",
+   "Scope: SIEM EmailEvents for the same sender or subject: how many recipients?",
+   "Interaction: Proxy for the URL by each recipient (allowed or blocked?), Sysmon for the attachment being opened, outbound replies to the sender.",
+   "Decide: true or false positive; escalate only per the policy.",
+   "Write the case report: time, entities, reason, indicators, actions."
+  ]
+ ],
+ [
+  "URL access (allowed or blocked)",
+  [
+   "Which user and host, which URL, allowed or blocked?",
+   "Find the email or source that led to the click (EmailEvents with the same domain).",
+   "If allowed: did the user POST data (credentials)? Any downloads? Any later sign-ins from new places?",
+   "If blocked and nothing else follows: true positive, no escalation; notify the user."
+  ]
+ ],
+ [
+  "Malicious attachment",
+  [
+   "Detonate the hash in the Sandbox.",
+   "Was the file opened? Sysmon: file creation in Downloads, Office starting a script host.",
+   "Network after opening: Proxy / Sysmon 3 / DNS to new domains.",
+   "If executed: escalate, isolate the host, reset the user's password, block indicators."
+  ]
+ ],
+ [
+  "Account compromise and BEC",
+  [
+   "Sign-ins: new country, device, browser, MFA method for the user.",
+   "Mailbox changes: inbox rules, forwarding, app consents (OfficeActivity).",
+   "Outbound mail from the account: replies to lookalike domains, mass mail.",
+   "Business actions: payments or bank detail changes (ERP audit).",
+   "Escalate when the account or a payment is affected: revoke sessions and app grants, reset, hold payments, contact the vendor on the number on file."
+  ]
+ ],
+ [
+  "Endpoint malware and ransomware",
+  [
+   "Build the process tree: parent, command line, path, signer.",
+   "What ran first (script, macro, archive)? Where did it come from (proxy, email)?",
+   "Look for defence evasion (AV off), recovery inhibition (vssadmin, bcdedit) and mass file changes.",
+   "Scope: other hosts with the same hash, C2 or share access.",
+   "Escalate when code ran: isolate, disable the account, protect shares and backups."
+  ]
+ ],
+ [
+  "Credential theft and lateral movement",
+  [
+   "LSASS access (Sysmon 10) or dump commands: which account was logged on to that host?",
+   "Logons (4624): type, NTLM vs Kerberos, source host. Admin from a user workstation is suspicious.",
+   "Remote execution: admin shares (5140), service installs (7045), scheduled tasks.",
+   "DC activity: 4662 replication rights from a non-DC = DCSync.",
+   "Check change tickets and service accounts before calling it malicious."
+  ]
+ ],
+ [
+  "Cloud key or identity compromise",
+  [
+   "Which identity, from which IP, user agent and region?",
+   "Discovery calls, new users or keys, policy attachments, logging changes.",
+   "Resource abuse (instances in unused regions) and data access (S3 downloads).",
+   "Separate automation (Terraform, CI, DR tests) by IP, agent and notes.",
+   "Escalate: disable keys, remove persistence, block regions, involve Privacy for data."
+  ]
+ ],
+ [
+  "Sign-in attacks",
+  [
+   "Result codes: 0 success, 50126 bad password, 500121 MFA denied, 53003 blocked by CA (password was right).",
+   "Many users from one IP = spray. Many MFA denials then success = fatigue.",
+   "Legacy protocols (IMAP/POP) skip MFA.",
+   "After a success: new MFA methods, app credentials, inbox rules.",
+   "Escalate any compromised account; failed-only attempts are TP without escalation."
+  ]
+ ],
+ [
+  "Insider and data loss",
+  [
+   "Context first: HR status (leaver), role, normal volume.",
+   "Sequence: collect (downloads) → stage (archive) → exfil (USB, personal cloud).",
+   "Approved recipients and business processes are false positives.",
+   "Escalate to IR and HR/Legal; never contact the employee; preserve devices."
+  ]
+ ],
+ [
+  "Web server and Linux",
+  [
+   "Web logs: status codes tell you blocked (403), failed (401/404) or worked (200).",
+   "Uploads followed by requests to the uploaded file = webshell.",
+   "Web/service user spawning shells or curl|sh = execution.",
+   "Outbound from servers to rare IPs and ports = reverse shell or mining.",
+   "Check automation (Ansible, CI) and announced scans before escalating."
+  ]
+ ],
+ [
+  "Network C2 and exfiltration",
+  [
+   "Regular intervals to a rare or new domain = beacon; identify the process.",
+   "Random-looking DNS names from one process = DGA.",
+   "Volume to destinations: corporate vs personal vs C2.",
+   "Known agents (backup, AV) beacon too: check the documentation.",
+   "Blocked policy violations (Tor, gambling) are TP without escalation."
+  ]
+ ],
+ [
+  "Remote access and vishing",
+  [
+   "Is the tool on the approved list and used by IT with a ticket?",
+   "Where was it downloaded from and how old is that domain?",
+   "What happened in the session: credential stores, MFA registration, transfers.",
+   "Escalate: kill the session, isolate, remove MFA methods, reset, verify the user in person."
+  ]
+ ]
+]

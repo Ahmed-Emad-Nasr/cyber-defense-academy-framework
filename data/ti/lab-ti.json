@@ -1,0 +1,762 @@
+{
+ "industry-weekly.example": [
+  "clean",
+  "0/92",
+  "Domain · registered 2014-03-02 · newsletter publisher · no detections"
+ ],
+ "m365-account-alerts.example": [
+  "malicious",
+  "17/92",
+  "Domain · registered 2027-04-10 · phishing (Microsoft 365 credential page) · hosted on 203.0.113.94"
+ ],
+ "203.0.113.94": [
+  "malicious",
+  "11/92",
+  "IP · payload host used by a finance-sector actor"
+ ],
+ "supplier-one.example": [
+  "clean",
+  "0/92",
+  "Domain · registered 2009 · approved vendor"
+ ],
+ "bulk.mailer-saas.example": [
+  "clean",
+  "0/92",
+  "Domain · email service provider"
+ ],
+ "fastship-delivery.example": [
+  "suspicious",
+  "4/92",
+  "Domain · registered 2027-03-29 · impersonates a courier"
+ ],
+ "203.0.113.58": [
+  "suspicious",
+  "3/92",
+  "IP · VPS · sent mail for fastship-delivery.example"
+ ],
+ "198.51.100.77": [
+  "malicious",
+  "12/92",
+  "IP · hosts upd.ps1 (PowerShell downloader) · tagged: loader"
+ ],
+ "fastship-track.example": [
+  "malicious",
+  "14/92",
+  "Domain · registered 2027-04-09 · C2 (beacon 60 s) · resolves to 198.51.100.78"
+ ],
+ "esign.saas.example": [
+  "clean",
+  "0/92",
+  "Domain · e-signature provider · approved"
+ ],
+ "0ab94d4cd5e3be4776fa3ec85526d1088e7c4958006163ee500ec36156b1c92b": [
+  "malicious",
+  "38/70",
+  "File · Delivery_Notice_8841.docm · VBA macro downloader (AutoOpen → PowerShell)"
+ ],
+ "fa5cf3f39bf710d9b2b7e93da5018afe583e789d489b7c4c0e2d2fa5de572d35": [
+  "clean",
+  "0/70",
+  "File · PDF · no scripts"
+ ],
+ "sharepoint-docs-portal.example": [
+  "malicious",
+  "15/92",
+  "Domain · registered 2027-04-11 · SharePoint-themed credential harvesting · kit asks for password and OTP"
+ ],
+ "brightpath-catering.example": [
+  "clean",
+  "0/92",
+  "Domain · registered 2027-03-20 · catering company website · no detections"
+ ],
+ "teams.office.example": [
+  "clean",
+  "0/92",
+  "Domain · Microsoft 365"
+ ],
+ "email.teams.office.example": [
+  "clean",
+  "0/92",
+  "Domain · Microsoft 365 notifications"
+ ],
+ "phishsim-training.example": [
+  "clean",
+  "0/92",
+  "Domain · security awareness platform (simulated phishing)"
+ ],
+ "203.0.113.140": [
+  "malicious",
+  "8/92",
+  "IP · NL · VPN exit node used in AiTM/credential-replay sign-ins"
+ ],
+ "vm-notify-center.example": [
+  "suspicious",
+  "5/92",
+  "Domain · registered 2027-04-12"
+ ],
+ "vm-portal-auth.example": [
+  "malicious",
+  "11/92",
+  "Domain · phishing collection endpoint"
+ ],
+ "96dbeac2799eb1ad9011fccb93c61aa508da76f32866e676a141eae29cf8079b": [
+  "malicious",
+  "21/70",
+  "File · VM_0413.html · HTML phishing page (fake Microsoft login)"
+ ],
+ "r.osman.backup@freemail.example": [
+  "unknown",
+  "–",
+  "Email address · free-mail provider · no reputation"
+ ],
+ "supp1ier-one.example": [
+  "suspicious",
+  "6/92",
+  "Domain · registered 2027-04-11 · lookalike of supplier-one.example (l → 1)"
+ ],
+ "supplier-one-eu.example": [
+  "clean",
+  "0/92",
+  "Domain · registered 2015 · Supplier One EU subsidiary"
+ ],
+ "freemail.example": [
+  "clean",
+  "0/92",
+  "Domain · free consumer email provider"
+ ],
+ "zeyad.labib.ceo@freemail.example": [
+  "suspicious",
+  "–",
+  "Email address · created 2027-04-13 · used in CEO-fraud reports"
+ ],
+ "ledger-audit.example": [
+  "clean",
+  "0/92",
+  "Domain · registered 2018 · audit firm"
+ ],
+ "daf4d3cb3a9391c52be9c3d1c179a8f9d917deecf34214f35af21c9c04f16eb9": [
+  "unknown",
+  "0/70",
+  "File · encrypted ZIP · cannot be scanned without the password"
+ ],
+ "esign-verify-docs.example": [
+  "malicious",
+  "13/92",
+  "Domain · registered 2027-04-12 · OAuth consent phishing lure"
+ ],
+ "203.0.113.177": [
+  "malicious",
+  "7/92",
+  "IP · cloud VPS · Graph API abuse"
+ ],
+ "PDF Viewer Pro": [
+  "malicious",
+  "–",
+  "OAuth app · unverified publisher · reported for mailbox harvesting"
+ ],
+ "agency-share.example": [
+  "clean",
+  "0/92",
+  "Domain · creative agency (contracted)"
+ ],
+ "upload.agency-share.example": [
+  "clean",
+  "0/92",
+  "Domain · agency file portal"
+ ],
+ "helpdesk.corp.example": [
+  "clean",
+  "0/92",
+  "Internal service"
+ ],
+ "398991009da1d251792eb353a0b7b185bc83e71e12e489e73228b554fc6cebc5": [
+  "clean",
+  "0/70",
+  "File · PDF"
+ ],
+ "35f1322f2f4f01e6affff031792e94b01607a527c2337a6a27c8c8bccdae5183": [
+  "clean",
+  "0/70",
+  "File · PDF"
+ ],
+ "cc5088cb73d03b3d4781984c292350063e916061bd37231f7dbe839a96ed44d2": [
+  "clean",
+  "0/70",
+  "File · PDF · text only (bank letter) · no scripts"
+ ],
+ "file-share-cdn.example": [
+  "suspicious",
+  "5/92",
+  "Domain · registered 2027-04-09 · file hosting used by loaders"
+ ],
+ "203.0.113.161": [
+  "malicious",
+  "16/92",
+  "IP · loader C2 and payload host (a.dll)"
+ ],
+ "a87db0e4ebabf065fa632dddd6597eb961286e8b4bb2ef9f815c6b7f3063733a": [
+  "malicious",
+  "33/70",
+  "File · Invoice_Scan.js · JScript downloader"
+ ],
+ ".lockd": [
+  "malicious",
+  "–",
+  "Ransomware extension · family tracked as 'LockD'"
+ ],
+ "203.0.113.209": [
+  "malicious",
+  "10/92",
+  "IP · VPS · seen using leaked AWS keys from public repositories"
+ ],
+ "203.0.113.30": [
+  "malicious",
+  "12/92",
+  "IP · password-spray infrastructure"
+ ],
+ "203.0.113.31": [
+  "malicious",
+  "9/92",
+  "IP · NL VPS · MFA fatigue campaigns"
+ ],
+ "198.51.100.230": [
+  "malicious",
+  "7/92",
+  "IP · IMAP brute force"
+ ],
+ "198.51.100.66": [
+  "suspicious",
+  "–",
+  "IP · Tor exit node"
+ ],
+ "198.51.100.200": [
+  "clean",
+  "0/92",
+  "IP · ZTNA provider egress (Frankfurt)"
+ ],
+ "upload.personal-drive.example": [
+  "clean",
+  "0/92",
+  "Domain · consumer cloud storage (not approved for company data)"
+ ],
+ "f78028d60fecbe50b72b2c1af10d25a19d3547b744c4dd15e06ade60a19e40bb": [
+  "malicious",
+  "29/70",
+  "File · odsync.exe · unsigned · backdoor (masquerades as OneDrive)"
+ ],
+ "198.51.100.180": [
+  "clean",
+  "0/92",
+  "IP · ScanGuard authorized scanning service"
+ ],
+ "203.0.113.70": [
+  "malicious",
+  "8/92",
+  "IP · SQL injection scanner"
+ ],
+ "203.0.113.71": [
+  "malicious",
+  "13/92",
+  "IP · webshell operator · reverse shell port 4444"
+ ],
+ "198.51.100.240": [
+  "suspicious",
+  "4/92",
+  "IP · credential stuffing against web admin panels"
+ ],
+ "203.0.113.88": [
+  "malicious",
+  "14/92",
+  "IP · serves i.sh (npm postinstall dropper) · mining pool proxy :3333"
+ ],
+ "198.51.100.67": [
+  "suspicious",
+  "5/92",
+  "IP · SSH scanning"
+ ],
+ "198.51.100.20": [
+  "clean",
+  "0/92",
+  "IP · code-host.example git over SSH (approved)"
+ ],
+ "cdn-edge-sync.example": [
+  "malicious",
+  "11/92",
+  "Domain · registered 2027-04-20 · C2 over HTTPS POST (2-minute beacon)"
+ ],
+ "198.51.100.98": [
+  "suspicious",
+  "–",
+  "IP · Tor entry guard"
+ ],
+ "helpconnect-support.example": [
+  "malicious",
+  "9/92",
+  "Domain · registered 2027-04-24 · distributes a legitimate remote tool for tech-support scams"
+ ],
+ "203.0.113.99": [
+  "malicious",
+  "6/92",
+  "IP · remote-support relay used in vishing campaigns"
+ ],
+ "rd-pro.example": [
+  "clean",
+  "0/92",
+  "Domain · RemoteDesk Pro vendor (approved RMM)"
+ ],
+ "203.0.113.44": [
+  "malicious",
+  "11/92",
+  "IP · VPN brute force"
+ ],
+ "198.51.100.210": [
+  "suspicious",
+  "6/92",
+  "IP · mass exploitation scanner (VPN path traversal)"
+ ],
+ "203.0.113.45": [
+  "malicious",
+  "15/92",
+  "IP · exploitation of EdgeGate CVE-2027-1180 · credential theft"
+ ],
+ "198.51.100.75": [
+  "clean",
+  "0/92",
+  "IP · hotel network, Berlin"
+ ],
+ "203.0.113.178": [
+  "malicious",
+  "12/92",
+  "IP · Qakbot C2 tier-1 node"
+ ],
+ "Trojan:Win32/AgentTesla.RA": [
+  "malicious",
+  "–",
+  "Info-stealer family"
+ ],
+ "Trojan:Win32/Qakbot.KS": [
+  "malicious",
+  "–",
+  "Loader family; precedes ransomware"
+ ],
+ "203.0.113.121": [
+  "malicious",
+  "18/92",
+  "IP · mass RDP brute force"
+ ],
+ "198.51.100.141": [
+  "malicious",
+  "11/92",
+  "IP · RDP brute force · hands-on-keyboard intrusions"
+ ],
+ "free-pdf-tools.example": [
+  "suspicious",
+  "3/92",
+  "Domain · software bundler (adware installers)"
+ ],
+ "soft-crackz.example": [
+  "malicious",
+  "9/92",
+  "Domain · pirated software with trojans"
+ ],
+ "203.0.113.122": [
+  "malicious",
+  "14/92",
+  "IP · info-stealer C2"
+ ],
+ "203.0.113.123": [
+  "malicious",
+  "8/92",
+  "IP · VBS worm C2 (port 8080)"
+ ],
+ "203.0.113.124": [
+  "malicious",
+  "15/92",
+  "IP · payload host (p.txt → PE)"
+ ],
+ "cdn-docs-share.example": [
+  "malicious",
+  "10/92",
+  "Domain · registered 2027-04-28 · HTA lures and PowerShell C2"
+ ],
+ "203.0.113.125": [
+  "malicious",
+  "12/92",
+  "IP · serves .sct scriptlets"
+ ],
+ "m365-mfa-renew.example": [
+  "malicious",
+  "9/92",
+  "Domain · registered 2027-04-30 · QR-code MFA phishing"
+ ],
+ "corp-phone-system.example": [
+  "malicious",
+  "7/92",
+  "Domain · voicemail lures"
+ ],
+ "voicemail-audio-portal.example": [
+  "malicious",
+  "12/92",
+  "Domain · credential harvesting page"
+ ],
+ "198.51.100.142": [
+  "malicious",
+  "6/92",
+  "IP · uses stolen Microsoft 365 sessions"
+ ],
+ "onedrive-quota-alert.example": [
+  "malicious",
+  "11/92",
+  "Domain · storage-full phishing"
+ ],
+ "mohamed.tawfik.personal@freemail.example": [
+  "unknown",
+  "–",
+  "Address · free-mail, not on file for any employee"
+ ],
+ "crm.saas.example": [
+  "clean",
+  "0/92",
+  "Domain · company CRM vendor"
+ ],
+ "198.51.100.144": [
+  "malicious",
+  "13/92",
+  "IP · token replay after adversary-in-the-middle phishing"
+ ],
+ "198.51.100.152": [
+  "clean",
+  "0/92",
+  "IP · hotel network, Dubai"
+ ],
+ "198.51.100.153": [
+  "clean",
+  "0/92",
+  "IP · Egyptian mobile carrier (CGNAT)"
+ ],
+ "198.51.100.154": [
+  "suspicious",
+  "–",
+  "IP · Tor exit node"
+ ],
+ "203.0.113.129": [
+  "malicious",
+  "6/92",
+  "IP · credential stuffing proxy"
+ ],
+ "203.0.113.130": [
+  "suspicious",
+  "6/92",
+  "IP · internet-wide port scanning"
+ ],
+ "203.0.113.131": [
+  "malicious",
+  "16/92",
+  "IP · Monero mining pool (stratum :3333)"
+ ],
+ "198.51.100.155": [
+  "clean",
+  "0/92",
+  "IP · cam-cloud.example (building camera vendor)"
+ ],
+ "sendbig-files.example": [
+  "clean",
+  "0/92",
+  "Domain · public large-file transfer (not approved)"
+ ],
+ "ai-chat-public.example": [
+  "clean",
+  "0/92",
+  "Domain · public AI chatbot (not approved for company data)"
+ ],
+ "customs-portal.example": [
+  "clean",
+  "0/92",
+  "Domain · national customs e-portal"
+ ],
+ "driver-fix-center.example": [
+  "malicious",
+  "8/92",
+  "Domain · fake driver updater · drops RATs"
+ ],
+ "172abbaab4a754fa73cedba72700f5ba72ae0a45cc2e8b5e27bc966f66b5d1ab": [
+  "malicious",
+  "31/70",
+  "File · Driver_Update.exe · remote-access trojan dropper"
+ ],
+ "cdn-sync-check.example": [
+  "malicious",
+  "9/92",
+  "Domain · 6 days old · loader C2 (Logistics-ISAC)"
+ ],
+ "telemetry.os-vendor.example": [
+  "clean",
+  "0/92",
+  "Domain · OS vendor telemetry since 2015"
+ ],
+ "parking-permit-renew.example": [
+  "malicious",
+  "11/92",
+  "Domain · registered 2027-05-02 · inbound email with image-only body and qr code"
+ ],
+ "203.0.113.186": [
+  "malicious",
+  "15/92",
+  "IP · registered 2027-04-23 · sign-in from a mobile carrier then from a hosting provider"
+ ],
+ "benefit-enrol-update.example": [
+  "malicious",
+  "29/92",
+  "Domain · registered 2027-04-17 · sign-in from a mobile carrier then from a hosting provider"
+ ],
+ "corp-it-mobile-verify.example": [
+  "malicious",
+  "5/92",
+  "Domain · registered 2027-04-24 · mobile browser blocked: newly registered domain"
+ ],
+ "mfa-reset-verify.example": [
+  "malicious",
+  "5/92",
+  "Domain · registered 2027-04-23 · user-reported suspicious sms with a link"
+ ],
+ "freight-docs-delivery.example": [
+  "malicious",
+  "15/92",
+  "Domain · registered 2027-05-05 · email with disk image attachment"
+ ],
+ "198.51.100.176": [
+  "malicious",
+  "22/92",
+  "IP · registered 2027-04-22 · email with disk image attachment"
+ ],
+ "quote-share-notes.example": [
+  "malicious",
+  "26/92",
+  "Domain · registered 2027-05-10 · onenote document launched a script"
+ ],
+ "203.0.113.162": [
+  "malicious",
+  "13/92",
+  "IP · registered 2027-04-26 · onenote document launched a script"
+ ],
+ "courier-status-update.example": [
+  "malicious",
+  "5/92",
+  "Domain · registered 2027-04-22 · html attachment builds a file in the browser"
+ ],
+ "203.0.113.64": [
+  "malicious",
+  "25/92",
+  "IP · registered 2027-05-06 · macro-enabled workbook opened by a user"
+ ],
+ "203.0.113.104": [
+  "malicious",
+  "29/92",
+  "IP · registered 2027-05-01 · browser credential store read by an unsigned process"
+ ],
+ "pdf-convert-free.example": [
+  "malicious",
+  "31/92",
+  "Domain · registered 2027-05-08 · browser credential store read by an unsigned process"
+ ],
+ "filedrop-eu.example": [
+  "malicious",
+  "18/92",
+  "Domain · registered 2027-05-10 · large upload to an anonymous file-drop site"
+ ],
+ "203.0.113.184": [
+  "malicious",
+  "11/92",
+  "IP · registered 2027-05-14 · cloud session reused from a new location"
+ ],
+ "203.0.113.84": [
+  "malicious",
+  "12/92",
+  "IP · registered 2027-05-19 · wmi permanent event subscription on a workstation"
+ ],
+ "203.0.113.183": [
+  "malicious",
+  "26/92",
+  "IP · registered 2027-05-04 · powershell downloads and runs code in memory"
+ ],
+ "192.0.2.229": [
+  "malicious",
+  "31/92",
+  "IP · registered 2027-05-18 · rundll32 loading a dll from appdata"
+ ],
+ "192.0.2.143": [
+  "malicious",
+  "26/92",
+  "IP · registered 2027-05-28 · connection to a known mining pool"
+ ],
+ "poolx-mine.example": [
+  "malicious",
+  "20/92",
+  "Domain · registered 2027-05-11 · connection to a known mining pool"
+ ],
+ "free-streams.example": [
+  "malicious",
+  "14/92",
+  "Domain · registered 2027-05-21 · browser mining script on a website"
+ ],
+ "203.0.113.21": [
+  "malicious",
+  "26/92",
+  "IP · registered 2027-05-28 · antivirus service stopped outside a change window"
+ ],
+ "203.0.113.241": [
+  "malicious",
+  "28/92",
+  "IP · registered 2027-06-06 · unapproved remote access tool installed"
+ ],
+ "anydesk-portable.example": [
+  "malicious",
+  "28/92",
+  "Domain · registered 2027-05-31 · unapproved remote access tool installed"
+ ],
+ "203.0.113.151": [
+  "malicious",
+  "11/92",
+  "IP · registered 2027-06-14 · break-glass account signed in"
+ ],
+ "203.0.113.221": [
+  "malicious",
+  "13/92",
+  "IP · registered 2027-06-11 · sign-in to azure portal from an unmanaged device"
+ ],
+ "203.0.113.68": [
+  "malicious",
+  "27/92",
+  "IP · registered 2027-06-22 · sign-in by an account whose contract ended"
+ ],
+ "203.0.113.92": [
+  "malicious",
+  "25/92",
+  "IP · registered 2027-06-23 · storage container set to public access"
+ ],
+ "203.0.113.65": [
+  "malicious",
+  "27/92",
+  "IP · registered 2027-07-04 · virtual machines created in an unused region"
+ ],
+ "198.51.100.220": [
+  "malicious",
+  "26/92",
+  "IP · registered 2027-07-01 · kubernetes api accessed from the internet"
+ ],
+ "203.0.113.242": [
+  "malicious",
+  "13/92",
+  "IP · registered 2027-07-01 · container started a cryptominer"
+ ],
+ "203.0.113.175": [
+  "malicious",
+  "19/92",
+  "IP · registered 2027-07-17 · public link created for a confidential folder"
+ ],
+ "quicknotes-ai.example": [
+  "malicious",
+  "9/92",
+  "Domain · registered 2027-07-09 · third-party app granted access to all files"
+ ],
+ "colab-share.example": [
+  "malicious",
+  "6/92",
+  "Domain · registered 2027-07-18 · new saas service accessed by many users"
+ ],
+ "198.51.100.139": [
+  "malicious",
+  "30/92",
+  "IP · registered 2027-07-06 · sql injection attempt on the customer portal"
+ ],
+ "192.0.2.36": [
+  "malicious",
+  "6/92",
+  "IP · registered 2027-07-06 · sql injection attempt blocked by the web firewall"
+ ],
+ "203.0.113.188": [
+  "malicious",
+  "29/92",
+  "IP · registered 2027-07-19 · inbound rdp connection allowed from the internet"
+ ],
+ "203.0.113.194": [
+  "malicious",
+  "11/92",
+  "IP · registered 2027-07-29 · port scan from the internet blocked"
+ ],
+ "dnscdn-sync.example": [
+  "malicious",
+  "15/92",
+  "Domain · registered 2027-07-31 · high volume of long dns queries to one domain"
+ ],
+ "203.0.113.116": [
+  "malicious",
+  "21/92",
+  "IP · registered 2027-08-08 · high volume of long dns queries to one domain"
+ ],
+ "203.0.113.118": [
+  "malicious",
+  "15/92",
+  "IP · registered 2027-08-01 · large icmp packets leaving the network"
+ ],
+ "personal-cloud-box.example": [
+  "malicious",
+  "21/92",
+  "Domain · registered 2027-07-21 · upload to personal cloud storage"
+ ],
+ "203.0.113.98": [
+  "malicious",
+  "23/92",
+  "IP · registered 2027-07-28 · http flood from a small set of addresses"
+ ],
+ "203.0.113.72": [
+  "malicious",
+  "25/92",
+  "IP · registered 2027-08-14 · http flood from a small set of addresses"
+ ],
+ "192.0.2.252": [
+  "malicious",
+  "16/92",
+  "IP · registered 2027-08-06 · http flood from a small set of addresses"
+ ],
+ "203.0.113.143": [
+  "malicious",
+  "21/92",
+  "IP · registered 2027-08-12 · one token reading many different customer ids"
+ ],
+ "203.0.113.217": [
+  "malicious",
+  "8/92",
+  "IP · registered 2027-08-17 · excessive requests to the login endpoint"
+ ],
+ "pkg-mirror-cdn.example": [
+  "malicious",
+  "29/92",
+  "Domain · registered 2027-08-26 · new dependency with a name close to a popular library"
+ ],
+ "203.0.113.139": [
+  "malicious",
+  "9/92",
+  "IP · registered 2027-08-21 · build server contacted an external host"
+ ],
+ "192.0.2.178": [
+  "malicious",
+  "16/92",
+  "IP · registered 2027-08-22 · pipeline definition modified"
+ ],
+ "203.0.113.236": [
+  "malicious",
+  "22/92",
+  "IP · registered 2027-08-27 · remote access from the admin's personal address"
+ ],
+ "203.0.113.159": [
+  "malicious",
+  "17/92",
+  "IP · registered 2027-09-06 · run key pointing to a user profile folder"
+ ],
+ "203.0.113.173": [
+  "malicious",
+  "24/92",
+  "IP · registered 2027-09-11 · new service installed with a random name"
+ ]
+}

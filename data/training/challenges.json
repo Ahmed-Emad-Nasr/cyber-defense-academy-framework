@@ -1,0 +1,1123 @@
+[
+ {
+  "id": "Q01",
+  "lvl": 1,
+  "title": "Every failed Windows logon",
+  "src": [
+   "SecurityEvent"
+  ],
+  "att": "T1110",
+  "story": "Your first hour on shift. The team lead asks for a quick list of failed interactive logons across the estate.",
+  "task": "Return every failed logon event (Windows event 4625). Events, not a count.",
+  "check": {
+   "mode": "ids"
+  },
+  "ref": {
+   "spl": "index=wineventlog EventID=4625",
+   "kql": "SecurityEvent | where EventID == 4625"
+  },
+  "hints": [
+   "Failed logon is event ID 4625; successful is 4624.",
+   "SPL: index=wineventlog plus a field=value pair. KQL: start with the table name.",
+   "No stats needed: the task wants the events."
+  ],
+  "mistakes": [
+   "Searching the text 'failed' instead of the event ID: it also matches other messages.",
+   "Adding | stats count: you get a number, not the events to review."
+  ],
+  "lesson": "Most hunts start with one precise filter on an ID or field. Learn the ten Windows event IDs you will use every day (4624, 4625, 4634, 4648, 4672, 4688, 4720, 4728/4732, 4769, 7045, 1102).",
+  "ar": "ابدأ دايمًا بفلتر دقيق على الـ EventID بدل البحث بالكلام."
+ },
+ {
+  "id": "Q02",
+  "lvl": 1,
+  "title": "Who got the ISO attachment?",
+  "src": [
+   "EmailEvents"
+  ],
+  "att": "T1566.001",
+  "story": "A user reported an 'overdue invoice' email with a disk-image attachment. You need every delivery of attachments of that type.",
+  "task": "Return every email whose attachment name ends in .iso.",
+  "check": {
+   "mode": "ids"
+  },
+  "ref": {
+   "spl": "index=email AttachmentName=\"*.iso\"",
+   "kql": "EmailEvents | where AttachmentName endswith \".iso\""
+  },
+  "answer": {
+   "q": "How many mailboxes received it?",
+   "accept": [
+    "^\\s*6\\s*$",
+    "^\\s*six\\s*$"
+   ],
+   "explain": "Six recipients, all in marketing and HR: purge from all six, then check which one opened it."
+  },
+  "hints": [
+   "The field is AttachmentName.",
+   "SPL wildcard: AttachmentName=\"*.iso\". KQL: endswith.",
+   "Count the recipients in the results to answer the question."
+  ],
+  "mistakes": [
+   "AttachmentName=\".iso\" without the wildcard matches nothing: SPL compares the whole value.",
+   "Searching Subject for 'invoice' also catches normal invoices from suppliers."
+  ],
+  "lesson": "Container formats (ISO, IMG, VHD) skip Mark-of-the-Web on older systems, which is why attackers moved to them after macros were blocked. Scope by sender and attachment, then purge.",
+  "ar": "الـ ISO بيعدي من غير Mark-of-the-Web، فدوّر على كل اللي استلموه وامسحه من عندهم كلهم."
+ },
+ {
+  "id": "Q03",
+  "lvl": 1,
+  "title": "PowerShell on the web",
+  "src": [
+   "Proxy"
+  ],
+  "att": "T1105",
+  "story": "Scripts downloading payloads often identify themselves in the User-Agent. Check the proxy.",
+  "task": "Return every proxy request whose user agent contains PowerShell.",
+  "check": {
+   "mode": "ids"
+  },
+  "ref": {
+   "spl": "index=proxy user_agent=\"*PowerShell*\"",
+   "kql": "Proxy | where user_agent contains \"PowerShell\""
+  },
+  "answer": {
+   "q": "Which user made it?",
+   "accept": [
+    "r\\.?samir"
+   ],
+   "explain": "r.samir on WS-FIN-02: the same minute Word started PowerShell on that host."
+  },
+  "hints": [
+   "Field: user_agent.",
+   "Use wildcards on both sides in SPL.",
+   "In KQL, contains is case-insensitive."
+  ],
+  "mistakes": [
+   "user_agent=PowerShell (no wildcards) only matches the exact string.",
+   "Using KQL contains_cs with the wrong case."
+  ],
+  "lesson": "User-Agent is weak alone (attackers can change it) but default tool agents (WindowsPowerShell, python-requests, curl, sqlmap) are cheap, high-value hunts.",
+  "ar": "الـ User-Agent سهل يتغيّر، بس الأدوات بالإعدادات الافتراضية بتفضح نفسها."
+ },
+ {
+  "id": "Q04",
+  "lvl": 1,
+  "title": "What the proxy blocked",
+  "src": [
+   "Proxy"
+  ],
+  "att": "",
+  "story": "Your manager wants a quick table for the weekly report: blocked requests per user and category.",
+  "task": "Count blocked proxy requests by user and category.",
+  "check": {
+   "mode": "keys",
+   "key": [
+    "user"
+   ],
+   "vals": []
+  },
+  "ref": {
+   "spl": "index=proxy action=blocked | stats count by user category",
+   "kql": "Proxy | where action == \"blocked\" | summarize count() by user, category"
+  },
+  "hints": [
+   "Filter on action first.",
+   "SPL: | stats count by user category. KQL: | summarize count() by user, category.",
+   "Group by two fields."
+  ],
+  "mistakes": [
+   "Filtering on status=403 only: some proxies log blocks with other codes.",
+   "Counting before filtering: the numbers include allowed traffic."
+  ],
+  "lesson": "Reporting queries are filter → aggregate → sort. Keep the filter before the aggregation, or the numbers mean something else.",
+  "ar": "فلتر الأول وبعدين اعمل count، وإلا الأرقام هتبقى غلط."
+ },
+ {
+  "id": "Q05",
+  "lvl": 1,
+  "title": "Password logins on Linux",
+  "src": [
+   "LinuxAuth"
+  ],
+  "att": "T1078",
+  "story": "Policy says admins use SSH keys from the jump host. Find any SSH login that used a password instead.",
+  "task": "Return every accepted SSH login that used a password.",
+  "check": {
+   "mode": "ids"
+  },
+  "ref": {
+   "spl": "index=linux ProcessName=sshd Action=accepted SyslogMessage=\"Accepted password*\"",
+   "kql": "LinuxAuth | where ProcessName == \"sshd\" and Action == \"accepted\" and SyslogMessage startswith \"Accepted password\""
+  },
+  "answer": {
+   "q": "From which IP?",
+   "accept": [
+    "198\\.51\\.100\\.23"
+   ],
+   "explain": "198.51.100.23, an internet address, right after a burst of failures: a brute force that worked."
+  },
+  "hints": [
+   "Accepted logins have Action=accepted.",
+   "The method is in the message: 'Accepted password' vs 'Accepted publickey'.",
+   "Combine both conditions."
+  ],
+  "mistakes": [
+   "Only Action=accepted: you also get every normal key login.",
+   "Searching 'password' alone also matches the failures."
+  ],
+  "lesson": "Policy-based hunts are cheap and strong: if the rule says 'keys only', any password login is worth a look.",
+  "ar": "لو السياسة keys بس، أي login بباسورد يستاهل تبص عليه."
+ },
+ {
+  "id": "Q06",
+  "lvl": 1,
+  "title": "Inbox rules this week",
+  "src": [
+   "OfficeActivity"
+  ],
+  "att": "T1564.008",
+  "story": "After a BEC report elsewhere, you review every new mailbox rule.",
+  "task": "Return every New-InboxRule operation.",
+  "check": {
+   "mode": "ids"
+  },
+  "ref": {
+   "spl": "index=o365 Operation=New-InboxRule",
+   "kql": "OfficeActivity | where Operation == \"New-InboxRule\""
+  },
+  "answer": {
+   "q": "Which mailbox has the malicious rule?",
+   "accept": [
+    "s\\.?fouad"
+   ],
+   "explain": "s.fouad: a rule named '.', from the attacker's IP, hiding mails about invoices and wire payments in RSS Subscriptions. y.salem's 'Newsletters' rule is normal."
+  },
+  "hints": [
+   "Field Operation.",
+   "Read the Parameters of each result.",
+   "Look at the rule name, the folder and the client IP."
+  ],
+  "mistakes": [
+   "Calling every inbox rule malicious: users make rules all the time.",
+   "Missing the IP: one rule came from the corporate egress, the other did not."
+  ],
+  "lesson": "Malicious inbox rules have a pattern: short or odd names, keywords about payments or security, moved to RSS/Archive/Conversation History, marked as read.",
+  "ar": "القاعدة الخبيثة: اسم غريب، كلمات زي invoice و wire، وبتنقل الرسايل لفولدر محدش بيفتحه."
+ },
+ {
+  "id": "Q07",
+  "lvl": 1,
+  "title": "Successful sign-ins from abroad",
+  "src": [
+   "SigninLogs"
+  ],
+  "att": "T1078.004",
+  "story": "The CISO asks: did anyone sign in successfully from outside Egypt this week?",
+  "task": "Return every successful sign-in (ResultType 0) where Location is not EG.",
+  "check": {
+   "mode": "ids"
+  },
+  "ref": {
+   "spl": "index=azure ResultType=0 Location!=EG",
+   "kql": "SigninLogs | where ResultType == \"0\" and Location != \"EG\""
+  },
+  "answer": {
+   "q": "One of the two users is legitimate. Which one is the attack?",
+   "accept": [
+    "s\\.?fouad"
+   ],
+   "explain": "s.fouad: python-requests, non-compliant Linux device, high risk, right after a spray. k.nabil's Berlin sign-ins use his usual compliant Windows laptop with MFA."
+  },
+  "hints": [
+   "ResultType is a string in Entra logs: \"0\".",
+   "Location is a two-letter country code.",
+   "Compare DeviceOS, UserAgent and IsCompliant between the users."
+  ],
+  "mistakes": [
+   "KQL ResultType == 0 works here, but in real Sentinel it is a string: quote it.",
+   "Treating every foreign sign-in as an attack: travel is normal."
+  ],
+  "lesson": "Location alone is a weak signal. The device, the client, compliance and what happened just before turn it into a verdict.",
+  "ar": "البلد لوحدها مش دليل؛ الجهاز والـ client واللي حصل قبلها هما اللي بيحكموا."
+ },
+ {
+  "id": "Q08",
+  "lvl": 2,
+  "title": "Spot the password spray",
+  "src": [
+   "SigninLogs"
+  ],
+  "att": "T1110.003",
+  "story": "Brute force hits one user many times; a spray hits many users once. Find the source that sprayed.",
+  "task": "Find source IPs with failed sign-ins (ResultType 50126) against more than 10 different users.",
+  "check": {
+   "mode": "keys",
+   "key": [
+    "IPAddress"
+   ]
+  },
+  "ref": {
+   "spl": "index=azure ResultType=50126 | stats dc(UserPrincipalName) as users count by IPAddress | where users > 10",
+   "kql": "SigninLogs | where ResultType == \"50126\" | summarize Users=dcount(UserPrincipalName), Attempts=count() by IPAddress | where Users > 10"
+  },
+  "hints": [
+   "50126 = invalid username or password.",
+   "Count distinct users per IP: dc() / dcount().",
+   "Then keep the IPs above the threshold."
+  ],
+  "mistakes": [
+   "count instead of dc: one user typing a wrong password 11 times would match.",
+   "Grouping by user instead of IP: you see 31 users with one failure each and miss the pattern."
+  ],
+  "lesson": "Spray = wide and shallow (many users, few tries each, often below lockout). Always pivot next: did any of those users succeed afterwards?",
+  "ar": "الـ spray: يوزرز كتير ومحاولة أو اتنين لكل واحد. بعدها دوّر مين نجح."
+ },
+ {
+  "id": "Q09",
+  "lvl": 2,
+  "title": "Brute force that worked",
+  "src": [
+   "LinuxAuth"
+  ],
+  "att": "T1110.001",
+  "story": "Failures alone are noise on any internet-facing server. A failure burst followed by a success is an incident.",
+  "task": "Find source IP + server pairs with more than 20 failed SSH logins AND at least one accepted login.",
+  "check": {
+   "mode": "keys",
+   "key": [
+    "SrcIp"
+   ]
+  },
+  "ref": {
+   "spl": "index=linux ProcessName=sshd | eval fail=if(Action=\"failed\",1,0), ok=if(Action=\"accepted\",1,0) | stats sum(fail) as fails sum(ok) as wins by SrcIp Computer | where fails > 20 AND wins > 0",
+   "kql": "LinuxAuth | where ProcessName == \"sshd\" | summarize Fails=countif(Action == \"failed\"), Wins=countif(Action == \"accepted\") by SrcIp, Computer | where Fails > 20 and Wins > 0"
+  },
+  "answer": {
+   "q": "Which account did they get into?",
+   "accept": [
+    "deploy"
+   ],
+   "explain": "deploy, then sudo to read /etc/shadow, edit crontab and download a script. The internal scanner 10.10.5.5 also failed 40 times but never succeeded: a bad scan credential, not an attack."
+  },
+  "hints": [
+   "You need two counts per source: failures and successes.",
+   "SPL: eval two 0/1 flags, then stats sum(). KQL: countif().",
+   "Filter both numbers at the end."
+  ],
+  "mistakes": [
+   "Only counting failures: the internal scanner shows up and the real attack hides in the noise.",
+   "Grouping by user: attackers rotate usernames."
+  ],
+  "lesson": "Turn 'noise' into 'signal' by joining the failure with what came after it. The same pattern works for VPN, RDP and cloud sign-ins.",
+  "ar": "الفشل لوحده noise، الفشل وبعده نجاح من نفس المصدر هو الحادثة."
+ },
+ {
+  "id": "Q10",
+  "lvl": 2,
+  "title": "Kerberoasting",
+  "src": [
+   "SecurityEvent"
+  ],
+  "att": "T1558.003",
+  "story": "Kerberoasting requests service tickets for many SPNs, usually with weak RC4 encryption, to crack offline.",
+  "task": "Find accounts that requested RC4 service tickets (4769, encryption 0x17) for 5 or more different services.",
+  "check": {
+   "mode": "keys",
+   "key": [
+    "Account"
+   ]
+  },
+  "ref": {
+   "spl": "index=wineventlog EventID=4769 TicketEncryptionType=0x17 | stats dc(ServiceName) as spns values(IpAddress) as src by Account | where spns >= 5",
+   "kql": "SecurityEvent | where EventID == 4769 and TicketEncryptionType == \"0x17\" | summarize SPNs=dcount(ServiceName), Src=make_set(IpAddress) by Account | where SPNs >= 5"
+  },
+  "answer": {
+   "q": "Which workstation IP did it come from?",
+   "accept": [
+    "10\\.10\\.3\\.13"
+   ],
+   "explain": "10.10.3.13 = WS-MKT-03, the host that opened the ISO. svc_legacyapp also uses RC4 but for one service only: an old app, not an attack."
+  },
+  "hints": [
+   "4769 = Kerberos service ticket requested.",
+   "0x17 = RC4-HMAC. Modern tickets are 0x12 (AES256).",
+   "Distinct services per account, then a threshold."
+  ],
+  "mistakes": [
+   "Alerting on every RC4 ticket: legacy apps use it every day.",
+   "Grouping by ServiceName: you want many services per requester."
+  ],
+  "lesson": "Kerberoasting is quiet on the network but loud in 4769 volume per account. Fix: AES-only service accounts, long passwords, gMSA.",
+  "ar": "Kerberoasting = تذاكر RC4 لخدمات كتير من حساب واحد في وقت قصير."
+ },
+ {
+  "id": "Q11",
+  "lvl": 2,
+  "title": "Beacon candidates",
+  "src": [
+   "Sysmon"
+  ],
+  "att": "T1071.001",
+  "story": "Implants call home on a timer. Regular, frequent connections from one process to one IP are the classic beacon shape.",
+  "task": "List Computer + Image + DestinationIp combinations with more than 100 network connections (Sysmon event 3).",
+  "check": {
+   "mode": "keys",
+   "key": [
+    "Computer"
+   ]
+  },
+  "ref": {
+   "spl": "index=sysmon EventID=3 | stats count range(_time) as span by Computer Image DestinationIp | where count > 100 | eval avg_gap_s=round(span/(count-1),0)",
+   "kql": "Sysmon | where EventID == 3 | summarize Conns=count(), First=min(TimeGenerated), Last=max(TimeGenerated) by Computer, Image, DestinationIp | where Conns > 100"
+  },
+  "answer": {
+   "q": "One of them is the backup agent. Which computer is it on?",
+   "accept": [
+    "SRV-?BKP-?01"
+   ],
+   "explain": "SRV-BKP-01: a signed vendor agent every 15 minutes to its cloud. rundll32.exe on WS-MKT-03 (every 5 min) and upd.exe from C:\\Windows\\Temp on SRV-FILE-01 (every 10 min) are the implants."
+  },
+  "hints": [
+   "Group by three fields.",
+   "Threshold on the count.",
+   "Then judge each candidate by the process: what should be talking to the internet?"
+  ],
+  "mistakes": [
+   "Calling every regular connection a beacon: updaters and backup agents beacon too.",
+   "Grouping only by DestinationIp: two implants share one C2 IP."
+  ],
+  "lesson": "Beacon hunting = frequency + regularity + a process that has no reason to talk out. Allow-list the known agents by signer and destination, not by name.",
+  "ar": "الـ beacon: اتصال منتظم من process ملهاش لازمة تكلم برة. استثني الـ agents المعروفة بالـ signer والـ destination."
+ },
+ {
+  "id": "Q12",
+  "lvl": 2,
+  "title": "Data hiding in DNS",
+  "src": [
+   "Sysmon"
+  ],
+  "att": "T1048.003",
+  "story": "DNS tunnelling packs data into long, unique subdomains. Find the host doing it.",
+  "task": "Find Computer + Image pairs with more than 100 unique DNS query names longer than 50 characters.",
+  "check": {
+   "mode": "keys",
+   "key": [
+    "Computer"
+   ]
+  },
+  "ref": {
+   "spl": "index=sysmon EventID=22 | eval qlen=len(QueryName) | where qlen > 50 | stats dc(QueryName) as uniq by Computer Image | where uniq > 100",
+   "kql": "Sysmon | where EventID == 22 and strlen(QueryName) > 50 | summarize Uniq=dcount(QueryName) by Computer, Image | where Uniq > 100"
+  },
+  "answer": {
+   "q": "Which domain receives the data?",
+   "accept": [
+    "exfil-cdn\\.example"
+   ],
+   "explain": "t1.exfil-cdn.example, from svchelper.exe in the user's Temp folder. The antivirus also makes long random lookups (rep.avvendor.example), but a few per host and to its vendor."
+  },
+  "hints": [
+   "Length: len() in SPL, strlen() in KQL.",
+   "Unique names per host: dc / dcount.",
+   "The AV agent also does long lookups: the threshold separates them."
+  ],
+  "mistakes": [
+   "Counting all queries: busy hosts win and the tunnel hides.",
+   "Flagging every long name: AV and CDN lookups are long too."
+  ],
+  "lesson": "Tunnelling shows as volume of unique, long, high-entropy labels under one parent domain from one process. The AV reputation lookups are the classic false positive.",
+  "ar": "الـ DNS tunnel: أسماء طويلة ومختلفة كتير تحت domain واحد من process واحدة."
+ },
+ {
+  "id": "Q13",
+  "lvl": 2,
+  "title": "Gigabytes leaving",
+  "src": [
+   "Proxy"
+  ],
+  "att": "T1567.002",
+  "story": "HR says an employee who resigned last week still has access. Check uploads to file-sharing sites.",
+  "task": "Find users whose total upload (bytes_out) to the File Sharing category is over 1 GB (1,000,000,000 bytes).",
+  "check": {
+   "mode": "keys",
+   "key": [
+    "user"
+   ]
+  },
+  "ref": {
+   "spl": "index=proxy category=\"File Sharing\" | stats sum(bytes_out) as up by user | where up > 1000000000",
+   "kql": "Proxy | where category == \"File Sharing\" | summarize Up=sum(bytes_out) by user | where Up > 1000000000"
+  },
+  "answer": {
+   "q": "At what hour (UTC) did it happen?",
+   "accept": [
+    "^\\s*22",
+    "10\\s*pm"
+   ],
+   "explain": "22:10–22:23 UTC, outside working hours, to a site the company does not use. m.zaki's 0.38 GB to the agency is approved work."
+  },
+  "hints": [
+   "Filter the category first.",
+   "Sum bytes_out per user.",
+   "Compare with 1,000,000,000."
+  ],
+  "mistakes": [
+   "Using bytes_in: that is download.",
+   "Threshold on a single request: exfil is often chunked into many medium uploads."
+  ],
+  "lesson": "Exfil detection = sum over time per user and destination, then context: role, hour, destination reputation, resignation list.",
+  "ar": "اجمع الـ upload لكل يوزر، وبعدين شوف السياق: الساعة، الموقع، وهل الشخص ماشي من الشركة."
+ },
+ {
+  "id": "Q14",
+  "lvl": 2,
+  "title": "Admin changes at night",
+  "src": [
+   "SecurityEvent"
+  ],
+  "att": "T1136.002",
+  "story": "Account creation and group changes are normal in the day, through tickets. At 2 AM they are not.",
+  "task": "Return account-created (4720) and group-member-added (4728) events between 00:00 and 05:59 UTC.",
+  "check": {
+   "mode": "ids"
+  },
+  "ref": {
+   "spl": "index=wineventlog EventID IN (4720, 4728) date_hour<6",
+   "kql": "SecurityEvent | where EventID in (4720, 4728) and hourofday(TimeGenerated) < 6"
+  },
+  "answer": {
+   "q": "Which group was the new account added to?",
+   "accept": [
+    "domain\\s*admins"
+   ],
+   "explain": "Domain Admins, by h.wahba over RDP at 02:14. The onboarding of new.hire1 by y.salem at 10:31 into Sales Team is the normal version."
+  },
+  "hints": [
+   "Two event IDs: use IN / in.",
+   "Hour of the event: date_hour in Splunk, hourofday() in KQL.",
+   "UTC hours below 6."
+  ],
+  "mistakes": [
+   "Only 4720: the dangerous part is the group change.",
+   "Using local time in one place and UTC in another."
+  ],
+  "lesson": "Time-of-day is a context multiplier. Pair it with who did it, from where (RDP from which host), and whether a change ticket exists.",
+  "ar": "نفس الحدث بالنهار عادي وبالليل مريب؛ شوف مين عمله ومنين وفي ticket ولا لأ."
+ },
+ {
+  "id": "Q15",
+  "lvl": 2,
+  "title": "Encoded PowerShell that isn't SCCM",
+  "src": [
+   "Sysmon"
+  ],
+  "att": "T1059.001",
+  "story": "Every morning SCCM runs encoded PowerShell on every workstation. Somewhere in that noise is one that is not SCCM.",
+  "task": "Return PowerShell process starts with an encoded command, excluding those started by CcmExec.exe.",
+  "check": {
+   "mode": "ids"
+  },
+  "ref": {
+   "spl": "index=sysmon EventID=1 Image=\"*\\powershell.exe\" (CommandLine=\"* -enc *\" OR CommandLine=\"*-EncodedCommand*\") NOT ParentImage=\"*\\CcmExec.exe\"",
+   "kql": "Sysmon | where EventID == 1 and Image endswith \"powershell.exe\" and (CommandLine has \"-enc\" or CommandLine has \"-EncodedCommand\") and ParentImage !endswith \"CcmExec.exe\""
+  },
+  "answer": {
+   "q": "Decode it. What URL does it download from?",
+   "accept": [
+    "203\\.0\\.113\\.45/a\\.ps1"
+   ],
+   "explain": "http://203.0.113.45/a.ps1 via IEX DownloadString, started by WINWORD.EXE. KQL can decode it: base64_decode_tostring(extract(@\"-enc (\\S+)\", 1, CommandLine))."
+  },
+  "hints": [
+   "Both -enc and -EncodedCommand exist.",
+   "Exclude by parent, not by user: SYSTEM can be abused too.",
+   "To decode in KQL: base64_decode_tostring() on the part after -enc (it is UTF-16)."
+  ],
+  "mistakes": [
+   "Excluding all SYSTEM PowerShell: an attacker with SYSTEM hides there.",
+   "Searching only '-enc': SCCM uses -EncodedCommand, attackers use either."
+  ],
+  "lesson": "Good exclusions are narrow and structural (exact parent + signed + expected path), never broad (user, all of SYSTEM, a whole folder).",
+  "ar": "الاستثناء يكون ضيق: الـ parent بالظبط، مش كل الـ SYSTEM."
+ },
+ {
+  "id": "Q16",
+  "lvl": 2,
+  "title": "Who opened LSASS?",
+  "src": [
+   "Sysmon"
+  ],
+  "att": "T1003.001",
+  "story": "Reading LSASS memory is how credentials get stolen. The EDR sensor also reads it, all the time.",
+  "task": "Return every process access to lsass.exe (Sysmon 10) that is not the Defender sensor MsSense.exe.",
+  "check": {
+   "mode": "ids"
+  },
+  "ref": {
+   "spl": "index=sysmon EventID=10 TargetImage=\"*\\lsass.exe\" NOT SourceImage=\"*\\MsSense.exe\"",
+   "kql": "Sysmon | where EventID == 10 and TargetImage endswith \"lsass.exe\" and SourceImage !endswith \"MsSense.exe\""
+  },
+  "answer": {
+   "q": "Whose admin credentials were cached on that host (who logged on to it the day before)?",
+   "accept": [
+    "a\\.?helmy"
+   ],
+   "explain": "a.helmy (IT) supported WS-MKT-03 over RDP on day 1. The next day his account logs on to SRV-FILE-01 from WS-MKT-03 and installs a service: stolen credentials."
+  },
+  "hints": [
+   "Sysmon 10 = process access.",
+   "TargetImage ends with lsass.exe.",
+   "For the question: search 4624 on WS-MKT-03 for accounts that are not m.adel."
+  ],
+  "mistakes": [
+   "Excluding by GrantedAccess only: rights vary by tool.",
+   "Stopping at the alert: the real question is which credentials were exposed."
+  ],
+  "lesson": "After any LSASS access, list every account that logged on to that host since its last reboot: those are the credentials to reset.",
+  "ar": "بعد أي LSASS access، كل حساب عمل logon على الجهاز ده لازم يتعمله reset."
+ },
+ {
+  "id": "Q17",
+  "lvl": 2,
+  "title": "Programs running from Temp",
+  "src": [
+   "Sysmon"
+  ],
+  "att": "T1204.002",
+  "story": "Legitimate software installs to Program Files. Droppers run from Temp.",
+  "task": "Return process starts (Sysmon 1) whose Image is inside a Temp folder (C:\\Windows\\Temp or a user's AppData\\Local\\Temp).",
+  "check": {
+   "mode": "ids"
+  },
+  "ref": {
+   "spl": "index=sysmon EventID=1 (Image=\"C:\\Windows\\Temp\\*\" OR Image=\"*\\AppData\\Local\\Temp\\*\")",
+   "kql": "Sysmon | where EventID == 1 and (Image startswith @\"C:\\Windows\\Temp\\\" or Image contains @\"\\AppData\\Local\\Temp\\\")"
+  },
+  "hints": [
+   "Two path patterns, joined with OR.",
+   "SPL: wildcards in quotes; KQL: startswith / contains with @\"\" strings.",
+   "Check the Signed field of what you find."
+  ],
+  "mistakes": [
+   "Searching 'temp' anywhere: matches command lines and file names that are fine.",
+   "Forgetting the user Temp path: most user-level droppers live there."
+  ],
+  "lesson": "Path is a strong, cheap signal for execution. Pair it with signature and parent to rank results.",
+  "ar": "البرامج السليمة في Program Files؛ اللي شغال من Temp يستاهل نظرة."
+ },
+ {
+  "id": "Q18",
+  "lvl": 2,
+  "title": "The SQL injection that worked",
+  "src": [
+   "WebAccess"
+  ],
+  "att": "T1190",
+  "story": "The WAF logged thousands of injection attempts last quarter. Most failed. Find the one response that leaked data.",
+  "task": "Find the web request from the sqlmap tool that returned 200 with more than 20,000 bytes.",
+  "check": {
+   "mode": "ids"
+  },
+  "ref": {
+   "spl": "index=web useragent=\"sqlmap*\" status=200 bytes>20000",
+   "kql": "WebAccess | where useragent startswith \"sqlmap\" and status == 200 and bytes > 20000"
+  },
+  "answer": {
+   "q": "Which table did it read?",
+   "accept": [
+    "\\busers\\b"
+   ],
+   "explain": "The users table (username, password, email) via UNION SELECT. Normal pages are 2–7 KB; this one is 48 KB."
+  },
+  "hints": [
+   "Tool user agent first.",
+   "Success = 200, and the size tells you data came back.",
+   "Read the uri of the result."
+  ],
+  "mistakes": [
+   "Counting attempts and stopping there: attempts are not impact.",
+   "Ignoring bytes: a 200 with a normal size is usually a failed payload."
+  ],
+  "lesson": "For web attacks, impact lives in the response: status, size, time. Compare with the normal size of that page.",
+  "ar": "الأثر في الـ response: status و حجم و وقت. قارن بالحجم الطبيعي للصفحة."
+ },
+ {
+  "id": "Q19",
+  "lvl": 2,
+  "title": "Who is scanning the website?",
+  "src": [
+   "WebAccess"
+  ],
+  "att": "T1595.002",
+  "story": "404s in bulk from one IP mean someone is guessing paths.",
+  "task": "Find client IPs with more than 20 responses of 404.",
+  "check": {
+   "mode": "keys",
+   "key": [
+    "clientip"
+   ]
+  },
+  "ref": {
+   "spl": "index=web status=404 | stats count dc(uri) as paths by clientip | where count > 20",
+   "kql": "WebAccess | where status == 404 | summarize Hits=count(), Paths=dcount(uri) by clientip | where Hits > 20"
+  },
+  "hints": [
+   "Filter status 404.",
+   "Count per clientip.",
+   "Also count distinct paths: scanners try many."
+  ],
+  "mistakes": [
+   "Alerting per 404: broken links make 404s all day.",
+   "Ignoring the user agent: Nikto announces itself."
+  ],
+  "lesson": "Scanning is an attempt, not an intrusion. Block or rate-limit, check that nothing sensitive (/.env, /.git, backups) returned 200, close as attempt.",
+  "ar": "الـ scan محاولة؛ اتأكد إن مفيش ملف حساس رجع 200 وبعدين اقفلها attempt."
+ },
+ {
+  "id": "Q20",
+  "lvl": 2,
+  "title": "CI key used from a new place",
+  "src": [
+   "CloudTrail"
+  ],
+  "att": "T1078.004",
+  "story": "The ci-deployer key normally runs Terraform from the company NAT (192.0.2.50). Something used it from somewhere else.",
+  "task": "Count ci-deployer API calls that did not come from 192.0.2.50, by eventName.",
+  "check": {
+   "mode": "keys",
+   "key": [
+    "eventName"
+   ]
+  },
+  "ref": {
+   "spl": "index=aws userIdentity_arn=\"*:user/ci-deployer\" sourceIPAddress!=192.0.2.50 | stats count by eventName",
+   "kql": "CloudTrail | where userIdentity_arn endswith \":user/ci-deployer\" and sourceIPAddress != \"192.0.2.50\" | summarize count() by eventName"
+  },
+  "answer": {
+   "q": "What did they try to turn off (and fail)?",
+   "accept": [
+    "cloudtrail|logging|stoplogging|deletetrail"
+   ],
+   "explain": "CloudTrail: DeleteTrail and StopLogging, both AccessDenied. Then they read 60 payroll objects and made the bucket public."
+  },
+  "hints": [
+   "Filter the identity and the IP.",
+   "Group by eventName.",
+   "Look at errorCode on the failed ones."
+  ],
+  "mistakes": [
+   "Ignoring AccessDenied events: failed defence evasion is still a strong signal.",
+   "Filtering by userAgent only: it is attacker-controlled."
+  ],
+  "lesson": "For cloud keys, baseline where and with what they normally run. A new IP + new tool + discovery calls + trail tampering is a compromised key: disable it first.",
+  "ar": "مفتاح الـ CI له مكان وأداة ثابتين؛ أي IP جديد ومعاه discovery ومحاولة لوقف اللوجز = مفتاح مسروق."
+ },
+ {
+  "id": "Q21",
+  "lvl": 2,
+  "title": "The bucket that went public",
+  "src": [
+   "CloudTrail"
+  ],
+  "att": "T1530",
+  "story": "A bucket policy with Principal \"*\" makes objects readable by anyone on the internet.",
+  "task": "Return PutBucketPolicy calls whose request parameters grant access to Principal \"*\".",
+  "check": {
+   "mode": "ids"
+  },
+  "ref": {
+   "spl": "index=aws eventName=PutBucketPolicy requestParameters=\"*\\\"Principal\\\":\\\"*\\\"*\"",
+   "kql": "CloudTrail | where eventName == \"PutBucketPolicy\" and requestParameters contains \"\\\"Principal\\\":\\\"*\\\"\""
+  },
+  "hints": [
+   "eventName first.",
+   "The policy JSON is in requestParameters.",
+   "In SPL, a literal * inside a wildcard search is just another wildcard: filtering on PutBucketPolicy alone also works here; try to be precise anyway."
+  ],
+  "mistakes": [
+   "Searching for 'public': the policy does not say that word.",
+   "Forgetting which bucket: corp-payroll-archive is the data at risk."
+  ],
+  "lesson": "Public access changes are high-severity on their own. Respond: revert the policy, block public access at account level, then check access logs for who downloaded.",
+  "ar": "Principal \"*\" يعني أي حد على الإنترنت؛ رجّع الـ policy وشوف مين نزّل."
+ },
+ {
+  "id": "Q22",
+  "lvl": 2,
+  "title": "Cron that phones home",
+  "src": [
+   "LinuxAuth"
+  ],
+  "att": "T1053.003",
+  "story": "Persistence on Linux often hides in cron, piping a downloaded script into a shell.",
+  "task": "Count CRON commands that pipe curl into bash, by Computer and the command message.",
+  "check": {
+   "mode": "keys",
+   "key": [
+    "Computer"
+   ]
+  },
+  "ref": {
+   "spl": "index=linux ProcessName=CRON SyslogMessage=\"*curl*|*bash*\" | stats count earliest(TimeGenerated) as first by Computer SyslogMessage",
+   "kql": "LinuxAuth | where ProcessName == \"CRON\" and SyslogMessage contains \"curl\" and SyslogMessage contains \"bash\" | summarize Runs=count(), First=min(TimeGenerated) by Computer, SyslogMessage"
+  },
+  "hints": [
+   "ProcessName is CRON.",
+   "Two words must both be in the message.",
+   "First run time tells you when persistence was set."
+  ],
+  "mistakes": [
+   "Searching 'curl' only: admins run curl in scripts.",
+   "Removing the cron line and stopping: also check the user who added it and how they got in."
+  ],
+  "lesson": "curl|bash in cron = remote code execution on a schedule. The first run time anchors the timeline: look 30 minutes before it.",
+  "ar": "curl | bash في الـ cron = كود بيتنزل ويشتغل كل شوية. أول مرة اشتغل بتديك بداية التايملاين."
+ },
+ {
+  "id": "Q23",
+  "lvl": 2,
+  "title": "A service that isn't software",
+  "src": [
+   "SecurityEvent"
+  ],
+  "att": "T1569.002",
+  "story": "IT installed a monitoring agent on three servers. Somebody else also installed a service.",
+  "task": "Return service installs (7045) whose file path uses %COMSPEC% or a Temp folder.",
+  "check": {
+   "mode": "ids"
+  },
+  "ref": {
+   "spl": "index=wineventlog EventID=7045 (ServiceFileName=\"*%COMSPEC%*\" OR ServiceFileName=\"*\\Temp\\*\")",
+   "kql": "SecurityEvent | where EventID == 7045 and (ServiceFileName contains \"%COMSPEC%\" or ServiceFileName contains @\"\\Temp\\\")"
+  },
+  "hints": [
+   "7045 = a service was installed.",
+   "Look at ServiceFileName.",
+   "Real services point to an .exe in Program Files; remote-exec tools wrap cmd.exe."
+  ],
+  "mistakes": [
+   "Flagging every 7045: patching and agents install services all the time.",
+   "Missing the account: who installed it matters as much as what."
+  ],
+  "lesson": "Remote execution tools (PsExec, impacket) create short-lived services. %COMSPEC% /c in a service path is a strong tell.",
+  "ar": "سيرفيس بتشغّل cmd.exe أو من Temp = remote execution، مش برنامج حقيقي."
+ },
+ {
+  "id": "Q24",
+  "lvl": 2,
+  "title": "One server, three bad hours",
+  "src": [
+   "SecurityEvent"
+  ],
+  "att": "T1070.001",
+  "story": "Build the attacker's timeline on SRV-FILE-01: service install, scheduled task and log clearing.",
+  "task": "Return events 7045, 4698 and 1102 on SRV-FILE-01, oldest first.",
+  "check": {
+   "mode": "ids"
+  },
+  "ref": {
+   "spl": "index=wineventlog Computer=SRV-FILE-01 EventID IN (7045, 4698, 1102) | sort _time",
+   "kql": "SecurityEvent | where Computer == \"SRV-FILE-01\" and EventID in (7045, 4698, 1102) | sort by TimeGenerated asc"
+  },
+  "answer": {
+   "q": "How many minutes between the service install and the log clear?",
+   "accept": [
+    "^\\s*8[34]\\s*(min|minutes)?\\s*$"
+   ],
+   "explain": "About 84 minutes (10:41 → 12:05). The audit log was cleared, but the events forwarded to the SIEM before that are safe: that is why you forward logs."
+  },
+  "hints": [
+   "Filter the computer and three IDs.",
+   "Sort oldest first: sort _time / sort by TimeGenerated asc.",
+   "Subtract the times."
+  ],
+  "mistakes": [
+   "Forgetting KQL sort is descending by default.",
+   "Assuming 1102 erased the evidence: the SIEM copy survives."
+  ],
+  "lesson": "Log clearing (1102) is itself evidence. Your SIEM copy is the record; the gap after 1102 on the host is the window to rebuild from other sources (EDR, network).",
+  "ar": "مسح اللوج نفسه دليل، ونسخة الـ SIEM هي المرجع."
+ },
+ {
+  "id": "Q25",
+  "lvl": 2,
+  "title": "MFA fatigue",
+  "src": [
+   "SigninLogs"
+  ],
+  "att": "T1621",
+  "story": "Attackers with a valid password spam push requests until the user taps Approve.",
+  "task": "Find users with 5 or more MFA failures (ResultType 500121) and at least one success from the same IP.",
+  "check": {
+   "mode": "keys",
+   "key": [
+    "UserPrincipalName"
+   ]
+  },
+  "ref": {
+   "spl": "index=azure | eval mfafail=if(ResultType=\"500121\",1,0), ok=if(ResultType=\"0\",1,0) | stats sum(mfafail) as denied sum(ok) as success by UserPrincipalName IPAddress | where denied >= 5 AND success > 0",
+   "kql": "SigninLogs | summarize Denied=countif(ResultType == \"500121\"), Success=countif(ResultType == \"0\") by UserPrincipalName, IPAddress | where Denied >= 5 and Success > 0"
+  },
+  "hints": [
+   "Two counts per user and IP.",
+   "500121 = MFA denied or timed out.",
+   "Threshold both."
+  ],
+  "mistakes": [
+   "Grouping only by user: their normal successes from Cairo would count.",
+   "Closing it because MFA 'was required': the user approved it."
+  ],
+  "lesson": "MFA fatigue beats push without number matching. Response: revoke sessions, reset password, check inbox rules and app consents, enable number matching.",
+  "ar": "الـ MFA fatigue: push كتير لحد ما اليوزر يدوس Approve. اعمل revoke للـ sessions وشوف الـ inbox rules."
+ },
+ {
+  "id": "S01",
+  "lvl": 3,
+  "lang": "sigma",
+  "title": "Sigma: rundll32 talking to the internet",
+  "src": [
+   "Sysmon"
+  ],
+  "att": "T1218.011",
+  "story": "rundll32.exe loading a DLL and then making outbound connections is a common loader pattern.",
+  "task": "Detect network connections by rundll32.exe to non-private IP addresses. Write a Sigma rule (YAML). The lab runs it against the estate and compares the matches with the expected events.",
+  "check": {
+   "mode": "ids"
+  },
+  "ref": {
+   "sigma": "title: Rundll32 outbound connection\nstatus: experimental\nlogsource:\n  product: windows\n  category: network_connection\ndetection:\n  selection:\n    Image|endswith: '\\rundll32.exe'\n  filter_private:\n    DestinationIp|cidr:\n      - '10.0.0.0/8'\n      - '172.16.0.0/12'\n      - '192.168.0.0/16'\n  condition: selection and not filter_private\nlevel: high",
+   "spl": "index=sysmon EventID=3 Image=\"*\\rundll32.exe\" NOT DestinationIp=\"10.*\"",
+   "kql": "Sysmon | where EventID == 3 and Image endswith @\"\\rundll32.exe\" and not(ipv4_is_private(DestinationIp))"
+  },
+  "hints": [
+   "logsource: product windows, category network_connection.",
+   "Image|endswith: '\\rundll32.exe' (single quotes keep the backslash).",
+   "A filter with DestinationIp|cidr and 'selection and not filter'."
+  ],
+  "mistakes": [
+   "Double quotes around '\\r' turn it into a carriage return in YAML: use single quotes.",
+   "No private-range filter: legitimate internal calls flood the rule."
+  ],
+  "lesson": "Sigma = logsource + selections + condition. Filters belong in the rule, documented, not in someone's memory.",
+  "ar": "Sigma: logsource و selection و filter و condition. الاستثناءات جوه القاعدة ومكتوبة."
+ },
+ {
+  "id": "S02",
+  "lvl": 3,
+  "lang": "sigma",
+  "title": "Sigma: Office starts a shell",
+  "src": [
+   "Sysmon"
+  ],
+  "att": "T1204.002",
+  "story": "Word or Excel starting PowerShell, cmd or wscript is almost never business as usual.",
+  "task": "Detect Word, Excel or Outlook starting powershell.exe, cmd.exe, wscript.exe or mshta.exe. Write a Sigma rule (YAML). The lab runs it against the estate and compares the matches with the expected events.",
+  "check": {
+   "mode": "ids"
+  },
+  "ref": {
+   "sigma": "title: Office application spawns a script interpreter\nlogsource:\n  product: windows\n  category: process_creation\ndetection:\n  parent:\n    ParentImage|endswith:\n      - '\\WINWORD.EXE'\n      - '\\EXCEL.EXE'\n      - '\\OUTLOOK.EXE'\n  child:\n    Image|endswith:\n      - '\\powershell.exe'\n      - '\\cmd.exe'\n      - '\\wscript.exe'\n      - '\\mshta.exe'\n  condition: parent and child\nlevel: high",
+   "spl": "index=sysmon EventID=1 (ParentImage=\"*\\WINWORD.EXE\" OR ParentImage=\"*\\EXCEL.EXE\" OR ParentImage=\"*\\OUTLOOK.EXE\") (Image=\"*\\powershell.exe\" OR Image=\"*\\cmd.exe\" OR Image=\"*\\wscript.exe\" OR Image=\"*\\mshta.exe\")",
+   "kql": "Sysmon | where EventID == 1 and ParentImage has_any (\"WINWORD.EXE\",\"EXCEL.EXE\",\"OUTLOOK.EXE\") and (Image endswith \"powershell.exe\" or Image endswith \"cmd.exe\" or Image endswith \"wscript.exe\" or Image endswith \"mshta.exe\")"
+  },
+  "hints": [
+   "category: process_creation.",
+   "A list under one field = OR.",
+   "Two selections joined with and."
+  ],
+  "mistakes": [
+   "Putting both fields in one list: a list of values is OR inside one field only.",
+   "Matching 'powershell' anywhere in CommandLine: catches admin scripts."
+  ],
+  "lesson": "Parent-child rules are among the most durable detections because attackers can rename files but rarely control what launches them.",
+  "ar": "قواعد الـ parent/child بتعيش أطول لأن المهاجم صعب يتحكم في مين اللي شغّل الـ process."
+ },
+ {
+  "id": "S03",
+  "lvl": 3,
+  "lang": "sigma",
+  "title": "Sigma: encoded PowerShell, tuned",
+  "src": [
+   "Sysmon"
+  ],
+  "att": "T1059.001",
+  "story": "Your first version of this rule fired 120 times a day because of SCCM. Write the tuned version.",
+  "task": "Detect PowerShell with -enc or -EncodedCommand, excluding runs whose parent is C:\\Windows\\CCM\\CcmExec.exe. Write a Sigma rule (YAML). The lab runs it against the estate and compares the matches with the expected events.",
+  "check": {
+   "mode": "ids"
+  },
+  "ref": {
+   "sigma": "title: Encoded PowerShell outside SCCM\nlogsource:\n  product: windows\n  category: process_creation\ndetection:\n  selection:\n    Image|endswith: '\\powershell.exe'\n    CommandLine|contains:\n      - ' -enc '\n      - ' -EncodedCommand '\n  filter_sccm:\n    ParentImage: 'C:\\Windows\\CCM\\CcmExec.exe'\n  condition: selection and not filter_sccm\nfalsepositives:\n  - Other management agents that wrap scripts\nlevel: high",
+   "spl": "index=sysmon EventID=1 Image=\"*\\powershell.exe\" (CommandLine=\"* -enc *\" OR CommandLine=\"* -EncodedCommand *\") NOT ParentImage=\"C:\\Windows\\CCM\\CcmExec.exe\"",
+   "kql": "Sysmon | where EventID == 1 and Image endswith \"powershell.exe\" and (CommandLine contains \" -enc \" or CommandLine contains \" -EncodedCommand \") and ParentImage != @\"C:\\Windows\\CCM\\CcmExec.exe\""
+  },
+  "hints": [
+   "Two fields in one selection = AND.",
+   "Filter with the exact parent path.",
+   "Document the false positive in falsepositives:."
+  ],
+  "mistakes": [
+   "Filtering User: SYSTEM: too broad.",
+   "Filtering ParentImage|contains: 'CCM': any binary in a folder named CCM would pass."
+  ],
+  "lesson": "Tuning means the narrowest filter that removes the known benign source, written into the rule with a reason.",
+  "ar": "الـ tuning: أضيق filter يشيل المصدر السليم، ومكتوب جوه القاعدة."
+ },
+ {
+  "id": "S04",
+  "lvl": 3,
+  "lang": "sigma",
+  "title": "Sigma: LSASS access",
+  "src": [
+   "Sysmon"
+  ],
+  "att": "T1003.001",
+  "story": "Write the credential-dumping rule, with the EDR sensor filtered out.",
+  "task": "Detect process access to lsass.exe, excluding MsSense.exe. Write a Sigma rule (YAML). The lab runs it against the estate and compares the matches with the expected events.",
+  "check": {
+   "mode": "ids"
+  },
+  "ref": {
+   "sigma": "title: LSASS process access\nlogsource:\n  product: windows\n  category: process_access\ndetection:\n  selection:\n    TargetImage|endswith: '\\lsass.exe'\n  filter_edr:\n    SourceImage: 'C:\\Program Files\\Windows Defender Advanced Threat Protection\\MsSense.exe'\n  condition: selection and not filter_edr\nlevel: high",
+   "spl": "index=sysmon EventID=10 TargetImage=\"*\\lsass.exe\" NOT SourceImage=\"*\\MsSense.exe\"",
+   "kql": "Sysmon | where EventID == 10 and TargetImage endswith \"lsass.exe\" and SourceImage !endswith \"MsSense.exe\""
+  },
+  "hints": [
+   "category: process_access (Sysmon 10).",
+   "TargetImage|endswith.",
+   "Filter the full sensor path."
+  ],
+  "mistakes": [
+   "Filter by name only (SourceImage|endswith: MsSense.exe): an attacker can name a tool MsSense.exe in Temp.",
+   "Forgetting process_access needs Sysmon config for lsass."
+  ],
+  "lesson": "Filter on full path (and signer when your data has it) so a renamed tool cannot hide behind your allow-list.",
+  "ar": "استثني بالمسار الكامل، مش بالاسم بس، علشان محدش يسمي أداته بنفس الاسم."
+ },
+ {
+  "id": "S05",
+  "lvl": 3,
+  "lang": "sigma",
+  "title": "Sigma: Run key with a script",
+  "src": [
+   "Sysmon"
+  ],
+  "att": "T1547.001",
+  "story": "A Run key that launches PowerShell is persistence, not software.",
+  "task": "Detect registry writes under ...\\CurrentVersion\\Run\\ whose value starts PowerShell. Write a Sigma rule (YAML). The lab runs it against the estate and compares the matches with the expected events.",
+  "check": {
+   "mode": "ids"
+  },
+  "ref": {
+   "sigma": "title: Run key launches PowerShell\nlogsource:\n  product: windows\n  category: registry_set\ndetection:\n  selection:\n    TargetObject|contains: '\\CurrentVersion\\Run\\'\n    Details|contains: 'powershell'\n  condition: selection\nlevel: high",
+   "spl": "index=sysmon EventID=13 TargetObject=\"*\\CurrentVersion\\Run\\*\" Details=\"*powershell*\"",
+   "kql": "Sysmon | where EventID == 13 and TargetObject contains @\"\\CurrentVersion\\Run\\\" and Details contains \"powershell\""
+  },
+  "hints": [
+   "category: registry_set (Sysmon 13).",
+   "Two conditions in one selection.",
+   "Sigma matching is case-insensitive by default."
+  ],
+  "mistakes": [
+   "Alerting on every Run key write: installers write them too.",
+   "Forgetting RunOnce and the HKLM paths in a real rule."
+  ],
+  "lesson": "Persistence rules work best when they combine the location (Run key) with something unusual in the value (script host, Temp path, encoded command).",
+  "ar": "مكان الـ persistence + حاجة غريبة في القيمة = قاعدة قوية."
+ },
+ {
+  "id": "S06",
+  "lvl": 3,
+  "lang": "sigma",
+  "title": "Sigma: remote-exec service",
+  "src": [
+   "SecurityEvent"
+  ],
+  "att": "T1569.002",
+  "story": "Turn your Q23 hunt into a rule.",
+  "task": "Detect service installs (System log, 7045) whose ServiceFileName contains %COMSPEC% or \\Temp\\. Write a Sigma rule (YAML). The lab runs it against the estate and compares the matches with the expected events.",
+  "check": {
+   "mode": "ids"
+  },
+  "ref": {
+   "sigma": "title: Service installed with a shell or Temp path\nlogsource:\n  product: windows\n  service: system\ndetection:\n  selection:\n    EventID: 7045\n  path:\n    ServiceFileName|contains:\n      - '%COMSPEC%'\n      - '\\Temp\\'\n  condition: selection and path\nlevel: high",
+   "spl": "index=wineventlog EventID=7045 (ServiceFileName=\"*%COMSPEC%*\" OR ServiceFileName=\"*\\Temp\\*\")",
+   "kql": "SecurityEvent | where EventID == 7045 and (ServiceFileName contains \"%COMSPEC%\" or ServiceFileName contains @\"\\Temp\\\")"
+  },
+  "hints": [
+   "7045 lives in the System log: service: system.",
+   "EventID: 7045 in a selection.",
+   "List of two substrings with |contains."
+  ],
+  "mistakes": [
+   "service: security: 7045 is not in the Security log.",
+   "Using %COMSPEC% without quotes: % has meaning in some YAML tools; quote it."
+  ],
+  "lesson": "Hunts that find something real should become rules. A hunt is a question once; a rule asks it every minute.",
+  "ar": "الـ hunt اللي يلاقي حاجة حقيقية لازم يتحول لـ rule."
+ },
+ {
+  "id": "S07",
+  "lvl": 3,
+  "lang": "sigma",
+  "title": "Sigma: domain discovery commands",
+  "src": [
+   "Sysmon"
+  ],
+  "att": "T1087.002",
+  "story": "After landing, attackers ask: who am I, who are the admins, what trusts exist.",
+  "task": "Detect whoami /all, nltest /domain_trusts and net group \"domain admins\". Write a Sigma rule (YAML). The lab runs it against the estate and compares the matches with the expected events.",
+  "check": {
+   "mode": "ids"
+  },
+  "ref": {
+   "sigma": "title: Domain discovery commands\nlogsource:\n  product: windows\n  category: process_creation\ndetection:\n  whoami:\n    Image|endswith: '\\whoami.exe'\n    CommandLine|contains: '/all'\n  nltest:\n    Image|endswith: '\\nltest.exe'\n    CommandLine|contains: '/domain_trusts'\n  netgroup:\n    CommandLine|contains|all:\n      - 'net'\n      - 'group'\n      - 'domain admins'\n  condition: whoami or nltest or netgroup\nlevel: medium",
+   "spl": "index=sysmon EventID=1 ((Image=\"*\\whoami.exe\" CommandLine=\"*/all*\") OR (Image=\"*\\nltest.exe\" CommandLine=\"*/domain_trusts*\") OR CommandLine=\"*net group*domain admins*\")",
+   "kql": "Sysmon | where EventID == 1 and ((Image endswith @\"\\whoami.exe\" and CommandLine contains \"/all\") or (Image endswith @\"\\nltest.exe\" and CommandLine contains \"/domain_trusts\") or (CommandLine contains \"net group\" and CommandLine contains \"domain admins\"))"
+  },
+  "hints": [
+   "Three selections, one per command.",
+   "|contains|all: every value must appear.",
+   "condition: whoami or nltest or netgroup (or name them disc_* and use 1 of disc_*)."
+  ],
+  "mistakes": [
+   "One selection with all fields: that is AND across commands, nothing matches.",
+   "Alerting on whoami alone: admins run it daily; '/all' plus timing is the signal."
+  ],
+  "lesson": "Single discovery commands are weak; several from one user in minutes, after an initial-access signal, are strong. Use the rule as a building block for a correlation.",
+  "ar": "أمر discovery لوحده ضعيف؛ كذا أمر ورا بعض بعد initial access = قوي."
+ },
+ {
+  "id": "S08",
+  "lvl": 3,
+  "lang": "sigma",
+  "title": "Sigma: SQL injection tooling",
+  "src": [
+   "WebAccess"
+  ],
+  "att": "T1190",
+  "story": "Write a web rule that catches sqlmap traffic or UNION SELECT in the URI.",
+  "task": "Detect requests with a sqlmap user agent or 'UNION SELECT' (URL-encoded spaces as %20) in the uri. Write a Sigma rule (YAML). The lab runs it against the estate and compares the matches with the expected events.",
+  "check": {
+   "mode": "ids"
+  },
+  "ref": {
+   "sigma": "title: SQL injection tooling or UNION SELECT\nlogsource:\n  category: webserver\ndetection:\n  tool:\n    useragent|startswith: 'sqlmap'\n  union:\n    uri|contains: 'UNION%20SELECT'\n  condition: tool or union\nlevel: medium",
+   "spl": "index=web (useragent=\"sqlmap*\" OR uri=\"*UNION%20SELECT*\")",
+   "kql": "WebAccess | where useragent startswith \"sqlmap\" or uri contains \"UNION%20SELECT\""
+  },
+  "hints": [
+   "logsource category: webserver.",
+   "Two selections joined with or.",
+   "The URI is URL-encoded: %20 for spaces."
+  ],
+  "mistakes": [
+   "Searching 'UNION SELECT' with a space: logs keep the encoding.",
+   "Severity high for attempts: keep the rule medium and raise it when bytes or status show success."
+  ],
+  "lesson": "Detection on attempts is useful for context and blocking; severity should follow evidence of success (status, size, timing).",
+  "ar": "القاعدة على المحاولة كويسة للسياق، بس الـ severity تعلى بس لو في دليل نجاح."
+ }
+]

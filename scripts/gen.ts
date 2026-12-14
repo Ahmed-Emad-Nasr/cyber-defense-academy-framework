@@ -1,0 +1,135 @@
+/**
+ * npm run gen — assembles .build/public (Astro's publicDir) from legacy/ + data/:
+ *   1. validates data/ (same checks as npm run check:data) and stops on any problem
+ *   2. copies legacy/ (static files that are not generated)
+ *   3. generates the legacy data files from data/ (investigations.html JSON blocks, CD_CASES files, Practice modules)
+ *   4. bundles src/ TypeScript for the legacy pages and the islands as classic scripts (file:// safe)
+ *   5. writes the service worker for the assembled file list
+ */
+import fs from "node:fs";
+import path from "node:path";
+import crypto from "node:crypto";
+import { fileURLToPath } from "node:url";
+import * as esbuild from "esbuild";
+import { loadData, validateSchemas } from "./check-data.ts";
+import { runIntegrity } from "./checks/integrity.ts";
+
+export const ROOT = path.resolve(import.meta.dirname, "..");
+const LEG = path.join(ROOT, "legacy");
+export const PUB = path.join(ROOT, ".build", "public");
+const COPYRIGHT = "/* © 2026 Ahmed Emad Eldeen Nasr. All rights reserved. Generated from data/ by scripts/gen.ts — edit data/, not this file. */";
+
+/** Files in legacy/ that are templates or are generated from data/ (never copied as-is). */
+const NOT_COPIED = new Set(["investigations.template.html", "service-worker.template.js", "precache-extra.json"]);
+
+const json = (v: unknown) => JSON.stringify(v);
+/** JSON safe to embed inside <script type="application/json"> */
+const jsonInHtml = (v: unknown) => JSON.stringify(v).replace(/<\/(script)/gi, "<\\/$1");
+
+function write(rel: string, text: string | Buffer) {
+  const p = path.join(PUB, rel);
+  fs.mkdirSync(path.dirname(p), { recursive: true });
+  fs.writeFileSync(p, text);
+}
+
+export function assembleDataL(data: Record<string, any>) {
+  const layout = data["legacy-layout.json"];
+  const parts: Record<string, unknown> = {
+    assets: data["assets/lab-assets.json"],
+    estate: data["assets/lab-estate.json"],
+    ch: data["training/challenges.json"],
+    hunts: data["training/hunts.json"],
+    dfir: data["training/dfir.json"],
+    study: data["kb/study.json"],
+    sim: Object.fromEntries((layout.sim as string[]).map((k: string) => [k, k === "ti" ? data["ti/lab-ti.json"] : data[`sim/${k}.json`]])),
+  };
+  const out: Record<string, unknown> = {};
+  for (const k of layout.dataL as string[]) {
+    if (!(k in parts)) throw new Error(`legacy-layout.json lists unknown dataL key "${k}"`);
+    out[k] = parts[k];
+  }
+  return out;
+}
+
+export function generateLegacyData(data: Record<string, any>) {
+  /* investigations.html */
+  let html = fs.readFileSync(path.join(LEG, "investigations.template.html"), "utf8");
+  const blocks: Record<string, unknown> = {
+    dataC: data["questions/casedesk-dataC.json"],
+    dataQ: data["questions/casedesk-study.json"],
+    dataL: assembleDataL(data),
+  };
+  for (const [id, v] of Object.entries(blocks)) {
+    const marker = `@@DATA:${id}@@`;
+    if (!html.includes(marker)) throw new Error("template lost marker " + marker);
+    html = html.replace(marker, () => jsonInHtml(v));
+  }
+  write("investigations.html", html);
+
+  /* CaseDesk cases, one file per legacy file (same names and load order as before) */
+  for (const { file } of data["cases/_order.json"].files as { file: string }[]) {
+    const cases = data[`cases/${file}.json`];
+    let js: string;
+    if (file === "casedesk_data") js = `${COPYRIGHT}\nwindow.CD_CASES=${json(cases)};\n`;
+    else if (file === "casedesk_phish100") js = `${COPYRIGHT}\n(function(){var cases=${json(cases)};if(window.CD_CASES&&!window.__CD_PHISH100){window.__CD_PHISH100=1;window.CD_CASES.push.apply(window.CD_CASES,cases)}})();\n`;
+    else js = `${COPYRIGHT}\n(window.CD_CASES=window.CD_CASES||[]).push.apply(window.CD_CASES,${json(cases)});\n`;
+    write(`assets/${file}.js`, js);
+  }
+
+  /* Practice modules */
+  for (let n = 1; n <= 12; n++) write(`data/m${n}.js`, `${COPYRIGHT}window.DQ=window.DQ||{};window.DQ[${n}]=${json(data[`practice/m${n}.json`])};\n`);
+  write("data/advanced.js", `${COPYRIGHT}\nwindow.DQ_ADVANCED=${json(data["practice/advanced.json"])};\n`);
+}
+
+export async function bundleClient(outRoot = PUB) {
+  const common: esbuild.BuildOptions = {
+    bundle: true, format: "iife", platform: "browser", target: ["es2020"], minify: true, legalComments: "none",
+    external: ["js-yaml"], jsx: "automatic", jsxImportSource: "preact", logLevel: "warning",
+  };
+  await esbuild.build({ ...common, entryPoints: [path.join(ROOT, "src/client/legacy-lib.entry.ts")], outfile: path.join(outRoot, "assets/lib/cda-lib.js"), banner: { js: COPYRIGHT } });
+  await esbuild.build({ ...common, entryPoints: [path.join(ROOT, "src/client/route-index.entry.tsx")], outfile: path.join(outRoot, "assets/islands/route-index.js"), banner: { js: COPYRIGHT } });
+}
+
+/** Service worker: precache the app shell found in `dir`; cache name changes whenever a shell file changes. */
+export function writeServiceWorker(dir: string) {
+  const tpl = fs.readFileSync(path.join(LEG, "service-worker.template.js"), "utf8");
+  const extra: string[] = JSON.parse(fs.readFileSync(path.join(LEG, "precache-extra.json"), "utf8")).files;
+  const list = (rel: string, re: RegExp) => fs.existsSync(path.join(dir, rel)) ? fs.readdirSync(path.join(dir, rel), { recursive: true, encoding: "utf8" }).filter(f => re.test(f)).map(f => `${rel}/${f.split(path.sep).join("/")}`) : [];
+  const core = [
+    ...fs.readdirSync(dir).filter(f => f.endsWith(".html") && f !== "404.html" && !fs.readFileSync(path.join(dir, f), "utf8").slice(0, 1200).includes('<meta name="cda-route" content="redirect">')).sort((a, b) => (a === "index.html" ? -1 : b === "index.html" ? 1 : a.localeCompare(b, "en", { numeric: true }))),
+    "manifest.webmanifest", "imgs/app-icon.svg",
+    ...list("assets", /\.(js|css|woff2)$/).sort(),
+    ...list("data", /^m\d+\.js$|^advanced\.js$/).sort((a, b) => a.localeCompare(b, "en", { numeric: true })),
+    "labs/manifest.js", "labs/advanced_manifest.js", "labs/foundation_manifest.js",
+    ...extra,
+  ];
+  const uniq = [...new Set(core)];
+  for (const f of uniq) if (!fs.existsSync(path.join(dir, f))) throw new Error("precache file missing: " + f);
+  const h = crypto.createHash("sha256");
+  for (const f of uniq) h.update(f).update(fs.readFileSync(path.join(dir, f)));
+  const cache = "soc-practice-shell-" + h.digest("hex").slice(0, 12);
+  const body = tpl.replace("@@CACHE@@", cache).replace("@@CORE@@", JSON.stringify(["./", ...uniq.map(f => "./" + f)], null, 2));
+  fs.writeFileSync(path.join(dir, "service-worker.js"), body);
+  return { cache, count: uniq.length + 1 };
+}
+
+export async function gen({ quiet = false } = {}) {
+  const t0 = Date.now();
+  const data = loadData();
+  const problems = [...validateSchemas(data), ...runIntegrity(data)];
+  if (problems.length) {
+    for (const p of problems.slice(0, 40)) console.error(`✗ ${p.file}: ${p.msg}`);
+    throw new Error(`data/ is invalid (${problems.length} problems) — fix them or run npm run check:data`);
+  }
+  fs.rmSync(PUB, { recursive: true, force: true });
+  fs.mkdirSync(PUB, { recursive: true });
+  fs.cpSync(LEG, PUB, { recursive: true, filter: src => !NOT_COPIED.has(path.basename(src)) });
+  generateLegacyData(data);
+  await bundleClient();
+  const sw = writeServiceWorker(PUB);
+  if (!quiet) console.log(`gen: .build/public ready in ${Date.now() - t0} ms (service worker ${sw.cache}, ${sw.count} files)`);
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  gen().catch(e => { console.error(e.message || e); process.exit(1); });
+}

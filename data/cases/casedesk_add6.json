@@ -1,0 +1,619 @@
+[
+ {
+  "id": "ADV05",
+  "title": "A service account used from an unfamiliar workstation",
+  "lead": "L2 identity and Active Directory investigation. The account has a documented maintenance role, but the observed logon does not match the current change window.",
+  "src": "Directory · authentication and group audit",
+  "alert": [
+   [
+    "ALERT",
+    "ID-520 Service identity interactive logon outside approved window"
+   ],
+   [
+    "SEVERITY",
+    "HIGH"
+   ],
+   [
+    "TIME",
+    "2027-07-02 02:18:00 UTC"
+   ],
+   [
+    "HOST",
+    "DC-02 · training.example"
+   ],
+   [
+    "USER",
+    "EXAMPLE\\svc-reports"
+   ],
+   [
+    "AUTH",
+    "Interactive logon · WS-OPS-17 · 02:02Z"
+   ],
+   [
+    "DIRECTORY",
+    "Temporary group membership added · 02:08Z"
+   ],
+   [
+    "CHANGE",
+    "No matching change in current ticket view"
+   ],
+   [
+    "EDR",
+    "WS-OPS-17 telemetry delayed by 18 minutes"
+   ]
+  ],
+  "hl": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "obs": [
+   [
+    "IDENTITY",
+    "Service identity",
+    "Expected for scheduled reporting only"
+   ],
+   [
+    "HOST",
+    "WS-OPS-17",
+    "Not listed in the service runbook"
+   ],
+   [
+    "CHANGE",
+    "No match yet",
+    "Ticket feed may be incomplete"
+   ]
+  ],
+  "tasks": [
+   "Which actions are confirmed and which are only suspicious?",
+   "What should be verified before disabling the service identity?",
+   "How do you preserve business continuity while containing a confirmed misuse?"
+  ],
+  "view": {
+   "k": "table",
+   "t": "Authentication and directory audit",
+   "l": "Fictional records; timestamps normalized to UTC.",
+   "win": "Identity · svc-reports",
+   "vname": "AUTHENTICATION EVENTS",
+   "filter": "01:55–02:20 UTC",
+   "cols": [
+    "time",
+    "source",
+    "event",
+    "detail"
+   ],
+   "ws": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "rows": [
+    [
+     "02:02:11",
+     "WS-OPS-17",
+     "interactive logon",
+     "service identity"
+    ],
+    [
+     "02:05:48",
+     "DC-02",
+     "directory query",
+     "privileged group inventory"
+    ],
+    [
+     "02:08:03",
+     "DC-02",
+     "group membership",
+     "temporary role added"
+    ],
+    [
+     "02:18:00",
+     "monitor",
+     "alert",
+     "no matching change in visible queue"
+    ]
+   ],
+   "hl": [
+    0,
+    2,
+    3
+   ]
+  },
+  "notice": "An interactive logon and group change are confirmed. The ticket view and endpoint feed are incomplete; neither proves malicious intent or a clean change.",
+  "verdict": [
+   "TP",
+   "Unapproved or unexplained service-account activity requiring scoped validation; compromise is not yet established"
+  ],
+  "why": "Service identities should not normally be used interactively, but the delayed endpoint feed and incomplete change view are important limitations. Validate with the owner and change system while preserving the directory audit.",
+  "path": [
+   [
+    "PRESERVE",
+    "Retain domain controller authentication and group-change records with source times."
+   ],
+   [
+    "VERIFY",
+    "Contact the service owner through a trusted channel and check the authoritative change system."
+   ],
+   [
+    "SCOPE",
+    "Identify other logons, hosts, permissions, and activity by this identity."
+   ],
+   [
+    "CONTAIN",
+    "If the owner cannot validate the action, use the approved identity process to disable or rotate the credential and remove unneeded membership."
+   ],
+   [
+    "CONTINUITY",
+    "Confirm the reporting job's dependency and an approved service recovery path."
+   ],
+   [
+    "REPORT",
+    "Separate confirmed events from the unresolved actor and change context."
+   ]
+  ],
+  "mitre": [
+   "T1078 Valid Accounts",
+   "T1098 Account Manipulation"
+  ],
+  "lesson": "A service account's valid credentials do not establish authorized use. Verify ownership and change context before broad account actions.",
+  "ar": "تسجيل الدخول التفاعلي وتغيير المجموعة مؤكدان، لكن سجل التغيير وبيانات الجهاز متأخران. نتحقق من مالك الخدمة ونحفظ سجلات الدومين قبل قرار الاحتواء.",
+  "ed": "a",
+  "cat": "Identity & Active Directory",
+  "tier": 2,
+  "n": 25,
+  "rawsrc": "Directory audit",
+  "raw": [
+   "02:02Z account=svc-reports logon_type=interactive host=WS-OPS-17",
+   "02:08Z group_change=temporary-role actor=svc-reports",
+   "02:18Z change_lookup=no_match_in_current_view",
+   "endpoint_feed_delay=18m"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "Directory event sample",
+   "l": "Fictional training records.",
+   "win": "Directory audit",
+   "lines": [
+    "02:02Z account=svc-reports logon_type=interactive host=WS-OPS-17",
+    "02:08Z group_change=temporary-role actor=svc-reports",
+    "02:18Z change_lookup=no_match_in_current_view",
+    "endpoint_feed_delay=18m"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "HIGH",
+  "rule": "ID-520 Service identity interactive logon outside approved window",
+  "rel": [],
+  "ttp": [
+   [
+    "T1078",
+    "Defense Evasion",
+    "Valid Accounts",
+    1
+   ],
+   [
+    "T1098",
+    "Persistence",
+    "Account Manipulation",
+    1
+   ]
+  ],
+  "grp": "Identity & Active Directory",
+  "tags": [
+   "L2",
+   "Active Directory",
+   "Identity",
+   "Evidence"
+  ]
+ },
+ {
+  "id": "ADV06",
+  "title": "A new SaaS integration reads shared project files",
+  "lead": "L2 cloud and identity investigation. An unfamiliar integration received delegated access; a known reporting integration is a deliberate comparison.",
+  "src": "SaaS audit · application consent",
+  "alert": [
+   [
+    "ALERT",
+    "CLOUD-410 New integration granted access to shared files"
+   ],
+   [
+    "SEVERITY",
+    "HIGH"
+   ],
+   [
+    "TIME",
+    "2027-07-02 10:42:00 UTC"
+   ],
+   [
+    "HOST",
+    "tenant · training.example"
+   ],
+   [
+    "USER",
+    "EXAMPLE\\r.nabil"
+   ],
+   [
+    "CONSENT",
+    "Project.Read granted to APP-TRAIN-71 · 10:10Z"
+   ],
+   [
+    "ACCESS",
+    "Shared file reads observed · 10:14–10:28Z"
+   ],
+   [
+    "OWNER",
+    "User denies creating the integration"
+   ],
+   [
+    "BASELINE",
+    "APP-REPORT-02 is an approved read-only integration"
+   ]
+  ],
+  "hl": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "obs": [
+   [
+    "APP-TRAIN-71",
+    "New consent",
+    "Owner and publisher not verified"
+   ],
+   [
+    "SHARED FILES",
+    "Read activity",
+    "18 files; no confirmed download/export event"
+   ],
+   [
+    "APP-REPORT-02",
+    "Known integration",
+    "Approved and limited to scheduled reports"
+   ]
+  ],
+  "tasks": [
+   "What should be revoked and what should be preserved?",
+   "How do you distinguish the unknown integration from the approved one?",
+   "What wording accurately describes current data impact?"
+  ],
+  "view": {
+   "k": "table",
+   "t": "SaaS application and file audit",
+   "l": "Fictional tenant records; access logs may be delayed.",
+   "win": "SaaS · APP-TRAIN-71",
+   "vname": "CONSENT AND ACCESS",
+   "filter": "10:05–10:45 UTC",
+   "cols": [
+    "time",
+    "actor",
+    "event",
+    "detail"
+   ],
+   "ws": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "rows": [
+    [
+     "10:10:04",
+     "r.nabil",
+     "consent granted",
+     "APP-TRAIN-71 · Project.Read"
+    ],
+    [
+     "10:14:11",
+     "APP-TRAIN-71",
+     "shared file read",
+     "project-alpha/plan.docx"
+    ],
+    [
+     "10:19:36",
+     "APP-TRAIN-71",
+     "shared file read",
+     "project-alpha/budget.csv"
+    ],
+    [
+     "10:42:00",
+     "user report",
+     "denies consent",
+     "helpdesk case opened"
+    ]
+   ],
+   "hl": [
+    0,
+    1,
+    3
+   ]
+  },
+  "notice": "Consent and 18 file-read events are present. No export is confirmed; app ownership and full audit coverage remain under review.",
+  "verdict": [
+   "TP",
+   "Unrecognized application access requires containment and scope review; data removal or exfiltration is not established"
+  ],
+  "why": "Consent can create durable access without a password prompt. Revoke the specific grant through the approved workflow, preserve its audit trail, and compare the approved app using its exact client identity and scope.",
+  "path": [
+   [
+    "PRESERVE",
+    "Export consent, app identity, publisher, permission scope, and file-access audit."
+   ],
+   [
+    "CONTAIN",
+    "Revoke APP-TRAIN-71's grant and active sessions through the approved tenant process."
+   ],
+   [
+    "COMPARE",
+    "Validate APP-REPORT-02 by client ID, owner, permission scope, and scheduled behavior."
+   ],
+   [
+    "SCOPE",
+    "Identify files and principals accessed; account for audit ingestion delay."
+   ],
+   [
+    "OWNER",
+    "Notify the data owner and incident lead; involve privacy/legal if classification requires."
+   ],
+   [
+    "REPORT",
+    "State confirmed reads separately from unconfirmed downloads or exfiltration."
+   ]
+  ],
+  "mitre": [
+   "T1098.003 Additional Cloud Roles",
+   "T1213 Data from Information Repositories"
+  ],
+  "lesson": "Review app identity and exact permission scope. A matching display name is not proof that two integrations are the same.",
+  "ar": "منح التطبيق صلاحية وقراءة 18 ملفاً ظاهرتان في السجل؛ لا يوجد تصدير مؤكد. نلغي الصلاحية المحددة ونحفظ سجلات التدقيق ونراجع نطاق الملفات.",
+  "ed": "a",
+  "cat": "Cloud & SaaS Security",
+  "tier": 2,
+  "n": 26,
+  "rawsrc": "SaaS audit",
+  "raw": [
+   "10:10Z consent app=APP-TRAIN-71 scope=Project.Read",
+   "10:14Z reads=18 shared files",
+   "10:42Z owner_report=denies consent",
+   "APP-REPORT-02 approved_client_id=APP-REPORT-02"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "Consent and file-access events",
+   "l": "Fictional tenant records.",
+   "win": "SaaS audit",
+   "lines": [
+    "10:10Z consent app=APP-TRAIN-71 scope=Project.Read",
+    "10:14Z reads=18 shared files",
+    "10:42Z owner_report=denies consent",
+    "APP-REPORT-02 approved_client_id=APP-REPORT-02"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "HIGH",
+  "rule": "CLOUD-410 New integration granted access to shared files",
+  "rel": [],
+  "ttp": [
+   [
+    "T1098.003",
+    "Persistence",
+    "Additional Cloud Roles",
+    1
+   ],
+   [
+    "T1213",
+    "Collection",
+    "Data from Information Repositories",
+    1
+   ]
+  ],
+  "grp": "Cloud & SaaS Security",
+  "tags": [
+   "L2",
+   "Cloud",
+   "SaaS",
+   "Identity"
+  ]
+ },
+ {
+  "id": "ADV07",
+  "title": "A recovery test fails an integrity check",
+  "lead": "L3 DFIR and resilience handoff. The application starts after restore, but data reconciliation and endpoint telemetry are incomplete.",
+  "src": "Recovery · backup validation",
+  "alert": [
+   [
+    "ALERT",
+    "BCDR-017 Restore integrity check and endpoint-health gate"
+   ],
+   [
+    "SEVERITY",
+    "HIGH"
+   ],
+   [
+    "TIME",
+    "2027-07-02 15:30:00 UTC"
+   ],
+   [
+    "HOST",
+    "APP-07 · 10.20.4.27"
+   ],
+   [
+    "USER",
+    "Service owner: Applications"
+   ],
+   [
+    "BACKUP",
+    "Restore test reported integrity mismatch"
+   ],
+   [
+    "EDR",
+    "Last endpoint heartbeat predates restore"
+   ],
+   [
+    "BUSINESS",
+    "Payroll owner requests production cutover"
+   ],
+   [
+    "SNAPSHOT",
+    "Immutable snapshot available for isolated validation"
+   ]
+  ],
+  "hl": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "obs": [
+   [
+    "RECOVERY",
+    "Application starts",
+    "Business data checks are pending"
+   ],
+   [
+    "TELEMETRY",
+    "EDR heartbeat missing",
+    "Security visibility not restored"
+   ],
+   [
+    "EVIDENCE",
+    "Snapshot hash recorded",
+    "Custodian handoff is incomplete"
+   ]
+  ],
+  "tasks": [
+   "Why is service startup insufficient for recovery approval?",
+   "What evidence and business checks are required before cutover?",
+   "How do you communicate the delay and fallback plan?"
+  ],
+  "view": {
+   "k": "table",
+   "t": "Backup, endpoint, and business validation",
+   "l": "Fictional recovery records.",
+   "win": "APP-07 · Recovery review",
+   "vname": "RESTORE CHECKS",
+   "filter": "15:00–15:30 UTC",
+   "cols": [
+    "time",
+    "source",
+    "event",
+    "status"
+   ],
+   "ws": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "rows": [
+    [
+     "15:02:00",
+     "backup",
+     "isolated restore started",
+     "snapshot hash present"
+    ],
+    [
+     "15:10:00",
+     "application",
+     "service startup",
+     "healthy"
+    ],
+    [
+     "15:14:00",
+     "data owner",
+     "reconciliation",
+     "pending"
+    ],
+    [
+     "15:18:00",
+     "EDR",
+     "heartbeat",
+     "not received"
+    ]
+   ],
+   "hl": [
+    1,
+    2,
+    3
+   ]
+  },
+  "notice": "The service starts, but data integrity and endpoint visibility are not verified. The immutable snapshot and documented fallback remain available.",
+  "verdict": [
+   "TP",
+   "Recovery gate not met; continue isolated validation and business fallback"
+  ],
+  "why": "A successful process start is not equivalent to a trusted recovery. Require integrity checks, security telemetry, business-owner validation, and an approved decision record.",
+  "path": [
+   [
+    "PAUSE",
+    "Do not cut over while integrity or endpoint checks are unresolved."
+   ],
+   [
+    "PRESERVE",
+    "Retain the restore log, snapshot metadata, hashes, and original system records."
+   ],
+   [
+    "FALLBACK",
+    "Activate the documented payroll fallback with the process owner."
+   ],
+   [
+    "VALIDATE",
+    "Reconcile business data and restore endpoint monitoring in isolation."
+   ],
+   [
+    "APPROVE",
+    "Obtain service-owner and incident-lead approval against written recovery criteria."
+   ],
+   [
+    "MONITOR",
+    "Observe the service after cutover and document residual gaps."
+   ]
+  ],
+  "mitre": [],
+  "lesson": "Recovery is a technical and business decision. Document the evidence gap and fallback rather than bypassing an integrity gate.",
+  "ar": "بدء الخدمة لا يكفي لإعلان التعافي؛ مطابقة البيانات ومراقبة الطرفية ما زالتا معلقتين. نستخدم خطة البديل ونستكمل التحقق قبل التحويل.",
+  "ed": "a",
+  "cat": "DFIR & Business Continuity",
+  "tier": 3,
+  "n": 27,
+  "rawsrc": "Recovery validation",
+  "raw": [
+   "15:02Z restore_test=started snapshot_hash=recorded",
+   "15:10Z app_start=healthy",
+   "15:14Z data_reconciliation=pending",
+   "15:18Z endpoint_heartbeat=missing"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "Recovery gate checklist",
+   "l": "Fictional resilience training data.",
+   "win": "Recovery validation",
+   "lines": [
+    "15:02Z restore_test=started snapshot_hash=recorded",
+    "15:10Z app_start=healthy",
+    "15:14Z data_reconciliation=pending",
+    "15:18Z endpoint_heartbeat=missing"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "HIGH",
+  "rule": "BCDR-017 Restore integrity check and endpoint-health gate",
+  "rel": [],
+  "ttp": [],
+  "grp": "DFIR & Business Continuity",
+  "tags": [
+   "L3",
+   "DFIR",
+   "BCDR",
+   "Recovery"
+  ]
+ }
+]

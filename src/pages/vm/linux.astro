@@ -1,0 +1,12 @@
+---
+import Base from "../../layouts/Base.astro";
+import VmNav from "../../components/VmNav.astro";
+---
+<Base title="Linux server" root="../" wide>
+  <h1>Linux server</h1>
+  <VmNav root="../" here="vm/linux.html" />
+  <p>A forensic shell on a Linux server: auth.log, audit.log, the web access log, bash histories, crontab and passwd are built from the server's real log rows. Pipes and the usual tools work (grep, awk, cut, sort, uniq -c, wc, find, last, lastb). Nothing can be changed — it is evidence.</p>
+  <div id="vm" data-view="linux"><p class="mut">Starting the VM…</p></div>
+  <script is:inline>window.CDA_ROOT="../";</script>
+  <script is:inline src="../assets/islands/vm.js"></script>
+</Base>

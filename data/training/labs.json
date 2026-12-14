@@ -1,0 +1,581 @@
+{
+ "note": "Phase 8 hands-on labs (original content). Attack-technique labs print simulated, canned output against fictional hosts: no exploit code, real malware, credentials or live targets. Each lab: objective, hints, expected findings (q), model answer (debrief).",
+ "labs": [
+  {
+   "id": "L01",
+   "title": "Purple: reconnaissance and scanning of the DMZ",
+   "tool": "Simulated scanner + SIEM",
+   "tier": 1,
+   "att": [
+    "T1595.001",
+    "T1046"
+   ],
+   "kind": "purple",
+   "intro": "Red team: map what Dark Souls exposes in its DMZ (fictional range 203.0.113.0/26). Blue team: find the same scan in the firewall logs and decide what deserves attention. Simulated output against fictional hosts — no real tool, exploit or target is involved.",
+   "prompt": "redteam@lab:~$ ",
+   "banner": "Purple-team range · attacker console (simulated) and SIEM search on the same events.\nType 'help'.",
+   "help": [
+    [
+     "scan -sS 203.0.113.0/26",
+     "TCP SYN sweep of the DMZ range"
+    ],
+    [
+     "scan -sV -p 443,8443,22 203.0.113.20",
+     "service and version probe of one host"
+    ],
+    [
+     "siem fw src=198.51.100.66",
+     "firewall events from the scanner's address"
+    ],
+    [
+     "siem fw src=198.51.100.66 | stats dest_port",
+     "ports the scanner touched, counted"
+    ]
+   ],
+   "cmds": [
+    [
+     "^scan\\s+-sS\\s+203\\.0\\.113\\.0/26$",
+     "Scan report (simulated) — 64 addresses, 3 up\n203.0.113.20  443/tcp open  8443/tcp open  22/tcp filtered\n203.0.113.21  25/tcp open   587/tcp open\n203.0.113.30  80/tcp open   443/tcp open\nScan took 41.2 s (1,532 probes)"
+    ],
+    [
+     "^scan\\s+-sV\\s+-p\\s*443,8443,22\\s+203\\.0\\.113\\.20$",
+     "203.0.113.20\n443/tcp  open  https     EdgeGate VPN portal (TLS, title 'EdgeGate SSL VPN')\n8443/tcp open  https-alt EdgeGate admin interface — reachable from the internet\n22/tcp   filtered ssh"
+    ],
+    [
+     "^siem\\s+fw\\s+src=198\\.51\\.100\\.66$",
+     "_time                dest_ip        dest_port action rule\n2027-04-27 06:58:02  203.0.113.20   443       allow  DMZ-IN-VPN\n2027-04-27 06:58:02  203.0.113.20   22        deny   DEFAULT-DENY\n2027-04-27 06:58:03  203.0.113.20   8443      allow  DMZ-IN-VPN-ADMIN\n2027-04-27 06:58:03  203.0.113.21   25        allow  DMZ-IN-SMTP\n... 1,528 more rows (1,489 deny)"
+    ],
+    [
+     "^siem\\s+fw\\s+src=198\\.51\\.100\\.66\\s*\\|\\s*stats\\s+dest_port$",
+     "dest_port count  allowed\n22        64     0\n443       64     2\n8443      64     1\n25        64     1\n80        64     1\n(1,276 other ports, all denied)"
+    ]
+   ],
+   "q": [
+    {
+     "q": "Which exposed service should not be reachable from the internet at all?",
+     "accept": [
+      "8443",
+      "admin"
+     ],
+     "hint": "Look at the version probe of 203.0.113.20.",
+     "explain": "8443 is the VPN appliance's admin interface. Management planes belong on an internal or management network; exposed admin portals are a common entry point for appliance exploits."
+    },
+    {
+     "q": "Which firewall rule allowed the admin-interface probe?",
+     "accept": [
+      "DMZ-IN-VPN-ADMIN"
+     ],
+     "hint": "siem fw src=198.51.100.66",
+     "explain": "DMZ-IN-VPN-ADMIN allows 8443 from any source. The fix is to scope that rule to the admin network or the VPN itself."
+    },
+    {
+     "q": "About how many probes did the firewall deny (nearest hundred)?",
+     "accept": [
+      "^1[\\s,.]?[45]\\d\\d$",
+      "1500",
+      "1,500"
+     ],
+     "hint": "The first SIEM result says it.",
+     "explain": "1,489 of 1,532 probes were denied: a sweep looks like one source touching many ports and hosts in seconds — easy to detect with a distinct-port threshold (det-style rule: dc(dest_port) > 20 per source per minute)."
+    }
+   ],
+   "debrief": "A scan by itself is noise on any internet-facing range; what matters is what it found. Here it found an admin interface that should never be exposed. Action: restrict DMZ-IN-VPN-ADMIN, check the appliance version against current advisories, and hunt for logins to the admin portal.",
+   "ar": "الـ scan لوحده ضوضاء؛ المهم إنه لقى واجهة إدارة مكشوفة للإنترنت على 8443 — قفلها وراجع إصدار الجهاز."
+  },
+  {
+   "id": "L02",
+   "title": "Purple: password spraying against Microsoft 365",
+   "tool": "Simulated spray tool + sign-in logs",
+   "tier": 2,
+   "att": [
+    "T1110.003"
+   ],
+   "kind": "purple",
+   "intro": "Red team: one password against many accounts, slowly, to stay under lockout. Blue team: recognise the pattern in the sign-in logs. Simulated output against fictional hosts — no real tool, exploit or target is involved.",
+   "prompt": "redteam@lab:~$ ",
+   "banner": "Attacker console (simulated) and the identity provider's sign-in log.\nType 'help'.",
+   "help": [
+    [
+     "spray --users users.txt --password 'Spring2027!' --delay 30",
+     "one password, 40 accounts, 30 s apart"
+    ],
+    [
+     "signin result=50126 | stats by ip",
+     "failed sign-ins grouped by source IP"
+    ],
+    [
+     "signin ip=203.0.113.177",
+     "every sign-in from the spraying address"
+    ]
+   ],
+   "cmds": [
+    [
+     "^spray\\b.*",
+     "[sim] 40 accounts · 1 password · delay 30 s\n[-] a.abbas@corp.example        AADSTS50126 invalid credentials\n[-] a.badr@corp.example         AADSTS50126 invalid credentials\n... 37 more failures\n[+] k.nabil@corp.example        SUCCESS — MFA required (push sent)\nDone in 20 min 12 s · 1 valid password found"
+    ],
+    [
+     "^signin\\s+result=50126\\s*\\|\\s*stats\\s+by\\s+ip$",
+     "IPAddress       failures distinct_users first               last\n203.0.113.177   39       39             2027-04-29 09:02:11 2027-04-29 09:22:05\n10.10.3.41      3        1              2027-04-29 08:11:40 2027-04-29 08:12:02"
+    ],
+    [
+     "^signin\\s+ip=203\\.0\\.113\\.177$",
+     "_time               user                   result  mfa\n2027-04-29 09:02:11 a.abbas@corp.example   50126   -\n... 38 more 50126\n2027-04-29 09:14:40 k.nabil@corp.example   500121  Push notification (denied by user)"
+    ]
+   ],
+   "q": [
+    {
+     "q": "Which account's password did the attacker get right?",
+     "accept": [
+      "k\\.nabil"
+     ],
+     "hint": "Look for the one result that is not 50126.",
+     "explain": "500121 means the password was right but MFA failed (the user denied the push). The password is compromised even though the sign-in failed."
+    },
+    {
+     "q": "What distinguishes a spray from a brute force in these numbers?",
+     "accept": [
+      "many users",
+      "distinct",
+      "one password",
+      "39 users",
+      "per user"
+     ],
+     "hint": "Compare failures to distinct users for 203.0.113.177.",
+     "explain": "39 failures over 39 distinct users from one IP: one attempt per account. A brute force shows many failures for one account. Detect on distinct users per source, not failures per user."
+    }
+   ],
+   "debrief": "Reset k.nabil's password and revoke sessions, block 203.0.113.177, and tell the user the denied push was real. Then make sure the spray rule counts distinct accounts per source over a long window (spraying is slow on purpose).",
+   "ar": "الـ spray: باسورد واحد على حسابات كتير. 500121 معناها الباسورد صح والـ MFA اترفض — غيّر الباسورد فورًا."
+  },
+  {
+   "id": "L03",
+   "title": "Purple: Kerberoasting service accounts",
+   "tool": "Simulated AD tooling + Security log",
+   "tier": 3,
+   "att": [
+    "T1558.003",
+    "T1087.002"
+   ],
+   "kind": "purple",
+   "intro": "Red team: request service tickets for accounts with SPNs and take them offline to crack. Blue team: spot the burst of RC4 service-ticket requests (event 4769). Simulated output against fictional hosts — no real tool, exploit or target is involved.",
+   "prompt": "redteam@lab:~$ ",
+   "banner": "Attacker console (simulated, ticket material redacted) and the domain controller's Security log.\nType 'help'.",
+   "help": [
+    [
+     "spn-enum corp.example",
+     "list accounts that have a service principal name"
+    ],
+    [
+     "roast --all --rc4",
+     "request a service ticket for each SPN account (RC4)"
+    ],
+    [
+     "siem winsec EventID=4769 TicketEncryptionType=0x17 | stats by Account",
+     "RC4 service tickets per requesting account"
+    ]
+   ],
+   "cmds": [
+    [
+     "^spn-enum\\b.*",
+     "SPN account     ServicePrincipalName                 PasswordLastSet  AdminCount\nsvc-sql         MSSQLSvc/srv-sql-01.corp.example:1433 2021-03-02       0\nsvc-backup      backupsvc/srv-bkp-01.corp.example    2019-11-18       1\nsvc_web         HTTP/portal.corp.example             2026-09-30       0"
+    ],
+    [
+     "^roast\\b.*",
+     "[sim] requested 3 TGS tickets as o.kamal (RC4, etype 23)\nsvc-sql     $krb5tgs$23$*svc-sql$CORP.EXAMPLE$…[redacted]\nsvc-backup  $krb5tgs$23$*svc-backup$CORP.EXAMPLE$…[redacted]\nsvc_web     $krb5tgs$23$*svc_web$CORP.EXAMPLE$…[redacted]\nOffline cracking (simulated): svc-backup → weak password found after 41 min"
+    ],
+    [
+     "^siem\\s+winsec\\s+EventID=4769.*stats\\s+by\\s+Account$",
+     "Account    tickets distinct_services encryption first\no.kamal    3       3                 0x17       2027-06-15 10:21:02\nsvc_iis    214     1                 0x12       2027-06-15 00:00:04"
+    ]
+   ],
+   "q": [
+    {
+     "q": "Which requesting account looks like Kerberoasting?",
+     "accept": [
+      "d\\.fouad"
+     ],
+     "hint": "Look at the encryption type and how many different services one user asked for.",
+     "explain": "o.kamal asked for three different services with RC4 (0x17) within a second. svc_iis asks for one service all day with AES (0x12) — normal."
+    },
+    {
+     "q": "Which cracked account is the most dangerous, and why?",
+     "accept": [
+      "svc-backup",
+      "svc_backup"
+     ],
+     "hint": "AdminCount and PasswordLastSet in spn-enum.",
+     "explain": "svc-backup: AdminCount 1 (protected/privileged group) and a password unchanged since 2019. Backup accounts can usually read every file and often the AD database."
+    }
+   ],
+   "debrief": "Reset svc-backup with a long random password (or move it to a group-managed service account), disable RC4 for service tickets where possible, alert on RC4 4769s for several services from one account, and investigate o.kamal's workstation.",
+   "ar": "Kerberoasting: طلب تذاكر RC4 لكذا خدمة من يوزر واحد. أخطر حساب svc-backup — صلاحيات عالية وباسورد قديم."
+  },
+  {
+   "id": "L04",
+   "title": "Purple: lateral movement with a remote service",
+   "tool": "Simulated remote-exec tool + Windows logs",
+   "tier": 2,
+   "att": [
+    "T1021.002",
+    "T1569.002"
+   ],
+   "kind": "purple",
+   "intro": "Red team: run a command on another server by creating a service over SMB with stolen admin credentials. Blue team: find the network logon and the service installation it leaves. Simulated output against fictional hosts — no real tool, exploit or target is involved.",
+   "prompt": "redteam@lab:~$ ",
+   "banner": "Attacker console (simulated) and Windows Security/System logs of SRV-FILE-01.\nType 'help'.",
+   "help": [
+    [
+     "remote-exec -u corp\\\\adm-infra -host SRV-FILE-01 whoami",
+     "run a command via a temporary service"
+    ],
+    [
+     "siem winsec Computer=SRV-FILE-01 EventID=4624 LogonType=3",
+     "network logons on the file server"
+    ],
+    [
+     "siem winsec Computer=SRV-FILE-01 EventID=7045",
+     "services installed on the file server"
+    ]
+   ],
+   "cmds": [
+    [
+     "^remote-exec\\b.*",
+     "[sim] SMB to SRV-FILE-01 (10.10.1.21) as corp\\adm-infra\n[sim] uploaded \\\\SRV-FILE-01\\ADMIN$\\Tmp4f2a.exe\n[sim] created service 'Tmp4f2a' → started → deleted\nnt authority\\system"
+    ],
+    [
+     "^siem\\s+winsec\\s+Computer=SRV-FILE-01\\s+EventID=4624\\s+LogonType=3$",
+     "_time               TargetUserName IpAddress   WorkstationName AuthPackage\n2027-04-16 10:41:07 adm-infra      10.10.8.12  WS-OPS-02       NTLM\n2027-04-16 09:00:01 svc-backup     10.10.1.61  SRV-BKP-01      Kerberos"
+    ],
+    [
+     "^siem\\s+winsec\\s+Computer=SRV-FILE-01\\s+EventID=7045$",
+     "_time               ServiceName ServiceFileName                         Account\n2027-04-16 10:41:08 Tmp4f2a     %SystemRoot%\\Tmp4f2a.exe               LocalSystem"
+    ]
+   ],
+   "q": [
+    {
+     "q": "From which workstation did the admin logon come?",
+     "accept": [
+      "WS-OPS-02",
+      "10\\.10\\.8\\.12"
+     ],
+     "hint": "Network logons (type 3) on the server.",
+     "explain": "WS-OPS-02 (10.10.8.12), using NTLM one second before the service appeared. Admins normally manage servers from the PAW or jump host, not a user workstation."
+    },
+    {
+     "q": "What about the service is suspicious?",
+     "accept": [
+      "random",
+      "tmp",
+      "temp",
+      "admin\\$",
+      "systemroot",
+      "short",
+      "deleted"
+     ],
+     "hint": "Name and path in 7045.",
+     "explain": "A random short name, a binary dropped in the ADMIN$ share (%SystemRoot%), LocalSystem, created and deleted within seconds — the classic remote-service execution pattern."
+    }
+   ],
+   "debrief": "Treat adm-infra's credentials as stolen: reset them, isolate WS-OPS-02, and look for the same 4624-type-3 + 7045 pair on every other server. Long term: admin logons only from PAWs, and a rule pairing 7045 with a preceding network logon.",
+   "ar": "الحركة الجانبية: logon شبكي (type 3) بحساب admin من محطة يوزر، وبعده بثانية service بإسم عشوائي في ADMIN$."
+  },
+  {
+   "id": "L05",
+   "title": "Purple: persistence and defence evasion on a workstation",
+   "tool": "Simulated post-exploitation + Sysmon",
+   "tier": 2,
+   "att": [
+    "T1547.001",
+    "T1053.005",
+    "T1685"
+   ],
+   "kind": "purple",
+   "intro": "Red team: survive a reboot and blind the defences. Blue team: find each change in Sysmon and the Security log. Simulated output against fictional hosts — no real tool, exploit or target is involved.",
+   "prompt": "redteam@lab:~$ ",
+   "banner": "Attacker console on WS-MKT-02 (simulated) and the host's Sysmon/Security events.\nType 'help'.",
+   "help": [
+    [
+     "persist runkey 'C:\\\\Users\\\\Public\\\\upd.exe'",
+     "add a Run value"
+    ],
+    [
+     "persist task 'OneDriveSync' 'C:\\\\Users\\\\Public\\\\upd.exe'",
+     "add a scheduled task"
+    ],
+    [
+     "evade defender-exclusion C:\\\\Users\\\\Public",
+     "exclude a folder from Defender"
+    ],
+    [
+     "siem sysmon Computer=WS-MKT-02 EventID=13",
+     "registry writes"
+    ],
+    [
+     "siem winsec Computer=WS-MKT-02 EventID=4698",
+     "scheduled tasks created"
+    ]
+   ],
+   "cmds": [
+    [
+     "^persist\\s+runkey\\b.*",
+     "[sim] HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\Updater = C:\\Users\\Public\\upd.exe"
+    ],
+    [
+     "^persist\\s+task\\b.*",
+     "[sim] task \\OneDriveSync created · trigger: at logon · action: C:\\Users\\Public\\upd.exe"
+    ],
+    [
+     "^evade\\s+defender-exclusion\\b.*",
+     "[sim] Set-MpPreference -ExclusionPath C:\\Users\\Public  (requires admin — succeeded)"
+    ],
+    [
+     "^siem\\s+sysmon\\s+Computer=WS-MKT-02\\s+EventID=13$",
+     "_time               Image                                       TargetObject                                                              Details\n2027-05-25 08:12:44 C:\\Users\\Public\\upd.exe                     HKU\\…\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\Updater             C:\\Users\\Public\\upd.exe\n2027-05-25 08:13:10 C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe HKLM\\SOFTWARE\\Microsoft\\Windows Defender\\Exclusions\\Paths\\C:\\Users\\Public 0x00000000"
+    ],
+    [
+     "^siem\\s+winsec\\s+Computer=WS-MKT-02\\s+EventID=4698$",
+     "_time               TaskName      TaskCommand               Account\n2027-05-25 08:12:58 \\OneDriveSync C:\\Users\\Public\\upd.exe    n.ibrahim"
+    ]
+   ],
+   "q": [
+    {
+     "q": "Which folder did the attacker exclude from Defender?",
+     "accept": [
+      "users\\\\public",
+      "users/public",
+      "public"
+     ],
+     "hint": "Sysmon 13 under Windows Defender\\Exclusions.",
+     "explain": "C:\\Users\\Public — the same folder the payload runs from. An exclusion that matches the payload's own path is a strong signal."
+    },
+    {
+     "q": "Name both persistence mechanisms.",
+     "accept": [
+      "run",
+      "task"
+     ],
+     "hint": "Run key and scheduled task.",
+     "explain": "A Run value (Updater) and a scheduled task (\\OneDriveSync, named to look like OneDrive). Remove both, the binary and the exclusion; then hunt for 'Exclusions\\Paths' writes across the estate."
+    }
+   ],
+   "debrief": "Each step left a trace: Sysmon 13 for the Run value and the Defender exclusion, 4698 for the task. Defender exclusions should be managed only by policy; any local change is worth an alert.",
+   "ar": "الاستمرار: Run key + scheduled task. والتخفي: استثناء مجلد Public من Defender — نفس مكان الملف الخبيث."
+  },
+  {
+   "id": "L06",
+   "title": "Malware static analysis: invoice_viewer.exe",
+   "tool": "Static triage (simulated)",
+   "tier": 2,
+   "att": [
+    "T1027",
+    "T1071.001"
+   ],
+   "kind": "analysis",
+   "intro": "A fictional sample recovered from WS-FIN-04 (SHA-256 on the sandbox page). Triage it statically — never run it. Find what it talks to, how it hides and how to detect it. The sample and output are simulated.",
+   "prompt": "remnux@lab:~/samples$ ",
+   "banner": "REMnux-style static triage (simulated). Type 'help'.",
+   "help": [
+    [
+     "file invoice_viewer.exe",
+     "file type"
+    ],
+    [
+     "peinfo invoice_viewer.exe",
+     "PE header, compile time, sections with entropy"
+    ],
+    [
+     "strings -n 8 invoice_viewer.exe",
+     "printable strings (pipe to grep)"
+    ],
+    [
+     "imports invoice_viewer.exe",
+     "imported functions"
+    ]
+   ],
+   "cmds": [
+    [
+     "^file\\s+invoice_viewer\\.exe$",
+     "invoice_viewer.exe: PE32+ executable (GUI) x86-64, for MS Windows, 3 sections"
+    ],
+    [
+     "^peinfo\\s+invoice_viewer\\.exe$",
+     "Compile time : 2027-03-02 04:11:09 UTC\nSubsystem    : Windows GUI\nSigned       : no\nSection  VirtualSize  RawSize  Entropy  Flags\n.text    0x1200       0x1400   6.21     R-X\n.rsrc    0x800        0xA00    3.10     R--\n.lntn    0x2E000      0x2E200  7.94     RWX\nOverlay: none"
+    ],
+    [
+     "^strings\\b.*invoice_viewer\\.exe$",
+     "!This program cannot be run in DOS mode.\nkernel32.dll\nVirtualAlloc\nVirtualProtect\nGlobal\\LanternLock_7c1e2a90\nhttps://freight-update.example/b/beacon\nMozilla/5.0 (Windows NT 10.0; Win64; x64) LanternUpdater/2.4\nSOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run\nREADME_RESTORE.txt\nvssadmin delete shadows /all /quiet"
+    ],
+    [
+     "^imports\\s+invoice_viewer\\.exe$",
+     "kernel32.dll: VirtualAlloc, VirtualProtect, LoadLibraryA, GetProcAddress, CreateMutexA\n(only 5 imports: the rest are resolved at run time)"
+    ]
+   ],
+   "q": [
+    {
+     "q": "Which section is probably packed, and what tells you?",
+     "accept": [
+      "lntn"
+     ],
+     "hint": "peinfo: entropy and flags.",
+     "explain": ".lntn: entropy 7.94 (close to 8 = compressed/encrypted), RWX and a non-standard name; with only five imports (LoadLibrary/GetProcAddress) the real code is unpacked at run time."
+    },
+    {
+     "q": "Give the C2 URL.",
+     "accept": [
+      "freight-update\\.example"
+     ],
+     "hint": "strings | grep http",
+     "explain": "https://freight-update.example/b/beacon — the TIP attributes freight-update.example to Copper Lantern."
+    },
+    {
+     "q": "What will the sample probably do at the end?",
+     "accept": [
+      "ransom",
+      "encrypt",
+      "shadow",
+      "vssadmin"
+     ],
+     "hint": "Two strings near the end.",
+     "explain": "README_RESTORE.txt and 'vssadmin delete shadows' point to ransomware (LanternLock): delete shadow copies, then encrypt."
+    }
+   ],
+   "debrief": "Without running anything: packed RWX section, a mutex (Global\\LanternLock_…) you can hunt for, a C2 URL and user agent for the proxy, a Run-key path, and ransomware strings. Block freight-update.example, hunt for the mutex and user agent, and send the hash to the sandbox.",
+   "ar": "تحليل ستاتيك: section مضغوطة (entropy 7.94)، رابط C2، mutex، ونصوص فدية — بدون تشغيل الملف."
+  },
+  {
+   "id": "L07",
+   "title": "Email forensics: the supplier's new bank details",
+   "tool": "Header analysis (simulated)",
+   "tier": 2,
+   "att": [
+    "T1566.002",
+    "T1534"
+   ],
+   "kind": "analysis",
+   "intro": "Finance received an email from 'Supplier One' asking to change bank details. Take the message apart and decide. The message is fictional.",
+   "prompt": "analyst@lab:~/mail$ ",
+   "banner": "Email workbench (simulated). Type 'help'.",
+   "help": [
+    [
+     "headers msg.eml",
+     "the full header block"
+    ],
+    [
+     "headers msg.eml | grep -i received",
+     "the delivery path"
+    ],
+    [
+     "auth msg.eml",
+     "SPF, DKIM and DMARC results"
+    ],
+    [
+     "urls msg.eml",
+     "links and attachments"
+    ]
+   ],
+   "cmds": [
+    [
+     "^headers\\s+msg\\.eml$",
+     "From: \"Supplier One Accounts\" <accounts@supp1ier-one.example>\nReply-To: finance.supplierone@freemail.example\nTo: ap@corp.example\nSubject: Updated remittance details — urgent before Friday run\nReturn-Path: <bounce@supp1ier-one.example>\nReceived: from mail.supp1ier-one.example (203.0.113.131) by mx1.corp.example\nReceived: from [10.0.0.5] (unknown [198.51.100.155]) by mail.supp1ier-one.example\nMessage-ID: <77a1@supp1ier-one.example>\nAuthentication-Results: mx1.corp.example; spf=pass smtp.mailfrom=supp1ier-one.example; dkim=pass header.d=supp1ier-one.example; dmarc=pass"
+    ],
+    [
+     "^auth\\s+msg\\.eml$",
+     "SPF   pass  (203.0.113.131 is allowed by supp1ier-one.example)\nDKIM  pass  (d=supp1ier-one.example)\nDMARC pass  (aligned with supp1ier-one.example)\nNote: the real supplier domain is supplier-one.example"
+    ],
+    [
+     "^urls\\s+msg\\.eml$",
+     "Attachment: Remittance_Update.pdf (no active content)\nLinks: none\nBody asks to reply with confirmation and to call +20 100 000 0000 (not the number on file)"
+    ]
+   ],
+   "q": [
+    {
+     "q": "Why does SPF/DKIM/DMARC 'pass' not make this safe?",
+     "accept": [
+      "supp1ier",
+      "lookalike",
+      "look-alike",
+      "typo",
+      "different domain",
+      "1 instead"
+     ],
+     "hint": "Compare the sending domain with the real one.",
+     "explain": "Authentication proves the mail came from supp1ier-one.example — a look-alike domain (digit 1 instead of l) the attacker owns. It passes because the attacker set it up properly."
+    },
+    {
+     "q": "Where would the victim's reply go?",
+     "accept": [
+      "freemail"
+     ],
+     "hint": "Reply-To.",
+     "explain": "finance.supplierone@freemail.example — a free-mail address, not the supplier."
+    }
+   ],
+   "debrief": "Classic vendor-impersonation BEC: look-alike domain with valid authentication, Reply-To to free mail, urgency, and a phone number not on file. Do not reply; call the supplier on the number already on file; block supp1ier-one.example; check whether any payment details were changed.",
+   "ar": "BEC: دومين شبيه (1 بدل l) ومصادق عليه صح، والرد رايح لإيميل مجاني — اتصل بالمورد على الرقم المسجل."
+  },
+  {
+   "id": "L08",
+   "title": "PCAP: DNS tunnelling from a workstation",
+   "tool": "tshark-style analysis (simulated)",
+   "tier": 3,
+   "att": [
+    "T1071.004",
+    "T1048.003"
+   ],
+   "kind": "analysis",
+   "intro": "The DNS log shows unusually long names from WS-ENG-11. Use packet-level statistics to confirm tunnelling and estimate how much left. The capture is simulated.",
+   "prompt": "analyst@lab:~/pcap$ ",
+   "banner": "tshark-style queries on dns_ws-eng-11.pcap (simulated). Type 'help'.",
+   "help": [
+    [
+     "dnsstat dns_ws-eng-11.pcap",
+     "queries per base domain"
+    ],
+    [
+     "dnsq dns_ws-eng-11.pcap metrics-sync.example",
+     "queries to one domain with name length"
+    ],
+    [
+     "dnsbytes dns_ws-eng-11.pcap metrics-sync.example",
+     "bytes carried in query names and TXT answers"
+    ]
+   ],
+   "cmds": [
+    [
+     "^dnsstat\\b.*",
+     "base_domain              queries  avg_name_len  types\ncorp.example             412      18            A, SRV\nmicrosoft.com            96       22            A, AAAA\nmetrics-sync.example     2,880    61            TXT\ngoogle.com               40       14            A"
+    ],
+    [
+     "^dnsq\\b.*metrics-sync\\.example$",
+     "time      qname                                                              type\n13:00:01  4a5b2c3d9e7f1a20.0001.mzxw6ytboi.metrics-sync.example              TXT\n13:00:06  4a5b2c3d9e7f1a20.0002.nbswy3dpeb3w64tmmq.metrics-sync.example      TXT\n... (one query every 5 s for 4 h; random-looking base32 labels)"
+    ],
+    [
+     "^dnsbytes\\b.*metrics-sync\\.example$",
+     "outbound in qnames : 2,880 queries × ~38 bytes of payload ≈ 109 KB\ninbound in TXT     : 2,880 answers × ~180 bytes ≈ 518 KB"
+    ]
+   ],
+   "q": [
+    {
+     "q": "Which domain is the tunnel?",
+     "accept": [
+      "metrics-sync\\.example"
+     ],
+     "hint": "dnsstat: query count, name length and record type.",
+     "explain": "metrics-sync.example: thousands of TXT queries with long, random-looking labels on a steady 5-second rhythm."
+    },
+    {
+     "q": "Roughly how much data left the host through query names?",
+     "accept": [
+      "109",
+      "~?1\\d\\d\\s*kb",
+      "100"
+     ],
+     "hint": "dnsbytes",
+     "explain": "About 109 KB outbound — small, but enough for credentials or a key file; inbound TXT (518 KB) suggests tooling or commands were delivered too."
+    }
+   ],
+   "debrief": "DNS tunnelling shows as volume, long high-entropy labels, TXT-heavy traffic and regular timing to one base domain. Block the domain at the resolver, isolate WS-ENG-11, find the process making the queries (Sysmon 22) and check what files it read.",
+   "ar": "DNS tunnelling: آلاف استعلامات TXT بأسماء طويلة عشوائية كل 5 ثواني لدومين واحد — بلوك الدومين واعزل الجهاز."
+  }
+ ]
+}

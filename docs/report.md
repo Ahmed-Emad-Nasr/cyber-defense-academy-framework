@@ -292,3 +292,33 @@ Summaries for 484 cases and 296 alerts must draw their who/where from the CMDB a
 ### Tests
 - `npm test`: 5 new (SOC data coverage and evidence times; reducer with rollback; metrics including MTTD/MTTR/accuracy/SLA; filters; conditional-access semantics).
 - Browser smoke: 15 new × desktop and mobile (12 console pages with no errors or sideways scroll; one action followed through dashboards → ITSM → network blocklist → EDR → executive → audit log; SOAR approval and rollback; CA drill-down).
+
+## Phase 8 report — VMs and hands-on labs
+
+**Gate: each VM is built from a real host's data, keeps its state, grades its tasks from that data and can be reset; every lab command advertised in help works — met.**
+
+### What it does
+- **Windows analyst workstation** (`vm/windows.html`, any of the Windows hosts with telemetry, e.g. WS-OPS-02): a forensic copy rebuilt from the host's own rows (`src/lib/vm/windows.ts`):
+  - Event Viewer — Security, System, Sysmon, Defender and DLP, with ID/text filters and the Windows XML view;
+  - Process Explorer — Sysmon 1, with user-writable paths and encoded commands highlighted;
+  - Autoruns — Run keys, services (7045), scheduled tasks (4698), Startup folder, WMI;
+  - Registry Editor and an NTFS-like File Explorer (Sysmon 11/12/13/23);
+  - Defender history and browser history (the proxy rows of the host's IP);
+  - a read-only PowerShell console — Get-Process, Get-Service, Get-ScheduledTask, Get-ItemProperty Run, Get-WinEvent -FilterHashtable, Get-MpThreatDetection, netstat, Get-DnsClientCache, Get-ChildItem, Get-FileHash, with Select-String / Select-Object -First / Measure-Object pipes; changing commands are refused;
+  - hash / strings / entropy / PE-header utilities on any file the learner picks (read locally, never uploaded).
+- **Linux server** (`vm/linux.html`): `auth.log`, `audit.log`, the nginx access log, bash histories, crontab and passwd are generated from the server's LinuxAuth, Auditd and WebAccess rows (`src/lib/vm/linux.ts`). The shell supports pipes and the usual text tools (ls, cd, cat, head, tail, grep -i/-v/-c/-E/-o, wc, sort -r/-n, uniq -c, cut, awk '{print $N}', find -name, last, lastb, ps, crontab -l, history, journalctl…); write commands are refused because it is evidence.
+- **Every VM** has auto-graded tasks whose answers are computed from that host's data (failed logons, persistence, Defender detections, external connections, top failing SSH source…), an evidence list ("+ evidence" on events, rows and command output), notes, Markdown export of findings, command history (↑/↓) and reset — all in `soc-vm`.
+- **Labs** (`vm/labs.html`, `data/training/labs.json`, 8 new, original):
+  - 5 purple-team labs (scanning, password spraying, Kerberoasting, lateral movement with a remote service, persistence and Defender exclusions). Each pairs a simulated attacker console with the defender's SIEM view of the same events;
+  - 3 analysis labs (malware static triage, vendor-impersonation email forensics, DNS tunnelling in a PCAP);
+  - the 6 original DFIR labs, playable here too.
+  Each lab has an objective, hints, findings graded by pattern, a model answer and an Arabic summary. Attack tools print canned output against fictional hosts — no exploit code, real malware or live targets.
+- `check:data` gains `scripts/checks/labs.ts`: every help command must produce lab output, patterns must compile, ATT&CK must be active, attack labs must state they are simulated.
+
+### Bugs found and fixed
+1. **Lab facts checked against the company:** the first drafts named accounts and addresses that do not exist (`adm.helmy`, `svc_sql`, `SRV-FILE-01` at 10.10.1.15). They now use real directory objects (`adm-infra`, `svc-sql`, `svc-backup`) and CMDB addresses (SRV-FILE-01 10.10.1.21, WS-OPS-02 10.10.8.12).
+2. **"Invalid time value" in the Linux VM** for web-log rows with a different timestamp format. Fixed with a tolerant parser (found by the browser smoke test).
+
+### Tests
+- `npm test`: 3 new — Linux shell results equal direct counts on the real rows; Windows PowerShell count equals the Event Viewer count; the labs gate passes and catches a dead help command.
+- Browser smoke: 8 new × desktop and mobile — 5 pages load cleanly; Windows XML view, evidence, PowerShell and a graded task that survives a reload; Linux pipes and the evidence-protection refusal; a purple lab played to the model answer.

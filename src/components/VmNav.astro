@@ -1,0 +1,25 @@
+---
+/** Sub-navigation and styles for the VMs and labs. */
+interface Props { root: string; here: string }
+const { root, here } = Astro.props;
+const LINKS: [string, string][] = [["vm/windows.html", "Windows workstation"], ["vm/linux.html", "Linux server"], ["vm/labs.html", "Hands-on labs"], ["labs.html", "PCAP & log files"]];
+---
+<nav class="cn" aria-label="Virtual machines">{LINKS.map(([h, l]) => <a href={root + h} aria-current={h === here ? "page" : undefined}>{l}</a>)}</nav>
+<style is:global>
+  .cn{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 14px;border-bottom:1px solid var(--line)}.cn a{padding:7px 10px;border-radius:6px 6px 0 0;text-decoration:none;color:var(--text)}.cn a[aria-current]{background:var(--panel);color:var(--act);font-weight:600}
+  .mut{color:var(--sub)}.ok{color:#4ade80}.bad{color:#f87171}.warn{color:#fbbf24}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.filters input,.filters select,.btn{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:inherit;font-size:14px;max-width:100%}
+  .btn{cursor:pointer}.btn.sm{padding:1px 7px;font-size:12px}.btn.pri{background:var(--act);color:#111;border-color:var(--act);font-weight:600}
+  .vmgrid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px}@media(max-width:900px){.vmgrid{grid-template-columns:1fr}}
+  .desk{min-width:0;background:#0d1320;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .taskbar{display:flex;flex-wrap:wrap;gap:2px;background:#1b2433;padding:4px;border-bottom:1px solid var(--line)}.taskbar button{background:none;border:0;color:var(--text);padding:6px 10px;border-radius:6px;cursor:pointer;font:inherit;font-size:13px}.taskbar button.on{background:#2b3b55;color:var(--act)}
+  .win{padding:10px;max-height:640px;overflow:auto}
+  table.t{border-collapse:collapse;width:100%;font-size:13px}table.t th,table.t td{padding:5px 7px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}table.t th{background:var(--panel);position:sticky;top:0}
+  tr.sus td{background:rgba(251,191,36,.10)}tr.selrow td{background:rgba(163,234,42,.12)}.cmd{font:12px "JetBrains Mono",monospace;overflow-wrap:anywhere}
+  .split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:10px}
+  pre.code{background:#0b1018;border:1px solid var(--line);border-radius:8px;padding:10px;overflow:auto;font:12px/1.45 "JetBrains Mono",monospace;color:#cfe3ff;max-height:420px;white-space:pre-wrap;overflow-wrap:anywhere}
+  .term{font:13px/1.45 "JetBrains Mono",monospace;color:#d7e3f4;padding:10px;min-height:380px;max-height:560px;overflow:auto;background:#0b0f16}.term pre{margin:0 0 6px;white-space:pre-wrap;overflow-wrap:anywhere}.term .pl{color:#a3ea2a;white-space:pre-wrap}.term input{background:none;border:0;color:#fff;font:inherit;outline:none;width:60%;min-width:120px}
+  .side{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;min-width:0}.side h3{margin:4px 0 8px;font-size:15px}.task{margin:0 0 10px;font-size:13px}.task input{display:block;width:100%;margin-top:4px;background:#0d1320;color:var(--text);border:1px solid var(--line);border-radius:6px;padding:5px}
+  .side textarea{width:100%;background:#0d1320;color:var(--text);border:1px solid var(--line);border-radius:6px}.ev{padding-left:16px;font-size:12px}
+  .card{background:#0d1320;border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0}
+</style>

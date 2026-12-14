@@ -121,6 +121,9 @@ export function generateLegacyData(data: Record<string, any>) {
   /* Phase 7: SOC consoles data (dashboards, EDR, identity, network, email, ITSM, SOAR) */
   write("assets/data/soc.js", `${COPYRIGHT}\nwindow.CDA_SOC=${json({ ...buildSocData(data, reg), rules: detections().rules.map(r => r.id) })};\n`);
 
+  /* Phase 8: hands-on labs (new purple/analysis labs + the original DFIR labs) */
+  write("assets/data/labs.js", `${COPYRIGHT}\nwindow.CDA_LABS=${json({ labs: data["training/labs.json"].labs, dfir: data["training/dfir.json"] })};\n`);
+
   /* Practice modules */
   for (let n = 1; n <= 12; n++) write(`data/m${n}.js`, `${COPYRIGHT}window.DQ=window.DQ||{};window.DQ[${n}]=${json(data[`practice/m${n}.json`])};\n`);
   write("data/advanced.js", `${COPYRIGHT}\nwindow.DQ_ADVANCED=${json(data["practice/advanced.json"])};\n`);
@@ -132,7 +135,7 @@ export async function bundleClient(outRoot = PUB) {
     external: ["js-yaml"], jsx: "automatic", jsxImportSource: "preact", logLevel: "warning",
   };
   await esbuild.build({ ...common, entryPoints: [path.join(ROOT, "src/client/legacy-lib.entry.ts")], outfile: path.join(outRoot, "assets/lib/cda-lib.js"), banner: { js: COPYRIGHT } });
-  for (const [entry, out] of [["route-index.entry.tsx", "route-index.js"], ["entity-search.entry.tsx", "entity-search.js"], ["entity-page.entry.ts", "entity.js"], ["entity-panel.entry.ts", "entity-panel.js"], ["cmdb-table.entry.tsx", "cmdb-table.js"], ["summary.entry.ts", "summary.js"], ["detections.entry.ts", "detections.js"], ["tip.entry.tsx", "tip.js"], ["soc.entry.tsx", "soc.js"]]) {
+  for (const [entry, out] of [["route-index.entry.tsx", "route-index.js"], ["entity-search.entry.tsx", "entity-search.js"], ["entity-page.entry.ts", "entity.js"], ["entity-panel.entry.ts", "entity-panel.js"], ["cmdb-table.entry.tsx", "cmdb-table.js"], ["summary.entry.ts", "summary.js"], ["detections.entry.ts", "detections.js"], ["tip.entry.tsx", "tip.js"], ["soc.entry.tsx", "soc.js"], ["vm.entry.tsx", "vm.js"]]) {
     await esbuild.build({ ...common, entryPoints: [path.join(ROOT, "src/client", entry)], outfile: path.join(outRoot, "assets/islands", out), banner: { js: COPYRIGHT } });
   }
   // the rule editor bundles its own js-yaml (load + dump); the legacy yaml-lite.js only parses
@@ -150,6 +153,7 @@ export function writeServiceWorker(dir: string) {
     ...list("detections", /\.html$/).sort(), // detection library, rule pages, editor
     ...list("tip", /\.html$/).sort(), // threat intelligence platform
     ...list("soc", /\.html$/).sort(), // SOC consoles
+    ...list("vm", /\.html$/).sort(), // VMs and labs
     "manifest.webmanifest", "imgs/app-icon.svg",
     ...list("assets", /\.(js|css|woff2)$/).sort(),
     ...list("data", /^m\d+\.js$|^advanced\.js$/).sort((a, b) => a.localeCompare(b, "en", { numeric: true })),

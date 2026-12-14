@@ -1,0 +1,12 @@
+---
+import Base from "../../layouts/Base.astro";
+import VmNav from "../../components/VmNav.astro";
+---
+<Base title="Windows analyst workstation" root="../" wide>
+  <h1>Windows analyst workstation</h1>
+  <VmNav root="../" here="vm/windows.html" />
+  <p>A forensic copy of a real Dark Souls workstation, rebuilt from its own logs: Event Viewer (Security, System, Sysmon, Defender) with XML view, Process Explorer, Autoruns, services and scheduled tasks, Registry Editor, File Explorer, Defender history, browser history, a read-only PowerShell console and hash/strings/PE utilities. Tasks are graded from the host's own data.</p>
+  <div id="vm" data-view="windows"><p class="mut">Starting the VM…</p></div>
+  <script is:inline>window.CDA_ROOT="../";</script>
+  <script is:inline src="../assets/islands/vm.js"></script>
+</Base>

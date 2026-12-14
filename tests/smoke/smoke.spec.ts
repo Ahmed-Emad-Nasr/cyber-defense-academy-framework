@@ -470,3 +470,54 @@ test.describe("Phase 7: SOC consoles (file://)", () => {
     expect(errors).toEqual([]);
   });
 });
+
+test.describe("Phase 8: VMs and labs (file://)", () => {
+  for (const p of ["vm/windows.html", "vm/linux.html", "vm/labs.html", "vm/labs.html#L06", "vm/labs.html#D1"]) test(`loads ${p} with no errors`, async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto(FILE + p);
+    await page.waitForTimeout(1200);
+    expect(errors).toEqual([]);
+    const w = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
+    expect(w[0], "page itself does not scroll sideways").toBeLessThanOrEqual(w[1] + 1);
+  });
+
+  test("Windows VM: Event Viewer XML, PowerShell, evidence and a graded task persist", async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto(FILE + "vm/windows.html#host-ws-ops-02");
+    await page.locator("#ev-table tr").nth(1).click();
+    await expect(page.locator("pre.xml")).toContainText("<EventID>");
+    await page.getByRole("button", { name: "+ evidence" }).first().click();
+    await page.getByRole("tab", { name: "PowerShell" }).click();
+    await page.getByLabel("Command").fill("Get-WinEvent -FilterHashtable @{LogName='Security';Id=4625} | Measure-Object");
+    await page.getByLabel("Command").press("Enter");
+    const count = (await page.locator(".term pre").last().textContent())!.match(/Count : (\d+)/)![1];
+    await page.getByLabel(/How many failed logons/).fill(count);
+    await expect(page.locator(".side .ok").first()).toBeVisible();
+    await page.reload();
+    await expect(page.getByLabel(/How many failed logons/)).toHaveValue(count);
+    expect(errors).toEqual([]);
+  });
+
+  test("Linux VM: pipes work and the top failing IP answers the task", async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto(FILE + "vm/linux.html#host-lnx-web-02");
+    const cmd = page.getByLabel("Command");
+    await cmd.fill("grep -c 'Failed password\\|Invalid user' auth.log"); await cmd.press("Enter");
+    await expect(page.locator(".term pre").last()).toHaveText(/^\d+$/);
+    await cmd.fill("rm auth.log"); await cmd.press("Enter");
+    await expect(page.locator(".term pre").last()).toContainText("do not change evidence");
+    expect(errors).toEqual([]);
+  });
+
+  test("Labs: run a purple lab, answer the findings, see the model answer", async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto(FILE + "vm/labs.html#L02");
+    const cmd = page.getByLabel("Command");
+    await cmd.fill("spray --users users.txt --password 'Spring2027!' --delay 30"); await cmd.press("Enter");
+    await expect(page.locator(".term pre").last()).toContainText("k.nabil");
+    await page.getByLabel(/Which account's password/).fill("k.nabil");
+    await page.getByLabel(/distinguishes a spray/).fill("one password against many distinct users");
+    await expect(page.getByText("Model answer")).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+});

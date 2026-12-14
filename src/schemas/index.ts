@@ -192,6 +192,8 @@ export const DATA_FILES: Record<string, z.ZodType> = {
   "company/governance.json": Governance,
   "company/clock.json": z.looseObject({ timezone: nonEmpty, epoch: z.iso.datetime(), speed: z.number().positive() }),
   "company/conditional-access.json": z.looseObject({ policies: z.array(z.looseObject({ id: id("ca-"), name: nonEmpty, state: z.enum(["enabled", "report-only", "disabled"]), apps: z.union([z.literal("all"), z.array(nonEmpty)]), conditions: z.record(z.string(), z.unknown()), grant: z.enum(["mfa", "block", "compliant"]) })) }),
+  "training/labs.json": z.looseObject({ labs: z.array(z.looseObject({ id: z.string().regex(/^L\d{2}$/), title: nonEmpty, tool: nonEmpty, tier: z.number().int().min(1).max(4), att: z.array(z.string().regex(/^T\d{4}(\.\d{3})?$/)), kind: z.enum(["purple", "analysis"]), intro: nonEmpty, prompt: nonEmpty, banner: nonEmpty,
+    help: z.array(z.tuple([nonEmpty, nonEmpty])).min(2), cmds: z.array(z.tuple([nonEmpty, nonEmpty])).min(2), q: z.array(z.looseObject({ q: nonEmpty, accept: z.array(nonEmpty).min(1), hint: nonEmpty, explain: nonEmpty })).min(2), debrief: nonEmpty, ar: nonEmpty })) }),
   "ti/indicators.json": Indicators,
   "ti/intel.json": Intel,
   "ti/objects.json": TiObjects,

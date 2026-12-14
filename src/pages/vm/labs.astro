@@ -1,0 +1,12 @@
+---
+import Base from "../../layouts/Base.astro";
+import VmNav from "../../components/VmNav.astro";
+---
+<Base title="Hands-on labs" root="../" wide>
+  <h1>Hands-on labs</h1>
+  <VmNav root="../" here="vm/labs.html" />
+  <p>Purple-team labs pair a simulated attack technique with the defender's view of the same events; analysis labs cover malware static triage, email forensics and DNS tunnelling; the original DFIR labs (memory, KAPE, Velociraptor, live response, Zeek, REMnux) are here too. Attack tools print canned, educational output against fictional hosts — no exploit code, real malware or live targets.</p>
+  <div id="vm" data-view="labs"><p class="mut">Starting the VM…</p></div>
+  <script is:inline>window.CDA_ROOT="../";</script>
+  <script is:inline src="../assets/islands/vm.js"></script>
+</Base>

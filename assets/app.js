@@ -1,4 +1,4 @@
-/* SOC & Cybersecurity Diploma · Practice
+/* Practice · Cyber Defense Academy Framework
    © 2026 Ahmed Emad Eldeen Nasr. All rights reserved. Copying or redistribution is not allowed. */
 (function () {
 "use strict";
@@ -213,7 +213,7 @@ function route() {
 
 /* ---------- home ---------- */
 function homeView() {
-  VIEW = "home"; nav("home"); $("#crumb").innerHTML = ""; document.title = "SOC & Cybersecurity Diploma · Practice";
+  VIEW = "home"; nav("home"); $("#crumb").innerHTML = ""; document.title = "Practice · Cyber Defense Academy Framework";
   const T = totals(), R = rankInfo();
   const mods = META.mods.map(m => { let n = 0, ok = 0, an = 0; for (const k in S.a) { if (META.setmod[k.split("|")[0]] !== m.id) continue; const a = S.a[k]; if ("ok" in a) { n++; an++; if (a.ok) ok++ } else if (a.r != null) n++ } return { m, n, ok, an } });
   const last = S.last && META.mods.find(m => m.id === S.last.m);

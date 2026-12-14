@@ -7488,6 +7488,13 @@
    "src": "observed"
   },
   {
+   "id": "mbx-a-mansour-corp-example",
+   "address": "a.mansour@corp.example",
+   "kind": "user",
+   "owner": "per-a-mansour",
+   "src": "observed"
+  },
+  {
    "id": "mbx-a-morad-corp-example",
    "address": "a.morad@corp.example",
    "kind": "user",
@@ -7532,6 +7539,13 @@
   {
    "id": "mbx-adm-infra-corp-example",
    "address": "adm-infra@corp.example",
+   "kind": "shared",
+   "owner": null,
+   "src": "observed"
+  },
+  {
+   "id": "mbx-adm-helpdesk-corp-example",
+   "address": "adm.helpdesk@corp.example",
    "kind": "shared",
    "owner": null,
    "src": "observed"
@@ -7590,6 +7604,13 @@
    "address": "cfo@corp.example",
    "kind": "shared",
    "owner": null,
+   "src": "observed"
+  },
+  {
+   "id": "mbx-d-ashraf-corp-example",
+   "address": "d.ashraf@corp.example",
+   "kind": "user",
+   "owner": "per-d-ashraf",
    "src": "observed"
   },
   {
@@ -7691,6 +7712,13 @@
    "src": "observed"
   },
   {
+   "id": "mbx-h-adel-corp-example",
+   "address": "h.adel@corp.example",
+   "kind": "user",
+   "owner": "per-h-adel",
+   "src": "observed"
+  },
+  {
    "id": "mbx-h-awad-corp-example",
    "address": "h.awad@corp.example",
    "kind": "user",
@@ -7737,6 +7765,13 @@
    "address": "h.tawfik@corp.example",
    "kind": "user",
    "owner": "per-h-tawfik",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-h-wahba-corp-example",
+   "address": "h.wahba@corp.example",
+   "kind": "user",
+   "owner": "per-h-wahba",
    "src": "observed"
   },
   {
@@ -7975,6 +8010,13 @@
    "address": "n.hamdy@corp.example",
    "kind": "user",
    "owner": "per-n-hamdy",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-n-ibrahim-corp-example",
+   "address": "n.ibrahim@corp.example",
+   "kind": "user",
+   "owner": "per-n-ibrahim",
    "src": "observed"
   },
   {
@@ -8248,6 +8290,13 @@
    "address": "w.ali@corp.example",
    "kind": "user",
    "owner": "per-w-ali",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-w-amin-corp-example",
+   "address": "w.amin@corp.example",
+   "kind": "user",
+   "owner": "per-w-amin",
    "src": "observed"
   },
   {

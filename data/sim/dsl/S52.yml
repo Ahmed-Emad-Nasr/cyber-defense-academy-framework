@@ -1,0 +1,95 @@
+id: S52
+title: "Unpatched at the edge: exploited server CVEs"
+level: Hard
+tier: L2
+cat: Web & servers
+start: "2027-11-02T07:00:00Z"
+dur: 3600
+skills: [Web server logs, IIS and SharePoint, Apache Tomcat, sudo, Auditd, Exploit triage]
+blurb: "Three internet-facing services and a developer build host light up in one hour. Some exploits worked, one was blocked by configuration, and one 'attack' is the paid penetration tester. Prove which is which from the logs."
+objectives: ["Confirm or rule out exploitation success from what the server did next, not from the request alone", "Use configuration and change records to separate real attacks from planned tests", "Recognise a local privilege-escalation exploit in shell history and close a look-alike false positive"]
+prerequisites: ["HTTP methods and status codes", "Sysmon event IDs 1 and 11", "Linux auditd execve records"]
+attack: [T1190, T1505.003, T1059.001, T1068, T1548.003, T1136.001]
+evidence: [WebAccess, Sysmon, Auditd, LinuxAuth, Firewall]
+notes:
+  - [IT, "SRV-WEB-03 runs the on-premises SharePoint Server 2019 intranet (sp.corp.example). It is three cumulative updates behind; patching is tracked in CHG-23017 for this weekend."]
+  - [Engineering, "LNX-WEB-02 runs the Apache Tomcat order portal (orders.corp.example). The default servlet is read-only (readonly=true) and sessions are held in memory, not in files."]
+  - [Security, "External penetration test by Northgate Assurance from 203.0.113.216 against orders.corp.example on 2–3 November (CHG-23020)."]
+  - [Engineering, "LNX-BUILD-01 hosts developer shells; its sudo package (1.9.16p2) is on the vulnerability list for CVE-2025-32463. LNX-BLD-02 builds images every night with a cron job that uses chroot."]
+  - [SharePoint, "s.lotfy (HR) is the intranet site owner and edits web parts from WS-HR-02."]
+events:
+  WebAccess:
+    - {at: "+00:05:10", Computer: SRV-WEB-03, clientip: 203.0.113.208, method: GET, uri: "/_layouts/15/start.aspx", status: 302, bytes: 412, referer: "-", user: "-", useragent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:120.0) Gecko/20100101 Firefox/120.0"}
+    - {at: "+00:06:02", Computer: SRV-WEB-03, clientip: 203.0.113.208, method: POST, uri: "/_layouts/15/ToolPane.aspx?DisplayMode=Edit&a=/ToolPane.aspx", status: 200, bytes: 7699, referer: "/_layouts/SignOut.aspx", user: "-", useragent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:120.0) Gecko/20100101 Firefox/120.0"}
+    - {at: "+00:06:41", Computer: SRV-WEB-03, clientip: 203.0.113.208, method: GET, uri: "/_layouts/15/spinstall0.aspx", status: 200, bytes: 1310, referer: "-", user: "-", useragent: "curl/8.4.0"}
+    - {at: "+00:07:30", Computer: SRV-WEB-03, clientip: 203.0.113.208, method: GET, uri: "/_layouts/15/spinstall0.aspx", status: 200, bytes: 1310, referer: "-", user: "-", useragent: "curl/8.4.0"}
+    - {at: "+00:14:00", Computer: LNX-WEB-02, clientip: 203.0.113.215, method: PUT, uri: "/nxq7.session", status: 403, bytes: 1506, referer: "-", user: "-", useragent: "python-requests/2.31.0", content_type: "application/x-java-serialized-object", content_range: "bytes 0-1505/1506"}
+    - {at: "+00:14:06", Computer: LNX-WEB-02, clientip: 203.0.113.215, method: GET, uri: "/orders/", status: 200, bytes: 5120, referer: "-", user: "-", useragent: "python-requests/2.31.0", cookie: "JSESSIONID=.nxq7"}
+    - {at: "+00:22:00", Computer: SRV-WEB-03, clientip: 10.10.4.12, method: POST, uri: "/sites/intranet/_layouts/15/ToolPane.aspx?DisplayMode=Edit&WebPartId=hr-news", status: 200, bytes: 6120, referer: "/sites/intranet/SitePages/Home.aspx", user: "CORP\\s.lotfy", useragent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36 Edg/131.0"}
+    - {at: "+00:26:10", Computer: LNX-WEB-02, clientip: 203.0.113.216, method: POST, uri: "/orders/upload.jsp", status: 200, bytes: 1506, referer: "-", user: "-", useragent: "Northgate-Assurance-Scanner/3.2", content_type: "multipart/form-data", file: FILE.jsp}
+    - {at: "+00:26:11", Computer: LNX-WEB-02, clientip: 203.0.113.216, method: POST, uri: "/orders/upload.jsp", status: 200, bytes: 1506, referer: "-", user: "-", useragent: "Northgate-Assurance-Scanner/3.2", content_type: "multipart/form-data", file: FILE.jsp}
+    - {at: "+00:26:12", Computer: LNX-WEB-02, clientip: 203.0.113.216, method: GET, uri: "/orders/file.jsp", status: 404, bytes: 280, referer: "-", user: "-", useragent: "Northgate-Assurance-Scanner/3.2"}
+  Sysmon:
+    - {at: "+00:06:05", Computer: SRV-WEB-03, EventID: 1, User: "CORP\\svc_web", Image: 'C:\Windows\System32\cmd.exe', ParentImage: 'C:\Windows\System32\inetsrv\w3wp.exe', CommandLine: "cmd.exe /c powershell.exe -nop -w hidden -enc JABwAD0AIgBDADoAXABQAHIAbwBnAHIAYQBtACAARgBpAGwAZQBzAFwAQwBvAG0AbQBvAG4A", ProcessId: 7312}
+    - {at: "+00:06:06", Computer: SRV-WEB-03, EventID: 1, User: "CORP\\svc_web", Image: 'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe', ParentImage: 'C:\Windows\System32\cmd.exe', CommandLine: "powershell.exe -nop -w hidden -enc JABwAD0AIgBDADoAXABQAHIAbwBnAHIAYQBtACAARgBpAGwAZQBzAFwAQwBvAG0AbQBvAG4A", ProcessId: 7340}
+    - {at: "+00:06:08", Computer: SRV-WEB-03, EventID: 11, User: "CORP\\svc_web", Image: 'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe', TargetFilename: 'C:\Program Files\Common Files\microsoft shared\Web Server Extensions\16\TEMPLATE\LAYOUTS\spinstall0.aspx', ProcessId: 7340}
+    - {at: "+00:09:00", Computer: SRV-WEB-03, EventID: 1, User: "CORP\\svc_web", Image: 'C:\Windows\System32\cmd.exe', ParentImage: 'C:\Windows\System32\inetsrv\w3wp.exe', CommandLine: "cmd.exe /c whoami /all & ipconfig /all & net group \"domain admins\" /domain", ProcessId: 7418}
+  Auditd:
+    - {at: "+00:14:30", Computer: LNX-WEB-02, User: tomcat, Exe: /usr/bin/java, CommandLine: "java -Dcatalina.base=/opt/tomcat org.apache.catalina.startup.Bootstrap start", ParentExe: /usr/lib/systemd/systemd}
+    - {at: "+00:31:00", Computer: LNX-BUILD-01, User: y.tarek, Exe: /usr/bin/mkdir, CommandLine: "mkdir -p woot/etc libnss_", ParentExe: /usr/bin/bash}
+    - {at: "+00:31:10", Computer: LNX-BUILD-01, User: y.tarek, Exe: /usr/bin/bash, CommandLine: "echo passwd: /woot1337 > woot/etc/nsswitch.conf", ParentExe: /usr/bin/bash}
+    - {at: "+00:31:20", Computer: LNX-BUILD-01, User: y.tarek, Exe: /usr/bin/gcc, CommandLine: "gcc -shared -fPIC -Wl,-init,woot -o libnss_/woot1337.so.2 woot1337.c", ParentExe: /usr/bin/bash}
+    - {at: "+00:31:40", Computer: LNX-BUILD-01, User: y.tarek, Exe: /usr/bin/sudo, CommandLine: "sudo -R woot woot", ParentExe: /usr/bin/bash}
+    - {at: "+00:31:41", Computer: LNX-BUILD-01, User: root, Exe: /usr/bin/bash, CommandLine: "/bin/bash", ParentExe: /usr/bin/sudo}
+    - {at: "+00:32:30", Computer: LNX-BUILD-01, User: root, Exe: /usr/bin/cat, CommandLine: "cat /etc/shadow", ParentExe: /usr/bin/bash}
+    - {at: "+00:33:10", Computer: LNX-BUILD-01, User: root, Exe: /usr/sbin/useradd, CommandLine: "useradd -m -s /bin/bash -G sudo sysupd", ParentExe: /usr/bin/bash}
+    - {at: "+00:45:00", Computer: LNX-BLD-02, User: root, Exe: /usr/sbin/chroot, CommandLine: "chroot /srv/buildroot /usr/bin/make image", ParentExe: /usr/sbin/cron}
+  LinuxAuth:
+    - {at: "+00:30:05", Computer: LNX-BUILD-01, ProcessName: sshd, User: y.tarek, SrcIp: 10.20.7.6, Action: accepted, SyslogMessage: "Accepted publickey for y.tarek from 10.20.7.6 port 51544 ssh2"}
+    - {at: "+00:31:40", Computer: LNX-BUILD-01, ProcessName: sudo, User: y.tarek, SrcIp: "", Action: command, SyslogMessage: "y.tarek : TTY=pts/2 ; PWD=/home/y.tarek/tmp ; USER=root ; CHROOT=woot ; COMMAND=woot"}
+    - {at: "+00:33:12", Computer: LNX-BUILD-01, ProcessName: useradd, User: root, SrcIp: "", Action: user-added, SyslogMessage: "new user: name=sysupd, UID=1007, GID=1007, home=/home/sysupd, shell=/bin/bash"}
+    - {at: "+00:45:00", Computer: LNX-BLD-02, ProcessName: CRON, User: root, SrcIp: "", Action: session, SyslogMessage: "pam_unix(cron:session): session opened for user root(uid=0) by (uid=0)"}
+  Firewall:
+    - {at: "+00:06:02", src_ip: 203.0.113.208, dest_ip: 10.30.1.20, dest_port: 443, proto: tcp, action: allow, rule: web, bytes: 9120}
+    - {at: "+00:14:00", src_ip: 203.0.113.215, dest_ip: 10.20.0.12, dest_port: 443, proto: tcp, action: allow, rule: web, bytes: 2140}
+    - {at: "+00:26:10", src_ip: 203.0.113.216, dest_ip: 10.20.0.12, dest_port: 443, proto: tcp, action: allow, rule: web, bytes: 4410}
+alerts:
+  - {id: 105201, attack: [T1190, T1505.003], at: "+00:06:20", rule: "Unauthenticated POST to SharePoint ToolPane with a sign-out referer (CVE-2025-53770)", type: Web Attack, sev: CRITICAL, datasource: web, kind: tp-escalate, role: Security Analyst, diff: Hard,
+     fields: {hostname: SRV-WEB-03, source_ip: 203.0.113.208, destination_ip: 10.30.1.20, method: POST, requested_url: "/_layouts/15/ToolPane.aspx?DisplayMode=Edit&a=/ToolPane.aspx", referer: "/_layouts/SignOut.aspx", content_length: 7699, user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:120.0) Gecko/20100101 Firefox/120.0", device_action: Allowed, trigger_reason: "Unauthenticated POST with a large body to ToolPane.aspx and a spoofed sign-out referer, the request pattern of the ToolShell chain."},
+     l1: "The POST has no user and the referer is the sign-out page. I did not check what the server did after the request.",
+     pb: {family: web, attackType: "Deserialisation / RCE", planned: false, dir: "Internet → Company", success: true},
+     iocs: [203.0.113.208, spinstall0.aspx], ents: [SRV-WEB-03], why: "Classic ToolShell pattern on an unpatched farm: unauthenticated POST to ToolPane.aspx with a SignOut referer. Three seconds later w3wp.exe started cmd.exe and an encoded PowerShell that wrote spinstall0.aspx into LAYOUTS, and the same IP then fetched that page twice (machine-key theft). The exploit succeeded.", acts: "Escalate; isolate SRV-WEB-03 from the internet, remove spinstall0.aspx, rotate the ASP.NET machine keys and restart IIS once CHG-23017 patches are in, block 203.0.113.208 and hunt for other farms.", ar: "ToolShell نجح: POST بدون مستخدم وبعده w3wp شغّل PowerShell كتب spinstall0.aspx والمهاجم سحبه — صعّد واعزل وغيّر الـ machine keys.",
+     check: "index=web Computer=SRV-WEB-03 clientip=203.0.113.208", hint: "Do not stop at the request: what did w3wp.exe start a few seconds later?"}
+  - {id: 105202, attack: [T1505.003, T1059.001], at: "+00:06:30", rule: "ASPX file written to the SharePoint LAYOUTS folder by PowerShell", type: Web Shell, sev: CRITICAL, datasource: sysmon, kind: tp-escalate, role: Incident Responder, diff: Medium,
+     fields: {hostname: SRV-WEB-03, process: powershell.exe, parent: cmd.exe, grandparent: w3wp.exe, file_created: 'C:\Program Files\Common Files\microsoft shared\Web Server Extensions\16\TEMPLATE\LAYOUTS\spinstall0.aspx', user: "CORP\\svc_web", device_action: Allowed},
+     pb: {family: endpoint, indicator: "Unexpected file or persistence change", blocked: false, c2: true},
+     iocs: [spinstall0.aspx, 203.0.113.208], ents: [SRV-WEB-03, svc_web], why: "The IIS worker spawned a shell that dropped an ASPX page into LAYOUTS; the attacker requested it twice from 203.0.113.208. This is the web shell of the 105201 chain.", acts: "Escalate with 105201; collect and delete spinstall0.aspx, rotate machine keys, review IIS logs for every request to the page.", ar: "ويب شيل اتكتب في LAYOUTS من w3wp — نفس حادثة ToolShell.",
+     check: "index=sysmon Computer=SRV-WEB-03 EventID=11", hint: "Who wrote the file, and has anyone requested it since?"}
+  - {id: 105203, attack: [], at: "+00:22:10", rule: "Large POST to a SharePoint ToolPane page", type: Web Attack, sev: MEDIUM, datasource: web, kind: benign, role: Security Analyst, diff: Easy,
+     fields: {hostname: SRV-WEB-03, source_ip: 10.10.4.12, user: "CORP\\s.lotfy", method: POST, requested_url: "/sites/intranet/_layouts/15/ToolPane.aspx?DisplayMode=Edit&WebPartId=hr-news", referer: "/sites/intranet/SitePages/Home.aspx", content_length: 6120, device_action: Allowed},
+     pb: {family: web, attackType: "Not an attack", planned: false, dir: "Company → Company", success: false},
+     ents: [SRV-WEB-03, s.lotfy, WS-HR-02], why: "Authenticated site owner editing the HR news web part from her own workstation (WS-HR-02); referer is the site's home page and w3wp.exe started nothing afterwards. Compare with 105201.", acts: "Close as false positive (normal web-part editing); tune the rule to require an unauthenticated request.", ar: "صاحبة الموقع بتعدّل web part من جهازها — مش هجوم.",
+     check: "index=web Computer=SRV-WEB-03 clientip=10.10.4.12", hint: "Who sent it, from where, and was the user authenticated?"}
+  - {id: 105204, attack: [T1190], at: "+00:14:20", rule: "Partial PUT of a serialized Java session file to Tomcat (CVE-2025-24813)", type: Web Attack, sev: HIGH, datasource: web, kind: tp-contained, role: Incident Responder, diff: Hard,
+     fields: {hostname: LNX-WEB-02, source_ip: 203.0.113.215, destination_ip: 10.20.0.12, method: PUT, requested_url: "/nxq7.session", content_type: "application/x-java-serialized-object", content_range: "bytes 0-1505/1506", status: 403, device_action: Allowed},
+     l1: "Looks like the Tomcat deserialisation exploit. Not sure if the file was written.",
+     pb: {family: web, attackType: "Deserialisation / RCE", planned: false, dir: "Internet → Company", success: false},
+     iocs: [203.0.113.215, nxq7.session], ents: [LNX-WEB-02], why: "A real exploitation attempt (partial PUT of a serialized session, then a request with JSESSIONID=.nxq7). It failed: the default servlet is read-only so the PUT got 403, sessions are not file-based, the follow-up request returned the normal page and the Tomcat process started nothing. True positive, not successful.", acts: "Block 203.0.113.215 at the edge, keep readonly=true, confirm Tomcat is on a fixed release; close as true positive without escalation.", ar: "محاولة استغلال حقيقية بس فشلت (403 والسيرفر read-only) — TP من غير تصعيد.",
+     check: "index=web Computer=LNX-WEB-02 clientip=203.0.113.215", hint: "Read the status code, then look at the request that followed."}
+  - {id: 105205, attack: [T1190], at: "+00:26:30", rule: "Case-variant JSP upload race against Tomcat (CVE-2024-50379)", type: Web Attack, sev: HIGH, datasource: web, kind: authorised, role: Security Analyst, diff: Medium,
+     fields: {hostname: LNX-WEB-02, source_ip: 203.0.113.216, method: POST, requested_url: "/orders/upload.jsp", uploaded_file: FILE.jsp, content_type: "multipart/form-data", device_action: Allowed},
+     l1: "Upload of FILE.jsp while file.jsp already exists. Escalating for review.",
+     pb: {family: web, attackType: "Malicious file upload", planned: true, dir: "Internet → Company", success: false},
+     ents: [LNX-WEB-02], why: "The source IP, user agent and date match the approved external test (CHG-23020). It also could not work: the server's filesystem is case-sensitive and /orders/file.jsp returned 404.", acts: "Close as false positive (authorised penetration test); add the attempt to the test findings.", ar: "اختبار اختراق معتمد بتذكرة CHG-23020 — مش حادثة.",
+     check: "index=web clientip=203.0.113.216", hint: "Is this IP in the notes?"}
+  - {id: 105206, attack: [T1068, T1548.003, T1136.001], at: "+00:31:45", rule: "sudo run with the chroot option by a non-admin user (CVE-2025-32463)", type: Privilege Escalation, sev: HIGH, datasource: auditd, kind: tp-escalate, role: Incident Responder, diff: Medium,
+     fields: {hostname: LNX-BUILD-01, ip_address: 10.20.0.184, process: bash, process_user: root, parent_process: sudo, command_line: "sudo -R woot woot", trigger_reason: "sudo -R with a user-controlled directory followed by a root shell", device_action: Allowed},
+     l1: "sudo -R seen on the build host. Could be a developer testing something.",
+     pb: {family: endpoint, indicator: "Exploit / vulnerability pattern", blocked: false, c2: false},
+     iocs: [woot1337.so.2, sysupd], ents: [LNX-BUILD-01, y.tarek], why: "y.tarek built a fake nsswitch.conf and a shared library in a folder he controls, ran sudo -R into it and got a root bash on a vulnerable sudo (1.9.16p2); as root he read /etc/shadow and created the sudo-capable account sysupd. Successful local privilege escalation.", acts: "Escalate; disable sysupd and y.tarek's access, isolate LNX-BUILD-01, upgrade sudo to 1.9.17p1 or later, rotate credentials from /etc/shadow.", ar: "استغلال sudo -R نجح وعمل root ويوزر جديد sysupd — صعّد واعزل وحدّث sudo.",
+     check: "index=linux Computer=LNX-BUILD-01 User=root", hint: "What ran as root right after sudo -R?"}
+  - {id: 105207, attack: [], at: "+00:45:20", rule: "chroot executed on a build server", type: Privilege Escalation, sev: LOW, datasource: auditd, kind: fp, role: Security Analyst, diff: Easy,
+     fields: {hostname: LNX-BLD-02, process: chroot, process_user: root, parent_process: cron, command_line: "chroot /srv/buildroot /usr/bin/make image", device_action: Allowed},
+     pb: {family: endpoint, indicator: "Suspicious process or command line", blocked: false, c2: false},
+     ents: [LNX-BLD-02], why: "The nightly image build from cron, run as root with the chroot binary — not sudo -R and not a user. Documented in the engineering note.", acts: "Close as false positive; exclude the cron build job from the rule.", ar: "chroot من cron للـ build الليلي — false positive.",
+     check: "index=linux Computer=LNX-BLD-02 Exe=/usr/sbin/chroot", hint: "Who started chroot, and is it sudo?"}

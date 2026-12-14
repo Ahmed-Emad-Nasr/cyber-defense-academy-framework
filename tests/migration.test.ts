@@ -25,8 +25,12 @@ test("CaseDesk: same 484 cases, scenarios, alerts, questions, playbooks, TI, hun
     vm.runInContext(fs.readFileSync(path.join(DIST, "assets", f + ".js"), "utf8"), c);
   }
   assert.deepEqual([...c.CD_CASES.map((x: any) => x.id)], B.cases);
-  assert.deepEqual(L.sim.scenarios.map((s: any) => s.id), B.scenarios);
-  assert.deepEqual(L.sim.scenarios.flatMap((s: any) => s.alerts.map((a: any) => a.id)), B.alerts);
+  /* Phase 10 adds DSL scenarios after the originals: every baseline scenario and alert ID survives in order, new IDs never collide */
+  const sIds: string[] = L.sim.scenarios.map((s: any) => s.id), aIds: number[] = L.sim.scenarios.flatMap((s: any) => s.alerts.map((a: any) => a.id));
+  assert.deepEqual(sIds.filter(id => B.scenarios.includes(id)), B.scenarios);
+  assert.deepEqual(aIds.filter(id => B.alerts.includes(id)), B.alerts);
+  assert.equal(new Set(sIds).size, sIds.length); assert.equal(new Set(aIds).size, aIds.length);
+  assert.ok(sIds.filter(id => !B.scenarios.includes(id)).every(id => L.sim.scenarios.find((s: any) => s.id === id).dsl), "only compiled DSL scenarios are new");
   assert.deepEqual(Q.map((q: any) => q.id), B.studyQuestions);
   assert.equal(L.sim.playbooks.length, B.playbooks);
   assert.deepEqual(Object.keys(L.sim.ti), B.tiIndicators);

@@ -15,7 +15,7 @@ const LINKS: [string, string][] = [["soc.html", "All consoles"], ["soc/dashboard
   .chip{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:0 8px;margin:1px 2px;font-size:12px;color:var(--sub);text-decoration:none}
   .vp{display:inline-block;border-radius:6px;padding:0 7px;font-size:12px;font-weight:600;color:#111}.v-malicious{background:#f87171}.v-clean{background:#4ade80}
   .bad{color:#f87171}.warn{color:#fbbf24}.ok{color:#4ade80}.c-critical{color:#f87171;font-weight:600}.c-high{color:#fb923c}.c-medium{color:#fbbf24}.c-low{color:var(--sub)}
-  .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}.filters input,.filters select,.btn{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:inherit;font-size:14px;max-width:100%}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0;min-width:0}.filters label{max-width:100%;min-width:0}.filters select{max-width:min(100%,86vw)!important;text-overflow:ellipsis}.filters input,.filters select,.btn{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font:inherit;font-size:14px;max-width:100%}
   .btn{cursor:pointer;display:inline-block;text-decoration:none}.btn.sm{padding:2px 8px;font-size:12px}.btn.pri{background:var(--act);color:#111;border-color:var(--act);font-weight:600}.btn:disabled{opacity:.5;cursor:not-allowed}
   .lnk{background:none;border:0;color:var(--act);cursor:pointer;font:inherit;padding:0;text-decoration:underline;text-align:left}
   .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:16px}.cols>section{min-width:0}

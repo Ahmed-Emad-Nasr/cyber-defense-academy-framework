@@ -1,0 +1,61 @@
+id: S47
+title: "Sign-in desk: device codes, passkeys and a helpdesk change"
+level: Medium
+tier: L1
+cat: Identity
+start: "2027-10-11T07:30:00Z"
+dur: 2700
+skills: [Sign-in logs, Device-code flow, MFA changes, Change tickets]
+blurb: "Identity alerts after the passkey rollout. One phishing technique never shows a fake login page — find it, and decide which of the rest are the rollout doing its job."
+objectives: ["Recognise device-code phishing in sign-in logs (authentication protocol and the app the user did not open)", "Use a change ticket to close an authorised MFA change", "Explain why a blocked legacy-auth attempt is contained, not escalated"]
+prerequisites: ["Read sign-in log fields: result code, app, IP, authentication method"]
+attack: [T1528, T1078.004, T1556.006]
+evidence: [SigninLogs, AuditLogs, EmailEvents]
+notes:
+  - [IT, "Passkey (FIDO2) rollout for Finance this week, change CHG-22040; users register a security key and the old SMS method is removed."]
+  - [Service desk, "MFA resets are done only by adm.helpdesk after a video call; each one has an ITSM ticket."]
+  - [Network, "The company VPN egresses from Cairo (EG); travelling staff appear from the VPN, not from their hotel."]
+events:
+  EmailEvents:
+    - {at: "+00:02:00", EmailDirection: Inbound, SenderFromAddress: no-reply@teams-sharepoint-notify.example, SenderFromDomain: teams-sharepoint-notify.example, RecipientEmailAddress: d.ashraf@corp.example, Subject: "Vendor file shared with you — enter code at microsoft.com/devicelogin", SPF: pass, DKIM: none, DMARC: fail, DeliveryAction: Delivered, NetworkMessageId: dc-01}
+  SigninLogs:
+    - {at: "+00:05:40", UserPrincipalName: d.ashraf@corp.example, IPAddress: "2001:db8:f00d::21", Location: NL, AppDisplayName: "Microsoft Office", ResultType: "0", AuthenticationRequirement: multiFactorAuthentication, MfaMethod: Push notification, DeviceOS: Windows 10, Browser: "", RiskLevel: medium, City: Amsterdam, ClientAppUsed: "Mobile Apps and Desktop clients", ResultDescription: "Device code flow", UserAgent: "python-requests/2.31", IsCompliant: "false"}
+    - {at: "+00:07:15", UserPrincipalName: d.ashraf@corp.example, IPAddress: "2001:db8:f00d::21", Location: NL, AppDisplayName: "Office 365 Exchange Online", ResultType: "0", AuthenticationRequirement: previouslySatisfied, MfaMethod: Previously satisfied, DeviceOS: Windows 10, RiskLevel: medium, City: Amsterdam, ClientAppUsed: "Mobile Apps and Desktop clients", ResultDescription: "Token refresh", UserAgent: "python-requests/2.31", IsCompliant: "false"}
+    - {at: "+00:12:00", UserPrincipalName: h.adel@corp.example, IPAddress: 10.99.4.21, Location: EG, AppDisplayName: "My Security Info", ResultType: "0", AuthenticationRequirement: multiFactorAuthentication, MfaMethod: "FIDO2 security key", DeviceOS: Windows 11, Browser: Edge 129, RiskLevel: none, City: Cairo, ClientAppUsed: Browser, IsCompliant: "true"}
+    - {at: "+00:12:30", UserPrincipalName: y.ashraf@corp.example, IPAddress: 10.99.4.22, Location: EG, AppDisplayName: "My Security Info", ResultType: "0", AuthenticationRequirement: multiFactorAuthentication, MfaMethod: "FIDO2 security key", DeviceOS: Windows 11, Browser: Edge 129, RiskLevel: none, City: Cairo, ClientAppUsed: Browser, IsCompliant: "true"}
+    - {at: "+00:19:00", UserPrincipalName: f.rashed@corp.example, IPAddress: 10.99.7.40, Location: EG, AppDisplayName: "Microsoft Teams", ResultType: "0", AuthenticationRequirement: multiFactorAuthentication, MfaMethod: Authenticator app, DeviceOS: iOS 18, RiskLevel: low, City: Cairo, ClientAppUsed: "Mobile Apps and Desktop clients", IsCompliant: "true"}
+    - {at: "+00:24:00", UserPrincipalName: j.fathy@corp.example, IPAddress: "2001:db8:f00d::40", Location: RU, AppDisplayName: "Exchange Online (IMAP)", ResultType: "53003", AuthenticationRequirement: singleFactorAuthentication, MfaMethod: "", DeviceOS: "", RiskLevel: medium, City: Moscow, ClientAppUsed: "Other clients", ResultDescription: "Blocked by Conditional Access (CA-02 legacy authentication)", UserAgent: "Python/3.11 imaplib", IsCompliant: "false"}
+  AuditLogs:
+    - {at: "+00:05:55", Operation: "Add registered owner to device", Actor: d.ashraf@corp.example, Target: "DESKTOP-K2Q8 (unmanaged)", IPAddress: "2001:db8:f00d::21", Details: "Device registered via device-code token"}
+    - {at: "+00:13:00", Operation: "Delete authentication method", Actor: h.adel@corp.example, Target: "SMS +20 10xx xx 41", IPAddress: 10.99.4.21, Details: "User removed SMS after registering FIDO2 (CHG-22040)"}
+    - {at: "+00:29:00", Operation: "Reset user's strong authentication methods", Actor: adm.helpdesk@corp.example, Target: k.nabil@corp.example, IPAddress: 10.10.5.30, Details: "Ticket INC-77412 — lost phone, identity verified on video call"}
+    - {at: "+00:36:00", Operation: "Update conditional access policy", Actor: adm-infra@corp.example, Target: "CA-06 (proposal) Block sign-ins from outside Egypt", IPAddress: 10.10.5.30, Details: "State report-only → report-only; added group travel-2027"}
+alerts:
+  - {id: 104701, attack: [T1528, T1566.002], at: "+00:06:00", rule: "Sign-in with device-code authentication from an unmanaged device", type: Credential access, sev: HIGH, datasource: signin, kind: tp-escalate,
+     fields: {user: d.ashraf@corp.example, ip: "2001:db8:f00d::21", location: "Amsterdam, NL", app: Microsoft Office, auth: "Device code flow, push approved", user_agent: python-requests/2.31},
+     iocs: ["2001:db8:f00d::21", teams-sharepoint-notify.example], ents: [d.ashraf], why: "The user received a 'shared file' mail asking to enter a code at microsoft.com/devicelogin, approved the push, and a script in the Netherlands got tokens (device code flow, python-requests), refreshed them for Exchange and registered a device. No fake login page is needed in this technique.", acts: "Escalate; revoke d.ashraf's sessions and refresh tokens, remove the registered device, block the sender domain and restrict device-code flow by conditional access.", ar: "Device-code phishing: المستخدم دخّل الكود ووافق على الـ push، والمهاجم أخد توكنات — صعّد واسحب الجلسات.",
+     check: "index=azure sourcetype=\"azure:aad:signin\" UserPrincipalName=d.ashraf@corp.example", hint: "Look at the result description and the user agent of the sign-in."}
+  - {id: 104702, attack: [T1098.005], at: "+00:08:00", rule: "Device registered by a user from a new country", type: Persistence, sev: MEDIUM, datasource: entra-audit, kind: tp-escalate,
+     fields: {actor: d.ashraf@corp.example, device: "DESKTOP-K2Q8 (unmanaged)", ip: "2001:db8:f00d::21"},
+     iocs: ["2001:db8:f00d::21"], ents: [d.ashraf], why: "Same address as the device-code sign-in: the attacker registered a device to keep access after a password change.", acts: "Escalate with 104701; delete the device and check for inbox rules and new app consents.", ar: "المهاجم سجّل جهاز علشان يفضل جوه — امسح الجهاز.",
+     check: "index=azure sourcetype=\"azure:aad:audit\" Operation=\"Add registered owner to device\"", hint: "Compare the IP with the sign-in alerts."}
+  - {id: 104703, attack: [], at: "+00:13:30", rule: "Authentication method removed", type: Account change, sev: LOW, datasource: entra-audit, kind: authorised,
+     fields: {actor: h.adel@corp.example, method: SMS, details: "after FIDO2 registration"},
+     ents: [h.adel], why: "Passkey rollout CHG-22040: the user registered a FIDO2 key from the office VPN and removed SMS, as the rollout instructs.", acts: "Close as false positive (authorised change, CHG-22040).", ar: "جزء من الـ rollout بتذكرة تغيير — مسموح.",
+     check: "index=azure sourcetype=\"azure:aad:audit\" Actor=h.adel@corp.example", hint: "Read the IT note."}
+  - {id: 104704, attack: [], at: "+00:20:00", rule: "Sign-in from a mobile app on a new device", type: Sign-in, sev: LOW, datasource: signin, kind: fp,
+     fields: {user: f.rashed@corp.example, app: Microsoft Teams, device: iOS 18, ip: 10.99.7.40},
+     ents: [f.rashed], why: "Company VPN address, compliant iPhone, Authenticator MFA — a new phone, nothing suspicious.", acts: "Close as false positive.", ar: "تليفون جديد ومطابق للسياسة — false positive.",
+     check: "index=azure sourcetype=\"azure:aad:signin\" UserPrincipalName=f.rashed@corp.example", hint: "Where is the IP from and is the device compliant?"}
+  - {id: 104705, attack: [T1110.001], at: "+00:25:00", rule: "Legacy protocol sign-in attempt", type: Credential access, sev: MEDIUM, datasource: signin, kind: tp-contained,
+     fields: {user: j.fathy@corp.example, app: "Exchange Online (IMAP)", result: "53003 blocked by CA-02", ip: "2001:db8:f00d::40", location: "Moscow, RU"},
+     iocs: ["2001:db8:f00d::40"], ents: [j.fathy], why: "Password guessing over IMAP from a foreign address, blocked by the legacy-authentication policy before any password check mattered. Contained; the password may still be known to the attacker.", acts: "Block the address, ask j.fathy to change the password and watch for modern-auth attempts.", ar: "محاولة IMAP اتمنعت بسياسة CA-02 — مش محتاجة تصعيد بس غيّر الباسورد.",
+     check: "index=azure sourcetype=\"azure:aad:signin\" ResultType=53003", hint: "What did conditional access do?"}
+  - {id: 104706, attack: [], at: "+00:30:00", rule: "Strong authentication reset by an administrator", type: Account change, sev: MEDIUM, datasource: entra-audit, kind: authorised,
+     fields: {actor: adm.helpdesk@corp.example, target: k.nabil@corp.example, ticket: INC-77412},
+     ents: [k.nabil, adm.helpdesk], why: "Done by the only account allowed to reset MFA, with a ticket and a video-call check (service-desk note).", acts: "Close as false positive; confirm the ticket exists.", ar: "Reset من الحساب المسموح وبتذكرة — مسموح.",
+     check: "index=azure sourcetype=\"azure:aad:audit\" Actor=adm.helpdesk@corp.example", hint: "Who did it and is there a ticket?"}
+  - {id: 104707, attack: [T1556.009], at: "+00:37:00", rule: "Conditional-access policy modified", type: Defense impairment, sev: MEDIUM, datasource: entra-audit, kind: policy,
+     fields: {actor: adm-infra@corp.example, policy: "CA-06 (proposal)", change: "added group travel-2027"},
+     ents: [adm-infra], why: "A legitimate admin changed a report-only policy, but without a change ticket — a policy violation to raise with the IT manager, not an attack.", acts: "Close as policy violation; ask adm-infra for the change record and add CA changes to the change process.", ar: "تعديل سياسة من أدمن من غير تذكرة — مخالفة إجراءات مش هجوم.",
+     check: "index=azure sourcetype=\"azure:aad:audit\" Operation=\"Update conditional access policy\"", hint: "Who changed it, which policy, and is there a change record?"}

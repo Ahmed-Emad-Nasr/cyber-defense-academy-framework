@@ -1,0 +1,62 @@
+id: S46
+title: "First week on the queue: smuggled HTML and a phone number"
+level: Easy
+tier: Fresher
+cat: Email
+start: "2027-10-04T08:00:00Z"
+dur: 2400
+skills: [Email headers, Attachments, Callback phishing, Newsletters]
+blurb: "Seven mail alerts on a quiet Monday. Two are real: one hides a web page inside an attachment, one wants a phone call. The rest are business as usual."
+objectives: ["Tell an HTML-smuggling attachment from a normal HTML receipt", "Recognise callback phishing (no link, no attachment, just a number)", "Close approved bulk mail with evidence instead of escalating"]
+prerequisites: ["Read email headers (From, Reply-To, SPF/DKIM/DMARC)"]
+attack: [T1027.006, T1566.001, T1566.004]
+evidence: [EmailEvents, Proxy, Sysmon]
+notes:
+  - [Marketing, "The weekly 'Market Pulse' newsletter comes from news@marketpulse-weekly.example (approved, CHG-21810)."]
+  - [Finance, "Card statements from the corporate bank arrive as HTML from statements@nilebank-corp.example."]
+  - [Policy, "Callback phishing that reached a user is a true positive even if nobody called; escalate only if someone called or paid."]
+events:
+  EmailEvents:
+    - {at: "+00:03:10", EmailDirection: Inbound, SenderFromAddress: news@marketpulse-weekly.example, SenderFromDomain: marketpulse-weekly.example, RecipientEmailAddress: a.habib@corp.example, Subject: "Market Pulse — week 40", Url: "https://marketpulse-weekly.example/w40", SPF: pass, DKIM: pass, DMARC: pass, DeliveryAction: Delivered, NetworkMessageId: mp-w40-01}
+    - {at: "+00:03:12", EmailDirection: Inbound, SenderFromAddress: news@marketpulse-weekly.example, SenderFromDomain: marketpulse-weekly.example, RecipientEmailAddress: a.kotb@corp.example, Subject: "Market Pulse — week 40", Url: "https://marketpulse-weekly.example/w40", SPF: pass, DKIM: pass, DMARC: pass, DeliveryAction: Delivered, NetworkMessageId: mp-w40-02}
+    - {at: "+00:08:40", EmailDirection: Inbound, SenderFromAddress: docs@secure-fileview.example, SenderFromDomain: secure-fileview.example, RecipientEmailAddress: h.adel@corp.example, Subject: "Remittance advice 44871", AttachmentName: Remittance_44871.html, AttachmentSHA256: 6f1a8c2e4b7d90f3a5c1e8b2d4f6a0c3e5b7d9f1a3c5e7b9d1f3a5c7e9b1d3f5, SPF: pass, DKIM: none, DMARC: fail, DeliveryAction: Delivered, NetworkMessageId: hs-44871, ThreatTypes: ""}
+    - {at: "+00:14:05", EmailDirection: Inbound, SenderFromAddress: billing@renewal-desk.example, SenderFromDomain: renewal-desk.example, RecipientEmailAddress: y.ashraf@corp.example, Subject: "Your annual protection plan renews today — USD 449.99", SPF: pass, DKIM: pass, DMARC: none, DeliveryAction: Delivered, NetworkMessageId: cb-449, ThreatTypes: ""}
+    - {at: "+00:14:06", EmailDirection: Inbound, SenderFromAddress: billing@renewal-desk.example, SenderFromDomain: renewal-desk.example, RecipientEmailAddress: w.amin@corp.example, Subject: "Your annual protection plan renews today — USD 449.99", SPF: pass, DKIM: pass, DMARC: none, DeliveryAction: Delivered, NetworkMessageId: cb-449b, ThreatTypes: ""}
+    - {at: "+00:21:30", EmailDirection: Inbound, SenderFromAddress: statements@nilebank-corp.example, SenderFromDomain: nilebank-corp.example, RecipientEmailAddress: w.amin@corp.example, Subject: "Corporate card statement September", AttachmentName: Statement_Sep.html, AttachmentSHA256: 0c2e4a6b8d1f3e5a7c9b2d4f6e8a1c3b5d7f9e2a4c6b8d1f3e5a7c9b2d4f6e8a, SPF: pass, DKIM: pass, DMARC: pass, DeliveryAction: Delivered, NetworkMessageId: nb-sep}
+    - {at: "+00:27:00", EmailDirection: Outbound, SenderFromAddress: a.morad@corp.example, SenderFromDomain: corp.example, RecipientEmailAddress: press@media-desk.example, Subject: "Press kit — product launch", AttachmentName: PressKit.zip, SPF: pass, DKIM: pass, DMARC: pass, DeliveryAction: Delivered, NetworkMessageId: pk-01}
+    - {at: "+00:31:00", EmailDirection: Inbound, SenderFromAddress: it-helpdesk@corp-support-desk.example, SenderFromDomain: corp-support-desk.example, RecipientEmailAddress: a.mansour@corp.example, Subject: "Mailbox quota — action required", Url: "https://corp-support-desk.example/quota", SPF: softfail, DKIM: none, DMARC: fail, DeliveryAction: Junked, NetworkMessageId: q-01, ThreatTypes: Phish}
+  Sysmon:
+    - {at: "+00:10:02", Computer: WS-ACC-03, EventID: 1, User: "CORP\\h.adel", Image: "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe", ParentImage: "C:\\Program Files\\Microsoft Office\\root\\Office16\\OUTLOOK.EXE", CommandLine: "chrome.exe --single-argument C:\\Users\\h.adel\\AppData\\Local\\Microsoft\\Windows\\INetCache\\Content.Outlook\\Remittance_44871.html"}
+    - {at: "+00:10:09", Computer: WS-ACC-03, EventID: 11, User: "CORP\\h.adel", Image: "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe", TargetFilename: "C:\\Users\\h.adel\\Downloads\\Remittance_44871.iso"}
+  Proxy:
+    - {at: "+00:10:05", src_ip: 10.20.4.13, host: WS-ACC-03, user: h.adel, method: GET, url: "https://secure-fileview.example/s/44871.js", domain: secure-fileview.example, status: 200, action: allowed, category: Uncategorized, bytes_out: 610, bytes_in: 4410, user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/129.0"}
+    - {at: "+00:34:10", src_ip: 10.10.5.11, host: WS-IT-01, user: a.helmy, method: GET, url: "https://marketpulse-weekly.example/w40", domain: marketpulse-weekly.example, status: 200, action: allowed, category: News, bytes_out: 420, bytes_in: 82000}
+alerts:
+  - {id: 104601, attack: [], at: "+00:04:00", rule: "Bulk newsletter from a new sender domain", type: Phishing, sev: LOW, datasource: email, kind: authorised,
+     fields: {sender: news@marketpulse-weekly.example, recipients: "2 (a.habib, a.kotb)", auth: "spf=pass dkim=pass dmarc=pass"},
+     ents: [marketpulse-weekly.example], why: "Approved newsletter (CHG-21810 in the notes); authentication passes and the link goes to the newsletter's own site.", acts: "Close as false positive; add the sender to the newsletter allow-list.", ar: "نشرة معتمدة بتذكرة تغيير — false positive.",
+     check: "index=email SenderFromDomain=marketpulse-weekly.example", hint: "Check the notes for an approved newsletter."}
+  - {id: 104602, attack: [T1027.006, T1566.001], at: "+00:09:30", rule: "HTML attachment that assembles a file in the browser", type: Phishing, sev: HIGH, datasource: email, kind: tp-escalate,
+     fields: {sender: docs@secure-fileview.example, recipient: h.adel@corp.example, attachment: Remittance_44871.html, auth: "spf=pass dkim=none dmarc=fail"},
+     iocs: [secure-fileview.example, Remittance_44871.iso], ents: [h.adel, WS-ACC-03], why: "The HTML attachment loaded a script from secure-fileview.example and wrote Remittance_44871.iso to Downloads on WS-ACC-03 — HTML smuggling. The user opened it, so the payload is on the endpoint.", acts: "Escalate; isolate WS-ACC-03, delete the ISO, block secure-fileview.example and purge the message.", ar: "HTML smuggling: الملف اتبنى في المتصفح ونزل ISO على جهاز المستخدم — صعّد واعزل الجهاز.",
+     check: "index=sysmon Computer=WS-ACC-03 TargetFilename=*Remittance_44871.iso", hint: "Did anything appear in Downloads after the attachment was opened?"}
+  - {id: 104603, attack: [T1566.004], at: "+00:15:00", rule: "Invoice-style email with a phone number and no link", type: Phishing, sev: MEDIUM, datasource: email, kind: tp-contained,
+     fields: {sender: billing@renewal-desk.example, recipients: "2 (y.ashraf, w.amin)", subject: "Your annual protection plan renews today — USD 449.99", body: "Call +20 000 000 1234 within 24 hours to cancel"},
+     iocs: [renewal-desk.example], ents: [y.ashraf, w.amin], why: "Callback phishing: a fake renewal with only a phone number, so link and attachment scanners see nothing. No one reported calling and there is no follow-up traffic; true positive, no escalation.", acts: "Purge the messages, block renewal-desk.example and warn the two recipients not to call.", ar: "Callback phishing: رقم تليفون بس من غير لينك — امسح الرسالة وبلوك الدومين ونبّه المستخدمين.",
+     check: "index=email SenderFromDomain=renewal-desk.example", hint: "What does the message ask the user to do?"}
+  - {id: 104604, attack: [], at: "+00:22:00", rule: "HTML attachment from a bank domain", type: Phishing, sev: LOW, datasource: email, kind: fp,
+     fields: {sender: statements@nilebank-corp.example, recipient: w.amin@corp.example, attachment: Statement_Sep.html, auth: "spf=pass dkim=pass dmarc=pass"},
+     ents: [nilebank-corp.example], why: "The company's bank sends statements as HTML (notes). Authentication passes and nothing was downloaded or launched.", acts: "Close as false positive.", ar: "كشف حساب البنك المعتاد — false positive.",
+     check: "index=email SenderFromDomain=nilebank-corp.example", hint: "Compare with the Finance note."}
+  - {id: 104605, attack: [], at: "+00:28:00", rule: "Outbound archive to a personal-looking domain", type: Data handling, sev: LOW, datasource: email, kind: benign,
+     fields: {sender: a.morad@corp.example, recipient: press@media-desk.example, attachment: PressKit.zip},
+     ents: [a.morad], why: "A content specialist sent the press kit to a media desk for the product launch; public material, expected recipient type.", acts: "Close as benign true positive (expected business activity).", ar: "إرسال press kit لجهة إعلامية — نشاط عادي.",
+     check: "index=email SenderFromAddress=a.morad@corp.example", hint: "Who sent it and what is in it?"}
+  - {id: 104606, attack: [T1566.002], at: "+00:32:00", rule: "Junked credential-phishing message", type: Phishing, sev: LOW, datasource: email, kind: tp-contained,
+     fields: {sender: it-helpdesk@corp-support-desk.example, recipient: a.mansour@corp.example, delivery: Junked, url: "https://corp-support-desk.example/quota"},
+     iocs: [corp-support-desk.example], ents: [a.mansour], why: "Fake IT helpdesk quota lure, already put in Junk; no click in the proxy logs.", acts: "Purge from Junk and block corp-support-desk.example.", ar: "فيشينج في الـ Junk ومحدش ضغط — امسحه وبلوك الدومين.",
+     check: "index=email SenderFromDomain=corp-support-desk.example", hint: "Was it delivered to the inbox? Did anyone visit the URL?"}
+  - {id: 104607, attack: [], at: "+00:35:00", rule: "Admin workstation browsing a newsletter site", type: Web access, sev: LOW, datasource: proxy, kind: fp,
+     fields: {user: a.helmy, host: WS-IT-01, url: "https://marketpulse-weekly.example/w40", category: News},
+     ents: [a.helmy, WS-IT-01], why: "Reading the approved newsletter from an admin workstation is allowed for the IT manager's normal account; the rule fires on any new domain.", acts: "Close as false positive; tune the rule to ignore the approved newsletter domain.", ar: "قراءة النشرة المعتمدة — false positive.",
+     check: "index=proxy domain=marketpulse-weekly.example", hint: "Is the domain approved?"}

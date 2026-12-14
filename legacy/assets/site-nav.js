@@ -1,6 +1,7 @@
 (function () {
   const destinations = [
     ["index.html#/", "Practice", "P"],
+    ["practice.html", "SOC range", "SR"],
     ["investigations.html#home", "CaseDesk", "CD"],
     ["workbench.html", "Workbench", "WB"],
     ["specialist.html", "Specialist tracks", "SP"],

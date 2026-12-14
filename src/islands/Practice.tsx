@@ -1,0 +1,752 @@
+/** @jsxImportSource preact */
+/**
+ * SOC Practice console (Phase 10b) — a full analyst workstation in one page, modelled on how hosted SOC-training
+ * platforms work (alert queue → ownership → case playbook → verdict, with a SIEM, EDR, email gateway, threat intel
+ * and sandbox beside it), plus a live-shift mode with a dashboard and case reports. Generic product profile: no
+ * vendor names, logos or exact interfaces. All data is the platform's own fictional company; everything runs offline.
+ * Learner state lives in localStorage ("soc-practice"); ownership, closures and containment are mirrored to
+ * "soc-actions" so the SOC dashboards see them.
+ */
+import { useEffect, useMemo, useRef, useState } from "preact/hooks";
+import { QE } from "../lib/query-engine/index.ts";
+import { decodeRow } from "../lib/logs/rows.ts";
+import { playbook, grade, shiftMetrics, pivotQuery, fieldOf, type PAlert, type Answers, type Graded, type Closed } from "../lib/practice/model.ts";
+
+const w = window as any;
+export const PRACTICE_KEY = "soc-practice";
+type View = "dashboard" | "monitoring" | "logs" | "cases" | "case" | "endpoint" | "ti" | "email" | "sandbox" | "reports" | "docs";
+interface CaseRec extends Closed { answers: Answers; note: string; graded: Graded }
+interface Store { owned: Record<string, number>; answers: Record<string, Answers>; closed: Record<string, CaseRec>; deleted: string[]; contained: string[]; mode: string; shiftStart?: number; speed: number; history: string[] }
+const EMPTY: Store = { owned: {}, answers: {}, closed: {}, deleted: [], contained: [], mode: "all", speed: 10, history: [] };
+const load = (): Store => { try { return { ...EMPTY, ...JSON.parse(localStorage.getItem(PRACTICE_KEY) || "{}") }; } catch { return { ...EMPTY }; } };
+const me = () => { try { return (JSON.parse(localStorage.getItem("soc-student") || "{}").name || "").trim() || "Analyst"; } catch { return "Analyst"; } };
+function mirror(kind: string, target: string, extra: Record<string, unknown> = {}) {
+  try { const a = JSON.parse(localStorage.getItem("soc-actions") || "[]"); a.push({ id: `px-${Date.now()}-${a.length}`, t: Date.now(), by: me(), kind, target, fx: "practice", ...extra }); localStorage.setItem("soc-actions", JSON.stringify(a)); } catch { /* storage full or blocked: practice state still works */ }
+}
+
+/* ------------------------------------------------------------------ helpers */
+const SEVC: Record<string, string> = { LOW: "#22c55e", MEDIUM: "#eab308", HIGH: "#f97316", CRITICAL: "#ef4444" };
+const sevName = (s: string) => s.charAt(0) + s.slice(1).toLowerCase();
+const pad = (n: number) => String(n).padStart(2, "0");
+const fmt = (iso: string) => { const d = new Date(iso); return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())} ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}:${pad(d.getUTCSeconds())}`; };
+const fmtSplunk = (sec: number) => { const d = new Date(sec * 1000); const h = d.getUTCHours(); return `${pad(d.getUTCMonth() + 1)}/${pad(d.getUTCDate())}/${String(d.getUTCFullYear()).slice(2)}\n${pad(h % 12 || 12)}:${pad(d.getUTCMinutes())}:${pad(d.getUTCSeconds())}.000 ${h < 12 ? "AM" : "PM"}`; };
+const label = (k: string) => k.replace(/_/g, " ").replace(/([a-z])([A-Z])/g, "$1 $2").replace(/\b\w/g, c => c.toUpperCase());
+const tsec = (r: any) => Date.parse(String(r.TimeGenerated).replace(" ", "T") + (/Z$|[+-]\d\d:?\d\d$/.test(String(r.TimeGenerated)) ? "" : "Z")) / 1000;
+const base = (p: unknown) => String(p ?? "").split(/[\\/]/).pop() || "";
+const pidOf = (s: string) => { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0)) % 9973; return 1000 + h; };
+const go = (v: string) => { location.hash = v; };
+const Ico = ({ d }: { d: string }) => <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={d} /></svg>;
+const I = {
+  dash: "M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 9h8V3h-8z", mon: "M3 5h18v11H3zM8 21h8M12 16v5", logs: "M4 6h16M4 12h16M4 18h10", cases: "M9 3h6v3H9zM6 5h12v16H6z", edr: "M3 7h18v10H3zM7 11h2M15 11h2",
+  ti: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z", mail: "M3 6h18v12H3zM3 7l9 6 9-6", box: "M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5", rep: "M4 20V10M10 20V4M16 20v-7M22 20H2", doc: "M6 3h9l3 3v15H6zM9 9h6M9 13h6M9 17h4",
+  own: "M15 19a6 6 0 00-12 0M9 11a4 4 0 100-8 4 4 0 000 8zM19 8v6M16 11h6", chev: "M6 9l6 6 6-6", case: "M4 7h16v13H4zM9 7V4h6v3", back: "M15 18l-6-6 6-6",
+};
+
+/* --------------------------------------------------------------- estate access */
+interface Row { sc: string; table: string; r: Record<string, any>; t: number }
+function useEstates(need: boolean) {
+  const [ok, setOk] = useState(!!w.CDA_DET_DATA);
+  useEffect(() => {
+    if (!need || ok) return;
+    const s = document.createElement("script"); s.src = (w.CDA_ROOT ?? "") + "assets/data/detection-estates.js"; s.onload = () => setOk(true); document.head.appendChild(s);
+  }, [need]);
+  return ok ? w.CDA_DET_DATA : null;
+}
+function rowsFor(est: any, mode: string): Row[] {
+  const key = "__rows_" + mode; if (est[key]) return est[key];
+  const out: Row[] = [];
+  for (const s of est.scenarios) { if (mode !== "all" && s.id !== mode) continue; for (const [table, tb] of Object.entries(s.estate.tables) as [string, any][]) for (const raw of tb.rows) { const r = decodeRow(tb, raw); out.push({ sc: s.id, table, r, t: tsec(r) }); } }
+  out.sort((a, b) => b.t - a.t); est[key] = out; return out;
+}
+function mergedEstate(est: any, mode: string) {
+  const key = "__est_" + mode; if (est[key]) return est[key];
+  const tables: Record<string, any> = {};
+  for (const s of est.scenarios) {
+    if (mode !== "all" && s.id !== mode) continue;
+    for (const [name, tb] of Object.entries(s.estate.tables) as [string, any][]) {
+      let k = name; let n = 2; while (tables[k] && (tables[k].index !== tb.index || tables[k].sourcetype !== tb.sourcetype)) k = `${name}_${n++}`;
+      const T = (tables[k] ??= { index: tb.index, sourcetype: tb.sourcetype, cols: [] as string[], rows: [] as unknown[][] });
+      for (const c of tb.cols) if (!T.cols.includes(c)) { T.cols.push(c); T.rows.forEach((r: unknown[]) => r.push(undefined)); }
+      for (const raw of tb.rows) { const r = decodeRow(tb, raw); T.rows.push(T.cols.map((c: string) => (r[c] === null ? undefined : r[c]))); }
+    }
+  }
+  est[key] = { tables }; return est[key];
+}
+
+/* ===================================================================== App */
+export function PracticeApp({ P, soc }: { P: any; soc: any }) {
+  const [st, setSt] = useState<Store>(load);
+  const save = (f: (s: Store) => Store) => setSt(s => { const n = f(s); try { localStorage.setItem(PRACTICE_KEY, JSON.stringify(n)); } catch { /* ignore */ } return n; });
+  const [route, setRoute] = useState(location.hash.slice(1) || "monitoring");
+  useEffect(() => { const f = () => { setRoute(location.hash.slice(1) || "monitoring"); window.scrollTo(0, 0); }; addEventListener("hashchange", f); return () => removeEventListener("hashchange", f); }, []);
+  const [now, setNow] = useState(Date.now());
+  useEffect(() => { const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t); }, []);
+  const [toast, setToast] = useState("");
+  useEffect(() => { if (toast) { const t = setTimeout(() => setToast(""), 2600); return () => clearTimeout(t); } }, [toast]);
+  const [navOpen, setNavOpen] = useState(false);
+
+  const [view, arg] = route.split("/") as [View, string | undefined];
+  const scen = st.mode === "all" ? null : P.scenarios.find((s: any) => s.id === st.mode);
+  const simNow = scen && st.shiftStart ? Date.parse(scen.start) + (now - st.shiftStart) * st.speed : null;
+  const pool: PAlert[] = useMemo(() => (scen ? P.alerts.filter((a: PAlert) => a.sc === scen.id) : P.alerts), [st.mode]);
+  const visible = useMemo(() => (simNow === null ? (scen ? [] : pool) : pool.filter(a => Date.parse(a.t) <= simNow)).slice().sort((a, b) => b.t.localeCompare(a.t)), [pool, simNow === null ? -1 : Math.floor(simNow / 5000)]);
+  const byK = useMemo(() => new Map<string, PAlert>(P.alerts.map((a: PAlert) => [a.k, a])), []);
+  const points = Object.values(st.closed).reduce((s, c) => s + c.points, 0);
+  const needEst = ["logs", "endpoint", "email"].includes(view);
+  const est = useEstates(needEst);
+  const ctx = { P, soc, st, save, setToast, byK, pool, visible, est, scen, simNow };
+
+  const take = (k: string) => { save(s => ({ ...s, owned: { ...s.owned, [k]: Date.now() } })); mirror("assign", k); setToast("Alert assigned to you — it is now in the Investigation channel."); };
+  const NAV: [View, string, string][] = [["dashboard", "Dashboard", I.dash], ["monitoring", "Monitoring", I.mon], ["logs", "Log Search", I.logs], ["cases", "Case Management", I.cases], ["endpoint", "Endpoint Security", I.edr], ["ti", "Threat Intel", I.ti], ["email", "Email Gateway", I.mail], ["sandbox", "Sandbox", I.box], ["reports", "Case Reports", I.rep], ["docs", "Documentation", I.doc]];
+  const cur = view === "case" ? "cases" : view;
+  return (
+    <div class="px">
+      <aside class={"px-side" + (navOpen ? " open" : "")}>
+        <div class="px-brand"><span class="px-logo" aria-hidden="true">◈</span><div><b>SentinelDesk</b><small>SOC practice range</small></div></div>
+        <button class="px-burger" aria-label="Menu" aria-expanded={navOpen} onClick={() => setNavOpen(!navOpen)}>☰</button>
+        <nav aria-label="Practice tools">{NAV.map(([v, l, d]) => <a href={"#" + v} class={cur === v ? "on" : ""} aria-current={cur === v ? "page" : undefined} onClick={() => setNavOpen(false)}><Ico d={d} /><span>{l}</span></a>)}</nav>
+        <a class="px-exit" href={(w.CDA_ROOT ?? "") + "index.html"}>← Back to the academy</a>
+      </aside>
+      <div class="px-main">
+        <header class="px-top">
+          <label class="px-mode">Queue&nbsp;
+            <select value={st.mode} onChange={e => { const m = (e.target as HTMLSelectElement).value; save(s => ({ ...s, mode: m, shiftStart: undefined })); }}>
+              <option value="all">Practice — all alerts ({P.alerts.length})</option>
+              {P.scenarios.map((s: any) => <option value={s.id}>Shift {s.id} · {s.title}</option>)}
+            </select>
+          </label>
+          {scen && <ShiftClock scen={scen} st={st} save={save} simNow={simNow} />}
+          <span class="px-grow" />
+          <span class="px-pts" title="Points collected">★ {points} pts</span>
+          <span class="px-user" title="Analyst">{me()}</span>
+        </header>
+        <main id="main" class="px-body">
+          {view === "dashboard" && <Dashboard {...ctx} />}
+          {(view === "monitoring" || !NAV.some(n => n[0] === cur)) && <Monitoring {...ctx} take={take} tab={arg} />}
+          {view === "logs" && <LogSearch {...ctx} initial={arg ? decodeURIComponent(arg) : undefined} />}
+          {view === "cases" && <Cases {...ctx} />}
+          {view === "case" && arg && byK.get(decodeURIComponent(arg)) && <CaseView {...ctx} a={byK.get(decodeURIComponent(arg))!} take={take} />}
+          {view === "endpoint" && <Endpoint {...ctx} host={arg ? decodeURIComponent(arg) : undefined} />}
+          {view === "ti" && <ThreatIntel {...ctx} q0={arg ? decodeURIComponent(arg) : ""} />}
+          {view === "email" && <EmailGateway {...ctx} open0={arg ? decodeURIComponent(arg) : undefined} />}
+          {view === "sandbox" && <Sandbox {...ctx} q0={arg ? decodeURIComponent(arg) : ""} />}
+          {view === "reports" && <Reports {...ctx} />}
+          {view === "docs" && <Docs {...ctx} />}
+        </main>
+      </div>
+      {toast && <div class="px-toast" role="status">{toast}</div>}
+    </div>
+  );
+}
+
+function ShiftClock({ scen, st, save, simNow }: any) {
+  const end = Date.parse(scen.start) + scen.dur * 1000;
+  const left = simNow === null ? scen.dur : Math.max(0, Math.round((end - simNow) / 1000));
+  return (
+    <span class="px-clock">
+      {st.shiftStart ? <>
+        <b>{simNow ? fmt(new Date(Math.min(simNow, end)).toISOString()).slice(11) : ""}</b>
+        <span class="px-tag">{left ? `${pad(Math.floor(left / 3600))}:${pad(Math.floor(left / 60) % 60)}:${pad(left % 60)} left` : "shift over"}</span>
+        <select aria-label="Speed" value={st.speed} onChange={e => { const sp = +(e.target as HTMLSelectElement).value; save((s: Store) => ({ ...s, shiftStart: Date.now() - ((simNow! - Date.parse(scen.start)) / sp), speed: sp })); }}>
+          {[1, 5, 10, 30, 120].map(x => <option value={x}>×{x}</option>)}
+        </select>
+        <button class="px-btn sm" onClick={() => save((s: Store) => ({ ...s, shiftStart: undefined }))}>Stop</button>
+      </> : <button class="px-btn pri sm" onClick={() => save((s: Store) => ({ ...s, shiftStart: Date.now() }))}>▶ Start shift</button>}
+    </span>
+  );
+}
+
+/* ============================================================ Monitoring */
+function AlertDetails({ a, P }: { a: PAlert; P: any }) {
+  const rows: [string, any][] = [["EventID", a.id], ["Event Time", fmt(a.t)], ["Rule", a.rule], ["Role", a.role], ["Alert Type", a.type], ["Difficulty", a.diff]];
+  const extra = a.f.filter(([k]) => !/^(datasource|timestamp)$/i.test(k));
+  return (
+    <dl class="px-dl">
+      {rows.map(([k, v]) => <><dt>{k} :</dt><dd>{v}</dd></>)}
+      {a.mitre.length > 0 && <><dt>MITRE ATT&amp;CK :</dt><dd>{a.mitre.map(t => <span class="px-chip" title={P.attack[t]}>{t}</span>)}</dd></>}
+      {a.l1 && <><dt>L1 Note :</dt><dd>{a.l1}</dd></>}
+      {extra.map(([k, v]) => <><dt>{label(k)} :</dt><dd class="px-mono">{v}</dd></>)}
+      <dt>Log Source :</dt><dd>{fieldOf(a, /^datasource$/i)}</dd>
+    </dl>
+  );
+}
+function Monitoring({ visible, st, take, tab, P, scen, simNow }: any) {
+  const [open, setOpen] = useState<Record<string, boolean>>({});
+  const [q, setQ] = useState(""); const [sev, setSev] = useState(""); const [type, setType] = useState(""); const [page, setPage] = useState(1);
+  const ch = tab === "investigation" ? "investigation" : tab === "closed" ? "closed" : "main";
+  const list = (visible as PAlert[]).filter(a => ch === "main" ? !st.owned[a.k] && !st.closed[a.k] : ch === "investigation" ? st.owned[a.k] && !st.closed[a.k] : st.closed[a.k])
+    .filter(a => (!sev || a.sev === sev) && (!type || a.type === type) && (!q || `${a.rule} ${a.id} ${a.f.map(x => x[1]).join(" ")}`.toLowerCase().includes(q.toLowerCase())));
+  const types = [...new Set((visible as PAlert[]).map(a => a.type))].sort();
+  const PER = 10, pages = Math.max(1, Math.ceil(list.length / PER)), pg = Math.min(page, pages);
+  useEffect(() => setPage(1), [ch, q, sev, type]);
+  const count = (c: string) => (visible as PAlert[]).filter(a => c === "main" ? !st.owned[a.k] && !st.closed[a.k] : c === "investigation" ? st.owned[a.k] && !st.closed[a.k] : st.closed[a.k]).length;
+  return (
+    <section>
+      <div class="px-tabs" role="tablist">
+        {[["main", "Main Queue"], ["investigation", "Investigation Channel"], ["closed", "Closed Alerts"]].map(([k, l]) => <a role="tab" aria-selected={ch === k} class={ch === k ? "on" : ""} href={"#monitoring/" + k}>{l} <span class="px-count">{count(k)}</span></a>)}
+      </div>
+      <div class="px-panel">
+        {scen && !simNow && <p class="px-empty">Shift {scen.id} is ready — <b>{scen.title}</b>. {scen.blurb} Press <b>▶ Start shift</b> in the top bar; alerts arrive as the shift clock runs.</p>}
+        <div class="px-filters">
+          <input type="search" placeholder="Search rule, EventID, host, IP…" value={q} onInput={e => setQ((e.target as HTMLInputElement).value)} aria-label="Search alerts" />
+          <select value={sev} onChange={e => setSev((e.target as HTMLSelectElement).value)} aria-label="Severity"><option value="">All severities</option>{["CRITICAL", "HIGH", "MEDIUM", "LOW"].map(s => <option value={s}>{sevName(s)}</option>)}</select>
+          <select value={type} onChange={e => setType((e.target as HTMLSelectElement).value)} aria-label="Type"><option value="">All types</option>{types.map(t => <option>{t}</option>)}</select>
+        </div>
+        <div class="px-tw">
+          <table class="px-t px-queue">
+            <thead><tr><th aria-label="Expand" /><th>Severity</th><th>Date</th><th>Rule name</th><th>EventID</th><th>Type</th><th>{ch === "closed" ? "Result" : "Action"}</th></tr></thead>
+            <tbody>
+              {list.slice((pg - 1) * PER, pg * PER).map((a: PAlert) => <>
+                <tr class={open[a.k] ? "open" : ""}>
+                  <td><button class="px-ic" aria-label={open[a.k] ? "Collapse" : "Expand"} aria-expanded={!!open[a.k]} onClick={() => setOpen({ ...open, [a.k]: !open[a.k] })}><span style={{ display: "inline-block", transform: open[a.k] ? "rotate(180deg)" : "" }}><Ico d={I.chev} /></span></button></td>
+                  <td style={{ color: SEVC[a.sev] }}>{sevName(a.sev)}</td><td class="px-nowrap">{fmt(a.t)}</td><td>{a.rule}</td><td>{a.id}</td><td>{a.type}</td>
+                  <td>{ch === "main" ? <button class="px-ic" title="Take ownership" aria-label={`Take ownership of ${a.id}`} onClick={() => take(a.k)}><Ico d={I.own} /></button>
+                    : ch === "investigation" ? <a class="px-ic" title="Open case" aria-label={`Open case for ${a.id}`} href={"#case/" + encodeURIComponent(a.k)}><Ico d={I.case} /></a>
+                    : <a href={"#case/" + encodeURIComponent(a.k)} class={"px-res " + (st.closed[a.k].correct ? "ok" : "bad")}>{st.closed[a.k].correct ? "✓ Correct" : "✗ Incorrect"} · {st.closed[a.k].points} pts</a>}</td>
+                </tr>
+                {open[a.k] && <tr class="px-detail"><td colSpan={7}><AlertDetails a={a} P={P} />
+                  {ch === "main" && <button class="px-btn pri" onClick={() => take(a.k)}>Take ownership</button>}
+                  {ch === "investigation" && <a class="px-btn pri" href={"#case/" + encodeURIComponent(a.k)}>Go to case</a>}</td></tr>}
+              </>)}
+              {!list.length && <tr><td colSpan={7} class="px-empty">{ch === "main" ? "No open alerts in the queue." : ch === "investigation" ? "Nothing assigned to you. Take ownership of an alert in the Main Queue." : "No closed alerts yet."}</td></tr>}
+            </tbody>
+          </table>
+        </div>
+        <Pager page={pg} pages={pages} set={setPage} />
+      </div>
+    </section>
+  );
+}
+function Pager({ page, pages, set }: { page: number; pages: number; set: (n: number) => void }) {
+  if (pages <= 1) return null;
+  const nums = [...new Set([1, page - 1, page, page + 1, pages].filter(n => n >= 1 && n <= pages))].sort((a, b) => a - b);
+  return (
+    <nav class="px-pager" aria-label="Pages">
+      <button disabled={page === 1} onClick={() => set(page - 1)} aria-label="Previous page">‹</button>
+      {nums.map((n, i) => <>{i > 0 && n - nums[i - 1] > 1 && <span>…</span>}<button class={n === page ? "on" : ""} aria-current={n === page ? "page" : undefined} onClick={() => set(n)}>{n}</button></>)}
+      <button disabled={page === pages} onClick={() => set(page + 1)} aria-label="Next page">›</button>
+    </nav>
+  );
+}
+
+/* ================================================================ Cases */
+function Cases({ st, byK }: any) {
+  const ks = [...new Set([...Object.keys(st.owned), ...Object.keys(st.closed)])].filter(k => byK.has(k)).sort((a, b) => (st.owned[b] ?? 0) - (st.owned[a] ?? 0));
+  return (
+    <section>
+      <h1 class="px-h">Case Management</h1>
+      <div class="px-panel px-tw">
+        <table class="px-t">
+          <thead><tr><th>Case</th><th>Alert</th><th>Severity</th><th>Type</th><th>Opened</th><th>Status</th><th>Result</th></tr></thead>
+          <tbody>{ks.map((k, i) => { const a: PAlert = byK.get(k), c = st.closed[k]; return (
+            <tr><td><a href={"#case/" + encodeURIComponent(k)}>CASE-{String(ks.length - i).padStart(4, "0")}</a></td><td>{a.id} · {a.rule}</td><td style={{ color: SEVC[a.sev] }}>{sevName(a.sev)}</td><td>{a.type}</td>
+              <td class="px-nowrap">{st.owned[k] ? new Date(st.owned[k]).toLocaleString() : "—"}</td><td>{c ? "Closed" : "Open"}</td><td>{c ? <span class={c.correct ? "ok" : "bad"}>{c.verdict} · {c.correct ? "Correct" : "Incorrect"} · {c.points} pts</span> : <a href={"#case/" + encodeURIComponent(k)}>Continue playbook →</a>}</td></tr>); })}
+            {!ks.length && <tr><td colSpan={7} class="px-empty">No cases yet. Take ownership of an alert in Monitoring, then open its case here.</td></tr>}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
+function CaseView({ a, st, save, P, take, setToast }: { a: PAlert; [k: string]: any }) {
+  const steps = useMemo(() => playbook(a), [a.k]);
+  const ans: Answers = st.answers[a.k] ?? {};
+  const closed: CaseRec | undefined = st.closed[a.k];
+  const [i, setI] = useState(0);
+  const [verdict, setVerdict] = useState<"" | "TP" | "FP">("");
+  const setAns = (id: string, v: string) => save((s: Store) => ({ ...s, answers: { ...s.answers, [a.k]: { ...(s.answers[a.k] ?? {}), [id]: v } } }));
+  const scen = P.scenarios.find((s: any) => s.id === a.sc);
+  const owned = st.owned[a.k];
+  const hash = fieldOf(a, /hash|sha256/i) ?? (a.f.map(x => x[1]).join(" ").match(/\b[a-f0-9]{64}\b/i) ?? [])[0];
+  const host = fieldOf(a, /^host(name)?$/i, /^computer$/i, /^device$/i);
+  const iocLike = a.f.map(x => x[1]).filter(v => !/^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(v) && /^(\d{1,3}\.){3}\d{1,3}$|^[\w.-]+\.(example|com|net|org|site|io)$|^[a-f0-9]{32,64}$/i.test(v));
+  const submit = () => {
+    if (!verdict) return;
+    const g = grade(a, ans, verdict);
+    const rec: CaseRec = { k: a.k, owned: owned ?? Date.now(), closed: Date.now(), verdict, points: g.points, correct: g.verdictOk, answers: ans, note: String(ans.note ?? ""), graded: g };
+    save((s: Store) => ({ ...s, owned: { ...s.owned, [a.k]: rec.owned }, closed: { ...s.closed, [a.k]: rec } }));
+    mirror("close", a.k, { verdict, note: rec.note.slice(0, 500) });
+    setToast(g.verdictOk ? `Correct — ${g.points} points.` : `Incorrect verdict — ${g.points} points.`);
+  };
+  const reopen = () => { save((s: Store) => { const c = { ...s.closed }; delete c[a.k]; return { ...s, closed: c }; }); mirror("reopen", a.k); setI(0); };
+  return (
+    <section>
+      <a class="px-back" href="#monitoring/investigation"><Ico d={I.back} /> Investigation Channel</a>
+      <h1 class="px-h"><span style={{ color: SEVC[a.sev] }}>●</span> {a.rule} <small class="px-sub">EventID {a.id}</small></h1>
+      <div class="px-case">
+        <div>
+          <details class="px-panel" open={!owned || !!closed}><summary><b>Alert details</b></summary><AlertDetails a={a} P={P} /></details>
+          {!owned && !closed ? <div class="px-panel"><p>Take ownership before you work the case.</p><button class="px-btn pri" onClick={() => take(a.k)}>Take ownership</button></div>
+          : closed ? <Result a={a} c={closed} reopen={reopen} />
+          : <div class="px-panel px-pb">
+              <ol class="px-steps">{[...steps, { id: "close", title: "Close alert" }].map((s, j) => <li class={(j === i ? "on " : "") + ((s.id === "close" ? verdict : ans[s.id]) ? "done" : "")}><button onClick={() => setI(j)}>{j + 1}. {s.title}</button></li>)}</ol>
+              {i < steps.length ? (() => { const s = steps[i]; return (
+                <div class="px-step">
+                  <h2>{s.title}</h2><p class="px-sub">{s.help}</p>
+                  {s.kind === "choice" && <div class="px-opts" role="radiogroup" aria-label={s.title}>{s.options!.map(o => <label class={ans[s.id] === o ? "on" : ""}><input type="radio" name={s.id} checked={ans[s.id] === o} onChange={() => setAns(s.id, o)} />{o}</label>)}</div>}
+                  {s.kind === "iocs" && <textarea rows={6} placeholder={"203.0.113.10\nbad-domain.example\nfile.exe"} value={String(ans.artifacts ?? "")} onInput={e => setAns("artifacts", (e.target as HTMLTextAreaElement).value)} aria-label="Artifacts, one per line" />}
+                  {s.kind === "note" && <textarea rows={7} placeholder="What happened, the evidence (time, host, user, process, IP), your verdict and the actions taken or recommended." value={String(ans.note ?? "")} onInput={e => setAns("note", (e.target as HTMLTextAreaElement).value)} aria-label="Analyst note" />}
+                  <div class="px-row"><button class="px-btn" disabled={i === 0} onClick={() => setI(i - 1)}>Back</button><button class="px-btn pri" onClick={() => setI(i + 1)}>Next</button></div>
+                </div>); })()
+              : <div class="px-step">
+                  <h2>Close alert</h2><p class="px-sub">Your classification is scored together with the playbook answers and artifacts. You can reopen the case afterwards.</p>
+                  <div class="px-opts" role="radiogroup" aria-label="Verdict">
+                    <label class={verdict === "TP" ? "on" : ""}><input type="radio" name="v" checked={verdict === "TP"} onChange={() => setVerdict("TP")} />True Positive</label>
+                    <label class={verdict === "FP" ? "on" : ""}><input type="radio" name="v" checked={verdict === "FP"} onChange={() => setVerdict("FP")} />False Positive</label>
+                  </div>
+                  <div class="px-row"><button class="px-btn" onClick={() => setI(i - 1)}>Back</button><button class="px-btn pri" disabled={!verdict} onClick={submit}>Close alert</button></div>
+                </div>}
+            </div>}
+        </div>
+        <aside>
+          <div class="px-panel"><h3>Investigate</h3>
+            <ul class="px-links">
+              <li><a href={"#logs/" + encodeURIComponent(pivotQuery(a))}>Log Search for this alert</a></li>
+              {host && <li><a href={"#endpoint/" + encodeURIComponent(host)}>Endpoint: {host}</a></li>}
+              {a.mail && <li><a href={"#email/" + encodeURIComponent(`${a.sc}:${a.mail}`)}>Open the email in the gateway</a></li>}
+              {hash && <li><a href={"#sandbox/" + encodeURIComponent(hash)}>Sandbox report for the hash</a></li>}
+              {iocLike.slice(0, 4).map(v => <li><a href={"#ti/" + encodeURIComponent(v)}>Threat Intel: {v.length > 30 ? v.slice(0, 28) + "…" : v}</a></li>)}
+            </ul>
+          </div>
+          {scen?.notes?.length > 0 && <div class="px-panel"><h3>Company notes for this shift</h3><ul class="px-notes">{scen.notes.map((n: string[]) => <li><b>{n[0]}:</b> {n[1]}</li>)}</ul></div>}
+          {a.truth.hint && !closed && <details class="px-panel"><summary>Hint</summary><p>{a.truth.hint}</p></details>}
+        </aside>
+      </div>
+    </section>
+  );
+}
+function Result({ a, c, reopen }: { a: PAlert; c: CaseRec; reopen: () => void }) {
+  const g = c.graded;
+  return (
+    <div class="px-panel">
+      <div class={"px-verdict " + (c.correct ? "ok" : "bad")}>{c.correct ? "✓ Correct" : "✗ Incorrect"} — you closed it as <b>{c.verdict === "TP" ? "True Positive" : "False Positive"}</b>; it is a <b>{a.truth.v === "TP" ? "True Positive" : "False Positive"}</b>. <span class="px-pts">{c.points} / {g.max} pts</span></div>
+      <table class="px-t"><thead><tr><th>Playbook step</th><th>Your answer</th><th>Expected</th></tr></thead>
+        <tbody>{g.steps.map(s => <tr><td>{s.title}</td><td class={s.ok ? "ok" : "bad"}>{s.given ?? "—"}</td><td>{s.answer}</td></tr>)}
+          <tr><td>Artifacts</td><td class={g.artifacts.ratio >= 0.99 ? "ok" : g.artifacts.ratio > 0 ? "warn" : "bad"}>{g.artifacts.hit.length} of {a.truth.iocs.length} found</td><td class="px-mono">{a.truth.iocs.join(", ") || "none (nothing to block)"}</td></tr>
+        </tbody></table>
+      <h3>What happened</h3><p>{a.truth.why}</p>
+      {a.truth.acts && <><h3>Expected actions</h3><p>{a.truth.acts}</p></>}
+      {a.truth.ar && <p dir="rtl" lang="ar" class="px-ar">{a.truth.ar}</p>}
+      {c.note && <><h3>Your note</h3><p class="px-pre">{c.note}</p></>}
+      <button class="px-btn" onClick={reopen}>Reopen case</button>
+    </div>
+  );
+}
+
+/* ============================================================ Log Search (SIEM) */
+const RANGES: [string, number][] = [["All time", 0], ["Last 15 minutes", 900], ["Last 60 minutes", 3600], ["Last 4 hours", 14400], ["Last 24 hours", 86400], ["Last 7 days", 604800]];
+function LogSearch({ est, st, save, simNow, initial }: any) {
+  const [q, setQ] = useState(initial ?? "index=*");
+  const [ran, setRan] = useState(initial ?? "index=*");
+  const [range, setRange] = useState(0);
+  const [win, setWin] = useState<[number, number] | null>(null);
+  const [page, setPage] = useState(1); const [per, setPer] = useState(20);
+  const [tab, setTab] = useState<"events" | "stats" | "viz">("events");
+  const [fmtMode, setFmt] = useState<"list" | "raw" | "table">("list");
+  const [exp, setExp] = useState<Record<string, boolean>>({});
+  const [pop, setPop] = useState<string | null>(null);
+  const [showFields, setShowFields] = useState(true);
+  const [selected, setSelected] = useState<string[]>(["host", "source", "sourcetype"]);
+  const loaded = useRef("");
+  useEffect(() => { if (initial) { setQ(initial); setRan(initial); } }, [initial]);
+  const res: any = useMemo(() => {
+    if (!est) return { ok: true, rows: [], cols: [], took: 0, loading: true };
+    if (loaded.current !== st.mode) { QE.load(mergedEstate(est, st.mode)); loaded.current = st.mode; }
+    const t0 = performance.now(); const r: any = QE.run(ran, "spl", simNow ? { maxTime: simNow / 1000 } : undefined); r.took = performance.now() - t0; return r;
+  }, [ran, st.mode, !!est, simNow === null ? -1 : Math.floor(simNow / 30000)]);
+  const evMode = res.ok && !res.table && (res.rows.length === 0 || res.rows[0]._raw !== undefined);
+  const nowT = res.ok && res.rows.length ? Math.max(...res.rows.slice(0, 5000).map((r: any) => r._time ?? 0)) : 0;
+  const rows: any[] = !res.ok ? [] : evMode ? res.rows.filter((r: any) => (!range || r._time >= nowT - range) && (!win || (r._time >= win[0] && r._time < win[1]))) : res.rows;
+  useEffect(() => { setPage(1); setTab(evMode ? "events" : "stats"); }, [res, range, win]);
+  const run = (qq = q) => { setQ(qq); setRan(qq); setWin(null); save((s: Store) => ({ ...s, history: [qq, ...s.history.filter(h => h !== qq)].slice(0, 15) })); };
+  const addTerm = (f: string, v: unknown, neg = false) => { const term = `${neg ? "NOT " : ""}${f}="${String(v).replace(/"/g, '\\"')}"`; const parts = q.split("|"); parts[0] = parts[0].trim() + " " + term; run(parts.join(" |")); setPop(null); };
+  const disp = (r: any) => ({ host: r.Computer ?? r.host ?? r.Host ?? r.src_ip ?? "—", source: String(r._table).replace(/_\d+$/, ""), sourcetype: r.sourcetype });
+  /* fields sidebar */
+  const fields = useMemo(() => {
+    if (!evMode) return [];
+    const m = new Map<string, Map<string, number>>(); const sample = rows.slice(0, 5000);
+    for (const r of sample) for (const [k, v] of Object.entries(r)) { if (k.startsWith("_") || k.startsWith("date_") || v === undefined || v === null || v === "") continue; const x = m.get(k) ?? m.set(k, new Map()).get(k)!; const s = String(v); x.set(s, (x.get(s) ?? 0) + 1); }
+    return [...m].map(([k, vals]) => ({ k, n: [...vals.values()].reduce((s, x) => s + x, 0), d: vals.size, num: [...vals.keys()].every(x => /^-?\d+(\.\d+)?$/.test(x)), top: [...vals].sort((a, b) => b[1] - a[1]).slice(0, 10), cov: [...vals.values()].reduce((s, x) => s + x, 0) / Math.max(1, sample.length) })).sort((a, b) => a.k.localeCompare(b.k));
+  }, [res, range, win]);
+  /* timeline */
+  const hist = useMemo(() => {
+    if (!evMode || !rows.length) return null;
+    const ts = rows.map(r => r._time); const lo = Math.min(...ts), hi = Math.max(...ts) + 1, B = 48, span = Math.max(60, (hi - lo) / B);
+    const bins = Array.from({ length: B }, (_, i) => ({ a: lo + i * span, b: lo + (i + 1) * span, n: 0 }));
+    for (const t of ts) bins[Math.min(B - 1, Math.floor((t - lo) / span))].n++;
+    return { bins, max: Math.max(...bins.map(b => b.n)), lo, hi };
+  }, [res, range, win]);
+  const pages = Math.max(1, Math.ceil(rows.length / per)), pg = Math.min(page, pages);
+  const terms = (ran.split("|")[0].match(/"[^"]+"|[^\s=]+=("[^"]*"|\S+)|\S+/g) ?? []).map((x: string) => x.includes("=") ? x.split("=").slice(1).join("=").replace(/"/g, "") : x.replace(/"/g, "")).filter((x: string) => x && !/^(index|sourcetype|NOT|AND|OR|\*)$/i.test(x) && !x.includes("*") && x.length > 2);
+  const hl = (s: string) => { if (!terms.length) return s; const re = new RegExp("(" + terms.map((t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "gi"); return s.split(re).map((p, i) => (i % 2 ? <mark>{p}</mark> : p)); };
+  const statCols: string[] = res.ok ? (res.cols?.length ? res.cols : Object.keys(rows[0] ?? {})).filter((c: string) => !c.startsWith("_") || c === "_time") : [];
+  if (res.loading) return <p class="px-empty">Loading the log estate…</p>;
+  return (
+    <section class="spl">
+      <div class="spl-bar">
+        <span class="spl-app">Search &amp; Reporting</span>
+        <span class="px-grow" />
+        <span class="spl-ds">{st.mode === "all" ? "All shifts" : `Shift ${st.mode}`}</span>
+      </div>
+      <h1 class="spl-h">New Search</h1>
+      <form class="spl-search" onSubmit={e => { e.preventDefault(); run(); }}>
+        <span class="spl-gt" aria-hidden="true">&gt;</span>
+        <textarea rows={Math.min(4, q.split("\n").length)} value={q} onInput={e => setQ((e.target as HTMLTextAreaElement).value)} onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); run(); } }} aria-label="Search query (SPL)" spellcheck={false} />
+        <select value={range} onChange={e => setRange(+(e.target as HTMLSelectElement).value)} aria-label="Time range">{RANGES.map(([l, v]) => <option value={v}>{l}</option>)}</select>
+        <button type="submit" class="spl-go" aria-label="Search">⌕</button>
+      </form>
+      {st.history.length > 0 && <div class="spl-hist"><span>Recent:</span>{st.history.slice(0, 5).map((h: string) => <button class="spl-chip" onClick={() => run(h)} title={h}>{h.length > 48 ? h.slice(0, 46) + "…" : h}</button>)}</div>}
+      {!res.ok ? <div class="spl-err" role="alert">Error in search: {res.error}</div> : <>
+        <div class="spl-status"><span class="ok">✓</span> <b>{rows.length.toLocaleString()} {evMode ? "events" : "results"}</b> ({win ? `${fmt(new Date(win[0] * 1000).toISOString())} – ${fmt(new Date(win[1] * 1000).toISOString())}` : RANGES.find(r => r[1] === range)?.[0]}) <span class="px-sub">· {Math.round(res.took)} ms · No Event Sampling</span>{win && <button class="spl-chip" onClick={() => setWin(null)}>Zoom out</button>}</div>
+        <div class="spl-tabs" role="tablist">
+          <button role="tab" aria-selected={tab === "events"} class={tab === "events" ? "on" : ""} disabled={!evMode} onClick={() => setTab("events")}>Events ({evMode ? rows.length : 0})</button>
+          <button role="tab" aria-selected={tab === "stats"} class={tab === "stats" ? "on" : ""} onClick={() => setTab("stats")}>Statistics {evMode ? "" : `(${rows.length})`}</button>
+          <button role="tab" aria-selected={tab === "viz"} class={tab === "viz" ? "on" : ""} disabled={evMode} onClick={() => setTab("viz")}>Visualization</button>
+        </div>
+        {tab === "events" && evMode && <>
+          {hist && <div class="spl-tl" aria-label="Timeline: click a bar to zoom in">
+            <svg viewBox="0 0 480 60" preserveAspectRatio="none" role="img" aria-label={`${rows.length} events over time`}>{hist.bins.map((b, i) => <rect x={i * 10 + 1} y={60 - (b.n / hist.max) * 56} width="8" height={(b.n / hist.max) * 56} class="spl-bar-r" onClick={() => b.n && setWin([b.a, b.b])}><title>{b.n} events · {fmt(new Date(b.a * 1000).toISOString())}</title></rect>)}</svg>
+            <div class="spl-tl-ax"><span>{fmt(new Date(hist.lo * 1000).toISOString())}</span><span>{fmt(new Date(hist.hi * 1000).toISOString())}</span></div>
+          </div>}
+          <div class="spl-tools">
+            <select value={fmtMode} onChange={e => setFmt((e.target as HTMLSelectElement).value as any)} aria-label="Format"><option value="list">List</option><option value="raw">Raw</option><option value="table">Table</option></select>
+            <select value={per} onChange={e => { setPer(+(e.target as HTMLSelectElement).value); setPage(1); }} aria-label="Events per page">{[10, 20, 50, 100].map(n => <option value={n}>{n} Per Page</option>)}</select>
+            <span class="px-grow" /><Pager page={pg} pages={pages} set={setPage} />
+          </div>
+          <div class={"spl-body" + (showFields ? "" : " nofields")}>
+            <aside class="spl-fields">
+              <button class="spl-link" onClick={() => setShowFields(!showFields)}>{showFields ? "‹ Hide Fields" : "›"}</button>
+              {showFields && <>
+                <h4>SELECTED FIELDS</h4>
+                {selected.map(f => <div class="spl-f"><span class="spl-ty">a</span>{f} <span class="px-sub">{f === "host" ? new Set(rows.slice(0, 5000).map(r => disp(r).host)).size : f === "source" ? new Set(rows.map(r => r._table)).size : f === "sourcetype" ? new Set(rows.map(r => r.sourcetype)).size : fields.find(x => x.k === f)?.d ?? 0}</span></div>)}
+                <h4>INTERESTING FIELDS</h4>
+                {fields.filter(f => f.cov >= 0.2 || fields.length < 25).map(f => <div class="spl-fwrap">
+                  <button class="spl-f" onClick={() => setPop(pop === f.k ? null : f.k)} aria-expanded={pop === f.k}><span class="spl-ty">{f.num ? "#" : "a"}</span>{f.k} <span class="px-sub">{f.d}</span></button>
+                  {pop === f.k && <div class="spl-pop" role="dialog" aria-label={`Values of ${f.k}`}>
+                    <div class="spl-pop-h"><b>{f.k}</b><span class="px-sub">{f.d} value{f.d === 1 ? "" : "s"}, {Math.round(f.cov * 100)}% of events</span>
+                      <label><input type="checkbox" checked={selected.includes(f.k)} onChange={() => setSelected(selected.includes(f.k) ? selected.filter(x => x !== f.k) : [...selected, f.k])} /> Selected</label></div>
+                    <div class="spl-pop-links"><button class="spl-link" onClick={() => run(`${ran.split("|")[0].trim()} | top limit=20 ${f.k}`)}>Top values</button><button class="spl-link" onClick={() => run(`${ran.split("|")[0].trim()} | rare ${f.k}`)}>Rare values</button><button class="spl-link" onClick={() => run(`${ran.split("|")[0].trim()} | stats count by ${f.k}`)}>Events with this field</button></div>
+                    <table class="spl-vt"><thead><tr><th>Top 10 Values</th><th>Count</th><th>%</th></tr></thead>
+                      <tbody>{f.top.map(([v, n]) => <tr><td><button class="spl-link" onClick={() => addTerm(f.k, v)} title="Add to search">{v.length > 60 ? v.slice(0, 58) + "…" : v}</button></td><td>{n}</td><td><span class="spl-pct" style={{ width: Math.round((n / f.n) * 60) + "px" }} />{((n / f.n) * 100).toFixed(1)}%</td></tr>)}</tbody></table>
+                  </div>}
+                </div>)}
+                {fields.some(f => f.cov < 0.2) && fields.length >= 25 && <p class="px-sub">+{fields.filter(f => f.cov < 0.2).length} more fields (in under 20% of events)</p>}
+              </>}
+            </aside>
+            <div class="spl-events">
+              {fmtMode === "table" ? <div class="px-tw"><table class="px-t spl-tt"><thead><tr><th>_time</th>{[...new Set(["host", ...selected.filter(s => s !== "host" && s !== "source" && s !== "sourcetype")])].map(c => <th>{c}</th>)}<th>_raw</th></tr></thead>
+                <tbody>{rows.slice((pg - 1) * per, pg * per).map(r => <tr><td class="px-nowrap">{fmt(new Date(r._time * 1000).toISOString())}</td>{[...new Set(["host", ...selected.filter(s => s !== "host" && s !== "source" && s !== "sourcetype")])].map(c => <td>{c === "host" ? disp(r).host : r[c] ?? ""}</td>)}<td class="px-mono">{hl(r._raw)}</td></tr>)}</tbody></table></div>
+              : <table class="spl-ev"><thead><tr><th aria-label="Expand">i</th><th>Time</th><th>Event</th></tr></thead>
+                <tbody>{rows.slice((pg - 1) * per, pg * per).map(r => { const id = r._table + r._id + r._time; const d = disp(r); return (
+                  <tr>
+                    <td><button class="px-ic" aria-label="Show event fields" aria-expanded={!!exp[id]} onClick={() => setExp({ ...exp, [id]: !exp[id] })}>{exp[id] ? "▾" : "▸"}</button></td>
+                    <td class="spl-time">{fmtSplunk(r._time)}</td>
+                    <td><div class="spl-raw">{fmtMode === "raw" ? hl(r._raw) : hl(r._raw.length > 420 && !exp[id] ? r._raw.slice(0, 420) + " …" : r._raw)}</div>
+                      {fmtMode === "list" && <div class="spl-meta">{selected.map(s => <span><span class="px-sub">{s} =</span> <button class="spl-link" onClick={() => addTerm(s === "source" ? "sourcetype" : s, s === "source" ? r.sourcetype : (d as any)[s] ?? r[s])}>{String((d as any)[s] ?? r[s] ?? "")}</button></span>)}</div>}
+                      {exp[id] && <table class="spl-evf"><thead><tr><th>Field</th><th>Value</th><th>Actions</th></tr></thead><tbody>
+                        {Object.entries(r).filter(([k, v]) => !k.startsWith("_") && !k.startsWith("date_") && v !== undefined && v !== null && v !== "").map(([k, v]) => [k === "_table" ? "source" : k, v] as [string, any]).map(([k, v]) => <tr><td>{k}</td><td class="px-mono">{String(v)}</td><td><button class="spl-link" onClick={() => addTerm(k, v)}>+ add</button> <button class="spl-link" onClick={() => addTerm(k, v, true)}>− exclude</button></td></tr>)}
+                      </tbody></table>}
+                    </td>
+                  </tr>); })}</tbody></table>}
+              <Pager page={pg} pages={pages} set={setPage} />
+            </div>
+          </div>
+        </>}
+        {tab === "stats" && <div class="px-tw">{rows.length ? <table class="px-t"><thead><tr>{statCols.map(c => <th>{c}</th>)}</tr></thead><tbody>{rows.slice(0, 500).map(r => <tr>{statCols.map(c => <td class={typeof r[c] === "number" ? "n" : ""}>{c === "_time" && typeof r[c] === "number" ? fmt(new Date(r[c] * 1000).toISOString()) : String(r[c] ?? "")}</td>)}</tr>)}</tbody></table> : <p class="px-empty">Your search did not return any results. Try <code>| stats count by host</code>.</p>}</div>}
+        {tab === "viz" && !evMode && <Viz rows={rows} cols={statCols} />}
+      </>}
+      <details class="spl-help"><summary>Search help</summary><p class="px-sub">Search terms, <code>field=value</code>, wildcards <code>*</code>, <code>NOT</code>/<code>OR</code>, then pipes: <code>| stats count by field</code>, <code>| top field</code>, <code>| rare field</code>, <code>| table a b c</code>, <code>| sort -count</code>, <code>| timechart span=5m count</code>, <code>| where</code>, <code>| eval</code>, <code>| rex</code>, <code>| dedup</code>, <code>| head</code>. Indexes: sysmon, wineventlog, linux, web, proxy, firewall, dns, email, azure, aws, o365, av, dlp…</p></details>
+    </section>
+  );
+}
+function Viz({ rows, cols }: { rows: any[]; cols: string[] }) {
+  const num = cols.find(c => rows.every(r => typeof r[c] === "number" || /^\d+(\.\d+)?$/.test(String(r[c] ?? ""))) && c !== "_time");
+  const lab = cols.find(c => c !== num) ?? cols[0];
+  if (!num) return <p class="px-empty">Visualization needs a numeric column (for example <code>| stats count by host</code>).</p>;
+  const data = rows.slice(0, 25).map(r => [lab === "_time" ? fmt(new Date(r._time * 1000).toISOString()).slice(11, 16) : String(r[lab]), +r[num]] as [string, number]);
+  const max = Math.max(...data.map(d => d[1]), 1);
+  return <div class="spl-viz" role="img" aria-label={`Bar chart of ${num} by ${lab}`}>{data.map(([l, v]) => <div class="spl-vrow"><span title={l}>{l}</span><i style={{ width: `${(v / max) * 100}%` }} /><b>{v}</b></div>)}</div>;
+}
+
+/* ================================================================ Endpoint (EDR) */
+const SHELLS = /(cmd|powershell|pwsh|bash|sh|zsh|net|net1|whoami|schtasks|reg|wmic|nltest|ipconfig|systeminfo|tasklist|rundll32|mshta|certutil|bitsadmin|sudo|wget|curl|chmod|useradd|history|crontab|ssh|scp|python3?)(\.exe)?$/i;
+function hostData(rows: Row[], h: any) {
+  const name = String(h.name).toUpperCase(), ip = h.ip;
+  const mine = (r: any) => String(r.Computer ?? r.Host ?? r.host ?? r.DeviceName ?? "").toUpperCase() === name;
+  const procs: any[] = [], net: any[] = [], term: any[] = [], web: any[] = [], logons: any[] = [];
+  for (const x of rows) {
+    const r = x.r;
+    if (x.table === "Sysmon" && mine(r)) {
+      if (+r.EventID === 1) { const p = { t: x.t, pid: r.ProcessId ?? pidOf(String(r.Image) + x.t), name: base(r.Image), parent: base(r.ParentImage), cmd: r.CommandLine ?? "", user: r.User, image: r.Image, pimage: r.ParentImage, hash: r.Hashes, signed: r.Signed }; procs.push(p); if (SHELLS.test(base(r.Image)) || /powershell|cmd\.exe/i.test(String(r.ParentImage))) term.push({ t: x.t, cmd: r.CommandLine || base(r.Image), user: r.User }); }
+      if (+r.EventID === 3) net.push({ t: x.t, dst: r.DestinationIp, port: r.DestinationPort, proc: base(r.Image), act: "connection" });
+      if (+r.EventID === 22 && r.QueryName) net.push({ t: x.t, dst: r.QueryName, port: 53, proc: base(r.Image), act: "dns query" });
+    } else if (x.table === "Auditd" && mine(r)) {
+      procs.push({ t: x.t, pid: pidOf(String(r.Exe) + x.t), name: base(r.Exe), parent: base(r.ParentExe), cmd: r.CommandLine ?? "", user: r.User, image: r.Exe, pimage: r.ParentExe });
+      if (/bash|sh|zsh|sudo/.test(base(r.ParentExe)) || /bash|sudo/.test(base(r.Exe))) term.push({ t: x.t, cmd: r.CommandLine, user: r.User });
+    } else if (x.table === "Firewall" && ip && (r.src_ip === ip || r.dest_ip === ip)) net.push(r.src_ip === ip ? { t: x.t, dst: r.dest_ip, port: r.dest_port, proc: r.proto, act: `outbound · ${r.action} · rule ${r.rule}` } : { t: x.t, dst: r.src_ip, port: r.dest_port, proc: r.proto, act: `inbound · ${r.action} · rule ${r.rule}` });
+    else if (x.table === "DNS" && (String(r.host ?? "").toUpperCase() === name || r.src_ip === ip)) net.push({ t: x.t, dst: r.query, port: 53, proc: r.qtype, act: `dns · ${r.answer ?? ""}` });
+    else if (x.table === "Proxy" && (String(r.host ?? "").toUpperCase() === name || r.src_ip === ip)) web.push({ t: x.t, url: r.url, method: r.method, status: r.status, action: r.action, user: r.user });
+    else if ((x.table === "SecurityEvent" && mine(r) && +r.EventID === 4624) || (x.table === "LinuxAuth" && mine(r) && /accepted/i.test(String(r.Action)))) logons.push({ t: x.t, user: r.TargetUserName ?? r.User, from: r.IpAddress ?? r.SrcIp });
+  }
+  return { procs, net, term, web, logons };
+}
+function Endpoint({ soc, est, st, save, host, setToast }: any) {
+  const [q, setQ] = useState("");
+  const [tab, setTab] = useState<"procs" | "net" | "term" | "web">("procs");
+  const [per, setPer] = useState(10); const [page, setPage] = useState(1); const [exp, setExp] = useState<Record<string, boolean>>({});
+  const hosts = useMemo(() => soc.hosts.filter((h: any) => h.ip || h.cls === "endpoint" || h.cls === "server").sort((a: any, b: any) => a.name.localeCompare(b.name)), []);
+  const rows: Row[] = est ? rowsFor(est, st.mode) : [];
+  const active = useMemo(() => { if (!est) return new Set<string>(); const s = new Set<string>(); for (const x of rows) { const n = x.r.Computer ?? x.r.host ?? x.r.Host; if (n) s.add(String(n).toUpperCase()); } return s; }, [est, st.mode]);
+  const sel = hosts.find((h: any) => h.name.toUpperCase() === String(host ?? "").toUpperCase()) ?? null;
+  const data = useMemo(() => (sel && est ? hostData(rows, sel) : null), [sel?.id, est, st.mode]);
+  useEffect(() => { setPage(1); setExp({}); }, [tab, sel?.id]);
+  const list = hosts.filter((h: any) => !q || `${h.name} ${h.ip ?? ""}`.toLowerCase().includes(q.toLowerCase())).sort((a: any, b: any) => (active.has(b.name.toUpperCase()) ? 1 : 0) - (active.has(a.name.toUpperCase()) ? 1 : 0) || a.name.localeCompare(b.name));
+  const person = (id: string) => soc.people.find((p: any) => p.id === id);
+  const contained = sel && st.contained.includes(sel.name);
+  const toggle = () => { if (!sel) return; save((s: Store) => ({ ...s, contained: contained ? s.contained.filter(x => x !== sel.name) : [...s.contained, sel.name] })); mirror(contained ? "release" : "isolate", sel.id); setToast(contained ? `${sel.name} released from containment.` : `${sel.name} contained — network isolated except the EDR channel.`); };
+  const T = data ? { procs: data.procs, net: data.net, term: data.term, web: data.web }[tab] : [];
+  const pages = Math.max(1, Math.ceil(T.length / per)), pg = Math.min(page, pages);
+  const lastLogin = data?.logons.sort((a, b) => b.t - a.t)[0];
+  return (
+    <section class="edr">
+      <aside class="edr-list">
+        <label class="edr-search"><input type="search" placeholder="Search by hostname or IP" value={q} onInput={e => setQ((e.target as HTMLInputElement).value)} aria-label="Search hosts" /></label>
+        <ul>{list.slice(0, 400).map((h: any) => <li><a href={"#endpoint/" + encodeURIComponent(h.name)} class={sel?.id === h.id ? "on" : ""} ref={el => { if (el && sel?.id === h.id && !(el as any)._sc) { (el as any)._sc = 1; el.scrollIntoView({ block: "nearest" }); } }}><Ico d={I.edr} /><span><b>{h.name}</b><small>{h.ip ?? "no IP"}{active.has(h.name.toUpperCase()) ? " · telemetry" : ""}</small></span></a></li>)}</ul>
+      </aside>
+      <div class="edr-main">
+        {!sel ? <div class="px-panel"><h1 class="px-h">Endpoint Security</h1><p class="px-sub">Pick a host on the left. Hosts with telemetry in the current queue are listed first. Each host shows its processes, network actions, terminal history and browser history from the EDR sensor, and lets you contain it.</p></div>
+        : <>
+          <div class="px-panel edr-head">
+            <dl class="edr-info">
+              <dt>Hostname:</dt><dd>{sel.name}</dd><dt>Domain:</dt><dd>CORP</dd><dt>Host IP:</dt><dd>{sel.ip ?? "—"}</dd>
+              <dt>OS:</dt><dd>{sel.os}</dd><dt>Primary User:</dt><dd>{sel.user ? (person(sel.user)?.account ?? String(sel.user).replace(/^(per|usr)-/, "").replace("-", ".")) : "—"}</dd><dt>Client/Server:</dt><dd>{sel.cls === "server" ? "Server" : "Client"}</dd>
+              <dt>Last Login:</dt><dd>{lastLogin ? `${fmt(new Date(lastLogin.t * 1000).toISOString())} (${lastLogin.user}${lastLogin.from ? " from " + lastLogin.from : ""})` : sel.lastSeen ?? "—"}</dd><dt>EDR sensor:</dt><dd>{sel.edr}</dd>
+            </dl>
+            <div class="edr-contain"><span>Containment</span><button role="switch" aria-checked={!!contained} class={"edr-sw" + (contained ? " on" : "")} onClick={toggle}><i /></button><small>{contained ? "Contained" : "Not contained"}</small></div>
+          </div>
+          <div class="px-panel">
+            <div class="edr-tabs" role="tablist">
+              {([["procs", "Processes", data?.procs.length], ["net", "Network Action", data?.net.length], ["term", "Terminal History", data?.term.length], ["web", "Browser History", data?.web.length]] as [string, string, number][]).map(([k, l, n]) => <button role="tab" aria-selected={tab === k} class={tab === k ? "on" : ""} onClick={() => setTab(k as any)}>{l} <span class="px-count">{n ?? 0}</span></button>)}
+              <span class="px-grow" /><label class="px-sub">Results: <select value={per} onChange={e => { setPer(+(e.target as HTMLSelectElement).value); setPage(1); }}>{[10, 25, 50].map(n => <option value={n}>{n}</option>)}</select></label>
+            </div>
+            {!est ? <p class="px-empty">Loading telemetry…</p> : !T.length ? <p class="px-empty">No {tab === "procs" ? "process" : tab === "net" ? "network" : tab === "term" ? "terminal" : "browser"} events for {sel.name} in this queue.</p> : <div class="px-tw"><table class="px-t edr-t">
+              {tab === "procs" && <><thead><tr><th aria-label="Expand" /><th>Event Time</th><th>Process ID</th><th>Process Name</th><th>Parent Process</th><th>Command Line</th></tr></thead>
+                <tbody>{T.slice().sort((a: any, b: any) => b.t - a.t).slice((pg - 1) * per, pg * per).map((p: any, i: number) => { const id = "p" + p.t + i; return <>
+                  <tr><td><button class="px-ic" aria-expanded={!!exp[id]} aria-label="Details" onClick={() => setExp({ ...exp, [id]: !exp[id] })}>{exp[id] ? "▾" : "▸"}</button></td><td class="px-nowrap">{fmt(new Date(p.t * 1000).toISOString())}</td><td>{p.pid}</td><td>{p.name}</td><td>{p.parent}</td><td class="px-mono edr-cl">{p.cmd}</td></tr>
+                  {exp[id] && <tr class="px-detail"><td colSpan={6}><dl class="px-dl"><dt>User :</dt><dd>{p.user}</dd><dt>Image :</dt><dd class="px-mono">{p.image}</dd><dt>Parent image :</dt><dd class="px-mono">{p.pimage}</dd>{p.hash && <><dt>Hashes :</dt><dd class="px-mono">{p.hash} <a href={"#sandbox/" + encodeURIComponent(String(p.hash).replace(/^SHA256=/, ""))}>sandbox</a> · <a href={"#ti/" + encodeURIComponent(String(p.hash).replace(/^SHA256=/, ""))}>intel</a></dd></>}{p.signed && <><dt>Signed :</dt><dd>{p.signed}</dd></>}<dt>Command line :</dt><dd class="px-mono">{p.cmd}</dd></dl></td></tr>}
+                </>; })}</tbody></>}
+              {tab === "net" && <><thead><tr><th>Event Time</th><th>Destination</th><th>Port</th><th>Process / protocol</th><th>Action</th></tr></thead><tbody>{T.slice().sort((a: any, b: any) => b.t - a.t).slice((pg - 1) * per, pg * per).map((n: any) => <tr><td class="px-nowrap">{fmt(new Date(n.t * 1000).toISOString())}</td><td class="px-mono"><a href={"#ti/" + encodeURIComponent(n.dst)}>{n.dst}</a></td><td>{n.port}</td><td>{n.proc}</td><td>{n.act}</td></tr>)}</tbody></>}
+              {tab === "term" && <><thead><tr><th>Event Time</th><th>Command</th><th>User</th></tr></thead><tbody>{T.slice().sort((a: any, b: any) => b.t - a.t).slice((pg - 1) * per, pg * per).map((c: any) => <tr><td class="px-nowrap">{fmt(new Date(c.t * 1000).toISOString())}</td><td class="px-mono edr-cl">{c.cmd}</td><td>{c.user}</td></tr>)}</tbody></>}
+              {tab === "web" && <><thead><tr><th>Event Time</th><th>URL</th><th>Method</th><th>Status</th><th>Action</th></tr></thead><tbody>{T.slice().sort((a: any, b: any) => b.t - a.t).slice((pg - 1) * per, pg * per).map((b: any) => <tr><td class="px-nowrap">{fmt(new Date(b.t * 1000).toISOString())}</td><td class="px-mono edr-cl">{b.url}</td><td>{b.method}</td><td>{b.status}</td><td>{b.action}</td></tr>)}</tbody></>}
+            </table></div>}
+            <Pager page={pg} pages={pages} set={setPage} />
+          </div>
+        </>}
+      </div>
+    </section>
+  );
+}
+
+/* ================================================================ Threat Intel */
+function useTipData() {
+  const [ok, setOk] = useState(!!w.CDA_TIP);
+  useEffect(() => { if (ok) return; const s = document.createElement("script"); s.src = (w.CDA_ROOT ?? "") + "assets/data/tip.js"; s.onload = () => setOk(true); document.head.appendChild(s); }, []);
+  return ok ? w.CDA_TIP : null;
+}
+const TI_TYPES: [string, string, RegExp][] = [["URL", "#f59e0b", /^url$/], ["IP", "#eab308", /^ipv?6?$/], ["Hash", "#65a30d", /^(sha256|sha1|md5)$/], ["Domain", "#38bdf8", /^domain$/]];
+function ThreatIntel({ q0 }: any) {
+  const tip = useTipData();
+  const [q, setQ] = useState(q0 ?? ""); const [ty, setTy] = useState(""); const [page, setPage] = useState(1); const [sel, setSel] = useState<any>(null);
+  useEffect(() => { setQ(q0 ?? ""); }, [q0]);
+  const all: any[] = useMemo(() => (tip ? [...tip.observed, ...tip.intel].sort((a, b) => String(b.firstSeen).localeCompare(String(a.firstSeen))) : []), [tip]);
+  const feeds = useMemo(() => new Map<string, string>((tip?.feeds.feeds ?? []).map((f: any) => [f.id, f.name])), [tip]);
+  if (!tip) return <p class="px-empty">Loading threat intelligence…</p>;
+  const ql = q.trim().toLowerCase().replace(/\[\.\]/g, ".").replace(/^hxxp/, "http");
+  const list = all.filter(i => (!ty || TI_TYPES.find(t => t[0] === ty)![2].test(i.type)) && (!ql || String(i.value).toLowerCase().includes(ql) || String(i.desc ?? "").toLowerCase().includes(ql)));
+  const PER = 15, pages = Math.max(1, Math.ceil(list.length / PER)), pg = Math.min(page, pages);
+  return (
+    <section>
+      <div class="ti-cards">{TI_TYPES.map(([l, c, re]) => <button class={"ti-card" + (ty === l ? " on" : "")} style={{ background: c }} onClick={() => { setTy(ty === l ? "" : l); setPage(1); }}><b>{all.filter(i => re.test(i.type)).length.toLocaleString()}</b><span>{l}</span></button>)}</div>
+      <div class="px-filters"><input type="search" placeholder="Search everywhere (value, defanged values accepted)" value={q} onInput={e => { setQ((e.target as HTMLInputElement).value); setPage(1); }} aria-label="Search intel" />
+        <select value={ty} onChange={e => setTy((e.target as HTMLSelectElement).value)} aria-label="Type"><option value="">All types</option>{TI_TYPES.map(t => <option>{t[0]}</option>)}</select><span class="px-sub">{list.length.toLocaleString()} results</span></div>
+      <div class="px-panel px-tw"><table class="px-t">
+        <thead><tr><th>Date</th><th>Data Type</th><th>Data</th><th>Tag</th><th>Data Source</th></tr></thead>
+        <tbody>{list.slice((pg - 1) * PER, pg * PER).map(i => <tr class="px-click" onClick={() => setSel(i)} tabIndex={0} onKeyDown={e => e.key === "Enter" && setSel(i)}>
+          <td class="px-nowrap">{fmt(i.firstSeen)}</td><td>{String(i.type).toUpperCase()}</td><td class="px-mono ti-v">{i.value}</td>
+          <td><span class={"ti-tag v-" + i.verdict}>{i.verdict}{i.killChain ? ` · ${i.killChain}` : ""}</span></td><td>{(i.feeds ?? []).map((f: string) => feeds.get(f) ?? f).join(", ") || i.src}</td></tr>)}
+          {!list.length && <tr><td colSpan={5} class="px-empty">No intelligence matches “{q}”. No match is not the same as clean — check the logs and the sandbox too.</td></tr>}</tbody>
+      </table></div>
+      <Pager page={pg} pages={pages} set={setPage} />
+      {sel && <div class="px-drawer" role="dialog" aria-label="Indicator details"><button class="px-x" onClick={() => setSel(null)} aria-label="Close">×</button>
+        <h2 class="px-mono">{sel.value}</h2>
+        <dl class="px-dl"><dt>Type :</dt><dd>{sel.type}</dd><dt>Verdict :</dt><dd><span class={"ti-tag v-" + sel.verdict}>{sel.verdict}</span></dd><dt>First / last seen :</dt><dd>{fmt(sel.firstSeen)} → {fmt(sel.lastSeen)}</dd><dt>Valid until :</dt><dd>{sel.validUntil ? fmt(sel.validUntil) : "—"}</dd><dt>TLP :</dt><dd>{sel.tlp}</dd>
+          {sel.actor && <><dt>Actor :</dt><dd>{sel.actor}</dd></>}{sel.campaign && <><dt>Campaign :</dt><dd>{sel.campaign}</dd></>}<dt>Kill chain :</dt><dd>{sel.killChain ?? "—"}</dd><dt>Sources :</dt><dd>{(sel.feeds ?? []).map((f: string) => feeds.get(f) ?? f).join(", ")}</dd>{sel.desc && <><dt>Description :</dt><dd>{sel.desc}</dd></>}</dl>
+        <a class="px-btn" href={(w.CDA_ROOT ?? "") + "tip/indicator.html#" + encodeURIComponent(sel.id)}>Open in the full TIP</a> <a class="px-btn" href={"#logs/" + encodeURIComponent(`index=* "${sel.value}"`)}>Search logs</a></div>}
+    </section>
+  );
+}
+
+/* ================================================================ Email Gateway */
+function EmailGateway({ est, st, save, P, open0, setToast, simNow }: any) {
+  const [q, setQ] = useState(""); const [fl, setFl] = useState(""); const [page, setPage] = useState(1);
+  const rows: Row[] = est ? rowsFor(est, st.mode) : [];
+  const mails = useMemo(() => {
+    const out = rows.filter(x => x.table === "EmailEvents" && (!simNow || x.t * 1000 <= simNow)).map(x => {
+      const subj = String(x.r.Subject ?? ""); const box = P.mails[x.sc] ?? {};
+      const mid = Object.keys(box).find(m => (box[m].h.match(/^Subject: (.*)$/m)?.[1] ?? "").trim() === subj.trim());
+      return { id: `${x.sc}:${x.r.NetworkMessageId ?? x.t}:${x.r.RecipientEmailAddress}`, sc: x.sc, mid, t: x.t, r: x.r };
+    });
+    return out;
+  }, [est, st.mode, simNow === null ? -1 : Math.floor(simNow / 10000)]);
+  const sel = open0 ? mails.find(m => m.id === open0 || `${m.sc}:${m.mid}` === open0) : null;
+  if (!est) return <p class="px-empty">Loading the mail gateway…</p>;
+  const act = (m: any) => (st.deleted.includes(m.id) ? "Deleted" : String(m.r.DeliveryAction ?? "Delivered"));
+  const list = mails.filter(m => (!fl || act(m).toLowerCase().startsWith(fl)) && (!q || `${m.r.SenderFromAddress} ${m.r.RecipientEmailAddress} ${m.r.Subject}`.toLowerCase().includes(q.toLowerCase())));
+  const PER = 12, pages = Math.max(1, Math.ceil(list.length / PER)), pg = Math.min(page, pages);
+  if (sel) {
+    const box = sel.mid ? P.mails[sel.sc][sel.mid] : null; const r = sel.r;
+    const del = st.deleted.includes(sel.id);
+    const links = [...new Set([...(String(box?.body ?? "").match(/https?:\/\/[^\s)\]]+/g) ?? []), ...(r.Url ? [r.Url] : [])])];
+    const att = box?.att?.length ? box.att : r.AttachmentName ? [[r.AttachmentName, r.AttachmentSHA256, ""]] : [];
+    return (
+      <section>
+        <a class="px-back" href="#email"><Ico d={I.back} /> All emails</a>
+        <div class="px-panel mail">
+          <h1 class="px-h">{r.Subject}</h1>
+          <dl class="px-dl"><dt>From :</dt><dd>{r.SenderFromAddress}</dd><dt>To :</dt><dd>{r.RecipientEmailAddress}</dd><dt>Date :</dt><dd>{fmt(new Date(sel.t * 1000).toISOString())}</dd><dt>SMTP address :</dt><dd>{r.SenderIp ?? (box?.h.match(/\[([0-9a-f.:]+)\]/i)?.[1] ?? "—")}</dd>
+            <dt>Authentication :</dt><dd>SPF <b class={r.SPF === "pass" ? "ok" : "bad"}>{r.SPF}</b> · DKIM <b class={r.DKIM === "pass" ? "ok" : "bad"}>{r.DKIM}</b> · DMARC <b class={r.DMARC === "pass" ? "ok" : "bad"}>{r.DMARC}</b></dd>
+            <dt>Action :</dt><dd><b>{del ? "Deleted by analyst" : r.DeliveryAction}</b></dd></dl>
+          <div class="px-row"><button class="px-btn" disabled={del} onClick={() => { save((s: Store) => ({ ...s, deleted: [...s.deleted, sel.id] })); mirror("quarantine", sel.id, { note: "email deleted from mailbox" }); setToast("Email deleted from the recipient's mailbox."); }}>Delete from mailbox</button>
+            {del && <button class="px-btn" onClick={() => save((s: Store) => ({ ...s, deleted: s.deleted.filter(x => x !== sel.id) }))}>Restore</button>}
+            <a class="px-btn" href={"#logs/" + encodeURIComponent(`index=email SenderFromAddress="${r.SenderFromAddress}"`)}>Find similar emails</a></div>
+          {box && <details><summary>Headers</summary><pre class="px-pre">{box.h}</pre></details>}
+          <h3>Message</h3><div class="mail-body px-pre">{box?.body ?? "(The gateway kept metadata only for this message — no body was archived.)"}</div>
+          {links.length > 0 && <><h3>Links</h3><ul>{links.map(u => <li class="px-mono">{u.replace(/\./g, "[.]").replace(/^http/, "hxxp")} · <a href={"#ti/" + encodeURIComponent(new URL(u).hostname)}>intel</a> · <a href={"#logs/" + encodeURIComponent(`index=proxy "${new URL(u).hostname}"`)}>who visited?</a></li>)}</ul></>}
+          {att.length > 0 && <><h3>Attachments</h3><ul>{att.map((x: string[]) => <li><b>{x[0]}</b> {x[2] && <span class="px-sub">({x[2]})</span>}<br /><span class="px-mono">{x[1]}</span>{x[1] && <> · <a href={"#sandbox/" + encodeURIComponent(x[1])}>analyse in sandbox</a></>}</li>)}</ul></>}
+        </div>
+      </section>
+    );
+  }
+  return (
+    <section>
+      <div class="px-filters">
+        <input type="search" placeholder="Search sender, recipient, subject" value={q} onInput={e => { setQ((e.target as HTMLInputElement).value); setPage(1); }} aria-label="Search emails" />
+        <select value={fl} onChange={e => { setFl((e.target as HTMLSelectElement).value); setPage(1); }} aria-label="Final action"><option value="">All emails</option><option value="delivered">Delivered</option><option value="blocked">Blocked</option><option value="junk">Junk</option><option value="quarantined">Quarantined</option><option value="deleted">Deleted</option></select>
+        <span class="px-grow" /><span class="px-badge">{list.length} emails</span>
+      </div>
+      <div class="px-panel px-tw"><table class="px-t mail-t">
+        <thead><tr><th>Date</th><th>Sender</th><th>Recipients</th><th>Subject</th><th>Final Action</th></tr></thead>
+        <tbody>{list.slice((pg - 1) * PER, pg * PER).map(m => <tr class="px-click" tabIndex={0} onClick={() => go("email/" + encodeURIComponent(m.id))} onKeyDown={e => e.key === "Enter" && go("email/" + encodeURIComponent(m.id))}>
+          <td class="px-nowrap">{fmt(new Date(m.t * 1000).toISOString())}</td><td>{m.r.SenderFromAddress}</td><td>{m.r.RecipientEmailAddress}</td><td>{m.r.Subject}</td><td>{act(m)}</td></tr>)}
+          {!list.length && <tr><td colSpan={5} class="px-empty">No emails.</td></tr>}</tbody>
+      </table></div>
+      <Pager page={pg} pages={pages} set={setPage} />
+    </section>
+  );
+}
+
+/* ================================================================ Sandbox */
+function Sandbox({ P, q0 }: any) {
+  const [q, setQ] = useState(q0 ?? "");
+  useEffect(() => setQ(q0 ?? ""), [q0]);
+  const reps = Object.entries(P.sandbox as Record<string, any>);
+  const ql = q.trim().toLowerCase().replace(/^sha256=/, "");
+  const hit = ql ? reps.filter(([h, r]) => h.toLowerCase() === ql || h.toLowerCase().startsWith(ql) || String(r.file).toLowerCase().includes(ql)) : [];
+  const one = hit.length === 1 ? hit[0] : null;
+  return (
+    <section>
+      <div class="sb-cards">
+        {[["Windows", "Analyse Windows malware on a simulated analyst VM with process, file, registry and event-log tools.", "vm/windows.html"], ["Linux", "Analyse Linux malware on a simulated analyst VM with a shell, file system and logs.", "vm/linux.html"]].map(([n, d, h]) => <div class="px-panel sb-card"><div class="sb-ic" aria-hidden="true">{n === "Windows" ? "⊞" : "🐧"}</div><h2>{n}</h2><p class="px-sub">{d}</p><a class="px-btn" href={(w.CDA_ROOT ?? "") + h}>Connect ⚡</a></div>)}
+      </div>
+      <div class="px-panel">
+        <h2>Automated analysis</h2>
+        <div class="px-filters"><input type="search" placeholder="SHA-256 hash or file name" value={q} onInput={e => setQ((e.target as HTMLInputElement).value)} aria-label="Hash or file name" /><span class="px-sub">{reps.length} reports in the sandbox</span></div>
+        {!ql ? <ul class="sb-list">{reps.map(([h, r]) => <li><button class="spl-link" onClick={() => setQ(h)}>{r.file}</button> <span class={"sb-v v-" + String(r.verdict).toLowerCase()}>{r.verdict}</span></li>)}</ul>
+          : !hit.length ? <p class="px-empty">No report for “{q}”. The file was never submitted — check Threat Intel and the endpoint instead.</p>
+          : !one ? <ul class="sb-list">{hit.map(([h, r]) => <li><button class="spl-link" onClick={() => setQ(h)}>{r.file}</button> <span class="px-mono px-sub">{h}</span></li>)}</ul>
+          : (() => { const [h, r] = one; return (
+            <div class="sb-rep">
+              <div class="sb-head"><div><h3>{r.file}</h3><p class="px-mono px-sub">{h}</p><p class="px-sub">{r.meta}</p></div><div class={"sb-score v-" + String(r.verdict).toLowerCase()}><b>{r.score}</b><span>{r.verdict}</span></div></div>
+              <h4>Signatures</h4><ul class="sb-sigs">{r.sigs.map((s: string[]) => <li class={s[1]}>{s[1] === "bad" ? "●" : s[1] === "warn" ? "▲" : "○"} {s[0]}</li>)}</ul>
+              <h4>Process tree</h4><ul class="sb-tree">{r.procs.map((p: any[]) => <li style={{ paddingLeft: p[0] * 20 + "px" }} class={p[3]}>└ <b>{p[1]}</b> <span class="px-mono">{p[2]}</span></li>)}</ul>
+              <h4>Network</h4>{r.net.length ? <table class="px-t"><tbody>{r.net.map((n: string[]) => <tr><td>{n[0]}</td><td class="px-mono">{n[1]}</td><td>{n[2]}</td></tr>)}</tbody></table> : <p class="px-sub">No network activity.</p>}
+            </div>); })()}
+      </div>
+    </section>
+  );
+}
+
+/* ================================================================ Dashboard / Reports / Docs */
+function Donut({ data }: { data: [string, number][] }) {
+  const tot = data.reduce((s, d) => s + d[1], 0) || 1; let acc = 0; const R = 60, C = 2 * Math.PI * R;
+  return (
+    <div class="dn"><svg viewBox="0 0 160 160" role="img" aria-label={data.map(d => `${d[0]} ${d[1]}`).join(", ")}>
+      <circle cx="80" cy="80" r={R} fill="none" stroke="#2a3550" stroke-width="22" />
+      {data.map(([k, v]) => { const len = (v / tot) * C; const el = <circle cx="80" cy="80" r={R} fill="none" stroke={SEVC[k]} stroke-width="22" stroke-dasharray={`${len} ${C - len}`} stroke-dashoffset={-acc} transform="rotate(-90 80 80)" />; acc += len; return el; })}
+      <text x="80" y="78" text-anchor="middle" class="dn-n">{data.reduce((s, d) => s + d[1], 0)}</text><text x="80" y="98" text-anchor="middle" class="dn-l">Alerts</text></svg>
+      <ul class="dn-leg">{data.map(([k, v]) => <li><i style={{ background: SEVC[k] }} />{sevName(k)} <b>{v}</b></li>)}</ul></div>
+  );
+}
+function Dashboard({ P, st, visible, pool, scen, simNow, save }: any) {
+  const closed: CaseRec[] = Object.values(st.closed as Record<string, CaseRec>).filter(c => (visible as PAlert[]).some(a => a.k === c.k));
+  const m = shiftMetrics(visible, closed);
+  const open = (visible as PAlert[]).filter(a => !st.closed[a.k]).sort((a, b) => ["CRITICAL", "HIGH", "MEDIUM", "LOW"].indexOf(a.sev) - ["CRITICAL", "HIGH", "MEDIUM", "LOW"].indexOf(b.sev)).slice(0, 8);
+  return (
+    <section>
+      <div class="px-panel dsh-head"><div><h1 class="px-h">{scen ? scen.title : "Practice queue — every alert"}</h1><p class="px-sub">{scen ? scen.blurb : `${P.alerts.length} alerts from ${P.scenarios.length} shifts. Pick a shift in the top bar to run it against the clock.`}</p>
+        {scen && <p class="px-sub">Level {scen.level}{scen.tier ? ` · ${scen.tier}` : ""} · {Math.round(scen.dur / 60)} minutes · skills: {scen.skills.join(", ")}</p>}</div>
+        {scen && <div class="dsh-timer">{st.shiftStart ? <>Shift clock <b>{fmt(new Date(simNow).toISOString()).slice(11)}</b></> : <button class="px-btn pri" onClick={() => save((s: Store) => ({ ...s, shiftStart: Date.now() }))}>▶ Start shift</button>}</div>}</div>
+      <div class="dsh-cards">
+        {[["Total alerts", m.total, scen ? `of ${pool.length} in this shift` : "in the queue"], ["Closed alerts", m.closed, `${m.correct} correct`], ["Closed as TP", m.tp, "true positives"], ["Closed as FP", m.fp, "false positives"]].map(([l, v, s]) => <div class="px-panel dsh-card"><span>{l}</span><small>within this {scen ? "scenario" : "queue"}</small><b>{v} <em>alerts</em></b><small>{s}</small></div>)}
+      </div>
+      <div class="dsh-grid">
+        <div class="px-panel"><h2>Alert severity</h2><Donut data={m.bySev} /></div>
+        <div class="px-panel"><h2>Open alerts</h2><p class="px-sub">Sorted by severity. Take them from the Monitoring queue.</p>
+          <table class="px-t"><tbody>{open.map(a => <tr><td>{a.id}</td><td><a href={"#case/" + encodeURIComponent(a.k)}>{a.rule}</a></td><td style={{ color: SEVC[a.sev] }}>{sevName(a.sev)}</td><td>{a.type}</td></tr>)}{!open.length && <tr><td class="px-empty">No open alerts.</td></tr>}</tbody></table></div>
+      </div>
+    </section>
+  );
+}
+function Reports({ visible, st, byK }: any) {
+  const [sort, setSort] = useState<[string, number]>(["id", -1]);
+  const closed: CaseRec[] = Object.values(st.closed as Record<string, CaseRec>).filter(c => byK.has(c.k));
+  const m = shiftMetrics(visible.length ? visible : closed.map(c => byK.get(c.k)), closed);
+  const possible = closed.reduce((s, c) => s + c.graded.max, 0);
+  const rows = closed.map(c => ({ c, a: byK.get(c.k) as PAlert, ttr: Math.round((c.closed - c.owned) / 6e4) }));
+  const key = (r: any) => sort[0] === "id" ? r.a.id : sort[0] === "rule" ? r.a.rule : sort[0] === "sev" ? ["LOW", "MEDIUM", "HIGH", "CRITICAL"].indexOf(r.a.sev) : sort[0] === "type" ? r.a.type : sort[0] === "ttr" ? r.ttr : r.c.correct ? 1 : 0;
+  rows.sort((x, y) => (key(x) > key(y) ? 1 : key(x) < key(y) ? -1 : 0) * sort[1]);
+  const H = ({ k, l }: { k: string; l: string }) => <th><button class="spl-link" onClick={() => setSort([k, sort[0] === k ? -sort[1] : -1])} aria-label={`Sort by ${l}`}>{l} {sort[0] === k ? (sort[1] > 0 ? "↑" : "↓") : ""}</button></th>;
+  return (
+    <section>
+      <div class="dsh-cards">
+        <div class="px-panel dsh-card"><span>Closed alerts</span><small>within this scenario</small><b>{m.closed} <em>alerts</em></b><small class="px-pill" style={{ background: "#78350f" }}>{m.highPct}% High severity</small></div>
+        <div class="px-panel dsh-card"><span>Mean time to resolve</span><small>ownership → closure</small><b>{m.mttr} <em>minutes</em></b></div>
+        <div class="px-panel dsh-card"><span>Mean dwell time</span><small>first evidence → alert</small><b>{m.dwell} <em>minutes</em></b></div>
+        <div class="px-panel dsh-card"><span>Points collected</span><small>within this scenario</small><b>{m.points} <em>pts</em></b><small class="px-pill" style={{ background: "#14532d" }}>{possible} possible</small></div>
+      </div>
+      <div class="px-panel px-tw"><h2>Case reports</h2>
+        <table class="px-t"><thead><tr><H k="id" l="ID" /><H k="rule" l="Alert rule" /><H k="sev" l="Severity" /><H k="type" l="Type" /><H k="ttr" l="Time to resolve" /><H k="ok" l="Classification" /></tr></thead>
+          <tbody>{rows.map(({ c, a, ttr }) => <tr><td>{a.id}</td><td><a href={"#case/" + encodeURIComponent(a.k)}>{a.rule}</a></td><td style={{ color: SEVC[a.sev] }}>{sevName(a.sev)}</td><td>{a.type}</td><td>{ttr} minutes</td><td><span class={"px-res " + (c.correct ? "ok" : "bad")}>{c.correct ? "✓ Correct" : "✗ Incorrect"}</span></td></tr>)}
+            {!rows.length && <tr><td colSpan={6} class="px-empty">Close alerts to see your case reports.</td></tr>}</tbody></table>
+        {rows.length > 0 && <button class="px-btn" onClick={() => { const csv = ["id,rule,severity,type,minutes,verdict,correct,points", ...rows.map(({ c, a, ttr }) => [a.id, `"${a.rule.replace(/"/g, '""')}"`, a.sev, a.type, ttr, c.verdict, c.correct, c.points].join(","))].join("\n"); const l = document.createElement("a"); l.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); l.download = "case-reports.csv"; l.click(); }}>Export CSV</button>}
+      </div>
+    </section>
+  );
+}
+function Docs({ P, scen, soc }: any) {
+  const list = scen ? [scen] : P.scenarios;
+  return (
+    <section>
+      <h1 class="px-h">Documentation</h1>
+      <div class="px-panel"><h2>How to work an alert</h2><ol>
+        <li><b>Monitoring</b>: expand the alert, read every field and the L1 note, then <b>take ownership</b>. It moves to the Investigation Channel.</li>
+        <li><b>Case</b>: work the playbook step by step. Use Log Search, Endpoint Security, Email Gateway, Threat Intel and the Sandbox; the company notes say what is approved.</li>
+        <li><b>Close</b> it as a true or false positive. Points come from the playbook answers, the artifacts and the verdict; the result shows the model answer.</li>
+        <li>Pick a <b>shift</b> in the top bar to play a scenario against the clock; the Dashboard and Case Reports track closed alerts, time to resolve, dwell time and points.</li>
+      </ol></div>
+      <div class="px-panel"><h2>Analyst playbooks</h2>{(soc.playbooks ?? []).map((p: any) => Array.isArray(p) ? <details><summary>{p[0]}</summary><ol>{p[1].map((s: string) => <li>{s}</li>)}</ol></details> : null)}</div>
+      <div class="px-panel"><h2>Company notes by shift</h2>{list.map((s: any) => <details open={!!scen}><summary>{s.id} · {s.title}</summary>{s.notes.length ? <ul class="px-notes">{s.notes.map((n: string[]) => <li><b>{n[0]}:</b> {n[1]}</li>)}</ul> : <p class="px-sub">No notes.</p>}</details>)}</div>
+    </section>
+  );
+}

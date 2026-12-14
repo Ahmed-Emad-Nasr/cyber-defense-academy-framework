@@ -81,3 +81,9 @@ Revoked or deprecated IDs still used in the content (replacement = MITRE `revoke
 - **NIST CSF 2.0** is mapped at category level (e.g. PR.AA, DE.CM). Ask a reviewer to add subcategory IDs if you want that depth.
 - **PDPL data-subject request deadline:** the Executive Regulations set the response period. It was not verified here, so the privacy page shows only the GDPR one-month rule.
 - **Server log coverage (14/95)** reflects which servers appear in the simulator and lab estates. Decide whether the story should say most servers are not yet onboarded to the SIEM, or whether that control should count CMDB log-source onboarding instead.
+
+## Phase 10
+- **ZDI-CAN-25373** is referred to by its ZDI tracking ID. It was later assigned CVE-2025-9491 per public reporting; the content does not cite that CVE ID until it is added to `kb/cve-reference.json` after a check.
+- **Malware family names** (Denis, Zebrocy, CosmicDuke, Lumma) appear only as "the same pattern as …" in model answers; all hashes, domains and IPs are fictional. Actor attribution in the alerts uses the fictional TA-CD-xx actors.
+- **Scale targets** (≈150 alerts per level, 40+ scenarios, ≥2,000 questions) remain open; the DSL batch is 9 scenarios / 63 alerts.
+- **Playbook answers for the 296 original alerts** are derived (verdict, escalation, device action, traffic direction, artifacts); steps without a derivable answer are left out rather than guessed. Authoring `pb:` keys for them would add the C2/opened/success steps.

@@ -557,3 +557,46 @@ test.describe("Phase 9: GRC workspace (file://)", () => {
     expect(errors).toEqual([]);
   });
 });
+
+test.describe("SOC practice range (Phase 10b)", () => {
+  test("queue → ownership → playbook → close → case report, with no errors", async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto(FILE + "practice.html#monitoring");
+    await page.getByLabel("Search alerts").fill("105302");
+    await page.getByRole("button", { name: "Take ownership of 105302" }).click();
+    await page.goto(FILE + "practice.html#case/" + encodeURIComponent("S53#105302"));
+    const pick = async (t: string) => { await page.locator(".px-opts label", { hasText: t }).first().click(); await page.getByRole("button", { name: "Next" }).click(); };
+    for (const t of ["Link", "Malicious", "Yes", "No", "No"]) await pick(t);
+    await page.getByLabel("Artifacts, one per line").fill("assessment-portal-hire[.]example");
+    await page.getByRole("button", { name: "Next" }).click();
+    await page.getByLabel("Analyst note").fill("Fake hiring lure from a free-mail sender; not clicked; deleted.");
+    await page.getByRole("button", { name: "Next" }).click();
+    await page.locator(".px-opts label", { hasText: "True Positive" }).click();
+    await page.locator("button.px-btn.pri", { hasText: "Close alert" }).click();
+    await expect(page.locator(".px-verdict")).toContainText("Correct");
+    await page.goto(FILE + "practice.html#reports");
+    await expect(page.locator(".px-t")).toContainText("Recruitment lure");
+    const w = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
+    expect(w[0], "page itself does not scroll sideways").toBeLessThanOrEqual(w[1] + 1);
+    expect(errors).toEqual([]);
+  });
+
+  test("SIEM, EDR tabs, email gateway, intel and sandbox load offline", async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto(FILE + "practice.html#logs/" + encodeURIComponent("index=sysmon Computer=SRV-APP-07"));
+    await expect(page.locator(".spl-status")).toContainText("7 events");
+    await page.goto(FILE + "practice.html#endpoint/WS-HR-04");
+    for (const t of ["Processes", "Network Action", "Terminal History", "Browser History"]) await expect(page.locator(".edr-tabs")).toContainText(t);
+    await page.locator(".edr-tabs button", { hasText: "Terminal History" }).click();
+    await expect(page.locator(".edr-t")).toContainText("net user helpdesk.bk /add");
+    await page.goto(FILE + "practice.html#email/" + encodeURIComponent("S53:m1"));
+    await expect(page.locator(".mail-body")).toContainText("Windows 11 Pro");
+    await page.goto(FILE + "practice.html#ti/" + encodeURIComponent("cdn-sync-telemetry.example"));
+    await expect(page.locator(".px-t")).toContainText("cdn-sync-telemetry.example");
+    await page.goto(FILE + "practice.html#sandbox/EDR-Freeze");
+    await expect(page.locator(".sb-rep")).toContainText("WerFaultSecure");
+    const w = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
+    expect(w[0], "page itself does not scroll sideways").toBeLessThanOrEqual(w[1] + 1);
+    expect(errors).toEqual([]);
+  });
+});

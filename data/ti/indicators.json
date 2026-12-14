@@ -133,7 +133,8 @@
    "verdict": "clean",
    "desc": "Domain · public AI chatbot (not approved for company data)",
    "sources": [
-    "alert-s22-10204"
+    "alert-s22-10204",
+    "alert-s50-105005"
    ],
    "src": "lab-ti",
    "synthetic": true,
@@ -141,8 +142,8 @@
    "campaign": null,
    "actor": null,
    "firstSeen": "2027-05-06T10:10:00Z",
-   "lastSeen": "2027-05-06T10:10:00Z",
-   "validUntil": "2027-09-03T10:10:00Z",
+   "lastSeen": "2027-11-01T08:38:00Z",
+   "validUntil": "2028-02-29T08:38:00Z",
    "tlp": "TLP:AMBER",
    "killChain": "command-and-control",
    "sightings": [
@@ -152,7 +153,9 @@
     "S22:Proxy:102",
     "S22:Proxy:104",
     "S22:Proxy:106",
-    "S22:DLP:26"
+    "S22:DLP:26",
+    "S50:DLP:0",
+    "S50:Proxy:1"
    ],
    "feeds": [
     "feed-lab-osint",
@@ -293,6 +296,54 @@
    "killChain": "command-and-control",
    "feeds": [
     "feed-analyst"
+   ]
+  },
+  {
+   "id": "ioc-dom-app-office-drive-example",
+   "type": "domain",
+   "value": "app-office-drive.example",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s54-105404"
+   ],
+   "src": "ground-truth",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-16T08:34:00Z",
+   "lastSeen": "2027-11-16T08:34:00Z",
+   "validUntil": "2028-03-15T08:34:00Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "command-and-control",
+   "sightings": [
+    "S54:Proxy:1",
+    "S54:EmailEvents:0"
+   ],
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
+   "id": "ioc-dom-assessment-portal-hire-example",
+   "type": "domain",
+   "value": "assessment-portal-hire.example",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s53-105302"
+   ],
+   "src": "ground-truth",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-09T06:04:20Z",
+   "lastSeen": "2027-11-09T06:04:20Z",
+   "validUntil": "2028-03-08T06:04:20Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "command-and-control",
+   "feeds": [
+    "feed-soc-sightings"
    ]
   },
   {
@@ -765,6 +816,28 @@
    ]
   },
   {
+   "id": "ioc-dom-cdn-sync-telemetry-example",
+   "type": "domain",
+   "value": "cdn-sync-telemetry.example",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s54-105404"
+   ],
+   "src": "ground-truth",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-16T08:34:00Z",
+   "lastSeen": "2027-11-16T08:34:00Z",
+   "validUntil": "2028-03-15T08:34:00Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "command-and-control",
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
    "id": "ioc-dom-chat-public-ai-example",
    "type": "domain",
    "value": "chat.public-ai.example",
@@ -806,6 +879,28 @@
    "killChain": "command-and-control",
    "feeds": [
     "feed-analyst"
+   ]
+  },
+  {
+   "id": "ioc-dom-ci-metrics-hub-example",
+   "type": "domain",
+   "value": "ci-metrics-hub.example",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s50-105004"
+   ],
+   "src": "ground-truth",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-01T08:45:00Z",
+   "lastSeen": "2027-11-01T08:45:00Z",
+   "validUntil": "2028-02-29T08:45:00Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "command-and-control",
+   "feeds": [
+    "feed-soc-sightings"
    ]
   },
   {
@@ -1148,6 +1243,31 @@
    "killChain": "command-and-control",
    "feeds": [
     "feed-analyst"
+   ]
+  },
+  {
+   "id": "ioc-dom-corp-support-desk-example",
+   "type": "domain",
+   "value": "corp-support-desk.example",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s46-104606"
+   ],
+   "src": "ground-truth",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-10-04T08:32:00Z",
+   "lastSeen": "2027-10-04T08:32:00Z",
+   "validUntil": "2028-02-01T08:32:00Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "command-and-control",
+   "sightings": [
+    "S46:EmailEvents:7"
+   ],
+   "feeds": [
+    "feed-soc-sightings"
    ]
   },
   {
@@ -1597,6 +1717,31 @@
    ]
   },
   {
+   "id": "ioc-dom-ext-telemetry-sync-example",
+   "type": "domain",
+   "value": "ext-telemetry-sync.example",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s48-104804"
+   ],
+   "src": "ground-truth",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-10-18T09:29:00Z",
+   "lastSeen": "2027-10-18T09:29:00Z",
+   "validUntil": "2028-02-15T09:29:00Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "command-and-control",
+   "sightings": [
+    "S48:Proxy:1"
+   ],
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
    "id": "ioc-dom-fastship-delivery-example",
    "type": "domain",
    "value": "fastship-delivery.example",
@@ -1751,6 +1896,31 @@
    ]
   },
   {
+   "id": "ioc-dom-files-transfer-now-example",
+   "type": "domain",
+   "value": "files-transfer-now.example",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s54-105402"
+   ],
+   "src": "ground-truth",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-16T08:13:20Z",
+   "lastSeen": "2027-11-16T08:13:20Z",
+   "validUntil": "2028-03-15T08:13:20Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "command-and-control",
+   "sightings": [
+    "S54:Proxy:0"
+   ],
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
    "id": "ioc-dom-fonts-cdn-example",
    "type": "domain",
    "value": "fonts.cdn.example",
@@ -1886,7 +2056,8 @@
    "killChain": "command-and-control",
    "sightings": [
     "S3:EmailEvents:99",
-    "S19:EmailEvents:21"
+    "S19:EmailEvents:21",
+    "S53:EmailEvents:1"
    ],
    "feeds": [
     "feed-lab-osint",
@@ -2545,6 +2716,33 @@
    ]
   },
   {
+   "id": "ioc-dom-marketpulse-weekly-example",
+   "type": "domain",
+   "value": "marketpulse-weekly.example",
+   "verdict": "clean",
+   "desc": "",
+   "sources": [
+    "alert-s46-104601"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-10-04T08:04:00Z",
+   "lastSeen": "2027-10-04T08:04:00Z",
+   "validUntil": "2028-02-01T08:04:00Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "command-and-control",
+   "sightings": [
+    "S46:EmailEvents:0",
+    "S46:EmailEvents:1",
+    "S46:Proxy:1"
+   ],
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
    "id": "ioc-dom-mfa-reset-verify-example",
    "type": "domain",
    "value": "mfa-reset-verify.example",
@@ -2609,6 +2807,58 @@
    "killChain": "command-and-control",
    "feeds": [
     "feed-analyst"
+   ]
+  },
+  {
+   "id": "ioc-dom-nilebank-corp-example",
+   "type": "domain",
+   "value": "nilebank-corp.example",
+   "verdict": "clean",
+   "desc": "",
+   "sources": [
+    "alert-s46-104604"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-10-04T08:22:00Z",
+   "lastSeen": "2027-10-04T08:22:00Z",
+   "validUntil": "2028-02-01T08:22:00Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "command-and-control",
+   "sightings": [
+    "S46:EmailEvents:5"
+   ],
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
+   "id": "ioc-dom-notes-share-example",
+   "type": "domain",
+   "value": "notes-share.example",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s51-105105"
+   ],
+   "src": "ground-truth",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-08T13:51:00Z",
+   "lastSeen": "2027-11-08T13:51:00Z",
+   "validUntil": "2028-03-07T13:51:00Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "command-and-control",
+   "sightings": [
+    "S51:Proxy:1",
+    "S51:Proxy:2",
+    "S51:Proxy:3"
+   ],
+   "feeds": [
+    "feed-soc-sightings"
    ]
   },
   {
@@ -3138,6 +3388,31 @@
    ]
   },
   {
+   "id": "ioc-dom-projectdesk-mail-example",
+   "type": "domain",
+   "value": "projectdesk-mail.example",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s53-105303"
+   ],
+   "src": "ground-truth",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-09T06:20:10Z",
+   "lastSeen": "2027-11-09T06:20:10Z",
+   "validUntil": "2028-03-08T06:20:10Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "command-and-control",
+   "sightings": [
+    "S53:EmailEvents:2"
+   ],
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
    "id": "ioc-dom-pvdkzqtnxbe-example",
    "type": "domain",
    "value": "pvdkzqtnxbe.example",
@@ -3321,6 +3596,57 @@
    ]
   },
   {
+   "id": "ioc-dom-renewal-desk-example",
+   "type": "domain",
+   "value": "renewal-desk.example",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s46-104603"
+   ],
+   "src": "ground-truth",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-10-04T08:15:00Z",
+   "lastSeen": "2027-10-04T08:15:00Z",
+   "validUntil": "2028-02-01T08:15:00Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "command-and-control",
+   "sightings": [
+    "S46:EmailEvents:3",
+    "S46:EmailEvents:4"
+   ],
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
+   "id": "ioc-dom-reset-locations-cdn-example",
+   "type": "domain",
+   "value": "reset-locations-cdn.example",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s54-105407"
+   ],
+   "src": "ground-truth",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-16T08:50:30Z",
+   "lastSeen": "2027-11-16T08:50:30Z",
+   "validUntil": "2028-03-15T08:50:30Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "command-and-control",
+   "sightings": [
+    "S54:Proxy:2"
+   ],
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
    "id": "ioc-dom-rewards-corp-shop-example",
    "type": "domain",
    "value": "rewards.corp-shop.example",
@@ -3409,6 +3735,32 @@
    ]
   },
   {
+   "id": "ioc-dom-secure-fileview-example",
+   "type": "domain",
+   "value": "secure-fileview.example",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s46-104602"
+   ],
+   "src": "ground-truth",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-10-04T08:09:30Z",
+   "lastSeen": "2027-10-04T08:09:30Z",
+   "validUntil": "2028-02-01T08:09:30Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "command-and-control",
+   "sightings": [
+    "S46:EmailEvents:2",
+    "S46:Proxy:0"
+   ],
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
    "id": "ioc-dom-secure-parcel-track-example",
    "type": "domain",
    "value": "secure-parcel-track.example",
@@ -3428,6 +3780,32 @@
    "killChain": "command-and-control",
    "feeds": [
     "feed-analyst"
+   ]
+  },
+  {
+   "id": "ioc-dom-secure-share-docs-example",
+   "type": "domain",
+   "value": "secure-share-docs.example",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s53-105304"
+   ],
+   "src": "ground-truth",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-09T06:25:40Z",
+   "lastSeen": "2027-11-09T06:25:40Z",
+   "validUntil": "2028-03-08T06:25:40Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "command-and-control",
+   "sightings": [
+    "S53:EmailEvents:3",
+    "S53:Proxy:4"
+   ],
+   "feeds": [
+    "feed-soc-sightings"
    ]
   },
   {
@@ -4026,6 +4404,31 @@
    ]
   },
   {
+   "id": "ioc-dom-teams-sharepoint-notify-example",
+   "type": "domain",
+   "value": "teams-sharepoint-notify.example",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s47-104701"
+   ],
+   "src": "ground-truth",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-10-11T07:36:00Z",
+   "lastSeen": "2027-10-11T07:36:00Z",
+   "validUntil": "2028-02-08T07:36:00Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "command-and-control",
+   "sightings": [
+    "S47:EmailEvents:0"
+   ],
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
    "id": "ioc-dom-telemetry-backupvendor-example",
    "type": "domain",
    "value": "telemetry.backupvendor.example",
@@ -4131,6 +4534,31 @@
    "feeds": [
     "feed-analyst",
     "feed-lab-osint",
+    "feed-soc-sightings"
+   ]
+  },
+  {
+   "id": "ioc-dom-telemetry-stats-cdn-example",
+   "type": "domain",
+   "value": "telemetry-stats-cdn.example",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s53-105301"
+   ],
+   "src": "ground-truth",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-09T06:13:30Z",
+   "lastSeen": "2027-11-09T06:13:30Z",
+   "validUntil": "2028-03-08T06:13:30Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "command-and-control",
+   "sightings": [
+    "S53:Proxy:3"
+   ],
+   "feeds": [
     "feed-soc-sightings"
    ]
   },
@@ -4459,6 +4887,29 @@
    ]
   },
   {
+   "id": "ioc-dom-vendor-share-hub-example",
+   "type": "domain",
+   "value": "vendor-share-hub.example",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s50-105001",
+    "alert-s50-105002"
+   ],
+   "src": "ground-truth",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-01T08:06:00Z",
+   "lastSeen": "2027-11-01T08:15:00Z",
+   "validUntil": "2028-02-29T08:15:00Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "command-and-control",
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
    "id": "ioc-dom-vm-notify-center-example",
    "type": "domain",
    "value": "vm-notify-center.example",
@@ -4555,6 +5006,59 @@
    ]
   },
   {
+   "id": "ioc-dom-web3-talent-hub-example",
+   "type": "domain",
+   "value": "web3-talent-hub.example",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s53-105305"
+   ],
+   "src": "ground-truth",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-09T06:34:40Z",
+   "lastSeen": "2027-11-09T06:34:40Z",
+   "validUntil": "2028-03-08T06:34:40Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "command-and-control",
+   "sightings": [
+    "S53:EmailEvents:4"
+   ],
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
+   "id": "ioc-dom-win11-upgrade-free-example",
+   "type": "domain",
+   "value": "win11-upgrade-free.example",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s53-105301"
+   ],
+   "src": "ground-truth",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-09T06:13:30Z",
+   "lastSeen": "2027-11-09T06:13:30Z",
+   "validUntil": "2028-03-08T06:13:30Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "command-and-control",
+   "sightings": [
+    "S53:EmailEvents:0",
+    "S53:Proxy:0",
+    "S53:Proxy:1",
+    "S53:Proxy:2"
+   ],
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
    "id": "ioc-dom-windowsupdate-example",
    "type": "domain",
    "value": "windowsupdate.example",
@@ -4641,6 +5145,72 @@
    "killChain": "command-and-control",
    "feeds": [
     "feed-analyst"
+   ]
+  },
+  {
+   "id": "ioc-domain-0036d644c1b5",
+   "type": "domain",
+   "value": "helpdesk.bk",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s53-105304"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-09T06:25:40Z",
+   "lastSeen": "2027-11-09T06:25:40Z",
+   "validUntil": "2028-03-08T06:25:40Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "command-and-control",
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
+   "id": "ioc-domain-5089abd40865",
+   "type": "domain",
+   "value": "nxq7.session",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s52-105204"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-02T07:14:20Z",
+   "lastSeen": "2027-11-02T07:14:20Z",
+   "validUntil": "2028-03-01T07:14:20Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "command-and-control",
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
+   "id": "ioc-domain-6bc335e4a6d7",
+   "type": "domain",
+   "value": "rtcore64.sys",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s48-104801"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-10-18T09:05:10Z",
+   "lastSeen": "2027-10-18T09:05:10Z",
+   "validUntil": "2028-02-15T09:05:10Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "command-and-control",
+   "feeds": [
+    "feed-soc-sightings"
    ]
   },
   {
@@ -5448,6 +6018,30 @@
    ]
   },
   {
+   "id": "ioc-email-billing-renewal-desk-example",
+   "type": "email",
+   "value": "billing@renewal-desk.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s46-104603"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-10-04T08:15:00Z",
+   "lastSeen": "2027-10-04T08:15:00Z",
+   "validUntil": "2028-04-01T08:15:00Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "delivery",
+   "sightings": [
+    "S46:EmailEvents:3",
+    "S46:EmailEvents:4"
+   ],
+   "feeds": []
+  },
+  {
    "id": "ioc-email-billing-secureshield-renewal-example",
    "type": "email",
    "value": "billing@secureshield-renewal.example",
@@ -6002,6 +6596,29 @@
    "feeds": [
     "feed-analyst"
    ]
+  },
+  {
+   "id": "ioc-email-docs-secure-fileview-example",
+   "type": "email",
+   "value": "docs@secure-fileview.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s46-104602"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-10-04T08:09:30Z",
+   "lastSeen": "2027-10-04T08:09:30Z",
+   "validUntil": "2028-04-01T08:09:30Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "delivery",
+   "sightings": [
+    "S46:EmailEvents:2"
+   ],
+   "feeds": []
   },
   {
    "id": "ioc-email-dse-docu-sign-secure-example",
@@ -6562,6 +7179,29 @@
    ]
   },
   {
+   "id": "ioc-email-it-helpdesk-corp-support-desk-example",
+   "type": "email",
+   "value": "it-helpdesk@corp-support-desk.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s46-104606"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-10-04T08:32:00Z",
+   "lastSeen": "2027-10-04T08:32:00Z",
+   "validUntil": "2028-04-01T08:32:00Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "delivery",
+   "sightings": [
+    "S46:EmailEvents:7"
+   ],
+   "feeds": []
+  },
+  {
    "id": "ioc-email-it-phishsim-training-example",
    "type": "email",
    "value": "it@phishsim-training.example",
@@ -6605,6 +7245,31 @@
     "S2:EmailEvents:136",
     "S2:EmailEvents:137",
     "S2:EmailEvents:138"
+   ],
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
+   "id": "ioc-email-it-support-phish-sim-example",
+   "type": "email",
+   "value": "it-support@phish-sim.example",
+   "verdict": "clean",
+   "desc": "",
+   "sources": [
+    "alert-s53-105307"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-09T06:47:40Z",
+   "lastSeen": "2027-11-09T06:47:40Z",
+   "validUntil": "2028-05-07T06:47:40Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "delivery",
+   "sightings": [
+    "S53:EmailEvents:6"
    ],
    "feeds": [
     "feed-soc-sightings"
@@ -7099,6 +7764,57 @@
    ]
   },
   {
+   "id": "ioc-email-news-marketing-week-example",
+   "type": "email",
+   "value": "news@marketing-week.example",
+   "verdict": "clean",
+   "desc": "",
+   "sources": [
+    "alert-s53-105306"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-09T06:40:20Z",
+   "lastSeen": "2027-11-09T06:40:20Z",
+   "validUntil": "2028-05-07T06:40:20Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "delivery",
+   "sightings": [
+    "S53:EmailEvents:5"
+   ],
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
+   "id": "ioc-email-news-marketpulse-weekly-example",
+   "type": "email",
+   "value": "news@marketpulse-weekly.example",
+   "verdict": "clean",
+   "desc": "",
+   "sources": [
+    "alert-s46-104601"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-10-04T08:04:00Z",
+   "lastSeen": "2027-10-04T08:04:00Z",
+   "validUntil": "2028-04-01T08:04:00Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "delivery",
+   "sightings": [
+    "S46:EmailEvents:0",
+    "S46:EmailEvents:1"
+   ],
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
    "id": "ioc-email-news-news-corp-newsletters-example",
    "type": "email",
    "value": "news@news.corp-newsletters.example",
@@ -7505,6 +8221,29 @@
    ]
   },
   {
+   "id": "ioc-email-offers-win11-upgrade-free-example",
+   "type": "email",
+   "value": "offers@win11-upgrade-free.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s53-105301"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-09T06:13:30Z",
+   "lastSeen": "2027-11-09T06:13:30Z",
+   "validUntil": "2028-05-07T06:13:30Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "delivery",
+   "sightings": [
+    "S53:EmailEvents:0"
+   ],
+   "feeds": []
+  },
+  {
    "id": "ioc-email-order-gear-parts-orders-example",
    "type": "email",
    "value": "order@gear-parts-orders.example",
@@ -7613,6 +8352,29 @@
    "feeds": [
     "feed-analyst"
    ]
+  },
+  {
+   "id": "ioc-email-partner-vendor-share-hub-example",
+   "type": "email",
+   "value": "partner@vendor-share-hub.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s50-105002"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-01T08:06:00Z",
+   "lastSeen": "2027-11-01T08:06:00Z",
+   "validUntil": "2028-04-29T08:06:00Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "delivery",
+   "sightings": [
+    "S50:OfficeActivity:0"
+   ],
+   "feeds": []
   },
   {
    "id": "ioc-email-payroll-payroll-services-hub-example",
@@ -7731,6 +8493,29 @@
    "feeds": []
   },
   {
+   "id": "ioc-email-pm-updates-projectdesk-mail-example",
+   "type": "email",
+   "value": "pm-updates@projectdesk-mail.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s53-105303"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-09T06:20:10Z",
+   "lastSeen": "2027-11-09T06:20:10Z",
+   "validUntil": "2028-05-07T06:20:10Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "delivery",
+   "sightings": [
+    "S53:EmailEvents:2"
+   ],
+   "feeds": []
+  },
+  {
    "id": "ioc-email-portal-corp-customer-portal-example",
    "type": "email",
    "value": "portal@corp-customer-portal.example",
@@ -7750,6 +8535,31 @@
    "killChain": "delivery",
    "feeds": [
     "feed-analyst"
+   ]
+  },
+  {
+   "id": "ioc-email-press-media-desk-example",
+   "type": "email",
+   "value": "press@media-desk.example",
+   "verdict": "clean",
+   "desc": "",
+   "sources": [
+    "alert-s46-104605"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-10-04T08:28:00Z",
+   "lastSeen": "2027-10-04T08:28:00Z",
+   "validUntil": "2028-04-01T08:28:00Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "delivery",
+   "sightings": [
+    "S46:EmailEvents:6"
+   ],
+   "feeds": [
+    "feed-soc-sightings"
    ]
   },
   {
@@ -7799,6 +8609,30 @@
     "feed-lab-osint",
     "feed-soc-sightings"
    ]
+  },
+  {
+   "id": "ioc-email-recon-vendor-share-hub-example",
+   "type": "email",
+   "value": "recon@vendor-share-hub.example",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s50-105001"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-01T08:15:00Z",
+   "lastSeen": "2027-11-01T08:15:00Z",
+   "validUntil": "2028-04-29T08:15:00Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "delivery",
+   "sightings": [
+    "S50:OfficeActivity:0",
+    "S50:OfficeActivity:2"
+   ],
+   "feeds": []
   },
   {
    "id": "ioc-email-refund-tax-refund-eg-portal-example",
@@ -8176,6 +9010,31 @@
    "feeds": []
   },
   {
+   "id": "ioc-email-statements-nilebank-corp-example",
+   "type": "email",
+   "value": "statements@nilebank-corp.example",
+   "verdict": "clean",
+   "desc": "",
+   "sources": [
+    "alert-s46-104604"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-10-04T08:22:00Z",
+   "lastSeen": "2027-10-04T08:22:00Z",
+   "validUntil": "2028-04-01T08:22:00Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "delivery",
+   "sightings": [
+    "S46:EmailEvents:5"
+   ],
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
    "id": "ioc-email-storage-onedrive-quota-alert-example",
    "type": "email",
    "value": "storage@onedrive-quota-alert.example",
@@ -8438,6 +9297,31 @@
    ]
   },
   {
+   "id": "ioc-email-talent-partner-2027-freemail-example",
+   "type": "email",
+   "value": "talent.partner.2027@freemail.example",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s53-105302"
+   ],
+   "src": "ground-truth",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-09T06:04:20Z",
+   "lastSeen": "2027-11-09T06:04:20Z",
+   "validUntil": "2028-05-07T06:04:20Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "delivery",
+   "sightings": [
+    "S53:EmailEvents:1"
+   ],
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
    "id": "ioc-email-tarek-lotfy-work-outlook-mailbox-example",
    "type": "email",
    "value": "tarek.lotfy.work@outlook-mailbox.example",
@@ -8643,6 +9527,28 @@
    ]
   },
   {
+   "id": "ioc-file-0e0abac0f16e",
+   "type": "filename",
+   "value": "Chrome_updates.exe",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s54-105407"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-16T08:50:30Z",
+   "lastSeen": "2027-11-16T08:50:30Z",
+   "validUntil": "2028-11-15T08:50:30Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "installation",
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
    "id": "ioc-file-122bcea3f6b0",
    "type": "filename",
    "value": "ld.db",
@@ -8658,6 +9564,51 @@
    "firstSeen": "2027-04-26T10:09:00Z",
    "lastSeen": "2027-04-26T10:09:00Z",
    "validUntil": "2028-04-25T10:09:00Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "installation",
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
+   "id": "ioc-file-12b402fef758",
+   "type": "filename",
+   "value": "setup_helper.exe",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s48-104801",
+    "alert-s48-104802"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-10-18T09:05:10Z",
+   "lastSeen": "2027-10-18T09:06:00Z",
+   "validUntil": "2028-10-17T09:06:00Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "installation",
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
+   "id": "ioc-file-20931f1b1862",
+   "type": "filename",
+   "value": "Remittance_44871.iso",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s46-104602"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-10-04T08:09:30Z",
+   "lastSeen": "2027-10-04T08:09:30Z",
+   "validUntil": "2028-10-03T08:09:30Z",
    "tlp": "TLP:AMBER",
    "killChain": "installation",
    "feeds": [
@@ -8772,6 +9723,50 @@
    "firstSeen": "2027-04-15T13:04:00Z",
    "lastSeen": "2027-04-15T13:04:00Z",
    "validUntil": "2028-04-14T13:04:00Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "installation",
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
+   "id": "ioc-file-52aebc04606c",
+   "type": "filename",
+   "value": "msedge.dll",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s53-105305"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-09T06:34:40Z",
+   "lastSeen": "2027-11-09T06:34:40Z",
+   "validUntil": "2028-11-08T06:34:40Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "installation",
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
+   "id": "ioc-file-5aaf1af1ee56",
+   "type": "filename",
+   "value": "svohost.exe",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s54-105402"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-16T08:13:20Z",
+   "lastSeen": "2027-11-16T08:13:20Z",
+   "validUntil": "2028-11-15T08:13:20Z",
    "tlp": "TLP:AMBER",
    "killChain": "installation",
    "feeds": [
@@ -8917,6 +9912,50 @@
    ]
   },
   {
+   "id": "ioc-file-80ec35c1ec97",
+   "type": "filename",
+   "value": "2027_Annual_Report.lnk",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s53-105304"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-09T06:25:40Z",
+   "lastSeen": "2027-11-09T06:25:40Z",
+   "validUntil": "2028-11-08T06:25:40Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "installation",
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
+   "id": "ioc-file-92aaea23f25a",
+   "type": "filename",
+   "value": "EDR-Freeze_1.0.exe",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s54-105401"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-16T08:07:20Z",
+   "lastSeen": "2027-11-16T08:07:20Z",
+   "validUntil": "2028-11-15T08:07:20Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "installation",
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
    "id": "ioc-file-9951f92e2ad2",
    "type": "filename",
    "value": "i.sh",
@@ -8983,6 +10022,28 @@
    ]
   },
   {
+   "id": "ioc-file-b29fade81b7a",
+   "type": "filename",
+   "value": "version.dll",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s48-104803"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-10-18T09:19:00Z",
+   "lastSeen": "2027-10-18T09:19:00Z",
+   "validUntil": "2028-10-17T09:19:00Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "installation",
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
    "id": "ioc-file-b5c848b97ca2",
    "type": "filename",
    "value": "s.sct",
@@ -8998,6 +10059,29 @@
    "firstSeen": "2027-05-02T11:18:00Z",
    "lastSeen": "2027-05-02T11:18:00Z",
    "validUntil": "2028-05-01T11:18:00Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "installation",
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
+   "id": "ioc-file-c0d8f1eaef4e",
+   "type": "filename",
+   "value": "spinstall0.aspx",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s52-105201",
+    "alert-s52-105202"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-02T07:06:20Z",
+   "lastSeen": "2027-11-02T07:06:30Z",
+   "validUntil": "2028-11-01T07:06:30Z",
    "tlp": "TLP:AMBER",
    "killChain": "installation",
    "feeds": [
@@ -9050,6 +10134,28 @@
    ]
   },
   {
+   "id": "ioc-file-c7806b0c3df0",
+   "type": "filename",
+   "value": "Updater.lnk",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s53-105305"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-09T06:34:40Z",
+   "lastSeen": "2027-11-09T06:34:40Z",
+   "validUntil": "2028-11-08T06:34:40Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "installation",
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
    "id": "ioc-file-ca8571443f85",
    "type": "filename",
    "value": "Payslip_April.hta",
@@ -9095,6 +10201,72 @@
    ]
   },
   {
+   "id": "ioc-file-ea4fd08b1141",
+   "type": "filename",
+   "value": "OfficeDrive_Update.exe",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s54-105404"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-16T08:34:00Z",
+   "lastSeen": "2027-11-16T08:34:00Z",
+   "validUntil": "2028-11-15T08:34:00Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "installation",
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
+   "id": "ioc-file-f2b7edb80e5d",
+   "type": "filename",
+   "value": "svcupd.exe",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s49-104906"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-10-25T10:48:00Z",
+   "lastSeen": "2027-10-25T10:48:00Z",
+   "validUntil": "2028-10-24T10:48:00Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "installation",
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
+   "id": "ioc-file-f467bb0dd09b",
+   "type": "filename",
+   "value": "wtsapi32.dll",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s53-105301"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-09T06:13:30Z",
+   "lastSeen": "2027-11-09T06:13:30Z",
+   "validUntil": "2028-11-08T06:13:30Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "installation",
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
    "id": "ioc-file-f76ebb606d8a",
    "type": "filename",
    "value": "Driver_Update.exe",
@@ -9113,6 +10285,32 @@
    "tlp": "TLP:AMBER",
    "killChain": "installation",
    "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
+   "id": "ioc-hash-08cf9979ce83ad13",
+   "type": "sha256",
+   "value": "08cf9979ce83ad13073b42fb2d8ad1245ea76cb92a12412aeff318478189db30",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s53-105303"
+   ],
+   "src": "ground-truth",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-09T06:20:10Z",
+   "lastSeen": "2027-11-09T06:20:10Z",
+   "validUntil": "2029-11-08T06:20:10Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "installation",
+   "sightings": [
+    "S53:EmailEvents:2"
+   ],
+   "feeds": [
+    "feed-sandbox",
     "feed-soc-sightings"
    ]
   },
@@ -9235,6 +10433,32 @@
    ]
   },
   {
+   "id": "ioc-hash-65f5df1bfa5b7254",
+   "type": "sha256",
+   "value": "65f5df1bfa5b725499b3636bdd6aed5e8b1f08242f1c4978a05265ed3377b89b",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s54-105401"
+   ],
+   "src": "ground-truth",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-16T08:07:20Z",
+   "lastSeen": "2027-11-16T08:07:20Z",
+   "validUntil": "2029-11-15T08:07:20Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "installation",
+   "sightings": [
+    "S54:Sysmon:4"
+   ],
+   "feeds": [
+    "feed-sandbox",
+    "feed-soc-sightings"
+   ]
+  },
+  {
    "id": "ioc-hash-82fb4922a90fd3de",
    "type": "sha256",
    "value": "82fb4922a90fd3debe6a30cf56296b83bc0026a74e91463e22dcd35341970cfa",
@@ -9263,6 +10487,28 @@
    "feeds": [
     "feed-sandbox",
     "feed-soc-sightings"
+   ]
+  },
+  {
+   "id": "ioc-hash-8b549eb7985d574e",
+   "type": "sha256",
+   "value": "8b549eb7985d574ebd06328c9a5de2ceeba017ba6a78bada2ef6d7ad43bfef59",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s53-105305"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-09T06:34:40Z",
+   "lastSeen": "2027-11-09T06:34:40Z",
+   "validUntil": "2029-11-08T06:34:40Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "installation",
+   "feeds": [
+    "feed-sandbox"
    ]
   },
   {
@@ -9361,6 +10607,78 @@
    ]
   },
   {
+   "id": "ioc-hash-b0e55b6e4a16fc88",
+   "type": "sha256",
+   "value": "b0e55b6e4a16fc88d370caf24facaf68651f914c27b11596a63b527d584fd57d",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s54-105402"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-16T08:13:20Z",
+   "lastSeen": "2027-11-16T08:13:20Z",
+   "validUntil": "2029-11-15T08:13:20Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "installation",
+   "sightings": [
+    "S54:Sysmon:7"
+   ],
+   "feeds": [
+    "feed-sandbox"
+   ]
+  },
+  {
+   "id": "ioc-hash-bc7347370db2cbdd",
+   "type": "sha256",
+   "value": "bc7347370db2cbddf759b1c6d444321c47b1eb4aa4035586c8f97baf3087b966",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s53-105304"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-09T06:25:40Z",
+   "lastSeen": "2027-11-09T06:25:40Z",
+   "validUntil": "2029-11-08T06:25:40Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "installation",
+   "feeds": [
+    "feed-sandbox"
+   ]
+  },
+  {
+   "id": "ioc-hash-c1e02544217e3e3c",
+   "type": "sha256",
+   "value": "c1e02544217e3e3c718c93bb78c764a8714a70375c847fa395e141090a6541f2",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s54-105404"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-16T08:34:00Z",
+   "lastSeen": "2027-11-16T08:34:00Z",
+   "validUntil": "2029-11-15T08:34:00Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "installation",
+   "sightings": [
+    "S54:Sysmon:11"
+   ],
+   "feeds": [
+    "feed-sandbox"
+   ]
+  },
+  {
    "id": "ioc-hash-cc5088cb73d03b3d",
    "type": "sha256",
    "value": "cc5088cb73d03b3d4781984c292350063e916061bd37231f7dbe839a96ed44d2",
@@ -9409,6 +10727,31 @@
     "feed-lab-osint",
     "feed-sandbox",
     "feed-soc-sightings"
+   ]
+  },
+  {
+   "id": "ioc-hash-e0a3e3f2887c8deb",
+   "type": "sha256",
+   "value": "e0a3e3f2887c8deb3d6bfec8c699c8100cf2fd5eb1d56322e1b79c3f87c7dd49",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s54-105407"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-16T08:50:30Z",
+   "lastSeen": "2027-11-16T08:50:30Z",
+   "validUntil": "2029-11-15T08:50:30Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "installation",
+   "sightings": [
+    "S54:Sysmon:16"
+   ],
+   "feeds": [
+    "feed-sandbox"
    ]
   },
   {
@@ -9487,6 +10830,32 @@
     "feed-lab-osint",
     "feed-openblock",
     "feed-sandbox"
+   ]
+  },
+  {
+   "id": "ioc-hash-fc50f307ebac5283",
+   "type": "sha256",
+   "value": "fc50f307ebac52835dd1f4952b2aa9823396cd82dd226810f0beeafde91d067e",
+   "verdict": "clean",
+   "desc": "",
+   "sources": [
+    "alert-s54-105405"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-16T08:38:20Z",
+   "lastSeen": "2027-11-16T08:38:20Z",
+   "validUntil": "2029-11-15T08:38:20Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "installation",
+   "sightings": [
+    "S54:Sysmon:13"
+   ],
+   "feeds": [
+    "feed-sandbox",
+    "feed-soc-sightings"
    ]
   },
   {
@@ -12546,6 +13915,39 @@
    ]
   },
   {
+   "id": "ioc-ip-198-51-100-30",
+   "type": "ip",
+   "value": "198.51.100.30",
+   "verdict": "clean",
+   "desc": "",
+   "sources": [
+    "alert-s53-105306"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-09T06:40:20Z",
+   "lastSeen": "2027-11-09T06:40:20Z",
+   "validUntil": "2027-12-09T06:40:20Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "command-and-control",
+   "sightings": [
+    "S10:WebAccess:476",
+    "S10:WebAccess:651",
+    "S41:ApiGateway:18",
+    "S53:EmailEvents:5",
+    "LAB:WebAccess:8",
+    "LAB:WebAccess:73",
+    "LAB:WebAccess:472",
+    "LAB:WebAccess:482",
+    "LAB:WebAccess:687"
+   ],
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
    "id": "ioc-ip-198-51-100-33",
    "type": "ip",
    "value": "198.51.100.33",
@@ -14707,6 +16109,36 @@
    ]
   },
   {
+   "id": "ioc-ip-203-0-113-208",
+   "type": "ip",
+   "value": "203.0.113.208",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s52-105201",
+    "alert-s52-105202"
+   ],
+   "src": "ground-truth",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-02T07:06:20Z",
+   "lastSeen": "2027-11-02T07:06:30Z",
+   "validUntil": "2027-12-02T07:06:30Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "command-and-control",
+   "sightings": [
+    "S52:WebAccess:0",
+    "S52:WebAccess:1",
+    "S52:WebAccess:2",
+    "S52:WebAccess:3",
+    "S52:Firewall:0"
+   ],
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
    "id": "ioc-ip-203-0-113-209",
    "type": "ip",
    "value": "203.0.113.209",
@@ -14931,6 +16363,61 @@
    ]
   },
   {
+   "id": "ioc-ip-203-0-113-215",
+   "type": "ip",
+   "value": "203.0.113.215",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s52-105204"
+   ],
+   "src": "ground-truth",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-02T07:14:20Z",
+   "lastSeen": "2027-11-02T07:14:20Z",
+   "validUntil": "2027-12-02T07:14:20Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "command-and-control",
+   "sightings": [
+    "S52:WebAccess:4",
+    "S52:WebAccess:5",
+    "S52:Firewall:1"
+   ],
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
+   "id": "ioc-ip-203-0-113-216",
+   "type": "ip",
+   "value": "203.0.113.216",
+   "verdict": "clean",
+   "desc": "",
+   "sources": [
+    "alert-s52-105205"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-02T07:26:30Z",
+   "lastSeen": "2027-11-02T07:26:30Z",
+   "validUntil": "2027-12-02T07:26:30Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "command-and-control",
+   "sightings": [
+    "S52:WebAccess:7",
+    "S52:WebAccess:8",
+    "S52:WebAccess:9",
+    "S52:Firewall:2"
+   ],
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
    "id": "ioc-ip-203-0-113-217",
    "type": "ip",
    "value": "203.0.113.217",
@@ -15031,6 +16518,108 @@
    ]
   },
   {
+   "id": "ioc-ip-203-0-113-222",
+   "type": "ip",
+   "value": "203.0.113.222",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s53-105301"
+   ],
+   "src": "ground-truth",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-09T06:13:30Z",
+   "lastSeen": "2027-11-09T06:13:30Z",
+   "validUntil": "2027-12-09T06:13:30Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "command-and-control",
+   "sightings": [
+    "S53:EmailEvents:0"
+   ],
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
+   "id": "ioc-ip-203-0-113-224",
+   "type": "ip",
+   "value": "203.0.113.224",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s53-105302"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-09T06:04:20Z",
+   "lastSeen": "2027-11-09T06:04:20Z",
+   "validUntil": "2027-12-09T06:04:20Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "command-and-control",
+   "sightings": [
+    "S53:EmailEvents:1"
+   ],
+   "feeds": []
+  },
+  {
+   "id": "ioc-ip-203-0-113-225",
+   "type": "ip",
+   "value": "203.0.113.225",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s53-105303"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-09T06:20:10Z",
+   "lastSeen": "2027-11-09T06:20:10Z",
+   "validUntil": "2027-12-09T06:20:10Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "command-and-control",
+   "sightings": [
+    "S53:EmailEvents:2"
+   ],
+   "feeds": []
+  },
+  {
+   "id": "ioc-ip-203-0-113-226",
+   "type": "ip",
+   "value": "203.0.113.226",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s54-105401"
+   ],
+   "src": "ground-truth",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-16T08:07:20Z",
+   "lastSeen": "2027-11-16T08:07:20Z",
+   "validUntil": "2027-12-16T08:07:20Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "command-and-control",
+   "sightings": [
+    "S54:SecurityEvent:0",
+    "S54:SecurityEvent:1",
+    "S54:SecurityEvent:2",
+    "S54:SecurityEvent:3",
+    "S54:SecurityEvent:4",
+    "S54:Firewall:0",
+    "S54:Firewall:1"
+   ],
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
    "id": "ioc-ip-203-0-113-233",
    "type": "ip",
    "value": "203.0.113.233",
@@ -15050,6 +16639,60 @@
    "killChain": "command-and-control",
    "feeds": [
     "feed-analyst"
+   ]
+  },
+  {
+   "id": "ioc-ip-203-0-113-234",
+   "type": "ip",
+   "value": "203.0.113.234",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s54-105403"
+   ],
+   "src": "ground-truth",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-16T08:17:40Z",
+   "lastSeen": "2027-11-16T08:17:40Z",
+   "validUntil": "2027-12-16T08:17:40Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "command-and-control",
+   "sightings": [
+    "S54:LinuxAuth:0",
+    "S54:LinuxAuth:1",
+    "S54:LinuxAuth:2",
+    "S54:LinuxAuth:3"
+   ],
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
+   "id": "ioc-ip-203-0-113-235",
+   "type": "ip",
+   "value": "203.0.113.235",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s54-105403"
+   ],
+   "src": "ground-truth",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-16T08:17:40Z",
+   "lastSeen": "2027-11-16T08:17:40Z",
+   "validUntil": "2027-12-16T08:17:40Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "command-and-control",
+   "sightings": [
+    "S54:Auditd:2",
+    "S54:Firewall:2"
+   ],
+   "feeds": [
+    "feed-soc-sightings"
    ]
   },
   {
@@ -16503,6 +18146,31 @@
    ]
   },
   {
+   "id": "ioc-path-4f5db26311e2",
+   "type": "filepath",
+   "value": "C:\\ProgramData\\SkyLog\\trigger.blf",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s54-105402"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-16T08:13:20Z",
+   "lastSeen": "2027-11-16T08:13:20Z",
+   "validUntil": "2028-02-14T08:13:20Z",
+   "tlp": "TLP:AMBER",
+   "killChain": null,
+   "sightings": [
+    "S54:Sysmon:8"
+   ],
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
    "id": "ioc-path-54b91137937a",
    "type": "filepath",
    "value": "C:\\ProgramData\\svcdrv",
@@ -16661,6 +18329,30 @@
    "feeds": [
     "feed-analyst"
    ]
+  },
+  {
+   "id": "ioc-url-0982d4ac",
+   "type": "url",
+   "value": "https://win11-upgrade-free.example/activate",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s53-105301"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-09T06:13:30Z",
+   "lastSeen": "2027-11-09T06:13:30Z",
+   "validUntil": "2027-12-24T06:13:30Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "delivery",
+   "sightings": [
+    "S53:EmailEvents:0",
+    "S53:Proxy:0"
+   ],
+   "feeds": []
   },
   {
    "id": "ioc-url-0a34c738",
@@ -17481,6 +19173,33 @@
    ]
   },
   {
+   "id": "ioc-url-49211e33",
+   "type": "url",
+   "value": "https://marketpulse-weekly.example/w40",
+   "verdict": "clean",
+   "desc": "",
+   "sources": [
+    "alert-s46-104607"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-10-04T08:35:00Z",
+   "lastSeen": "2027-10-04T08:35:00Z",
+   "validUntil": "2027-11-18T08:35:00Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "delivery",
+   "sightings": [
+    "S46:EmailEvents:0",
+    "S46:EmailEvents:1",
+    "S46:Proxy:1"
+   ],
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
    "id": "ioc-url-4b40d7ec",
    "type": "url",
    "value": "https://casino-bonus.example/",
@@ -18087,6 +19806,31 @@
    ]
   },
   {
+   "id": "ioc-url-7186f73d",
+   "type": "url",
+   "value": "https://phish-sim.example/c/7731",
+   "verdict": "clean",
+   "desc": "",
+   "sources": [
+    "alert-s53-105307"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-09T06:47:40Z",
+   "lastSeen": "2027-11-09T06:47:40Z",
+   "validUntil": "2027-12-24T06:47:40Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "delivery",
+   "sightings": [
+    "S53:EmailEvents:6"
+   ],
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
    "id": "ioc-url-73073318",
    "type": "url",
    "value": "https://cairotech-weekly.example/unsubscribe",
@@ -18220,6 +19964,31 @@
    ]
   },
   {
+   "id": "ioc-url-77d7ac45",
+   "type": "url",
+   "value": "https://notes-share.example/raw/9fa2kq",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s51-105105"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-08T13:51:00Z",
+   "lastSeen": "2027-11-08T13:51:00Z",
+   "validUntil": "2027-12-23T13:51:00Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "delivery",
+   "sightings": [
+    "S51:Proxy:1",
+    "S51:Proxy:2",
+    "S51:Proxy:3"
+   ],
+   "feeds": []
+  },
+  {
    "id": "ioc-url-7b2d0b19",
    "type": "url",
    "value": "https://docu-sign-secure.example/view/9921",
@@ -18283,6 +20052,55 @@
    "killChain": "delivery",
    "feeds": [
     "feed-analyst"
+   ]
+  },
+  {
+   "id": "ioc-url-80e120e4",
+   "type": "url",
+   "value": "https://dns.public-resolver.example/dns-query",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s51-105104"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-08T13:32:00Z",
+   "lastSeen": "2027-11-08T13:32:00Z",
+   "validUntil": "2027-12-23T13:32:00Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "delivery",
+   "sightings": [
+    "S51:Proxy:0"
+   ],
+   "feeds": []
+  },
+  {
+   "id": "ioc-url-83b8da0a",
+   "type": "url",
+   "value": "https://marketing-week.example/summit?utm_source=newsletter",
+   "verdict": "clean",
+   "desc": "",
+   "sources": [
+    "alert-s53-105306"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-09T06:40:20Z",
+   "lastSeen": "2027-11-09T06:40:20Z",
+   "validUntil": "2027-12-24T06:40:20Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "delivery",
+   "sightings": [
+    "S53:EmailEvents:5",
+    "S53:Proxy:5"
+   ],
+   "feeds": [
+    "feed-soc-sightings"
    ]
   },
   {
@@ -18623,6 +20441,29 @@
    "feeds": [
     "feed-analyst"
    ]
+  },
+  {
+   "id": "ioc-url-a9064da0",
+   "type": "url",
+   "value": "https://ci-metrics-hub.example/upload",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s50-105004"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-01T08:45:00Z",
+   "lastSeen": "2027-11-01T08:45:00Z",
+   "validUntil": "2027-12-16T08:45:00Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "delivery",
+   "sightings": [
+    "S50:CICD:1"
+   ],
+   "feeds": []
   },
   {
    "id": "ioc-url-ad678221",
@@ -18977,6 +20818,29 @@
    ]
   },
   {
+   "id": "ioc-url-c9396035",
+   "type": "url",
+   "value": "https://corp-support-desk.example/quota",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s46-104606"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-10-04T08:32:00Z",
+   "lastSeen": "2027-10-04T08:32:00Z",
+   "validUntil": "2027-11-18T08:32:00Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "delivery",
+   "sightings": [
+    "S46:EmailEvents:7"
+   ],
+   "feeds": []
+  },
+  {
    "id": "ioc-url-cae28918",
    "type": "url",
    "value": "https://corp-parking-access.example/sso",
@@ -19181,6 +21045,29 @@
    "feeds": [
     "feed-analyst"
    ]
+  },
+  {
+   "id": "ioc-url-db812378",
+   "type": "url",
+   "value": "https://assessment-portal-hire.example/test?id=88",
+   "verdict": "unknown",
+   "desc": "",
+   "sources": [
+    "alert-s53-105302"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-09T06:04:20Z",
+   "lastSeen": "2027-11-09T06:04:20Z",
+   "validUntil": "2027-12-24T06:04:20Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "delivery",
+   "sightings": [
+    "S53:EmailEvents:1"
+   ],
+   "feeds": []
   },
   {
    "id": "ioc-url-e39622b0",

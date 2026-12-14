@@ -1,0 +1,63 @@
+id: S48
+title: "Drivers, side-loads and extensions on the engineering floor"
+level: Medium
+tier: L2
+cat: Endpoint
+start: "2027-10-18T09:00:00Z"
+dur: 3000
+skills: [Sysmon, Services, Driver abuse, DLL side-loading, Browser extensions, Change tickets]
+blurb: "An EDR sensor goes quiet on one laptop while engineering installs drivers and tools all morning. Scope what really happened and separate it from approved change."
+objectives: ["Recognise a vulnerable-driver (BYOVD) service install followed by EDR tampering", "Spot DLL side-loading: a signed program next to an unexpected DLL in a user-writable folder", "Use change records to close an approved remote-support tool"]
+prerequisites: ["Sysmon event IDs 1, 3, 11 and 13", "Windows service install event 7045"]
+attack: [T1068, T1685, T1574.001, T1176.001, T1219]
+evidence: [Sysmon, SecurityEvent, Proxy]
+notes:
+  - [IT, "Approved remote support: HelpConnect (vendor change CHG-22105) on WS-ENG-05 only, this week."]
+  - [Engineering, "WS-ENG-07 got the new GPU driver package from the vendor portal (CHG-22111), signed by the vendor."]
+  - [Policy, "Any device whose EDR sensor stops for more than 10 minutes without a ticket is escalated."]
+events:
+  Sysmon:
+    - {at: "+00:04:00", Computer: WS-ENG-09, EventID: 11, User: "CORP\\n.badr", Image: "C:\\Users\\n.badr\\Downloads\\tools\\setup_helper.exe", TargetFilename: "C:\\Users\\n.badr\\AppData\\Local\\Temp\\rtcore64.sys"}
+    - {at: "+00:04:40", Computer: WS-ENG-09, EventID: 1, User: "CORP\\n.badr", Image: "C:\\Users\\n.badr\\Downloads\\tools\\setup_helper.exe", ParentImage: "C:\\Windows\\explorer.exe", CommandLine: "setup_helper.exe --kill-list edr", Hashes: "SHA256=9C4E1B2A7D3F5E6A8B0C1D2E3F4A5B6C7D8E9F0A1B2C3D4E5F6A7B8C9D0E1F2A", Signed: "false"}
+    - {at: "+00:05:30", Computer: WS-ENG-09, EventID: 13, User: "NT AUTHORITY\\SYSTEM", Image: "C:\\Windows\\System32\\services.exe", TargetObject: "HKLM\\System\\CurrentControlSet\\Services\\EdrSensor\\Start", Details: "DWORD (0x00000004)"}
+    - {at: "+00:18:00", Computer: WS-ENG-02, EventID: 11, User: "CORP\\a.farouk", Image: "C:\\Program Files\\7-Zip\\7zG.exe", TargetFilename: "C:\\Users\\Public\\Documents\\viewer\\version.dll"}
+    - {at: "+00:18:20", Computer: WS-ENG-02, EventID: 1, User: "CORP\\a.farouk", Image: "C:\\Users\\Public\\Documents\\viewer\\TeamsViewerHelper.exe", ParentImage: "C:\\Windows\\explorer.exe", CommandLine: "TeamsViewerHelper.exe", Signed: "true", Hashes: "SHA256=1D2C3B4A5F6E7D8C9B0A1F2E3D4C5B6A7F8E9D0C1B2A3F4E5D6C7B8A9F0E1D2C"}
+    - {at: "+00:18:25", Computer: WS-ENG-02, EventID: 3, User: "CORP\\a.farouk", Image: "C:\\Users\\Public\\Documents\\viewer\\TeamsViewerHelper.exe", DestinationIp: "2001:db8:f00d::77", DestinationPort: 443}
+    - {at: "+00:26:00", Computer: WS-ENG-06, EventID: 11, User: "CORP\\k.morsy", Image: "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe", TargetFilename: "C:\\Users\\k.morsy\\AppData\\Local\\Google\\Chrome\\User Data\\Default\\Extensions\\pdkhmoibclpjk\\1.4_0\\background.js"}
+    - {at: "+00:33:00", Computer: WS-ENG-05, EventID: 1, User: "CORP\\j.rafik", Image: "C:\\Program Files\\HelpConnect\\HelpConnect.exe", ParentImage: "C:\\Windows\\System32\\services.exe", CommandLine: "HelpConnect.exe --service", Signed: "true"}
+    - {at: "+00:41:00", Computer: WS-ENG-07, EventID: 1, User: "CORP\\l.nour", Image: "C:\\Users\\l.nour\\Downloads\\GPU_Driver_31.0.15.exe", ParentImage: "C:\\Windows\\explorer.exe", CommandLine: "GPU_Driver_31.0.15.exe /s", Signed: "true"}
+  SecurityEvent:
+    - {at: "+00:05:00", Computer: WS-ENG-09, EventID: 7045, Activity: "A service was installed in the system", ServiceName: RTCore64, ServiceFileName: "C:\\Users\\n.badr\\AppData\\Local\\Temp\\rtcore64.sys", Account: LocalSystem}
+    - {at: "+00:41:30", Computer: WS-ENG-07, EventID: 7045, Activity: "A service was installed in the system", ServiceName: gpudrv, ServiceFileName: "C:\\Windows\\System32\\DriverStore\\FileRepository\\gpu.inf_amd64\\gpudrv.sys", Account: LocalSystem}
+  Proxy:
+    - {at: "+00:25:40", src_ip: 10.10.6.16, host: WS-ENG-06, user: k.morsy, method: GET, url: "https://chromewebstore.example/detail/pdf-tools-pro/pdkhmoibclpjk", domain: chromewebstore.example, status: 200, action: allowed, category: Software}
+    - {at: "+00:28:00", src_ip: 10.10.6.16, host: WS-ENG-06, user: k.morsy, method: POST, url: "https://ext-telemetry-sync.example/c", domain: ext-telemetry-sync.example, status: 200, action: allowed, category: Uncategorized, bytes_out: 48210, bytes_in: 120}
+alerts:
+  - {id: 104801, attack: [T1068, T1543.003], at: "+00:05:10", rule: "Kernel driver service installed from a user temp folder", type: Privilege escalation, sev: HIGH, datasource: wineventlog, kind: tp-escalate,
+     fields: {host: WS-ENG-09, service: RTCore64, path: "C:\\Users\\n.badr\\AppData\\Local\\Temp\\rtcore64.sys", account: LocalSystem},
+     iocs: [rtcore64.sys, setup_helper.exe], ents: [WS-ENG-09, n.badr], why: "An unsigned helper dropped a known-vulnerable driver into Temp, installed it as a kernel service and then set the EDR sensor service to Disabled (Start=4): bring-your-own-vulnerable-driver to blind the EDR.", acts: "Escalate; isolate WS-ENG-09 at the network (the sensor is down), collect setup_helper.exe and block the driver hash by policy.", ar: "BYOVD: درايفر ضعيف اتسطّب من Temp وبعده الـ EDR اتوقف — صعّد واعزل من الشبكة.",
+     check: "index=wineventlog EventID=7045 Computer=WS-ENG-09", hint: "Where does the driver live, and what happened to the EDR service right after?"}
+  - {id: 104802, attack: [T1685], at: "+00:06:00", rule: "Security sensor service disabled", type: Defense impairment, sev: CRITICAL, datasource: sysmon, kind: tp-escalate,
+     fields: {host: WS-ENG-09, key: "HKLM\\System\\CurrentControlSet\\Services\\EdrSensor\\Start", value: "4 (disabled)"},
+     iocs: [setup_helper.exe], ents: [WS-ENG-09], why: "Same chain as 104801: the sensor's Start value was set to 4 a minute after the driver loaded.", acts: "Escalate with 104801; re-enable the sensor after isolation and hunt for RTCore64 on other hosts.", ar: "الـ EDR اتعطّل بعد الدرايفر — نفس الحادثة.",
+     check: "index=sysmon Computer=WS-ENG-09 EventID=13", hint: "Read the registry value."}
+  - {id: 104803, attack: [T1574.001], at: "+00:19:00", rule: "Signed program loading a DLL from a public folder", type: Defense evasion, sev: HIGH, datasource: sysmon, kind: tp-escalate,
+     fields: {host: WS-ENG-02, process: "C:\\Users\\Public\\Documents\\viewer\\TeamsViewerHelper.exe", dll: version.dll, destination: "2001:db8:f00d::77:443"},
+     iocs: [version.dll, "2001:db8:f00d::77"], ents: [WS-ENG-02, a.farouk], why: "A signed helper copied into C:\\Users\\Public with a version.dll beside it, started from Explorer and immediately called out: DLL side-loading — the signed EXE loads the attacker's DLL.", acts: "Escalate; isolate WS-ENG-02, collect the folder and block the destination.", ar: "DLL side-loading: برنامج موقّع جنبه DLL غريبة في Public وبيكلم برّه — صعّد.",
+     check: "index=sysmon Computer=WS-ENG-02 Image=*TeamsViewerHelper.exe", hint: "What sits in the same folder as the signed program?"}
+  - {id: 104804, attack: [T1176.001], at: "+00:29:00", rule: "New browser extension sending data to an uncategorised site", type: Collection, sev: MEDIUM, datasource: proxy, kind: tp-contained,
+     fields: {host: WS-ENG-06, user: k.morsy, extension: pdkhmoibclpjk, destination: ext-telemetry-sync.example, bytes_out: 48210},
+     iocs: [ext-telemetry-sync.example, pdkhmoibclpjk], ents: [WS-ENG-06, k.morsy], why: "A 'PDF tools' extension installed from the store posts browsing data to an unrelated domain. Malicious extension; contained by removing it and blocking the domain — no credentials or session theft seen.", acts: "Remove the extension by policy, block ext-telemetry-sync.example and allow-list approved extensions.", ar: "إضافة متصفح خبيثة بتبعت داتا — شيلها وبلوك الدومين.",
+     check: "index=proxy domain=ext-telemetry-sync.example", hint: "Where does the extension send data, and how much?"}
+  - {id: 104805, attack: [T1219], at: "+00:34:00", rule: "Remote-support tool running as a service", type: Remote access, sev: MEDIUM, datasource: sysmon, kind: authorised,
+     fields: {host: WS-ENG-05, process: HelpConnect.exe, parent: services.exe},
+     ents: [WS-ENG-05], why: "Approved by CHG-22105 for this host and this week (IT note).", acts: "Close as false positive (authorised change).", ar: "أداة دعم معتمدة بتذكرة — مسموح.",
+     check: "index=sysmon Computer=WS-ENG-05 Image=*HelpConnect.exe", hint: "Is there a change for this host?"}
+  - {id: 104806, attack: [], at: "+00:42:00", rule: "Driver service installed by a user download", type: Privilege escalation, sev: MEDIUM, datasource: wineventlog, kind: fp,
+     fields: {host: WS-ENG-07, service: gpudrv, path: "DriverStore\\FileRepository\\gpu.inf_amd64\\gpudrv.sys", installer: GPU_Driver_31.0.15.exe},
+     ents: [WS-ENG-07], why: "Signed vendor GPU driver installed through the DriverStore under CHG-22111 — not from Temp, and nothing touched the EDR.", acts: "Close as false positive.", ar: "درايفر كارت شاشة موقّع بتذكرة — false positive.",
+     check: "index=wineventlog EventID=7045 Computer=WS-ENG-07", hint: "Compare the path and signature with 104801."}
+  - {id: 104807, attack: [T1204.002], at: "+00:45:00", rule: "Unsigned tool executed from Downloads", type: Execution, sev: LOW, datasource: sysmon, kind: policy,
+     fields: {host: WS-ENG-09, process: setup_helper.exe, user: n.badr},
+     ents: [n.badr], why: "Running unapproved tools from Downloads breaks the software policy; here it is also the start of 104801, so link it to that incident rather than open a separate one.", acts: "Link to the 104801 incident; record the policy breach for n.badr's manager.", ar: "تشغيل أداة غير معتمدة — مخالفة سياسة ومرتبطة بالحادثة.",
+     check: "index=sysmon Computer=WS-ENG-09 EventID=1", hint: "Which incident does this belong to?"}

@@ -16427,6 +16427,37 @@
    }
   },
   {
+   "id": "cat-7b90c0a1",
+   "code": null,
+   "title": "Admin workstation browsing a newsletter site",
+   "origin": "simulator",
+   "records": [
+    "alert-s46-104607"
+   ],
+   "attack": [],
+   "datasources": [
+    "ls-proxy"
+   ],
+   "severity": "LOW",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “Admin workstation browsing a newsletter site”.",
+    "categorization": "No ATT&CK technique applies (policy, physical or operational signal).",
+    "strategy": "The rule fires on records from Web proxy log that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "Web proxy log: proxy W3C → CIM Web, collected by syslog.",
+    "blindspots": "Requests that bypass the proxy (VPN split tunnelling, mobile data); HTTPS without inspection hides the full URL.",
+    "falsepositives": "New or rare but legitimate business sites.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "Low — review within the business day.",
+    "response": "Which user and host, which URL, allowed or blocked? Find the email or source that led to the click (EmailEvents with the same domain). If allowed: did the user POST data (credentials)? Any downloads? Any later sign-ins from new places?",
+    "resources": "Playbook: URL access (allowed or blocked)."
+   }
+  },
+  {
    "id": "cat-12b2b5d3",
    "code": null,
    "title": "Administrative share accessed",
@@ -16457,6 +16488,39 @@
     "priority": "Medium — triage within 4 hours.",
     "response": "LSASS access (Sysmon 10) or dump commands: which account was logged on to that host? Logons (4624): type, NTLM vs Kerberos, source host. Admin from a user workstation is suspicious. Remote execution: admin shares (5140), service installs (7045), scheduled tasks.",
     "resources": "Playbook: Credential theft and lateral movement. ATT&CK: T1021.002."
+   }
+  },
+  {
+   "id": "cat-d4c0af0e",
+   "code": null,
+   "title": "AI assistant sent email to an external address after reading a shared file",
+   "origin": "simulator",
+   "records": [
+    "alert-s50-105001"
+   ],
+   "attack": [
+    "T1567"
+   ],
+   "datasources": [
+    "ls-o365"
+   ],
+   "severity": "CRITICAL",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “AI assistant sent email to an external address after reading a shared file” — as a sign of Exfiltration Over Web Service.",
+    "categorization": "T1567 Exfiltration Over Web Service (tactics: exfiltration).",
+    "strategy": "The rule fires on records from Microsoft 365 unified audit log that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "Microsoft 365 unified audit log: management activity JSON, collected by cloud API connector.",
+    "blindspots": "Data moved on unmanaged devices, printed on paper or photographed; files that are not labelled.",
+    "falsepositives": "Approved transfers to customers and auditors; approved encrypted devices.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "Critical — page the on-call L2 immediately.",
+    "response": "Context first: HR status (leaver), role, normal volume. Sequence: collect (downloads) → stage (archive) → exfil (USB, personal cloud). Approved recipients and business processes are false positives.",
+    "resources": "Playbook: Insider and data loss. ATT&CK: T1567."
    }
   },
   {
@@ -16725,6 +16789,79 @@
    }
   },
   {
+   "id": "cat-81118df8",
+   "code": null,
+   "title": "Archive extraction writes into the Startup folder (CVE-2025-8088)",
+   "origin": "simulator",
+   "records": [
+    "alert-s53-105305"
+   ],
+   "attack": [
+    "T1566.001",
+    "T1204.002",
+    "T1547.001",
+    "T1564.004"
+   ],
+   "datasources": [
+    "ls-sysmon"
+   ],
+   "severity": "CRITICAL",
+   "implementedBy": [
+    "det-019"
+   ],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “Archive extraction writes into the Startup folder (CVE-2025-8088)” — as a sign of Spearphishing Attachment.",
+    "categorization": "T1566.001 Spearphishing Attachment; T1204.002 Malicious File; T1547.001 Registry Run Keys / Startup Folder; T1564.004 NTFS File Attributes (tactics: initial-access, execution, persistence, privilege-escalation, stealth).",
+    "strategy": "The rule fires on records from Sysmon operational log that match the behaviour above. Executable logic for the same behaviour is in the library: det-019.",
+    "technical": "Sysmon operational log: Sysmon XML → CIM Endpoint (process, network, registry, file), collected by Windows Event Forwarding.",
+    "blindspots": "Activity on hosts without the EDR agent or Sysmon (CMDB coverage gaps); in-memory techniques that never create a process.",
+    "falsepositives": "IT tooling (deployment, inventory, backup agents) documented in the CMDB.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once. Backtests of det-019 cover it.",
+    "priority": "Critical — page the on-call L2 immediately.",
+    "response": "Build the process tree: parent, command line, path, signer. What ran first (script, macro, archive)? Where did it come from (proxy, email)? Look for defence evasion (AV off), recovery inhibition (vssadmin, bcdedit) and mass file changes.",
+    "resources": "Playbook: Endpoint malware and ransomware. ATT&CK: T1566.001, T1204.002, T1547.001, T1564.004."
+   }
+  },
+  {
+   "id": "cat-dca455d2",
+   "code": null,
+   "title": "ASPX file written to the SharePoint LAYOUTS folder by PowerShell",
+   "origin": "simulator",
+   "records": [
+    "alert-s52-105202"
+   ],
+   "attack": [
+    "T1505.003",
+    "T1059.001",
+    "T1213.002"
+   ],
+   "datasources": [
+    "ls-sysmon"
+   ],
+   "severity": "CRITICAL",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “ASPX file written to the SharePoint LAYOUTS folder by PowerShell” — as a sign of Web Shell.",
+    "categorization": "T1505.003 Web Shell; T1059.001 PowerShell; T1213.002 Sharepoint (tactics: persistence, execution, collection).",
+    "strategy": "The rule fires on records from Sysmon operational log that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "Sysmon operational log: Sysmon XML → CIM Endpoint (process, network, registry, file), collected by Windows Event Forwarding.",
+    "blindspots": "Payloads in POST bodies or headers not written to access logs; TLS terminated after the logging point.",
+    "falsepositives": "Security scanners run by the vulnerability team; broken links.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "Critical — page the on-call L2 immediately.",
+    "response": "Web logs: status codes tell you blocked (403), failed (401/404) or worked (200). Uploads followed by requests to the uploaded file = webshell. Web/service user spawning shells or curl|sh = execution.",
+    "resources": "Playbook: Web server and Linux. ATT&CK: T1505.003, T1059.001, T1213.002."
+   }
+  },
+  {
    "id": "cat-0a570f4d",
    "code": null,
    "title": "Audit log cleared on a file server",
@@ -16757,6 +16894,37 @@
     "priority": "High — triage within 30 minutes.",
     "response": "Build the process tree: parent, command line, path, signer. What ran first (script, macro, archive)? Where did it come from (proxy, email)? Look for defence evasion (AV off), recovery inhibition (vssadmin, bcdedit) and mass file changes.",
     "resources": "Playbook: Endpoint malware and ransomware. ATT&CK: T1685.005."
+   }
+  },
+  {
+   "id": "cat-2bf752c2",
+   "code": null,
+   "title": "Authentication method removed",
+   "origin": "simulator",
+   "records": [
+    "alert-s47-104703"
+   ],
+   "attack": [],
+   "datasources": [
+    "ls-entra-audit"
+   ],
+   "severity": "LOW",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “Authentication method removed”.",
+    "categorization": "No ATT&CK technique applies (policy, physical or operational signal).",
+    "strategy": "The rule fires on records from Entra ID audit logs that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "Entra ID audit logs: directory audit schema, collected by cloud API connector.",
+    "blindspots": "Activity on hosts without the EDR agent or Sysmon (CMDB coverage gaps); in-memory techniques that never create a process.",
+    "falsepositives": "IT tooling (deployment, inventory, backup agents) documented in the CMDB.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "Low — review within the business day.",
+    "response": "Build the process tree: parent, command line, path, signer. What ran first (script, macro, archive)? Where did it come from (proxy, email)? Look for defence evasion (AV off), recovery inhibition (vssadmin, bcdedit) and mass file changes.",
+    "resources": "Playbook: Endpoint malware and ransomware."
    }
   },
   {
@@ -17193,6 +17361,37 @@
    }
   },
   {
+   "id": "cat-73052816",
+   "code": null,
+   "title": "Bulk newsletter from a new sender domain",
+   "origin": "simulator",
+   "records": [
+    "alert-s46-104601"
+   ],
+   "attack": [],
+   "datasources": [
+    "ls-email"
+   ],
+   "severity": "LOW",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “Bulk newsletter from a new sender domain”.",
+    "categorization": "No ATT&CK technique applies (policy, physical or operational signal).",
+    "strategy": "The rule fires on records from Cloud email security events that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "Cloud email security events: Defender-style email schema, collected by cloud API connector.",
+    "blindspots": "Lures that use links instead of attachments (or the reverse); messages delivered before the rule's indicators existed.",
+    "falsepositives": "Marketing and supplier mail that looks urgent; newly onboarded vendors.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "Low — review within the business day.",
+    "response": "Read the alert and open the email: From, Return-Path, Reply-To, Received IP, SPF/DKIM/DMARC. Is the sender an approved vendor, an internal service or a notice in the documentation? If yes and authentication passes, it is likely a false positive. Look up every domain, URL, IP and attachment hash in Threat Intel; detonate attachments in the Sandbox; open links in the URL analyser.",
+    "resources": "Playbook: Phishing email."
+   }
+  },
+  {
    "id": "cat-db61e8f2",
    "code": null,
    "title": "Bulk printing",
@@ -17221,6 +17420,103 @@
     "priority": "Low — review within the business day.",
     "response": "Context first: HR status (leaver), role, normal volume. Sequence: collect (downloads) → stage (archive) → exfil (USB, personal cloud). Approved recipients and business processes are false positives.",
     "resources": "Playbook: Insider and data loss."
+   }
+  },
+  {
+   "id": "cat-5a5cda43",
+   "code": null,
+   "title": "Burst of machine certificate issuance",
+   "origin": "simulator",
+   "records": [
+    "alert-s49-104904"
+   ],
+   "attack": [],
+   "datasources": [
+    "ls-winsec"
+   ],
+   "severity": "LOW",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “Burst of machine certificate issuance”.",
+    "categorization": "No ATT&CK technique applies (policy, physical or operational signal).",
+    "strategy": "The rule fires on records from Windows Security event log that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "Windows Security event log: WinEventLog XML → CIM Authentication/Change, collected by Windows Event Forwarding.",
+    "blindspots": "Activity on hosts without the EDR agent or Sysmon (CMDB coverage gaps); in-memory techniques that never create a process.",
+    "falsepositives": "IT tooling (deployment, inventory, backup agents) documented in the CMDB.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "Low — review within the business day.",
+    "response": "Build the process tree: parent, command line, path, signer. What ran first (script, macro, archive)? Where did it come from (proxy, email)? Look for defence evasion (AV off), recovery inhibition (vssadmin, bcdedit) and mass file changes.",
+    "resources": "Playbook: Endpoint malware and ransomware."
+   }
+  },
+  {
+   "id": "cat-8ba59476",
+   "code": null,
+   "title": "Case-variant JSP upload race against Tomcat (CVE-2024-50379)",
+   "origin": "simulator",
+   "records": [
+    "alert-s52-105205"
+   ],
+   "attack": [
+    "T1190"
+   ],
+   "datasources": [
+    "ls-web"
+   ],
+   "severity": "HIGH",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “Case-variant JSP upload race against Tomcat (CVE-2024-50379)” — as a sign of Exploit Public-Facing Application.",
+    "categorization": "T1190 Exploit Public-Facing Application (tactics: initial-access).",
+    "strategy": "The rule fires on records from Web server / VPN portal access log that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "Web server / VPN portal access log: combined log format → CIM Web, collected by rsyslog TLS.",
+    "blindspots": "Payloads in POST bodies or headers not written to access logs; TLS terminated after the logging point.",
+    "falsepositives": "Security scanners run by the vulnerability team; broken links.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "High — triage within 30 minutes.",
+    "response": "Web logs: status codes tell you blocked (403), failed (401/404) or worked (200). Uploads followed by requests to the uploaded file = webshell. Web/service user spawning shells or curl|sh = execution.",
+    "resources": "Playbook: Web server and Linux. ATT&CK: T1190."
+   }
+  },
+  {
+   "id": "cat-0014dd7e",
+   "code": null,
+   "title": "Certificate issued with a subject alternative name set by the requester",
+   "origin": "simulator",
+   "records": [
+    "alert-s49-104901"
+   ],
+   "attack": [
+    "T1649"
+   ],
+   "datasources": [
+    "ls-winsec"
+   ],
+   "severity": "CRITICAL",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “Certificate issued with a subject alternative name set by the requester” — as a sign of Steal or Forge Authentication Certificates.",
+    "categorization": "T1649 Steal or Forge Authentication Certificates (tactics: credential-access).",
+    "strategy": "The rule fires on records from Windows Security event log that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "Windows Security event log: WinEventLog XML → CIM Authentication/Change, collected by Windows Event Forwarding.",
+    "blindspots": "Hosts whose Security log is not forwarded; attacks that reuse already-stolen tickets or hashes without new authentication.",
+    "falsepositives": "Admins and service accounts doing their job — check the CMDB owner and the change calendar.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "Critical — page the on-call L2 immediately.",
+    "response": "LSASS access (Sysmon 10) or dump commands: which account was logged on to that host? Logons (4624): type, NTLM vs Kerberos, source host. Admin from a user workstation is suspicious. Remote execution: admin shares (5140), service installs (7045), scheduled tasks.",
+    "resources": "Playbook: Credential theft and lateral movement. ATT&CK: T1649."
    }
   },
   {
@@ -17366,6 +17662,37 @@
    }
   },
   {
+   "id": "cat-0a36d856",
+   "code": null,
+   "title": "chroot executed on a build server",
+   "origin": "simulator",
+   "records": [
+    "alert-s52-105207"
+   ],
+   "attack": [],
+   "datasources": [
+    "ls-auditd"
+   ],
+   "severity": "LOW",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “chroot executed on a build server”.",
+    "categorization": "No ATT&CK technique applies (policy, physical or operational signal).",
+    "strategy": "The rule fires on records from Linux auditd (execve) that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "Linux auditd (execve): auditd key=value → CIM Endpoint.Processes, collected by rsyslog TLS.",
+    "blindspots": "Hosts whose Security log is not forwarded; attacks that reuse already-stolen tickets or hashes without new authentication.",
+    "falsepositives": "Admins and service accounts doing their job — check the CMDB owner and the change calendar.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "Low — review within the business day.",
+    "response": "LSASS access (Sysmon 10) or dump commands: which account was logged on to that host? Logons (4624): type, NTLM vs Kerberos, source host. Admin from a user workstation is suspicious. Remote execution: admin shares (5140), service installs (7045), scheduled tasks.",
+    "resources": "Playbook: Credential theft and lateral movement."
+   }
+  },
+  {
    "id": "cat-efba7e53",
    "code": null,
    "title": "CI job piped a remote script into a shell",
@@ -17427,6 +17754,43 @@
     "priority": "Low — review within the business day.",
     "response": "Context first: HR status (leaver), role, normal volume. Sequence: collect (downloads) → stage (archive) → exfil (USB, personal cloud). Approved recipients and business processes are false positives.",
     "resources": "Playbook: Insider and data loss."
+   }
+  },
+  {
+   "id": "cat-4fab91bc",
+   "code": null,
+   "title": "Clipboard-paste lure leads to mshta download (ClickFix)",
+   "origin": "simulator",
+   "records": [
+    "alert-s53-105301"
+   ],
+   "attack": [
+    "T1566.002",
+    "T1204.004",
+    "T1218.005",
+    "T1574.001",
+    "T1041"
+   ],
+   "datasources": [
+    "ls-proxy"
+   ],
+   "severity": "CRITICAL",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “Clipboard-paste lure leads to mshta download (ClickFix)” — as a sign of Spearphishing Link.",
+    "categorization": "T1566.002 Spearphishing Link; T1204.004 Malicious Copy and Paste; T1218.005 Mshta; T1574.001 DLL; T1041 Exfiltration Over C2 Channel (tactics: initial-access, execution, stealth, exfiltration).",
+    "strategy": "The rule fires on records from Web proxy log that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "Web proxy log: proxy W3C → CIM Web, collected by syslog.",
+    "blindspots": "Lures that use links instead of attachments (or the reverse); messages delivered before the rule's indicators existed.",
+    "falsepositives": "Marketing and supplier mail that looks urgent; newly onboarded vendors.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "Critical — page the on-call L2 immediately.",
+    "response": "Read the alert and open the email: From, Return-Path, Reply-To, Received IP, SPF/DKIM/DMARC. Is the sender an approved vendor, an internal service or a notice in the documentation? If yes and authentication passes, it is likely a false positive. Look up every domain, URL, IP and attachment hash in Threat Intel; detonate attachments in the Sandbox; open links in the URL analyser.",
+    "resources": "Playbook: Phishing email. ATT&CK: T1566.002, T1204.004, T1218.005, T1574.001, T1041."
    }
   },
   {
@@ -17597,6 +17961,39 @@
    }
   },
   {
+   "id": "cat-b8649ca1",
+   "code": null,
+   "title": "Conditional-access policy modified",
+   "origin": "simulator",
+   "records": [
+    "alert-s47-104707"
+   ],
+   "attack": [
+    "T1556.009"
+   ],
+   "datasources": [
+    "ls-entra-audit"
+   ],
+   "severity": "MEDIUM",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “Conditional-access policy modified” — as a sign of Conditional Access Policies.",
+    "categorization": "T1556.009 Conditional Access Policies (tactics: defense-impairment, persistence, credential-access).",
+    "strategy": "The rule fires on records from Entra ID audit logs that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "Entra ID audit logs: directory audit schema, collected by cloud API connector.",
+    "blindspots": "Data moved on unmanaged devices, printed on paper or photographed; files that are not labelled.",
+    "falsepositives": "Approved transfers to customers and auditors; approved encrypted devices.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "Medium — triage within 4 hours.",
+    "response": "Context first: HR status (leaver), role, normal volume. Sequence: collect (downloads) → stage (archive) → exfil (USB, personal cloud). Approved recipients and business processes are false positives.",
+    "resources": "Playbook: Insider and data loss. ATT&CK: T1556.009."
+   }
+  },
+  {
    "id": "cat-7cb5aba4",
    "code": null,
    "title": "Confidential document uploaded externally",
@@ -17726,6 +18123,39 @@
     "priority": "Medium — triage within 4 hours.",
     "response": "Context first: HR status (leaver), role, normal volume. Sequence: collect (downloads) → stage (archive) → exfil (USB, personal cloud). Approved recipients and business processes are false positives.",
     "resources": "Playbook: Insider and data loss. ATT&CK: T1537."
+   }
+  },
+  {
+   "id": "cat-72440992",
+   "code": null,
+   "title": "Confidential file uploaded to a public AI tool",
+   "origin": "simulator",
+   "records": [
+    "alert-s50-105005"
+   ],
+   "attack": [
+    "T1567.002"
+   ],
+   "datasources": [
+    "ls-dlp"
+   ],
+   "severity": "MEDIUM",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “Confidential file uploaded to a public AI tool” — as a sign of Exfiltration to Cloud Storage.",
+    "categorization": "T1567.002 Exfiltration to Cloud Storage (tactics: exfiltration).",
+    "strategy": "The rule fires on records from Endpoint & cloud DLP events that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "Endpoint & cloud DLP events: DLP JSON → CIM DLP, collected by DLP console API.",
+    "blindspots": "Activity on hosts without the EDR agent or Sysmon (CMDB coverage gaps); in-memory techniques that never create a process.",
+    "falsepositives": "IT tooling (deployment, inventory, backup agents) documented in the CMDB.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "Medium — triage within 4 hours.",
+    "response": "Build the process tree: parent, command line, path, signer. What ran first (script, macro, archive)? Where did it come from (proxy, email)? Look for defence evasion (AV off), recovery inhibition (vssadmin, bcdedit) and mass file changes.",
+    "resources": "Playbook: Endpoint malware and ransomware. ATT&CK: T1567.002."
    }
   },
   {
@@ -18065,6 +18495,37 @@
    }
   },
   {
+   "id": "cat-00023141",
+   "code": null,
+   "title": "Crash-dump utility attached to a running process",
+   "origin": "simulator",
+   "records": [
+    "alert-s54-105406"
+   ],
+   "attack": [],
+   "datasources": [
+    "ls-sysmon"
+   ],
+   "severity": "MEDIUM",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “Crash-dump utility attached to a running process”.",
+    "categorization": "No ATT&CK technique applies (policy, physical or operational signal).",
+    "strategy": "The rule fires on records from Sysmon operational log that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "Sysmon operational log: Sysmon XML → CIM Endpoint (process, network, registry, file), collected by Windows Event Forwarding.",
+    "blindspots": "Hosts whose Security log is not forwarded; attacks that reuse already-stolen tickets or hashes without new authentication.",
+    "falsepositives": "Admins and service accounts doing their job — check the CMDB owner and the change calendar.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "Medium — triage within 4 hours.",
+    "response": "LSASS access (Sysmon 10) or dump commands: which account was logged on to that host? Logons (4624): type, NTLM vs Kerberos, source host. Admin from a user workstation is suspicious. Remote execution: admin shares (5140), service installs (7045), scheduled tasks.",
+    "resources": "Playbook: Credential theft and lateral movement."
+   }
+  },
+  {
    "id": "cat-9af1a747",
    "code": null,
    "title": "Credential stuffing during the outage",
@@ -18234,6 +18695,39 @@
    }
   },
   {
+   "id": "cat-08fc08db",
+   "code": null,
+   "title": "Device registered by a user from a new country",
+   "origin": "simulator",
+   "records": [
+    "alert-s47-104702"
+   ],
+   "attack": [
+    "T1098.005"
+   ],
+   "datasources": [
+    "ls-entra-audit"
+   ],
+   "severity": "MEDIUM",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “Device registered by a user from a new country” — as a sign of Device Registration.",
+    "categorization": "T1098.005 Device Registration (tactics: persistence, privilege-escalation).",
+    "strategy": "The rule fires on records from Entra ID audit logs that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "Entra ID audit logs: directory audit schema, collected by cloud API connector.",
+    "blindspots": "Activity on hosts without the EDR agent or Sysmon (CMDB coverage gaps); in-memory techniques that never create a process.",
+    "falsepositives": "IT tooling (deployment, inventory, backup agents) documented in the CMDB.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "Medium — triage within 4 hours.",
+    "response": "Build the process tree: parent, command line, path, signer. What ran first (script, macro, archive)? Where did it come from (proxy, email)? Look for defence evasion (AV off), recovery inhibition (vssadmin, bcdedit) and mass file changes.",
+    "resources": "Playbook: Endpoint malware and ransomware. ATT&CK: T1098.005."
+   }
+  },
+  {
    "id": "cat-0dba9004",
    "code": null,
    "title": "DGA-like domain lookups",
@@ -18368,6 +18862,72 @@
    }
   },
   {
+   "id": "cat-763d7e0e",
+   "code": null,
+   "title": "DNS over HTTPS to a public resolver",
+   "origin": "simulator",
+   "records": [
+    "alert-s51-105104"
+   ],
+   "attack": [
+    "T1572"
+   ],
+   "datasources": [
+    "ls-proxy"
+   ],
+   "severity": "MEDIUM",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “DNS over HTTPS to a public resolver” — as a sign of Protocol Tunneling.",
+    "categorization": "T1572 Protocol Tunneling (tactics: command-and-control).",
+    "strategy": "The rule fires on records from Web proxy log that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "Web proxy log: proxy W3C → CIM Web, collected by syslog.",
+    "blindspots": "Encrypted or tunnelled traffic on allowed ports; hosts that use an external resolver.",
+    "falsepositives": "CDN, AV reputation and telemetry lookups.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "Medium — triage within 4 hours.",
+    "response": "Regular intervals to a rare or new domain = beacon; identify the process. Random-looking DNS names from one process = DGA. Volume to destinations: corporate vs personal vs C2.",
+    "resources": "Playbook: Network C2 and exfiltration. ATT&CK: T1572."
+   }
+  },
+  {
+   "id": "cat-add3de1c",
+   "code": null,
+   "title": "Domain admin interactive logon on a non-PAW workstation",
+   "origin": "simulator",
+   "records": [
+    "alert-s49-104907"
+   ],
+   "attack": [
+    "T1078.002"
+   ],
+   "datasources": [
+    "ls-winsec"
+   ],
+   "severity": "MEDIUM",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “Domain admin interactive logon on a non-PAW workstation” — as a sign of Domain Accounts.",
+    "categorization": "T1078.002 Domain Accounts (tactics: stealth, persistence, privilege-escalation, initial-access).",
+    "strategy": "The rule fires on records from Windows Security event log that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "Windows Security event log: WinEventLog XML → CIM Authentication/Change, collected by Windows Event Forwarding.",
+    "blindspots": "Activity on hosts without the EDR agent or Sysmon (CMDB coverage gaps); in-memory techniques that never create a process.",
+    "falsepositives": "IT tooling (deployment, inventory, backup agents) documented in the CMDB.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "Medium — triage within 4 hours.",
+    "response": "Build the process tree: parent, command line, path, signer. What ran first (script, macro, archive)? Where did it come from (proxy, email)? Look for defence evasion (AV off), recovery inhibition (vssadmin, bcdedit) and mass file changes.",
+    "resources": "Playbook: Endpoint malware and ransomware. ATT&CK: T1078.002."
+   }
+  },
+  {
    "id": "cat-77c915f6",
    "code": null,
    "title": "Domain admin logon outside normal hours",
@@ -18398,6 +18958,74 @@
     "priority": "Medium — triage within 4 hours.",
     "response": "LSASS access (Sysmon 10) or dump commands: which account was logged on to that host? Logons (4624): type, NTLM vs Kerberos, source host. Admin from a user workstation is suspicious. Remote execution: admin shares (5140), service installs (7045), scheduled tasks.",
     "resources": "Playbook: Credential theft and lateral movement. ATT&CK: T1078.002."
+   }
+  },
+  {
+   "id": "cat-8089f99f",
+   "code": null,
+   "title": "Domain controller authenticating with NTLM to a workstation",
+   "origin": "simulator",
+   "records": [
+    "alert-s49-104903"
+   ],
+   "attack": [
+    "T1187",
+    "T1557.001"
+   ],
+   "datasources": [
+    "ls-winsec"
+   ],
+   "severity": "HIGH",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “Domain controller authenticating with NTLM to a workstation” — as a sign of Forced Authentication.",
+    "categorization": "T1187 Forced Authentication; T1557.001 Name Resolution Poisoning and SMB Relay (tactics: credential-access, collection).",
+    "strategy": "The rule fires on records from Windows Security event log that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "Windows Security event log: WinEventLog XML → CIM Authentication/Change, collected by Windows Event Forwarding.",
+    "blindspots": "Hosts whose Security log is not forwarded; attacks that reuse already-stolen tickets or hashes without new authentication.",
+    "falsepositives": "Admins and service accounts doing their job — check the CMDB owner and the change calendar.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "High — triage within 30 minutes.",
+    "response": "LSASS access (Sysmon 10) or dump commands: which account was logged on to that host? Logons (4624): type, NTLM vs Kerberos, source host. Admin from a user workstation is suspicious. Remote execution: admin shares (5140), service installs (7045), scheduled tasks.",
+    "resources": "Playbook: Credential theft and lateral movement. ATT&CK: T1187, T1557.001."
+   }
+  },
+  {
+   "id": "cat-e318e9bd",
+   "code": null,
+   "title": "Driver service installed by a user download",
+   "origin": "simulator",
+   "records": [
+    "alert-s48-104806"
+   ],
+   "attack": [
+    "T1543.003",
+    "T1569.002"
+   ],
+   "datasources": [
+    "ls-winsec"
+   ],
+   "severity": "MEDIUM",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “Driver service installed by a user download” — as a sign of Windows Service.",
+    "categorization": "T1543.003 Windows Service; T1569.002 Service Execution (tactics: persistence, privilege-escalation, execution).",
+    "strategy": "The rule fires on records from Windows Security event log that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "Windows Security event log: WinEventLog XML → CIM Authentication/Change, collected by Windows Event Forwarding.",
+    "blindspots": "Hosts whose Security log is not forwarded; attacks that reuse already-stolen tickets or hashes without new authentication.",
+    "falsepositives": "Admins and service accounts doing their job — check the CMDB owner and the change calendar.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "Medium — triage within 4 hours.",
+    "response": "LSASS access (Sysmon 10) or dump commands: which account was logged on to that host? Logons (4624): type, NTLM vs Kerberos, source host. Admin from a user workstation is suspicious. Remote execution: admin shares (5140), service installs (7045), scheduled tasks.",
+    "resources": "Playbook: Credential theft and lateral movement. ATT&CK: T1543.003, T1569.002."
    }
   },
   {
@@ -18700,6 +19328,72 @@
    }
   },
   {
+   "id": "cat-7a546820",
+   "code": null,
+   "title": "External guest added a document to the assistant's index",
+   "origin": "simulator",
+   "records": [
+    "alert-s50-105002"
+   ],
+   "attack": [
+    "T1213"
+   ],
+   "datasources": [
+    "ls-o365"
+   ],
+   "severity": "HIGH",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “External guest added a document to the assistant's index” — as a sign of Data from Information Repositories.",
+    "categorization": "T1213 Data from Information Repositories (tactics: collection).",
+    "strategy": "The rule fires on records from Microsoft 365 unified audit log that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "Microsoft 365 unified audit log: management activity JSON, collected by cloud API connector.",
+    "blindspots": "Activity on hosts without the EDR agent or Sysmon (CMDB coverage gaps); in-memory techniques that never create a process.",
+    "falsepositives": "IT tooling (deployment, inventory, backup agents) documented in the CMDB.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "High — triage within 30 minutes.",
+    "response": "Build the process tree: parent, command line, path, signer. What ran first (script, macro, archive)? Where did it come from (proxy, email)? Look for defence evasion (AV off), recovery inhibition (vssadmin, bcdedit) and mass file changes.",
+    "resources": "Playbook: Endpoint malware and ransomware. ATT&CK: T1213."
+   }
+  },
+  {
+   "id": "cat-48628f25",
+   "code": null,
+   "title": "External invitation email with tracking links",
+   "origin": "simulator",
+   "records": [
+    "alert-s53-105306"
+   ],
+   "attack": [
+    "T1566.002"
+   ],
+   "datasources": [
+    "ls-email"
+   ],
+   "severity": "LOW",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “External invitation email with tracking links” — as a sign of Spearphishing Link.",
+    "categorization": "T1566.002 Spearphishing Link (tactics: initial-access).",
+    "strategy": "The rule fires on records from Cloud email security events that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "Cloud email security events: Defender-style email schema, collected by cloud API connector.",
+    "blindspots": "Lures that use links instead of attachments (or the reverse); messages delivered before the rule's indicators existed.",
+    "falsepositives": "Marketing and supplier mail that looks urgent; newly onboarded vendors.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "Low — review within the business day.",
+    "response": "Read the alert and open the email: From, Return-Path, Reply-To, Received IP, SPF/DKIM/DMARC. Is the sender an approved vendor, an internal service or a notice in the documentation? If yes and authentication passes, it is likely a false positive. Look up every domain, URL, IP and attachment hash in Threat Intel; detonate attachments in the Sandbox; open links in the URL analyser.",
+    "resources": "Playbook: Phishing email. ATT&CK: T1566.002."
+   }
+  },
+  {
    "id": "cat-0a7930f1",
    "code": null,
    "title": "Failed sign-ins from Tor to an admin account",
@@ -18901,6 +19595,37 @@
    }
   },
   {
+   "id": "cat-671c8f30",
+   "code": null,
+   "title": "Group Policy object modified",
+   "origin": "simulator",
+   "records": [
+    "alert-s49-104905"
+   ],
+   "attack": [],
+   "datasources": [
+    "ls-winsec"
+   ],
+   "severity": "MEDIUM",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “Group Policy object modified”.",
+    "categorization": "No ATT&CK technique applies (policy, physical or operational signal).",
+    "strategy": "The rule fires on records from Windows Security event log that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "Windows Security event log: WinEventLog XML → CIM Authentication/Change, collected by Windows Event Forwarding.",
+    "blindspots": "Data moved on unmanaged devices, printed on paper or photographed; files that are not labelled.",
+    "falsepositives": "Approved transfers to customers and auditors; approved encrypted devices.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "Medium — triage within 4 hours.",
+    "response": "Context first: HR status (leaver), role, normal volume. Sequence: collect (downloads) → stage (archive) → exfil (USB, personal cloud). Approved recipients and business processes are false positives.",
+    "resources": "Playbook: Insider and data loss."
+   }
+  },
+  {
    "id": "cat-858133f0",
    "code": null,
    "title": "Hacking tool detected",
@@ -18964,6 +19689,74 @@
     "priority": "Medium — triage within 4 hours.",
     "response": "LSASS access (Sysmon 10) or dump commands: which account was logged on to that host? Logons (4624): type, NTLM vs Kerberos, source host. Admin from a user workstation is suspicious. Remote execution: admin shares (5140), service installs (7045), scheduled tasks.",
     "resources": "Playbook: Credential theft and lateral movement. ATT&CK: T1588.002."
+   }
+  },
+  {
+   "id": "cat-45a5c461",
+   "code": null,
+   "title": "Hash match: 'financial report' dropper (community feed)",
+   "origin": "simulator",
+   "records": [
+    "alert-s54-105405"
+   ],
+   "attack": [],
+   "datasources": [
+    "ls-sysmon"
+   ],
+   "severity": "MEDIUM",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “Hash match: 'financial report' dropper (community feed)”.",
+    "categorization": "No ATT&CK technique applies (policy, physical or operational signal).",
+    "strategy": "The rule fires on records from Sysmon operational log that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "Sysmon operational log: Sysmon XML → CIM Endpoint (process, network, registry, file), collected by Windows Event Forwarding.",
+    "blindspots": "Activity on hosts without the EDR agent or Sysmon (CMDB coverage gaps); in-memory techniques that never create a process.",
+    "falsepositives": "IT tooling (deployment, inventory, backup agents) documented in the CMDB.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "Medium — triage within 4 hours.",
+    "response": "Build the process tree: parent, command line, path, signer. What ran first (script, macro, archive)? Where did it come from (proxy, email)? Look for defence evasion (AV off), recovery inhibition (vssadmin, bcdedit) and mass file changes.",
+    "resources": "Playbook: Endpoint malware and ransomware."
+   }
+  },
+  {
+   "id": "cat-548f5f61",
+   "code": null,
+   "title": "Hash match: DNS-tunnelling backdoor (TA-CD-05 feed)",
+   "origin": "simulator",
+   "records": [
+    "alert-s54-105404"
+   ],
+   "attack": [
+    "T1566.002",
+    "T1204.002",
+    "T1071.004",
+    "T1082",
+    "T1033"
+   ],
+   "datasources": [
+    "ls-dns"
+   ],
+   "severity": "HIGH",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “Hash match: DNS-tunnelling backdoor (TA-CD-05 feed)” — as a sign of Spearphishing Link.",
+    "categorization": "T1566.002 Spearphishing Link; T1204.002 Malicious File; T1071.004 DNS; T1082 System Information Discovery; T1033 System Owner/User Discovery (tactics: initial-access, execution, command-and-control, discovery).",
+    "strategy": "The rule fires on records from DNS server query log that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "DNS server query log: DNS debug/analytic → CIM Network_Resolution, collected by Windows Event Forwarding.",
+    "blindspots": "Encrypted or tunnelled traffic on allowed ports; hosts that use an external resolver.",
+    "falsepositives": "CDN, AV reputation and telemetry lookups.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "High — triage within 30 minutes.",
+    "response": "Regular intervals to a rare or new domain = beacon; identify the process. Random-looking DNS names from one process = DGA. Volume to destinations: corporate vs personal vs C2.",
+    "resources": "Playbook: Network C2 and exfiltration. ATT&CK: T1566.002, T1204.002, T1071.004, T1082, T1033."
    }
   },
   {
@@ -19197,6 +19990,77 @@
     "priority": "Medium — triage within 4 hours.",
     "response": "Detonate the hash in the Sandbox. Was the file opened? Sysmon: file creation in Downloads, Office starting a script host. Network after opening: Proxy / Sysmon 3 / DNS to new domains.",
     "resources": "Playbook: Malicious attachment. ATT&CK: T1027.006."
+   }
+  },
+  {
+   "id": "cat-4312844e",
+   "code": null,
+   "title": "HTML attachment from a bank domain",
+   "origin": "simulator",
+   "records": [
+    "alert-s46-104604"
+   ],
+   "attack": [
+    "T1566.001"
+   ],
+   "datasources": [
+    "ls-email"
+   ],
+   "severity": "LOW",
+   "implementedBy": [
+    "det-035"
+   ],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “HTML attachment from a bank domain” — as a sign of Spearphishing Attachment.",
+    "categorization": "T1566.001 Spearphishing Attachment (tactics: initial-access).",
+    "strategy": "The rule fires on records from Cloud email security events that match the behaviour above. Executable logic for the same behaviour is in the library: det-035.",
+    "technical": "Cloud email security events: Defender-style email schema, collected by cloud API connector.",
+    "blindspots": "Lures that use links instead of attachments (or the reverse); messages delivered before the rule's indicators existed.",
+    "falsepositives": "Marketing and supplier mail that looks urgent; newly onboarded vendors.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once. Backtests of det-035 cover it.",
+    "priority": "Low — review within the business day.",
+    "response": "Read the alert and open the email: From, Return-Path, Reply-To, Received IP, SPF/DKIM/DMARC. Is the sender an approved vendor, an internal service or a notice in the documentation? If yes and authentication passes, it is likely a false positive. Look up every domain, URL, IP and attachment hash in Threat Intel; detonate attachments in the Sandbox; open links in the URL analyser.",
+    "resources": "Playbook: Phishing email. ATT&CK: T1566.001."
+   }
+  },
+  {
+   "id": "cat-e3bee61e",
+   "code": null,
+   "title": "HTML attachment that assembles a file in the browser",
+   "origin": "simulator",
+   "records": [
+    "alert-s46-104602"
+   ],
+   "attack": [
+    "T1027.006",
+    "T1566.001"
+   ],
+   "datasources": [
+    "ls-sysmon"
+   ],
+   "severity": "HIGH",
+   "implementedBy": [
+    "det-035"
+   ],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “HTML attachment that assembles a file in the browser” — as a sign of HTML Smuggling.",
+    "categorization": "T1027.006 HTML Smuggling; T1566.001 Spearphishing Attachment (tactics: stealth, initial-access).",
+    "strategy": "The rule fires on records from Sysmon operational log that match the behaviour above. Executable logic for the same behaviour is in the library: det-035.",
+    "technical": "Sysmon operational log: Sysmon XML → CIM Endpoint (process, network, registry, file), collected by Windows Event Forwarding.",
+    "blindspots": "Lures that use links instead of attachments (or the reverse); messages delivered before the rule's indicators existed.",
+    "falsepositives": "Marketing and supplier mail that looks urgent; newly onboarded vendors.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once. Backtests of det-035 cover it.",
+    "priority": "High — triage within 30 minutes.",
+    "response": "Read the alert and open the email: From, Return-Path, Reply-To, Received IP, SPF/DKIM/DMARC. Is the sender an approved vendor, an internal service or a notice in the documentation? If yes and authentication passes, it is likely a false positive. Look up every domain, URL, IP and attachment hash in Threat Intel; detonate attachments in the Sandbox; open links in the URL analyser.",
+    "resources": "Playbook: Phishing email. ATT&CK: T1027.006, T1566.001."
    }
   },
   {
@@ -19873,6 +20737,40 @@
    }
   },
   {
+   "id": "cat-ab515d4c",
+   "code": null,
+   "title": "Invoice-style email with a phone number and no link",
+   "origin": "simulator",
+   "records": [
+    "alert-s46-104603"
+   ],
+   "attack": [
+    "T1566.004",
+    "T1566.002"
+   ],
+   "datasources": [
+    "ls-email"
+   ],
+   "severity": "MEDIUM",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “Invoice-style email with a phone number and no link” — as a sign of Spearphishing Voice.",
+    "categorization": "T1566.004 Spearphishing Voice; T1566.002 Spearphishing Link (tactics: initial-access).",
+    "strategy": "The rule fires on records from Cloud email security events that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "Cloud email security events: Defender-style email schema, collected by cloud API connector.",
+    "blindspots": "Lures that use links instead of attachments (or the reverse); messages delivered before the rule's indicators existed.",
+    "falsepositives": "Marketing and supplier mail that looks urgent; newly onboarded vendors.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "Medium — triage within 4 hours.",
+    "response": "Read the alert and open the email: From, Return-Path, Reply-To, Received IP, SPF/DKIM/DMARC. Is the sender an approved vendor, an internal service or a notice in the documentation? If yes and authentication passes, it is likely a false positive. Look up every domain, URL, IP and attachment hash in Threat Intel; detonate attachments in the Sandbox; open links in the URL analyser.",
+    "resources": "Playbook: Phishing email. ATT&CK: T1566.004, T1566.002."
+   }
+  },
+  {
    "id": "cat-cdb72cb6",
    "code": null,
    "title": "Jailbroken phone detected",
@@ -19901,6 +20799,109 @@
     "priority": "Medium — triage within 4 hours.",
     "response": "Context first: HR status (leaver), role, normal volume. Sequence: collect (downloads) → stage (archive) → exfil (USB, personal cloud). Approved recipients and business processes are false positives.",
     "resources": "Playbook: Insider and data loss."
+   }
+  },
+  {
+   "id": "cat-ce1be061",
+   "code": null,
+   "title": "Junked credential-phishing message",
+   "origin": "simulator",
+   "records": [
+    "alert-s46-104606"
+   ],
+   "attack": [
+    "T1566.002"
+   ],
+   "datasources": [
+    "ls-email"
+   ],
+   "severity": "LOW",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “Junked credential-phishing message” — as a sign of Spearphishing Link.",
+    "categorization": "T1566.002 Spearphishing Link (tactics: initial-access).",
+    "strategy": "The rule fires on records from Cloud email security events that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "Cloud email security events: Defender-style email schema, collected by cloud API connector.",
+    "blindspots": "Lures that use links instead of attachments (or the reverse); messages delivered before the rule's indicators existed.",
+    "falsepositives": "Marketing and supplier mail that looks urgent; newly onboarded vendors.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "Low — review within the business day.",
+    "response": "Read the alert and open the email: From, Return-Path, Reply-To, Received IP, SPF/DKIM/DMARC. Is the sender an approved vendor, an internal service or a notice in the documentation? If yes and authentication passes, it is likely a false positive. Look up every domain, URL, IP and attachment hash in Threat Intel; detonate attachments in the Sandbox; open links in the URL analyser.",
+    "resources": "Playbook: Phishing email. ATT&CK: T1566.002."
+   }
+  },
+  {
+   "id": "cat-902219f7",
+   "code": null,
+   "title": "Kernel driver service installed from a user temp folder",
+   "origin": "simulator",
+   "records": [
+    "alert-s48-104801"
+   ],
+   "attack": [
+    "T1068",
+    "T1543.003",
+    "T1569.002"
+   ],
+   "datasources": [
+    "ls-winsec"
+   ],
+   "severity": "HIGH",
+   "implementedBy": [
+    "det-014"
+   ],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “Kernel driver service installed from a user temp folder” — as a sign of Exploitation for Privilege Escalation.",
+    "categorization": "T1068 Exploitation for Privilege Escalation; T1543.003 Windows Service; T1569.002 Service Execution (tactics: privilege-escalation, persistence, execution).",
+    "strategy": "The rule fires on records from Windows Security event log that match the behaviour above. Executable logic for the same behaviour is in the library: det-014.",
+    "technical": "Windows Security event log: WinEventLog XML → CIM Authentication/Change, collected by Windows Event Forwarding.",
+    "blindspots": "Hosts whose Security log is not forwarded; attacks that reuse already-stolen tickets or hashes without new authentication.",
+    "falsepositives": "Admins and service accounts doing their job — check the CMDB owner and the change calendar.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once. Backtests of det-014 cover it.",
+    "priority": "High — triage within 30 minutes.",
+    "response": "LSASS access (Sysmon 10) or dump commands: which account was logged on to that host? Logons (4624): type, NTLM vs Kerberos, source host. Admin from a user workstation is suspicious. Remote execution: admin shares (5140), service installs (7045), scheduled tasks.",
+    "resources": "Playbook: Credential theft and lateral movement. ATT&CK: T1068, T1543.003, T1569.002."
+   }
+  },
+  {
+   "id": "cat-f7b30028",
+   "code": null,
+   "title": "Key credential added to another account",
+   "origin": "simulator",
+   "records": [
+    "alert-s49-104902"
+   ],
+   "attack": [
+    "T1556"
+   ],
+   "datasources": [
+    "ls-winsec"
+   ],
+   "severity": "HIGH",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “Key credential added to another account” — as a sign of Modify Authentication Process.",
+    "categorization": "T1556 Modify Authentication Process (tactics: defense-impairment, persistence, credential-access).",
+    "strategy": "The rule fires on records from Windows Security event log that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "Windows Security event log: WinEventLog XML → CIM Authentication/Change, collected by Windows Event Forwarding.",
+    "blindspots": "Activity on hosts without the EDR agent or Sysmon (CMDB coverage gaps); in-memory techniques that never create a process.",
+    "falsepositives": "IT tooling (deployment, inventory, backup agents) documented in the CMDB.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "High — triage within 30 minutes.",
+    "response": "Build the process tree: parent, command line, path, signer. What ran first (script, macro, archive)? Where did it come from (proxy, email)? Look for defence evasion (AV off), recovery inhibition (vssadmin, bcdedit) and mass file changes.",
+    "resources": "Playbook: Endpoint malware and ransomware. ATT&CK: T1556."
    }
   },
   {
@@ -20106,6 +21107,39 @@
    }
   },
   {
+   "id": "cat-ae584030",
+   "code": null,
+   "title": "Large POST to a SharePoint ToolPane page",
+   "origin": "simulator",
+   "records": [
+    "alert-s52-105203"
+   ],
+   "attack": [
+    "T1213.002"
+   ],
+   "datasources": [
+    "ls-web"
+   ],
+   "severity": "MEDIUM",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “Large POST to a SharePoint ToolPane page” — as a sign of Sharepoint.",
+    "categorization": "T1213.002 Sharepoint (tactics: collection).",
+    "strategy": "The rule fires on records from Web server / VPN portal access log that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "Web server / VPN portal access log: combined log format → CIM Web, collected by rsyslog TLS.",
+    "blindspots": "Payloads in POST bodies or headers not written to access logs; TLS terminated after the logging point.",
+    "falsepositives": "Security scanners run by the vulnerability team; broken links.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "Medium — triage within 4 hours.",
+    "response": "Web logs: status codes tell you blocked (403), failed (401/404) or worked (200). Uploads followed by requests to the uploaded file = webshell. Web/service user spawning shells or curl|sh = execution.",
+    "resources": "Playbook: Web server and Linux. ATT&CK: T1213.002."
+   }
+  },
+  {
    "id": "cat-38d45fee",
    "code": null,
    "title": "Large response sent to an external address",
@@ -20303,6 +21337,40 @@
     "priority": "Low — review within the business day.",
     "response": "Context first: HR status (leaver), role, normal volume. Sequence: collect (downloads) → stage (archive) → exfil (USB, personal cloud). Approved recipients and business processes are false positives.",
     "resources": "Playbook: Insider and data loss. ATT&CK: T1567.002."
+   }
+  },
+  {
+   "id": "cat-7e8f0f54",
+   "code": null,
+   "title": "Legacy protocol sign-in attempt",
+   "origin": "simulator",
+   "records": [
+    "alert-s47-104705"
+   ],
+   "attack": [
+    "T1110.001",
+    "T1078.004"
+   ],
+   "datasources": [
+    "ls-signin"
+   ],
+   "severity": "MEDIUM",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “Legacy protocol sign-in attempt” — as a sign of Password Guessing.",
+    "categorization": "T1110.001 Password Guessing; T1078.004 Cloud Accounts (tactics: credential-access, stealth, persistence, privilege-escalation, initial-access).",
+    "strategy": "The rule fires on records from Entra ID sign-in logs that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "Entra ID sign-in logs: sign-in schema, collected by cloud API connector.",
+    "blindspots": "Hosts whose Security log is not forwarded; attacks that reuse already-stolen tickets or hashes without new authentication.",
+    "falsepositives": "Admins and service accounts doing their job — check the CMDB owner and the change calendar.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "Medium — triage within 4 hours.",
+    "response": "LSASS access (Sysmon 10) or dump commands: which account was logged on to that host? Logons (4624): type, NTLM vs Kerberos, source host. Admin from a user workstation is suspicious. Remote execution: admin shares (5140), service installs (7045), scheduled tasks.",
+    "resources": "Playbook: Credential theft and lateral movement. ATT&CK: T1110.001, T1078.004."
    }
   },
   {
@@ -21119,6 +22187,39 @@
    }
   },
   {
+   "id": "cat-f29c9666",
+   "code": null,
+   "title": "New browser extension sending data to an uncategorised site",
+   "origin": "simulator",
+   "records": [
+    "alert-s48-104804"
+   ],
+   "attack": [
+    "T1176.001"
+   ],
+   "datasources": [
+    "ls-proxy"
+   ],
+   "severity": "MEDIUM",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “New browser extension sending data to an uncategorised site” — as a sign of Browser Extensions.",
+    "categorization": "T1176.001 Browser Extensions (tactics: persistence).",
+    "strategy": "The rule fires on records from Web proxy log that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "Web proxy log: proxy W3C → CIM Web, collected by syslog.",
+    "blindspots": "Activity on hosts without the EDR agent or Sysmon (CMDB coverage gaps); in-memory techniques that never create a process.",
+    "falsepositives": "IT tooling (deployment, inventory, backup agents) documented in the CMDB.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "Medium — triage within 4 hours.",
+    "response": "Build the process tree: parent, command line, path, signer. What ran first (script, macro, archive)? Where did it come from (proxy, email)? Look for defence evasion (AV off), recovery inhibition (vssadmin, bcdedit) and mass file changes.",
+    "resources": "Playbook: Endpoint malware and ransomware. ATT&CK: T1176.001."
+   }
+  },
+  {
    "id": "cat-4686b210",
    "code": null,
    "title": "New dependency with a name close to a popular library",
@@ -21557,6 +22658,37 @@
    }
   },
   {
+   "id": "cat-d2f6d3a3",
+   "code": null,
+   "title": "Outbound archive to a personal-looking domain",
+   "origin": "simulator",
+   "records": [
+    "alert-s46-104605"
+   ],
+   "attack": [],
+   "datasources": [
+    "ls-email"
+   ],
+   "severity": "LOW",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “Outbound archive to a personal-looking domain”.",
+    "categorization": "No ATT&CK technique applies (policy, physical or operational signal).",
+    "strategy": "The rule fires on records from Cloud email security events that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "Cloud email security events: Defender-style email schema, collected by cloud API connector.",
+    "blindspots": "Activity on hosts without the EDR agent or Sysmon (CMDB coverage gaps); in-memory techniques that never create a process.",
+    "falsepositives": "IT tooling (deployment, inventory, backup agents) documented in the CMDB.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "Low — review within the business day.",
+    "response": "Build the process tree: parent, command line, path, signer. What ran first (script, macro, archive)? Where did it come from (proxy, email)? Look for defence evasion (AV off), recovery inhibition (vssadmin, bcdedit) and mass file changes.",
+    "resources": "Playbook: Endpoint malware and ransomware."
+   }
+  },
+  {
    "id": "cat-87306e5e",
    "code": null,
    "title": "Outbound connection from a DMZ server to an unusual port",
@@ -21653,6 +22785,39 @@
     "priority": "Medium — triage within 4 hours.",
     "response": "Context first: HR status (leaver), role, normal volume. Sequence: collect (downloads) → stage (archive) → exfil (USB, personal cloud). Approved recipients and business processes are false positives.",
     "resources": "Playbook: Insider and data loss. ATT&CK: T1048."
+   }
+  },
+  {
+   "id": "cat-239070cc",
+   "code": null,
+   "title": "Partial PUT of a serialized Java session file to Tomcat (CVE-2025-24813)",
+   "origin": "simulator",
+   "records": [
+    "alert-s52-105204"
+   ],
+   "attack": [
+    "T1190"
+   ],
+   "datasources": [
+    "ls-web"
+   ],
+   "severity": "HIGH",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “Partial PUT of a serialized Java session file to Tomcat (CVE-2025-24813)” — as a sign of Exploit Public-Facing Application.",
+    "categorization": "T1190 Exploit Public-Facing Application (tactics: initial-access).",
+    "strategy": "The rule fires on records from Web server / VPN portal access log that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "Web server / VPN portal access log: combined log format → CIM Web, collected by rsyslog TLS.",
+    "blindspots": "Payloads in POST bodies or headers not written to access logs; TLS terminated after the logging point.",
+    "falsepositives": "Security scanners run by the vulnerability team; broken links.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "High — triage within 30 minutes.",
+    "response": "Web logs: status codes tell you blocked (403), failed (401/404) or worked (200). Uploads followed by requests to the uploaded file = webshell. Web/service user spawning shells or curl|sh = execution.",
+    "resources": "Playbook: Web server and Linux. ATT&CK: T1190."
    }
   },
   {
@@ -22221,6 +23386,40 @@
    }
   },
   {
+   "id": "cat-216e9b0d",
+   "code": null,
+   "title": "Pipeline step sends the environment to an external host",
+   "origin": "simulator",
+   "records": [
+    "alert-s50-105004"
+   ],
+   "attack": [
+    "T1552.001",
+    "T1567"
+   ],
+   "datasources": [
+    "ls-cicd"
+   ],
+   "severity": "HIGH",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “Pipeline step sends the environment to an external host” — as a sign of Credentials In Files.",
+    "categorization": "T1552.001 Credentials In Files; T1567 Exfiltration Over Web Service (tactics: credential-access, exfiltration).",
+    "strategy": "The rule fires on records from Code hosting & CI audit that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "Code hosting & CI audit: audit JSON, collected by webhook.",
+    "blindspots": "Data moved on unmanaged devices, printed on paper or photographed; files that are not labelled.",
+    "falsepositives": "Approved transfers to customers and auditors; approved encrypted devices.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "High — triage within 30 minutes.",
+    "response": "Context first: HR status (leaver), role, normal volume. Sequence: collect (downloads) → stage (archive) → exfil (USB, personal cloud). Approved recipients and business processes are false positives.",
+    "resources": "Playbook: Insider and data loss. ATT&CK: T1552.001, T1567."
+   }
+  },
+  {
    "id": "cat-788ce608",
    "code": null,
    "title": "Port scan against the edge firewall",
@@ -22284,6 +23483,76 @@
     "priority": "Low — review within the business day.",
     "response": "Regular intervals to a rare or new domain = beacon; identify the process. Random-looking DNS names from one process = DGA. Volume to destinations: corporate vs personal vs C2.",
     "resources": "Playbook: Network C2 and exfiltration. ATT&CK: T1595.001."
+   }
+  },
+  {
+   "id": "cat-04147900",
+   "code": null,
+   "title": "Port sweep of the server VLAN",
+   "origin": "simulator",
+   "records": [
+    "alert-s51-105103"
+   ],
+   "attack": [],
+   "datasources": [
+    "ls-firewall"
+   ],
+   "severity": "LOW",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “Port sweep of the server VLAN”.",
+    "categorization": "No ATT&CK technique applies (policy, physical or operational signal).",
+    "strategy": "The rule fires on records from Firewall traffic log that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "Firewall traffic log: firewall key=value → CIM Network_Traffic, collected by syslog.",
+    "blindspots": "Payloads in POST bodies or headers not written to access logs; TLS terminated after the logging point.",
+    "falsepositives": "Security scanners run by the vulnerability team; broken links.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "Low — review within the business day.",
+    "response": "Web logs: status codes tell you blocked (403), failed (401/404) or worked (200). Uploads followed by requests to the uploaded file = webshell. Web/service user spawning shells or curl|sh = execution.",
+    "resources": "Playbook: Web server and Linux."
+   }
+  },
+  {
+   "id": "cat-416a6367",
+   "code": null,
+   "title": "Port-forwarding tool HTran started in slave mode",
+   "origin": "simulator",
+   "records": [
+    "alert-s54-105403"
+   ],
+   "attack": [
+    "T1110.001",
+    "T1078",
+    "T1105",
+    "T1572",
+    "T1090",
+    "T1070.003"
+   ],
+   "datasources": [
+    "ls-auditd",
+    "ls-linuxauth"
+   ],
+   "severity": "HIGH",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “Port-forwarding tool HTran started in slave mode” — as a sign of Password Guessing.",
+    "categorization": "T1110.001 Password Guessing; T1078 Valid Accounts; T1105 Ingress Tool Transfer; T1572 Protocol Tunneling; T1090 Proxy; T1070.003 Clear Command History (tactics: credential-access, stealth, persistence, privilege-escalation, initial-access, command-and-control).",
+    "strategy": "The rule fires on records from Linux auditd (execve) and Linux auth / secure log that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "Linux auditd (execve): auditd key=value → CIM Endpoint.Processes, collected by rsyslog TLS. Linux auth / secure log: syslog (sshd, sudo, su) → CIM Authentication, collected by rsyslog TLS.",
+    "blindspots": "Encrypted or tunnelled traffic on allowed ports; hosts that use an external resolver.",
+    "falsepositives": "CDN, AV reputation and telemetry lookups.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "High — triage within 30 minutes.",
+    "response": "Regular intervals to a rare or new domain = beacon; identify the process. Random-looking DNS names from one process = DGA. Volume to destinations: corporate vs personal vs C2.",
+    "resources": "Playbook: Network C2 and exfiltration. ATT&CK: T1110.001, T1078, T1105, T1572, T1090, T1070.003."
    }
   },
   {
@@ -22693,6 +23962,40 @@
    }
   },
   {
+   "id": "cat-280cf63e",
+   "code": null,
+   "title": "Recruitment lure with an assessment link from a free-mail sender",
+   "origin": "simulator",
+   "records": [
+    "alert-s53-105302"
+   ],
+   "attack": [
+    "T1566.002",
+    "T1598.003"
+   ],
+   "datasources": [
+    "ls-email"
+   ],
+   "severity": "HIGH",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “Recruitment lure with an assessment link from a free-mail sender” — as a sign of Spearphishing Link.",
+    "categorization": "T1566.002 Spearphishing Link; T1598.003 Spearphishing Link (tactics: initial-access, reconnaissance).",
+    "strategy": "The rule fires on records from Cloud email security events that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "Cloud email security events: Defender-style email schema, collected by cloud API connector.",
+    "blindspots": "Lures that use links instead of attachments (or the reverse); messages delivered before the rule's indicators existed.",
+    "falsepositives": "Marketing and supplier mail that looks urgent; newly onboarded vendors.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "High — triage within 30 minutes.",
+    "response": "Read the alert and open the email: From, Return-Path, Reply-To, Received IP, SPF/DKIM/DMARC. Is the sender an approved vendor, an internal service or a notice in the documentation? If yes and authentication passes, it is likely a false positive. Look up every domain, URL, IP and attachment hash in Threat Intel; detonate attachments in the Sandbox; open links in the URL analyser.",
+    "resources": "Playbook: Phishing email. ATT&CK: T1566.002, T1598.003."
+   }
+  },
+  {
    "id": "cat-e25fc269",
    "code": null,
    "title": "Registry hive saved to disk",
@@ -22758,6 +24061,39 @@
     "priority": "High — triage within 30 minutes.",
     "response": "Build the process tree: parent, command line, path, signer. What ran first (script, macro, archive)? Where did it come from (proxy, email)? Look for defence evasion (AV off), recovery inhibition (vssadmin, bcdedit) and mass file changes.",
     "resources": "Playbook: Endpoint malware and ransomware. ATT&CK: T1218.010."
+   }
+  },
+  {
+   "id": "cat-b5637597",
+   "code": null,
+   "title": "Regular polling of a paste-sharing site",
+   "origin": "simulator",
+   "records": [
+    "alert-s51-105105"
+   ],
+   "attack": [
+    "T1102.001"
+   ],
+   "datasources": [
+    "ls-proxy"
+   ],
+   "severity": "HIGH",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “Regular polling of a paste-sharing site” — as a sign of Dead Drop Resolver.",
+    "categorization": "T1102.001 Dead Drop Resolver (tactics: command-and-control).",
+    "strategy": "The rule fires on records from Web proxy log that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "Web proxy log: proxy W3C → CIM Web, collected by syslog.",
+    "blindspots": "Activity on hosts without the EDR agent or Sysmon (CMDB coverage gaps); in-memory techniques that never create a process.",
+    "falsepositives": "IT tooling (deployment, inventory, backup agents) documented in the CMDB.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "High — triage within 30 minutes.",
+    "response": "Build the process tree: parent, command line, path, signer. What ran first (script, macro, archive)? Where did it come from (proxy, email)? Look for defence evasion (AV off), recovery inhibition (vssadmin, bcdedit) and mass file changes.",
+    "resources": "Playbook: Endpoint malware and ransomware. ATT&CK: T1102.001."
    }
   },
   {
@@ -22895,6 +24231,39 @@
    }
   },
   {
+   "id": "cat-0797381e",
+   "code": null,
+   "title": "Remote-support tool running as a service",
+   "origin": "simulator",
+   "records": [
+    "alert-s48-104805"
+   ],
+   "attack": [
+    "T1219"
+   ],
+   "datasources": [
+    "ls-sysmon"
+   ],
+   "severity": "MEDIUM",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “Remote-support tool running as a service” — as a sign of Remote Access Tools.",
+    "categorization": "T1219 Remote Access Tools (tactics: command-and-control).",
+    "strategy": "The rule fires on records from Sysmon operational log that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "Sysmon operational log: Sysmon XML → CIM Endpoint (process, network, registry, file), collected by Windows Event Forwarding.",
+    "blindspots": "Activity on hosts without the EDR agent or Sysmon (CMDB coverage gaps); in-memory techniques that never create a process.",
+    "falsepositives": "IT tooling (deployment, inventory, backup agents) documented in the CMDB.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "Medium — triage within 4 hours.",
+    "response": "Build the process tree: parent, command line, path, signer. What ran first (script, macro, archive)? Where did it come from (proxy, email)? Look for defence evasion (AV off), recovery inhibition (vssadmin, bcdedit) and mass file changes.",
+    "resources": "Playbook: Endpoint malware and ransomware. ATT&CK: T1219."
+   }
+  },
+  {
    "id": "cat-561b3094",
    "code": null,
    "title": "Repeated failed sign-ins for one account",
@@ -22991,6 +24360,40 @@
     "priority": "Medium — triage within 4 hours.",
     "response": "LSASS access (Sysmon 10) or dump commands: which account was logged on to that host? Logons (4624): type, NTLM vs Kerberos, source host. Admin from a user workstation is suspicious. Remote execution: admin shares (5140), service installs (7045), scheduled tasks.",
     "resources": "Playbook: Credential theft and lateral movement. ATT&CK: T1548.003."
+   }
+  },
+  {
+   "id": "cat-fd5cedb3",
+   "code": null,
+   "title": "RTF attachment matching an OLE exploit pattern (CVE-2025-21298)",
+   "origin": "simulator",
+   "records": [
+    "alert-s53-105303"
+   ],
+   "attack": [
+    "T1566.001",
+    "T1203"
+   ],
+   "datasources": [
+    "ls-av"
+   ],
+   "severity": "CRITICAL",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “RTF attachment matching an OLE exploit pattern (CVE-2025-21298)” — as a sign of Spearphishing Attachment.",
+    "categorization": "T1566.001 Spearphishing Attachment; T1203 Exploitation for Client Execution (tactics: initial-access, execution).",
+    "strategy": "The rule fires on records from Endpoint antivirus events that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "Endpoint antivirus events: AV JSON → CIM Malware, collected by EDR/AV manager API.",
+    "blindspots": "Activity on hosts without the EDR agent or Sysmon (CMDB coverage gaps); in-memory techniques that never create a process.",
+    "falsepositives": "IT tooling (deployment, inventory, backup agents) documented in the CMDB.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "Critical — page the on-call L2 immediately.",
+    "response": "Build the process tree: parent, command line, path, signer. What ran first (script, macro, archive)? Where did it come from (proxy, email)? Look for defence evasion (AV off), recovery inhibition (vssadmin, bcdedit) and mass file changes.",
+    "resources": "Playbook: Endpoint malware and ransomware. ATT&CK: T1566.001, T1203."
    }
   },
   {
@@ -23227,6 +24630,40 @@
    }
   },
   {
+   "id": "cat-d672bf67",
+   "code": null,
+   "title": "Scheduled task pushed through the default domain policy",
+   "origin": "simulator",
+   "records": [
+    "alert-s49-104906"
+   ],
+   "attack": [
+    "T1484.001",
+    "T1053.005"
+   ],
+   "datasources": [
+    "ls-winsec"
+   ],
+   "severity": "CRITICAL",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “Scheduled task pushed through the default domain policy” — as a sign of Group Policy Modification.",
+    "categorization": "T1484.001 Group Policy Modification; T1053.005 Scheduled Task (tactics: defense-impairment, privilege-escalation, execution, persistence).",
+    "strategy": "The rule fires on records from Windows Security event log that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "Windows Security event log: WinEventLog XML → CIM Authentication/Change, collected by Windows Event Forwarding.",
+    "blindspots": "Hosts whose Security log is not forwarded; attacks that reuse already-stolen tickets or hashes without new authentication.",
+    "falsepositives": "Admins and service accounts doing their job — check the CMDB owner and the change calendar.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "Critical — page the on-call L2 immediately.",
+    "response": "LSASS access (Sysmon 10) or dump commands: which account was logged on to that host? Logons (4624): type, NTLM vs Kerberos, source host. Admin from a user workstation is suspicious. Remote execution: admin shares (5140), service installs (7045), scheduled tasks.",
+    "resources": "Playbook: Credential theft and lateral movement. ATT&CK: T1484.001, T1053.005."
+   }
+  },
+  {
    "id": "cat-a3f3da94",
    "code": null,
    "title": "Scheduled task runs from AppData",
@@ -23361,6 +24798,76 @@
    }
   },
   {
+   "id": "cat-d2fac13d",
+   "code": null,
+   "title": "Secret printed in a CI build log",
+   "origin": "simulator",
+   "records": [
+    "alert-s50-105003"
+   ],
+   "attack": [
+    "T1552.001"
+   ],
+   "datasources": [
+    "ls-cloudtrail"
+   ],
+   "severity": "HIGH",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “Secret printed in a CI build log” — as a sign of Credentials In Files.",
+    "categorization": "T1552.001 Credentials In Files (tactics: credential-access).",
+    "strategy": "The rule fires on records from AWS CloudTrail that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "AWS CloudTrail: CloudTrail JSON → CIM Change/Authentication, collected by S3 + queue connector.",
+    "blindspots": "Hosts whose Security log is not forwarded; attacks that reuse already-stolen tickets or hashes without new authentication.",
+    "falsepositives": "Admins and service accounts doing their job — check the CMDB owner and the change calendar.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "High — triage within 30 minutes.",
+    "response": "LSASS access (Sysmon 10) or dump commands: which account was logged on to that host? Logons (4624): type, NTLM vs Kerberos, source host. Admin from a user workstation is suspicious. Remote execution: admin shares (5140), service installs (7045), scheduled tasks.",
+    "resources": "Playbook: Credential theft and lateral movement. ATT&CK: T1552.001."
+   }
+  },
+  {
+   "id": "cat-010ea585",
+   "code": null,
+   "title": "Security agent suspended through WerFaultSecure (EDR-Freeze)",
+   "origin": "simulator",
+   "records": [
+    "alert-s54-105401"
+   ],
+   "attack": [
+    "T1110.001",
+    "T1021.001",
+    "T1078",
+    "T1685",
+    "T1057"
+   ],
+   "datasources": [
+    "ls-winsec"
+   ],
+   "severity": "HIGH",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “Security agent suspended through WerFaultSecure (EDR-Freeze)” — as a sign of Password Guessing.",
+    "categorization": "T1110.001 Password Guessing; T1021.001 Remote Desktop Protocol; T1078 Valid Accounts; T1685 Disable or Modify Tools; T1057 Process Discovery (tactics: credential-access, lateral-movement, stealth, persistence, privilege-escalation, initial-access, defense-impairment, discovery).",
+    "strategy": "The rule fires on records from Windows Security event log that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "Windows Security event log: WinEventLog XML → CIM Authentication/Change, collected by Windows Event Forwarding.",
+    "blindspots": "Activity on hosts without the EDR agent or Sysmon (CMDB coverage gaps); in-memory techniques that never create a process.",
+    "falsepositives": "IT tooling (deployment, inventory, backup agents) documented in the CMDB.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "High — triage within 30 minutes.",
+    "response": "Build the process tree: parent, command line, path, signer. What ran first (script, macro, archive)? Where did it come from (proxy, email)? Look for defence evasion (AV off), recovery inhibition (vssadmin, bcdedit) and mass file changes.",
+    "resources": "Playbook: Endpoint malware and ransomware. ATT&CK: T1110.001, T1021.001, T1078, T1685, T1057."
+   }
+  },
+  {
    "id": "cat-02742969",
    "code": null,
    "title": "Security event log cleared",
@@ -23391,6 +24898,39 @@
     "priority": "High — triage within 30 minutes.",
     "response": "Build the process tree: parent, command line, path, signer. What ran first (script, macro, archive)? Where did it come from (proxy, email)? Look for defence evasion (AV off), recovery inhibition (vssadmin, bcdedit) and mass file changes.",
     "resources": "Playbook: Endpoint malware and ransomware. ATT&CK: T1685.005."
+   }
+  },
+  {
+   "id": "cat-3397d89c",
+   "code": null,
+   "title": "Security sensor service disabled",
+   "origin": "simulator",
+   "records": [
+    "alert-s48-104802"
+   ],
+   "attack": [
+    "T1685"
+   ],
+   "datasources": [
+    "ls-sysmon"
+   ],
+   "severity": "CRITICAL",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “Security sensor service disabled” — as a sign of Disable or Modify Tools.",
+    "categorization": "T1685 Disable or Modify Tools (tactics: defense-impairment).",
+    "strategy": "The rule fires on records from Sysmon operational log that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "Sysmon operational log: Sysmon XML → CIM Endpoint (process, network, registry, file), collected by Windows Event Forwarding.",
+    "blindspots": "Activity on hosts without the EDR agent or Sysmon (CMDB coverage gaps); in-memory techniques that never create a process.",
+    "falsepositives": "IT tooling (deployment, inventory, backup agents) documented in the CMDB.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "Critical — page the on-call L2 immediately.",
+    "response": "Build the process tree: parent, command line, path, signer. What ran first (script, macro, archive)? Where did it come from (proxy, email)? Look for defence evasion (AV off), recovery inhibition (vssadmin, bcdedit) and mass file changes.",
+    "resources": "Playbook: Endpoint malware and ransomware. ATT&CK: T1685."
    }
   },
   {
@@ -23832,6 +25372,45 @@
    }
   },
   {
+   "id": "cat-08f48e1b",
+   "code": null,
+   "title": "Shortcut in an archive starts hidden PowerShell (ZDI-CAN-25373)",
+   "origin": "simulator",
+   "records": [
+    "alert-s53-105304"
+   ],
+   "attack": [
+    "T1566.001",
+    "T1204.002",
+    "T1059.001",
+    "T1136.001",
+    "T1027"
+   ],
+   "datasources": [
+    "ls-sysmon"
+   ],
+   "severity": "HIGH",
+   "implementedBy": [
+    "det-002"
+   ],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “Shortcut in an archive starts hidden PowerShell (ZDI-CAN-25373)” — as a sign of Spearphishing Attachment.",
+    "categorization": "T1566.001 Spearphishing Attachment; T1204.002 Malicious File; T1059.001 PowerShell; T1136.001 Local Account; T1027 Obfuscated Files or Information (tactics: initial-access, execution, persistence, stealth).",
+    "strategy": "The rule fires on records from Sysmon operational log that match the behaviour above. Executable logic for the same behaviour is in the library: det-002.",
+    "technical": "Sysmon operational log: Sysmon XML → CIM Endpoint (process, network, registry, file), collected by Windows Event Forwarding.",
+    "blindspots": "Activity on hosts without the EDR agent or Sysmon (CMDB coverage gaps); in-memory techniques that never create a process.",
+    "falsepositives": "IT tooling (deployment, inventory, backup agents) documented in the CMDB.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once. Backtests of det-002 cover it.",
+    "priority": "High — triage within 30 minutes.",
+    "response": "Build the process tree: parent, command line, path, signer. What ran first (script, macro, archive)? Where did it come from (proxy, email)? Look for defence evasion (AV off), recovery inhibition (vssadmin, bcdedit) and mass file changes.",
+    "resources": "Playbook: Endpoint malware and ransomware. ATT&CK: T1566.001, T1204.002, T1059.001, T1136.001, T1027."
+   }
+  },
+  {
    "id": "cat-f688a897",
    "code": null,
    "title": "Sign-in by an account whose contract ended",
@@ -23860,6 +25439,39 @@
     "falsepositives": "Travel, VPN egress points and mobile networks; users with an old password saved on a device.",
     "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
     "priority": "High — triage within 30 minutes.",
+    "response": "Result codes: 0 success, 50126 bad password, 500121 MFA denied, 53003 blocked by CA (password was right). Many users from one IP = spray. Many MFA denials then success = fatigue. Legacy protocols (IMAP/POP) skip MFA.",
+    "resources": "Playbook: Sign-in attacks. ATT&CK: T1078.004."
+   }
+  },
+  {
+   "id": "cat-a42cf5be",
+   "code": null,
+   "title": "Sign-in from a mobile app on a new device",
+   "origin": "simulator",
+   "records": [
+    "alert-s47-104704"
+   ],
+   "attack": [
+    "T1078.004"
+   ],
+   "datasources": [
+    "ls-signin"
+   ],
+   "severity": "LOW",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “Sign-in from a mobile app on a new device” — as a sign of Cloud Accounts.",
+    "categorization": "T1078.004 Cloud Accounts (tactics: stealth, persistence, privilege-escalation, initial-access).",
+    "strategy": "The rule fires on records from Entra ID sign-in logs that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "Entra ID sign-in logs: sign-in schema, collected by cloud API connector.",
+    "blindspots": "Attacks distributed across many sources or slowed below the threshold; protocols that bypass the identity provider.",
+    "falsepositives": "Travel, VPN egress points and mobile networks; users with an old password saved on a device.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "Low — review within the business day.",
     "response": "Result codes: 0 success, 50126 bad password, 500121 MFA denied, 53003 blocked by CA (password was right). Many users from one IP = spray. Many MFA denials then success = fatigue. Legacy protocols (IMAP/POP) skip MFA.",
     "resources": "Playbook: Sign-in attacks. ATT&CK: T1078.004."
    }
@@ -24032,6 +25644,74 @@
    }
   },
   {
+   "id": "cat-80bb7283",
+   "code": null,
+   "title": "Sign-in with device-code authentication from an unmanaged device",
+   "origin": "simulator",
+   "records": [
+    "alert-s47-104701"
+   ],
+   "attack": [
+    "T1528",
+    "T1566.002",
+    "T1078.004"
+   ],
+   "datasources": [
+    "ls-signin"
+   ],
+   "severity": "HIGH",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “Sign-in with device-code authentication from an unmanaged device” — as a sign of Steal Application Access Token.",
+    "categorization": "T1528 Steal Application Access Token; T1566.002 Spearphishing Link; T1078.004 Cloud Accounts (tactics: credential-access, initial-access, stealth, persistence, privilege-escalation).",
+    "strategy": "The rule fires on records from Entra ID sign-in logs that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "Entra ID sign-in logs: sign-in schema, collected by cloud API connector.",
+    "blindspots": "Hosts whose Security log is not forwarded; attacks that reuse already-stolen tickets or hashes without new authentication.",
+    "falsepositives": "Admins and service accounts doing their job — check the CMDB owner and the change calendar.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "High — triage within 30 minutes.",
+    "response": "LSASS access (Sysmon 10) or dump commands: which account was logged on to that host? Logons (4624): type, NTLM vs Kerberos, source host. Admin from a user workstation is suspicious. Remote execution: admin shares (5140), service installs (7045), scheduled tasks.",
+    "resources": "Playbook: Credential theft and lateral movement. ATT&CK: T1528, T1566.002, T1078.004."
+   }
+  },
+  {
+   "id": "cat-91c8c182",
+   "code": null,
+   "title": "Signed program loading a DLL from a public folder",
+   "origin": "simulator",
+   "records": [
+    "alert-s48-104803"
+   ],
+   "attack": [
+    "T1574.001"
+   ],
+   "datasources": [
+    "ls-sysmon"
+   ],
+   "severity": "HIGH",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “Signed program loading a DLL from a public folder” — as a sign of DLL.",
+    "categorization": "T1574.001 DLL (tactics: stealth, execution).",
+    "strategy": "The rule fires on records from Sysmon operational log that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "Sysmon operational log: Sysmon XML → CIM Endpoint (process, network, registry, file), collected by Windows Event Forwarding.",
+    "blindspots": "Activity on hosts without the EDR agent or Sysmon (CMDB coverage gaps); in-memory techniques that never create a process.",
+    "falsepositives": "IT tooling (deployment, inventory, backup agents) documented in the CMDB.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "High — triage within 30 minutes.",
+    "response": "Build the process tree: parent, command line, path, signer. What ran first (script, macro, archive)? Where did it come from (proxy, email)? Look for defence evasion (AV off), recovery inhibition (vssadmin, bcdedit) and mass file changes.",
+    "resources": "Playbook: Endpoint malware and ransomware. ATT&CK: T1574.001."
+   }
+  },
+  {
    "id": "cat-84c3ba25",
    "code": null,
    "title": "Slow database queries after a release",
@@ -24098,6 +25778,70 @@
    }
   },
   {
+   "id": "cat-54f1885a",
+   "code": null,
+   "title": "Snapshot of a production volume created",
+   "origin": "simulator",
+   "records": [
+    "alert-s51-105107"
+   ],
+   "attack": [],
+   "datasources": [
+    "ls-cloudtrail"
+   ],
+   "severity": "LOW",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “Snapshot of a production volume created”.",
+    "categorization": "No ATT&CK technique applies (policy, physical or operational signal).",
+    "strategy": "The rule fires on records from AWS CloudTrail that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "AWS CloudTrail: CloudTrail JSON → CIM Change/Authentication, collected by S3 + queue connector.",
+    "blindspots": "Actions in other accounts or regions not covered by the trail; API calls made with temporary credentials from trusted automation.",
+    "falsepositives": "Infrastructure-as-code pipelines and the cloud team's ticketed changes.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "Low — review within the business day.",
+    "response": "Which identity, from which IP, user agent and region? Discovery calls, new users or keys, policy attachments, logging changes. Resource abuse (instances in unused regions) and data access (S3 downloads).",
+    "resources": "Playbook: Cloud key or identity compromise."
+   }
+  },
+  {
+   "id": "cat-c4ac85b3",
+   "code": null,
+   "title": "Snapshot shared with an external account",
+   "origin": "simulator",
+   "records": [
+    "alert-s51-105106"
+   ],
+   "attack": [
+    "T1537"
+   ],
+   "datasources": [
+    "ls-cloudtrail"
+   ],
+   "severity": "CRITICAL",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “Snapshot shared with an external account” — as a sign of Transfer Data to Cloud Account.",
+    "categorization": "T1537 Transfer Data to Cloud Account (tactics: exfiltration).",
+    "strategy": "The rule fires on records from AWS CloudTrail that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "AWS CloudTrail: CloudTrail JSON → CIM Change/Authentication, collected by S3 + queue connector.",
+    "blindspots": "Data moved on unmanaged devices, printed on paper or photographed; files that are not labelled.",
+    "falsepositives": "Approved transfers to customers and auditors; approved encrypted devices.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "Critical — page the on-call L2 immediately.",
+    "response": "Context first: HR status (leaver), role, normal volume. Sequence: collect (downloads) → stage (archive) → exfil (USB, personal cloud). Approved recipients and business processes are false positives.",
+    "resources": "Playbook: Insider and data loss. ATT&CK: T1537."
+   }
+  },
+  {
    "id": "cat-e805fbc8",
    "code": null,
    "title": "Source code pasted into a public AI tool",
@@ -24128,6 +25872,37 @@
     "priority": "High — triage within 30 minutes.",
     "response": "Context first: HR status (leaver), role, normal volume. Sequence: collect (downloads) → stage (archive) → exfil (USB, personal cloud). Approved recipients and business processes are false positives.",
     "resources": "Playbook: Insider and data loss. ATT&CK: T1567.002."
+   }
+  },
+  {
+   "id": "cat-1c405a58",
+   "code": null,
+   "title": "Spike in model API calls",
+   "origin": "simulator",
+   "records": [
+    "alert-s50-105007"
+   ],
+   "attack": [],
+   "datasources": [
+    "ls-cloudtrail"
+   ],
+   "severity": "LOW",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “Spike in model API calls”.",
+    "categorization": "No ATT&CK technique applies (policy, physical or operational signal).",
+    "strategy": "The rule fires on records from AWS CloudTrail that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "AWS CloudTrail: CloudTrail JSON → CIM Change/Authentication, collected by S3 + queue connector.",
+    "blindspots": "Actions in other accounts or regions not covered by the trail; API calls made with temporary credentials from trusted automation.",
+    "falsepositives": "Infrastructure-as-code pipelines and the cloud team's ticketed changes.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "Low — review within the business day.",
+    "response": "Which identity, from which IP, user agent and region? Discovery calls, new users or keys, policy attachments, logging changes. Resource abuse (instances in unused regions) and data access (S3 downloads).",
+    "resources": "Playbook: Cloud key or identity compromise."
    }
   },
   {
@@ -24271,6 +26046,40 @@
    }
   },
   {
+   "id": "cat-13525417",
+   "code": null,
+   "title": "SSH enabled on a hypervisor and VMs force-stopped",
+   "origin": "simulator",
+   "records": [
+    "alert-s51-105102"
+   ],
+   "attack": [
+    "T1021.004",
+    "T1489"
+   ],
+   "datasources": [
+    "ls-linuxauth"
+   ],
+   "severity": "CRITICAL",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “SSH enabled on a hypervisor and VMs force-stopped” — as a sign of SSH.",
+    "categorization": "T1021.004 SSH; T1489 Service Stop (tactics: lateral-movement, impact).",
+    "strategy": "The rule fires on records from Linux auth / secure log that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "Linux auth / secure log: syslog (sshd, sudo, su) → CIM Authentication, collected by rsyslog TLS.",
+    "blindspots": "Activity on hosts without the EDR agent or Sysmon (CMDB coverage gaps); in-memory techniques that never create a process.",
+    "falsepositives": "IT tooling (deployment, inventory, backup agents) documented in the CMDB.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "Critical — page the on-call L2 immediately.",
+    "response": "Build the process tree: parent, command line, path, signer. What ran first (script, macro, archive)? Where did it come from (proxy, email)? Look for defence evasion (AV off), recovery inhibition (vssadmin, bcdedit) and mass file changes.",
+    "resources": "Playbook: Endpoint malware and ransomware. ATT&CK: T1021.004, T1489."
+   }
+  },
+  {
    "id": "cat-f4a9e7b6",
    "code": null,
    "title": "SSH key added for root via container",
@@ -24336,6 +26145,37 @@
     "priority": "High — triage within 30 minutes.",
     "response": "Context first: HR status (leaver), role, normal volume. Sequence: collect (downloads) → stage (archive) → exfil (USB, personal cloud). Approved recipients and business processes are false positives.",
     "resources": "Playbook: Insider and data loss. ATT&CK: T1530."
+   }
+  },
+  {
+   "id": "cat-f90ca214",
+   "code": null,
+   "title": "Strong authentication reset by an administrator",
+   "origin": "simulator",
+   "records": [
+    "alert-s47-104706"
+   ],
+   "attack": [],
+   "datasources": [
+    "ls-entra-audit"
+   ],
+   "severity": "MEDIUM",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “Strong authentication reset by an administrator”.",
+    "categorization": "No ATT&CK technique applies (policy, physical or operational signal).",
+    "strategy": "The rule fires on records from Entra ID audit logs that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "Entra ID audit logs: directory audit schema, collected by cloud API connector.",
+    "blindspots": "Activity on hosts without the EDR agent or Sysmon (CMDB coverage gaps); in-memory techniques that never create a process.",
+    "falsepositives": "IT tooling (deployment, inventory, backup agents) documented in the CMDB.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "Medium — triage within 4 hours.",
+    "response": "Build the process tree: parent, command line, path, signer. What ran first (script, macro, archive)? Where did it come from (proxy, email)? Look for defence evasion (AV off), recovery inhibition (vssadmin, bcdedit) and mass file changes.",
+    "resources": "Playbook: Endpoint malware and ransomware."
    }
   },
   {
@@ -24475,6 +26315,42 @@
    }
   },
   {
+   "id": "cat-4e4b0df2",
+   "code": null,
+   "title": "sudo run with the chroot option by a non-admin user (CVE-2025-32463)",
+   "origin": "simulator",
+   "records": [
+    "alert-s52-105206"
+   ],
+   "attack": [
+    "T1068",
+    "T1548.003",
+    "T1136.001"
+   ],
+   "datasources": [
+    "ls-linuxauth",
+    "ls-auditd"
+   ],
+   "severity": "HIGH",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “sudo run with the chroot option by a non-admin user (CVE-2025-32463)” — as a sign of Exploitation for Privilege Escalation.",
+    "categorization": "T1068 Exploitation for Privilege Escalation; T1548.003 Sudo and Sudo Caching; T1136.001 Local Account (tactics: privilege-escalation, persistence).",
+    "strategy": "The rule fires on records from Linux auth / secure log and Linux auditd (execve) that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "Linux auth / secure log: syslog (sshd, sudo, su) → CIM Authentication, collected by rsyslog TLS. Linux auditd (execve): auditd key=value → CIM Endpoint.Processes, collected by rsyslog TLS.",
+    "blindspots": "Hosts whose Security log is not forwarded; attacks that reuse already-stolen tickets or hashes without new authentication.",
+    "falsepositives": "Admins and service accounts doing their job — check the CMDB owner and the change calendar.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "High — triage within 30 minutes.",
+    "response": "LSASS access (Sysmon 10) or dump commands: which account was logged on to that host? Logons (4624): type, NTLM vs Kerberos, source host. Admin from a user workstation is suspicious. Remote execution: admin shares (5140), service installs (7045), scheduled tasks.",
+    "resources": "Playbook: Credential theft and lateral movement. ATT&CK: T1068, T1548.003, T1136.001."
+   }
+  },
+  {
    "id": "cat-17e2ca47",
    "code": null,
    "title": "Sustained high CPU on a build host",
@@ -24508,6 +26384,41 @@
    }
   },
   {
+   "id": "cat-b15c1a6f",
+   "code": null,
+   "title": "SYSTEM shell from a user-launched binary after CLFS log activity (CVE-2024-49138)",
+   "origin": "simulator",
+   "records": [
+    "alert-s54-105402"
+   ],
+   "attack": [
+    "T1068",
+    "T1036.005",
+    "T1059.003"
+   ],
+   "datasources": [
+    "ls-sysmon"
+   ],
+   "severity": "HIGH",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “SYSTEM shell from a user-launched binary after CLFS log activity (CVE-2024-49138)” — as a sign of Exploitation for Privilege Escalation.",
+    "categorization": "T1068 Exploitation for Privilege Escalation; T1036.005 Match Legitimate Resource Name or Location; T1059.003 Windows Command Shell (tactics: privilege-escalation, stealth, execution).",
+    "strategy": "The rule fires on records from Sysmon operational log that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "Sysmon operational log: Sysmon XML → CIM Endpoint (process, network, registry, file), collected by Windows Event Forwarding.",
+    "blindspots": "Hosts whose Security log is not forwarded; attacks that reuse already-stolen tickets or hashes without new authentication.",
+    "falsepositives": "Admins and service accounts doing their job — check the CMDB owner and the change calendar.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "High — triage within 30 minutes.",
+    "response": "LSASS access (Sysmon 10) or dump commands: which account was logged on to that host? Logons (4624): type, NTLM vs Kerberos, source host. Admin from a user workstation is suspicious. Remote execution: admin shares (5140), service installs (7045), scheduled tasks.",
+    "resources": "Playbook: Credential theft and lateral movement. ATT&CK: T1068, T1036.005, T1059.003."
+   }
+  },
+  {
    "id": "cat-f8612894",
    "code": null,
    "title": "Third-party app granted access to all files",
@@ -24538,6 +26449,37 @@
     "priority": "High — triage within 30 minutes.",
     "response": "Build the process tree: parent, command line, path, signer. What ran first (script, macro, archive)? Where did it come from (proxy, email)? Look for defence evasion (AV off), recovery inhibition (vssadmin, bcdedit) and mass file changes.",
     "resources": "Playbook: Endpoint malware and ransomware. ATT&CK: T1528."
+   }
+  },
+  {
+   "id": "cat-550e6d84",
+   "code": null,
+   "title": "Traffic to a generative-AI service",
+   "origin": "simulator",
+   "records": [
+    "alert-s50-105006"
+   ],
+   "attack": [],
+   "datasources": [
+    "ls-proxy"
+   ],
+   "severity": "LOW",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “Traffic to a generative-AI service”.",
+    "categorization": "No ATT&CK technique applies (policy, physical or operational signal).",
+    "strategy": "The rule fires on records from Web proxy log that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "Web proxy log: proxy W3C → CIM Web, collected by syslog.",
+    "blindspots": "Requests that bypass the proxy (VPN split tunnelling, mobile data); HTTPS without inspection hides the full URL.",
+    "falsepositives": "New or rare but legitimate business sites.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "Low — review within the business day.",
+    "response": "Which user and host, which URL, allowed or blocked? Find the email or source that led to the click (EmailEvents with the same domain). If allowed: did the user POST data (credentials)? Any downloads? Any later sign-ins from new places?",
+    "resources": "Playbook: URL access (allowed or blocked)."
    }
   },
   {
@@ -24702,6 +26644,41 @@
    }
   },
   {
+   "id": "cat-06beccbb",
+   "code": null,
+   "title": "Unauthenticated POST to SharePoint ToolPane with a sign-out referer (CVE-2025-53770)",
+   "origin": "simulator",
+   "records": [
+    "alert-s52-105201"
+   ],
+   "attack": [
+    "T1190",
+    "T1505.003",
+    "T1213.002"
+   ],
+   "datasources": [
+    "ls-web"
+   ],
+   "severity": "CRITICAL",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “Unauthenticated POST to SharePoint ToolPane with a sign-out referer (CVE-2025-53770)” — as a sign of Exploit Public-Facing Application.",
+    "categorization": "T1190 Exploit Public-Facing Application; T1505.003 Web Shell; T1213.002 Sharepoint (tactics: initial-access, persistence, collection).",
+    "strategy": "The rule fires on records from Web server / VPN portal access log that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "Web server / VPN portal access log: combined log format → CIM Web, collected by rsyslog TLS.",
+    "blindspots": "Payloads in POST bodies or headers not written to access logs; TLS terminated after the logging point.",
+    "falsepositives": "Security scanners run by the vulnerability team; broken links.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "Critical — page the on-call L2 immediately.",
+    "response": "Web logs: status codes tell you blocked (403), failed (401/404) or worked (200). Uploads followed by requests to the uploaded file = webshell. Web/service user spawning shells or curl|sh = execution.",
+    "resources": "Playbook: Web server and Linux. ATT&CK: T1190, T1505.003, T1213.002."
+   }
+  },
+  {
    "id": "cat-7989d32f",
    "code": null,
    "title": "Unfamiliar sign-in properties",
@@ -24732,6 +26709,74 @@
     "priority": "High — triage within 30 minutes.",
     "response": "Result codes: 0 success, 50126 bad password, 500121 MFA denied, 53003 blocked by CA (password was right). Many users from one IP = spray. Many MFA denials then success = fatigue. Legacy protocols (IMAP/POP) skip MFA.",
     "resources": "Playbook: Sign-in attacks. ATT&CK: T1078.004."
+   }
+  },
+  {
+   "id": "cat-b113379e",
+   "code": null,
+   "title": "Unsigned 'Chrome update' creates a logon scheduled task",
+   "origin": "simulator",
+   "records": [
+    "alert-s54-105407"
+   ],
+   "attack": [
+    "T1053.005",
+    "T1036.005",
+    "T1204.002"
+   ],
+   "datasources": [
+    "ls-sysmon"
+   ],
+   "severity": "HIGH",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “Unsigned 'Chrome update' creates a logon scheduled task” — as a sign of Scheduled Task.",
+    "categorization": "T1053.005 Scheduled Task; T1036.005 Match Legitimate Resource Name or Location; T1204.002 Malicious File (tactics: execution, persistence, privilege-escalation, stealth).",
+    "strategy": "The rule fires on records from Sysmon operational log that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "Sysmon operational log: Sysmon XML → CIM Endpoint (process, network, registry, file), collected by Windows Event Forwarding.",
+    "blindspots": "Activity on hosts without the EDR agent or Sysmon (CMDB coverage gaps); in-memory techniques that never create a process.",
+    "falsepositives": "IT tooling (deployment, inventory, backup agents) documented in the CMDB.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "High — triage within 30 minutes.",
+    "response": "Build the process tree: parent, command line, path, signer. What ran first (script, macro, archive)? Where did it come from (proxy, email)? Look for defence evasion (AV off), recovery inhibition (vssadmin, bcdedit) and mass file changes.",
+    "resources": "Playbook: Endpoint malware and ransomware. ATT&CK: T1053.005, T1036.005, T1204.002."
+   }
+  },
+  {
+   "id": "cat-92979df2",
+   "code": null,
+   "title": "Unsigned tool executed from Downloads",
+   "origin": "simulator",
+   "records": [
+    "alert-s48-104807"
+   ],
+   "attack": [
+    "T1204.002"
+   ],
+   "datasources": [
+    "ls-sysmon"
+   ],
+   "severity": "LOW",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “Unsigned tool executed from Downloads” — as a sign of Malicious File.",
+    "categorization": "T1204.002 Malicious File (tactics: execution).",
+    "strategy": "The rule fires on records from Sysmon operational log that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "Sysmon operational log: Sysmon XML → CIM Endpoint (process, network, registry, file), collected by Windows Event Forwarding.",
+    "blindspots": "Activity on hosts without the EDR agent or Sysmon (CMDB coverage gaps); in-memory techniques that never create a process.",
+    "falsepositives": "IT tooling (deployment, inventory, backup agents) documented in the CMDB.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "Low — review within the business day.",
+    "response": "Build the process tree: parent, command line, path, signer. What ran first (script, macro, archive)? Where did it come from (proxy, email)? Look for defence evasion (AV off), recovery inhibition (vssadmin, bcdedit) and mass file changes.",
+    "resources": "Playbook: Endpoint malware and ransomware. ATT&CK: T1204.002."
    }
   },
   {
@@ -24998,6 +27043,37 @@
     "priority": "Medium — triage within 4 hours.",
     "response": "LSASS access (Sysmon 10) or dump commands: which account was logged on to that host? Logons (4624): type, NTLM vs Kerberos, source host. Admin from a user workstation is suspicious. Remote execution: admin shares (5140), service installs (7045), scheduled tasks.",
     "resources": "Playbook: Credential theft and lateral movement. ATT&CK: T1098.007."
+   }
+  },
+  {
+   "id": "cat-bb8054be",
+   "code": null,
+   "title": "User reported a suspicious message",
+   "origin": "simulator",
+   "records": [
+    "alert-s53-105307"
+   ],
+   "attack": [],
+   "datasources": [
+    "ls-email"
+   ],
+   "severity": "MEDIUM",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “User reported a suspicious message”.",
+    "categorization": "No ATT&CK technique applies (policy, physical or operational signal).",
+    "strategy": "The rule fires on records from Cloud email security events that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "Cloud email security events: Defender-style email schema, collected by cloud API connector.",
+    "blindspots": "Lures that use links instead of attachments (or the reverse); messages delivered before the rule's indicators existed.",
+    "falsepositives": "Marketing and supplier mail that looks urgent; newly onboarded vendors.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "Medium — triage within 4 hours.",
+    "response": "Read the alert and open the email: From, Return-Path, Reply-To, Received IP, SPF/DKIM/DMARC. Is the sender an approved vendor, an internal service or a notice in the documentation? If yes and authentication passes, it is likely a false positive. Look up every domain, URL, IP and attachment hash in Threat Intel; detonate attachments in the Sandbox; open links in the URL analyser.",
+    "resources": "Playbook: Phishing email."
    }
   },
   {
@@ -25702,6 +27778,39 @@
     "priority": "Low — review within the business day.",
     "response": "Build the process tree: parent, command line, path, signer. What ran first (script, macro, archive)? Where did it come from (proxy, email)? Look for defence evasion (AV off), recovery inhibition (vssadmin, bcdedit) and mass file changes.",
     "resources": "Playbook: Endpoint malware and ransomware. ATT&CK: T1518."
+   }
+  },
+  {
+   "id": "cat-ecccd0e7",
+   "code": null,
+   "title": "Workstation probing many server ports in seconds",
+   "origin": "simulator",
+   "records": [
+    "alert-s51-105101"
+   ],
+   "attack": [
+    "T1046"
+   ],
+   "datasources": [
+    "ls-firewall"
+   ],
+   "severity": "MEDIUM",
+   "implementedBy": [],
+   "status": "production",
+   "owner": "per-soc-de",
+   "version": 1,
+   "tuned": "2027-04-12",
+   "ads": {
+    "goal": "Detect the behaviour this rule is named for — “Workstation probing many server ports in seconds” — as a sign of Network Service Discovery.",
+    "categorization": "T1046 Network Service Discovery (tactics: discovery).",
+    "strategy": "The rule fires on records from Firewall traffic log that match the behaviour above. There is no executable library rule for it yet — candidate for detection engineering.",
+    "technical": "Firewall traffic log: firewall key=value → CIM Network_Traffic, collected by syslog.",
+    "blindspots": "Payloads in POST bodies or headers not written to access logs; TLS terminated after the logging point.",
+    "falsepositives": "Security scanners run by the vulnerability team; broken links.",
+    "validation": "Replay one of this rule's records in the query lab (evidence tab) or emulate the behaviour on a lab host; the alert must fire once.",
+    "priority": "Medium — triage within 4 hours.",
+    "response": "Web logs: status codes tell you blocked (403), failed (401/404) or worked (200). Uploads followed by requests to the uploaded file = webshell. Web/service user spawning shells or curl|sh = execution.",
+    "resources": "Playbook: Web server and Linux. ATT&CK: T1046."
    }
   },
   {

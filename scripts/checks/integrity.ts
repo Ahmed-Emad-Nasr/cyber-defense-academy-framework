@@ -7,6 +7,7 @@ import { detectionChecks } from "./detections.ts";
 import { tiChecks } from "./ti.ts";
 import { labChecks } from "./labs.ts";
 import { grcChecks } from "./grc.ts";
+import { scenarioChecks } from "./scenarios.ts";
 export interface Problem { file: string; msg: string }
 
 const dupes = (ids: unknown[]) => {
@@ -52,16 +53,18 @@ export function runIntegrity(data: Record<string, any>): Problem[] {
   P.push(...tiChecks(data));
   P.push(...labChecks(data));
   P.push(...grcChecks(data));
+  const scen = scenarioChecks(data);
+  P.push(...scen.problems);
   /* ratchet: known violations may only shrink */
   const known = data["quality/known-violations.json"]?.violations ?? {};
-  for (const f of [...company.ratchet, ...cmdb.ratchet]) if (!(known[f.check] ?? []).includes(f.key)) P.push({ file: "quality/known-violations.json", msg: `new violation (${f.check}): ${f.msg}` });
+  for (const f of [...company.ratchet, ...cmdb.ratchet, ...scen.ratchet]) if (!(known[f.check] ?? []).includes(f.key)) P.push({ file: "quality/known-violations.json", msg: `new violation (${f.check}): ${f.msg}` });
   return P;
 }
 
 /** current ratchet findings, grouped by check (used by --update-ratchet and the report) */
 export function ratchetFindings(data: Record<string, any>) {
   const out: Record<string, string[]> = {};
-  for (const f of [...companyProblems(data).ratchet, ...cmdbProblems(data).ratchet]) (out[f.check] ??= []).push(f.key);
+  for (const f of [...companyProblems(data).ratchet, ...cmdbProblems(data).ratchet, ...scenarioChecks(data).ratchet]) (out[f.check] ??= []).push(f.key);
   for (const k of Object.keys(out)) out[k].sort();
   return out;
 }

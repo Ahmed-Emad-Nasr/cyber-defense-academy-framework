@@ -20,6 +20,9 @@
    "sim/scenarios.json#CVE-2027-1180",
    "ti/indicators.json#CVE-2027-1180",
    "ti/lab-ti.json#CVE-2027-1180"
+  ],
+  "taxonomy-repeat": [
+   "inbound email containing suspicious external link"
   ]
  }
 }

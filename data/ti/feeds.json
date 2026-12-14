@@ -10140,11 +10140,11 @@
    "batch": 13
   },
   {
-   "feed": "feed-openblock",
-   "value": "invoice-status.example",
+   "feed": "feed-lanternfish",
+   "value": "docsign-invoice.example",
    "type": "domain",
    "claim": "malicious",
-   "reported": "2027-01-13T17:49:13Z",
+   "reported": "2027-01-13T18:22:43Z",
    "batch": 13
   },
   {
@@ -10153,22 +10153,6 @@
    "type": "domain",
    "claim": "malicious",
    "reported": "2027-01-13T20:26:29Z",
-   "batch": 13
-  },
-  {
-   "feed": "feed-openblock",
-   "value": "freight-auth.example",
-   "type": "domain",
-   "claim": "malicious",
-   "reported": "2027-01-13T22:50:31Z",
-   "batch": 13
-  },
-  {
-   "feed": "feed-lanternfish",
-   "value": "invoice-status.example",
-   "type": "domain",
-   "claim": "malicious",
-   "reported": "2027-01-14T00:51:17Z",
    "batch": 13
   },
   {
@@ -10217,22 +10201,6 @@
    "type": "domain",
    "claim": "malicious",
    "reported": "2027-01-15T03:00:36Z",
-   "batch": 13
-  },
-  {
-   "feed": "feed-isac",
-   "value": "invoice-status.example",
-   "type": "domain",
-   "claim": "malicious",
-   "reported": "2027-01-15T05:07:45Z",
-   "batch": 13
-  },
-  {
-   "feed": "feed-openblock",
-   "value": "invoice-static.example",
-   "type": "domain",
-   "claim": "malicious",
-   "reported": "2027-01-15T07:04:22Z",
    "batch": 13
   },
   {
@@ -10292,6 +10260,14 @@
    "batch": 13
   },
   {
+   "feed": "feed-lanternfish",
+   "value": "ceo.office@docsign-payroll.example",
+   "type": "email",
+   "claim": "malicious",
+   "reported": "2027-01-15T20:29:16Z",
+   "batch": 13
+  },
+  {
    "feed": "feed-openblock",
    "value": "freight-team-pay.example",
    "type": "domain",
@@ -10305,6 +10281,14 @@
    "type": "ipv6",
    "claim": "malicious",
    "reported": "2027-01-16T09:23:04Z",
+   "batch": 13
+  },
+  {
+   "feed": "feed-cert",
+   "value": "docsign-invoice.example",
+   "type": "domain",
+   "claim": "malicious",
+   "reported": "2027-01-16T10:50:35Z",
    "batch": 13
   },
   {
@@ -10332,6 +10316,14 @@
    "batch": 13
   },
   {
+   "feed": "feed-openblock",
+   "value": "https://scan-team.example/b/beacon",
+   "type": "url",
+   "claim": "malicious",
+   "reported": "2027-01-16T13:40:44Z",
+   "batch": 13
+  },
+  {
    "feed": "feed-sandbox",
    "value": "252fbebb32343bc1e67f5c551e07a324",
    "type": "md5",
@@ -10353,14 +10345,6 @@
    "type": "ip",
    "claim": "malicious",
    "reported": "2027-01-16T16:20:09Z",
-   "batch": 13
-  },
-  {
-   "feed": "feed-lanternfish",
-   "value": "ceo.office@invoice-static.example",
-   "type": "email",
-   "claim": "malicious",
-   "reported": "2027-01-16T17:59:57Z",
    "batch": 13
   },
   {
@@ -10413,6 +10397,14 @@
   },
   {
    "feed": "feed-lanternfish",
+   "value": "https://scan-team.example/b/beacon",
+   "type": "url",
+   "claim": "malicious",
+   "reported": "2027-01-16T23:17:22Z",
+   "batch": 13
+  },
+  {
+   "feed": "feed-lanternfish",
    "value": "12288:NGUzOGMwNGE3MzBiMmNhYTc0YWI0MGRiYTI3ZWYx:MTE2NzBiOGY0MzQ0NTMzMj",
    "type": "ssdeep",
    "claim": "malicious",
@@ -10425,14 +10417,6 @@
    "type": "email",
    "claim": "malicious",
    "reported": "2027-01-17T01:44:54Z",
-   "batch": 13
-  },
-  {
-   "feed": "feed-openblock",
-   "value": "https://shipping-secure-status.example/b/beacon",
-   "type": "url",
-   "claim": "malicious",
-   "reported": "2027-01-17T04:37:46Z",
    "batch": 13
   },
   {
@@ -10485,14 +10469,6 @@
   },
   {
    "feed": "feed-lanternfish",
-   "value": "freight-auth.example",
-   "type": "domain",
-   "claim": "malicious",
-   "reported": "2027-01-17T16:09:09Z",
-   "batch": 13
-  },
-  {
-   "feed": "feed-lanternfish",
    "value": "2001:db8:69b9::3",
    "type": "ipv6",
    "claim": "malicious",
@@ -10513,14 +10489,6 @@
    "type": "filename",
    "claim": "malicious",
    "reported": "2027-01-18T01:45:04Z",
-   "batch": 13
-  },
-  {
-   "feed": "feed-lanternfish",
-   "value": "invoice-static.example",
-   "type": "domain",
-   "claim": "malicious",
-   "reported": "2027-01-18T04:52:19Z",
    "batch": 13
   },
   {
@@ -10564,6 +10532,14 @@
    "batch": 14
   },
   {
+   "feed": "feed-openblock",
+   "value": "docsign-payroll.example",
+   "type": "domain",
+   "claim": "malicious",
+   "reported": "2027-01-18T14:47:27Z",
+   "batch": 14
+  },
+  {
    "feed": "feed-sandbox",
    "value": "79ef2f7525ec489c7037cac8ee495345cca4402c",
    "type": "sha1",
@@ -10596,6 +10572,14 @@
    "batch": 14
   },
   {
+   "feed": "feed-isac",
+   "value": "ceo.office@docsign-payroll.example",
+   "type": "email",
+   "claim": "malicious",
+   "reported": "2027-01-19T00:47:25Z",
+   "batch": 14
+  },
+  {
    "feed": "feed-sandbox",
    "value": "2c950952364e0101f60d0ce8e93d97e8",
    "type": "md5",
@@ -10613,18 +10597,18 @@
   },
   {
    "feed": "feed-lanternfish",
-   "value": "https://shipping-secure-status.example/b/beacon",
-   "type": "url",
-   "claim": "malicious",
-   "reported": "2027-01-19T07:05:52Z",
-   "batch": 14
-  },
-  {
-   "feed": "feed-lanternfish",
    "value": "6e7625f73a70f7808d912ac4016700ca3fac5b3c",
    "type": "sha1",
    "claim": "malicious",
    "reported": "2027-01-19T07:26:08Z",
+   "batch": 14
+  },
+  {
+   "feed": "feed-lanternfish",
+   "value": "courier-drive.example",
+   "type": "domain",
+   "claim": "malicious",
+   "reported": "2027-01-19T08:34:43Z",
    "batch": 14
   },
   {
@@ -10633,14 +10617,6 @@
    "type": "url",
    "claim": "malicious",
    "reported": "2027-01-19T09:41:34Z",
-   "batch": 14
-  },
-  {
-   "feed": "feed-openblock",
-   "value": "https://invoice-login.example/login",
-   "type": "url",
-   "claim": "malicious",
-   "reported": "2027-01-19T11:04:26Z",
    "batch": 14
   },
   {
@@ -10661,10 +10637,42 @@
   },
   {
    "feed": "feed-lanternfish",
+   "value": "docsign-payroll.example",
+   "type": "domain",
+   "claim": "malicious",
+   "reported": "2027-01-20T02:12:48Z",
+   "batch": 14
+  },
+  {
+   "feed": "feed-isac",
+   "value": "docsign-payroll.example",
+   "type": "domain",
+   "claim": "malicious",
+   "reported": "2027-01-20T03:09:39Z",
+   "batch": 14
+  },
+  {
+   "feed": "feed-lanternfish",
    "value": "8a1d5b65f51b6b7de91a43e93644ed26",
    "type": "md5",
    "claim": "malicious",
    "reported": "2027-01-20T08:28:14Z",
+   "batch": 14
+  },
+  {
+   "feed": "feed-lanternfish",
+   "value": "https://docsign-invoice.example/login",
+   "type": "url",
+   "claim": "malicious",
+   "reported": "2027-01-20T08:59:15Z",
+   "batch": 14
+  },
+  {
+   "feed": "feed-openblock",
+   "value": "courier-drive.example",
+   "type": "domain",
+   "claim": "malicious",
+   "reported": "2027-01-20T10:20:05Z",
    "batch": 14
   },
   {
@@ -10740,6 +10748,22 @@
    "batch": 14
   },
   {
+   "feed": "feed-openblock",
+   "value": "https://scan-secure-update.example/login?id=9d4013",
+   "type": "url",
+   "claim": "malicious",
+   "reported": "2027-01-21T10:41:30Z",
+   "batch": 14
+  },
+  {
+   "feed": "feed-isac",
+   "value": "https://scan-secure-update.example/login?id=9d4013",
+   "type": "url",
+   "claim": "malicious",
+   "reported": "2027-01-21T11:24:28Z",
+   "batch": 14
+  },
+  {
    "feed": "feed-isac",
    "value": "12288:NGUzOGMwNGE3MzBiMmNhYTc0YWI0MGRiYTI3ZWYx:MTE2NzBiOGY0MzQ0NTMzMj",
    "type": "ssdeep",
@@ -10749,18 +10773,18 @@
   },
   {
    "feed": "feed-lanternfish",
-   "value": "https://invoice-status.example/login?id=9d4013",
-   "type": "url",
-   "claim": "malicious",
-   "reported": "2027-01-21T12:28:58Z",
-   "batch": 14
-  },
-  {
-   "feed": "feed-lanternfish",
    "value": "2c950952364e0101f60d0ce8e93d97e8",
    "type": "md5",
    "claim": "malicious",
    "reported": "2027-01-21T18:17:48Z",
+   "batch": 14
+  },
+  {
+   "feed": "feed-lanternfish",
+   "value": "https://invoice-relay.example/invoice",
+   "type": "url",
+   "claim": "malicious",
+   "reported": "2027-01-21T19:23:07Z",
    "batch": 14
   },
   {
@@ -10805,10 +10829,26 @@
   },
   {
    "feed": "feed-isac",
+   "value": "https://docsign-invoice.example/login",
+   "type": "url",
+   "claim": "malicious",
+   "reported": "2027-01-21T23:54:40Z",
+   "batch": 14
+  },
+  {
+   "feed": "feed-isac",
    "value": "scan-mail.example",
    "type": "domain",
    "claim": "malicious",
    "reported": "2027-01-22T01:45:22Z",
+   "batch": 14
+  },
+  {
+   "feed": "feed-lanternfish",
+   "value": "scan-team.example",
+   "type": "domain",
+   "claim": "malicious",
+   "reported": "2027-01-22T02:05:04Z",
    "batch": 14
   },
   {
@@ -10837,26 +10877,10 @@
   },
   {
    "feed": "feed-lanternfish",
-   "value": "https://shipping-auth.example/invoice",
-   "type": "url",
-   "claim": "malicious",
-   "reported": "2027-01-22T06:42:53Z",
-   "batch": 14
-  },
-  {
-   "feed": "feed-lanternfish",
    "value": "DS_QakBot_dd99",
    "type": "yara",
    "claim": "malicious",
    "reported": "2027-01-22T06:47:16Z",
-   "batch": 14
-  },
-  {
-   "feed": "feed-lanternfish",
-   "value": "https://invoice-login.example/login",
-   "type": "url",
-   "claim": "malicious",
-   "reported": "2027-01-22T07:29:20Z",
    "batch": 14
   },
   {
@@ -10900,11 +10924,11 @@
    "batch": 14
   },
   {
-   "feed": "feed-openblock",
-   "value": "https://invoice-static.example/update/check?id=cf7748",
+   "feed": "feed-lanternfish",
+   "value": "https://scan-secure-update.example/login?id=9d4013",
    "type": "url",
    "claim": "malicious",
-   "reported": "2027-01-23T03:17:15Z",
+   "reported": "2027-01-22T22:08:16Z",
    "batch": 14
   },
   {
@@ -10932,6 +10956,22 @@
    "batch": 14
   },
   {
+   "feed": "feed-lanternfish",
+   "value": "invoice-relay.example",
+   "type": "domain",
+   "claim": "malicious",
+   "reported": "2027-01-23T12:39:10Z",
+   "batch": 14
+  },
+  {
+   "feed": "feed-isac",
+   "value": "courier-drive.example",
+   "type": "domain",
+   "claim": "malicious",
+   "reported": "2027-01-23T14:16:05Z",
+   "batch": 14
+  },
+  {
    "feed": "feed-isac",
    "value": "7311f1f7f203c9e61eb1f568e1ffdb2540a582ca07b52fc47bceaf7b255a454f",
    "type": "sha256",
@@ -10945,6 +10985,14 @@
    "type": "sha1",
    "claim": "malicious",
    "reported": "2027-01-23T18:16:23Z",
+   "batch": 14
+  },
+  {
+   "feed": "feed-lanternfish",
+   "value": "https://docsign-payroll.example/update/check?id=cf7748",
+   "type": "url",
+   "claim": "malicious",
+   "reported": "2027-01-23T18:52:46Z",
    "batch": 14
   },
   {
@@ -10969,14 +11017,6 @@
    "type": "ipv6",
    "claim": "malicious",
    "reported": "2027-01-23T21:43:19Z",
-   "batch": 14
-  },
-  {
-   "feed": "feed-isac",
-   "value": "https://shipping-secure-status.example/b/beacon",
-   "type": "url",
-   "claim": "malicious",
-   "reported": "2027-01-23T22:21:17Z",
    "batch": 14
   },
   {
@@ -11009,14 +11049,6 @@
    "type": "ipv6",
    "claim": "malicious",
    "reported": "2027-01-24T14:09:50Z",
-   "batch": 14
-  },
-  {
-   "feed": "feed-isac",
-   "value": "https://invoice-static.example/update/check?id=cf7748",
-   "type": "url",
-   "claim": "malicious",
-   "reported": "2027-01-24T15:53:59Z",
    "batch": 14
   },
   {
@@ -11068,22 +11100,6 @@
    "batch": 14
   },
   {
-   "feed": "feed-lanternfish",
-   "value": "invoice-login.example",
-   "type": "domain",
-   "claim": "malicious",
-   "reported": "2027-01-25T00:33:17Z",
-   "batch": 14
-  },
-  {
-   "feed": "feed-isac",
-   "value": "https://invoice-status.example/login?id=9d4013",
-   "type": "url",
-   "claim": "malicious",
-   "reported": "2027-01-25T01:52:04Z",
-   "batch": 14
-  },
-  {
    "feed": "feed-analyst",
    "value": "203.0.113.2",
    "type": "ip",
@@ -11106,14 +11122,6 @@
    "claim": "malicious",
    "reported": "2027-01-25T07:01:48Z",
    "batch": 14
-  },
-  {
-   "feed": "feed-lanternfish",
-   "value": "https://invoice-static.example/update/check?id=cf7748",
-   "type": "url",
-   "claim": "malicious",
-   "reported": "2027-01-25T11:52:01Z",
-   "batch": 15
   },
   {
    "feed": "feed-lanternfish",
@@ -11140,19 +11148,19 @@
    "batch": 15
   },
   {
-   "feed": "feed-openblock",
-   "value": "shipping-auth.example",
-   "type": "domain",
-   "claim": "malicious",
-   "reported": "2027-01-25T14:02:36Z",
-   "batch": 15
-  },
-  {
    "feed": "feed-isac",
    "value": "255c4952468414138c255407abcd2029",
    "type": "ja3",
    "claim": "malicious",
    "reported": "2027-01-25T15:23:19Z",
+   "batch": 15
+  },
+  {
+   "feed": "feed-openblock",
+   "value": "scan-secure-update.example",
+   "type": "domain",
+   "claim": "malicious",
+   "reported": "2027-01-25T18:43:21Z",
    "batch": 15
   },
   {
@@ -11165,18 +11173,18 @@
   },
   {
    "feed": "feed-lanternfish",
+   "value": "https://invoice-sso.example/login",
+   "type": "url",
+   "claim": "malicious",
+   "reported": "2027-01-25T21:31:05Z",
+   "batch": 15
+  },
+  {
+   "feed": "feed-lanternfish",
    "value": "255c4952468414138c255407abcd2029",
    "type": "ja3",
    "claim": "malicious",
    "reported": "2027-01-25T22:44:57Z",
-   "batch": 15
-  },
-  {
-   "feed": "feed-isac",
-   "value": "invoice-login.example",
-   "type": "domain",
-   "claim": "malicious",
-   "reported": "2027-01-26T00:46:03Z",
    "batch": 15
   },
   {
@@ -11189,14 +11197,6 @@
   },
   {
    "feed": "feed-lanternfish",
-   "value": "https://freight-auth.example/login",
-   "type": "url",
-   "claim": "malicious",
-   "reported": "2027-01-26T05:19:21Z",
-   "batch": 15
-  },
-  {
-   "feed": "feed-lanternfish",
    "value": "2001:db8:69b9::4",
    "type": "ipv6",
    "claim": "malicious",
@@ -11205,10 +11205,34 @@
   },
   {
    "feed": "feed-isac",
+   "value": "hr.notice@courier-drive.example",
+   "type": "email",
+   "claim": "malicious",
+   "reported": "2027-01-26T07:21:40Z",
+   "batch": 15
+  },
+  {
+   "feed": "feed-cert",
+   "value": "invoice-relay.example",
+   "type": "domain",
+   "claim": "malicious",
+   "reported": "2027-01-26T07:35:35Z",
+   "batch": 15
+  },
+  {
+   "feed": "feed-isac",
    "value": "8a1d5b65f51b6b7de91a43e93644ed26",
    "type": "md5",
    "claim": "malicious",
    "reported": "2027-01-26T08:58:21Z",
+   "batch": 15
+  },
+  {
+   "feed": "feed-isac",
+   "value": "invoice-relay.example",
+   "type": "domain",
+   "claim": "malicious",
+   "reported": "2027-01-26T09:17:36Z",
    "batch": 15
   },
   {
@@ -11261,26 +11285,10 @@
   },
   {
    "feed": "feed-lanternfish",
-   "value": "shipping-secure-status.example",
-   "type": "domain",
-   "claim": "malicious",
-   "reported": "2027-01-26T18:56:46Z",
-   "batch": 15
-  },
-  {
-   "feed": "feed-lanternfish",
    "value": "2001:db8:69b9::a",
    "type": "ipv6",
    "claim": "malicious",
    "reported": "2027-01-26T21:43:30Z",
-   "batch": 15
-  },
-  {
-   "feed": "feed-lanternfish",
-   "value": "shipping-auth.example",
-   "type": "domain",
-   "claim": "malicious",
-   "reported": "2027-01-26T23:28:08Z",
    "batch": 15
   },
   {
@@ -11316,14 +11324,6 @@
    "batch": 15
   },
   {
-   "feed": "feed-isac",
-   "value": "https://shipping-auth.example/invoice",
-   "type": "url",
-   "claim": "malicious",
-   "reported": "2027-01-27T13:24:55Z",
-   "batch": 15
-  },
-  {
    "feed": "feed-cert",
    "value": "freight-team-pay.example",
    "type": "domain",
@@ -11345,14 +11345,6 @@
    "type": "sha256",
    "claim": "malicious",
    "reported": "2027-01-27T16:51:30Z",
-   "batch": 15
-  },
-  {
-   "feed": "feed-lanternfish",
-   "value": "noreply@shipping-secure-status.example",
-   "type": "email",
-   "claim": "malicious",
-   "reported": "2027-01-27T22:24:55Z",
    "batch": 15
   },
   {
@@ -11396,14 +11388,6 @@
    "batch": 15
   },
   {
-   "feed": "feed-lanternfish",
-   "value": "invoice-msg.example",
-   "type": "domain",
-   "claim": "malicious",
-   "reported": "2027-01-28T10:31:27Z",
-   "batch": 15
-  },
-  {
    "feed": "feed-isac",
    "value": "LanternLock_7311.exe",
    "type": "filename",
@@ -11420,19 +11404,19 @@
    "batch": 15
   },
   {
+   "feed": "feed-openblock",
+   "value": "invoice-sso.example",
+   "type": "domain",
+   "claim": "malicious",
+   "reported": "2027-01-28T14:15:44Z",
+   "batch": 15
+  },
+  {
    "feed": "feed-isac",
    "value": "2001:db8:69b9::e",
    "type": "ipv6",
    "claim": "malicious",
    "reported": "2027-01-28T18:59:27Z",
-   "batch": 15
-  },
-  {
-   "feed": "feed-lanternfish",
-   "value": "https://invoice-msg.example/invoice?id=f28be6",
-   "type": "url",
-   "claim": "malicious",
-   "reported": "2027-01-28T19:03:01Z",
    "batch": 15
   },
   {
@@ -11444,11 +11428,35 @@
    "batch": 15
   },
   {
+   "feed": "feed-isac",
+   "value": "invoice-sso.example",
+   "type": "domain",
+   "claim": "malicious",
+   "reported": "2027-01-28T22:28:58Z",
+   "batch": 15
+  },
+  {
+   "feed": "feed-lanternfish",
+   "value": "scan-secure-update.example",
+   "type": "domain",
+   "claim": "malicious",
+   "reported": "2027-01-29T00:15:38Z",
+   "batch": 15
+  },
+  {
    "feed": "feed-sandbox",
    "value": "1314b2067abea08874db8e916f62fdbd1eddc36c44c470308de90b673ea54f34",
    "type": "sha256",
    "claim": "malicious",
    "reported": "2027-01-29T00:28:41Z",
+   "batch": 15
+  },
+  {
+   "feed": "feed-lanternfish",
+   "value": "noreply@scan-team.example",
+   "type": "email",
+   "claim": "malicious",
+   "reported": "2027-01-29T04:50:16Z",
    "batch": 15
   },
   {
@@ -11481,6 +11489,22 @@
    "type": "sha256",
    "claim": "malicious",
    "reported": "2027-01-29T07:52:25Z",
+   "batch": 15
+  },
+  {
+   "feed": "feed-openblock",
+   "value": "https://courier-drive.example/invoice?id=f28be6",
+   "type": "url",
+   "claim": "malicious",
+   "reported": "2027-01-29T10:00:19Z",
+   "batch": 15
+  },
+  {
+   "feed": "feed-lanternfish",
+   "value": "hr.notice@courier-drive.example",
+   "type": "email",
+   "claim": "malicious",
+   "reported": "2027-01-29T11:36:06Z",
    "batch": 15
   },
   {
@@ -11532,14 +11556,6 @@
    "batch": 15
   },
   {
-   "feed": "feed-isac",
-   "value": "https://freight-auth.example/login",
-   "type": "url",
-   "claim": "malicious",
-   "reported": "2027-01-29T23:38:34Z",
-   "batch": 15
-  },
-  {
    "feed": "feed-lanternfish",
    "value": "https://shipping-login.example/docs/view",
    "type": "url",
@@ -11564,11 +11580,11 @@
    "batch": 15
   },
   {
-   "feed": "feed-lanternfish",
-   "value": "hr.notice@invoice-msg.example",
+   "feed": "feed-isac",
+   "value": "noreply@scan-team.example",
    "type": "email",
    "claim": "malicious",
-   "reported": "2027-01-30T05:55:20Z",
+   "reported": "2027-01-30T08:35:34Z",
    "batch": 15
   },
   {
@@ -11588,6 +11604,22 @@
    "batch": 15
   },
   {
+   "feed": "feed-isac",
+   "value": "scan-secure-update.example",
+   "type": "domain",
+   "claim": "malicious",
+   "reported": "2027-01-30T19:59:31Z",
+   "batch": 15
+  },
+  {
+   "feed": "feed-isac",
+   "value": "https://docsign-payroll.example/update/check?id=cf7748",
+   "type": "url",
+   "claim": "malicious",
+   "reported": "2027-01-30T23:31:15Z",
+   "batch": 15
+  },
+  {
    "feed": "feed-lanternfish",
    "value": "shipping-msg-cloud.example",
    "type": "domain",
@@ -11601,6 +11633,14 @@
    "type": "sha256",
    "claim": "malicious",
    "reported": "2027-01-31T08:50:35Z",
+   "batch": 15
+  },
+  {
+   "feed": "feed-lanternfish",
+   "value": "invoice-sso.example",
+   "type": "domain",
+   "claim": "malicious",
+   "reported": "2027-01-31T11:00:01Z",
    "batch": 15
   },
   {
@@ -11636,11 +11676,11 @@
    "batch": 15
   },
   {
-   "feed": "feed-isac",
-   "value": "invoice-msg.example",
-   "type": "domain",
+   "feed": "feed-lanternfish",
+   "value": "https://courier-drive.example/invoice?id=f28be6",
+   "type": "url",
    "claim": "malicious",
-   "reported": "2027-01-31T21:34:23Z",
+   "reported": "2027-01-31T23:38:35Z",
    "batch": 15
   },
   {
@@ -11793,14 +11833,6 @@
    "type": "url",
    "claim": "malicious",
    "reported": "2027-02-04T10:21:00Z",
-   "batch": 16
-  },
-  {
-   "feed": "feed-isac",
-   "value": "noreply@shipping-secure-status.example",
-   "type": "email",
-   "claim": "malicious",
-   "reported": "2027-02-05T07:47:34Z",
    "batch": 16
   },
   {
@@ -13325,6 +13357,14 @@
   },
   {
    "feed": "feed-lanternfish",
+   "value": "CVE-2025-24813",
+   "type": "cve",
+   "claim": "malicious",
+   "reported": "2027-03-11T04:59:37Z",
+   "batch": 21
+  },
+  {
+   "feed": "feed-lanternfish",
    "value": "https://shipping-office-track.example/invoice?id=b182c0",
    "type": "url",
    "claim": "malicious",
@@ -13537,14 +13577,6 @@
    "type": "ip",
    "claim": "clean",
    "reported": "2027-03-12T00:00:00Z",
-   "batch": 21
-  },
-  {
-   "feed": "feed-lanternfish",
-   "value": "CVE-2021-44228",
-   "type": "cve",
-   "claim": "malicious",
-   "reported": "2027-03-12T00:06:32Z",
    "batch": 21
   },
   {
@@ -14477,26 +14509,10 @@
   },
   {
    "feed": "feed-isac",
-   "value": "CVE-2021-44228",
-   "type": "cve",
-   "claim": "malicious",
-   "reported": "2027-03-17T09:51:29Z",
-   "batch": 22
-  },
-  {
-   "feed": "feed-isac",
    "value": "cd42ecf7c314fb09a5bf9eb4872bfa75",
    "type": "md5",
    "claim": "malicious",
    "reported": "2027-03-17T09:57:12Z",
-   "batch": 22
-  },
-  {
-   "feed": "feed-cert",
-   "value": "CVE-2021-44228",
-   "type": "cve",
-   "claim": "malicious",
-   "reported": "2027-03-17T10:45:08Z",
    "batch": 22
   },
   {
@@ -16380,6 +16396,14 @@
    "batch": 23
   },
   {
+   "feed": "feed-sandbox",
+   "value": "69db871c197db7c9a5d5ad819ba6273d",
+   "type": "md5",
+   "claim": "malicious",
+   "reported": "2027-03-24T22:05:58Z",
+   "batch": 23
+  },
+  {
    "feed": "feed-lanternfish",
    "value": "https://registry-notice.example/auth/signin",
    "type": "url",
@@ -16401,14 +16425,6 @@
    "type": "filename",
    "claim": "malicious",
    "reported": "2027-03-24T23:58:41Z",
-   "batch": 23
-  },
-  {
-   "feed": "feed-sandbox",
-   "value": "778540f63b6aebf2c7142b27c1ed687e",
-   "type": "md5",
-   "claim": "malicious",
-   "reported": "2027-03-25T00:10:39Z",
    "batch": 23
   },
   {
@@ -16436,19 +16452,19 @@
    "batch": 23
   },
   {
+   "feed": "feed-sandbox",
+   "value": "82b78925c0fe5fd5747ab516039bf346fcd008fd",
+   "type": "sha1",
+   "claim": "malicious",
+   "reported": "2027-03-25T02:48:23Z",
+   "batch": 23
+  },
+  {
    "feed": "feed-lanternfish",
    "value": "https://courier-pay-payroll.example/invoice",
    "type": "url",
    "claim": "malicious",
    "reported": "2027-03-25T04:11:14Z",
-   "batch": 23
-  },
-  {
-   "feed": "feed-isac",
-   "value": "39bbae9c9fda1a4e2ffc3b87b09af8285de51684868af5b5ec03d5c44187ac6d",
-   "type": "sha256",
-   "claim": "malicious",
-   "reported": "2027-03-25T05:58:45Z",
    "batch": 23
   },
   {
@@ -16481,14 +16497,6 @@
    "type": "email",
    "claim": "malicious",
    "reported": "2027-03-25T08:20:03Z",
-   "batch": 23
-  },
-  {
-   "feed": "feed-sandbox",
-   "value": "69db871c197db7c9a5d5ad819ba6273d",
-   "type": "md5",
-   "claim": "malicious",
-   "reported": "2027-03-25T11:17:17Z",
    "batch": 23
   },
   {
@@ -16612,6 +16620,14 @@
    "batch": 23
   },
   {
+   "feed": "feed-openblock",
+   "value": "shipping-delivery.example",
+   "type": "domain",
+   "claim": "malicious",
+   "reported": "2027-03-25T18:55:58Z",
+   "batch": 23
+  },
+  {
    "feed": "feed-lanternfish",
    "value": "https://registry-delivery-cdn.example/auth/signin",
    "type": "url",
@@ -16636,6 +16652,14 @@
    "batch": 23
   },
   {
+   "feed": "feed-lanternfish",
+   "value": "https://shipping-sync.example/b/beacon",
+   "type": "url",
+   "claim": "malicious",
+   "reported": "2027-03-25T20:19:29Z",
+   "batch": 23
+  },
+  {
    "feed": "feed-openblock",
    "value": "m365-portal.example",
    "type": "domain",
@@ -16657,14 +16681,6 @@
    "type": "url",
    "claim": "malicious",
    "reported": "2027-03-25T21:03:09Z",
-   "batch": 23
-  },
-  {
-   "feed": "feed-lanternfish",
-   "value": "Global\\EmberJS_213d1ab2",
-   "type": "mutex",
-   "claim": "malicious",
-   "reported": "2027-03-25T21:13:54Z",
    "batch": 23
   },
   {
@@ -16705,14 +16721,6 @@
    "type": "url",
    "claim": "malicious",
    "reported": "2027-03-26T00:03:36Z",
-   "batch": 23
-  },
-  {
-   "feed": "feed-sandbox",
-   "value": "39bbae9c9fda1a4e2ffc3b87b09af8285de51684868af5b5ec03d5c44187ac6d",
-   "type": "sha256",
-   "claim": "malicious",
-   "reported": "2027-03-26T00:35:05Z",
    "batch": 23
   },
   {
@@ -16796,11 +16804,11 @@
    "batch": 23
   },
   {
-   "feed": "feed-openblock",
-   "value": "https://courier-share.example/auth/signin?id=82fb3c",
-   "type": "url",
+   "feed": "feed-lanternfish",
+   "value": "it-support@shipping-drive.example",
+   "type": "email",
    "claim": "malicious",
-   "reported": "2027-03-26T04:48:05Z",
+   "reported": "2027-03-26T04:53:19Z",
    "batch": 23
   },
   {
@@ -17028,14 +17036,6 @@
    "batch": 23
   },
   {
-   "feed": "feed-lanternfish",
-   "value": "39bbae9c9fda1a4e2ffc3b87b09af8285de51684868af5b5ec03d5c44187ac6d",
-   "type": "sha256",
-   "claim": "malicious",
-   "reported": "2027-03-27T03:43:44Z",
-   "batch": 23
-  },
-  {
    "feed": "feed-openblock",
    "value": "s3-hr.example",
    "type": "domain",
@@ -17212,6 +17212,14 @@
    "batch": 23
   },
   {
+   "feed": "feed-sandbox",
+   "value": "539a7dcdb3467acbf44c236722eb478c",
+   "type": "md5",
+   "claim": "malicious",
+   "reported": "2027-03-28T00:49:03Z",
+   "batch": 23
+  },
+  {
    "feed": "feed-isac",
    "value": "https://outlook-web-office-status.example/docs/view",
    "type": "url",
@@ -17233,14 +17241,6 @@
    "type": "email",
    "claim": "malicious",
    "reported": "2027-03-28T01:58:39Z",
-   "batch": 23
-  },
-  {
-   "feed": "feed-sandbox",
-   "value": "fb94530110c9b3d30997ff024465c6c98c1ae0f410dfbb1f7bc4c216b564dc3a",
-   "type": "sha256",
-   "claim": "malicious",
-   "reported": "2027-03-28T02:27:30Z",
    "batch": 23
   },
   {
@@ -17273,14 +17273,6 @@
    "type": "domain",
    "claim": "malicious",
    "reported": "2027-03-28T05:14:02Z",
-   "batch": 23
-  },
-  {
-   "feed": "feed-sandbox",
-   "value": "539a7dcdb3467acbf44c236722eb478c",
-   "type": "md5",
-   "claim": "malicious",
-   "reported": "2027-03-28T05:26:22Z",
    "batch": 23
   },
   {
@@ -17337,6 +17329,14 @@
    "type": "url",
    "claim": "malicious",
    "reported": "2027-03-28T10:28:05Z",
+   "batch": 23
+  },
+  {
+   "feed": "feed-lanternfish",
+   "value": "hr.notice@shipping-sync-hr.example",
+   "type": "email",
+   "claim": "malicious",
+   "reported": "2027-03-28T11:45:38Z",
    "batch": 23
   },
   {
@@ -17460,14 +17460,6 @@
    "batch": 23
   },
   {
-   "feed": "feed-lanternfish",
-   "value": "https://docsign-sync.example/docs/view",
-   "type": "url",
-   "claim": "malicious",
-   "reported": "2027-03-29T03:55:46Z",
-   "batch": 23
-  },
-  {
    "feed": "feed-openblock",
    "value": "https://npm-drive.example/dl/setup",
    "type": "url",
@@ -17532,6 +17524,14 @@
    "batch": 24
   },
   {
+   "feed": "feed-lanternfish",
+   "value": "3072:ZDc0YTBkY2Y1OGJkMzJlMjk2MWM5ZTNkMzQzNzE2:ZGI1MmNkNzlkODVkMTg1ZD",
+   "type": "ssdeep",
+   "claim": "malicious",
+   "reported": "2027-03-29T09:33:42Z",
+   "batch": 24
+  },
+  {
    "feed": "feed-openblock",
    "value": "mfa-msg.example",
    "type": "domain",
@@ -17553,6 +17553,14 @@
    "type": "ssdeep",
    "claim": "malicious",
    "reported": "2027-03-29T10:30:39Z",
+   "batch": 24
+  },
+  {
+   "feed": "feed-openblock",
+   "value": "https://courier-share.example/dl/setup?id=82fb3c",
+   "type": "url",
+   "claim": "malicious",
+   "reported": "2027-03-29T10:47:53Z",
    "batch": 24
   },
   {
@@ -17625,6 +17633,14 @@
    "type": "ip",
    "claim": "malicious",
    "reported": "2027-03-29T15:39:33Z",
+   "batch": 24
+  },
+  {
+   "feed": "feed-isac",
+   "value": "shipping-delivery.example",
+   "type": "domain",
+   "claim": "malicious",
+   "reported": "2027-03-29T15:43:26Z",
    "batch": 24
   },
   {
@@ -17721,14 +17737,6 @@
    "type": "domain",
    "claim": "malicious",
    "reported": "2027-03-29T23:26:54Z",
-   "batch": 24
-  },
-  {
-   "feed": "feed-sandbox",
-   "value": "38ceba47921543ac50f013e8ad60e78beba2b28e",
-   "type": "sha1",
-   "claim": "malicious",
-   "reported": "2027-03-30T01:03:04Z",
    "batch": 24
   },
   {
@@ -17956,14 +17964,6 @@
    "batch": 24
   },
   {
-   "feed": "feed-isac",
-   "value": "QakBot/3.8 (compatible)",
-   "type": "user-agent",
-   "claim": "malicious",
-   "reported": "2027-03-30T18:55:00Z",
-   "batch": 24
-  },
-  {
    "feed": "feed-lanternfish",
    "value": "msoffice-relay.example",
    "type": "domain",
@@ -17985,14 +17985,6 @@
    "type": "ipv6",
    "claim": "malicious",
    "reported": "2027-03-30T20:28:10Z",
-   "batch": 24
-  },
-  {
-   "feed": "feed-isac",
-   "value": "38ceba47921543ac50f013e8ad60e78beba2b28e",
-   "type": "sha1",
-   "claim": "malicious",
-   "reported": "2027-03-30T20:50:29Z",
    "batch": 24
   },
   {
@@ -18049,14 +18041,6 @@
    "type": "url",
    "claim": "malicious",
    "reported": "2027-03-31T02:44:10Z",
-   "batch": 24
-  },
-  {
-   "feed": "feed-lanternfish",
-   "value": "fb94530110c9b3d30997ff024465c6c98c1ae0f410dfbb1f7bc4c216b564dc3a",
-   "type": "sha256",
-   "claim": "malicious",
-   "reported": "2027-03-31T03:57:26Z",
    "batch": 24
   },
   {
@@ -18356,6 +18340,14 @@
    "batch": 24
   },
   {
+   "feed": "feed-lanternfish",
+   "value": "4b19160c72a9e64a47aa7d9da97b6082",
+   "type": "ja3s",
+   "claim": "malicious",
+   "reported": "2027-04-01T08:55:20Z",
+   "batch": 24
+  },
+  {
    "feed": "feed-sandbox",
    "value": "2aeeab60794af00c6930fedb72da9160ab2c1b336e32261a572343da780f7d62",
    "type": "sha256",
@@ -18409,14 +18401,6 @@
    "type": "domain",
    "claim": "malicious",
    "reported": "2027-04-01T16:15:14Z",
-   "batch": 24
-  },
-  {
-   "feed": "feed-lanternfish",
-   "value": "https://courier-hr.example/share/open?id=69f922",
-   "type": "url",
-   "claim": "malicious",
-   "reported": "2027-04-01T16:29:26Z",
    "batch": 24
   },
   {
@@ -18476,6 +18460,14 @@
    "batch": 24
   },
   {
+   "feed": "feed-sandbox",
+   "value": "fe67d779966784a0b72090920e9581ba81892541",
+   "type": "sha1",
+   "claim": "malicious",
+   "reported": "2027-04-01T20:49:19Z",
+   "batch": 24
+  },
+  {
    "feed": "feed-lanternfish",
    "value": "DS_LoomShell_5c17",
    "type": "yara",
@@ -18524,19 +18516,19 @@
    "batch": 24
   },
   {
-   "feed": "feed-sandbox",
-   "value": "e934c87d9ad5fafacb04adf3a4c94a216b6cfb59f45b5640779df6f145ff0b43",
-   "type": "sha256",
-   "claim": "malicious",
-   "reported": "2027-04-02T05:50:27Z",
-   "batch": 24
-  },
-  {
    "feed": "feed-lanternfish",
    "value": "billing@vpn-mail.example",
    "type": "email",
    "claim": "malicious",
    "reported": "2027-04-02T06:15:37Z",
+   "batch": 24
+  },
+  {
+   "feed": "feed-isac",
+   "value": "539a7dcdb3467acbf44c236722eb478c",
+   "type": "md5",
+   "claim": "malicious",
+   "reported": "2027-04-02T07:39:11Z",
    "batch": 24
   },
   {
@@ -18596,14 +18588,6 @@
    "batch": 24
   },
   {
-   "feed": "feed-isac",
-   "value": "539a7dcdb3467acbf44c236722eb478c",
-   "type": "md5",
-   "claim": "malicious",
-   "reported": "2027-04-02T12:16:30Z",
-   "batch": 24
-  },
-  {
    "feed": "feed-cert",
    "value": "winsvc-verify.example",
    "type": "domain",
@@ -18657,6 +18641,22 @@
    "type": "domain",
    "claim": "malicious",
    "reported": "2027-04-02T15:48:26Z",
+   "batch": 24
+  },
+  {
+   "feed": "feed-isac",
+   "value": "3072:ZDc0YTBkY2Y1OGJkMzJlMjk2MWM5ZTNkMzQzNzE2:ZGI1MmNkNzlkODVkMTg1ZD",
+   "type": "ssdeep",
+   "claim": "malicious",
+   "reported": "2027-04-02T15:49:11Z",
+   "batch": 24
+  },
+  {
+   "feed": "feed-isac",
+   "value": "noreply@docsign-sync.example",
+   "type": "email",
+   "claim": "malicious",
+   "reported": "2027-04-02T16:27:41Z",
    "batch": 24
   },
   {
@@ -18777,6 +18777,14 @@
    "type": "domain",
    "claim": "malicious",
    "reported": "2027-04-02T21:44:24Z",
+   "batch": 24
+  },
+  {
+   "feed": "feed-openblock",
+   "value": "https://shipping-drive.example/auth/signin?id=514dad",
+   "type": "url",
+   "claim": "malicious",
+   "reported": "2027-04-02T21:59:31Z",
    "batch": 24
   },
   {
@@ -18908,6 +18916,14 @@
    "batch": 24
   },
   {
+   "feed": "feed-openblock",
+   "value": "https://invoice-login.example/invoice",
+   "type": "url",
+   "claim": "malicious",
+   "reported": "2027-04-03T08:27:30Z",
+   "batch": 24
+  },
+  {
    "feed": "feed-isac",
    "value": "msoffice-auth.example",
    "type": "domain",
@@ -18929,14 +18945,6 @@
    "type": "domain",
    "claim": "malicious",
    "reported": "2027-04-03T09:18:22Z",
-   "batch": 24
-  },
-  {
-   "feed": "feed-openblock",
-   "value": "https://invoice-support.example/track",
-   "type": "url",
-   "claim": "malicious",
-   "reported": "2027-04-03T10:13:44Z",
    "batch": 24
   },
   {
@@ -18972,6 +18980,14 @@
    "batch": 24
   },
   {
+   "feed": "feed-lanternfish",
+   "value": "12288:MmRlMDY0MTQ0NDVhMDlmZTQ0MDVkODQzOWVmYzcz:ODhkNGNlMzgwZDhjYzEwYj",
+   "type": "ssdeep",
+   "claim": "malicious",
+   "reported": "2027-04-03T13:04:55Z",
+   "batch": 24
+  },
+  {
    "feed": "feed-isac",
    "value": "2001:db8:095c::7",
    "type": "ipv6",
@@ -19001,14 +19017,6 @@
    "type": "ipv6",
    "claim": "malicious",
    "reported": "2027-04-03T17:50:19Z",
-   "batch": 24
-  },
-  {
-   "feed": "feed-cert",
-   "value": "e934c87d9ad5fafacb04adf3a4c94a216b6cfb59f45b5640779df6f145ff0b43",
-   "type": "sha256",
-   "claim": "malicious",
-   "reported": "2027-04-03T18:31:12Z",
    "batch": 24
   },
   {
@@ -19076,14 +19084,6 @@
    "batch": 24
   },
   {
-   "feed": "feed-openblock",
-   "value": "https://freight-box.example/update/check",
-   "type": "url",
-   "claim": "malicious",
-   "reported": "2027-04-03T23:01:38Z",
-   "batch": 24
-  },
-  {
    "feed": "feed-sandbox",
    "value": "b6271a9274fb34c2c946719a60286e9855d7d51721c4f73f10c744c84bae1364",
    "type": "sha256",
@@ -19105,6 +19105,14 @@
    "type": "md5",
    "claim": "malicious",
    "reported": "2027-04-04T02:10:27Z",
+   "batch": 24
+  },
+  {
+   "feed": "feed-isac",
+   "value": "4b19160c72a9e64a47aa7d9da97b6082",
+   "type": "ja3s",
+   "claim": "malicious",
+   "reported": "2027-04-04T02:14:02Z",
    "batch": 24
   },
   {
@@ -19252,6 +19260,14 @@
    "batch": 24
   },
   {
+   "feed": "feed-lanternfish",
+   "value": "adbd1a51df4e0b65ab5276694b34215edb51614c00a66cf913ba29cf44fc0f4d",
+   "type": "sha256",
+   "claim": "malicious",
+   "reported": "2027-04-04T10:11:42Z",
+   "batch": 24
+  },
+  {
    "feed": "feed-openblock",
    "value": "https://scan-node-team.example/dl/setup?id=5d8d0d",
    "type": "url",
@@ -19293,10 +19309,10 @@
   },
   {
    "feed": "feed-isac",
-   "value": "fb94530110c9b3d30997ff024465c6c98c1ae0f410dfbb1f7bc4c216b564dc3a",
-   "type": "sha256",
+   "value": "https://courier-office.example/dl/setup?id=e99739",
+   "type": "url",
    "claim": "malicious",
-   "reported": "2027-04-04T14:56:25Z",
+   "reported": "2027-04-04T12:22:43Z",
    "batch": 24
   },
   {
@@ -19313,6 +19329,14 @@
    "type": "ssdeep",
    "claim": "malicious",
    "reported": "2027-04-04T16:43:15Z",
+   "batch": 24
+  },
+  {
+   "feed": "feed-sandbox",
+   "value": "adbd1a51df4e0b65ab5276694b34215edb51614c00a66cf913ba29cf44fc0f4d",
+   "type": "sha256",
+   "claim": "malicious",
+   "reported": "2027-04-04T17:58:55Z",
    "batch": 24
   },
   {
@@ -19380,19 +19404,19 @@
    "batch": 24
   },
   {
+   "feed": "feed-lanternfish",
+   "value": "https://invoice-login.example/invoice",
+   "type": "url",
+   "claim": "malicious",
+   "reported": "2027-04-05T02:17:50Z",
+   "batch": 24
+  },
+  {
    "feed": "feed-openblock",
    "value": "https://winsvc-login.example/dl/setup",
    "type": "url",
    "claim": "malicious",
    "reported": "2027-04-05T03:55:48Z",
-   "batch": 24
-  },
-  {
-   "feed": "feed-lanternfish",
-   "value": "e934c87d9ad5fafacb04adf3a4c94a216b6cfb59f45b5640779df6f145ff0b43",
-   "type": "sha256",
-   "claim": "malicious",
-   "reported": "2027-04-05T04:08:28Z",
    "batch": 24
   },
   {
@@ -19433,14 +19457,6 @@
    "type": "url",
    "claim": "malicious",
    "reported": "2027-04-05T05:17:46Z",
-   "batch": 24
-  },
-  {
-   "feed": "feed-lanternfish",
-   "value": "freight-update.example",
-   "type": "domain",
-   "claim": "malicious",
-   "reported": "2027-04-05T05:41:07Z",
    "batch": 24
   },
   {
@@ -19548,14 +19564,6 @@
    "batch": 25
   },
   {
-   "feed": "feed-sandbox",
-   "value": "6b0baede55038454ecfc120fe7057177",
-   "type": "md5",
-   "claim": "malicious",
-   "reported": "2027-04-05T12:07:55Z",
-   "batch": 25
-  },
-  {
    "feed": "feed-openblock",
    "value": "https://edgeapi-hr.example/invoice?id=f5731b",
    "type": "url",
@@ -19637,10 +19645,34 @@
   },
   {
    "feed": "feed-lanternfish",
+   "value": "invoice_viewer_fb94.js",
+   "type": "filename",
+   "claim": "malicious",
+   "reported": "2027-04-05T21:34:45Z",
+   "batch": 25
+  },
+  {
+   "feed": "feed-lanternfish",
    "value": "https://mfa-sso.example/invoice",
    "type": "url",
    "claim": "malicious",
    "reported": "2027-04-05T21:43:13Z",
+   "batch": 25
+  },
+  {
+   "feed": "feed-sandbox",
+   "value": "fb94530110c9b3d30997ff024465c6c98c1ae0f410dfbb1f7bc4c216b564dc3a",
+   "type": "sha256",
+   "claim": "malicious",
+   "reported": "2027-04-05T22:12:23Z",
+   "batch": 25
+  },
+  {
+   "feed": "feed-lanternfish",
+   "value": "courier-office.example",
+   "type": "domain",
+   "claim": "malicious",
+   "reported": "2027-04-05T23:02:08Z",
    "batch": 25
   },
   {
@@ -19681,14 +19713,6 @@
    "type": "url",
    "claim": "malicious",
    "reported": "2027-04-06T00:03:53Z",
-   "batch": 25
-  },
-  {
-   "feed": "feed-lanternfish",
-   "value": "1daabe587f3b79148a2416fe7565de26",
-   "type": "ja3",
-   "claim": "malicious",
-   "reported": "2027-04-06T00:48:18Z",
    "batch": 25
   },
   {
@@ -19737,14 +19761,6 @@
    "type": "md5",
    "claim": "malicious",
    "reported": "2027-04-06T04:26:30Z",
-   "batch": 25
-  },
-  {
-   "feed": "feed-lanternfish",
-   "value": "https://invoice-support.example/track",
-   "type": "url",
-   "claim": "malicious",
-   "reported": "2027-04-06T04:49:00Z",
    "batch": 25
   },
   {
@@ -19825,14 +19841,6 @@
    "type": "ipv6",
    "claim": "malicious",
    "reported": "2027-04-06T10:05:15Z",
-   "batch": 25
-  },
-  {
-   "feed": "feed-lanternfish",
-   "value": "https://freight-box.example/update/check",
-   "type": "url",
-   "claim": "malicious",
-   "reported": "2027-04-06T10:33:46Z",
    "batch": 25
   },
   {
@@ -19964,6 +19972,14 @@
    "batch": 25
   },
   {
+   "feed": "feed-lanternfish",
+   "value": "noreply@docsign-sync.example",
+   "type": "email",
+   "claim": "malicious",
+   "reported": "2027-04-06T20:03:13Z",
+   "batch": 25
+  },
+  {
    "feed": "feed-cert",
    "value": "5bd1b31d592c093c3ea7cf5b1012aa46c0f4a0a7e71fc0aea9b6025e84441638",
    "type": "sha256",
@@ -20005,22 +20021,6 @@
   },
   {
    "feed": "feed-lanternfish",
-   "value": "6144:MmRlMDY0MTQ0NDVhMDlmZTQ0MDVkODQzOWVmYzcz:ODhkNGNlMzgwZDhjYzEwYj",
-   "type": "ssdeep",
-   "claim": "malicious",
-   "reported": "2027-04-07T02:24:59Z",
-   "batch": 25
-  },
-  {
-   "feed": "feed-lanternfish",
-   "value": "6b0baede55038454ecfc120fe7057177",
-   "type": "md5",
-   "claim": "malicious",
-   "reported": "2027-04-07T02:44:02Z",
-   "batch": 25
-  },
-  {
-   "feed": "feed-lanternfish",
    "value": "winsvc-secure.example",
    "type": "domain",
    "claim": "malicious",
@@ -20033,14 +20033,6 @@
    "type": "md5",
    "claim": "malicious",
    "reported": "2027-04-07T03:23:25Z",
-   "batch": 25
-  },
-  {
-   "feed": "feed-lanternfish",
-   "value": "courier-hr.example",
-   "type": "domain",
-   "claim": "malicious",
-   "reported": "2027-04-07T03:36:40Z",
    "batch": 25
   },
   {
@@ -20073,14 +20065,6 @@
    "type": "url",
    "claim": "malicious",
    "reported": "2027-04-07T05:27:11Z",
-   "batch": 25
-  },
-  {
-   "feed": "feed-sandbox",
-   "value": "fe67d779966784a0b72090920e9581ba81892541",
-   "type": "sha1",
-   "claim": "malicious",
-   "reported": "2027-04-07T05:44:00Z",
    "batch": 25
   },
   {
@@ -20148,11 +20132,35 @@
    "batch": 25
   },
   {
+   "feed": "feed-sandbox",
+   "value": "e934c87d9ad5fafacb04adf3a4c94a216b6cfb59f45b5640779df6f145ff0b43",
+   "type": "sha256",
+   "claim": "malicious",
+   "reported": "2027-04-07T08:36:18Z",
+   "batch": 25
+  },
+  {
    "feed": "feed-isac",
    "value": "https://edgeapi-api.example/login",
    "type": "url",
    "claim": "malicious",
    "reported": "2027-04-07T08:39:45Z",
+   "batch": 25
+  },
+  {
+   "feed": "feed-lanternfish",
+   "value": "https://freight-sync.example/update/check?id=1897ac",
+   "type": "url",
+   "claim": "malicious",
+   "reported": "2027-04-07T10:07:35Z",
+   "batch": 25
+  },
+  {
+   "feed": "feed-sandbox",
+   "value": "6b0baede55038454ecfc120fe7057177",
+   "type": "md5",
+   "claim": "malicious",
+   "reported": "2027-04-07T10:24:58Z",
    "batch": 25
   },
   {
@@ -20196,11 +20204,11 @@
    "batch": 25
   },
   {
-   "feed": "feed-lanternfish",
-   "value": "adbd1a51df4e0b65ab5276694b34215edb51614c00a66cf913ba29cf44fc0f4d",
-   "type": "sha256",
+   "feed": "feed-sandbox",
+   "value": "778540f63b6aebf2c7142b27c1ed687e",
+   "type": "md5",
    "claim": "malicious",
-   "reported": "2027-04-07T13:25:02Z",
+   "reported": "2027-04-07T11:32:40Z",
    "batch": 25
   },
   {
@@ -20217,6 +20225,14 @@
    "type": "email",
    "claim": "clean",
    "reported": "2027-04-07T13:58:20Z",
+   "batch": 25
+  },
+  {
+   "feed": "feed-lanternfish",
+   "value": "https://courier-office.example/dl/setup?id=e99739",
+   "type": "url",
+   "claim": "malicious",
+   "reported": "2027-04-07T14:31:06Z",
    "batch": 25
   },
   {
@@ -20268,22 +20284,6 @@
    "batch": 25
   },
   {
-   "feed": "feed-sandbox",
-   "value": "adbd1a51df4e0b65ab5276694b34215edb51614c00a66cf913ba29cf44fc0f4d",
-   "type": "sha256",
-   "claim": "malicious",
-   "reported": "2027-04-07T21:12:15Z",
-   "batch": 25
-  },
-  {
-   "feed": "feed-lanternfish",
-   "value": "https://shipping-sync.example/update/check",
-   "type": "url",
-   "claim": "malicious",
-   "reported": "2027-04-07T21:23:51Z",
-   "batch": 25
-  },
-  {
    "feed": "feed-isac",
    "value": "https://update-files.example/dl/setup",
    "type": "url",
@@ -20313,14 +20313,6 @@
    "type": "domain",
    "claim": "malicious",
    "reported": "2027-04-08T00:37:49Z",
-   "batch": 25
-  },
-  {
-   "feed": "feed-isac",
-   "value": "https://shipping-sync.example/update/check",
-   "type": "url",
-   "claim": "malicious",
-   "reported": "2027-04-08T01:55:01Z",
    "batch": 25
   },
   {
@@ -20412,19 +20404,19 @@
    "batch": 25
   },
   {
+   "feed": "feed-isac",
+   "value": "invoice-login.example",
+   "type": "domain",
+   "claim": "malicious",
+   "reported": "2027-04-08T08:26:48Z",
+   "batch": 25
+  },
+  {
    "feed": "feed-lanternfish",
    "value": "https://winsvc-login.example/dl/setup",
    "type": "url",
    "claim": "malicious",
    "reported": "2027-04-08T08:32:21Z",
-   "batch": 25
-  },
-  {
-   "feed": "feed-sandbox",
-   "value": "fe3c96f691266cfcd8cf967a4a113dd00950142d",
-   "type": "sha1",
-   "claim": "malicious",
-   "reported": "2027-04-08T08:36:13Z",
    "batch": 25
   },
   {
@@ -20457,14 +20449,6 @@
    "type": "ip",
    "claim": "malicious",
    "reported": "2027-04-08T09:03:00Z",
-   "batch": 25
-  },
-  {
-   "feed": "feed-lanternfish",
-   "value": "DS_LanternLock_a24c",
-   "type": "yara",
-   "claim": "malicious",
-   "reported": "2027-04-08T10:00:08Z",
    "batch": 25
   },
   {
@@ -20692,11 +20676,11 @@
    "batch": 25
   },
   {
-   "feed": "feed-openblock",
-   "value": "https://shipping-sync.example/update/check",
-   "type": "url",
+   "feed": "feed-cert",
+   "value": "e934c87d9ad5fafacb04adf3a4c94a216b6cfb59f45b5640779df6f145ff0b43",
+   "type": "sha256",
    "claim": "malicious",
-   "reported": "2027-04-08T21:48:18Z",
+   "reported": "2027-04-08T21:17:03Z",
    "batch": 25
   },
   {
@@ -20717,10 +20701,26 @@
   },
   {
    "feed": "feed-lanternfish",
+   "value": "fb94530110c9b3d30997ff024465c6c98c1ae0f410dfbb1f7bc4c216b564dc3a",
+   "type": "sha256",
+   "claim": "malicious",
+   "reported": "2027-04-08T23:42:19Z",
+   "batch": 25
+  },
+  {
+   "feed": "feed-lanternfish",
    "value": "vpn-cdn-api.example",
    "type": "domain",
    "claim": "malicious",
    "reported": "2027-04-09T00:27:58Z",
+   "batch": 25
+  },
+  {
+   "feed": "feed-lanternfish",
+   "value": "6b0baede55038454ecfc120fe7057177",
+   "type": "md5",
+   "claim": "malicious",
+   "reported": "2027-04-09T01:01:05Z",
    "batch": 25
   },
   {
@@ -20956,6 +20956,14 @@
    "batch": 25
   },
   {
+   "feed": "feed-isac",
+   "value": "fe67d779966784a0b72090920e9581ba81892541",
+   "type": "sha1",
+   "claim": "malicious",
+   "reported": "2027-04-09T18:09:55Z",
+   "batch": 25
+  },
+  {
    "feed": "feed-cert",
    "value": "update-secure.example",
    "type": "domain",
@@ -21100,6 +21108,14 @@
    "batch": 25
   },
   {
+   "feed": "feed-lanternfish",
+   "value": "e934c87d9ad5fafacb04adf3a4c94a216b6cfb59f45b5640779df6f145ff0b43",
+   "type": "sha256",
+   "claim": "malicious",
+   "reported": "2027-04-10T06:54:19Z",
+   "batch": 25
+  },
+  {
    "feed": "feed-openblock",
    "value": "https://intune-track-office.example/api/keep.php?id=aa17be",
    "type": "url",
@@ -21129,6 +21145,14 @@
    "type": "domain",
    "claim": "malicious",
    "reported": "2027-04-10T09:21:00Z",
+   "batch": 25
+  },
+  {
+   "feed": "feed-isac",
+   "value": "adbd1a51df4e0b65ab5276694b34215edb51614c00a66cf913ba29cf44fc0f4d",
+   "type": "sha256",
+   "claim": "malicious",
+   "reported": "2027-04-10T09:31:37Z",
    "batch": 25
   },
   {
@@ -21165,14 +21189,6 @@
   },
   {
    "feed": "feed-isac",
-   "value": "1daabe587f3b79148a2416fe7565de26",
-   "type": "ja3",
-   "claim": "malicious",
-   "reported": "2027-04-10T13:31:49Z",
-   "batch": 25
-  },
-  {
-   "feed": "feed-isac",
    "value": "192.0.2.67",
    "type": "ip",
    "claim": "malicious",
@@ -21193,6 +21209,14 @@
    "type": "url",
    "claim": "malicious",
    "reported": "2027-04-10T16:39:37Z",
+   "batch": 25
+  },
+  {
+   "feed": "feed-lanternfish",
+   "value": "DS_LanternLock_a24c",
+   "type": "yara",
+   "claim": "malicious",
+   "reported": "2027-04-10T17:02:54Z",
    "batch": 25
   },
   {
@@ -21217,14 +21241,6 @@
    "type": "ipv6",
    "claim": "malicious",
    "reported": "2027-04-10T20:30:16Z",
-   "batch": 25
-  },
-  {
-   "feed": "feed-lanternfish",
-   "value": "fe3c96f691266cfcd8cf967a4a113dd00950142d",
-   "type": "sha1",
-   "claim": "malicious",
-   "reported": "2027-04-10T20:33:02Z",
    "batch": 25
   },
   {
@@ -21404,14 +21420,6 @@
    "batch": 25
   },
   {
-   "feed": "feed-isac",
-   "value": "courier-hr.example",
-   "type": "domain",
-   "claim": "malicious",
-   "reported": "2027-04-11T16:44:50Z",
-   "batch": 25
-  },
-  {
    "feed": "feed-openblock",
    "value": "https://m365-msg-drive.example/invoice?id=0037c0",
    "type": "url",
@@ -21473,14 +21481,6 @@
    "type": "email",
    "claim": "malicious",
    "reported": "2027-04-11T21:34:21Z",
-   "batch": 25
-  },
-  {
-   "feed": "feed-isac",
-   "value": "DS_LanternLock_a24c",
-   "type": "yara",
-   "claim": "malicious",
-   "reported": "2027-04-11T23:57:32Z",
    "batch": 25
   },
   {
@@ -21885,14 +21885,6 @@
   },
   {
    "feed": "feed-lanternfish",
-   "value": "4b19160c72a9e64a47aa7d9da97b6082",
-   "type": "ja3s",
-   "claim": "malicious",
-   "reported": "2027-04-12T20:26:38Z",
-   "batch": 26
-  },
-  {
-   "feed": "feed-lanternfish",
    "value": "2001:db8:4284::7",
    "type": "ipv6",
    "claim": "malicious",
@@ -21977,6 +21969,14 @@
    "type": "mutex",
    "claim": "malicious",
    "reported": "2027-04-13T04:12:27Z",
+   "batch": 26
+  },
+  {
+   "feed": "feed-isac",
+   "value": "39bbae9c9fda1a4e2ffc3b87b09af8285de51684868af5b5ec03d5c44187ac6d",
+   "type": "sha256",
+   "claim": "malicious",
+   "reported": "2027-04-13T04:47:43Z",
    "batch": 26
   },
   {
@@ -22220,6 +22220,14 @@
    "batch": 26
   },
   {
+   "feed": "feed-isac",
+   "value": "fb94530110c9b3d30997ff024465c6c98c1ae0f410dfbb1f7bc4c216b564dc3a",
+   "type": "sha256",
+   "claim": "malicious",
+   "reported": "2027-04-13T10:41:18Z",
+   "batch": 26
+  },
+  {
    "feed": "feed-lanternfish",
    "value": "93c8d6231b309e0bac99fc8cc1c3bd3fcc9cf261b43d424dfa05e614332967fe",
    "type": "sha256",
@@ -22245,14 +22253,6 @@
   },
   {
    "feed": "feed-isac",
-   "value": "adbd1a51df4e0b65ab5276694b34215edb51614c00a66cf913ba29cf44fc0f4d",
-   "type": "sha256",
-   "claim": "malicious",
-   "reported": "2027-04-13T12:44:57Z",
-   "batch": 26
-  },
-  {
-   "feed": "feed-isac",
    "value": "payments@teams-meet-portal.example",
    "type": "email",
    "claim": "malicious",
@@ -22260,11 +22260,11 @@
    "batch": 26
   },
   {
-   "feed": "feed-lanternfish",
-   "value": "invoice-support.example",
-   "type": "domain",
+   "feed": "feed-sandbox",
+   "value": "fe3c96f691266cfcd8cf967a4a113dd00950142d",
+   "type": "sha1",
    "claim": "malicious",
-   "reported": "2027-04-13T14:08:27Z",
+   "reported": "2027-04-13T14:14:25Z",
    "batch": 26
   },
   {
@@ -22293,14 +22293,6 @@
   },
   {
    "feed": "feed-lanternfish",
-   "value": "https://shipping-sync-hr.example/docs/view",
-   "type": "url",
-   "claim": "malicious",
-   "reported": "2027-04-13T15:40:00Z",
-   "batch": 26
-  },
-  {
-   "feed": "feed-lanternfish",
    "value": "203.0.113.1",
    "type": "ip",
    "claim": "malicious",
@@ -22321,6 +22313,14 @@
    "type": "domain",
    "claim": "malicious",
    "reported": "2027-04-13T17:17:24Z",
+   "batch": 26
+  },
+  {
+   "feed": "feed-openblock",
+   "value": "https://shipping-sync-hr.example/b/beacon",
+   "type": "url",
+   "claim": "malicious",
+   "reported": "2027-04-13T18:02:31Z",
    "batch": 26
   },
   {
@@ -22372,11 +22372,27 @@
    "batch": 26
   },
   {
+   "feed": "feed-sandbox",
+   "value": "39bbae9c9fda1a4e2ffc3b87b09af8285de51684868af5b5ec03d5c44187ac6d",
+   "type": "sha256",
+   "claim": "malicious",
+   "reported": "2027-04-13T23:24:03Z",
+   "batch": 26
+  },
+  {
    "feed": "feed-lanternfish",
    "value": "https://wsus-verify.example/share/open?id=bdd2d2",
    "type": "url",
    "claim": "malicious",
    "reported": "2027-04-13T23:31:10Z",
+   "batch": 26
+  },
+  {
+   "feed": "feed-lanternfish",
+   "value": "Global\\EmberJS_213d1ab2",
+   "type": "mutex",
+   "claim": "malicious",
+   "reported": "2027-04-14T00:29:27Z",
    "batch": 26
   },
   {
@@ -22417,6 +22433,14 @@
    "type": "email",
    "claim": "malicious",
    "reported": "2027-04-14T06:45:44Z",
+   "batch": 26
+  },
+  {
+   "feed": "feed-isac",
+   "value": "DS_LanternLock_a24c",
+   "type": "yara",
+   "claim": "malicious",
+   "reported": "2027-04-14T07:00:18Z",
    "batch": 26
   },
   {
@@ -22693,6 +22717,22 @@
   },
   {
    "feed": "feed-isac",
+   "value": "https://docsign-sync.example/dl/setup?id=76784d",
+   "type": "url",
+   "claim": "malicious",
+   "reported": "2027-04-14T19:59:20Z",
+   "batch": 26
+  },
+  {
+   "feed": "feed-sandbox",
+   "value": "38ceba47921543ac50f013e8ad60e78beba2b28e",
+   "type": "sha1",
+   "claim": "malicious",
+   "reported": "2027-04-14T19:59:38Z",
+   "batch": 26
+  },
+  {
+   "feed": "feed-isac",
    "value": "docsign-docs.example",
    "type": "domain",
    "claim": "malicious",
@@ -22724,6 +22764,14 @@
    "batch": 26
   },
   {
+   "feed": "feed-lanternfish",
+   "value": "39bbae9c9fda1a4e2ffc3b87b09af8285de51684868af5b5ec03d5c44187ac6d",
+   "type": "sha256",
+   "claim": "malicious",
+   "reported": "2027-04-15T02:32:42Z",
+   "batch": 26
+  },
+  {
    "feed": "feed-cert",
    "value": "vpn-cdn-api.example",
    "type": "domain",
@@ -22732,19 +22780,19 @@
    "batch": 26
   },
   {
-   "feed": "feed-isac",
-   "value": "fe67d779966784a0b72090920e9581ba81892541",
-   "type": "sha1",
-   "claim": "malicious",
-   "reported": "2027-04-15T03:04:36Z",
-   "batch": 26
-  },
-  {
    "feed": "feed-lanternfish",
    "value": "remit-team.example",
    "type": "domain",
    "claim": "malicious",
    "reported": "2027-04-15T04:26:58Z",
+   "batch": 26
+  },
+  {
+   "feed": "feed-lanternfish",
+   "value": "1daabe587f3b79148a2416fe7565de26",
+   "type": "ja3",
+   "claim": "malicious",
+   "reported": "2027-04-15T05:28:05Z",
    "batch": 26
   },
   {
@@ -22877,26 +22925,10 @@
   },
   {
    "feed": "feed-isac",
-   "value": "4b19160c72a9e64a47aa7d9da97b6082",
-   "type": "ja3s",
+   "value": "38ceba47921543ac50f013e8ad60e78beba2b28e",
+   "type": "sha1",
    "claim": "malicious",
-   "reported": "2027-04-15T13:45:20Z",
-   "batch": 26
-  },
-  {
-   "feed": "feed-lanternfish",
-   "value": "1536:ZTJkNGRmNmU2OTJmMTI5N2U4NDk3N2QwM2NmZmZh:Mzc1MDgwZDEwMTZjOTQxMD",
-   "type": "ssdeep",
-   "claim": "malicious",
-   "reported": "2027-04-15T15:38:36Z",
-   "batch": 26
-  },
-  {
-   "feed": "feed-lanternfish",
-   "value": "invoice_viewer_fb94.js",
-   "type": "filename",
-   "claim": "malicious",
-   "reported": "2027-04-15T16:24:40Z",
+   "reported": "2027-04-15T15:47:03Z",
    "batch": 26
   },
   {
@@ -22956,11 +22988,11 @@
    "batch": 26
   },
   {
-   "feed": "feed-sandbox",
-   "value": "82b78925c0fe5fd5747ab516039bf346fcd008fd",
+   "feed": "feed-lanternfish",
+   "value": "fe3c96f691266cfcd8cf967a4a113dd00950142d",
    "type": "sha1",
    "claim": "malicious",
-   "reported": "2027-04-16T01:50:06Z",
+   "reported": "2027-04-16T02:11:14Z",
    "batch": 26
   },
   {
@@ -23049,14 +23081,6 @@
    "type": "url",
    "claim": "malicious",
    "reported": "2027-04-16T16:12:31Z",
-   "batch": 26
-  },
-  {
-   "feed": "feed-openblock",
-   "value": "https://freight-sync.example/b/beacon",
-   "type": "url",
-   "claim": "malicious",
-   "reported": "2027-04-16T16:39:17Z",
    "batch": 26
   },
   {
@@ -23185,6 +23209,14 @@
    "type": "md5",
    "claim": "malicious",
    "reported": "2027-04-17T01:18:22Z",
+   "batch": 26
+  },
+  {
+   "feed": "feed-lanternfish",
+   "value": "https://docsign-sync.example/dl/setup?id=76784d",
+   "type": "url",
+   "claim": "malicious",
+   "reported": "2027-04-17T01:42:06Z",
    "batch": 26
   },
   {
@@ -23412,6 +23444,14 @@
    "batch": 26
   },
   {
+   "feed": "feed-lanternfish",
+   "value": "https://shipping-delivery.example/api/keep.php",
+   "type": "url",
+   "claim": "malicious",
+   "reported": "2027-04-18T00:13:34Z",
+   "batch": 26
+  },
+  {
    "feed": "feed-openblock",
    "value": "https://vendor-msg-secure.example/share/open?id=e90649",
    "type": "url",
@@ -23628,6 +23668,14 @@
    "batch": 26
   },
   {
+   "feed": "feed-isac",
+   "value": "DS_QakBot_7e1e",
+   "type": "yara",
+   "claim": "malicious",
+   "reported": "2027-04-19T02:01:06Z",
+   "batch": 26
+  },
+  {
    "feed": "feed-lanternfish",
    "value": "https://remit-office.example/b/beacon?id=0abc72",
    "type": "url",
@@ -23756,14 +23804,6 @@
    "batch": 27
   },
   {
-   "feed": "feed-lanternfish",
-   "value": "https://freight-sync.example/b/beacon",
-   "type": "url",
-   "claim": "malicious",
-   "reported": "2027-04-19T11:42:05Z",
-   "batch": 27
-  },
-  {
    "feed": "feed-isac",
    "value": "2001:db8:2b37::6",
    "type": "ipv6",
@@ -23869,10 +23909,10 @@
   },
   {
    "feed": "feed-isac",
-   "value": "DS_QakBot_7e1e",
-   "type": "yara",
+   "value": "1daabe587f3b79148a2416fe7565de26",
+   "type": "ja3",
    "claim": "malicious",
-   "reported": "2027-04-19T18:59:38Z",
+   "reported": "2027-04-19T18:11:36Z",
    "batch": 27
   },
   {
@@ -24541,10 +24581,10 @@
   },
   {
    "feed": "feed-isac",
-   "value": "billing@docsign-sync.example",
-   "type": "email",
+   "value": "3072:NjMxNGExM2IxYTNhZDI1Y2MwZjQxNTk2ZGEwMDdm:ZmUyZDgzMTY1OThkMmYwNj",
+   "type": "ssdeep",
    "claim": "malicious",
-   "reported": "2027-04-21T20:24:43Z",
+   "reported": "2027-04-21T20:07:08Z",
    "batch": 27
   },
   {
@@ -27981,6 +28021,14 @@
   },
   {
    "feed": "feed-soc-sightings",
+   "value": "ai-chat-public.example",
+   "type": "domain",
+   "claim": "suspicious",
+   "reported": "2027-05-06T10:10:00Z",
+   "batch": 29
+  },
+  {
+   "feed": "feed-soc-sightings",
    "value": "mail.freemail.example",
    "type": "domain",
    "claim": "clean",
@@ -31373,6 +31421,14 @@
   },
   {
    "feed": "feed-lanternfish",
+   "value": "CVE-2024-49138",
+   "type": "cve",
+   "claim": "malicious",
+   "reported": "2027-06-23T22:42:15Z",
+   "batch": 36
+  },
+  {
+   "feed": "feed-lanternfish",
    "value": "CVE-2021-42278",
    "type": "cve",
    "claim": "malicious",
@@ -31597,14 +31653,6 @@
   },
   {
    "feed": "feed-lanternfish",
-   "value": "CVE-2020-1472",
-   "type": "cve",
-   "claim": "malicious",
-   "reported": "2027-06-26T20:23:33Z",
-   "batch": 36
-  },
-  {
-   "feed": "feed-lanternfish",
    "value": "https://bucket-msg.example/dl/setup",
    "type": "url",
    "claim": "malicious",
@@ -31649,14 +31697,6 @@
    "type": "sha256",
    "claim": "malicious",
    "reported": "2027-06-27T09:04:26Z",
-   "batch": 36
-  },
-  {
-   "feed": "feed-lanternfish",
-   "value": "CVE-2023-38831",
-   "type": "cve",
-   "claim": "malicious",
-   "reported": "2027-06-27T09:14:29Z",
    "batch": 36
   },
   {
@@ -31829,6 +31869,14 @@
   },
   {
    "feed": "feed-lanternfish",
+   "value": "CVE-2025-32463",
+   "type": "cve",
+   "claim": "malicious",
+   "reported": "2027-06-29T22:26:30Z",
+   "batch": 37
+  },
+  {
+   "feed": "feed-lanternfish",
    "value": "s3-team.example",
    "type": "domain",
    "claim": "malicious",
@@ -31980,14 +32028,6 @@
    "batch": 37
   },
   {
-   "feed": "feed-isac",
-   "value": "CVE-2020-1472",
-   "type": "cve",
-   "claim": "malicious",
-   "reported": "2027-07-03T17:45:58Z",
-   "batch": 37
-  },
-  {
    "feed": "feed-cert",
    "value": "registry-cdn-status.example",
    "type": "domain",
@@ -32004,6 +32044,14 @@
    "batch": 37
   },
   {
+   "feed": "feed-lanternfish",
+   "value": "CVE-2024-50379",
+   "type": "cve",
+   "claim": "malicious",
+   "reported": "2027-07-04T14:38:40Z",
+   "batch": 37
+  },
+  {
    "feed": "feed-analyst",
    "value": "voicemail@pbx-notify.example",
    "type": "email",
@@ -32017,6 +32065,14 @@
    "type": "domain",
    "claim": "malicious",
    "reported": "2027-07-05T09:58:40Z",
+   "batch": 38
+  },
+  {
+   "feed": "feed-cert",
+   "value": "CVE-2024-49138",
+   "type": "cve",
+   "claim": "malicious",
+   "reported": "2027-07-05T10:18:13Z",
    "batch": 38
   },
   {
@@ -36900,6 +36956,86 @@
    "batch": 40
   },
   {
+   "feed": "feed-soc-sightings",
+   "value": "marketpulse-weekly.example",
+   "type": "domain",
+   "claim": "clean",
+   "reported": "2027-10-04T08:04:00Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "news@marketpulse-weekly.example",
+   "type": "email",
+   "claim": "clean",
+   "reported": "2027-10-04T08:04:00Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "Remittance_44871.iso",
+   "type": "filename",
+   "claim": "malicious",
+   "reported": "2027-10-04T08:09:30Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "secure-fileview.example",
+   "type": "domain",
+   "claim": "malicious",
+   "reported": "2027-10-04T08:09:30Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "renewal-desk.example",
+   "type": "domain",
+   "claim": "malicious",
+   "reported": "2027-10-04T08:15:00Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "nilebank-corp.example",
+   "type": "domain",
+   "claim": "clean",
+   "reported": "2027-10-04T08:22:00Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "statements@nilebank-corp.example",
+   "type": "email",
+   "claim": "clean",
+   "reported": "2027-10-04T08:22:00Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "press@media-desk.example",
+   "type": "email",
+   "claim": "clean",
+   "reported": "2027-10-04T08:28:00Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "corp-support-desk.example",
+   "type": "domain",
+   "claim": "malicious",
+   "reported": "2027-10-04T08:32:00Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "https://marketpulse-weekly.example/w40",
+   "type": "url",
+   "claim": "clean",
+   "reported": "2027-10-04T08:35:00Z",
+   "batch": 40
+  },
+  {
    "feed": "feed-analyst",
    "value": "corp-helpdesk-verify.example",
    "type": "domain",
@@ -37025,6 +37161,14 @@
    "type": "email",
    "claim": "malicious",
    "reported": "2027-10-10T14:31:00Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "teams-sharepoint-notify.example",
+   "type": "domain",
+   "claim": "malicious",
+   "reported": "2027-10-11T07:36:00Z",
    "batch": 40
   },
   {
@@ -37156,6 +37300,46 @@
    "batch": 40
   },
   {
+   "feed": "feed-soc-sightings",
+   "value": "rtcore64.sys",
+   "type": "domain",
+   "claim": "malicious",
+   "reported": "2027-10-18T09:05:10Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "setup_helper.exe",
+   "type": "filename",
+   "claim": "malicious",
+   "reported": "2027-10-18T09:05:10Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "setup_helper.exe",
+   "type": "filename",
+   "claim": "malicious",
+   "reported": "2027-10-18T09:05:10Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "version.dll",
+   "type": "filename",
+   "claim": "malicious",
+   "reported": "2027-10-18T09:19:00Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "ext-telemetry-sync.example",
+   "type": "domain",
+   "claim": "malicious",
+   "reported": "2027-10-18T09:29:00Z",
+   "batch": 40
+  },
+  {
    "feed": "feed-analyst",
    "value": "192.0.2.43",
    "type": "ip",
@@ -37233,6 +37417,430 @@
    "type": "email",
    "claim": "malicious",
    "reported": "2027-10-20T17:29:00Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "svcupd.exe",
+   "type": "filename",
+   "claim": "malicious",
+   "reported": "2027-10-25T10:48:00Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "vendor-share-hub.example",
+   "type": "domain",
+   "claim": "malicious",
+   "reported": "2027-11-01T08:06:00Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "vendor-share-hub.example",
+   "type": "domain",
+   "claim": "malicious",
+   "reported": "2027-11-01T08:06:00Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "ci-metrics-hub.example",
+   "type": "domain",
+   "claim": "malicious",
+   "reported": "2027-11-01T08:45:00Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "203.0.113.208",
+   "type": "ip",
+   "claim": "malicious",
+   "reported": "2027-11-02T07:06:20Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "203.0.113.208",
+   "type": "ip",
+   "claim": "malicious",
+   "reported": "2027-11-02T07:06:20Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "spinstall0.aspx",
+   "type": "filename",
+   "claim": "malicious",
+   "reported": "2027-11-02T07:06:20Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "spinstall0.aspx",
+   "type": "filename",
+   "claim": "malicious",
+   "reported": "2027-11-02T07:06:20Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "203.0.113.215",
+   "type": "ip",
+   "claim": "malicious",
+   "reported": "2027-11-02T07:14:20Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "nxq7.session",
+   "type": "domain",
+   "claim": "malicious",
+   "reported": "2027-11-02T07:14:20Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "203.0.113.216",
+   "type": "ip",
+   "claim": "clean",
+   "reported": "2027-11-02T07:26:30Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "notes-share.example",
+   "type": "domain",
+   "claim": "malicious",
+   "reported": "2027-11-08T13:51:00Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "assessment-portal-hire.example",
+   "type": "domain",
+   "claim": "malicious",
+   "reported": "2027-11-09T06:04:20Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "talent.partner.2027@freemail.example",
+   "type": "email",
+   "claim": "malicious",
+   "reported": "2027-11-09T06:04:20Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "203.0.113.222",
+   "type": "ip",
+   "claim": "malicious",
+   "reported": "2027-11-09T06:13:30Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "telemetry-stats-cdn.example",
+   "type": "domain",
+   "claim": "malicious",
+   "reported": "2027-11-09T06:13:30Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "win11-upgrade-free.example",
+   "type": "domain",
+   "claim": "malicious",
+   "reported": "2027-11-09T06:13:30Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "wtsapi32.dll",
+   "type": "filename",
+   "claim": "malicious",
+   "reported": "2027-11-09T06:13:30Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-sandbox",
+   "value": "08cf9979ce83ad13073b42fb2d8ad1245ea76cb92a12412aeff318478189db30",
+   "type": "sha256",
+   "claim": "malicious",
+   "reported": "2027-11-09T06:20:10Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "08cf9979ce83ad13073b42fb2d8ad1245ea76cb92a12412aeff318478189db30",
+   "type": "sha256",
+   "claim": "malicious",
+   "reported": "2027-11-09T06:20:10Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "projectdesk-mail.example",
+   "type": "domain",
+   "claim": "malicious",
+   "reported": "2027-11-09T06:20:10Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-sandbox",
+   "value": "bc7347370db2cbddf759b1c6d444321c47b1eb4aa4035586c8f97baf3087b966",
+   "type": "sha256",
+   "claim": "malicious",
+   "reported": "2027-11-09T06:25:40Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "2027_Annual_Report.lnk",
+   "type": "filename",
+   "claim": "malicious",
+   "reported": "2027-11-09T06:25:40Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "helpdesk.bk",
+   "type": "domain",
+   "claim": "malicious",
+   "reported": "2027-11-09T06:25:40Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "secure-share-docs.example",
+   "type": "domain",
+   "claim": "malicious",
+   "reported": "2027-11-09T06:25:40Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-sandbox",
+   "value": "8b549eb7985d574ebd06328c9a5de2ceeba017ba6a78bada2ef6d7ad43bfef59",
+   "type": "sha256",
+   "claim": "malicious",
+   "reported": "2027-11-09T06:34:40Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "msedge.dll",
+   "type": "filename",
+   "claim": "malicious",
+   "reported": "2027-11-09T06:34:40Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "Updater.lnk",
+   "type": "filename",
+   "claim": "malicious",
+   "reported": "2027-11-09T06:34:40Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "web3-talent-hub.example",
+   "type": "domain",
+   "claim": "malicious",
+   "reported": "2027-11-09T06:34:40Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "198.51.100.30",
+   "type": "ip",
+   "claim": "clean",
+   "reported": "2027-11-09T06:40:20Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "https://marketing-week.example/summit?utm_source=newsletter",
+   "type": "url",
+   "claim": "clean",
+   "reported": "2027-11-09T06:40:20Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "news@marketing-week.example",
+   "type": "email",
+   "claim": "clean",
+   "reported": "2027-11-09T06:40:20Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "https://phish-sim.example/c/7731",
+   "type": "url",
+   "claim": "clean",
+   "reported": "2027-11-09T06:47:40Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "it-support@phish-sim.example",
+   "type": "email",
+   "claim": "clean",
+   "reported": "2027-11-09T06:47:40Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-sandbox",
+   "value": "65f5df1bfa5b725499b3636bdd6aed5e8b1f08242f1c4978a05265ed3377b89b",
+   "type": "sha256",
+   "claim": "malicious",
+   "reported": "2027-11-16T08:07:20Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "203.0.113.226",
+   "type": "ip",
+   "claim": "malicious",
+   "reported": "2027-11-16T08:07:20Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "65f5df1bfa5b725499b3636bdd6aed5e8b1f08242f1c4978a05265ed3377b89b",
+   "type": "sha256",
+   "claim": "malicious",
+   "reported": "2027-11-16T08:07:20Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "EDR-Freeze_1.0.exe",
+   "type": "filename",
+   "claim": "malicious",
+   "reported": "2027-11-16T08:07:20Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-sandbox",
+   "value": "b0e55b6e4a16fc88d370caf24facaf68651f914c27b11596a63b527d584fd57d",
+   "type": "sha256",
+   "claim": "malicious",
+   "reported": "2027-11-16T08:13:20Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "C:\\ProgramData\\SkyLog\\trigger.blf",
+   "type": "filepath",
+   "claim": "malicious",
+   "reported": "2027-11-16T08:13:20Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "files-transfer-now.example",
+   "type": "domain",
+   "claim": "malicious",
+   "reported": "2027-11-16T08:13:20Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "svohost.exe",
+   "type": "filename",
+   "claim": "malicious",
+   "reported": "2027-11-16T08:13:20Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "203.0.113.234",
+   "type": "ip",
+   "claim": "malicious",
+   "reported": "2027-11-16T08:17:40Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "203.0.113.235",
+   "type": "ip",
+   "claim": "malicious",
+   "reported": "2027-11-16T08:17:40Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-sandbox",
+   "value": "c1e02544217e3e3c718c93bb78c764a8714a70375c847fa395e141090a6541f2",
+   "type": "sha256",
+   "claim": "malicious",
+   "reported": "2027-11-16T08:34:00Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "app-office-drive.example",
+   "type": "domain",
+   "claim": "malicious",
+   "reported": "2027-11-16T08:34:00Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "cdn-sync-telemetry.example",
+   "type": "domain",
+   "claim": "malicious",
+   "reported": "2027-11-16T08:34:00Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "OfficeDrive_Update.exe",
+   "type": "filename",
+   "claim": "malicious",
+   "reported": "2027-11-16T08:34:00Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-sandbox",
+   "value": "fc50f307ebac52835dd1f4952b2aa9823396cd82dd226810f0beeafde91d067e",
+   "type": "sha256",
+   "claim": "clean",
+   "reported": "2027-11-16T08:38:20Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "fc50f307ebac52835dd1f4952b2aa9823396cd82dd226810f0beeafde91d067e",
+   "type": "sha256",
+   "claim": "clean",
+   "reported": "2027-11-16T08:38:20Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-sandbox",
+   "value": "e0a3e3f2887c8deb3d6bfec8c699c8100cf2fd5eb1d56322e1b79c3f87c7dd49",
+   "type": "sha256",
+   "claim": "malicious",
+   "reported": "2027-11-16T08:50:30Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "Chrome_updates.exe",
+   "type": "filename",
+   "claim": "malicious",
+   "reported": "2027-11-16T08:50:30Z",
+   "batch": 40
+  },
+  {
+   "feed": "feed-soc-sightings",
+   "value": "reset-locations-cdn.example",
+   "type": "domain",
+   "claim": "malicious",
+   "reported": "2027-11-16T08:50:30Z",
    "batch": 40
   }
  ]

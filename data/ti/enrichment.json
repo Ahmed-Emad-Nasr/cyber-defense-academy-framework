@@ -6155,70 +6155,70 @@
     "6c83f8cf36296881d38b47e7a12ab369297465d4"
    ]
   },
-  "freight-update.example": {
-   "registrar": "PrivacyFirst Registrar (fictional)",
-   "created": "2027-03-12",
-   "expires": "2028-03-11",
-   "registrant": "REDACTED FOR PRIVACY",
-   "nameservers": [
-    "ns1.privacyfirst.example",
-    "ns2.privacyfirst.example"
-   ],
-   "ageDays": 11,
-   "pdns": [
-    {
-     "rrtype": "A",
-     "value": "192.0.2.42",
-     "first": "2027-03-13T01:43:39Z",
-     "last": "2027-05-01T01:31:07Z"
-    }
-   ],
-   "certs": [
-    "1a77706bf43cbf776f4f1d34e985ee68704a2520"
-   ]
-  },
-  "invoice-support.example": {
-   "registrar": "Okapi Names (fictional)",
-   "created": "2027-03-11",
-   "expires": "2028-03-10",
-   "registrant": "REDACTED FOR PRIVACY",
-   "nameservers": [
-    "ns1.okapi-names-.example",
-    "ns2.okapi-names-.example"
-   ],
-   "ageDays": 12,
-   "pdns": [
-    {
-     "rrtype": "A",
-     "value": "192.0.2.34",
-     "first": "2027-03-12T20:11:46Z",
-     "last": "2027-05-01T01:31:07Z"
-    }
-   ],
-   "certs": [
-    "beb9561d1b5ebaa78ad5e730f812073e22f6c74a"
-   ]
-  },
-  "courier-hr.example": {
+  "courier-office.example": {
    "registrar": "Bluefin Domains (fictional)",
-   "created": "2027-03-13",
-   "expires": "2028-03-12",
+   "created": "2027-03-14",
+   "expires": "2028-03-13",
    "registrant": "REDACTED FOR PRIVACY",
    "nameservers": [
     "ns1.bluefin-doma.example",
     "ns2.bluefin-doma.example"
    ],
-   "ageDays": 10,
+   "ageDays": 9,
    "pdns": [
     {
      "rrtype": "A",
      "value": "192.0.2.42",
-     "first": "2027-03-14T21:33:07Z",
+     "first": "2027-03-15T03:14:45Z",
      "last": "2027-05-01T01:31:07Z"
     }
    ],
    "certs": [
-    "164c3a91e196553ac459e9149b23ee13b65daae8"
+    "ce0ed5c90490561cf42918eb35855ffb5c9c4d3d"
+   ]
+  },
+  "invoice-login.example": {
+   "registrar": "PrivacyFirst Registrar (fictional)",
+   "created": "2027-03-04",
+   "expires": "2028-03-03",
+   "registrant": "REDACTED FOR PRIVACY",
+   "nameservers": [
+    "ns1.privacyfirst.example",
+    "ns2.privacyfirst.example"
+   ],
+   "ageDays": 19,
+   "pdns": [
+    {
+     "rrtype": "A",
+     "value": "192.0.2.34",
+     "first": "2027-03-05T16:56:08Z",
+     "last": "2027-05-01T01:31:07Z"
+    }
+   ],
+   "certs": [
+    "1a4ab18b25a9d731f23c40bf05d68da6cd30bc8b"
+   ]
+  },
+  "shipping-delivery.example": {
+   "registrar": "Okapi Names (fictional)",
+   "created": "2027-03-19",
+   "expires": "2028-03-18",
+   "registrant": "REDACTED FOR PRIVACY",
+   "nameservers": [
+    "ns1.okapi-names-.example",
+    "ns2.okapi-names-.example"
+   ],
+   "ageDays": 4,
+   "pdns": [
+    {
+     "rrtype": "A",
+     "value": "192.0.2.42",
+     "first": "2027-03-20T05:11:35Z",
+     "last": "2027-05-01T01:31:07Z"
+    }
+   ],
+   "certs": [
+    "05ed4bf7ff21a275afdf76e34ca0c0435ce082fc"
    ]
   },
   "docsign-portal.example": {
@@ -6769,188 +6769,176 @@
     "4be45cbd8e926b2244090e3379775e84f3f4231c"
    ]
   },
-  "invoice-login.example": {
-   "registrar": "Okapi Names (fictional)",
-   "created": "2027-01-09",
-   "expires": "2028-01-09",
-   "registrant": "Mira Nour (fictional)",
-   "nameservers": [
-    "ns1.okapi-names-.example",
-    "ns2.okapi-names-.example"
-   ],
-   "ageDays": 2,
-   "pdns": [
-    {
-     "rrtype": "A",
-     "value": "192.0.2.133",
-     "first": "2027-01-10T11:48:26Z",
-     "last": "2027-02-10T19:01:51Z"
-    },
-    {
-     "rrtype": "A",
-     "value": "192.0.2.121",
-     "first": "2027-01-11T11:48:26Z",
-     "last": "2027-02-08T19:01:51Z"
-    }
-   ],
-   "certs": [
-    "1a4ab18b25a9d731f23c40bf05d68da6cd30bc8b"
-   ]
-  },
-  "shipping-secure-status.example": {
-   "registrar": "Okapi Names (fictional)",
-   "created": "2026-12-23",
-   "expires": "2027-12-23",
-   "registrant": "REDACTED FOR PRIVACY",
-   "nameservers": [
-    "ns1.okapi-names-.example",
-    "ns2.okapi-names-.example"
-   ],
-   "ageDays": 19,
-   "pdns": [
-    {
-     "rrtype": "A",
-     "value": "192.0.2.96",
-     "first": "2026-12-24T18:09:22Z",
-     "last": "2027-02-10T19:01:51Z"
-    }
-   ],
-   "certs": [
-    "09d337ed9882d5a1ffa3aac565dba1600c3ca63a"
-   ]
-  },
-  "invoice-status.example": {
-   "registrar": "Okapi Names (fictional)",
-   "created": "2027-01-11",
-   "expires": "2028-01-11",
-   "registrant": "REDACTED FOR PRIVACY",
-   "nameservers": [
-    "ns1.okapi-names-.example",
-    "ns2.okapi-names-.example"
-   ],
-   "ageDays": 0,
-   "pdns": [
-    {
-     "rrtype": "A",
-     "value": "192.0.2.112",
-     "first": "2027-01-12T09:07:26Z",
-     "last": "2027-02-10T19:01:51Z"
-    },
-    {
-     "rrtype": "A",
-     "value": "192.0.2.96",
-     "first": "2027-01-13T09:07:26Z",
-     "last": "2027-02-08T19:01:51Z"
-    }
-   ],
-   "certs": [
-    "e1c8fff44c33cbe7465d741250e45a835f4b8347"
-   ]
-  },
-  "invoice-msg.example": {
-   "registrar": "Okapi Names (fictional)",
-   "created": "2026-12-24",
-   "expires": "2027-12-24",
-   "registrant": "REDACTED FOR PRIVACY",
-   "nameservers": [
-    "ns1.okapi-names-.example",
-    "ns2.okapi-names-.example"
-   ],
-   "ageDays": 19,
-   "pdns": [
-    {
-     "rrtype": "A",
-     "value": "192.0.2.121",
-     "first": "2026-12-25T03:00:52Z",
-     "last": "2027-02-10T19:01:51Z"
-    },
-    {
-     "rrtype": "A",
-     "value": "192.0.2.112",
-     "first": "2026-12-26T03:00:52Z",
-     "last": "2027-02-08T19:01:51Z"
-    }
-   ],
-   "certs": [
-    "6c6c48e3460f125bde11e39194412de4de80cedf"
-   ]
-  },
-  "freight-auth.example": {
+  "docsign-invoice.example": {
    "registrar": "Bluefin Domains (fictional)",
-   "created": "2027-01-11",
-   "expires": "2028-01-11",
+   "created": "2027-01-01",
+   "expires": "2028-01-01",
    "registrant": "REDACTED FOR PRIVACY",
    "nameservers": [
     "ns1.bluefin-doma.example",
     "ns2.bluefin-doma.example"
+   ],
+   "ageDays": 11,
+   "pdns": [
+    {
+     "rrtype": "A",
+     "value": "192.0.2.133",
+     "first": "2027-01-02T02:35:53Z",
+     "last": "2027-02-10T19:01:51Z"
+    }
+   ],
+   "certs": [
+    "1c6b6249b1ccd5c03fdd7a61d6fcc0e5382dabb2"
+   ]
+  },
+  "scan-team.example": {
+   "registrar": "Bluefin Domains (fictional)",
+   "created": "2027-01-03",
+   "expires": "2028-01-03",
+   "registrant": "REDACTED FOR PRIVACY",
+   "nameservers": [
+    "ns1.bluefin-doma.example",
+    "ns2.bluefin-doma.example"
+   ],
+   "ageDays": 8,
+   "pdns": [
+    {
+     "rrtype": "A",
+     "value": "192.0.2.96",
+     "first": "2027-01-04T12:34:09Z",
+     "last": "2027-02-10T19:01:51Z"
+    }
+   ],
+   "certs": [
+    "5fbdb6704617250b192a673588564d8fb18ed69a"
+   ]
+  },
+  "scan-secure-update.example": {
+   "registrar": "Namespace Registrar Ltd (fictional)",
+   "created": "2027-01-10",
+   "expires": "2028-01-10",
+   "registrant": "REDACTED FOR PRIVACY",
+   "nameservers": [
+    "ns1.namespace-re.example",
+    "ns2.namespace-re.example"
    ],
    "ageDays": 1,
    "pdns": [
     {
      "rrtype": "A",
+     "value": "192.0.2.112",
+     "first": "2027-01-11T16:08:53Z",
+     "last": "2027-02-10T19:01:51Z"
+    },
+    {
+     "rrtype": "A",
+     "value": "192.0.2.96",
+     "first": "2027-01-12T16:08:53Z",
+     "last": "2027-02-08T19:01:51Z"
+    }
+   ],
+   "certs": [
+    "58e795ef621d80192078211c6302535ec2c4662a"
+   ]
+  },
+  "courier-drive.example": {
+   "registrar": "PrivacyFirst Registrar (fictional)",
+   "created": "2027-01-08",
+   "expires": "2028-01-08",
+   "registrant": "REDACTED FOR PRIVACY",
+   "nameservers": [
+    "ns1.privacyfirst.example",
+    "ns2.privacyfirst.example"
+   ],
+   "ageDays": 3,
+   "pdns": [
+    {
+     "rrtype": "A",
+     "value": "192.0.2.121",
+     "first": "2027-01-09T18:09:11Z",
+     "last": "2027-02-10T19:01:51Z"
+    }
+   ],
+   "certs": [
+    "76e985ec14d26d1f3aa841e7b9ffd0d5ea39f0bb"
+   ]
+  },
+  "invoice-sso.example": {
+   "registrar": "Namespace Registrar Ltd (fictional)",
+   "created": "2027-01-06",
+   "expires": "2028-01-06",
+   "registrant": "REDACTED FOR PRIVACY",
+   "nameservers": [
+    "ns1.namespace-re.example",
+    "ns2.namespace-re.example"
+   ],
+   "ageDays": 5,
+   "pdns": [
+    {
+     "rrtype": "A",
      "value": "192.0.2.133",
-     "first": "2027-01-12T06:37:49Z",
+     "first": "2027-01-07T22:24:15Z",
      "last": "2027-02-10T19:01:51Z"
     },
     {
      "rrtype": "A",
      "value": "192.0.2.121",
-     "first": "2027-01-13T06:37:49Z",
+     "first": "2027-01-08T22:24:15Z",
      "last": "2027-02-08T19:01:51Z"
     }
    ],
    "certs": [
-    "2706db88a8736c6b7c120e608799759efd5cf134"
+    "3c78050e5d73978873e095db0880dd5991aa5806"
    ]
   },
-  "invoice-static.example": {
+  "docsign-payroll.example": {
    "registrar": "Okapi Names (fictional)",
-   "created": "2026-12-29",
-   "expires": "2027-12-29",
+   "created": "2027-01-02",
+   "expires": "2028-01-02",
    "registrant": "REDACTED FOR PRIVACY",
    "nameservers": [
     "ns1.okapi-names-.example",
     "ns2.okapi-names-.example"
    ],
-   "ageDays": 14,
+   "ageDays": 10,
    "pdns": [
     {
      "rrtype": "A",
      "value": "192.0.2.96",
-     "first": "2026-12-30T05:33:03Z",
-     "last": "2027-02-10T19:01:51Z"
-    }
-   ],
-   "certs": [
-    "d03ab369b500acf01da3f2929225dae54e9a45a9"
-   ]
-  },
-  "shipping-auth.example": {
-   "registrar": "Bluefin Domains (fictional)",
-   "created": "2026-12-30",
-   "expires": "2027-12-30",
-   "registrant": "REDACTED FOR PRIVACY",
-   "nameservers": [
-    "ns1.bluefin-doma.example",
-    "ns2.bluefin-doma.example"
-   ],
-   "ageDays": 12,
-   "pdns": [
-    {
-     "rrtype": "A",
-     "value": "192.0.2.112",
-     "first": "2026-12-31T22:35:35Z",
+     "first": "2027-01-03T03:10:57Z",
      "last": "2027-02-10T19:01:51Z"
     },
     {
      "rrtype": "A",
-     "value": "192.0.2.96",
-     "first": "2027-01-01T22:35:35Z",
+     "value": "192.0.2.133",
+     "first": "2027-01-04T03:10:57Z",
      "last": "2027-02-08T19:01:51Z"
     }
    ],
    "certs": [
-    "2d7b7906784fe5e076faebebd3263a8abdec4a18"
+    "2d048ac05ffaf613d1962f0bdca952c30cfb2cfe"
+   ]
+  },
+  "invoice-relay.example": {
+   "registrar": "Okapi Names (fictional)",
+   "created": "2027-01-08",
+   "expires": "2028-01-08",
+   "registrant": "Omar Fares (fictional)",
+   "nameservers": [
+    "ns1.okapi-names-.example",
+    "ns2.okapi-names-.example"
+   ],
+   "ageDays": 3,
+   "pdns": [
+    {
+     "rrtype": "A",
+     "value": "192.0.2.112",
+     "first": "2027-01-09T15:38:18Z",
+     "last": "2027-02-10T19:01:51Z"
+    }
+   ],
+   "certs": [
+    "dc3b63021572ef1c983f5dc6a710977d329b98d3"
    ]
   },
   "shipping-msg-cloud.example": {
@@ -17646,43 +17634,43 @@
     "shipping-drive.example"
    ]
   },
-  "1a77706bf43cbf776f4f1d34e985ee68704a2520": {
-   "subject": "CN=freight-update.example",
+  "ce0ed5c90490561cf42918eb35855ffb5c9c4d3d": {
+   "subject": "CN=courier-office.example",
    "issuer": "CN=Free TLS CA (fictional)",
-   "notBefore": "2027-03-13",
-   "notAfter": "2027-06-11",
+   "notBefore": "2027-03-15",
+   "notAfter": "2027-06-13",
    "san": [
-    "freight-update.example",
-    "*.freight-update.example"
+    "courier-office.example",
+    "*.courier-office.example"
    ],
    "domains": [
-    "freight-update.example"
+    "courier-office.example"
    ]
   },
-  "beb9561d1b5ebaa78ad5e730f812073e22f6c74a": {
-   "subject": "CN=invoice-support.example",
+  "1a4ab18b25a9d731f23c40bf05d68da6cd30bc8b": {
+   "subject": "CN=invoice-login.example",
    "issuer": "CN=Free TLS CA (fictional)",
-   "notBefore": "2027-03-12",
-   "notAfter": "2027-06-10",
+   "notBefore": "2027-03-05",
+   "notAfter": "2027-06-03",
    "san": [
-    "invoice-support.example",
-    "*.invoice-support.example"
+    "invoice-login.example",
+    "*.invoice-login.example"
    ],
    "domains": [
-    "invoice-support.example"
+    "invoice-login.example"
    ]
   },
-  "164c3a91e196553ac459e9149b23ee13b65daae8": {
-   "subject": "CN=courier-hr.example",
-   "issuer": "CN=R3 Example Issuing CA (fictional)",
-   "notBefore": "2027-03-14",
-   "notAfter": "2027-06-12",
+  "05ed4bf7ff21a275afdf76e34ca0c0435ce082fc": {
+   "subject": "CN=shipping-delivery.example",
+   "issuer": "CN=shipping-delivery.example (self-signed)",
+   "notBefore": "2027-03-20",
+   "notAfter": "2027-06-18",
    "san": [
-    "courier-hr.example",
-    "*.courier-hr.example"
+    "shipping-delivery.example",
+    "*.shipping-delivery.example"
    ],
    "domains": [
-    "courier-hr.example"
+    "shipping-delivery.example"
    ]
   },
   "95f837d973f52e651ee2cf9aa67e02ac60ce37ba": {
@@ -17984,95 +17972,95 @@
     "invoice-login-cdn.example"
    ]
   },
-  "1a4ab18b25a9d731f23c40bf05d68da6cd30bc8b": {
-   "subject": "CN=invoice-login.example",
-   "issuer": "CN=Free TLS CA (fictional)",
-   "notBefore": "2027-01-10",
-   "notAfter": "2027-04-10",
-   "san": [
-    "invoice-login.example",
-    "*.invoice-login.example"
-   ],
-   "domains": [
-    "invoice-login.example"
-   ]
-  },
-  "09d337ed9882d5a1ffa3aac565dba1600c3ca63a": {
-   "subject": "CN=shipping-secure-status.example",
-   "issuer": "CN=Free TLS CA (fictional)",
-   "notBefore": "2026-12-24",
-   "notAfter": "2027-03-24",
-   "san": [
-    "shipping-secure-status.example",
-    "*.shipping-secure-status.example"
-   ],
-   "domains": [
-    "shipping-secure-status.example"
-   ]
-  },
-  "e1c8fff44c33cbe7465d741250e45a835f4b8347": {
-   "subject": "CN=invoice-status.example",
+  "1c6b6249b1ccd5c03fdd7a61d6fcc0e5382dabb2": {
+   "subject": "CN=docsign-invoice.example",
    "issuer": "CN=R3 Example Issuing CA (fictional)",
-   "notBefore": "2027-01-12",
-   "notAfter": "2027-04-12",
+   "notBefore": "2027-01-02",
+   "notAfter": "2027-04-02",
    "san": [
-    "invoice-status.example",
-    "*.invoice-status.example"
+    "docsign-invoice.example",
+    "*.docsign-invoice.example"
    ],
    "domains": [
-    "invoice-status.example"
+    "docsign-invoice.example"
    ]
   },
-  "6c6c48e3460f125bde11e39194412de4de80cedf": {
-   "subject": "CN=invoice-msg.example",
+  "5fbdb6704617250b192a673588564d8fb18ed69a": {
+   "subject": "CN=scan-team.example",
+   "issuer": "CN=scan-team.example (self-signed)",
+   "notBefore": "2027-01-04",
+   "notAfter": "2027-04-04",
+   "san": [
+    "scan-team.example",
+    "*.scan-team.example"
+   ],
+   "domains": [
+    "scan-team.example"
+   ]
+  },
+  "58e795ef621d80192078211c6302535ec2c4662a": {
+   "subject": "CN=scan-secure-update.example",
+   "issuer": "CN=Free TLS CA (fictional)",
+   "notBefore": "2027-01-11",
+   "notAfter": "2027-04-11",
+   "san": [
+    "scan-secure-update.example",
+    "*.scan-secure-update.example"
+   ],
+   "domains": [
+    "scan-secure-update.example"
+   ]
+  },
+  "76e985ec14d26d1f3aa841e7b9ffd0d5ea39f0bb": {
+   "subject": "CN=courier-drive.example",
+   "issuer": "CN=courier-drive.example (self-signed)",
+   "notBefore": "2027-01-09",
+   "notAfter": "2027-04-09",
+   "san": [
+    "courier-drive.example",
+    "*.courier-drive.example"
+   ],
+   "domains": [
+    "courier-drive.example"
+   ]
+  },
+  "3c78050e5d73978873e095db0880dd5991aa5806": {
+   "subject": "CN=invoice-sso.example",
    "issuer": "CN=R3 Example Issuing CA (fictional)",
-   "notBefore": "2026-12-25",
-   "notAfter": "2027-03-25",
+   "notBefore": "2027-01-07",
+   "notAfter": "2027-04-07",
    "san": [
-    "invoice-msg.example",
-    "*.invoice-msg.example"
+    "invoice-sso.example",
+    "*.invoice-sso.example"
    ],
    "domains": [
-    "invoice-msg.example"
+    "invoice-sso.example"
    ]
   },
-  "2706db88a8736c6b7c120e608799759efd5cf134": {
-   "subject": "CN=freight-auth.example",
+  "2d048ac05ffaf613d1962f0bdca952c30cfb2cfe": {
+   "subject": "CN=docsign-payroll.example",
+   "issuer": "CN=R3 Example Issuing CA (fictional)",
+   "notBefore": "2027-01-03",
+   "notAfter": "2027-04-03",
+   "san": [
+    "docsign-payroll.example",
+    "*.docsign-payroll.example"
+   ],
+   "domains": [
+    "docsign-payroll.example"
+   ]
+  },
+  "dc3b63021572ef1c983f5dc6a710977d329b98d3": {
+   "subject": "CN=invoice-relay.example",
    "issuer": "CN=Free TLS CA (fictional)",
-   "notBefore": "2027-01-12",
-   "notAfter": "2027-04-12",
+   "notBefore": "2027-01-09",
+   "notAfter": "2027-04-09",
    "san": [
-    "freight-auth.example",
-    "*.freight-auth.example"
+    "invoice-relay.example",
+    "*.invoice-relay.example"
    ],
    "domains": [
-    "freight-auth.example"
-   ]
-  },
-  "d03ab369b500acf01da3f2929225dae54e9a45a9": {
-   "subject": "CN=invoice-static.example",
-   "issuer": "CN=Free TLS CA (fictional)",
-   "notBefore": "2026-12-30",
-   "notAfter": "2027-03-30",
-   "san": [
-    "invoice-static.example",
-    "*.invoice-static.example"
-   ],
-   "domains": [
-    "invoice-static.example"
-   ]
-  },
-  "2d7b7906784fe5e076faebebd3263a8abdec4a18": {
-   "subject": "CN=shipping-auth.example",
-   "issuer": "CN=shipping-auth.example (self-signed)",
-   "notBefore": "2026-12-31",
-   "notAfter": "2027-03-31",
-   "san": [
-    "shipping-auth.example",
-    "*.shipping-auth.example"
-   ],
-   "domains": [
-    "shipping-auth.example"
+    "invoice-relay.example"
    ]
   },
   "8629c2737587c89d66cf79f974e8698bd18d4e25": {
@@ -23831,15 +23819,15 @@
   },
   "e934c87d9ad5fafacb04adf3a4c94a216b6cfb59f45b5640779df6f145ff0b43": {
    "name": "LanternLock.exe",
-   "size": 52224,
+   "size": 1364992,
    "md5": "6b0baede55038454ecfc120fe7057177",
    "sha1": "82b78925c0fe5fd5747ab516039bf346fcd008fd",
    "sha256": "e934c87d9ad5fafacb04adf3a4c94a216b6cfb59f45b5640779df6f145ff0b43",
-   "ssdeep": "6144:MmRlMDY0MTQ0NDVhMDlmZTQ0MDVkODQzOWVmYzcz:ODhkNGNlMzgwZDhjYzEwYj",
+   "ssdeep": "12288:MmRlMDY0MTQ0NDVhMDlmZTQ0MDVkODQzOWVmYzcz:ODhkNGNlMzgwZDhjYzEwYj",
    "type": "PE32+ executable",
    "sandbox": {
     "verdict": "MALICIOUS",
-    "score": 95,
+    "score": 93,
     "family": "LanternLock",
     "signatures": [
      "T1486 Data Encrypted for Impact",
@@ -23855,15 +23843,15 @@
   },
   "39bbae9c9fda1a4e2ffc3b87b09af8285de51684868af5b5ec03d5c44187ac6d": {
    "name": "LanternLock_39bb.exe",
-   "size": 1220608,
+   "size": 154624,
    "md5": "778540f63b6aebf2c7142b27c1ed687e",
    "sha1": "fe67d779966784a0b72090920e9581ba81892541",
    "sha256": "39bbae9c9fda1a4e2ffc3b87b09af8285de51684868af5b5ec03d5c44187ac6d",
-   "ssdeep": "1536:ZTJkNGRmNmU2OTJmMTI5N2U4NDk3N2QwM2NmZmZh:Mzc1MDgwZDEwMTZjOTQxMD",
+   "ssdeep": "3072:ZTJkNGRmNmU2OTJmMTI5N2U4NDk3N2QwM2NmZmZh:Mzc1MDgwZDEwMTZjOTQxMD",
    "type": "PE32+ executable",
    "sandbox": {
     "verdict": "MALICIOUS",
-    "score": 91,
+    "score": 94,
     "family": "LanternLock",
     "signatures": [
      "T1486 Data Encrypted for Impact",
@@ -23879,11 +23867,11 @@
   },
   "adbd1a51df4e0b65ab5276694b34215edb51614c00a66cf913ba29cf44fc0f4d": {
    "name": "invoice_viewer.js",
-   "size": 1882112,
+   "size": 446464,
    "md5": "539a7dcdb3467acbf44c236722eb478c",
    "sha1": "38ceba47921543ac50f013e8ad60e78beba2b28e",
    "sha256": "adbd1a51df4e0b65ab5276694b34215edb51614c00a66cf913ba29cf44fc0f4d",
-   "ssdeep": "6144:ZDc0YTBkY2Y1OGJkMzJlMjk2MWM5ZTNkMzQzNzE2:ZGI1MmNkNzlkODVkMTg1ZD",
+   "ssdeep": "3072:ZDc0YTBkY2Y1OGJkMzJlMjk2MWM5ZTNkMzQzNzE2:ZGI1MmNkNzlkODVkMTg1ZD",
    "type": "JavaScript",
    "sandbox": {
     "verdict": "MALICIOUS",
@@ -23902,15 +23890,15 @@
   },
   "fb94530110c9b3d30997ff024465c6c98c1ae0f410dfbb1f7bc4c216b564dc3a": {
    "name": "invoice_viewer_fb94.js",
-   "size": 1496064,
+   "size": 141312,
    "md5": "69db871c197db7c9a5d5ad819ba6273d",
    "sha1": "fe3c96f691266cfcd8cf967a4a113dd00950142d",
    "sha256": "fb94530110c9b3d30997ff024465c6c98c1ae0f410dfbb1f7bc4c216b564dc3a",
-   "ssdeep": "12288:NjMxNGExM2IxYTNhZDI1Y2MwZjQxNTk2ZGEwMDdm:ZmUyZDgzMTY1OThkMmYwNj",
+   "ssdeep": "3072:NjMxNGExM2IxYTNhZDI1Y2MwZjQxNTk2ZGEwMDdm:ZmUyZDgzMTY1OThkMmYwNj",
    "type": "JavaScript",
    "sandbox": {
     "verdict": "MALICIOUS",
-    "score": 82,
+    "score": 97,
     "family": "EmberJS",
     "signatures": [
      "T1059.007 JavaScript",

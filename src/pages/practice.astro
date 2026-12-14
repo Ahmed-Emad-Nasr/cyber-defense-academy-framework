@@ -1,0 +1,26 @@
+---
+/**
+ * SOC Practice (Phase 10b): a full analyst workstation — alert queue with ownership, case playbooks, Splunk-style log
+ * search, EDR with processes / network / terminal / browser history, email gateway, threat intel, sandbox, and a
+ * live-shift dashboard with case reports. Self-contained full-screen app; works offline and on file://.
+ */
+const root = "";
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SentinelDesk SOC Practice · Cyber Defense Academy Framework</title>
+<meta name="description" content="Practise SOC alert triage end to end: queue, playbooks, SIEM, EDR, email gateway, threat intel and sandbox — offline.">
+<link rel="icon" href={`${root}imgs/app-icon.svg`} type="image/svg+xml">
+<link rel="stylesheet" href={`${root}assets/fonts.css`}>
+<link rel="stylesheet" href={`${root}assets/practice.css`}>
+</head>
+<body>
+<div id="practice-app"><p style="padding:24px;color:#9aa7bd">Loading SentinelDesk…</p></div>
+<noscript><p style="padding:24px">The SOC practice range needs JavaScript (it runs fully offline in your browser).</p></noscript>
+<script is:inline>window.CDA_ROOT="";</script>
+<script is:inline src="assets/islands/practice.js"></script>
+</body>
+</html>

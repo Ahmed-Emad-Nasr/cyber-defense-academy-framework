@@ -1856,7 +1856,7 @@
    "tlp": "TLP:AMBER",
    "source": "feed-analyst",
    "campaign": "camp-copper-lantern-s17",
-   "summary": "Copper Lantern (Lantern Crew) ran Operation Zephyr Delta between 2027-03-23 and 2027-05-01. Objective: av alerts, usb sticks and downloads. Tooling: QakBot, LanternLock, EmberJS. Techniques: T1566.001 Spearphishing Attachment; T1204.002 Malicious File; T1059.001 PowerShell; T1685 Disable or Modify Tools; T1490 Inhibit System Recovery; T1486 Data Encrypted for Impact. 69 indicators are linked; several were sighted in the company's logs — see each indicator's sightings.",
+   "summary": "Copper Lantern (Lantern Crew) ran Operation Zephyr Delta between 2027-03-23 and 2027-05-01. Objective: av alerts, usb sticks and downloads. Tooling: QakBot, LanternLock, EmberJS. Techniques: T1566.001 Spearphishing Attachment; T1204.002 Malicious File; T1059.001 PowerShell; T1685 Disable or Modify Tools; T1490 Inhibit System Recovery; T1486 Data Encrypted for Impact. 68 indicators are linked; several were sighted in the company's logs — see each indicator's sightings.",
    "recommendations": [
     "Hunt for the campaign's indicators over the last 30 days (bulk lookup, then the SIEM).",
     "Check that the library rules mapped to T1566.001, T1204.002, T1059.001 are in production.",
@@ -5575,17 +5575,17 @@
    "target": "ioc-ip-9673dd039966"
   },
   {
-   "source": "ioc-domain-086ab7a6c466",
+   "source": "ioc-domain-b35503ff8d3e",
    "type": "resolves-to",
    "target": "ioc-ip-600e27089c18"
   },
   {
-   "source": "ioc-domain-089a9a379d34",
+   "source": "ioc-domain-9897f82f45b2",
    "type": "resolves-to",
    "target": "ioc-ip-9673dd039966"
   },
   {
-   "source": "ioc-domain-6adbf2b3d7fb",
+   "source": "ioc-domain-8b51c7f7b5d0",
    "type": "resolves-to",
    "target": "ioc-ip-600e27089c18"
   },
@@ -5740,64 +5740,54 @@
    "target": "ioc-ip-ae4ae96d80d5"
   },
   {
-   "source": "ioc-domain-9897f82f45b2",
+   "source": "ioc-domain-de7bea7471d5",
    "type": "resolves-to",
    "target": "ioc-ip-b55d9549b271"
   },
   {
-   "source": "ioc-domain-9897f82f45b2",
-   "type": "resolves-to",
-   "target": "ioc-ip-f77d86df12c0"
-  },
-  {
-   "source": "ioc-domain-b1882942b6cf",
+   "source": "ioc-domain-a9ee09ec3620",
    "type": "resolves-to",
    "target": "ioc-ip-afecd3b1696d"
   },
   {
-   "source": "ioc-domain-9d0b980713b3",
+   "source": "ioc-domain-8e1862bbf60b",
    "type": "resolves-to",
    "target": "ioc-ip-ae4ae96d80d5"
   },
   {
-   "source": "ioc-domain-9d0b980713b3",
+   "source": "ioc-domain-8e1862bbf60b",
    "type": "resolves-to",
    "target": "ioc-ip-afecd3b1696d"
   },
   {
-   "source": "ioc-domain-8cd090fbb9c1",
+   "source": "ioc-domain-77676a3ebe74",
    "type": "resolves-to",
    "target": "ioc-ip-f77d86df12c0"
   },
   {
-   "source": "ioc-domain-8cd090fbb9c1",
-   "type": "resolves-to",
-   "target": "ioc-ip-ae4ae96d80d5"
-  },
-  {
-   "source": "ioc-domain-6a16dbade584",
+   "source": "ioc-domain-5bdaa2bc61cd",
    "type": "resolves-to",
    "target": "ioc-ip-b55d9549b271"
   },
   {
-   "source": "ioc-domain-6a16dbade584",
+   "source": "ioc-domain-5bdaa2bc61cd",
    "type": "resolves-to",
    "target": "ioc-ip-f77d86df12c0"
   },
   {
-   "source": "ioc-domain-44a2b5c43384",
+   "source": "ioc-domain-90cce9362054",
    "type": "resolves-to",
    "target": "ioc-ip-afecd3b1696d"
   },
   {
-   "source": "ioc-domain-b706bc9ca45e",
+   "source": "ioc-domain-90cce9362054",
+   "type": "resolves-to",
+   "target": "ioc-ip-b55d9549b271"
+  },
+  {
+   "source": "ioc-domain-d33a2e5fee7d",
    "type": "resolves-to",
    "target": "ioc-ip-ae4ae96d80d5"
-  },
-  {
-   "source": "ioc-domain-b706bc9ca45e",
-   "type": "resolves-to",
-   "target": "ioc-ip-afecd3b1696d"
   },
   {
    "source": "ioc-domain-08a5141f5ad9",

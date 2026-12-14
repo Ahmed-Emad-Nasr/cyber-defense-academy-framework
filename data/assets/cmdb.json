@@ -3226,7 +3226,7 @@
    "at": "2027-02-17T11:00:00Z",
    "scope": "all internal subnets + DMZ (credentialed where agents allow)",
    "credentialed": true,
-   "assets": 303,
+   "assets": 304,
    "findings": {
     "critical": 2,
     "high": 10,
@@ -3240,7 +3240,7 @@
    "at": "2027-02-24T11:00:00Z",
    "scope": "all internal subnets + DMZ (credentialed where agents allow)",
    "credentialed": true,
-   "assets": 303,
+   "assets": 304,
    "findings": {
     "critical": 3,
     "high": 13,
@@ -3254,7 +3254,7 @@
    "at": "2027-03-03T11:00:00Z",
    "scope": "all internal subnets + DMZ (credentialed where agents allow)",
    "credentialed": true,
-   "assets": 303,
+   "assets": 304,
    "findings": {
     "critical": 2,
     "high": 14,
@@ -3268,7 +3268,7 @@
    "at": "2027-03-10T11:00:00Z",
    "scope": "all internal subnets + DMZ (credentialed where agents allow)",
    "credentialed": true,
-   "assets": 303,
+   "assets": 304,
    "findings": {
     "critical": 3,
     "high": 14,
@@ -3282,7 +3282,7 @@
    "at": "2027-03-17T11:00:00Z",
    "scope": "all internal subnets + DMZ (credentialed where agents allow)",
    "credentialed": true,
-   "assets": 303,
+   "assets": 304,
    "findings": {
     "critical": 4,
     "high": 17,
@@ -3296,7 +3296,7 @@
    "at": "2027-03-24T11:00:00Z",
    "scope": "all internal subnets + DMZ (credentialed where agents allow)",
    "credentialed": true,
-   "assets": 303,
+   "assets": 304,
    "findings": {
     "critical": 6,
     "high": 20,
@@ -3310,7 +3310,7 @@
    "at": "2027-03-31T11:00:00Z",
    "scope": "all internal subnets + DMZ (credentialed where agents allow)",
    "credentialed": true,
-   "assets": 303,
+   "assets": 304,
    "findings": {
     "critical": 9,
     "high": 26,
@@ -3324,7 +3324,7 @@
    "at": "2027-04-07T11:00:00Z",
    "scope": "all internal subnets + DMZ (credentialed where agents allow)",
    "credentialed": true,
-   "assets": 303,
+   "assets": 304,
    "findings": {
     "critical": 10,
     "high": 28,
@@ -3346,7 +3346,8 @@
     "net-10-10-6-0-24",
     "net-10-10-7-0-24",
     "net-10-10-8-0-24",
-    "net-10-10-9-0-24"
+    "net-10-10-9-0-24",
+    "net-10-20-0-0-24"
    ],
    "to": [
     "net-10-10-1-0-24"
@@ -3359,11 +3360,11 @@
     "tcp/389",
     "tcp/443"
    ],
-   "servicesMore": 0,
+   "servicesMore": 1,
    "action": "allow",
-   "hits": 1309,
+   "hits": 1310,
    "firstHit": "2027-04-15T11:03:56Z",
-   "lastHit": "2027-08-31T07:58:44Z",
+   "lastHit": "2027-11-16T08:17:22Z",
    "seenIn": [
     "scenario-s10",
     "scenario-s12",
@@ -3378,7 +3379,8 @@
     "scenario-s4",
     "scenario-s40",
     "scenario-s42",
-    "scenario-s5"
+    "scenario-s5",
+    "scenario-s54"
    ],
    "owner": "per-g-hosny",
    "lastReview": "2026-09-20",
@@ -3424,7 +3426,9 @@
     "net-10-10-1-0-24"
    ],
    "to": [
+    "net-10-10-1-0-24",
     "net-10-10-2-0-24",
+    "net-10-10-20-0-24",
     "net-10-10-3-0-24",
     "net-10-10-4-0-24",
     "net-10-10-6-0-24",
@@ -3433,18 +3437,19 @@
    "services": [
     "tcp/135",
     "tcp/80",
-    "tcp/443",
-    "tcp/445",
     "tcp/22",
+    "tcp/445",
+    "tcp/443",
     "tcp/5985"
    ],
    "servicesMore": 2,
    "action": "allow",
-   "hits": 300,
+   "hits": 303,
    "firstHit": "2027-05-05T11:05:00Z",
-   "lastHit": "2027-05-05T11:34:54Z",
+   "lastHit": "2027-11-08T13:20:02Z",
    "seenIn": [
-    "scenario-s21"
+    "scenario-s21",
+    "scenario-s51"
    ],
    "owner": "per-d-lotfy",
    "lastReview": "2027-03-26",
@@ -3460,19 +3465,25 @@
    ],
    "to": [
     "net-10-10-1-0-24",
-    "net-10-10-2-0-24"
+    "net-10-10-2-0-24",
+    "net-10-10-20-0-24"
    ],
    "services": [
     "tcp/445",
-    "tcp/3389"
+    "tcp/3389",
+    "tcp/22",
+    "tcp/443",
+    "tcp/902",
+    "tcp/389"
    ],
    "servicesMore": 0,
    "action": "allow (logged denies from overlapping deny rule)",
-   "hits": 120,
+   "hits": 127,
    "firstHit": "2027-05-05T12:10:00Z",
-   "lastHit": "2027-05-05T12:15:57Z",
+   "lastHit": "2027-11-08T13:02:07Z",
    "seenIn": [
-    "scenario-s21"
+    "scenario-s21",
+    "scenario-s51"
    ],
    "owner": "per-d-lotfy",
    "lastReview": "2026-07-15",
@@ -3539,21 +3550,24 @@
    "name": "ws-outbound-any",
    "device": "host-edge-fw-01",
    "from": [
+    "net-10-10-6-0-24",
     "net-10-10-8-0-24"
    ],
    "to": [
     "internet"
    ],
    "services": [
-    "tcp/3333"
+    "tcp/3333",
+    "tcp/443"
    ],
    "servicesMore": 0,
    "action": "allow",
-   "hits": 20,
+   "hits": 21,
    "firstHit": "2027-05-05T12:15:16Z",
-   "lastHit": "2027-05-05T12:34:13Z",
+   "lastHit": "2027-11-08T13:31:00Z",
    "seenIn": [
-    "scenario-s21"
+    "scenario-s21",
+    "scenario-s51"
    ],
    "owner": "per-m-kareem",
    "lastReview": "2027-04-06",
@@ -3565,26 +3579,29 @@
    "name": "default-deny",
    "device": "host-edge-fw-01",
    "from": [
-    "internet"
+    "internet",
+    "net-10-10-6-0-24"
    ],
    "to": [
-    "internet"
+    "internet",
+    "net-10-10-1-0-24"
    ],
    "services": [
     "tcp/22",
+    "tcp/3389",
     "tcp/21",
     "tcp/23",
     "tcp/25",
-    "tcp/80",
-    "tcp/110"
+    "tcp/80"
    ],
-   "servicesMore": 9,
+   "servicesMore": 10,
    "action": "deny",
-   "hits": 16,
+   "hits": 18,
    "firstHit": "2027-08-03T08:05:00Z",
-   "lastHit": "2027-08-03T08:11:41Z",
+   "lastHit": "2027-11-08T13:02:08Z",
    "seenIn": [
-    "scenario-s38"
+    "scenario-s38",
+    "scenario-s51"
    ],
    "owner": "per-d-lotfy",
    "lastReview": "2026-12-27",
@@ -3646,6 +3663,35 @@
    "src": "observed"
   },
   {
+   "id": "fwr-web",
+   "name": "web",
+   "device": "host-edge-fw-01",
+   "from": [
+    "internet"
+   ],
+   "to": [
+    "internet",
+    "net-10-20-0-0-24",
+    "net-10-30-0-0-16"
+   ],
+   "services": [
+    "tcp/443"
+   ],
+   "servicesMore": 0,
+   "action": "allow",
+   "hits": 4,
+   "firstHit": "2027-08-03T08:11:40Z",
+   "lastHit": "2027-11-02T07:26:10Z",
+   "seenIn": [
+    "scenario-s38",
+    "scenario-s52"
+   ],
+   "owner": "per-d-lotfy",
+   "lastReview": "2027-03-25",
+   "justification": "business need recorded in change history",
+   "src": "observed"
+  },
+  {
    "id": "fwr-ddos-protect",
    "name": "ddos-protect",
    "device": "host-edge-fw-01",
@@ -3694,6 +3740,63 @@
    ],
    "owner": "per-d-lotfy",
    "lastReview": "2026-07-29",
+   "justification": "business need recorded in change history",
+   "src": "observed"
+  },
+  {
+   "id": "fwr-temp-vendor",
+   "name": "temp-vendor",
+   "device": "host-edge-fw-01",
+   "from": [
+    "internet"
+   ],
+   "to": [
+    "net-10-10-1-0-24",
+    "net-10-10-4-0-24"
+   ],
+   "services": [
+    "tcp/3389"
+   ],
+   "servicesMore": 0,
+   "action": "allow",
+   "hits": 3,
+   "firstHit": "2027-08-03T08:01:00Z",
+   "lastHit": "2027-11-16T08:03:40Z",
+   "seenIn": [
+    "scenario-s38",
+    "scenario-s54"
+   ],
+   "owner": "per-d-lotfy",
+   "lastReview": "2027-01-31",
+   "justification": "REVIEW: broad or temporary rule",
+   "src": "observed"
+  },
+  {
+   "id": "fwr-egress-default",
+   "name": "egress-default",
+   "device": "host-edge-fw-01",
+   "from": [
+    "net-10-10-6-0-24",
+    "net-10-20-0-0-24"
+   ],
+   "to": [
+    "internet"
+   ],
+   "services": [
+    "tcp/4444",
+    "tcp/5443"
+   ],
+   "servicesMore": 0,
+   "action": "allow",
+   "hits": 2,
+   "firstHit": "2027-06-01T08:02:00Z",
+   "lastHit": "2027-11-16T08:17:21Z",
+   "seenIn": [
+    "scenario-s29",
+    "scenario-s54"
+   ],
+   "owner": "per-d-hegazy",
+   "lastReview": "2026-12-26",
    "justification": "business need recorded in change history",
    "src": "observed"
   },
@@ -3802,32 +3905,6 @@
    "src": "observed"
   },
   {
-   "id": "fwr-egress-default",
-   "name": "egress-default",
-   "device": "host-edge-fw-01",
-   "from": [
-    "net-10-10-6-0-24"
-   ],
-   "to": [
-    "internet"
-   ],
-   "services": [
-    "tcp/4444"
-   ],
-   "servicesMore": 0,
-   "action": "allow",
-   "hits": 1,
-   "firstHit": "2027-06-01T08:02:00Z",
-   "lastHit": "2027-06-01T08:02:00Z",
-   "seenIn": [
-    "scenario-s29"
-   ],
-   "owner": "per-d-hegazy",
-   "lastReview": "2026-12-26",
-   "justification": "business need recorded in change history",
-   "src": "observed"
-  },
-  {
    "id": "fwr-backup-vendor",
    "name": "backup-vendor",
    "device": "host-edge-fw-01",
@@ -3902,58 +3979,6 @@
    ],
    "owner": "per-d-hegazy",
    "lastReview": "2026-08-04",
-   "justification": "business need recorded in change history",
-   "src": "observed"
-  },
-  {
-   "id": "fwr-temp-vendor",
-   "name": "temp-vendor",
-   "device": "host-edge-fw-01",
-   "from": [
-    "internet"
-   ],
-   "to": [
-    "net-10-10-1-0-24"
-   ],
-   "services": [
-    "tcp/3389"
-   ],
-   "servicesMore": 0,
-   "action": "allow",
-   "hits": 1,
-   "firstHit": "2027-08-03T08:01:00Z",
-   "lastHit": "2027-08-03T08:01:00Z",
-   "seenIn": [
-    "scenario-s38"
-   ],
-   "owner": "per-d-lotfy",
-   "lastReview": "2027-01-31",
-   "justification": "REVIEW: broad or temporary rule",
-   "src": "observed"
-  },
-  {
-   "id": "fwr-web",
-   "name": "web",
-   "device": "host-edge-fw-01",
-   "from": [
-    "internet"
-   ],
-   "to": [
-    "internet"
-   ],
-   "services": [
-    "tcp/443"
-   ],
-   "servicesMore": 0,
-   "action": "allow",
-   "hits": 1,
-   "firstHit": "2027-08-03T08:11:40Z",
-   "lastHit": "2027-08-03T08:11:40Z",
-   "seenIn": [
-    "scenario-s38"
-   ],
-   "owner": "per-d-lotfy",
-   "lastReview": "2027-03-25",
    "justification": "business need recorded in change history",
    "src": "observed"
   },

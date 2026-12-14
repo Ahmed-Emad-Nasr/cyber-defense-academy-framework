@@ -1388,6 +1388,60 @@
    ]
   },
   {
+   "id": "host-desktop-k2q8",
+   "name": "DESKTOP-K2Q8",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.5.30",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned",
+   "class": "endpoint",
+   "sub": "workstation",
+   "owner": "per-a-helmy",
+   "service": "svc-workplace",
+   "classification": "Internal",
+   "environment": "corporate",
+   "lifecycle": "in-service",
+   "zone": "net-10-10-5-0-24",
+   "exposure": "internal",
+   "tags": [
+    "endpoint",
+    "workstation"
+   ],
+   "edr": {
+    "status": "healthy",
+    "agent": "sw-edr-agent-generic-profile-7-4-2"
+   },
+   "patch": {
+    "status": "current",
+    "level": "2027-03",
+    "missing": 0,
+    "ring": "ring 2 (broad)"
+   },
+   "encryption": "BitLocker (TPM)",
+   "lastSeen": "2027-04-11T03:55:02Z",
+   "software": [
+    "sw-windows-11-enterprise",
+    "sw-microsoft-365-apps-2402-current-channel",
+    "sw-google-chrome-131",
+    "sw-adobe-acrobat-reader-24-001",
+    "sw-microsoft-teams-24",
+    "sw-winrar-7-01",
+    "sw-edr-agent-generic-profile-7-4-2",
+    "sw-sysmon-15-15"
+   ],
+   "logs": [
+    "ls-winsec",
+    "ls-sysmon",
+    "ls-av"
+   ]
+  },
+  {
    "id": "host-desktop-q1",
    "name": "DESKTOP-Q1",
    "type": "workstation",
@@ -1593,7 +1647,8 @@
     "lastSuccess": "2027-04-11"
    },
    "logs": [
-    "ls-syslog-net"
+    "ls-syslog-net",
+    "ls-linuxauth"
    ]
   },
   {
@@ -5828,7 +5883,7 @@
    "os": "Windows 11 Enterprise",
    "primaryUser": null,
    "criticality": "critical",
-   "src": "assigned",
+   "src": "observed",
    "class": "endpoint",
    "sub": "paw",
    "owner": "per-a-helmy",
@@ -8832,7 +8887,8 @@
    "logs": [
     "ls-winsec",
     "ls-sysmon",
-    "ls-av"
+    "ls-av",
+    "ls-web"
    ],
    "vulnNote": "nginx 1.25.2 (HTTP/2 enabled)"
   },
@@ -15025,7 +15081,7 @@
    "os": "Windows 11 Enterprise",
    "primaryUser": "per-d-ashraf",
    "criticality": "medium",
-   "src": "assigned",
+   "src": "observed",
    "class": "endpoint",
    "sub": "workstation",
    "owner": "per-d-ashraf",
@@ -22231,7 +22287,7 @@
    "id": "ip-10-10-5-30",
    "address": "10.10.5.30",
    "subnet": "net-10-10-5-0-24",
-   "host": null,
+   "host": "host-desktop-k2q8",
    "kind": "users",
    "src": "observed"
   },
@@ -24252,6 +24308,38 @@
    "address": "10.99.1.3",
    "subnet": "net-10-99-0-0-16",
    "host": "host-lab-pc-3",
+   "kind": "vpn",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-99-4-21",
+   "address": "10.99.4.21",
+   "subnet": "net-10-99-0-0-16",
+   "host": null,
+   "kind": "vpn",
+   "src": "observed-in-logs",
+   "seenIn": [
+    "scenario-s47"
+   ],
+   "status": "VPN pool (dynamic)"
+  },
+  {
+   "id": "ip-10-99-4-22",
+   "address": "10.99.4.22",
+   "subnet": "net-10-99-0-0-16",
+   "host": null,
+   "kind": "vpn",
+   "src": "observed-in-logs",
+   "seenIn": [
+    "scenario-s47"
+   ],
+   "status": "VPN pool (dynamic)"
+  },
+  {
+   "id": "ip-10-99-7-40",
+   "address": "10.99.7.40",
+   "subnet": "net-10-99-0-0-16",
+   "host": null,
    "kind": "vpn",
    "src": "observed"
   },

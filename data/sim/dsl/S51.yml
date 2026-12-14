@@ -1,0 +1,74 @@
+id: S51
+title: "East-west: hypervisors, hidden DNS and a shared snapshot"
+level: Medium
+tier: L2
+cat: Network & servers
+start: "2027-11-08T13:00:00Z"
+dur: 3000
+skills: [Firewall logs, Hypervisor logs, DNS over HTTPS, C2 over legitimate services, Cloud audit]
+blurb: "A workstation sweeps the server VLAN, someone enables SSH on a hypervisor, and a disk snapshot is shared with a stranger's cloud account. Scope it, and close the scanner and the backups with evidence."
+objectives: ["Read an east-west port sweep in firewall logs and tell it from the authorised scanner", "Recognise hypervisor (ESXi) targeting: SSH enabled, then VM power-off commands", "Spot DNS-over-HTTPS bypass and C2 hidden in a legitimate web service", "Find a snapshot shared with an external cloud account"]
+prerequisites: ["Firewall log fields", "Basic cloud audit (CloudTrail)"]
+attack: [T1046, T1021.004, T1489, T1572, T1102, T1537]
+evidence: [Firewall, LinuxAuth, Proxy, CloudTrail]
+notes:
+  - [Security, "The vulnerability scanner SRV-SCAN-01 (10.10.1.70) sweeps the server VLAN on the second Monday of the month (rule vulnscan-allow)."]
+  - [Infrastructure, "Nightly EBS snapshots are created by role/backup-snapshots and stay inside account 111122223333."]
+  - [Policy, "Workstations must use the corporate resolvers; DNS-over-HTTPS to public resolvers is blocked by policy."]
+events:
+  Firewall:
+    - {at: "+00:02:00", src_ip: 10.10.6.17, dest_ip: 10.10.20.154, dest_port: 22, proto: tcp, action: allow, rule: ws-to-servers, bytes: 120}
+    - {at: "+00:02:01", src_ip: 10.10.6.17, dest_ip: 10.10.20.154, dest_port: 443, proto: tcp, action: allow, rule: ws-to-servers, bytes: 120}
+    - {at: "+00:02:02", src_ip: 10.10.6.17, dest_ip: 10.10.20.154, dest_port: 902, proto: tcp, action: allow, rule: ws-to-servers, bytes: 120}
+    - {at: "+00:02:03", src_ip: 10.10.6.17, dest_ip: 10.10.20.103, dest_port: 22, proto: tcp, action: allow, rule: ws-to-servers, bytes: 120}
+    - {at: "+00:02:04", src_ip: 10.10.6.17, dest_ip: 10.10.20.103, dest_port: 443, proto: tcp, action: allow, rule: ws-to-servers, bytes: 120}
+    - {at: "+00:02:05", src_ip: 10.10.6.17, dest_ip: 10.10.1.21, dest_port: 445, proto: tcp, action: allow, rule: ws-to-servers, bytes: 120}
+    - {at: "+00:02:06", src_ip: 10.10.6.17, dest_ip: 10.10.1.21, dest_port: 3389, proto: tcp, action: deny, rule: default-deny, bytes: 0}
+    - {at: "+00:02:07", src_ip: 10.10.6.17, dest_ip: 10.10.1.10, dest_port: 389, proto: tcp, action: allow, rule: ws-to-servers, bytes: 120}
+    - {at: "+00:02:08", src_ip: 10.10.6.17, dest_ip: 10.10.1.10, dest_port: 5985, proto: tcp, action: deny, rule: default-deny, bytes: 0}
+    - {at: "+00:20:00", src_ip: 10.10.1.70, dest_ip: 10.10.20.154, dest_port: 22, proto: tcp, action: allow, rule: vulnscan-allow, bytes: 300}
+    - {at: "+00:20:01", src_ip: 10.10.1.70, dest_ip: 10.10.20.103, dest_port: 22, proto: tcp, action: allow, rule: vulnscan-allow, bytes: 300}
+    - {at: "+00:20:02", src_ip: 10.10.1.70, dest_ip: 10.10.1.21, dest_port: 445, proto: tcp, action: allow, rule: vulnscan-allow, bytes: 300}
+    - {at: "+00:31:00", src_ip: 10.10.6.18, dest_ip: 198.51.100.53, dest_port: 443, proto: tcp, action: allow, rule: ws-outbound-any, bytes: 88210}
+  LinuxAuth:
+    - {at: "+00:06:00", Computer: ESX-0040, ProcessName: hostd, User: root, SrcIp: 10.10.6.17, Action: "SSH service enabled", SyslogMessage: "Service 'TSM-SSH' started by root@10.10.6.17 (web client)"}
+    - {at: "+00:07:10", Computer: ESX-0040, ProcessName: sshd, User: root, SrcIp: 10.10.6.17, Action: Accepted password, SyslogMessage: "Accepted password for root from 10.10.6.17 port 51522 ssh2"}
+    - {at: "+00:08:00", Computer: ESX-0040, ProcessName: shell, User: root, SrcIp: 10.10.6.17, Action: command, SyslogMessage: "esxcli vm process list"}
+    - {at: "+00:08:40", Computer: ESX-0040, ProcessName: shell, User: root, SrcIp: 10.10.6.17, Action: command, SyslogMessage: "esxcli vm process kill --type=force --world-id=1053127 (SRV-FILE-01)"}
+  Proxy:
+    - {at: "+00:31:00", src_ip: 10.10.6.18, host: WS-ENG-08, user: m.tawfik, method: POST, url: "https://dns.public-resolver.example/dns-query", domain: dns.public-resolver.example, status: 200, action: allowed, category: Network Infrastructure, bytes_out: 88210, bytes_in: 91204, user_agent: "curl/8.4"}
+    - {at: "+00:40:00", src_ip: 10.10.6.17, host: WS-ENG-07, user: l.nour, method: GET, url: "https://notes-share.example/raw/9fA2kQ", domain: notes-share.example, status: 200, action: allowed, category: Collaboration, bytes_out: 310, bytes_in: 1420, user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
+    - {at: "+00:45:00", src_ip: 10.10.6.17, host: WS-ENG-07, user: l.nour, method: GET, url: "https://notes-share.example/raw/9fA2kQ", domain: notes-share.example, status: 200, action: allowed, category: Collaboration, bytes_out: 310, bytes_in: 1420, user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
+    - {at: "+00:50:00", src_ip: 10.10.6.17, host: WS-ENG-07, user: l.nour, method: GET, url: "https://notes-share.example/raw/9fA2kQ", domain: notes-share.example, status: 200, action: allowed, category: Collaboration, bytes_out: 310, bytes_in: 1420, user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
+  CloudTrail:
+    - {at: "+00:12:00", eventName: CreateSnapshot, eventSource: ec2.amazonaws.com, awsRegion: eu-central-1, sourceIPAddress: 10.40.7.88, userIdentity_arn: "arn:aws:sts::111122223333:assumed-role/backup-snapshots/nightly", userAgent: "aws-backup", errorCode: "", requestParameters: "volumeId=vol-0erp01; description=nightly"}
+    - {at: "+00:35:00", eventName: ModifySnapshotAttribute, eventSource: ec2.amazonaws.com, awsRegion: eu-central-1, sourceIPAddress: "2001:db8:f00d::b1", userIdentity_arn: "arn:aws:iam::111122223333:user/ci-deployer", userAgent: "aws-cli/2.15", errorCode: "", requestParameters: "snapshotId=snap-0erp01-nightly; createVolumePermission add userId=444455556666"}
+alerts:
+  - {id: 105101, attack: [T1046], at: "+00:03:00", rule: "Workstation probing many server ports in seconds", type: Discovery, sev: MEDIUM, datasource: firewall, kind: tp-escalate,
+     fields: {source: "10.10.6.17 (WS-ENG-07)", targets: "ESX-0040, ESX-7107, SRV-FILE-01, DC-01", ports: "22, 443, 902, 445, 3389, 389, 5985", duration: "8 seconds"},
+     iocs: ["10.10.6.17"], ents: [WS-ENG-07, l.nour], why: "An engineering workstation touched hypervisor, file-server and DC management ports in eight seconds — not the scanner (that is SRV-SCAN-01, 10.10.1.70). It is the first step of the hypervisor attack in 105102.", acts: "Escalate; isolate WS-ENG-07 and review what it reached (ESX-0040 SSH).", ar: "جهاز مهندس عمل scan على السيرفرات في 8 ثواني — مش الـ scanner، صعّد.",
+     check: "index=firewall src_ip=10.10.6.17", hint: "Which source, how many targets and ports, how fast — and is it the scanner?"}
+  - {id: 105102, attack: [T1021.004, T1489], at: "+00:09:00", rule: "SSH enabled on a hypervisor and VMs force-stopped", type: Impact, sev: CRITICAL, datasource: linux, kind: tp-escalate,
+     fields: {host: ESX-0040, user: root, from: 10.10.6.17, commands: "esxcli vm process list; esxcli vm process kill --type=force (SRV-FILE-01)"},
+     iocs: ["10.10.6.17"], ents: [ESX-0040, SRV-FILE-01], why: "SSH was switched on from the web client, root logged in from the sweeping workstation, listed VMs and force-killed the file server — the prelude to encrypting VM disks on the datastore.", acts: "Escalate as a major incident; disable SSH, change ESXi root and vCenter credentials, cut ESX management access from user VLANs, and check datastores for encrypted files.", ar: "SSH اتفتح على الـ ESXi واتقفلت VMs بالقوة — بداية رانسوم على الـ hypervisor، صعّد.",
+     check: "index=linux Computer=ESX-0040", hint: "What was enabled, by whom, and what commands followed?"}
+  - {id: 105103, attack: [], at: "+00:21:00", rule: "Port sweep of the server VLAN", type: Discovery, sev: LOW, datasource: firewall, kind: authorised,
+     fields: {source: "10.10.1.70 (SRV-SCAN-01)", rule: vulnscan-allow},
+     ents: [SRV-SCAN-01], why: "The monthly authenticated vulnerability scan from the scanner on its scheduled Monday through its own firewall rule (Security note).", acts: "Close as false positive (authorised scan).", ar: "الـ scanner المعتمد في ميعاده — مسموح.",
+     check: "index=firewall rule=vulnscan-allow", hint: "Compare the source and rule with 105101."}
+  - {id: 105104, attack: [T1572], at: "+00:32:00", rule: "DNS over HTTPS to a public resolver", type: Command and control, sev: MEDIUM, datasource: proxy, kind: policy,
+     fields: {host: WS-ENG-08, user: m.tawfik, url: "https://dns.public-resolver.example/dns-query", user_agent: curl/8.4, bytes: "88 KB out / 91 KB in"},
+     ents: [WS-ENG-08, m.tawfik], why: "A developer used curl against a public DoH resolver, bypassing the corporate resolvers and their logging — against policy. Volume and timing look like testing, not tunnelling; no other suspicious activity on the host.", acts: "Raise a policy violation; block DoH endpoints at the proxy and remind engineering of the resolver policy.", ar: "DNS over HTTPS لـ resolver عام — مخالفة سياسة مش هجوم.",
+     check: "index=proxy domain=dns.public-resolver.example", hint: "Is this tunnelling or a policy breach? Look at the volume and the client."}
+  - {id: 105105, attack: [T1102.001], at: "+00:51:00", rule: "Regular polling of a paste-sharing site", type: Command and control, sev: HIGH, datasource: proxy, kind: tp-escalate,
+     fields: {host: WS-ENG-07, user: l.nour, url: "https://notes-share.example/raw/9fA2kQ", interval: "every 5 minutes", size: "1.4 KB in"},
+     iocs: ["notes-share.example/raw/9fA2kQ"], ents: [WS-ENG-07], why: "The same compromised workstation fetches the same raw note every five minutes with identical sizes — commands hosted on a legitimate service (dead-drop C2), which category filters allow.", acts: "Escalate with 105101; block that path, collect the process making the requests and ask the service to remove the note.", ar: "C2 مستخبي في موقع مشاركة شرعي — نفس الجهاز المخترق، صعّد.",
+     check: "index=proxy domain=notes-share.example", hint: "Look at the timing and sizes."}
+  - {id: 105106, attack: [T1537], at: "+00:36:00", rule: "Snapshot shared with an external account", type: Exfiltration, sev: CRITICAL, datasource: cloudtrail, kind: tp-escalate,
+     fields: {snapshot: snap-0erp01-nightly, shared_with: "444455556666", identity: user/ci-deployer, from: "2001:db8:f00d::b1"},
+     iocs: ["444455556666", "2001:db8:f00d::b1"], ents: [ci-deployer], why: "The ERP volume's nightly snapshot was shared with an unknown AWS account by the CI deployer's access key from an external address — anyone in that account can now copy the whole disk.", acts: "Escalate; remove the permission, disable and rotate ci-deployer's keys, check for CopySnapshot in the other account's activity via AWS support, and notify the DPO (ERP data).", ar: "الـ snapshot بتاع الـ ERP اتشارك مع حساب AWS غريب — صعّد واقفل المفاتيح.",
+     check: "index=aws eventName=ModifySnapshotAttribute", hint: "Which account was added, and who did it from where?"}
+  - {id: 105107, attack: [], at: "+00:13:00", rule: "Snapshot of a production volume created", type: Cloud usage, sev: LOW, datasource: cloudtrail, kind: fp,
+     fields: {identity: "assumed-role/backup-snapshots/nightly", volume: vol-0erp01, source: 10.40.7.88},
+     ents: [APP-03], why: "The nightly backup role, from inside the account, as described in the Infrastructure note.", acts: "Close as false positive.", ar: "الـ backup الليلي — false positive.",
+     check: "index=aws eventName=CreateSnapshot", hint: "Which role created it?"}

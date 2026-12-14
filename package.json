@@ -10,6 +10,7 @@
     "check:data": "node scripts/check-data.ts",
     "test:detections": "node scripts/detections.ts",
     "migrate:detections": "node scripts/migrate/detection-catalog.ts",
+    "migrate:scenarios": "node scripts/migrate/scenario-compile.ts && npm run migrate:company && npm run migrate:detections && node scripts/migrate/taxonomy.ts",
     "gen": "node scripts/gen.ts",
     "build": "node scripts/build.ts",
     "dev": "node scripts/gen.ts && astro dev",

@@ -267,5 +267,60 @@
  "S42": {},
  "S43": {},
  "S44": {},
- "S45": {}
+ "S45": {},
+ "S53": {
+  "m1": {
+   "h": "Return-Path: <offers@win11-upgrade-free.example>\nReceived: from mx.win11-upgrade-free.example (mx.win11-upgrade-free.example [203.0.113.222]) by mx1.corp.example; Tue, 9 Nov 2027 06:02:00 +0000\nAuthentication-Results: mx1.corp.example; spf=pass smtp.mailfrom=win11-upgrade-free.example; dkim=none; dmarc=fail header.from=win11-upgrade-free.example\nFrom: Windows Upgrade Team <offers@win11-upgrade-free.example>\nTo: n.ibrahim@corp.example\nSubject: Your PC qualifies for a free Windows 11 Pro upgrade\nDate: Tue, 9 Nov 2027 06:02:00 +0000\nMIME-Version: 1.0",
+   "body": "Good news!\n\nYour device is eligible for a FREE upgrade to Windows 11 Pro. The offer ends today.\n\n[ Activate my upgrade ]  →  https://win11-upgrade-free.example/activate\n\nA quick human check is required before the download starts.\n\nWindows Upgrade Team",
+   "att": []
+  },
+  "m2": {
+   "h": "Return-Path: <talent.partner.2027@freemail.example>\nReceived: from smtp.freemail.example (smtp.freemail.example [203.0.113.224]) by mx1.corp.example; Tue, 9 Nov 2027 06:04:00 +0000\nAuthentication-Results: mx1.corp.example; spf=pass smtp.mailfrom=freemail.example; dkim=pass; dmarc=pass header.from=freemail.example\nFrom: Talent Partner <talent.partner.2027@freemail.example>\nTo: w.ali@corp.example\nSubject: Invitation: Senior crypto trader hiring assessment\nDate: Tue, 9 Nov 2027 06:04:00 +0000\nMIME-Version: 1.0",
+   "body": "Hello,\n\nYour profile was shortlisted for a Senior Crypto Trader role (fully remote, USD 240k).\nPlease complete the 20-minute skills assessment before Friday:\n\nhttps://assessment-portal-hire.example/test?id=88\n\nThe assessment asks you to run a small 'market-data helper' — follow the instructions on the page.\n\nBest regards,\nTalent Partner",
+   "att": []
+  },
+  "m3": {
+   "h": "Return-Path: <pm-updates@projectdesk-mail.example>\nReceived: from relay.projectdesk-mail.example (relay.projectdesk-mail.example [203.0.113.225]) by mx1.corp.example; Tue, 9 Nov 2027 06:19:30 +0000\nAuthentication-Results: mx1.corp.example; spf=softfail smtp.mailfrom=projectdesk-mail.example; dkim=none; dmarc=fail header.from=projectdesk-mail.example\nFrom: Project Desk <pm-updates@projectdesk-mail.example>\nTo: i.mahrous@corp.example\nSubject: Action required: project deadline moved\nDate: Tue, 9 Nov 2027 06:19:30 +0000\nMIME-Version: 1.0\nContent-Type: multipart/mixed",
+   "body": "Hi,\n\nThe deadline for your project has moved. Please review the attached schedule today.\n\nProject Desk",
+   "att": [
+    [
+     "project_deadline.rtf",
+     "08cf9979ce83ad13073b42fb2d8ad1245ea76cb92a12412aeff318478189db30",
+     "Rich Text document · 84 KB"
+    ]
+   ]
+  },
+  "m4": {
+   "h": "Return-Path: <michael.j@secure-share-docs.example>\nReceived: from mail.secure-share-docs.example (mail.secure-share-docs.example [2001:db8:5ec::20]) by mx1.corp.example; Tue, 9 Nov 2027 06:24:00 +0000\nAuthentication-Results: mx1.corp.example; spf=pass smtp.mailfrom=secure-share-docs.example; dkim=pass; dmarc=none\nFrom: Michael J. <michael.j@secure-share-docs.example>\nTo: n.fathy@corp.example\nSubject: Secure copy of the 2027 annual report\nDate: Tue, 9 Nov 2027 06:24:00 +0000\nMIME-Version: 1.0\nContent-Type: multipart/mixed",
+   "body": "Dear colleague,\n\nAs requested, the secure copy of the 2027 annual report is attached. Extract it and open the report shortcut.\n\nKind regards,\nMichael",
+   "att": [
+    [
+     "2027_Annual_Report.zip",
+     "03b53613609b1c8a8d3c87ffdea510ade7f40d0585d91e9a36a20097b140d24a",
+     "ZIP archive · 3 KB · contains 2027_Annual_Report.lnk"
+    ]
+   ]
+  },
+  "m5": {
+   "h": "Return-Path: <careers@web3-talent-hub.example>\nReceived: from out.web3-talent-hub.example (out.web3-talent-hub.example [2001:db8:5ec::31]) by mx1.corp.example; Tue, 9 Nov 2027 06:33:00 +0000\nAuthentication-Results: mx1.corp.example; spf=pass smtp.mailfrom=web3-talent-hub.example; dkim=none; dmarc=none\nFrom: Web3 Talent Hub <careers@web3-talent-hub.example>\nTo: o.kamal@corp.example\nSubject: Experienced Web3 developer - CV attached\nDate: Tue, 9 Nov 2027 06:33:00 +0000\nMIME-Version: 1.0\nContent-Type: multipart/mixed",
+   "body": "Hi,\n\nI'm a Web3 developer with seven years of Solidity and Rust experience. My CV is attached as a RAR (the PDF was too large for my mail client).\n\nThanks for your time.",
+   "att": [
+    [
+     "Candidate_CV_2027.rar",
+     "af74a7ec7552cd921c340fe686e7fda2441d9583924abcf9a5474b8e260e016b",
+     "RAR archive · 412 KB"
+    ]
+   ]
+  },
+  "m6": {
+   "h": "Return-Path: <news@marketing-week.example>\nReceived: from mta.marketing-week.example (mta.marketing-week.example [198.51.100.30]) by mx1.corp.example; Tue, 9 Nov 2027 06:40:00 +0000\nAuthentication-Results: mx1.corp.example; spf=pass smtp.mailfrom=marketing-week.example; dkim=pass; dmarc=pass header.from=marketing-week.example\nFrom: Marketing Week <news@marketing-week.example>\nTo: n.ibrahim@corp.example\nSubject: You're invited: Marketing Week regional summit\nDate: Tue, 9 Nov 2027 06:40:00 +0000\nList-Unsubscribe: <https://marketing-week.example/u>\nMIME-Version: 1.0",
+   "body": "Join 400 marketers in Cairo on 2 December for the Marketing Week regional summit.\n\nAgenda and registration: https://marketing-week.example/summit?utm_source=newsletter\n\nUnsubscribe: https://marketing-week.example/u",
+   "att": []
+  },
+  "m7": {
+   "h": "Return-Path: <it-support@phish-sim.example>\nReceived: from send.phish-sim.example (send.phish-sim.example [198.51.100.31]) by mx1.corp.example; Tue, 9 Nov 2027 06:46:00 +0000\nAuthentication-Results: mx1.corp.example; spf=pass smtp.mailfrom=phish-sim.example; dkim=pass; dmarc=pass header.from=phish-sim.example\nFrom: IT Support <it-support@phish-sim.example>\nTo: h.wahba@corp.example\nSubject: Mailbox storage almost full - action needed\nDate: Tue, 9 Nov 2027 06:46:00 +0000\nX-Sim-Campaign: CHG-23101\nMIME-Version: 1.0",
+   "body": "Your mailbox is 98% full. Click below to request more storage:\n\nhttps://phish-sim.example/c/7731\n\nIT Support",
+   "att": []
+  }
+ }
 }

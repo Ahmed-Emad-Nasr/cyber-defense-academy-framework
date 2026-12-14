@@ -116,7 +116,7 @@ for (const s of scenarios) { const L = labelsFor(scenarios).find(l => l.id === s
   const e = entry(String(a.rule), "simulator");
   e.records.push(`alert-${s.id.toLowerCase()}-${a.id}`);
   e.category ??= String(a.type);
-  for (const t of mapSim(a.rule)) if (!e.attack.includes(t)) e.attack.push(t);
+  for (const t of [...(a.truth?.attack ?? []), ...mapSim(a.rule)]) if (attack[t]?.status === "active" && !e.attack.includes(t)) e.attack.push(t);
   const al = L.alerts.find(x => x.key === `${s.id}#${a.id}`)!;
   for (const id of al.rows) { const ls = TABLE_LS.get(id.split(":")[0]); if (ls && !e.datasources.includes(ls)) e.datasources.push(ls); }
   if (!e.datasources.length) { const ls = TABLE_LS.get(({ email: "EmailEvents", sysmon: "Sysmon", wineventlog: "SecurityEvent" } as any)[a.f.find((p: any) => p[0] === "datasource")?.[1]]); if (ls) e.datasources.push(ls); }

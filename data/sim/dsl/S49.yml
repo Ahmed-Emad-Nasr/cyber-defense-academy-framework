@@ -1,0 +1,59 @@
+id: S49
+title: "Active Directory under pressure: certificates, key credentials and coercion"
+level: Hard
+tier: L3
+cat: Identity
+start: "2027-10-25T10:00:00Z"
+dur: 3600
+skills: [Windows Security log, AD CS, Kerberos, NTLM, Group Policy, Scoping]
+blurb: "Domain-controller and CA events in one hour. Reconstruct the path from a low-privilege account to domain admin — and decide which certificate and GPO events are just the directory working."
+objectives: ["Read certificate request events (4886/4887) and spot a subject alternative name a user should not set (ESC1)", "Recognise shadow-credential writes (msDS-KeyCredentialLink) on another account", "Connect NTLM coercion of a DC to a relay and a certificate for the DC account", "Decide containment for a domain compromise with management"]
+prerequisites: ["Kerberos and NTLM basics", "Windows events 4624, 4768, 4769, 5136"]
+attack: [T1649, T1556, T1187, T1484.001, T1078.002]
+evidence: [SecurityEvent]
+notes:
+  - [IT, "The issuing CA runs on SRV-DC-03. Workstations and DCs auto-enrol their machine certificates every year (template Machine)."]
+  - [IT, "GPO 'Workstation Baseline 2027' is updated tonight by adm-infra under CHG-22130."]
+  - [Policy, "Domain-admin accounts may sign in only on DCs and PAWs."]
+events:
+  SecurityEvent:
+    - {at: "+00:03:00", Computer: SRV-DC-03, EventID: 4886, Activity: "Certificate Services received a certificate request", Account: g.youssef, Properties: "Template=EngWebServer; Requester=CORP\\g.youssef; SubjectAltName=upn=adm-infra@corp.example", IpAddress: 10.10.6.13, WorkstationName: WS-ENG-03}
+    - {at: "+00:03:01", Computer: SRV-DC-03, EventID: 4887, Activity: "Certificate Services approved a certificate request and issued a certificate", Account: g.youssef, Properties: "Template=EngWebServer; RequestId=8841; SubjectAltName=upn=adm-infra@corp.example", IpAddress: 10.10.6.13, WorkstationName: WS-ENG-03}
+    - {at: "+00:04:10", Computer: DC-01, EventID: 4768, Activity: "A Kerberos authentication ticket (TGT) was requested", Account: adm-infra, TargetUserName: adm-infra, IpAddress: 10.10.6.13, AuthPackage: "PKINIT (certificate)", Status: "0x0"}
+    - {at: "+00:09:00", Computer: DC-01, EventID: 5136, Activity: "A directory service object was modified", Account: adm-infra, TargetUserName: svc-sql, Properties: "AttributeLDAPDisplayName=msDS-KeyCredentialLink; Operation=Value Added", IpAddress: 10.10.6.13, WorkstationName: WS-ENG-03}
+    - {at: "+00:15:00", Computer: DC-02, EventID: 4624, Activity: "An account was successfully logged on", Account: "DC-02$", TargetUserName: "DC-02$", LogonType: 3, AuthPackage: NTLM, IpAddress: 10.10.6.13, WorkstationName: WS-ENG-03}
+    - {at: "+00:15:20", Computer: SRV-DC-03, EventID: 4887, Activity: "Certificate Services approved a certificate request and issued a certificate", Account: "DC-02$", Properties: "Template=DomainController; RequestId=8852; via HTTP web enrollment from 10.10.6.13", IpAddress: 10.10.6.13, WorkstationName: WS-ENG-03}
+    - {at: "+00:21:00", Computer: SRV-DC-03, EventID: 4887, Activity: "Certificate Services approved a certificate request and issued a certificate", Account: "WS-HR-01$", Properties: "Template=Machine; RequestId=8860; autoenrollment renewal", IpAddress: 10.10.4.11, WorkstationName: WS-HR-01}
+    - {at: "+00:21:30", Computer: SRV-DC-03, EventID: 4887, Activity: "Certificate Services approved a certificate request and issued a certificate", Account: "WS-ACC-03$", Properties: "Template=Machine; RequestId=8861; autoenrollment renewal", IpAddress: 10.20.4.13, WorkstationName: WS-ACC-03}
+    - {at: "+00:40:00", Computer: DC-01, EventID: 5136, Activity: "A directory service object was modified", Account: adm-infra, TargetUserName: "Workstation Baseline 2027", Properties: "AttributeLDAPDisplayName=gPCMachineExtensionNames; GPO change CHG-22130", IpAddress: 10.10.20.100, WorkstationName: PAW-02}
+    - {at: "+00:47:00", Computer: DC-01, EventID: 5136, Activity: "A directory service object was modified", Account: adm-infra, TargetUserName: "Default Domain Policy", Properties: "AttributeLDAPDisplayName=gPCFileSysPath; Scheduled task added: \\\\corp.example\\SYSVOL\\…\\ScheduledTasks.xml runs C:\\ProgramData\\svcupd.exe", IpAddress: 10.10.6.13, WorkstationName: WS-ENG-03}
+    - {at: "+00:52:00", Computer: WS-IT-01, EventID: 4624, Activity: "An account was successfully logged on", Account: adm-infra, TargetUserName: adm-infra, LogonType: 10, AuthPackage: Kerberos, IpAddress: 10.10.5.11, WorkstationName: WS-IT-01}
+alerts:
+  - {id: 104901, attack: [T1649], at: "+00:03:30", rule: "Certificate issued with a subject alternative name set by the requester", type: Credential access, sev: CRITICAL, datasource: wineventlog, kind: tp-escalate,
+     fields: {ca: SRV-DC-03, requester: g.youssef, template: EngWebServer, san: "upn=adm-infra@corp.example", from: "WS-ENG-03 (10.10.6.13)"},
+     iocs: [EngWebServer], ents: [g.youssef, WS-ENG-03, adm-infra], why: "A normal engineer requested a certificate from a template that lets the requester choose the subject, and named a domain admin (ESC1). The CA issued it and a PKINIT TGT for adm-infra was requested from the same workstation a minute later — the account is impersonated.", acts: "Escalate as a domain compromise; revoke certificate 8841, disable the template's supply-in-request flag, isolate WS-ENG-03 and reset adm-infra (and treat its Kerberos tickets as stolen).", ar: "ESC1: مهندس طلب شهادة باسم الـ domain admin واتصدرت — صعّد كاختراق للدومين.",
+     check: "index=wineventlog Computer=SRV-DC-03 EventID=4887 Account=g.youssef", hint: "Who is in the subject alternative name, and who asked?"}
+  - {id: 104902, attack: [T1556], at: "+00:09:30", rule: "Key credential added to another account", type: Persistence, sev: HIGH, datasource: wineventlog, kind: tp-escalate,
+     fields: {dc: DC-01, actor: adm-infra, target: svc-sql, attribute: msDS-KeyCredentialLink, from: WS-ENG-03},
+     iocs: [msDS-KeyCredentialLink], ents: [svc-sql, adm-infra, WS-ENG-03], why: "Using the impersonated admin, the attacker added a key credential to svc-sql (shadow credentials) — a second way in that survives a password reset.", acts: "Escalate with 104901; remove the added key credential and audit msDS-KeyCredentialLink on privileged and service accounts.", ar: "Shadow credentials على svc-sql — باب خلفي تاني، صعّد مع الحادثة.",
+     check: "index=wineventlog EventID=5136 Properties=*msDS-KeyCredentialLink*", hint: "Which attribute changed, on whose account, from where?"}
+  - {id: 104903, attack: [T1187, T1557.001], at: "+00:16:00", rule: "Domain controller authenticating with NTLM to a workstation", type: Credential access, sev: HIGH, datasource: wineventlog, kind: tp-escalate,
+     fields: {source: "DC-02$", target: WS-ENG-03, auth: NTLM, followed_by: "DomainController certificate issued over HTTP web enrollment"},
+     iocs: ["10.10.6.13"], ents: [DC-02, WS-ENG-03], why: "The DC was coerced into authenticating to WS-ENG-03, which relayed it to the CA's web enrollment and got a DomainController certificate for DC-02$ — enough to request DC-02's tickets and DCSync.", acts: "Escalate; revoke certificate 8852, disable HTTP web enrollment or require EPA/HTTPS, and block NTLM from DCs to workstations.", ar: "NTLM coercion + relay للـ CA وأخدوا شهادة للـ DC — صعّد.",
+     check: "index=wineventlog Account=\"DC-02$\"", hint: "Why would a DC log on to an engineering workstation?"}
+  - {id: 104904, attack: [], at: "+00:22:00", rule: "Burst of machine certificate issuance", type: Certificate services, sev: LOW, datasource: wineventlog, kind: fp,
+     fields: {ca: SRV-DC-03, template: Machine, hosts: "WS-HR-01, WS-ACC-03"},
+     ents: [WS-HR-01, WS-ACC-03], why: "Yearly auto-enrolment renewals of the Machine template by the machines themselves (IT note).", acts: "Close as false positive.", ar: "تجديد شهادات الأجهزة التلقائي — false positive.",
+     check: "index=wineventlog EventID=4887 Properties=*Template=Machine*", hint: "Template and requester?"}
+  - {id: 104905, attack: [], at: "+00:41:00", rule: "Group Policy object modified", type: Group policy, sev: MEDIUM, datasource: wineventlog, kind: authorised,
+     fields: {actor: adm-infra, gpo: "Workstation Baseline 2027", from: PAW-02},
+     ents: [adm-infra, PAW-02], why: "Scheduled change CHG-22130 by the right admin from a PAW. (The same admin account is compromised elsewhere today — confirm with the owner by phone before closing.)", acts: "Close as authorised after confirming with the admin out-of-band.", ar: "تغيير GPO مجدول من PAW — مسموح بعد التأكيد بالتليفون.",
+     check: "index=wineventlog EventID=5136 WorkstationName=PAW-02", hint: "Where was the change made from, and is there a ticket?"}
+  - {id: 104906, attack: [T1484.001], at: "+00:48:00", rule: "Scheduled task pushed through the default domain policy", type: Lateral movement, sev: CRITICAL, datasource: wineventlog, kind: tp-escalate,
+     fields: {actor: adm-infra, gpo: "Default Domain Policy", task: "C:\\ProgramData\\svcupd.exe", from: WS-ENG-03},
+     iocs: [svcupd.exe], ents: [adm-infra, WS-ENG-03], why: "Not the scheduled change: made from WS-ENG-03, on the Default Domain Policy, adding an immediate task that runs svcupd.exe on every computer — GPO abuse for mass execution (ransomware staging).", acts: "Escalate immediately; restore the GPO from backup, block svcupd.exe by hash/path, and involve management for a domain-wide incident.", ar: "GPO اتعدلت من جهاز المهاجم علشان تشغّل ملف على كل الأجهزة — صعّد فورًا.",
+     check: "index=wineventlog EventID=5136 TargetUserName=\"Default Domain Policy\"", hint: "Compare with 104905: which GPO, from where?"}
+  - {id: 104907, attack: [T1078.002], at: "+00:53:00", rule: "Domain admin interactive logon on a non-PAW workstation", type: Valid accounts, sev: MEDIUM, datasource: wineventlog, kind: policy,
+     fields: {account: adm-infra, host: WS-IT-01, logon_type: "10 (RDP)"},
+     ents: [adm-infra, WS-IT-01], why: "The IT manager's workstation is not a PAW: a policy breach that also leaves admin credentials on a normal host. Not the attacker (Kerberos from the IT subnet, the IT manager confirms) — but during this incident it must be stopped.", acts: "Record the policy breach; ask IT to use PAW-02 and reset adm-infra once the incident allows.", ar: "دخول domain admin على جهاز عادي — مخالفة سياسة.",
+     check: "index=wineventlog Computer=WS-IT-01 EventID=4624 Account=adm-infra", hint: "Read the policy note."}

@@ -108,7 +108,7 @@ test("header analyser: identical reports for every simulator mail and phishing c
   assert.ok(texts.length >= 100, `${texts.length} header texts`);
 });
 
-test("simulator grading: identical scores for ideal, partial, empty and wrong reports on all 296 alerts", () => {
+test("simulator grading: identical scores for ideal, partial, empty and wrong reports on every simulator alert (296 original + DSL scenarios)", () => {
   let n = 0;
   for (const sc of scenarios) for (const a of sc.alerts) {
     const T = a.truth;
@@ -123,5 +123,6 @@ test("simulator grading: identical scores for ideal, partial, empty and wrong re
       n++;
     }
   }
-  assert.equal(n, 296 * 4);
+  const total = scenarios.reduce((k: number, s: any) => k + s.alerts.length, 0);
+  assert.ok(total >= 296); assert.equal(n, total * 4);
 });

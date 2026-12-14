@@ -17,6 +17,7 @@ import { buildRegistry, TYPE_INFO, scenarioEntityId } from "../src/lib/entities/
 import { buildSummaries } from "../src/lib/summary/build.ts";
 import { detections, testCases } from "../src/data/detections.ts";
 import { buildSocData } from "../src/lib/soc/build.ts";
+import { buildPractice } from "../src/lib/practice/build.ts";
 
 export const ROOT = path.resolve(import.meta.dirname, "..");
 const LEG = path.join(ROOT, "legacy");
@@ -119,7 +120,10 @@ export function generateLegacyData(data: Record<string, any>) {
   }
 
   /* Phase 7: SOC consoles data (dashboards, EDR, identity, network, email, ITSM, SOAR) */
-  write("assets/data/soc.js", `${COPYRIGHT}\nwindow.CDA_SOC=${json({ ...buildSocData(data, reg), rules: detections().rules.map(r => r.id) })};\n`);
+  const socData = buildSocData(data, reg);
+  write("assets/data/soc.js", `${COPYRIGHT}\nwindow.CDA_SOC=${json({ ...socData, rules: detections().rules.map(r => r.id) })};\n`);
+  /* Phase 10b: SOC Practice console (alert queue, case playbooks, shift dashboard) */
+  write("assets/data/practice.js", `${COPYRIGHT}\nwindow.CDA_PRACTICE=${json(buildPractice(data, new Map(socData.alerts.map((a: any) => [a.k, a.ev]))))};\n`);
 
   /* Phase 8: hands-on labs (new purple/analysis labs + the original DFIR labs) */
   write("assets/data/labs.js", `${COPYRIGHT}\nwindow.CDA_LABS=${json({ labs: data["training/labs.json"].labs, dfir: data["training/dfir.json"] })};\n`);
@@ -135,7 +139,7 @@ export async function bundleClient(outRoot = PUB) {
     external: ["js-yaml"], jsx: "automatic", jsxImportSource: "preact", logLevel: "warning",
   };
   await esbuild.build({ ...common, entryPoints: [path.join(ROOT, "src/client/legacy-lib.entry.ts")], outfile: path.join(outRoot, "assets/lib/cda-lib.js"), banner: { js: COPYRIGHT } });
-  for (const [entry, out] of [["route-index.entry.tsx", "route-index.js"], ["entity-search.entry.tsx", "entity-search.js"], ["entity-page.entry.ts", "entity.js"], ["entity-panel.entry.ts", "entity-panel.js"], ["cmdb-table.entry.tsx", "cmdb-table.js"], ["summary.entry.ts", "summary.js"], ["detections.entry.ts", "detections.js"], ["tip.entry.tsx", "tip.js"], ["soc.entry.tsx", "soc.js"], ["vm.entry.tsx", "vm.js"], ["grc.entry.ts", "grc.js"]]) {
+  for (const [entry, out] of [["route-index.entry.tsx", "route-index.js"], ["entity-search.entry.tsx", "entity-search.js"], ["entity-page.entry.ts", "entity.js"], ["entity-panel.entry.ts", "entity-panel.js"], ["cmdb-table.entry.tsx", "cmdb-table.js"], ["summary.entry.ts", "summary.js"], ["detections.entry.ts", "detections.js"], ["tip.entry.tsx", "tip.js"], ["soc.entry.tsx", "soc.js"], ["vm.entry.tsx", "vm.js"], ["grc.entry.ts", "grc.js"], ["practice.entry.tsx", "practice.js"]]) {
     await esbuild.build({ ...common, entryPoints: [path.join(ROOT, "src/client", entry)], outfile: path.join(outRoot, "assets/islands", out), banner: { js: COPYRIGHT } });
   }
   // the rule editor bundles its own js-yaml (load + dump); the legacy yaml-lite.js only parses

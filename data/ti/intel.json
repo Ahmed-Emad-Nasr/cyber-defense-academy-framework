@@ -2,6 +2,30 @@
  "note": "Threat intelligence not (yet) seen in Dark Souls, from feeds and reports (Phase 6, generated). Fictional values: RFC 5737/3849 addresses, .example domains, synthetic hashes; CVEs are real and catalogued.",
  "indicators": [
   {
+   "id": "ioc-cve-087b1f685ec2",
+   "type": "cve",
+   "value": "CVE-2025-32463",
+   "verdict": "reference",
+   "campaign": "camp-glass-orchard-s35",
+   "campaigns": [
+    "camp-glass-orchard-s35"
+   ],
+   "actor": "TA-CD-04",
+   "malware": [],
+   "techniques": [],
+   "killChain": "exploitation",
+   "firstSeen": "2027-06-26T05:35:56Z",
+   "lastSeen": "2027-06-26T05:35:56Z",
+   "validUntil": "2030-06-25T05:35:56Z",
+   "tlp": "TLP:AMBER",
+   "desc": "Vulnerability exploited by the campaign (real CVE from the catalogue)",
+   "src": "intel",
+   "synthetic": true,
+   "feeds": [
+    "feed-lanternfish"
+   ]
+  },
+  {
    "id": "ioc-cve-1304dbee7bba",
    "type": "cve",
    "value": "CVE-2007-2447",
@@ -59,28 +83,6 @@
    ]
   },
   {
-   "id": "ioc-cve-1f00885d9530",
-   "type": "cve",
-   "value": "CVE-2021-34527",
-   "verdict": "reference",
-   "campaign": "camp-static-heron-s38",
-   "campaigns": [
-    "camp-static-heron-s38"
-   ],
-   "actor": "TA-CD-06",
-   "malware": [],
-   "techniques": [],
-   "killChain": "exploitation",
-   "firstSeen": "2027-07-04T13:39:28Z",
-   "lastSeen": "2027-07-04T13:39:28Z",
-   "validUntil": "2030-07-03T13:39:28Z",
-   "tlp": "TLP:AMBER",
-   "desc": "Vulnerability exploited by the campaign (real CVE from the catalogue)",
-   "src": "intel",
-   "synthetic": true,
-   "feeds": []
-  },
-  {
    "id": "ioc-cve-22f6695ed067",
    "type": "cve",
    "value": "CVE-2021-42278",
@@ -109,36 +111,9 @@
    ]
   },
   {
-   "id": "ioc-cve-267c88c6e697",
+   "id": "ioc-cve-412c9fe5bcc1",
    "type": "cve",
-   "value": "CVE-2021-44228",
-   "verdict": "reference",
-   "campaign": "camp-glass-orchard-s6",
-   "campaigns": [
-    "camp-glass-orchard-s6",
-    "camp-static-heron-s10"
-   ],
-   "actor": "TA-CD-04",
-   "malware": [],
-   "techniques": [],
-   "killChain": "exploitation",
-   "firstSeen": "2027-03-10T20:52:53Z",
-   "lastSeen": "2027-04-12T06:00:00Z",
-   "validUntil": "2030-04-11T06:00:00Z",
-   "tlp": "TLP:AMBER",
-   "desc": "Vulnerability exploited by the campaign (real CVE from the catalogue)",
-   "src": "intel",
-   "synthetic": true,
-   "feeds": [
-    "feed-cert",
-    "feed-isac",
-    "feed-lanternfish"
-   ]
-  },
-  {
-   "id": "ioc-cve-5ed90df694ad",
-   "type": "cve",
-   "value": "CVE-2023-23397",
+   "value": "CVE-2024-49138",
    "verdict": "reference",
    "campaign": "camp-glass-orchard-s35",
    "campaigns": [
@@ -148,19 +123,22 @@
    "malware": [],
    "techniques": [],
    "killChain": "exploitation",
-   "firstSeen": "2027-06-26T05:35:56Z",
-   "lastSeen": "2027-06-26T05:35:56Z",
-   "validUntil": "2030-06-25T05:35:56Z",
+   "firstSeen": "2027-06-23T05:15:07Z",
+   "lastSeen": "2027-06-23T05:15:07Z",
+   "validUntil": "2030-06-22T05:15:07Z",
    "tlp": "TLP:AMBER",
    "desc": "Vulnerability exploited by the campaign (real CVE from the catalogue)",
    "src": "intel",
    "synthetic": true,
-   "feeds": []
+   "feeds": [
+    "feed-cert",
+    "feed-lanternfish"
+   ]
   },
   {
-   "id": "ioc-cve-7f7d0c59fbfb",
+   "id": "ioc-cve-78f6c2ebb507",
    "type": "cve",
-   "value": "CVE-2020-1472",
+   "value": "CVE-2025-53770",
    "verdict": "reference",
    "campaign": "camp-glass-orchard-s35",
    "campaigns": [
@@ -177,10 +155,7 @@
    "desc": "Vulnerability exploited by the campaign (real CVE from the catalogue)",
    "src": "intel",
    "synthetic": true,
-   "feeds": [
-    "feed-isac",
-    "feed-lanternfish"
-   ]
+   "feeds": []
   },
   {
    "id": "ioc-cve-8fcd96be3b67",
@@ -202,6 +177,55 @@
    "firstSeen": "2027-03-30T17:05:38Z",
    "lastSeen": "2027-04-12T06:00:00Z",
    "validUntil": "2030-04-11T06:00:00Z",
+   "tlp": "TLP:AMBER",
+   "desc": "Vulnerability exploited by the campaign (real CVE from the catalogue)",
+   "src": "intel",
+   "synthetic": true,
+   "feeds": [
+    "feed-lanternfish"
+   ]
+  },
+  {
+   "id": "ioc-cve-9d84e8169085",
+   "type": "cve",
+   "value": "CVE-2025-24813",
+   "verdict": "reference",
+   "campaign": "camp-glass-orchard-s6",
+   "campaigns": [
+    "camp-glass-orchard-s6",
+    "camp-static-heron-s10"
+   ],
+   "actor": "TA-CD-04",
+   "malware": [],
+   "techniques": [],
+   "killChain": "exploitation",
+   "firstSeen": "2027-03-10T20:52:53Z",
+   "lastSeen": "2027-04-12T06:00:00Z",
+   "validUntil": "2030-04-11T06:00:00Z",
+   "tlp": "TLP:AMBER",
+   "desc": "Vulnerability exploited by the campaign (real CVE from the catalogue)",
+   "src": "intel",
+   "synthetic": true,
+   "feeds": [
+    "feed-lanternfish"
+   ]
+  },
+  {
+   "id": "ioc-cve-b44bd310a46e",
+   "type": "cve",
+   "value": "CVE-2024-50379",
+   "verdict": "reference",
+   "campaign": "camp-static-heron-s38",
+   "campaigns": [
+    "camp-static-heron-s38"
+   ],
+   "actor": "TA-CD-06",
+   "malware": [],
+   "techniques": [],
+   "killChain": "exploitation",
+   "firstSeen": "2027-07-04T13:39:28Z",
+   "lastSeen": "2027-07-04T13:39:28Z",
+   "validUntil": "2030-07-03T13:39:28Z",
    "tlp": "TLP:AMBER",
    "desc": "Vulnerability exploited by the campaign (real CVE from the catalogue)",
    "src": "intel",
@@ -265,30 +289,6 @@
    "synthetic": true,
    "feeds": [
     "feed-cert"
-   ]
-  },
-  {
-   "id": "ioc-cve-eb7168871b87",
-   "type": "cve",
-   "value": "CVE-2023-38831",
-   "verdict": "reference",
-   "campaign": "camp-glass-orchard-s35",
-   "campaigns": [
-    "camp-glass-orchard-s35"
-   ],
-   "actor": "TA-CD-04",
-   "malware": [],
-   "techniques": [],
-   "killChain": "exploitation",
-   "firstSeen": "2027-06-23T05:15:07Z",
-   "lastSeen": "2027-06-23T05:15:07Z",
-   "validUntil": "2030-06-22T05:15:07Z",
-   "tlp": "TLP:AMBER",
-   "desc": "Vulnerability exploited by the campaign (real CVE from the catalogue)",
-   "src": "intel",
-   "synthetic": true,
-   "feeds": [
-    "feed-lanternfish"
    ]
   },
   {
@@ -733,54 +733,6 @@
    "synthetic": true,
    "feeds": [
     "feed-cert"
-   ]
-  },
-  {
-   "id": "ioc-domain-086ab7a6c466",
-   "type": "domain",
-   "value": "freight-update.example",
-   "verdict": "malicious",
-   "campaign": "camp-copper-lantern-s17",
-   "campaigns": [
-    "camp-copper-lantern-s17"
-   ],
-   "actor": "TA-CD-01",
-   "malware": [],
-   "techniques": [],
-   "killChain": "command-and-control",
-   "firstSeen": "2027-04-04T08:50:40Z",
-   "lastSeen": "2027-04-12T06:00:00Z",
-   "validUntil": "2027-08-10T06:00:00Z",
-   "tlp": "TLP:AMBER",
-   "desc": "Registered 11 days before first use · PrivacyFirst Registrar (fictional)",
-   "src": "intel",
-   "synthetic": true,
-   "feeds": [
-    "feed-lanternfish"
-   ]
-  },
-  {
-   "id": "ioc-domain-089a9a379d34",
-   "type": "domain",
-   "value": "invoice-support.example",
-   "verdict": "malicious",
-   "campaign": "camp-copper-lantern-s17",
-   "campaigns": [
-    "camp-copper-lantern-s17"
-   ],
-   "actor": "TA-CD-01",
-   "malware": [],
-   "techniques": [],
-   "killChain": "command-and-control",
-   "firstSeen": "2027-04-12T22:21:44Z",
-   "lastSeen": "2027-04-12T22:21:44Z",
-   "validUntil": "2027-08-10T22:21:44Z",
-   "tlp": "TLP:AMBER",
-   "desc": "Registered 12 days before first use · Okapi Names (fictional)",
-   "src": "intel",
-   "synthetic": true,
-   "feeds": [
-    "feed-lanternfish"
    ]
   },
   {
@@ -3398,31 +3350,6 @@
    ]
   },
   {
-   "id": "ioc-domain-44a2b5c43384",
-   "type": "domain",
-   "value": "invoice-static.example",
-   "verdict": "malicious",
-   "campaign": "camp-copper-lantern-ext",
-   "campaigns": [
-    "camp-copper-lantern-ext"
-   ],
-   "actor": "TA-CD-01",
-   "malware": [],
-   "techniques": [],
-   "killChain": "command-and-control",
-   "firstSeen": "2027-01-14T17:32:20Z",
-   "lastSeen": "2027-02-14T06:00:09Z",
-   "validUntil": "2027-06-14T06:00:09Z",
-   "tlp": "TLP:GREEN",
-   "desc": "Registered 14 days before first use · Okapi Names (fictional)",
-   "src": "intel",
-   "synthetic": true,
-   "feeds": [
-    "feed-lanternfish",
-    "feed-openblock"
-   ]
-  },
-  {
    "id": "ioc-domain-454ff2c2dd22",
    "type": "domain",
    "value": "wsus-relay.example",
@@ -4593,6 +4520,32 @@
    ]
   },
   {
+   "id": "ioc-domain-5bdaa2bc61cd",
+   "type": "domain",
+   "value": "invoice-sso.example",
+   "verdict": "malicious",
+   "campaign": "camp-copper-lantern-ext",
+   "campaigns": [
+    "camp-copper-lantern-ext"
+   ],
+   "actor": "TA-CD-01",
+   "malware": [],
+   "techniques": [],
+   "killChain": "command-and-control",
+   "firstSeen": "2027-01-28T06:25:53Z",
+   "lastSeen": "2027-02-15T09:06:46Z",
+   "validUntil": "2027-06-15T09:06:46Z",
+   "tlp": "TLP:AMBER",
+   "desc": "Registered 5 days before first use · Namespace Registrar Ltd (fictional)",
+   "src": "intel",
+   "synthetic": true,
+   "feeds": [
+    "feed-isac",
+    "feed-lanternfish",
+    "feed-openblock"
+   ]
+  },
+  {
    "id": "ioc-domain-5bf038469342",
    "type": "domain",
    "value": "npm-static.example",
@@ -4943,31 +4896,6 @@
    ]
   },
   {
-   "id": "ioc-domain-6a16dbade584",
-   "type": "domain",
-   "value": "freight-auth.example",
-   "verdict": "malicious",
-   "campaign": "camp-copper-lantern-ext",
-   "campaigns": [
-    "camp-copper-lantern-ext"
-   ],
-   "actor": "TA-CD-01",
-   "malware": [],
-   "techniques": [],
-   "killChain": "command-and-control",
-   "firstSeen": "2027-01-13T09:24:06Z",
-   "lastSeen": "2027-02-19T22:41:52Z",
-   "validUntil": "2027-06-19T22:41:52Z",
-   "tlp": "TLP:AMBER",
-   "desc": "Registered 1 days before first use · Bluefin Domains (fictional)",
-   "src": "intel",
-   "synthetic": true,
-   "feeds": [
-    "feed-lanternfish",
-    "feed-openblock"
-   ]
-  },
-  {
    "id": "ioc-domain-6a7454010ac6",
    "type": "domain",
    "value": "bucket-support.example",
@@ -5010,31 +4938,6 @@
    "validUntil": "2027-03-30T11:23:34Z",
    "tlp": "TLP:CLEAR",
    "desc": "Registered 3 days before first use · Bluefin Domains (fictional)",
-   "src": "intel",
-   "synthetic": true,
-   "feeds": [
-    "feed-isac",
-    "feed-lanternfish"
-   ]
-  },
-  {
-   "id": "ioc-domain-6adbf2b3d7fb",
-   "type": "domain",
-   "value": "courier-hr.example",
-   "verdict": "malicious",
-   "campaign": "camp-copper-lantern-s17",
-   "campaigns": [
-    "camp-copper-lantern-s17"
-   ],
-   "actor": "TA-CD-01",
-   "malware": [],
-   "techniques": [],
-   "killChain": "command-and-control",
-   "firstSeen": "2027-04-06T00:10:01Z",
-   "lastSeen": "2027-04-12T06:00:00Z",
-   "validUntil": "2027-08-10T06:00:00Z",
-   "tlp": "TLP:AMBER",
-   "desc": "Registered 10 days before first use · Bluefin Domains (fictional)",
    "src": "intel",
    "synthetic": true,
    "feeds": [
@@ -5760,6 +5663,32 @@
    "src": "intel",
    "synthetic": true,
    "feeds": [
+    "feed-lanternfish",
+    "feed-openblock"
+   ]
+  },
+  {
+   "id": "ioc-domain-77676a3ebe74",
+   "type": "domain",
+   "value": "courier-drive.example",
+   "verdict": "malicious",
+   "campaign": "camp-copper-lantern-ext",
+   "campaigns": [
+    "camp-copper-lantern-ext"
+   ],
+   "actor": "TA-CD-01",
+   "malware": [],
+   "techniques": [],
+   "killChain": "command-and-control",
+   "firstSeen": "2027-01-18T15:41:37Z",
+   "lastSeen": "2027-02-15T05:29:54Z",
+   "validUntil": "2027-06-15T05:29:54Z",
+   "tlp": "TLP:GREEN",
+   "desc": "Registered 3 days before first use · PrivacyFirst Registrar (fictional)",
+   "src": "intel",
+   "synthetic": true,
+   "feeds": [
+    "feed-isac",
     "feed-lanternfish",
     "feed-openblock"
    ]
@@ -6681,6 +6610,31 @@
    ]
   },
   {
+   "id": "ioc-domain-8b51c7f7b5d0",
+   "type": "domain",
+   "value": "shipping-delivery.example",
+   "verdict": "malicious",
+   "campaign": "camp-copper-lantern-s17",
+   "campaigns": [
+    "camp-copper-lantern-s17"
+   ],
+   "actor": "TA-CD-01",
+   "malware": [],
+   "techniques": [],
+   "killChain": "command-and-control",
+   "firstSeen": "2027-03-23T19:56:07Z",
+   "lastSeen": "2027-04-12T06:00:00Z",
+   "validUntil": "2027-08-10T06:00:00Z",
+   "tlp": "TLP:AMBER",
+   "desc": "Registered 4 days before first use · Okapi Names (fictional)",
+   "src": "intel",
+   "synthetic": true,
+   "feeds": [
+    "feed-isac",
+    "feed-openblock"
+   ]
+  },
+  {
    "id": "ioc-domain-8bc61a3246aa",
    "type": "domain",
    "value": "drop-msg.example",
@@ -6727,31 +6681,6 @@
    "feeds": [
     "feed-lanternfish",
     "feed-openblock"
-   ]
-  },
-  {
-   "id": "ioc-domain-8cd090fbb9c1",
-   "type": "domain",
-   "value": "invoice-msg.example",
-   "verdict": "malicious",
-   "campaign": "camp-copper-lantern-ext",
-   "campaigns": [
-    "camp-copper-lantern-ext"
-   ],
-   "actor": "TA-CD-01",
-   "malware": [],
-   "techniques": [],
-   "killChain": "command-and-control",
-   "firstSeen": "2027-01-24T03:51:32Z",
-   "lastSeen": "2027-02-14T14:30:36Z",
-   "validUntil": "2027-06-14T14:30:36Z",
-   "tlp": "TLP:AMBER",
-   "desc": "Registered 19 days before first use · Okapi Names (fictional)",
-   "src": "intel",
-   "synthetic": true,
-   "feeds": [
-    "feed-isac",
-    "feed-lanternfish"
    ]
   },
   {
@@ -6820,6 +6749,32 @@
    "validUntil": "2027-08-10T06:00:00Z",
    "tlp": "TLP:AMBER",
    "desc": "Registered 14 days before first use · Okapi Names (fictional)",
+   "src": "intel",
+   "synthetic": true,
+   "feeds": [
+    "feed-isac",
+    "feed-lanternfish",
+    "feed-openblock"
+   ]
+  },
+  {
+   "id": "ioc-domain-8e1862bbf60b",
+   "type": "domain",
+   "value": "scan-secure-update.example",
+   "verdict": "malicious",
+   "campaign": "camp-copper-lantern-ext",
+   "campaigns": [
+    "camp-copper-lantern-ext"
+   ],
+   "actor": "TA-CD-01",
+   "malware": [],
+   "techniques": [],
+   "killChain": "command-and-control",
+   "firstSeen": "2027-01-24T12:45:42Z",
+   "lastSeen": "2027-02-19T18:05:32Z",
+   "validUntil": "2027-06-19T18:05:32Z",
+   "tlp": "TLP:AMBER",
+   "desc": "Registered 1 days before first use · Namespace Registrar Ltd (fictional)",
    "src": "intel",
    "synthetic": true,
    "feeds": [
@@ -7043,6 +6998,32 @@
    "validUntil": "2027-05-14T10:25:59Z",
    "tlp": "TLP:CLEAR",
    "desc": "Registered 2 days before first use · PrivacyFirst Registrar (fictional)",
+   "src": "intel",
+   "synthetic": true,
+   "feeds": [
+    "feed-isac",
+    "feed-lanternfish",
+    "feed-openblock"
+   ]
+  },
+  {
+   "id": "ioc-domain-90cce9362054",
+   "type": "domain",
+   "value": "docsign-payroll.example",
+   "verdict": "malicious",
+   "campaign": "camp-copper-lantern-ext",
+   "campaigns": [
+    "camp-copper-lantern-ext"
+   ],
+   "actor": "TA-CD-01",
+   "malware": [],
+   "techniques": [],
+   "killChain": "command-and-control",
+   "firstSeen": "2027-01-18T00:22:47Z",
+   "lastSeen": "2027-02-13T08:32:21Z",
+   "validUntil": "2027-06-13T08:32:21Z",
+   "tlp": "TLP:GREEN",
+   "desc": "Registered 10 days before first use · Okapi Names (fictional)",
    "src": "intel",
    "synthetic": true,
    "feeds": [
@@ -7553,24 +7534,23 @@
    "type": "domain",
    "value": "invoice-login.example",
    "verdict": "malicious",
-   "campaign": "camp-copper-lantern-ext",
+   "campaign": "camp-copper-lantern-s17",
    "campaigns": [
-    "camp-copper-lantern-ext"
+    "camp-copper-lantern-s17"
    ],
    "actor": "TA-CD-01",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2027-01-21T09:49:13Z",
-   "lastSeen": "2027-02-15T16:02:54Z",
-   "validUntil": "2027-06-15T16:02:54Z",
-   "tlp": "TLP:CLEAR",
-   "desc": "Registered 2 days before first use · Okapi Names (fictional)",
+   "firstSeen": "2027-04-03T17:29:58Z",
+   "lastSeen": "2027-04-12T06:00:00Z",
+   "validUntil": "2027-08-10T06:00:00Z",
+   "tlp": "TLP:AMBER",
+   "desc": "Registered 19 days before first use · PrivacyFirst Registrar (fictional)",
    "src": "intel",
    "synthetic": true,
    "feeds": [
-    "feed-isac",
-    "feed-lanternfish"
+    "feed-isac"
    ]
   },
   {
@@ -7743,32 +7723,6 @@
    "src": "intel",
    "synthetic": true,
    "feeds": [
-    "feed-lanternfish",
-    "feed-openblock"
-   ]
-  },
-  {
-   "id": "ioc-domain-9d0b980713b3",
-   "type": "domain",
-   "value": "invoice-status.example",
-   "verdict": "malicious",
-   "campaign": "camp-copper-lantern-ext",
-   "campaigns": [
-    "camp-copper-lantern-ext"
-   ],
-   "actor": "TA-CD-01",
-   "malware": [],
-   "techniques": [],
-   "killChain": "command-and-control",
-   "firstSeen": "2027-01-12T19:13:31Z",
-   "lastSeen": "2027-02-13T12:10:03Z",
-   "validUntil": "2027-06-13T12:10:03Z",
-   "tlp": "TLP:GREEN",
-   "desc": "Registered 0 days before first use · Okapi Names (fictional)",
-   "src": "intel",
-   "synthetic": true,
-   "feeds": [
-    "feed-isac",
     "feed-lanternfish",
     "feed-openblock"
    ]
@@ -8498,6 +8452,30 @@
    ]
   },
   {
+   "id": "ioc-domain-a9ee09ec3620",
+   "type": "domain",
+   "value": "scan-team.example",
+   "verdict": "malicious",
+   "campaign": "camp-copper-lantern-ext",
+   "campaigns": [
+    "camp-copper-lantern-ext"
+   ],
+   "actor": "TA-CD-01",
+   "malware": [],
+   "techniques": [],
+   "killChain": "command-and-control",
+   "firstSeen": "2027-01-18T19:28:06Z",
+   "lastSeen": "2027-02-17T22:55:30Z",
+   "validUntil": "2027-06-17T22:55:30Z",
+   "tlp": "TLP:GREEN",
+   "desc": "Registered 8 days before first use · Bluefin Domains (fictional)",
+   "src": "intel",
+   "synthetic": true,
+   "feeds": [
+    "feed-lanternfish"
+   ]
+  },
+  {
    "id": "ioc-domain-aaf3e5dd839a",
    "type": "domain",
    "value": "vendor-msg-secure.example",
@@ -8873,30 +8851,6 @@
    ]
   },
   {
-   "id": "ioc-domain-b1882942b6cf",
-   "type": "domain",
-   "value": "shipping-secure-status.example",
-   "verdict": "malicious",
-   "campaign": "camp-copper-lantern-ext",
-   "campaigns": [
-    "camp-copper-lantern-ext"
-   ],
-   "actor": "TA-CD-01",
-   "malware": [],
-   "techniques": [],
-   "killChain": "command-and-control",
-   "firstSeen": "2027-01-24T18:48:49Z",
-   "lastSeen": "2027-02-16T23:31:27Z",
-   "validUntil": "2027-06-16T23:31:27Z",
-   "tlp": "TLP:CLEAR",
-   "desc": "Registered 19 days before first use · Okapi Names (fictional)",
-   "src": "intel",
-   "synthetic": true,
-   "feeds": [
-    "feed-lanternfish"
-   ]
-  },
-  {
    "id": "ioc-domain-b2aadf09ee26",
    "type": "domain",
    "value": "patch-files.example",
@@ -8969,6 +8923,30 @@
     "feed-cert",
     "feed-lanternfish",
     "feed-openblock"
+   ]
+  },
+  {
+   "id": "ioc-domain-b35503ff8d3e",
+   "type": "domain",
+   "value": "courier-office.example",
+   "verdict": "malicious",
+   "campaign": "camp-copper-lantern-s17",
+   "campaigns": [
+    "camp-copper-lantern-s17"
+   ],
+   "actor": "TA-CD-01",
+   "malware": [],
+   "techniques": [],
+   "killChain": "command-and-control",
+   "firstSeen": "2027-04-03T15:19:35Z",
+   "lastSeen": "2027-04-12T06:00:00Z",
+   "validUntil": "2027-08-10T06:00:00Z",
+   "tlp": "TLP:AMBER",
+   "desc": "Registered 9 days before first use · Bluefin Domains (fictional)",
+   "src": "intel",
+   "synthetic": true,
+   "feeds": [
+    "feed-lanternfish"
    ]
   },
   {
@@ -9112,31 +9090,6 @@
    "validUntil": "2027-08-23T19:58:04Z",
    "tlp": "TLP:AMBER",
    "desc": "Registered 15 days before first use · Namespace Registrar Ltd (fictional)",
-   "src": "intel",
-   "synthetic": true,
-   "feeds": [
-    "feed-lanternfish",
-    "feed-openblock"
-   ]
-  },
-  {
-   "id": "ioc-domain-b706bc9ca45e",
-   "type": "domain",
-   "value": "shipping-auth.example",
-   "verdict": "malicious",
-   "campaign": "camp-copper-lantern-ext",
-   "campaigns": [
-    "camp-copper-lantern-ext"
-   ],
-   "actor": "TA-CD-01",
-   "malware": [],
-   "techniques": [],
-   "killChain": "command-and-control",
-   "firstSeen": "2027-01-24T06:54:02Z",
-   "lastSeen": "2027-02-10T22:47:33Z",
-   "validUntil": "2027-06-10T22:47:33Z",
-   "tlp": "TLP:AMBER",
-   "desc": "Registered 12 days before first use · Bluefin Domains (fictional)",
    "src": "intel",
    "synthetic": true,
    "feeds": [
@@ -10380,6 +10333,32 @@
    "feeds": []
   },
   {
+   "id": "ioc-domain-d33a2e5fee7d",
+   "type": "domain",
+   "value": "invoice-relay.example",
+   "verdict": "malicious",
+   "campaign": "camp-copper-lantern-ext",
+   "campaigns": [
+    "camp-copper-lantern-ext"
+   ],
+   "actor": "TA-CD-01",
+   "malware": [],
+   "techniques": [],
+   "killChain": "command-and-control",
+   "firstSeen": "2027-01-18T13:10:18Z",
+   "lastSeen": "2027-02-15T06:31:22Z",
+   "validUntil": "2027-06-15T06:31:22Z",
+   "tlp": "TLP:CLEAR",
+   "desc": "Registered 3 days before first use · Okapi Names (fictional)",
+   "src": "intel",
+   "synthetic": true,
+   "feeds": [
+    "feed-cert",
+    "feed-isac",
+    "feed-lanternfish"
+   ]
+  },
+  {
    "id": "ioc-domain-d3735ecbeaf1",
    "type": "domain",
    "value": "pkg-track.example",
@@ -11020,6 +10999,31 @@
    "synthetic": true,
    "feeds": [
     "feed-openblock"
+   ]
+  },
+  {
+   "id": "ioc-domain-de7bea7471d5",
+   "type": "domain",
+   "value": "docsign-invoice.example",
+   "verdict": "malicious",
+   "campaign": "camp-copper-lantern-ext",
+   "campaigns": [
+    "camp-copper-lantern-ext"
+   ],
+   "actor": "TA-CD-01",
+   "malware": [],
+   "techniques": [],
+   "killChain": "command-and-control",
+   "firstSeen": "2027-01-12T05:51:54Z",
+   "lastSeen": "2027-02-12T13:32:47Z",
+   "validUntil": "2027-06-12T13:32:47Z",
+   "tlp": "TLP:CLEAR",
+   "desc": "Registered 11 days before first use · Bluefin Domains (fictional)",
+   "src": "intel",
+   "synthetic": true,
+   "feeds": [
+    "feed-cert",
+    "feed-lanternfish"
    ]
   },
   {
@@ -13013,9 +13017,9 @@
    "feeds": []
   },
   {
-   "id": "ioc-email-21539f14cec2",
+   "id": "ioc-email-212219083c3d",
    "type": "email",
-   "value": "billing@docsign-sync.example",
+   "value": "noreply@docsign-sync.example",
    "verdict": "malicious",
    "campaign": "camp-copper-lantern-s17",
    "campaigns": [
@@ -13025,15 +13029,16 @@
    "malware": [],
    "techniques": [],
    "killChain": "delivery",
-   "firstSeen": "2027-04-13T18:04:14Z",
-   "lastSeen": "2027-04-13T18:04:14Z",
-   "validUntil": "2027-10-10T18:04:14Z",
+   "firstSeen": "2027-04-02T06:20:59Z",
+   "lastSeen": "2027-04-12T06:00:00Z",
+   "validUntil": "2027-10-09T06:00:00Z",
    "tlp": "TLP:AMBER",
    "desc": "Sender address used in the lure emails",
    "src": "intel",
    "synthetic": true,
    "feeds": [
-    "feed-isac"
+    "feed-isac",
+    "feed-lanternfish"
    ]
   },
   {
@@ -13551,6 +13556,30 @@
    ]
   },
   {
+   "id": "ioc-email-43ed1f79b3dd",
+   "type": "email",
+   "value": "it-support@shipping-drive.example",
+   "verdict": "malicious",
+   "campaign": "camp-copper-lantern-s17",
+   "campaigns": [
+    "camp-copper-lantern-s17"
+   ],
+   "actor": "TA-CD-01",
+   "malware": [],
+   "techniques": [],
+   "killChain": "delivery",
+   "firstSeen": "2027-03-24T08:08:02Z",
+   "lastSeen": "2027-04-12T06:00:00Z",
+   "validUntil": "2027-10-09T06:00:00Z",
+   "tlp": "TLP:AMBER",
+   "desc": "Sender address used in the lure emails",
+   "src": "intel",
+   "synthetic": true,
+   "feeds": [
+    "feed-lanternfish"
+   ]
+  },
+  {
    "id": "ioc-email-4422b63ff254",
    "type": "email",
    "value": "security@outlook-web-update-notice.example",
@@ -13641,6 +13670,31 @@
    ]
   },
   {
+   "id": "ioc-email-49d1e4776003",
+   "type": "email",
+   "value": "hr.notice@courier-drive.example",
+   "verdict": "malicious",
+   "campaign": "camp-copper-lantern-ext",
+   "campaigns": [
+    "camp-copper-lantern-ext"
+   ],
+   "actor": "TA-CD-01",
+   "malware": [],
+   "techniques": [],
+   "killChain": "delivery",
+   "firstSeen": "2027-01-25T05:56:17Z",
+   "lastSeen": "2027-02-14T12:45:05Z",
+   "validUntil": "2027-08-13T12:45:05Z",
+   "tlp": "TLP:CLEAR",
+   "desc": "Sender address used in the lure emails",
+   "src": "intel",
+   "synthetic": true,
+   "feeds": [
+    "feed-isac",
+    "feed-lanternfish"
+   ]
+  },
+  {
    "id": "ioc-email-4baf902aa41e",
    "type": "email",
    "value": "hr.notice@m365-relay.example",
@@ -13711,6 +13765,28 @@
    ]
   },
   {
+   "id": "ioc-email-502a1ffc6d3b",
+   "type": "email",
+   "value": "ceo.office@freight-box.example",
+   "verdict": "malicious",
+   "campaign": "camp-copper-lantern-s17",
+   "campaigns": [
+    "camp-copper-lantern-s17"
+   ],
+   "actor": "TA-CD-01",
+   "malware": [],
+   "techniques": [],
+   "killChain": "delivery",
+   "firstSeen": "2027-03-23T16:06:20Z",
+   "lastSeen": "2027-04-12T06:00:00Z",
+   "validUntil": "2027-10-09T06:00:00Z",
+   "tlp": "TLP:AMBER",
+   "desc": "Sender address used in the lure emails",
+   "src": "intel",
+   "synthetic": true,
+   "feeds": []
+  },
+  {
    "id": "ioc-email-507f528e4ab6",
    "type": "email",
    "value": "ceo.office@registry-node.example",
@@ -13733,28 +13809,6 @@
    "feeds": [
     "feed-isac"
    ]
-  },
-  {
-   "id": "ioc-email-50d2aac6e3d5",
-   "type": "email",
-   "value": "hr.notice@freight-box.example",
-   "verdict": "malicious",
-   "campaign": "camp-copper-lantern-s17",
-   "campaigns": [
-    "camp-copper-lantern-s17"
-   ],
-   "actor": "TA-CD-01",
-   "malware": [],
-   "techniques": [],
-   "killChain": "delivery",
-   "firstSeen": "2027-03-27T00:15:38Z",
-   "lastSeen": "2027-04-12T06:00:00Z",
-   "validUntil": "2027-10-09T06:00:00Z",
-   "tlp": "TLP:AMBER",
-   "desc": "Sender address used in the lure emails",
-   "src": "intel",
-   "synthetic": true,
-   "feeds": []
   },
   {
    "id": "ioc-email-51e5b4d7e1ba",
@@ -14179,30 +14233,6 @@
    ]
   },
   {
-   "id": "ioc-email-689586a98feb",
-   "type": "email",
-   "value": "ceo.office@invoice-static.example",
-   "verdict": "malicious",
-   "campaign": "camp-copper-lantern-ext",
-   "campaigns": [
-    "camp-copper-lantern-ext"
-   ],
-   "actor": "TA-CD-01",
-   "malware": [],
-   "techniques": [],
-   "killChain": "delivery",
-   "firstSeen": "2027-01-14T00:41:22Z",
-   "lastSeen": "2027-02-12T12:30:25Z",
-   "validUntil": "2027-08-11T12:30:25Z",
-   "tlp": "TLP:GREEN",
-   "desc": "Sender address used in the lure emails",
-   "src": "intel",
-   "synthetic": true,
-   "feeds": [
-    "feed-lanternfish"
-   ]
-  },
-  {
    "id": "ioc-email-69030ce611d1",
    "type": "email",
    "value": "billing@bucket-node.example",
@@ -14399,30 +14429,6 @@
    ]
   },
   {
-   "id": "ioc-email-72792ff4961d",
-   "type": "email",
-   "value": "hr.notice@invoice-msg.example",
-   "verdict": "malicious",
-   "campaign": "camp-copper-lantern-ext",
-   "campaigns": [
-    "camp-copper-lantern-ext"
-   ],
-   "actor": "TA-CD-01",
-   "malware": [],
-   "techniques": [],
-   "killChain": "delivery",
-   "firstSeen": "2027-01-25T05:56:17Z",
-   "lastSeen": "2027-02-14T12:45:05Z",
-   "validUntil": "2027-08-13T12:45:05Z",
-   "tlp": "TLP:CLEAR",
-   "desc": "Sender address used in the lure emails",
-   "src": "intel",
-   "synthetic": true,
-   "feeds": [
-    "feed-lanternfish"
-   ]
-  },
-  {
    "id": "ioc-email-7331e34af568",
    "type": "email",
    "value": "accounts@helpdesk-track.example",
@@ -14520,28 +14526,6 @@
    "feeds": [
     "feed-lanternfish"
    ]
-  },
-  {
-   "id": "ioc-email-7465ecaf3668",
-   "type": "email",
-   "value": "noreply@shipping-drive.example",
-   "verdict": "malicious",
-   "campaign": "camp-copper-lantern-s17",
-   "campaigns": [
-    "camp-copper-lantern-s17"
-   ],
-   "actor": "TA-CD-01",
-   "malware": [],
-   "techniques": [],
-   "killChain": "delivery",
-   "firstSeen": "2027-04-02T06:20:59Z",
-   "lastSeen": "2027-04-12T06:00:00Z",
-   "validUntil": "2027-10-09T06:00:00Z",
-   "tlp": "TLP:AMBER",
-   "desc": "Sender address used in the lure emails",
-   "src": "intel",
-   "synthetic": true,
-   "feeds": []
   },
   {
    "id": "ioc-email-75ca1d015bc9",
@@ -15029,6 +15013,31 @@
    "lastSeen": "2027-04-27T21:01:12Z",
    "validUntil": "2027-10-24T21:01:12Z",
    "tlp": "TLP:AMBER",
+   "desc": "Sender address used in the lure emails",
+   "src": "intel",
+   "synthetic": true,
+   "feeds": [
+    "feed-isac",
+    "feed-lanternfish"
+   ]
+  },
+  {
+   "id": "ioc-email-9ea6d68ca3f6",
+   "type": "email",
+   "value": "noreply@scan-team.example",
+   "verdict": "malicious",
+   "campaign": "camp-copper-lantern-ext",
+   "campaigns": [
+    "camp-copper-lantern-ext"
+   ],
+   "actor": "TA-CD-01",
+   "malware": [],
+   "techniques": [],
+   "killChain": "delivery",
+   "firstSeen": "2027-01-27T16:27:36Z",
+   "lastSeen": "2027-02-12T08:19:55Z",
+   "validUntil": "2027-08-11T08:19:55Z",
+   "tlp": "TLP:CLEAR",
    "desc": "Sender address used in the lure emails",
    "src": "intel",
    "synthetic": true,
@@ -15598,6 +15607,31 @@
    ]
   },
   {
+   "id": "ioc-email-b96bb431ae72",
+   "type": "email",
+   "value": "ceo.office@docsign-payroll.example",
+   "verdict": "malicious",
+   "campaign": "camp-copper-lantern-ext",
+   "campaigns": [
+    "camp-copper-lantern-ext"
+   ],
+   "actor": "TA-CD-01",
+   "malware": [],
+   "techniques": [],
+   "killChain": "delivery",
+   "firstSeen": "2027-01-14T00:41:22Z",
+   "lastSeen": "2027-02-12T12:30:25Z",
+   "validUntil": "2027-08-11T12:30:25Z",
+   "tlp": "TLP:GREEN",
+   "desc": "Sender address used in the lure emails",
+   "src": "intel",
+   "synthetic": true,
+   "feeds": [
+    "feed-isac",
+    "feed-lanternfish"
+   ]
+  },
+  {
    "id": "ioc-email-bc2696de4eb9",
    "type": "email",
    "value": "billing@invoice-auth-hr.example",
@@ -15861,6 +15895,30 @@
    ]
   },
   {
+   "id": "ioc-email-cfc879889ade",
+   "type": "email",
+   "value": "hr.notice@shipping-sync-hr.example",
+   "verdict": "malicious",
+   "campaign": "camp-copper-lantern-s17",
+   "campaigns": [
+    "camp-copper-lantern-s17"
+   ],
+   "actor": "TA-CD-01",
+   "malware": [],
+   "techniques": [],
+   "killChain": "delivery",
+   "firstSeen": "2027-03-27T00:15:38Z",
+   "lastSeen": "2027-04-12T06:00:00Z",
+   "validUntil": "2027-10-09T06:00:00Z",
+   "tlp": "TLP:AMBER",
+   "desc": "Sender address used in the lure emails",
+   "src": "intel",
+   "synthetic": true,
+   "feeds": [
+    "feed-lanternfish"
+   ]
+  },
+  {
    "id": "ioc-email-d04ad9fbee2b",
    "type": "email",
    "value": "noreply@vendor-node.example",
@@ -15930,31 +15988,6 @@
    "src": "intel",
    "synthetic": true,
    "feeds": []
-  },
-  {
-   "id": "ioc-email-d3b84a3c0fc4",
-   "type": "email",
-   "value": "noreply@shipping-secure-status.example",
-   "verdict": "malicious",
-   "campaign": "camp-copper-lantern-ext",
-   "campaigns": [
-    "camp-copper-lantern-ext"
-   ],
-   "actor": "TA-CD-01",
-   "malware": [],
-   "techniques": [],
-   "killChain": "delivery",
-   "firstSeen": "2027-01-27T16:27:36Z",
-   "lastSeen": "2027-02-12T08:19:55Z",
-   "validUntil": "2027-08-11T08:19:55Z",
-   "tlp": "TLP:CLEAR",
-   "desc": "Sender address used in the lure emails",
-   "src": "intel",
-   "synthetic": true,
-   "feeds": [
-    "feed-isac",
-    "feed-lanternfish"
-   ]
   },
   {
    "id": "ioc-email-d58858255e72",
@@ -16124,28 +16157,6 @@
    "feeds": [
     "feed-lanternfish"
    ]
-  },
-  {
-   "id": "ioc-email-d9132caaf40f",
-   "type": "email",
-   "value": "payments@shipping-sync-hr.example",
-   "verdict": "malicious",
-   "campaign": "camp-copper-lantern-s17",
-   "campaigns": [
-    "camp-copper-lantern-s17"
-   ],
-   "actor": "TA-CD-01",
-   "malware": [],
-   "techniques": [],
-   "killChain": "delivery",
-   "firstSeen": "2027-04-03T01:41:57Z",
-   "lastSeen": "2027-04-12T06:00:00Z",
-   "validUntil": "2027-10-09T06:00:00Z",
-   "tlp": "TLP:AMBER",
-   "desc": "Sender address used in the lure emails",
-   "src": "intel",
-   "synthetic": true,
-   "feeds": []
   },
   {
    "id": "ioc-email-d9365aff5e1d",
@@ -17288,9 +17299,9 @@
     "T1027"
    ],
    "killChain": "installation",
-   "firstSeen": "2027-04-12T08:07:11Z",
-   "lastSeen": "2027-04-12T08:07:11Z",
-   "validUntil": "2028-04-11T08:07:11Z",
+   "firstSeen": "2027-04-02T13:17:16Z",
+   "lastSeen": "2027-04-12T06:00:00Z",
+   "validUntil": "2028-04-11T06:00:00Z",
    "tlp": "TLP:AMBER",
    "desc": "File name of the EmberJS sample",
    "src": "intel",
@@ -18808,7 +18819,7 @@
     "T1489"
    ],
    "killChain": "installation",
-   "firstSeen": "2027-04-01T07:22:55Z",
+   "firstSeen": "2027-04-04T13:59:29Z",
    "lastSeen": "2027-04-12T06:00:00Z",
    "validUntil": "2028-04-11T06:00:00Z",
    "tlp": "TLP:AMBER",
@@ -32228,7 +32239,7 @@
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2027-04-02T13:17:16Z",
+   "firstSeen": "2027-04-11T17:57:03Z",
    "lastSeen": "2027-04-12T06:00:00Z",
    "validUntil": "2027-10-09T06:00:00Z",
    "tlp": "TLP:AMBER",
@@ -32750,9 +32761,9 @@
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2027-04-15T04:56:49Z",
-   "lastSeen": "2027-04-15T04:56:49Z",
-   "validUntil": "2027-10-12T04:56:49Z",
+   "firstSeen": "2027-03-28T04:04:26Z",
+   "lastSeen": "2027-04-12T06:00:00Z",
+   "validUntil": "2027-10-09T06:00:00Z",
    "tlp": "TLP:AMBER",
    "desc": "TLS client fingerprint of the implant / kit",
    "src": "intel",
@@ -34583,7 +34594,7 @@
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2027-04-12T02:10:34Z",
+   "firstSeen": "2027-03-31T14:39:16Z",
    "lastSeen": "2027-04-12T06:00:00Z",
    "validUntil": "2027-10-09T06:00:00Z",
    "tlp": "TLP:AMBER",
@@ -35344,7 +35355,7 @@
     "T1489"
    ],
    "killChain": "installation",
-   "firstSeen": "2027-03-24T15:12:24Z",
+   "firstSeen": "2027-04-07T02:34:25Z",
    "lastSeen": "2027-04-12T06:00:00Z",
    "validUntil": "2029-04-11T06:00:00Z",
    "tlp": "TLP:AMBER",
@@ -36485,7 +36496,7 @@
     "T1489"
    ],
    "killChain": "installation",
-   "firstSeen": "2027-04-05T00:17:30Z",
+   "firstSeen": "2027-04-06T22:34:33Z",
    "lastSeen": "2027-04-12T06:00:00Z",
    "validUntil": "2029-04-11T06:00:00Z",
    "tlp": "TLP:AMBER",
@@ -37235,7 +37246,7 @@
     "T1027"
    ],
    "killChain": "installation",
-   "firstSeen": "2027-03-24T12:06:20Z",
+   "firstSeen": "2027-03-23T22:55:01Z",
    "lastSeen": "2027-04-12T06:00:00Z",
    "validUntil": "2029-04-11T06:00:00Z",
    "tlp": "TLP:AMBER",
@@ -37265,7 +37276,7 @@
     "T1027"
    ],
    "killChain": "installation",
-   "firstSeen": "2027-03-27T09:07:28Z",
+   "firstSeen": "2027-03-27T04:30:09Z",
    "lastSeen": "2027-04-12T06:00:00Z",
    "validUntil": "2029-04-11T06:00:00Z",
    "tlp": "TLP:AMBER",
@@ -38138,7 +38149,7 @@
    ],
    "techniques": [],
    "killChain": "installation",
-   "firstSeen": "2027-03-23T22:55:01Z",
+   "firstSeen": "2027-04-12T02:10:34Z",
    "lastSeen": "2027-04-12T06:00:00Z",
    "validUntil": "2028-04-11T06:00:00Z",
    "tlp": "TLP:AMBER",
@@ -38551,7 +38562,7 @@
    ],
    "techniques": [],
    "killChain": "installation",
-   "firstSeen": "2027-04-01T15:07:02Z",
+   "firstSeen": "2027-04-08T13:41:47Z",
    "lastSeen": "2027-04-12T06:00:00Z",
    "validUntil": "2028-04-11T06:00:00Z",
    "tlp": "TLP:AMBER",
@@ -39300,7 +39311,7 @@
     "T1547.001"
    ],
    "killChain": "persistence",
-   "firstSeen": "2027-04-07T02:34:25Z",
+   "firstSeen": "2027-04-11T06:39:35Z",
    "lastSeen": "2027-04-12T06:00:00Z",
    "validUntil": "2028-04-11T06:00:00Z",
    "tlp": "TLP:AMBER",
@@ -40348,9 +40359,9 @@
     "T1027"
    ],
    "killChain": "installation",
-   "firstSeen": "2027-03-28T18:06:59Z",
-   "lastSeen": "2027-04-12T06:00:00Z",
-   "validUntil": "2029-04-11T06:00:00Z",
+   "firstSeen": "2027-04-13T13:03:33Z",
+   "lastSeen": "2027-04-13T13:03:33Z",
+   "validUntil": "2029-04-12T13:03:33Z",
    "tlp": "TLP:AMBER",
    "desc": "EmberJS sample (invoice_viewer.js)",
    "src": "intel",
@@ -40380,9 +40391,9 @@
     "T1489"
    ],
    "killChain": "installation",
-   "firstSeen": "2027-04-14T22:31:34Z",
-   "lastSeen": "2027-04-14T22:31:34Z",
-   "validUntil": "2029-04-13T22:31:34Z",
+   "firstSeen": "2027-03-23T23:29:51Z",
+   "lastSeen": "2027-04-12T06:00:00Z",
+   "validUntil": "2029-04-11T06:00:00Z",
    "tlp": "TLP:AMBER",
    "desc": "LanternLock sample (LanternLock.exe)",
    "src": "intel",
@@ -42021,7 +42032,7 @@
     "T1489"
    ],
    "killChain": "installation",
-   "firstSeen": "2027-04-06T16:17:36Z",
+   "firstSeen": "2027-04-01T07:22:55Z",
    "lastSeen": "2027-04-12T06:00:00Z",
    "validUntil": "2029-04-11T06:00:00Z",
    "tlp": "TLP:AMBER",
@@ -42571,9 +42582,9 @@
     "T1027"
    ],
    "killChain": "installation",
-   "firstSeen": "2027-04-07T02:28:59Z",
-   "lastSeen": "2027-04-12T06:00:00Z",
-   "validUntil": "2029-04-11T06:00:00Z",
+   "firstSeen": "2027-04-12T08:07:11Z",
+   "lastSeen": "2027-04-12T08:07:11Z",
+   "validUntil": "2029-04-11T08:07:11Z",
    "tlp": "TLP:AMBER",
    "desc": "EmberJS sample (invoice_viewer_fb94.js)",
    "src": "intel",
@@ -44219,7 +44230,7 @@
     "T1027"
    ],
    "killChain": "installation",
-   "firstSeen": "2027-03-27T15:07:25Z",
+   "firstSeen": "2027-04-05T10:52:18Z",
    "lastSeen": "2027-04-12T06:00:00Z",
    "validUntil": "2029-04-11T06:00:00Z",
    "tlp": "TLP:AMBER",
@@ -44688,9 +44699,9 @@
     "T1489"
    ],
    "killChain": "installation",
-   "firstSeen": "2027-03-24T12:31:53Z",
-   "lastSeen": "2027-04-12T06:00:00Z",
-   "validUntil": "2029-04-11T06:00:00Z",
+   "firstSeen": "2027-04-12T11:20:51Z",
+   "lastSeen": "2027-04-12T11:20:51Z",
+   "validUntil": "2029-04-11T11:20:51Z",
    "tlp": "TLP:AMBER",
    "desc": "LanternLock sample (LanternLock_39bb.exe)",
    "src": "intel",
@@ -45285,7 +45296,7 @@
     "T1489"
    ],
    "killChain": "installation",
-   "firstSeen": "2027-03-31T14:41:47Z",
+   "firstSeen": "2027-04-05T17:27:38Z",
    "lastSeen": "2027-04-12T06:00:00Z",
    "validUntil": "2029-04-11T06:00:00Z",
    "tlp": "TLP:AMBER",
@@ -45662,7 +45673,7 @@
     "T1027"
    ],
    "killChain": "installation",
-   "firstSeen": "2027-04-07T04:36:43Z",
+   "firstSeen": "2027-04-04T01:23:23Z",
    "lastSeen": "2027-04-12T06:00:00Z",
    "validUntil": "2029-04-11T06:00:00Z",
    "tlp": "TLP:AMBER",
@@ -47014,6 +47025,36 @@
    ]
   },
   {
+   "id": "ioc-ssdeep-35c087523b9f",
+   "type": "ssdeep",
+   "value": "3072:NjMxNGExM2IxYTNhZDI1Y2MwZjQxNTk2ZGEwMDdm:ZmUyZDgzMTY1OThkMmYwNj",
+   "verdict": "malicious",
+   "campaign": "camp-copper-lantern-s17",
+   "campaigns": [
+    "camp-copper-lantern-s17"
+   ],
+   "actor": "TA-CD-01",
+   "malware": [
+    "mal-emberjs"
+   ],
+   "techniques": [
+    "T1059.007",
+    "T1105",
+    "T1027"
+   ],
+   "killChain": "installation",
+   "firstSeen": "2027-04-15T04:56:49Z",
+   "lastSeen": "2027-04-15T04:56:49Z",
+   "validUntil": "2029-04-14T04:56:49Z",
+   "tlp": "TLP:AMBER",
+   "desc": "Fuzzy hash of invoice_viewer_fb94.js: near variants match",
+   "src": "intel",
+   "synthetic": true,
+   "feeds": [
+    "feed-isac"
+   ]
+  },
+  {
    "id": "ioc-ssdeep-37cf000e42a9",
    "type": "ssdeep",
    "value": "6144:ZmYzN2JlYTkxZDYyM2FhMDE0OTAzODZmYTM3ZTQx:YzRmOTZkZjUzZTJlZmFhMW",
@@ -47332,6 +47373,37 @@
    ]
   },
   {
+   "id": "ioc-ssdeep-4ca1044fc109",
+   "type": "ssdeep",
+   "value": "3072:ZDc0YTBkY2Y1OGJkMzJlMjk2MWM5ZTNkMzQzNzE2:ZGI1MmNkNzlkODVkMTg1ZD",
+   "verdict": "malicious",
+   "campaign": "camp-copper-lantern-s17",
+   "campaigns": [
+    "camp-copper-lantern-s17"
+   ],
+   "actor": "TA-CD-01",
+   "malware": [
+    "mal-emberjs"
+   ],
+   "techniques": [
+    "T1059.007",
+    "T1105",
+    "T1027"
+   ],
+   "killChain": "installation",
+   "firstSeen": "2027-03-28T00:48:13Z",
+   "lastSeen": "2027-04-12T06:00:00Z",
+   "validUntil": "2029-04-11T06:00:00Z",
+   "tlp": "TLP:AMBER",
+   "desc": "Fuzzy hash of invoice_viewer.js: near variants match",
+   "src": "intel",
+   "synthetic": true,
+   "feeds": [
+    "feed-isac",
+    "feed-lanternfish"
+   ]
+  },
+  {
    "id": "ioc-ssdeep-4d0968e190ac",
    "type": "ssdeep",
    "value": "1536:ODVmYzYyMWVjMzRmMmMwZmZiYWVlYjI4YTk2MWM4:OTY5NGVjN2M5YzY0OTNjND",
@@ -47446,34 +47518,6 @@
    "feeds": [
     "feed-isac"
    ]
-  },
-  {
-   "id": "ioc-ssdeep-53a41290a370",
-   "type": "ssdeep",
-   "value": "6144:ZDc0YTBkY2Y1OGJkMzJlMjk2MWM5ZTNkMzQzNzE2:ZGI1MmNkNzlkODVkMTg1ZD",
-   "verdict": "malicious",
-   "campaign": "camp-copper-lantern-s17",
-   "campaigns": [
-    "camp-copper-lantern-s17"
-   ],
-   "actor": "TA-CD-01",
-   "malware": [
-    "mal-emberjs"
-   ],
-   "techniques": [
-    "T1059.007",
-    "T1105",
-    "T1027"
-   ],
-   "killChain": "installation",
-   "firstSeen": "2027-04-04T01:23:23Z",
-   "lastSeen": "2027-04-12T06:00:00Z",
-   "validUntil": "2029-04-11T06:00:00Z",
-   "tlp": "TLP:AMBER",
-   "desc": "Fuzzy hash of invoice_viewer.js: near variants match",
-   "src": "intel",
-   "synthetic": true,
-   "feeds": []
   },
   {
    "id": "ioc-ssdeep-60120aa3e6f8",
@@ -48048,37 +48092,6 @@
    ]
   },
   {
-   "id": "ioc-ssdeep-87f7579647cc",
-   "type": "ssdeep",
-   "value": "1536:ZTJkNGRmNmU2OTJmMTI5N2U4NDk3N2QwM2NmZmZh:Mzc1MDgwZDEwMTZjOTQxMD",
-   "verdict": "malicious",
-   "campaign": "camp-copper-lantern-s17",
-   "campaigns": [
-    "camp-copper-lantern-s17"
-   ],
-   "actor": "TA-CD-01",
-   "malware": [
-    "mal-lanternlock"
-   ],
-   "techniques": [
-    "T1486",
-    "T1490",
-    "T1685",
-    "T1489"
-   ],
-   "killChain": "installation",
-   "firstSeen": "2027-04-12T11:20:51Z",
-   "lastSeen": "2027-04-12T11:20:51Z",
-   "validUntil": "2029-04-11T11:20:51Z",
-   "tlp": "TLP:AMBER",
-   "desc": "Fuzzy hash of LanternLock_39bb.exe: near variants match",
-   "src": "intel",
-   "synthetic": true,
-   "feeds": [
-    "feed-lanternfish"
-   ]
-  },
-  {
    "id": "ioc-ssdeep-8bb0566a6fb1",
    "type": "ssdeep",
    "value": "1536:MmE3NGZmYWY5ZjFjNjY5MjM4NjliMDYyNjdiODg3:YTJkZDZmZjNjYmQyY2NiYT",
@@ -48135,6 +48148,37 @@
    "src": "intel",
    "synthetic": true,
    "feeds": []
+  },
+  {
+   "id": "ioc-ssdeep-8ecc6479999d",
+   "type": "ssdeep",
+   "value": "12288:MmRlMDY0MTQ0NDVhMDlmZTQ0MDVkODQzOWVmYzcz:ODhkNGNlMzgwZDhjYzEwYj",
+   "verdict": "malicious",
+   "campaign": "camp-copper-lantern-s17",
+   "campaigns": [
+    "camp-copper-lantern-s17"
+   ],
+   "actor": "TA-CD-01",
+   "malware": [
+    "mal-lanternlock"
+   ],
+   "techniques": [
+    "T1486",
+    "T1490",
+    "T1685",
+    "T1489"
+   ],
+   "killChain": "installation",
+   "firstSeen": "2027-04-01T10:30:41Z",
+   "lastSeen": "2027-04-12T06:00:00Z",
+   "validUntil": "2029-04-11T06:00:00Z",
+   "tlp": "TLP:AMBER",
+   "desc": "Fuzzy hash of LanternLock.exe: near variants match",
+   "src": "intel",
+   "synthetic": true,
+   "feeds": [
+    "feed-lanternfish"
+   ]
   },
   {
    "id": "ioc-ssdeep-8f9e7f454471",
@@ -48197,6 +48241,35 @@
     "feed-isac",
     "feed-lanternfish"
    ]
+  },
+  {
+   "id": "ioc-ssdeep-999fe2250a13",
+   "type": "ssdeep",
+   "value": "3072:ZTJkNGRmNmU2OTJmMTI5N2U4NDk3N2QwM2NmZmZh:Mzc1MDgwZDEwMTZjOTQxMD",
+   "verdict": "malicious",
+   "campaign": "camp-copper-lantern-s17",
+   "campaigns": [
+    "camp-copper-lantern-s17"
+   ],
+   "actor": "TA-CD-01",
+   "malware": [
+    "mal-lanternlock"
+   ],
+   "techniques": [
+    "T1486",
+    "T1490",
+    "T1685",
+    "T1489"
+   ],
+   "killChain": "installation",
+   "firstSeen": "2027-04-01T15:07:02Z",
+   "lastSeen": "2027-04-12T06:00:00Z",
+   "validUntil": "2029-04-11T06:00:00Z",
+   "tlp": "TLP:AMBER",
+   "desc": "Fuzzy hash of LanternLock_39bb.exe: near variants match",
+   "src": "intel",
+   "synthetic": true,
+   "feeds": []
   },
   {
    "id": "ioc-ssdeep-9c7434dd2b1d",
@@ -48378,34 +48451,6 @@
    ]
   },
   {
-   "id": "ioc-ssdeep-a9995ad41c2f",
-   "type": "ssdeep",
-   "value": "12288:NjMxNGExM2IxYTNhZDI1Y2MwZjQxNTk2ZGEwMDdm:ZmUyZDgzMTY1OThkMmYwNj",
-   "verdict": "malicious",
-   "campaign": "camp-copper-lantern-s17",
-   "campaigns": [
-    "camp-copper-lantern-s17"
-   ],
-   "actor": "TA-CD-01",
-   "malware": [
-    "mal-emberjs"
-   ],
-   "techniques": [
-    "T1059.007",
-    "T1105",
-    "T1027"
-   ],
-   "killChain": "installation",
-   "firstSeen": "2027-04-05T10:52:18Z",
-   "lastSeen": "2027-04-12T06:00:00Z",
-   "validUntil": "2029-04-11T06:00:00Z",
-   "tlp": "TLP:AMBER",
-   "desc": "Fuzzy hash of invoice_viewer_fb94.js: near variants match",
-   "src": "intel",
-   "synthetic": true,
-   "feeds": []
-  },
-  {
    "id": "ioc-ssdeep-ab0ffd3a7000",
    "type": "ssdeep",
    "value": "12288:OGY2YTQ5YTkyZDk3MzhiMmVkN2JjMzFiZDNjNTkx:ZWNmN2I2Y2Y4ZDAyYjk3N2",
@@ -48555,37 +48600,6 @@
    "synthetic": true,
    "feeds": [
     "feed-isac"
-   ]
-  },
-  {
-   "id": "ioc-ssdeep-bd02f2fe29e8",
-   "type": "ssdeep",
-   "value": "6144:MmRlMDY0MTQ0NDVhMDlmZTQ0MDVkODQzOWVmYzcz:ODhkNGNlMzgwZDhjYzEwYj",
-   "verdict": "malicious",
-   "campaign": "camp-copper-lantern-s17",
-   "campaigns": [
-    "camp-copper-lantern-s17"
-   ],
-   "actor": "TA-CD-01",
-   "malware": [
-    "mal-lanternlock"
-   ],
-   "techniques": [
-    "T1486",
-    "T1490",
-    "T1685",
-    "T1489"
-   ],
-   "killChain": "installation",
-   "firstSeen": "2027-04-05T17:27:38Z",
-   "lastSeen": "2027-04-12T06:00:00Z",
-   "validUntil": "2029-04-11T06:00:00Z",
-   "tlp": "TLP:AMBER",
-   "desc": "Fuzzy hash of LanternLock.exe: near variants match",
-   "src": "intel",
-   "synthetic": true,
-   "feeds": [
-    "feed-lanternfish"
    ]
   },
   {
@@ -50498,31 +50512,6 @@
    ]
   },
   {
-   "id": "ioc-url-18c6dca44c85",
-   "type": "url",
-   "value": "https://invoice-status.example/login?id=9d4013",
-   "verdict": "malicious",
-   "campaign": "camp-copper-lantern-ext",
-   "campaigns": [
-    "camp-copper-lantern-ext"
-   ],
-   "actor": "TA-CD-01",
-   "malware": [],
-   "techniques": [],
-   "killChain": "delivery",
-   "firstSeen": "2027-01-19T19:55:47Z",
-   "lastSeen": "2027-02-19T17:34:41Z",
-   "validUntil": "2027-04-05T17:34:41Z",
-   "tlp": "TLP:CLEAR",
-   "desc": "C2 check-in path",
-   "src": "intel",
-   "synthetic": true,
-   "feeds": [
-    "feed-isac",
-    "feed-lanternfish"
-   ]
-  },
-  {
    "id": "ioc-url-18d8df31bddc",
    "type": "url",
    "value": "https://teams-meet-portal.example/track",
@@ -50543,6 +50532,31 @@
    "src": "intel",
    "synthetic": true,
    "feeds": [
+    "feed-openblock"
+   ]
+  },
+  {
+   "id": "ioc-url-19b074b8d805",
+   "type": "url",
+   "value": "https://courier-drive.example/invoice?id=f28be6",
+   "verdict": "malicious",
+   "campaign": "camp-copper-lantern-ext",
+   "campaigns": [
+    "camp-copper-lantern-ext"
+   ],
+   "actor": "TA-CD-01",
+   "malware": [],
+   "techniques": [],
+   "killChain": "delivery",
+   "firstSeen": "2027-01-28T02:55:43Z",
+   "lastSeen": "2027-02-16T01:33:12Z",
+   "validUntil": "2027-04-02T01:33:12Z",
+   "tlp": "TLP:AMBER",
+   "desc": "Lure landing page",
+   "src": "intel",
+   "synthetic": true,
+   "feeds": [
+    "feed-lanternfish",
     "feed-openblock"
    ]
   },
@@ -51734,9 +51748,9 @@
    ]
   },
   {
-   "id": "ioc-url-2fa5ed58377a",
+   "id": "ioc-url-2fd83517f4e4",
    "type": "url",
-   "value": "https://invoice-login.example/login",
+   "value": "https://invoice-relay.example/invoice",
    "verdict": "malicious",
    "campaign": "camp-copper-lantern-ext",
    "campaigns": [
@@ -51746,16 +51760,15 @@
    "malware": [],
    "techniques": [],
    "killChain": "delivery",
-   "firstSeen": "2027-01-18T23:03:50Z",
-   "lastSeen": "2027-02-20T15:35:20Z",
-   "validUntil": "2027-04-06T15:35:20Z",
-   "tlp": "TLP:AMBER",
-   "desc": "Lure landing page",
+   "firstSeen": "2027-01-18T22:25:19Z",
+   "lastSeen": "2027-02-15T07:59:50Z",
+   "validUntil": "2027-04-01T07:59:50Z",
+   "tlp": "TLP:GREEN",
+   "desc": "Credential-harvesting page",
    "src": "intel",
    "synthetic": true,
    "feeds": [
-    "feed-lanternfish",
-    "feed-openblock"
+    "feed-lanternfish"
    ]
   },
   {
@@ -51805,6 +51818,30 @@
    "synthetic": true,
    "feeds": [
     "feed-openblock"
+   ]
+  },
+  {
+   "id": "ioc-url-31aa105cd91f",
+   "type": "url",
+   "value": "https://shipping-sync.example/b/beacon",
+   "verdict": "malicious",
+   "campaign": "camp-copper-lantern-s17",
+   "campaigns": [
+    "camp-copper-lantern-s17"
+   ],
+   "actor": "TA-CD-01",
+   "malware": [],
+   "techniques": [],
+   "killChain": "delivery",
+   "firstSeen": "2027-03-24T03:32:19Z",
+   "lastSeen": "2027-04-12T06:00:00Z",
+   "validUntil": "2027-05-27T06:00:00Z",
+   "tlp": "TLP:AMBER",
+   "desc": "Payload download",
+   "src": "intel",
+   "synthetic": true,
+   "feeds": [
+    "feed-lanternfish"
    ]
   },
   {
@@ -52806,6 +52843,30 @@
    ]
   },
   {
+   "id": "ioc-url-4556e24a0641",
+   "type": "url",
+   "value": "https://shipping-sync-hr.example/b/beacon",
+   "verdict": "malicious",
+   "campaign": "camp-copper-lantern-s17",
+   "campaigns": [
+    "camp-copper-lantern-s17"
+   ],
+   "actor": "TA-CD-01",
+   "malware": [],
+   "techniques": [],
+   "killChain": "delivery",
+   "firstSeen": "2027-04-12T07:35:53Z",
+   "lastSeen": "2027-04-12T07:35:53Z",
+   "validUntil": "2027-05-27T07:35:53Z",
+   "tlp": "TLP:AMBER",
+   "desc": "C2 check-in path",
+   "src": "intel",
+   "synthetic": true,
+   "feeds": [
+    "feed-openblock"
+   ]
+  },
+  {
    "id": "ioc-url-45bf0dc48fdb",
    "type": "url",
    "value": "https://msoffice-cdn.example/share/open",
@@ -52924,32 +52985,6 @@
    "feeds": []
   },
   {
-   "id": "ioc-url-46fc160afa03",
-   "type": "url",
-   "value": "https://shipping-sync.example/update/check",
-   "verdict": "malicious",
-   "campaign": "camp-copper-lantern-s17",
-   "campaigns": [
-    "camp-copper-lantern-s17"
-   ],
-   "actor": "TA-CD-01",
-   "malware": [],
-   "techniques": [],
-   "killChain": "delivery",
-   "firstSeen": "2027-04-07T07:12:57Z",
-   "lastSeen": "2027-04-12T06:00:00Z",
-   "validUntil": "2027-05-27T06:00:00Z",
-   "tlp": "TLP:AMBER",
-   "desc": "Credential-harvesting page",
-   "src": "intel",
-   "synthetic": true,
-   "feeds": [
-    "feed-isac",
-    "feed-lanternfish",
-    "feed-openblock"
-   ]
-  },
-  {
    "id": "ioc-url-473532309b89",
    "type": "url",
    "value": "https://registry-helpdesk.example/auth/signin",
@@ -52994,6 +53029,31 @@
    "feeds": [
     "feed-lanternfish",
     "feed-openblock"
+   ]
+  },
+  {
+   "id": "ioc-url-47aa13028cc0",
+   "type": "url",
+   "value": "https://docsign-payroll.example/update/check?id=cf7748",
+   "verdict": "malicious",
+   "campaign": "camp-copper-lantern-ext",
+   "campaigns": [
+    "camp-copper-lantern-ext"
+   ],
+   "actor": "TA-CD-01",
+   "malware": [],
+   "techniques": [],
+   "killChain": "delivery",
+   "firstSeen": "2027-01-22T18:52:31Z",
+   "lastSeen": "2027-02-11T13:35:37Z",
+   "validUntil": "2027-03-28T13:35:37Z",
+   "tlp": "TLP:AMBER",
+   "desc": "Payload download",
+   "src": "intel",
+   "synthetic": true,
+   "feeds": [
+    "feed-isac",
+    "feed-lanternfish"
    ]
   },
   {
@@ -53069,30 +53129,6 @@
    ]
   },
   {
-   "id": "ioc-url-49b9bf62b8ab",
-   "type": "url",
-   "value": "https://docsign-sync.example/docs/view",
-   "verdict": "malicious",
-   "campaign": "camp-copper-lantern-s17",
-   "campaigns": [
-    "camp-copper-lantern-s17"
-   ],
-   "actor": "TA-CD-01",
-   "malware": [],
-   "techniques": [],
-   "killChain": "delivery",
-   "firstSeen": "2027-03-26T08:39:08Z",
-   "lastSeen": "2027-04-12T06:00:00Z",
-   "validUntil": "2027-05-27T06:00:00Z",
-   "tlp": "TLP:AMBER",
-   "desc": "Credential-harvesting page",
-   "src": "intel",
-   "synthetic": true,
-   "feeds": [
-    "feed-lanternfish"
-   ]
-  },
-  {
    "id": "ioc-url-4a23b673d0e0",
    "type": "url",
    "value": "https://sync-relay-login.example/api/keep.php?id=50d7a2",
@@ -53115,31 +53151,6 @@
    "feeds": [
     "feed-isac",
     "feed-openblock"
-   ]
-  },
-  {
-   "id": "ioc-url-4b3cb9c9e171",
-   "type": "url",
-   "value": "https://freight-auth.example/login",
-   "verdict": "malicious",
-   "campaign": "camp-copper-lantern-ext",
-   "campaigns": [
-    "camp-copper-lantern-ext"
-   ],
-   "actor": "TA-CD-01",
-   "malware": [],
-   "techniques": [],
-   "killChain": "delivery",
-   "firstSeen": "2027-01-22T13:27:12Z",
-   "lastSeen": "2027-02-11T19:57:50Z",
-   "validUntil": "2027-03-28T19:57:50Z",
-   "tlp": "TLP:GREEN",
-   "desc": "Lure landing page",
-   "src": "intel",
-   "synthetic": true,
-   "feeds": [
-    "feed-isac",
-    "feed-lanternfish"
    ]
   },
   {
@@ -54246,30 +54257,6 @@
    ]
   },
   {
-   "id": "ioc-url-643189e47d2a",
-   "type": "url",
-   "value": "https://courier-share.example/auth/signin?id=82fb3c",
-   "verdict": "malicious",
-   "campaign": "camp-copper-lantern-s17",
-   "campaigns": [
-    "camp-copper-lantern-s17"
-   ],
-   "actor": "TA-CD-01",
-   "malware": [],
-   "techniques": [],
-   "killChain": "delivery",
-   "firstSeen": "2027-03-24T11:17:24Z",
-   "lastSeen": "2027-04-12T06:00:00Z",
-   "validUntil": "2027-05-27T06:00:00Z",
-   "tlp": "TLP:AMBER",
-   "desc": "Credential-harvesting page",
-   "src": "intel",
-   "synthetic": true,
-   "feeds": [
-    "feed-openblock"
-   ]
-  },
-  {
    "id": "ioc-url-643192a7e3d3",
    "type": "url",
    "value": "https://edgeapi-portal.example/invoice",
@@ -54438,6 +54425,30 @@
    ]
   },
   {
+   "id": "ioc-url-68ab6c1f178a",
+   "type": "url",
+   "value": "https://freight-sync.example/update/check?id=1897ac",
+   "verdict": "malicious",
+   "campaign": "camp-copper-lantern-s17",
+   "campaigns": [
+    "camp-copper-lantern-s17"
+   ],
+   "actor": "TA-CD-01",
+   "malware": [],
+   "techniques": [],
+   "killChain": "delivery",
+   "firstSeen": "2027-04-07T05:12:00Z",
+   "lastSeen": "2027-04-12T06:00:00Z",
+   "validUntil": "2027-05-27T06:00:00Z",
+   "tlp": "TLP:AMBER",
+   "desc": "Credential-harvesting page",
+   "src": "intel",
+   "synthetic": true,
+   "feeds": [
+    "feed-lanternfish"
+   ]
+  },
+  {
    "id": "ioc-url-68d20118532a",
    "type": "url",
    "value": "https://m365-meet.example/track",
@@ -54484,6 +54495,32 @@
    "synthetic": true,
    "feeds": [
     "feed-lanternfish"
+   ]
+  },
+  {
+   "id": "ioc-url-69920aaa684e",
+   "type": "url",
+   "value": "https://scan-secure-update.example/login?id=9d4013",
+   "verdict": "malicious",
+   "campaign": "camp-copper-lantern-ext",
+   "campaigns": [
+    "camp-copper-lantern-ext"
+   ],
+   "actor": "TA-CD-01",
+   "malware": [],
+   "techniques": [],
+   "killChain": "delivery",
+   "firstSeen": "2027-01-19T19:55:47Z",
+   "lastSeen": "2027-02-19T17:34:41Z",
+   "validUntil": "2027-04-05T17:34:41Z",
+   "tlp": "TLP:CLEAR",
+   "desc": "C2 check-in path",
+   "src": "intel",
+   "synthetic": true,
+   "feeds": [
+    "feed-isac",
+    "feed-lanternfish",
+    "feed-openblock"
    ]
   },
   {
@@ -54635,30 +54672,6 @@
    ]
   },
   {
-   "id": "ioc-url-6d778d21983d",
-   "type": "url",
-   "value": "https://courier-hr.example/share/open?id=69f922",
-   "verdict": "malicious",
-   "campaign": "camp-copper-lantern-s17",
-   "campaigns": [
-    "camp-copper-lantern-s17"
-   ],
-   "actor": "TA-CD-01",
-   "malware": [],
-   "techniques": [],
-   "killChain": "delivery",
-   "firstSeen": "2027-03-30T20:47:37Z",
-   "lastSeen": "2027-04-12T06:00:00Z",
-   "validUntil": "2027-05-27T06:00:00Z",
-   "tlp": "TLP:AMBER",
-   "desc": "Lure landing page",
-   "src": "intel",
-   "synthetic": true,
-   "feeds": [
-    "feed-lanternfish"
-   ]
-  },
-  {
    "id": "ioc-url-6da5eb53554c",
    "type": "url",
    "value": "https://helpdesk-box.example/api/keep.php?id=6fce26",
@@ -54726,55 +54739,6 @@
    "validUntil": "2027-04-04T17:41:23Z",
    "tlp": "TLP:GREEN",
    "desc": "Credential-harvesting page",
-   "src": "intel",
-   "synthetic": true,
-   "feeds": [
-    "feed-lanternfish"
-   ]
-  },
-  {
-   "id": "ioc-url-6f268150f550",
-   "type": "url",
-   "value": "https://shipping-auth.example/invoice",
-   "verdict": "malicious",
-   "campaign": "camp-copper-lantern-ext",
-   "campaigns": [
-    "camp-copper-lantern-ext"
-   ],
-   "actor": "TA-CD-01",
-   "malware": [],
-   "techniques": [],
-   "killChain": "delivery",
-   "firstSeen": "2027-01-18T22:25:19Z",
-   "lastSeen": "2027-02-15T07:59:50Z",
-   "validUntil": "2027-04-01T07:59:50Z",
-   "tlp": "TLP:GREEN",
-   "desc": "Credential-harvesting page",
-   "src": "intel",
-   "synthetic": true,
-   "feeds": [
-    "feed-isac",
-    "feed-lanternfish"
-   ]
-  },
-  {
-   "id": "ioc-url-6f69a8961b13",
-   "type": "url",
-   "value": "https://invoice-msg.example/invoice?id=f28be6",
-   "verdict": "malicious",
-   "campaign": "camp-copper-lantern-ext",
-   "campaigns": [
-    "camp-copper-lantern-ext"
-   ],
-   "actor": "TA-CD-01",
-   "malware": [],
-   "techniques": [],
-   "killChain": "delivery",
-   "firstSeen": "2027-01-28T02:55:43Z",
-   "lastSeen": "2027-02-16T01:33:12Z",
-   "validUntil": "2027-04-02T01:33:12Z",
-   "tlp": "TLP:AMBER",
-   "desc": "Lure landing page",
    "src": "intel",
    "synthetic": true,
    "feeds": [
@@ -55299,6 +55263,30 @@
    ]
   },
   {
+   "id": "ioc-url-7c0d9df506c2",
+   "type": "url",
+   "value": "https://courier-share.example/dl/setup?id=82fb3c",
+   "verdict": "malicious",
+   "campaign": "camp-copper-lantern-s17",
+   "campaigns": [
+    "camp-copper-lantern-s17"
+   ],
+   "actor": "TA-CD-01",
+   "malware": [],
+   "techniques": [],
+   "killChain": "delivery",
+   "firstSeen": "2027-03-28T01:55:02Z",
+   "lastSeen": "2027-04-12T06:00:00Z",
+   "validUntil": "2027-05-27T06:00:00Z",
+   "tlp": "TLP:AMBER",
+   "desc": "Lure landing page",
+   "src": "intel",
+   "synthetic": true,
+   "feeds": [
+    "feed-openblock"
+   ]
+  },
+  {
    "id": "ioc-url-7cb0d25dce50",
    "type": "url",
    "value": "https://build-cloud.example/api/keep.php?id=ad9736",
@@ -55312,31 +55300,6 @@
    "techniques": [],
    "killChain": "delivery",
    "firstSeen": "2027-03-26T01:11:33Z",
-   "lastSeen": "2027-04-12T06:00:00Z",
-   "validUntil": "2027-05-27T06:00:00Z",
-   "tlp": "TLP:AMBER",
-   "desc": "C2 check-in path",
-   "src": "intel",
-   "synthetic": true,
-   "feeds": [
-    "feed-lanternfish",
-    "feed-openblock"
-   ]
-  },
-  {
-   "id": "ioc-url-7cbcd49bd29a",
-   "type": "url",
-   "value": "https://freight-box.example/update/check",
-   "verdict": "malicious",
-   "campaign": "camp-copper-lantern-s17",
-   "campaigns": [
-    "camp-copper-lantern-s17"
-   ],
-   "actor": "TA-CD-01",
-   "malware": [],
-   "techniques": [],
-   "killChain": "delivery",
-   "firstSeen": "2027-04-03T15:27:24Z",
    "lastSeen": "2027-04-12T06:00:00Z",
    "validUntil": "2027-05-27T06:00:00Z",
    "tlp": "TLP:AMBER",
@@ -55373,28 +55336,6 @@
     "feed-lanternfish",
     "feed-openblock"
    ]
-  },
-  {
-   "id": "ioc-url-7d08249d02cf",
-   "type": "url",
-   "value": "https://shipping-drive.example/login",
-   "verdict": "malicious",
-   "campaign": "camp-copper-lantern-s17",
-   "campaigns": [
-    "camp-copper-lantern-s17"
-   ],
-   "actor": "TA-CD-01",
-   "malware": [],
-   "techniques": [],
-   "killChain": "delivery",
-   "firstSeen": "2027-04-06T08:24:01Z",
-   "lastSeen": "2027-04-12T06:00:00Z",
-   "validUntil": "2027-05-27T06:00:00Z",
-   "tlp": "TLP:AMBER",
-   "desc": "Credential-harvesting page",
-   "src": "intel",
-   "synthetic": true,
-   "feeds": []
   },
   {
    "id": "ioc-url-7e463c981dd2",
@@ -55514,6 +55455,31 @@
    "src": "intel",
    "synthetic": true,
    "feeds": [
+    "feed-lanternfish"
+   ]
+  },
+  {
+   "id": "ioc-url-812ba8cfafaa",
+   "type": "url",
+   "value": "https://docsign-invoice.example/login",
+   "verdict": "malicious",
+   "campaign": "camp-copper-lantern-ext",
+   "campaigns": [
+    "camp-copper-lantern-ext"
+   ],
+   "actor": "TA-CD-01",
+   "malware": [],
+   "techniques": [],
+   "killChain": "delivery",
+   "firstSeen": "2027-01-18T23:03:50Z",
+   "lastSeen": "2027-02-20T15:35:20Z",
+   "validUntil": "2027-04-06T15:35:20Z",
+   "tlp": "TLP:AMBER",
+   "desc": "Lure landing page",
+   "src": "intel",
+   "synthetic": true,
+   "feeds": [
+    "feed-isac",
     "feed-lanternfish"
    ]
   },
@@ -56056,28 +56022,6 @@
    ]
   },
   {
-   "id": "ioc-url-8ed164c83a84",
-   "type": "url",
-   "value": "https://freight-update.example/b/beacon?id=e99739",
-   "verdict": "malicious",
-   "campaign": "camp-copper-lantern-s17",
-   "campaigns": [
-    "camp-copper-lantern-s17"
-   ],
-   "actor": "TA-CD-01",
-   "malware": [],
-   "techniques": [],
-   "killChain": "delivery",
-   "firstSeen": "2027-03-27T19:43:08Z",
-   "lastSeen": "2027-04-12T06:00:00Z",
-   "validUntil": "2027-05-27T06:00:00Z",
-   "tlp": "TLP:AMBER",
-   "desc": "Credential-harvesting page",
-   "src": "intel",
-   "synthetic": true,
-   "feeds": []
-  },
-  {
    "id": "ioc-url-8f68c4790711",
    "type": "url",
    "value": "https://pastebox-office.example/docs/view",
@@ -56148,6 +56092,30 @@
    "synthetic": true,
    "feeds": [
     "feed-isac",
+    "feed-lanternfish"
+   ]
+  },
+  {
+   "id": "ioc-url-911bb1cc821f",
+   "type": "url",
+   "value": "https://invoice-sso.example/login",
+   "verdict": "malicious",
+   "campaign": "camp-copper-lantern-ext",
+   "campaigns": [
+    "camp-copper-lantern-ext"
+   ],
+   "actor": "TA-CD-01",
+   "malware": [],
+   "techniques": [],
+   "killChain": "delivery",
+   "firstSeen": "2027-01-22T13:27:12Z",
+   "lastSeen": "2027-02-11T19:57:50Z",
+   "validUntil": "2027-03-28T19:57:50Z",
+   "tlp": "TLP:GREEN",
+   "desc": "Lure landing page",
+   "src": "intel",
+   "synthetic": true,
+   "feeds": [
     "feed-lanternfish"
    ]
   },
@@ -56551,6 +56519,31 @@
    ]
   },
   {
+   "id": "ioc-url-981b8746f07c",
+   "type": "url",
+   "value": "https://courier-office.example/dl/setup?id=e99739",
+   "verdict": "malicious",
+   "campaign": "camp-copper-lantern-s17",
+   "campaigns": [
+    "camp-copper-lantern-s17"
+   ],
+   "actor": "TA-CD-01",
+   "malware": [],
+   "techniques": [],
+   "killChain": "delivery",
+   "firstSeen": "2027-04-03T05:25:51Z",
+   "lastSeen": "2027-04-12T06:00:00Z",
+   "validUntil": "2027-05-27T06:00:00Z",
+   "tlp": "TLP:AMBER",
+   "desc": "Payload download",
+   "src": "intel",
+   "synthetic": true,
+   "feeds": [
+    "feed-isac",
+    "feed-lanternfish"
+   ]
+  },
+  {
    "id": "ioc-url-98fa8438d491",
    "type": "url",
    "value": "https://telemetry-meet-billing.example/invoice",
@@ -56767,6 +56760,30 @@
    "synthetic": true,
    "feeds": [
     "feed-lanternfish",
+    "feed-openblock"
+   ]
+  },
+  {
+   "id": "ioc-url-9eb1b7332f6e",
+   "type": "url",
+   "value": "https://shipping-drive.example/auth/signin?id=514dad",
+   "verdict": "malicious",
+   "campaign": "camp-copper-lantern-s17",
+   "campaigns": [
+    "camp-copper-lantern-s17"
+   ],
+   "actor": "TA-CD-01",
+   "malware": [],
+   "techniques": [],
+   "killChain": "delivery",
+   "firstSeen": "2027-03-31T23:56:22Z",
+   "lastSeen": "2027-04-12T06:00:00Z",
+   "validUntil": "2027-05-27T06:00:00Z",
+   "tlp": "TLP:AMBER",
+   "desc": "Credential-harvesting page",
+   "src": "intel",
+   "synthetic": true,
+   "feeds": [
     "feed-openblock"
    ]
   },
@@ -58257,6 +58274,31 @@
    ]
   },
   {
+   "id": "ioc-url-bee754b9f319",
+   "type": "url",
+   "value": "https://docsign-sync.example/dl/setup?id=76784d",
+   "verdict": "malicious",
+   "campaign": "camp-copper-lantern-s17",
+   "campaigns": [
+    "camp-copper-lantern-s17"
+   ],
+   "actor": "TA-CD-01",
+   "malware": [],
+   "techniques": [],
+   "killChain": "delivery",
+   "firstSeen": "2027-04-12T13:55:28Z",
+   "lastSeen": "2027-04-12T13:55:28Z",
+   "validUntil": "2027-05-27T13:55:28Z",
+   "tlp": "TLP:AMBER",
+   "desc": "Lure landing page",
+   "src": "intel",
+   "synthetic": true,
+   "feeds": [
+    "feed-isac",
+    "feed-lanternfish"
+   ]
+  },
+  {
    "id": "ioc-url-c0cb874875bc",
    "type": "url",
    "value": "https://docsign-share.example/auth/signin",
@@ -58305,6 +58347,31 @@
    "feeds": []
   },
   {
+   "id": "ioc-url-c174a6d9008c",
+   "type": "url",
+   "value": "https://scan-team.example/b/beacon",
+   "verdict": "malicious",
+   "campaign": "camp-copper-lantern-ext",
+   "campaigns": [
+    "camp-copper-lantern-ext"
+   ],
+   "actor": "TA-CD-01",
+   "malware": [],
+   "techniques": [],
+   "killChain": "delivery",
+   "firstSeen": "2027-01-15T11:47:13Z",
+   "lastSeen": "2027-02-17T06:24:28Z",
+   "validUntil": "2027-04-03T06:24:28Z",
+   "tlp": "TLP:CLEAR",
+   "desc": "Lure landing page",
+   "src": "intel",
+   "synthetic": true,
+   "feeds": [
+    "feed-lanternfish",
+    "feed-openblock"
+   ]
+  },
+  {
    "id": "ioc-url-c1c2f4ee273e",
    "type": "url",
    "value": "https://compute-payroll-secure.example/login",
@@ -58322,30 +58389,6 @@
    "validUntil": "2027-08-14T02:39:15Z",
    "tlp": "TLP:AMBER",
    "desc": "Lure landing page",
-   "src": "intel",
-   "synthetic": true,
-   "feeds": [
-    "feed-lanternfish"
-   ]
-  },
-  {
-   "id": "ioc-url-c27007f553ed",
-   "type": "url",
-   "value": "https://shipping-sync-hr.example/docs/view",
-   "verdict": "malicious",
-   "campaign": "camp-copper-lantern-s17",
-   "campaigns": [
-    "camp-copper-lantern-s17"
-   ],
-   "actor": "TA-CD-01",
-   "malware": [],
-   "techniques": [],
-   "killChain": "delivery",
-   "firstSeen": "2027-04-10T22:22:43Z",
-   "lastSeen": "2027-04-12T06:00:00Z",
-   "validUntil": "2027-05-27T06:00:00Z",
-   "tlp": "TLP:AMBER",
-   "desc": "Payload download",
    "src": "intel",
    "synthetic": true,
    "feeds": [
@@ -59274,32 +59317,6 @@
    ]
   },
   {
-   "id": "ioc-url-d34308b90543",
-   "type": "url",
-   "value": "https://invoice-static.example/update/check?id=cf7748",
-   "verdict": "malicious",
-   "campaign": "camp-copper-lantern-ext",
-   "campaigns": [
-    "camp-copper-lantern-ext"
-   ],
-   "actor": "TA-CD-01",
-   "malware": [],
-   "techniques": [],
-   "killChain": "delivery",
-   "firstSeen": "2027-01-22T18:52:31Z",
-   "lastSeen": "2027-02-11T13:35:37Z",
-   "validUntil": "2027-03-28T13:35:37Z",
-   "tlp": "TLP:AMBER",
-   "desc": "Payload download",
-   "src": "intel",
-   "synthetic": true,
-   "feeds": [
-    "feed-isac",
-    "feed-lanternfish",
-    "feed-openblock"
-   ]
-  },
-  {
    "id": "ioc-url-d34e80ff8ca2",
    "type": "url",
    "value": "https://npm-status-support.example/invoice?id=608758",
@@ -59322,6 +59339,28 @@
    "feeds": [
     "feed-lanternfish"
    ]
+  },
+  {
+   "id": "ioc-url-d3e5a0cd5ffa",
+   "type": "url",
+   "value": "https://freight-box.example/docs/view?id=e2ee3f",
+   "verdict": "malicious",
+   "campaign": "camp-copper-lantern-s17",
+   "campaigns": [
+    "camp-copper-lantern-s17"
+   ],
+   "actor": "TA-CD-01",
+   "malware": [],
+   "techniques": [],
+   "killChain": "delivery",
+   "firstSeen": "2027-04-04T01:26:43Z",
+   "lastSeen": "2027-04-12T06:00:00Z",
+   "validUntil": "2027-05-27T06:00:00Z",
+   "tlp": "TLP:AMBER",
+   "desc": "Credential-harvesting page",
+   "src": "intel",
+   "synthetic": true,
+   "feeds": []
   },
   {
    "id": "ioc-url-d41d3c29e54a",
@@ -59940,31 +59979,6 @@
    ]
   },
   {
-   "id": "ioc-url-df24e5075e6c",
-   "type": "url",
-   "value": "https://invoice-support.example/track",
-   "verdict": "malicious",
-   "campaign": "camp-copper-lantern-s17",
-   "campaigns": [
-    "camp-copper-lantern-s17"
-   ],
-   "actor": "TA-CD-01",
-   "malware": [],
-   "techniques": [],
-   "killChain": "delivery",
-   "firstSeen": "2027-04-02T17:21:00Z",
-   "lastSeen": "2027-04-12T06:00:00Z",
-   "validUntil": "2027-05-27T06:00:00Z",
-   "tlp": "TLP:AMBER",
-   "desc": "Credential-harvesting page",
-   "src": "intel",
-   "synthetic": true,
-   "feeds": [
-    "feed-lanternfish",
-    "feed-openblock"
-   ]
-  },
-  {
    "id": "ioc-url-dfabba143bb5",
    "type": "url",
    "value": "https://edgeapi-cdn-hr.example/dl/setup?id=cf0637",
@@ -59985,32 +59999,6 @@
    "src": "intel",
    "synthetic": true,
    "feeds": [
-    "feed-lanternfish",
-    "feed-openblock"
-   ]
-  },
-  {
-   "id": "ioc-url-dfc645ad31fe",
-   "type": "url",
-   "value": "https://shipping-secure-status.example/b/beacon",
-   "verdict": "malicious",
-   "campaign": "camp-copper-lantern-ext",
-   "campaigns": [
-    "camp-copper-lantern-ext"
-   ],
-   "actor": "TA-CD-01",
-   "malware": [],
-   "techniques": [],
-   "killChain": "delivery",
-   "firstSeen": "2027-01-15T11:47:13Z",
-   "lastSeen": "2027-02-17T06:24:28Z",
-   "validUntil": "2027-04-03T06:24:28Z",
-   "tlp": "TLP:CLEAR",
-   "desc": "Lure landing page",
-   "src": "intel",
-   "synthetic": true,
-   "feeds": [
-    "feed-isac",
     "feed-lanternfish",
     "feed-openblock"
    ]
@@ -60751,6 +60739,31 @@
    ]
   },
   {
+   "id": "ioc-url-f0be160b6a92",
+   "type": "url",
+   "value": "https://invoice-login.example/invoice",
+   "verdict": "malicious",
+   "campaign": "camp-copper-lantern-s17",
+   "campaigns": [
+    "camp-copper-lantern-s17"
+   ],
+   "actor": "TA-CD-01",
+   "malware": [],
+   "techniques": [],
+   "killChain": "delivery",
+   "firstSeen": "2027-04-02T12:14:03Z",
+   "lastSeen": "2027-04-12T06:00:00Z",
+   "validUntil": "2027-05-27T06:00:00Z",
+   "tlp": "TLP:AMBER",
+   "desc": "Payload download",
+   "src": "intel",
+   "synthetic": true,
+   "feeds": [
+    "feed-lanternfish",
+    "feed-openblock"
+   ]
+  },
+  {
    "id": "ioc-url-f0e8ad0dea7d",
    "type": "url",
    "value": "https://bucket-status.example/share/open",
@@ -60771,31 +60784,6 @@
    "src": "intel",
    "synthetic": true,
    "feeds": []
-  },
-  {
-   "id": "ioc-url-f1e8ce7be411",
-   "type": "url",
-   "value": "https://freight-sync.example/b/beacon",
-   "verdict": "malicious",
-   "campaign": "camp-copper-lantern-s17",
-   "campaigns": [
-    "camp-copper-lantern-s17"
-   ],
-   "actor": "TA-CD-01",
-   "malware": [],
-   "techniques": [],
-   "killChain": "delivery",
-   "firstSeen": "2027-04-15T10:06:01Z",
-   "lastSeen": "2027-04-15T10:06:01Z",
-   "validUntil": "2027-05-30T10:06:01Z",
-   "tlp": "TLP:AMBER",
-   "desc": "Lure landing page",
-   "src": "intel",
-   "synthetic": true,
-   "feeds": [
-    "feed-lanternfish",
-    "feed-openblock"
-   ]
   },
   {
    "id": "ioc-url-f1f793ae2614",
@@ -61085,6 +61073,30 @@
    "synthetic": true,
    "feeds": [
     "feed-openblock"
+   ]
+  },
+  {
+   "id": "ioc-url-f85f579eb918",
+   "type": "url",
+   "value": "https://shipping-delivery.example/api/keep.php",
+   "verdict": "malicious",
+   "campaign": "camp-copper-lantern-s17",
+   "campaigns": [
+    "camp-copper-lantern-s17"
+   ],
+   "actor": "TA-CD-01",
+   "malware": [],
+   "techniques": [],
+   "killChain": "delivery",
+   "firstSeen": "2027-04-13T18:04:14Z",
+   "lastSeen": "2027-04-13T18:04:14Z",
+   "validUntil": "2027-05-28T18:04:14Z",
+   "tlp": "TLP:AMBER",
+   "desc": "Credential-harvesting page",
+   "src": "intel",
+   "synthetic": true,
+   "feeds": [
+    "feed-lanternfish"
    ]
   },
   {
@@ -61540,30 +61552,6 @@
    "feeds": []
   },
   {
-   "id": "ioc-user-agent-6211e1fa1a3d",
-   "type": "user-agent",
-   "value": "QakBot/3.8 (compatible)",
-   "verdict": "malicious",
-   "campaign": "camp-copper-lantern-s17",
-   "campaigns": [
-    "camp-copper-lantern-s17"
-   ],
-   "actor": "TA-CD-01",
-   "malware": [],
-   "techniques": [],
-   "killChain": "command-and-control",
-   "firstSeen": "2027-03-28T22:07:42Z",
-   "lastSeen": "2027-04-12T06:00:00Z",
-   "validUntil": "2027-08-10T06:00:00Z",
-   "tlp": "TLP:AMBER",
-   "desc": "User agent seen in the campaign's traffic",
-   "src": "intel",
-   "synthetic": true,
-   "feeds": [
-    "feed-isac"
-   ]
-  },
-  {
    "id": "ioc-user-agent-626d7b95844d",
    "type": "user-agent",
    "value": "InvoiceSyncmaliciousOAuthapp/1.3 (compatible)",
@@ -61858,6 +61846,7 @@
    "campaign": "camp-copper-lantern-s4",
    "campaigns": [
     "camp-copper-lantern-s4",
+    "camp-copper-lantern-s17",
     "camp-copper-lantern-s26",
     "camp-copper-lantern-s30",
     "camp-copper-lantern-ext",
@@ -62504,7 +62493,7 @@
    ],
    "techniques": [],
    "killChain": "installation",
-   "firstSeen": "2027-04-10T23:36:05Z",
+   "firstSeen": "2027-04-10T06:37:33Z",
    "lastSeen": "2027-04-12T06:00:00Z",
    "validUntil": "2030-04-11T06:00:00Z",
    "tlp": "TLP:AMBER",
@@ -63572,7 +63561,7 @@
    ],
    "techniques": [],
    "killChain": "installation",
-   "firstSeen": "2027-04-06T07:59:31Z",
+   "firstSeen": "2027-04-08T15:02:17Z",
    "lastSeen": "2027-04-12T06:00:00Z",
    "validUntil": "2030-04-11T06:00:00Z",
    "tlp": "TLP:AMBER",

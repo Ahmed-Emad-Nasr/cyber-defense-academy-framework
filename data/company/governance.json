@@ -318,6 +318,19 @@
    ]
   },
   {
+   "id": "chg-21810",
+   "ticket": "CHG-21810",
+   "summary": "Approved newsletter (CHG-21810 in the notes); authentication passes and the link goes to the newsletter's own site.",
+   "requester": "per-a-helmy",
+   "approver": "per-cio",
+   "approverSrc": "assigned",
+   "status": "completed",
+   "risk": "medium",
+   "records": [
+    "scenario-s46"
+   ]
+  },
+  {
    "id": "chg-2201",
    "ticket": "CHG-2201",
    "summary": "The source IP and time match change CHG-2201.",
@@ -331,6 +344,32 @@
    ]
   },
   {
+   "id": "chg-22040",
+   "ticket": "CHG-22040",
+   "summary": "Passkey (FIDO2) rollout for Finance this week, change CHG-22040; users register a security key and the old SMS method is removed.",
+   "requester": "per-a-helmy",
+   "approver": "per-cio",
+   "approverSrc": "assigned",
+   "status": "completed",
+   "risk": "medium",
+   "records": [
+    "scenario-s47"
+   ]
+  },
+  {
+   "id": "chg-22105",
+   "ticket": "CHG-22105",
+   "summary": "Approved remote support: HelpConnect (vendor change CHG-22105) on WS-ENG-05 only, this week.",
+   "requester": "per-a-helmy",
+   "approver": "per-cio",
+   "approverSrc": "assigned",
+   "status": "completed",
+   "risk": "medium",
+   "records": [
+    "scenario-s48"
+   ]
+  },
+  {
    "id": "chg-2211",
    "ticket": "CHG-2211",
    "summary": "sqlservr.exe starting cmd.exe usually means xp_cmdshell abuse, but here it is a SQL Agent job added by CHG-2211, running the same signed vendor binary every night and talking only to the internal backup server.",
@@ -341,6 +380,32 @@
    "risk": "medium",
    "records": [
     "case-qn03"
+   ]
+  },
+  {
+   "id": "chg-22111",
+   "ticket": "CHG-22111",
+   "summary": "Signed vendor GPU driver installed through the DriverStore under CHG-22111 — not from Temp, and nothing touched the EDR.",
+   "requester": "per-a-helmy",
+   "approver": "per-cio",
+   "approverSrc": "assigned",
+   "status": "completed",
+   "risk": "medium",
+   "records": [
+    "scenario-s48"
+   ]
+  },
+  {
+   "id": "chg-22130",
+   "ticket": "CHG-22130",
+   "summary": "Scheduled change CHG-22130 by the right admin from a PAW. (The same admin account is compromised elsewhere today — confirm with the owner by phone before closing.)",
+   "requester": "per-a-helmy",
+   "approver": "per-cio",
+   "approverSrc": "assigned",
+   "status": "completed",
+   "risk": "medium",
+   "records": [
+    "scenario-s49"
    ]
   },
   {
@@ -380,6 +445,84 @@
    "risk": "medium",
    "records": [
     "case-eb06"
+   ]
+  },
+  {
+   "id": "chg-23017",
+   "ticket": "CHG-23017",
+   "summary": "Escalate; isolate SRV-WEB-03 from the internet, remove spinstall0.aspx, rotate the ASP.NET machine keys and restart IIS once CHG-23017 patches are in, block 203.0.113.208 and hunt for other farms.",
+   "requester": "per-a-helmy",
+   "approver": "per-cio",
+   "approverSrc": "assigned",
+   "status": "completed",
+   "risk": "medium",
+   "records": [
+    "scenario-s52"
+   ]
+  },
+  {
+   "id": "chg-23020",
+   "ticket": "CHG-23020",
+   "summary": "The source IP, user agent and date match the approved external test (CHG-23020). It also could not work: the server's filesystem is case-sensitive and /orders/file.jsp returned 404.",
+   "requester": "per-a-helmy",
+   "approver": "per-cio",
+   "approverSrc": "assigned",
+   "status": "completed",
+   "risk": "medium",
+   "records": [
+    "scenario-s52"
+   ]
+  },
+  {
+   "id": "chg-23077",
+   "ticket": "CHG-23077",
+   "summary": "Escalate; isolate WS-ENG-11 before the next logon, delete Updater.lnk and msedge.dll, update or remove WinRAR (CHG-23077), purge the email.",
+   "requester": "per-a-helmy",
+   "approver": "per-cio",
+   "approverSrc": "assigned",
+   "status": "completed",
+   "risk": "medium",
+   "records": [
+    "scenario-s53"
+   ]
+  },
+  {
+   "id": "chg-23101",
+   "ticket": "CHG-23101",
+   "summary": "The reported message comes from the approved phishing-simulation platform (CHG-23101). h.wahba reported it without clicking — the outcome the exercise wants.",
+   "requester": "per-a-helmy",
+   "approver": "per-cio",
+   "approverSrc": "assigned",
+   "status": "completed",
+   "risk": "medium",
+   "records": [
+    "scenario-s53"
+   ]
+  },
+  {
+   "id": "chg-23140",
+   "ticket": "CHG-23140",
+   "summary": "ReportBuilder.exe is signed, runs from Program Files, was deployed by SCCM (CHG-23140) and the feed retracted FH-2291 as a false positive on this exact version. No network or child-process activity.",
+   "requester": "per-a-helmy",
+   "approver": "per-cio",
+   "approverSrc": "assigned",
+   "status": "completed",
+   "risk": "medium",
+   "records": [
+    "scenario-s54"
+   ]
+  },
+  {
+   "id": "chg-23144",
+   "ticket": "CHG-23144",
+   "summary": "Approved diagnostics (CHG-23144): the dumped process is the ERP client, the dump goes to the change folder, and the security sensor is untouched — unlike 105401.",
+   "requester": "per-a-helmy",
+   "approver": "per-cio",
+   "approverSrc": "assigned",
+   "status": "completed",
+   "risk": "medium",
+   "records": [
+    "scenario-s54"
    ]
   },
   {

@@ -1,0 +1,30 @@
+id: det-028
+title: Connection to a cryptocurrency mining port
+status: production
+owner: per-soc-de
+version: 1
+severity: high
+attack: [T1496.001]
+datasources: [ls-firewall, ls-sysmon]
+tuned: 2027-06-01
+changelog:
+  - { version: 1, date: 2027-06-01, by: per-soc-de, note: "Created on stratum ports 3333/4444/5555/14444." }
+logsource: { category: firewall }
+detection:
+  stratum:
+    dest_port: [3333, 4444, 5555, 7777, 14444]
+    action: allow
+  condition: stratum
+spl: index=firewall action=allow (dest_port=3333 OR dest_port=4444 OR dest_port=5555 OR dest_port=7777 OR dest_port=14444)
+covers: ["mining pool"]
+thresholds: { precision: 0.75, recall: 1.0 }
+ads:
+  goal: Detect hosts mining cryptocurrency by their outbound stratum connections.
+  strategy: Allowed outbound firewall sessions to the common stratum ports.
+  technical: Firewall traffic log (ls-firewall). Port 4444 is also a common reverse-shell port, so hits need a process (Sysmon EventID 3) during triage.
+  blindspots: Miners using 443 or a proxy (look at CPU and the proxy's crypto category); blocked sessions (action=deny) are not alerted here.
+  falsepositives: Developers running test services on 4444/5555; lab hosts.
+  validation: Connect from a lab host to 198.51.100.10:3333; expect an alert. Simulator — S21 #10105, S29 #102901, S35 #103503.
+  priority: High (resource abuse means an attacker has execution).
+  response: Find the process, isolate the host, check how it got there (build server, container, phishing).
+  resources: "Playbook: Network and C2."

@@ -1,0 +1,35 @@
+id: det-004
+title: Directory replication (DCSync) requested by a non-DC account
+status: production
+owner: per-soc-de
+version: 2
+severity: critical
+attack: [T1003.006]
+datasources: [ls-winsec]
+tuned: 2027-04-16
+changelog:
+  - { version: 1, date: 2026-11-05, by: per-soc-de, note: "Created on 4662 with the replication GUIDs." }
+  - { version: 2, date: 2027-04-16, by: per-soc-de, note: "Excluded the DC computer accounts (names ending in $) and the Entra Connect sync account." }
+logsource: { product: windows, service: security }
+detection:
+  replication:
+    EventID: 4662
+    Properties|contains: ['1131f6ad-9c07-11d1-f79f-00c04fc2dcd2', '1131f6aa-9c07-11d1-f79f-00c04fc2dcd2', '89e95b76-444d-4c62-991a-0facbeda640c']
+  filter_dc:
+    Account|endswith: '$'
+  filter_sync:
+    Account|contains: 'MSOL_'
+  condition: replication and not filter_dc and not filter_sync
+spl: index=wineventlog EventID=4662 (Properties="*1131f6ad-9c07-11d1-f79f-00c04fc2dcd2*" OR Properties="*1131f6aa-9c07-11d1-f79f-00c04fc2dcd2*" OR Properties="*89e95b76-444d-4c62-991a-0facbeda640c*") NOT Account="*$" NOT Account="*MSOL_*"
+covers: ["Directory replication requested"]
+thresholds: { precision: 0.9, recall: 1.0 }
+ads:
+  goal: Detect a user account asking a domain controller to replicate password data (DCSync), which gives the attacker every hash in the domain.
+  strategy: Event 4662 on a DC with the "Replicating Directory Changes (All / In Filtered Set)" control-access GUIDs, from an account that is not a domain controller or the documented directory-sync service.
+  technical: Windows Security 4662 requires "Audit Directory Service Access" on the DCs (GPO "SRV - Advanced audit policy" in the CMDB). Properties holds the GUIDs; IpAddress (when present) is the requesting host.
+  blindspots: DCs without the audit subpolicy; attackers who first compromise a DC computer account; replication through a rogue DC (DCShadow) which looks like DC traffic.
+  falsepositives: New domain controllers being promoted, the Entra Connect account (excluded), backup products that read AD over replication — each must be in the CMDB with an owner.
+  validation: From a test admin account run a replication request with an AD testing tool in the lab domain; expect one alert. Simulator — S5 #8507.
+  priority: Critical. Treat the domain as compromised until proven otherwise.
+  response: Disable the requesting account, isolate the source host, reset krbtgt twice (10 hours apart), reset privileged and service account passwords, start the major-incident procedure.
+  resources: "Playbook: Credential theft and lateral movement. Phase 2 company model: DC-01, DC-02, SRV-AADC-01."

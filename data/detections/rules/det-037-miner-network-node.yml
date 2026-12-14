@@ -1,0 +1,29 @@
+id: det-037
+title: Process connected to a mining pool port (Sysmon network)
+status: production
+owner: per-soc-de
+version: 1
+severity: high
+attack: [T1496.001]
+datasources: [ls-sysmon]
+tuned: 2027-07-13
+changelog:
+  - { version: 1, date: 2027-07-13, by: per-soc-de, note: "Created after S35 (xmrig on K8S-NODE-02)." }
+logsource: { product: windows, category: network_connection }
+detection:
+  pool:
+    DestinationPort: [3333, 5555, 7777, 14444]
+  condition: pool
+spl: index=sysmon EventID=3 (DestinationPort=3333 OR DestinationPort=5555 OR DestinationPort=7777 OR DestinationPort=14444)
+covers: ["Container started a cryptominer"]
+thresholds: { precision: 0.9, recall: 1.0 }
+ads:
+  goal: Name the process behind a mining-pool connection on hosts with Sysmon (Windows, and Linux nodes with Sysmon for Linux).
+  strategy: Sysmon network connections to stratum ports.
+  technical: Sysmon EventID 3 Image and DestinationIp. Port 4444 is left to det-028 because reverse shells use it too.
+  blindspots: Pools reached on 443 or through a proxy; hosts without Sysmon.
+  falsepositives: None expected in production; lab hosts.
+  validation: Connect to 198.51.100.10:3333 from a lab host with Sysmon; expect an alert. Simulator — S35 #103503.
+  priority: High.
+  response: Identify the container or process, stop it, check how it was deployed (det-027).
+  resources: "Playbook: Cloud account and key compromise."

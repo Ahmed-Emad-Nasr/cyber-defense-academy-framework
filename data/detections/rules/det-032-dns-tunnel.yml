@@ -1,0 +1,32 @@
+id: det-032
+title: Many long random-looking DNS queries to one domain (DNS tunnelling)
+status: production
+owner: per-soc-de
+version: 1
+severity: high
+attack: [T1071.004, T1048]
+datasources: [ls-dns]
+tuned: 2027-08-10
+changelog:
+  - { version: 1, date: 2027-08-10, by: per-soc-de, note: "Created after S39; AV reputation lookups excluded." }
+logsource: { category: dns }
+detection:
+  long_label:
+    query|re: '^[a-z0-9]{14,}\.'
+  filter_av:
+    query|contains: ['.rep.avvendor.example']
+  condition: long_label and not filter_av
+threshold: { count: 5, by: [host], window: 10 }
+spl: index=dns NOT query="*.rep.avvendor.example*" | regex query="^[a-z0-9]{14,}\." | bin _time span=10m | stats count by host _time | where count >= 5
+covers: ["long DNS queries"]
+thresholds: { precision: 0.8, recall: 1.0 }
+ads:
+  goal: Detect data leaving or commands arriving inside DNS queries.
+  strategy: Five or more queries in 10 minutes from one host whose first label is a long alphanumeric string.
+  technical: DNS server query log (ls-dns, reported by DC-01). Pair with qtype TXT and NXDOMAIN answers.
+  blindspots: Slow tunnels; tunnels through DNS-over-HTTPS that bypass the corporate resolver; short labels.
+  falsepositives: Security and CDN products that encode hashes in DNS (AV reputation lookups excluded).
+  validation: Run a DNS tunnel client in the lab for one minute; expect an alert. Simulator — S39 #103901.
+  priority: High.
+  response: Block the domain at the resolver, isolate the host, find the process making the queries (Sysmon EventID 22).
+  resources: "Playbook: Network and C2."

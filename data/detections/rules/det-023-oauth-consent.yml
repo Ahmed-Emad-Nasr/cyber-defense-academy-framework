@@ -1,0 +1,29 @@
+id: det-023
+title: User consented to an unverified OAuth application
+status: production
+owner: per-soc-de
+version: 1
+severity: high
+attack: [T1528]
+datasources: [ls-o365]
+tuned: 2027-04-14
+changelog:
+  - { version: 1, date: 2027-04-14, by: per-soc-de, note: "Created after the PDF Viewer Pro consent phish (S3)." }
+logsource: { product: m365, service: exchange }
+detection:
+  consent:
+    Operation: Consent to application
+  condition: consent
+spl: index=o365 Operation="Consent to application"
+covers: ["OAuth consent granted"]
+thresholds: { precision: 0.8, recall: 1.0 }
+ads:
+  goal: Detect a user granting a third-party app delegated access to their mailbox or files (consent phishing).
+  strategy: Every user-consent event in the unified audit log; the tenant only allows consent to verified publishers with low-risk scopes, so any consent is worth a look.
+  technical: Microsoft 365 unified audit log (ls-o365). Parameters show the app and scopes; the CMDB OAuth grant register lists approved apps.
+  blindspots: Admin consent through the Entra portal (AuditLogs, separate source); apps that were approved earlier and later turn malicious.
+  falsepositives: Users adding approved tools — compare with the CMDB OAuth grant register.
+  validation: Consent to a lab app with Mail.Read in the test tenant; expect an alert. Simulator — S3 #8305.
+  priority: High; Critical when scopes include Mail.Read or Files.Read.All.
+  response: Revoke the grant and the app's refresh tokens, check what the app read (MailItemsAccessed by AppName), block the app tenant-wide.
+  resources: "Playbook: Cloud account and key compromise. CMDB: OAuth grants."

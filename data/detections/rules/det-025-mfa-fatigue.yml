@@ -1,0 +1,30 @@
+id: det-025
+title: Repeated MFA push denials for one user (MFA fatigue)
+status: production
+owner: per-soc-de
+version: 1
+severity: high
+attack: [T1621]
+datasources: [ls-signin]
+tuned: 2027-05-04
+changelog:
+  - { version: 1, date: 2027-05-04, by: per-soc-de, note: "Created on ResultType 500121." }
+logsource: { product: azure, service: signinlogs }
+detection:
+  denied:
+    ResultType: 500121
+  condition: denied
+threshold: { count: 3, by: [UserPrincipalName], window: 15 }
+spl: index=azure sourcetype="azure:aad:signin" ResultType=500121 | bin _time span=15m | stats count by UserPrincipalName _time | where count >= 3
+covers: ["MFA fatigue", "MFA denied by user"]
+thresholds: { precision: 0.9, recall: 1.0 }
+ads:
+  goal: Detect an attacker who already has a password flooding the user with MFA prompts until one is approved.
+  strategy: Three or more failed MFA completions (500121) for one user in 15 minutes.
+  technical: Entra ID SigninLogs. A success shortly after the denials from the same IP is the compromise moment.
+  blindspots: Attacks via SMS/voice codes (social engineering) without push denials; number matching removes most fatigue attacks but not all.
+  falsepositives: A user who keeps tapping "deny" on a phone that lost its time sync; new phone migration.
+  validation: Trigger and deny three pushes for a test user; expect an alert. Simulator — S7 #8703, S20 #10006.
+  priority: High; Critical if a success follows.
+  response: Call the user, reset password, revoke sessions, review the MFA method registrations.
+  resources: "Playbook: Sign-in attacks."

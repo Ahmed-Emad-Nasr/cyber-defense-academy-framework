@@ -1,0 +1,29 @@
+id: det-030
+title: Path traversal in web or VPN portal requests
+status: production
+owner: per-soc-de
+version: 1
+severity: high
+attack: [T1190]
+datasources: [ls-web]
+tuned: 2027-04-27
+changelog:
+  - { version: 1, date: 2027-04-27, by: per-soc-de, note: "Created after S14 (VPN portal)." }
+logsource: { category: webserver }
+detection:
+  traversal:
+    uri|contains: ['../', '..%2f', '%2e%2e', '..\']
+  condition: traversal
+spl: index=web (uri="*../*" OR uri="*..%2f*" OR uri="*%2e%2e*" OR uri="*..\\*")
+covers: ["Path traversal", "VPN appliance exploit"]
+thresholds: { precision: 0.8, recall: 0.5 }
+ads:
+  goal: Detect attempts to read files outside the web root, the usual first step of exploiting VPN and web appliances.
+  strategy: Dot-dot sequences (plain or URL-encoded) in the request path.
+  technical: Web/VPN portal access logs (ls-web). Status 200 on such a request needs immediate attention.
+  blindspots: Double-encoded or Unicode variants; exploits that do not traverse (SSRF, deserialization).
+  falsepositives: Broken relative links from old pages.
+  validation: GET /../../etc/passwd against the staging VPN portal; expect an alert. Simulator — S14 #9403.
+  priority: High; Critical on internet-facing appliances (CMDB exposure) with status 200.
+  response: Check the appliance version against vendor advisories, look for sessions created by the source, patch or isolate.
+  resources: "Playbook: Web server and Linux."

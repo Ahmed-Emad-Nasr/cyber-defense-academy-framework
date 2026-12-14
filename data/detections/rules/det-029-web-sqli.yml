@@ -1,0 +1,32 @@
+id: det-029
+title: SQL injection patterns in web requests
+status: production
+owner: per-soc-de
+version: 2
+severity: high
+attack: [T1190]
+datasources: [ls-web]
+tuned: 2027-07-27
+changelog:
+  - { version: 1, date: 2026-10-11, by: per-soc-de, note: "Created." }
+  - { version: 2, date: 2027-07-27, by: per-soc-de, note: "Added URL-encoded quote and SLEEP( / stacked-query patterns." }
+logsource: { category: webserver }
+detection:
+  sqli:
+    uri|contains: ['UNION SELECT', 'union select', '%27%20AND', "' OR 1=1", 'SLEEP(', ';DROP TABLE', 'information_schema']
+  tool:
+    useragent|contains: 'sqlmap'
+  condition: sqli or tool
+spl: index=web (uri="*UNION SELECT*" OR uri="*union select*" OR uri="*%27%20AND*" OR uri="*' OR 1=1*" OR uri="*SLEEP(*" OR uri="*;DROP TABLE*" OR uri="*information_schema*" OR useragent="*sqlmap*")
+covers: ["SQL injection"]
+thresholds: { precision: 0.8, recall: 1.0 }
+ads:
+  goal: Detect attempts to inject SQL into web applications.
+  strategy: Common injection fragments in the request URI and the sqlmap user agent.
+  technical: Web access logs (ls-web). Status 200 with a large response is the sign it worked; 403 means the WAF blocked it.
+  blindspots: Injection in POST bodies (not in access logs); obfuscated payloads; HTTPS terminated before logging.
+  falsepositives: Search boxes with odd text, security scanners from the vulnerability team (SRV-DAST-01 — see CMDB).
+  validation: Request /products?id=1 UNION SELECT 1-- against the staging site; expect an alert. Simulator — S10 #9002, S37 #103701, S37 #103705.
+  priority: High; Critical if status 200 and response size jumps.
+  response: Block the source at the WAF, check the database audit log for the same window, involve the app owner.
+  resources: "Playbook: Web server and Linux."

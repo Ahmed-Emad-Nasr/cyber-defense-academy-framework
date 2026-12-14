@@ -1,0 +1,30 @@
+id: det-006
+title: Kerberos TGT issued without pre-authentication (AS-REP roasting)
+status: production
+owner: per-soc-de
+version: 1
+severity: high
+attack: [T1558.004]
+datasources: [ls-winsec]
+tuned: 2027-06-15
+changelog:
+  - { version: 1, date: 2027-06-15, by: per-soc-de, note: "Created after the S31 hunt found svc_legacy with pre-auth disabled." }
+logsource: { product: windows, service: security }
+detection:
+  no_preauth:
+    EventID: 4768
+    Properties|contains: 'Pre-Authentication Type: 0'
+  condition: no_preauth
+spl: 'index=wineventlog EventID=4768 Properties="*Pre-Authentication Type: 0*"'
+covers: ["without pre-authentication"]
+thresholds: { precision: 0.9, recall: 1.0 }
+ads:
+  goal: Detect a ticket-granting ticket issued for an account that does not require Kerberos pre-authentication, whose encrypted part can be cracked offline.
+  strategy: Event 4768 with pre-authentication type 0. In a healthy domain no account should have "Do not require Kerberos preauthentication" set.
+  technical: Windows Security 4768 on DCs. TargetUserName is the roastable account, IpAddress the requester.
+  blindspots: Requests to DCs that do not forward logs; the setting itself can be found by LDAP without generating 4768 (hunt the attribute).
+  falsepositives: Very old Unix/Java clients that need the setting — they should be listed as exceptions in the CMDB with an expiry.
+  validation: Disable pre-authentication on a lab account and request a TGT for it; expect one alert. Simulator — S31 #103102.
+  priority: High.
+  response: Re-enable pre-authentication, reset the account's password to a long random value, find who requested the ticket and why.
+  resources: "Playbook: Credential theft and lateral movement."

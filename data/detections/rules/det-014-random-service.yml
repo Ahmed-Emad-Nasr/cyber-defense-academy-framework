@@ -1,0 +1,32 @@
+id: det-014
+title: Service installed from a user-writable path or with a remote-admin tool name
+status: production
+owner: per-soc-de
+version: 2
+severity: high
+attack: [T1543.003, T1569.002]
+datasources: [ls-winsec]
+tuned: 2027-09-21
+changelog:
+  - { version: 1, date: 2026-10-20, by: per-soc-de, note: "Created on 7045." }
+  - { version: 2, date: 2027-09-21, by: per-soc-de, note: "Only paths outside Program Files / System32 drivers, or PSEXESVC; packaged agents (PrintCo) no longer alert." }
+logsource: { product: windows, service: system }
+detection:
+  install:
+    EventID: 7045
+  odd_path:
+    ServiceFileName|contains: ['\ProgramData\', '\Users\', '\Temp\', '\AppData\', 'PSEXESVC', 'cmd.exe /c', 'powershell']
+  condition: install and odd_path
+spl: index=wineventlog EventID=7045 (ServiceFileName="*\\ProgramData\\*" OR ServiceFileName="*\\Users\\*" OR ServiceFileName="*\\Temp\\*" OR ServiceFileName="*\\AppData\\*" OR ServiceFileName="*PSEXESVC*" OR ServiceFileName="*cmd.exe /c*" OR ServiceFileName="*powershell*")
+covers: ["Service installed with a random name", "New service installed with a random name"]
+thresholds: { precision: 0.75, recall: 1.0 }
+ads:
+  goal: Detect persistence or remote execution through a newly installed Windows service whose binary lives in a user-writable folder or is PsExec's helper.
+  strategy: Event 7045 where ServiceFileName points outside the installed-software folders or is PSEXESVC, or launches a shell.
+  technical: System log 7045 (forwarded with the Security channel in this estate). Compare the service binary hash with the CMDB software inventory.
+  blindspots: Services created by modifying an existing service's ImagePath (registry) instead of installing a new one; services under Program Files placed by an admin-level attacker.
+  falsepositives: IT using PsExec for support — must come from the IT admin workstations and carry a ticket; installers that stage in ProgramData.
+  validation: sc create testsvc binPath= C:\ProgramData\t.exe on a lab host; expect an alert. Simulator — S5 #8504, S45 #104503.
+  priority: High; Critical on servers and DCs.
+  response: Identify who installed it (4624 before 7045 from the same source), stop and preserve the binary, check other hosts for the same service name.
+  resources: "Playbook: Credential theft and lateral movement."

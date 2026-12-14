@@ -1,0 +1,31 @@
+id: det-031
+title: Web server process started a shell on Linux
+status: production
+owner: per-soc-de
+version: 1
+severity: critical
+attack: [T1505.003, T1059.004]
+datasources: [ls-auditd]
+tuned: 2027-04-21
+changelog:
+  - { version: 1, date: 2027-04-21, by: per-soc-de, note: "Created after S10." }
+logsource: { product: linux, service: auditd }
+detection:
+  web_parent:
+    ParentExe|endswith: ['/php-fpm8.2', '/apache2', '/httpd', '/nginx', '/php-fpm']
+  shell:
+    Exe|endswith: ['/sh', '/bash', '/dash', '/python3', '/perl', '/nc']
+  condition: web_parent and shell
+spl: index=linux sourcetype="linux:audit" (ParentExe="*/php-fpm8.2" OR ParentExe="*/apache2" OR ParentExe="*/httpd" OR ParentExe="*/nginx" OR ParentExe="*/php-fpm") (Exe="*/sh" OR Exe="*/bash" OR Exe="*/dash" OR Exe="*/python3" OR Exe="*/perl" OR Exe="*/nc")
+covers: ["Web server process spawned a shell", "Server-side script uploaded"]
+thresholds: { precision: 0.9, recall: 0.5 }
+ads:
+  goal: Detect a web shell or remote code execution where the web server process runs a shell.
+  strategy: auditd execve events whose parent is the web server or PHP worker and whose program is a shell or interpreter.
+  technical: Linux auditd (ls-auditd) with execve rules. User is usually www-data.
+  blindspots: Code that runs inside the PHP interpreter without spawning a process; hosts without auditd onboarded.
+  falsepositives: Applications that legitimately shell out (image conversion) — list them in the CMDB application record.
+  validation: Upload a test PHP page that calls system('id') to staging; expect an alert. Simulator — S10 #9004.
+  priority: Critical.
+  response: Isolate the server, preserve the web root and logs, find the uploaded file, rotate secrets the app could read.
+  resources: "Playbook: Web server and Linux."

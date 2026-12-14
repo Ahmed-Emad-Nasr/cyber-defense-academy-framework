@@ -1,0 +1,34 @@
+id: det-022
+title: IAM user created and granted administrator rights
+status: production
+owner: per-soc-de
+version: 1
+severity: critical
+attack: [T1136.003, T1098.003]
+datasources: [ls-cloudtrail]
+tuned: 2027-04-17
+changelog:
+  - { version: 1, date: 2027-04-17, by: per-soc-de, note: "Created after S6." }
+logsource: { product: aws, service: cloudtrail }
+detection:
+  attach_admin:
+    eventName: ['AttachUserPolicy', 'PutUserPolicy', 'AttachRolePolicy']
+    requestParameters|contains: 'AdministratorAccess'
+  create_user:
+    eventName: CreateUser
+  filter_terraform:
+    userAgent|contains: 'Terraform'
+  condition: (attach_admin or create_user) and not filter_terraform
+spl: index=aws sourcetype="aws:cloudtrail" (((eventName=AttachUserPolicy OR eventName=PutUserPolicy OR eventName=AttachRolePolicy) requestParameters="*AdministratorAccess*") OR eventName=CreateUser) NOT userAgent="*Terraform*"
+covers: ["IAM user created with AdministratorAccess"]
+thresholds: { precision: 0.8, recall: 1.0 }
+ads:
+  goal: Detect a new IAM user or an existing principal getting full administrator rights — classic cloud persistence.
+  strategy: CreateUser, or policy attachment containing AdministratorAccess, unless made by the Terraform pipeline (the CMDB documents ci-deployer as the only identity that changes IAM).
+  technical: CloudTrail IAM events (global, logged in us-east-1 and copied). requestParameters carries the policy ARN.
+  blindspots: Inline policies that grant "*" without the managed policy name; admin via role trust changes (UpdateAssumeRolePolicy).
+  falsepositives: Break-glass setup by the cloud team during a ticketed change.
+  validation: Create a test user and attach AdministratorAccess in the sandbox; expect an alert. Simulator — S6 #8603.
+  priority: Critical.
+  response: Delete or disable the new user and its keys, find the caller's session and source IP, rotate keys of the calling principal.
+  resources: "Playbook: Cloud account and key compromise."

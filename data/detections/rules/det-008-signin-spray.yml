@@ -1,0 +1,31 @@
+id: det-008
+title: Password spray against cloud sign-ins
+status: production
+owner: per-soc-de
+version: 2
+severity: high
+attack: [T1110.003]
+datasources: [ls-signin]
+tuned: 2027-04-18
+changelog:
+  - { version: 1, date: 2026-09-12, by: per-soc-de, note: "Created on ResultType 50126 (bad password)." }
+  - { version: 2, date: 2027-04-18, by: per-soc-de, note: "Distinct users per source address instead of raw count, so one user's typos do not alert." }
+logsource: { product: azure, service: signinlogs }
+detection:
+  bad_password:
+    ResultType: 50126
+  condition: bad_password
+threshold: { count: 5, distinct: UserPrincipalName, by: [IPAddress], window: 30 }
+spl: index=azure sourcetype="azure:aad:signin" ResultType=50126 | bin _time span=30m | stats dc(UserPrincipalName) as users by IPAddress _time | where users >= 5
+covers: ["Password spray detected", "VPN brute force"]
+thresholds: { precision: 0.9, recall: 1.0 }
+ads:
+  goal: Detect one source trying passwords against many accounts (password spraying) in Entra ID sign-ins.
+  strategy: Count distinct user principal names with error 50126 per source IP in 30-minute windows; alert at five users.
+  technical: Entra ID SigninLogs (ls-signin). Browser/user agent strings such as python-requests and hosting-provider addresses raise confidence.
+  blindspots: Sprays spread across many source IPs (botnets, residential proxies); sprays slower than one user per 6 minutes; legacy protocols that bypass Entra logging.
+  falsepositives: A shared NAT address (the corporate egress 192.0.2.10) after a password-policy change — check the CMDB public IP list before blocking.
+  validation: Fail sign-ins for 6 test users from one lab address; expect an alert. Simulator — S7 #8701.
+  priority: High; Critical if any of the targeted users then signs in successfully.
+  response: Block the source in conditional access, look for successful sign-ins from it, force password resets for those accounts, confirm MFA coverage.
+  resources: "Playbook: Sign-in attacks."

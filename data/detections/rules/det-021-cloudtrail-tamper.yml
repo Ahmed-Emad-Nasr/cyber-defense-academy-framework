@@ -1,0 +1,29 @@
+id: det-021
+title: CloudTrail logging stopped or deleted
+status: production
+owner: per-soc-de
+version: 1
+severity: critical
+attack: [T1685.002]
+datasources: [ls-cloudtrail]
+tuned: 2027-04-17
+changelog:
+  - { version: 1, date: 2027-04-17, by: per-soc-de, note: "Created after S6." }
+logsource: { product: aws, service: cloudtrail }
+detection:
+  tamper:
+    eventName: ['StopLogging', 'DeleteTrail', 'UpdateTrail', 'PutEventSelectors']
+  condition: tamper
+spl: index=aws sourcetype="aws:cloudtrail" (eventName=StopLogging OR eventName=DeleteTrail OR eventName=UpdateTrail OR eventName=PutEventSelectors)
+covers: ["CloudTrail logging stop"]
+thresholds: { precision: 0.9, recall: 1.0 }
+ads:
+  goal: Detect anyone turning off or narrowing the AWS audit trail, usually done right before or after malicious activity.
+  strategy: CloudTrail management events that stop, delete or reconfigure a trail.
+  technical: CloudTrail (ls-cloudtrail) — the StopLogging call itself is still recorded. errorCode (if present) shows whether it was denied by an SCP.
+  blindspots: Logging disabled at the organization level from another account; data events turned off through a console path not in the list; the S3 bucket holding logs deleted (separate rule).
+  falsepositives: Planned trail reconfiguration by the cloud team — must have a change record.
+  validation: aws cloudtrail stop-logging --name lab-trail in the sandbox account; expect an alert. Simulator — S6 #8605.
+  priority: Critical.
+  response: Re-enable the trail, disable the calling key or session, review everything that principal did in the hour before.
+  resources: "Playbook: Cloud account and key compromise."

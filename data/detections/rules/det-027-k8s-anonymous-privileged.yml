@@ -1,0 +1,32 @@
+id: det-027
+title: Kubernetes API used anonymously or privileged pod created
+status: production
+owner: per-soc-de
+version: 1
+severity: critical
+attack: [T1610, T1611]
+datasources: [ls-k8s]
+tuned: 2027-07-13
+changelog:
+  - { version: 1, date: 2027-07-13, by: per-soc-de, note: "Created after S35." }
+logsource: { product: kubernetes, service: audit }
+detection:
+  anonymous:
+    user: system:anonymous
+  privileged:
+    verb: create
+    details|contains: ['privileged=true', 'hostPath=/']
+  condition: anonymous or privileged
+spl: index=k8s (user="system:anonymous" OR (verb=create (details="*privileged=true*" OR details="*hostPath=/*")))
+covers: ["Privileged pod created", "Kubernetes API accessed"]
+thresholds: { precision: 0.9, recall: 1.0 }
+ads:
+  goal: Detect anonymous use of the Kubernetes API and pods that can escape to the node.
+  strategy: Audit events from system:anonymous, and pod creation requesting privileged mode or mounting the host root.
+  technical: Kubernetes API audit (ls-k8s) from cluster A. The deployer service account is expected to create deployments, not privileged pods.
+  blindspots: Clusters whose audit policy drops request bodies; escapes through vulnerable kernels without privileged flags.
+  falsepositives: Node-level DaemonSets (monitoring, CNI) — created by the platform team through the pipeline, not anonymously.
+  validation: kubectl run with --privileged in the staging cluster; expect an alert. Simulator — S35 #103502.
+  priority: Critical.
+  response: Delete the pod, close anonymous access (RBAC, API server flags), inspect the node for miners or persistence, rotate secrets in the namespace.
+  resources: "Playbook: Cloud account and key compromise."

@@ -1,0 +1,29 @@
+id: det-036
+title: Cryptominer process or connection on a server, node or workstation
+status: production
+owner: per-soc-de
+version: 1
+severity: high
+attack: [T1496.001]
+datasources: [ls-auditd]
+tuned: 2027-07-13
+changelog:
+  - { version: 1, date: 2027-07-13, by: per-soc-de, note: "Process-level companion to det-028 for hosts whose traffic leaves through NAT." }
+logsource: { product: linux, service: auditd }
+detection:
+  miner:
+    CommandLine|contains: ['xmrig', 'stratum+tcp', '--cpu-max-threads', ':3333', ' -o pool.']
+  condition: miner
+spl: index=linux sourcetype="linux:audit" (CommandLine="*xmrig*" OR CommandLine="*stratum+tcp*" OR CommandLine="*--cpu-max-threads*" OR CommandLine="*:3333*" OR CommandLine="* -o pool.*")
+covers: ["Cryptominer process detected"]
+thresholds: { precision: 0.9, recall: 1.0 }
+ads:
+  goal: Detect mining software started on Linux servers and build hosts.
+  strategy: auditd execve events whose command line carries the usual miner options or pool addresses.
+  technical: Linux auditd (ls-auditd). Miners are often renamed (node-gyp, kworker) — the options give them away.
+  blindspots: Miners with configuration files instead of options; containers whose execve events are not audited on the node (see det-037).
+  falsepositives: Benchmarks on developer lab hosts (CMDB environment = lab).
+  validation: Run a renamed binary with -o 198.51.100.10:3333 on a lab host; expect an alert. Simulator — S11 #9104.
+  priority: High.
+  response: Kill and preserve the binary, find the entry point (cron, CI job, SSH key), rotate secrets on the host.
+  resources: "Playbook: Web server and Linux."

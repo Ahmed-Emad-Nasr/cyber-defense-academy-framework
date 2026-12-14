@@ -1,0 +1,30 @@
+id: det-035
+title: Delivered email with an HTML, disk-image, OneNote or macro attachment
+status: production
+owner: per-soc-de
+version: 1
+severity: medium
+attack: [T1566.001, T1027.006]
+datasources: [ls-email]
+tuned: 2027-05-13
+changelog:
+  - { version: 1, date: 2027-05-13, by: per-soc-de, note: "Created after the S26 lure wave." }
+logsource: { service: email }
+detection:
+  risky:
+    AttachmentName|endswith: ['.html', '.htm', '.iso', '.img', '.vhd', '.one', '.docm', '.xlsm']
+    DeliveryAction: Delivered
+  condition: risky
+spl: index=email DeliveryAction=Delivered (AttachmentName="*.html" OR AttachmentName="*.htm" OR AttachmentName="*.iso" OR AttachmentName="*.img" OR AttachmentName="*.vhd" OR AttachmentName="*.one" OR AttachmentName="*.docm" OR AttachmentName="*.xlsm")
+covers: ["HTML attachment", "disk image attachment", "macro-enabled attachment"]
+thresholds: { precision: 0.75, recall: 0.6 }
+ads:
+  goal: Detect delivered emails carrying the attachment types that phishing uses to get past filters (HTML smuggling, ISO/IMG/VHD containers, OneNote, macro documents).
+  strategy: Delivered inbound messages with those attachment extensions.
+  technical: Email events (ls-email). The voicemail-style .html lure and .iso "documents" are the common cases in this estate.
+  blindspots: Attachments inside password-protected ZIPs; links instead of attachments.
+  falsepositives: Some vendors send HTML receipts; finance macros from known partners (allow by sender domain after review).
+  validation: Send a test .html attachment to a lab mailbox; expect an alert. Simulator — S26 #102604, S26 #102601, S1 #8106.
+  priority: Medium; High if the recipient opened it (proxy or Sysmon events from the recipient's host after delivery).
+  response: Purge the message from all mailboxes, block the sender, check who opened it.
+  resources: "Playbook: Phishing email."

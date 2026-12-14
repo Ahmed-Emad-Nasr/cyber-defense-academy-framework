@@ -1,0 +1,32 @@
+id: det-007
+title: Brute force against Remote Desktop
+status: production
+owner: per-soc-de
+version: 2
+severity: high
+attack: [T1110.001, T1133]
+datasources: [ls-winsec]
+tuned: 2027-04-29
+changelog:
+  - { version: 1, date: 2026-08-20, by: per-soc-de, note: "Created: 4625 logon type 10." }
+  - { version: 2, date: 2027-04-29, by: per-soc-de, note: "Raised to 20 failures per source in 15 minutes (typos by staff produced single-digit bursts)." }
+logsource: { product: windows, service: security }
+detection:
+  rdp_failure:
+    EventID: 4625
+    LogonType: 10
+  condition: rdp_failure
+threshold: { count: 20, by: [IpAddress], window: 15 }
+spl: index=wineventlog EventID=4625 LogonType=10 | bin _time span=15m | stats count by IpAddress _time | where count >= 20
+covers: ["Brute force against RDP"]
+thresholds: { precision: 0.9, recall: 1.0 }
+ads:
+  goal: Detect repeated Remote Desktop logon failures from one source, the sign of password guessing against an exposed or internal RDP host.
+  strategy: Count 4625 events with logon type 10 per source address in 15-minute windows; alert at 20.
+  technical: Windows Security 4625 on the target host. WorkstationName is the attacker's machine name (not trustworthy); IpAddress is the source. Check the CMDB for whether the target is internet-facing.
+  blindspots: Slow guessing below the threshold; RDP through a gateway (the source becomes the gateway); NLA failures logged as type 3.
+  falsepositives: A user with a saved old password retrying automatically; vulnerability scanners with credentials.
+  validation: Generate 25 failed RDP logons from a lab host in 5 minutes; expect one alert. Simulator — S16 #9602.
+  priority: High; Critical if a 4624 type 10 from the same source follows.
+  response: Block the source at the firewall, check for any successful logon from it, confirm the host should be reachable at all (CMDB exposure), enforce NLA and lockout.
+  resources: "Playbook: Sign-in attacks."

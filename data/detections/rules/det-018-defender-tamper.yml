@@ -1,0 +1,32 @@
+id: det-018
+title: Microsoft Defender protection disabled or an exclusion added
+status: production
+owner: per-soc-de
+version: 1
+severity: high
+attack: [T1685]
+datasources: [ls-sysmon]
+tuned: 2027-05-07
+changelog:
+  - { version: 1, date: 2027-05-07, by: per-soc-de, note: "Created on registry changes under Windows Defender." }
+logsource: { product: windows, category: registry_set }
+detection:
+  realtime_off:
+    TargetObject|contains: '\Windows Defender\Real-Time Protection\Disable'
+    Details|contains: '0x00000001'
+  exclusion:
+    TargetObject|contains: '\Windows Defender\Exclusions\'
+  condition: realtime_off or exclusion
+spl: index=sysmon EventID=13 ((TargetObject="*\\Windows Defender\\Real-Time Protection\\Disable*" Details="*0x00000001*") OR TargetObject="*\\Windows Defender\\Exclusions\\*")
+covers: ["Defender real-time protection disabled", "Defender exclusion added"]
+thresholds: { precision: 0.8, recall: 1.0 }
+ads:
+  goal: Detect attackers switching off antivirus protection or excluding their payload folder before running it.
+  strategy: Registry value changes under the Defender policy keys that disable real-time protection or add a path/process exclusion.
+  technical: Sysmon EventID 13 (registry value set). The writing Image is often MsMpEng.exe itself when the change came through Set-MpPreference or Group Policy — look at what ran just before.
+  blindspots: Tamper protection blocks the change (good) but may not log it here; third-party AV products; exclusions pushed by Intune policy (visible in Intune audit instead).
+  falsepositives: IT exclusions for build folders or databases — should be in a change record (CMDB change list).
+  validation: Add-MpPreference -ExclusionPath C:\Test on a lab host; expect an alert. Simulator — S4 #8403, S23 #10303.
+  priority: High.
+  response: Revert the setting, scan the excluded path, find the process that made the change.
+  resources: "ATT&CK v20 Defense Impairment: T1685 Disable or Modify Tools."

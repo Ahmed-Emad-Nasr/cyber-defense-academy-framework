@@ -1,0 +1,32 @@
+id: det-017
+title: Security event log cleared by a user account
+status: production
+owner: per-soc-de
+version: 2
+severity: high
+attack: [T1685.005]
+datasources: [ls-winsec]
+tuned: 2027-05-07
+changelog:
+  - { version: 1, date: 2026-08-10, by: per-soc-de, note: "Created on 1102." }
+  - { version: 2, date: 2027-05-07, by: per-soc-de, note: "SYSTEM clears during SCCM task sequences (re-imaging) excluded (S23 #10306)." }
+logsource: { product: windows, service: security }
+detection:
+  cleared:
+    EventID: 1102
+  filter_system:
+    Account|contains: 'NT AUTHORITY\SYSTEM'
+  condition: cleared and not filter_system
+spl: index=wineventlog EventID=1102 NOT Account="*NT AUTHORITY\\SYSTEM*"
+covers: ["Windows event log cleared", "Audit log cleared on a file server"]
+thresholds: { precision: 0.9, recall: 1.0 }
+ads:
+  goal: Detect someone erasing the Security log to hide their activity.
+  strategy: Event 1102 (the audit log was cleared) when the clearing account is a person or service account, not SYSTEM during re-imaging.
+  technical: Windows Security 1102 is written even when the log is cleared, and it has already been forwarded to the SIEM — use the SIEM copy for the history.
+  blindspots: Logging stopped (service disabled, audit policy changed) instead of cleared — see the defence-impairment rules; logs deleted on a host that never forwarded them.
+  falsepositives: Lab machines and re-imaging (excluded via SYSTEM).
+  validation: wevtutil cl Security as an admin in a lab VM; expect an alert. Simulator — S30 #103005, S44 #104405.
+  priority: High; Critical on servers.
+  response: Treat the host as compromised, pull the forwarded history from the SIEM, find the logon session of the clearing account.
+  resources: "ATT&CK v20 Defense Impairment: T1685.005 Clear Windows Event Logs."

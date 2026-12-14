@@ -1,0 +1,36 @@
+id: det-011
+title: Shadow copies or boot recovery removed outside the backup agent
+status: production
+owner: per-soc-de
+version: 2
+severity: critical
+attack: [T1490]
+datasources: [ls-sysmon]
+tuned: 2027-04-15
+changelog:
+  - { version: 1, date: 2026-09-30, by: per-soc-de, note: "Created: vssadmin / wmic shadowcopy / bcdedit recovery." }
+  - { version: 2, date: 2027-04-15, by: per-soc-de, note: "Excluded the BackupCo agent pruning old shadows on SRV-BKP-01 (S4 #8406)." }
+logsource: { product: windows, category: process_creation }
+detection:
+  vss_delete:
+    CommandLine|contains|all: ['shadow', 'delete']
+  bcdedit_off:
+    CommandLine|contains|all: ['bcdedit', 'recoveryenabled', 'no']
+  wbadmin:
+    CommandLine|contains|all: ['wbadmin', 'delete']
+  filter_backup_agent:
+    ParentImage|endswith: '\BackupCo\agent.exe'
+  condition: (vss_delete or bcdedit_off or wbadmin) and not filter_backup_agent
+spl: index=sysmon EventID=1 ((CommandLine="*shadow*" CommandLine="*delete*") OR (CommandLine="*bcdedit*" CommandLine="*recoveryenabled*" CommandLine="*no*") OR (CommandLine="*wbadmin*" CommandLine="*delete*")) NOT ParentImage="*\\BackupCo\\agent.exe"
+covers: ["Shadow copies deleted", "Backup jobs deleted"]
+thresholds: { precision: 0.9, recall: 0.5 }
+ads:
+  goal: Detect ransomware preparing a host by deleting shadow copies, backup catalogs or disabling boot recovery.
+  strategy: Process creation whose command line deletes shadows (vssadmin, wmic, PowerShell), runs wbadmin delete or turns off boot recovery, unless the documented backup agent is the parent.
+  technical: Sysmon EventID 1 CommandLine (case-insensitive). The CMDB names SRV-BKP-01 and its agent as the only legitimate shadow-pruning process.
+  blindspots: Deletion through the VSS COM API without a command line; backup deletion inside the backup product's console (covered by the backup audit log, not here).
+  falsepositives: Disk clean-up by IT during a ticketed change; the backup agent (excluded).
+  validation: Run vssadmin delete shadows /all /quiet in a lab VM snapshot; expect an alert. Simulator — S4 #8404; S4 #8406 must stay quiet.
+  priority: Critical — encryption usually follows within minutes.
+  response: Isolate the host immediately, check for mass file changes (det-019 later in the library), protect backups (immutable copy), start the ransomware playbook.
+  resources: "Playbook: Endpoint malware and ransomware."

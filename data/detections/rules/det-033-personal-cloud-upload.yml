@@ -1,0 +1,35 @@
+id: det-033
+title: Large upload to personal cloud storage or a file-drop site
+status: production
+owner: per-soc-de
+version: 2
+severity: high
+attack: [T1567.002]
+datasources: [ls-proxy]
+tuned: 2027-08-10
+changelog:
+  - { version: 1, date: 2027-08-10, by: per-soc-de, note: "Created: > 5 MB uploads to Personal Storage / File Sharing categories." }
+  - { version: 2, date: 2027-08-12, by: per-soc-de, note: "Excluded the corporate OneDrive tenant (onedrive.corp.example): Marketing's weekly campaign uploads (S12 #9205)." }
+logsource: { category: proxy }
+detection:
+  category:
+    category: ['Personal Storage', 'File Sharing']
+  upload:
+    method: ['POST', 'PUT']
+    bytes_out|gt: 5000000
+  filter_corporate:
+    domain|endswith: '.corp.example'
+  condition: category and upload and not filter_corporate
+spl: index=proxy (category="Personal Storage" OR category="File Sharing") (method=POST OR method=PUT) bytes_out>5000000 NOT domain="*.corp.example"
+covers: ["personal cloud storage", "anonymous file-drop"]
+thresholds: { precision: 0.8, recall: 1.0 }
+ads:
+  goal: Detect a user moving company data to personal or anonymous storage.
+  strategy: POST/PUT requests above 5 MB to the proxy's Personal Storage or File Sharing categories.
+  technical: Proxy log (ls-proxy) bytes_out. Combine with DLP labels on the same host in the same hour.
+  blindspots: Uploads through approved services (OneDrive personal accounts look like Microsoft traffic); encrypted archives split into small parts; mobile hotspots.
+  falsepositives: Sending large files to customers through a file-sharing site when the approved one is down.
+  validation: Upload a 10 MB test file to a lab file-drop domain; expect an alert. Simulator — S8 #8803, S27 #102702, S39 #103905.
+  priority: High; Critical with Confidential labels or a leaver (HR events in the company model).
+  response: Identify the files (DLP, endpoint), talk to the manager and HR, block the destination, preserve evidence.
+  resources: "Playbook: Insider and data loss."

@@ -1,0 +1,34 @@
+id: det-003
+title: LSASS memory read by a non-security process
+status: production
+owner: per-soc-de
+version: 2
+severity: critical
+attack: [T1003.001]
+datasources: [ls-sysmon]
+tuned: 2027-04-16
+changelog:
+  - { version: 1, date: 2026-10-30, by: per-soc-de, note: "Created from Sysmon EventID 10 on lsass.exe." }
+  - { version: 2, date: 2027-04-16, by: per-soc-de, note: "Excluded the EDR sensor (MsSense.exe) and Defender (MsMpEng.exe): 10 benign reads in S5." }
+logsource: { product: windows, category: process_access }
+detection:
+  lsass:
+    TargetImage|endswith: '\lsass.exe'
+  dump_rights:
+    GrantedAccess: ['0x1fffff', '0x1410', '0x1438', '0x143a', '0x1010']
+  filter_security:
+    SourceImage|endswith: ['\MsSense.exe', '\MsMpEng.exe', '\wininit.exe', '\csrss.exe']
+  condition: lsass and dump_rights and not filter_security
+spl: index=sysmon EventID=10 TargetImage="*\\lsass.exe" (GrantedAccess="0x1fffff" OR GrantedAccess="0x1410" OR GrantedAccess="0x1438" OR GrantedAccess="0x143a" OR GrantedAccess="0x1010") NOT (SourceImage="*\\MsSense.exe" OR SourceImage="*\\MsMpEng.exe" OR SourceImage="*\\wininit.exe" OR SourceImage="*\\csrss.exe")
+covers: ["LSASS memory dumped", "Process accessed LSASS memory"]
+thresholds: { precision: 0.9, recall: 1.0 }
+ads:
+  goal: Detect credential theft by reading the memory of lsass.exe (Mimikatz, comsvcs.dll MiniDump, procdump).
+  strategy: Sysmon process-access events against lsass.exe with the access rights that allow reading memory, from any process that is not a documented security component.
+  technical: Sysmon EventID 10 (requires a ProcessAccess rule for lsass.exe in the Sysmon configuration). GrantedAccess 0x1010 and 0x1410 are the minimum rights a dump needs; 0x1fffff is full access.
+  blindspots: Credential Guard or RunAsPPL hosts deny the read (good) but the attempt still logs; drivers reading kernel memory; hosts without Sysmon or with an older configuration.
+  falsepositives: EDR and antivirus scanners (excluded); crash dump tools during support calls (should have a ticket).
+  validation: On a test VM run rundll32 comsvcs.dll MiniDump against lsass; expect an alert. Simulator — S5 #8501 positive; S5 #8502 (MsSense) must stay quiet.
+  priority: Critical — assume every credential cached on the host is compromised.
+  response: Isolate the host, list every account that logged on to it in the last 7 days, reset those passwords (and krbtgt twice if a domain admin logged on), hunt for the same SourceImage elsewhere.
+  resources: "Playbook: Credential theft and lateral movement. ATT&CK T1003.001."

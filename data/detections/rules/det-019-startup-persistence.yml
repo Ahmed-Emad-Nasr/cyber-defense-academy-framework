@@ -1,0 +1,30 @@
+id: det-019
+title: Program placed in a Startup folder or a Run key pointing into the user profile
+status: production
+owner: per-soc-de
+version: 2
+severity: medium
+attack: [T1547.001]
+datasources: [ls-sysmon]
+tuned: 2027-09-21
+changelog:
+  - { version: 1, date: 2026-12-01, by: per-soc-de, note: "Created: Startup folder file creation." }
+  - { version: 2, date: 2027-09-21, by: per-soc-de, note: "Added Run keys pointing into AppData; signed meeting-app updaters excluded." }
+logsource: { product: windows, category: file_event }
+detection:
+  startup:
+    TargetFilename|contains: '\Start Menu\Programs\Startup\'
+  condition: startup
+spl: index=sysmon EventID=11 TargetFilename="*\\Start Menu\\Programs\\Startup\\*"
+covers: ["Shortcut created in a Startup folder", "New file in a startup folder"]
+thresholds: { precision: 0.8, recall: 1.0 }
+ads:
+  goal: Detect persistence that starts a program every time the user logs on via the Startup folder.
+  strategy: File creation events in any Startup folder (per-user or all-users).
+  technical: Sysmon EventID 11 TargetFilename. Run-key persistence is the companion pattern in registry_set events; it is tracked as a hunt because signed per-user updaters write Run keys daily.
+  blindspots: Run keys, Winlogon and other autostart locations (hunt); files dropped by a process that Sysmon's file-create filter excludes.
+  falsepositives: Software installers adding launchers (rare in a managed estate).
+  validation: Copy a .lnk into %APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup on a lab host; expect an alert. Simulator — S9 #8907, S45 #104504.
+  priority: Medium; High when the creating process is in Downloads, Temp or AppData.
+  response: Preserve the file and what it launches, remove it, check the creating process.
+  resources: "Playbook: Endpoint malware and ransomware."

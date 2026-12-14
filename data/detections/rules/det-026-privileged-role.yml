@@ -1,0 +1,33 @@
+id: det-026
+title: Permanent or owner role assignment in Entra / Azure
+status: production
+owner: per-soc-de
+version: 1
+severity: high
+attack: [T1098.003]
+datasources: [ls-entra-audit]
+tuned: 2027-07-06
+changelog:
+  - { version: 1, date: 2027-07-06, by: per-soc-de, note: "Created: permanent (non-PIM) roles and Owner role assignments." }
+logsource: { product: azure, service: auditlogs }
+detection:
+  permanent:
+    Operation: Add member to role
+    Details|contains: 'permanent'
+  owner:
+    Operation: Create role assignment
+    Details|contains: 'Owner'
+  condition: permanent or owner
+spl: index=azure sourcetype="azure:aad:audit" ((Operation="Add member to role" Details="*permanent*") OR (Operation="Create role assignment" Details="*Owner*"))
+covers: ["Permanent role assignment", "Subscription owner role"]
+thresholds: { precision: 0.5, recall: 1.0 }
+ads:
+  goal: Detect privilege escalation through a standing (non just-in-time) admin role or an Owner assignment on a subscription.
+  strategy: Directory audit events adding a member to a role permanently, or creating an Owner role assignment.
+  technical: Entra ID AuditLogs (ls-entra-audit). PIM activations are expected and appear as "Add member to role (PIM activation)" — not matched.
+  blindspots: Privileges via group membership of a role-assignable group; app-role grants to service principals.
+  falsepositives: Approved permanent assignments for break-glass accounts — must reference a change.
+  validation: Assign a test user a permanent role in the lab tenant; expect an alert. Simulator — S32 #103203, S34 #103404.
+  priority: High; Critical for Global Administrator or subscription Owner given to a guest.
+  response: Remove the assignment, check who made it and from where, review the actor's other changes that day.
+  resources: "Playbook: Cloud account and key compromise."

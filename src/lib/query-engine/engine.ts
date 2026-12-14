@@ -7,7 +7,8 @@
 const QE = (() => {
   let DB = null, FIELDS = new Set(), FIELD_LC = {}, MAXT = null;
   const base = rs => MAXT ? rs.filter(r => r._time <= MAXT) : rs;
-  const Y = typeof jsyaml !== "undefined" ? jsyaml : (typeof require !== "undefined" ? require("js-yaml") : null);
+  // the YAML parser is looked up when a Sigma rule runs (not at load time), so a page or Node script may provide it later
+  const yamlLib = () => (typeof jsyaml !== "undefined" ? jsyaml : typeof globalThis !== "undefined" && globalThis.jsyaml ? globalThis.jsyaml : (typeof require !== "undefined" ? require("js-yaml") : null));
 
   /* ---------- load ---------- */
   function load(est) {
@@ -597,9 +598,25 @@ const QE = (() => {
     [{ service: "cloudtrail" }, r => r._table === "CloudTrail"],
     [{ service: "signinlogs" }, r => r._table === "SigninLogs"],
     [{ service: "exchange" }, r => r._table === "OfficeActivity"],
+    // Phase 5 additions (detection library): the remaining estate tables, using Sigma-style taxonomy names
+    [{ category: "firewall" }, r => r._table === "Firewall"],
+    [{ category: "dns" }, r => r._table === "DNS"],
+    [{ product: "linux", service: "auditd" }, r => r._table === "Auditd"],
+    [{ category: "antivirus" }, r => r._table === "AVEvents"],
+    [{ service: "email" }, r => r._table === "EmailEvents"],
+    [{ service: "auditlogs" }, r => r._table === "AuditLogs"],
+    [{ category: "dlp" }, r => r._table === "DLP"],
+    [{ service: "mdm" }, r => r._table === "MDM"],
+    [{ product: "kubernetes", service: "audit" }, r => r._table === "KubeAudit"],
+    [{ service: "saas" }, r => r._table === "SaaSAudit"],
+    [{ category: "database" }, r => r._table === "DbAudit"],
+    [{ service: "cicd" }, r => r._table === "CICD"],
+    [{ category: "api_gateway" }, r => r._table === "ApiGateway"],
+    [{ category: "physical_access" }, r => r._table === "Badge"],
+    [{ service: "erp" }, r => r._table === "AppAudit"],
   ];
   function runSigma(q) {
-    if (!Y) err("The YAML parser is not loaded.");
+    const Y = yamlLib(); if (!Y) err("The YAML parser is not loaded.");
     let rule; try { rule = Y.load(q); } catch (x) { err("YAML error: " + String(x.message).split("\n")[0]); }
     if (!rule || typeof rule !== "object") err("A Sigma rule is a YAML map with title, logsource and detection.");
     if (!rule.logsource) err("The rule needs a logsource (e.g. category: process_creation, product: windows).");

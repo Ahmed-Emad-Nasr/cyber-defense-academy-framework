@@ -1,0 +1,31 @@
+id: det-010
+title: SSH brute force against a Linux host
+status: production
+owner: per-soc-de
+version: 1
+severity: medium
+attack: [T1110.001]
+datasources: [ls-linuxauth]
+tuned: 2027-04-22
+changelog:
+  - { version: 1, date: 2027-04-22, by: per-soc-de, note: "Created from sshd failures in LinuxAuth." }
+logsource: { product: linux, service: auth }
+detection:
+  failed:
+    ProcessName: sshd
+    Action: failed
+  condition: failed
+threshold: { count: 10, by: [SrcIp], window: 15 }
+spl: index=linux sourcetype=linux_secure ProcessName=sshd Action=failed | bin _time span=15m | stats count by SrcIp _time | where count >= 10
+covers: ["SSH brute force"]
+thresholds: { precision: 0.9, recall: 1.0 }
+ads:
+  goal: Detect password guessing over SSH.
+  strategy: Count failed sshd authentications per source address in 15-minute windows; alert at ten.
+  technical: LinuxAuth (/var/log/auth.log or secure) via rsyslog. "invalid user" lines mean the username does not exist.
+  blindspots: Key-based attacks that do not fail; hosts that are not onboarded to ls-linuxauth (CMDB coverage).
+  falsepositives: Configuration-management tools with an expired key; vulnerability scanners.
+  validation: Fail 12 SSH logins from a lab host; expect an alert. Simulator — S11 #9101.
+  priority: Medium; High if the host is internet-facing or a success from the same source follows.
+  response: Block the source, check for "Accepted" lines from it, disable password authentication on the host.
+  resources: "Playbook: Web server and Linux."

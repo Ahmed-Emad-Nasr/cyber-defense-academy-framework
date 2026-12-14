@@ -1,0 +1,29 @@
+id: det-020
+title: WMI permanent event subscription created from the command line
+status: production
+owner: per-soc-de
+version: 1
+severity: high
+attack: [T1546.003]
+datasources: [ls-sysmon]
+tuned: 2027-04-20
+changelog:
+  - { version: 1, date: 2027-04-20, by: per-soc-de, note: "Created from S9." }
+logsource: { product: windows, category: process_creation }
+detection:
+  wmi_sub:
+    CommandLine|contains: ['root\subscription', '__EventFilter', 'CommandLineEventConsumer', '__FilterToConsumerBinding']
+  condition: wmi_sub
+spl: index=sysmon EventID=1 (CommandLine="*root\\subscription*" OR CommandLine="*__EventFilter*" OR CommandLine="*CommandLineEventConsumer*" OR CommandLine="*__FilterToConsumerBinding*")
+covers: ["WMI permanent event subscription created"]
+thresholds: { precision: 0.9, recall: 1.0 }
+ads:
+  goal: Detect fileless persistence through WMI event subscriptions that run a command when a trigger fires.
+  strategy: Process creation (wmic, PowerShell) whose command line creates objects in root\subscription.
+  technical: Sysmon EventID 1. Sysmon EventIDs 19–21 (WmiEvent) record the subscription itself when enabled — only 21 appears in this estate.
+  blindspots: Subscriptions created through the WMI API from a process without a revealing command line; hosts without Sysmon WMI events.
+  falsepositives: Monitoring agents and SCCM create subscriptions during installation; verify against the CMDB software list.
+  validation: Create a filter/consumer/binding with wmic on a lab host; expect an alert. Simulator — S9 #8908.
+  priority: High.
+  response: List subscriptions (Get-WmiObject -Namespace root\subscription), export and remove them, find the parent process.
+  resources: "Playbook: Endpoint malware and ransomware."

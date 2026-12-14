@@ -1,0 +1,30 @@
+id: det-034
+title: Confidential data copied to a USB drive
+status: production
+owner: per-soc-de
+version: 1
+severity: high
+attack: [T1052.001]
+datasources: [ls-dlp]
+tuned: 2027-09-14
+changelog:
+  - { version: 1, date: 2027-09-14, by: per-soc-de, note: "Created; approved encrypted IronKey connections no longer alert." }
+logsource: { category: dlp }
+detection:
+  usb:
+    Channel: USB
+    Label: Confidential
+  condition: usb
+spl: index=dlp Channel=USB Label=Confidential
+covers: ["copied to USB", "copy of the engineering share to a USB"]
+thresholds: { precision: 0.8, recall: 1.0 }
+ads:
+  goal: Detect labelled confidential files written to removable media.
+  strategy: Endpoint DLP events on the USB channel for files labelled Confidential.
+  technical: DLP events (ls-dlp). Destination includes device type and serial — approved encrypted devices are listed by serial in the CMDB.
+  blindspots: Unlabelled files; files renamed or archived with a password before copying; devices not seen by the DLP agent (agent missing — CMDB coverage gap list).
+  falsepositives: Approved encrypted drives for auditors and field staff.
+  validation: Copy a labelled test file to a USB stick on a lab host; expect an alert. Simulator — S8 #8802, S44 #104403.
+  priority: High.
+  response: Identify the files and device, contact the manager and HR, recover or wipe the device if possible.
+  resources: "Playbook: Insider and data loss."

@@ -112,7 +112,7 @@ export const People = z.looseObject({
   groups: z.array(z.looseObject({ id: id("grp-"), name: nonEmpty })),
   domains: z.array(z.looseObject({ id: id("dom-"), name: nonEmpty })),
 });
-export const Organisation = z.looseObject({ legalEntity: z.looseObject({ name: nonEmpty }), sites: z.array(z.looseObject({ id: id("site-") })), departments: z.array(z.looseObject({ id: id("dept-"), head: id("per-").nullable() })) });
+export const Organisation = z.looseObject({ legalEntity: z.looseObject({ name: nonEmpty }), alertSla: z.looseObject({ CRITICAL: z.number(), HIGH: z.number(), MEDIUM: z.number(), LOW: z.number() }), sites: z.array(z.looseObject({ id: id("site-") })), departments: z.array(z.looseObject({ id: id("dept-"), head: id("per-").nullable() })) });
 export const Business = z.looseObject({ services: z.array(z.looseObject({ id: id("svc-"), owner: id("per-"), rto: z.string(), rpo: z.string(), dependsOn: z.array(z.string()) })), processes: z.array(z.looseObject({ id: id("proc-"), owner: id("per-") })) });
 export const Governance = z.looseObject({
   policies: z.array(z.looseObject({ id: id("pol-"), owner: id("per-"), controls: z.array(id("ctl-")) })),

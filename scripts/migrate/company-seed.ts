@@ -102,6 +102,8 @@ W("company/organisation.json", {
     { id: "shift-evening", name: "Evening", hours: "15:00–23:00", lead: "per-soc-l2b", analysts: ["per-soc-l1c"] },
     { id: "shift-night", name: "Night", hours: "23:00–07:00", lead: "per-soc-ir", analysts: ["per-soc-l1b"], note: "on-call model: one analyst on site, L3 on call" },
   ],
+  // time to first triage for a new alert (minutes); the case timebox in CaseDesk is per tier (8/6/10/15 min of focused work)
+  alertSla: { CRITICAL: 15, HIGH: 30, MEDIUM: 240, LOW: 1440 },
   onCall: [
     { role: "IR lead (L3)", primary: "per-soc-ir", backup: "per-soc-lead", rota: "weekly, handover Sunday 09:00" },
     { role: "IT infrastructure", primary: heads["dept-it"], backup: null, rota: "weekly" },

@@ -131,3 +131,9 @@ export function neighbours(reg: Registry, id: string) {
 }
 
 export const entityPath = (e: { type: EType; id: string }) => `entity/${TYPE_INFO[e.type].path}/${e.id}`;
+/** entity page path from an entity id (prefix → type), used by the renderer for Ref links */
+export function entityPathOf(id: string): string | null {
+  for (const info of Object.values(TYPE_INFO)) if (info.prefix.some(p => id.startsWith(p))) return `entity/${info.path}/${id}.html`;
+  return null;
+}
+

@@ -302,6 +302,12 @@
    "note": "on-call model: one analyst on site, L3 on call"
   }
  ],
+ "alertSla": {
+  "CRITICAL": 15,
+  "HIGH": 30,
+  "MEDIUM": 240,
+  "LOW": 1440
+ },
  "onCall": [
   {
    "role": "IR lead (L3)",

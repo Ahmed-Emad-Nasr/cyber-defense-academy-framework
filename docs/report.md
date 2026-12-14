@@ -154,3 +154,49 @@ CMDB coverage matrices need every scenario log row mapped to an inventory asset.
 
 ### Next phase risks (Phase 4)
 Summaries for 484 cases and 296 alerts must draw their who/where from the CMDB and must not contradict the case text. Cases that state facts about hosts outside the inventory (for example `web-prod-03`) need the same "stated in content" treatment.
+
+---
+
+## Phase 4 report — case & alert summaries
+
+**Gate: a summary on all 484 cases and all 296 simulator alerts — met.** It is enforced by `npm run check:data` (`scripts/checks/summary.ts`) and by unit and browser tests.
+
+### What it does
+- `src/lib/summary/build.ts` generates a structured summary for every case and alert from the data. `gen` writes it to `assets/data/summaries.js` (1.8 MB). The block's script (`assets/islands/summary.js`, 13 KB) loads that data **the first time a summary is shown**, so CaseDesk does not get slower to open. The service worker precaches the data, so summaries work offline.
+- Each block has:
+  - **Headline;**
+  - **Who:** people with title and department, and user devices with owner and criticality;
+  - **What:** rule, category, severity, source;
+  - **When:** first and last event, plus a mini timeline from the record's own evidence or the matching log rows;
+  - **Where:** servers, network zones and exposure from the CMDB, mailboxes, cloud and SaaS;
+  - **At stake:** business services, data classification and accounts, all from the CMDB;
+  - **Evidence:** collected vs missing, compared with what the matching playbook expects;
+  - **Next three actions:** from that playbook;
+  - **Related:** records sharing a specific entity, indicators, same-rule count;
+  - **SLA & owner:** tier timebox or alert SLA by severity (new `alertSla` in the organisation), the SOC shift on duty at event time and its lead;
+  - **Strongest three evidence rows.**
+- **Every name links to its entity page.**
+- The block sits **above the rule/alert details** in CaseDesk (case view) and in the Simulator queue (expanded alert). It is collapsible, and the choice is remembered.
+- **No spoilers:** the verdict, its confidence and the ATT&CK mapping show only after the learner closes the case or finishes the scenario. Until then the block says *Undecided — your call*. `check:data` fails if a generated summary contains the case explanation, the model path or the simulator's ground-truth reasoning. A negative test proves the check catches a leak.
+- **Learner summary:** an editable box, saved in the browser, scored by `src/lib/summary/score.ts`:
+  - completeness /50: who, what, when, where, impact, verdict, next action;
+  - brevity /15: 40–120 words;
+  - after deciding, accuracy /35: verdict, key evidence named, escalation call.
+  Before deciding, the score is out of 65 and says accuracy comes later.
+
+### Bugs and fixes found while building it (with evidence)
+1. Patch timing contradicted the company calendar. The CMDB said servers patch on "2nd Sunday", while `organisation.json` defines the monthly patch window as the second Tuesday + 7 days. Servers now point at calendar entry `cal-patch`.
+2. Playbook choice by keyword was wrong for some records. "fake login page" picked *Sign-in attacks* for a phishing case. Category is now matched before rule text, and VPN-appliance exploitation maps to the web/edge playbook instead of *remote access tools*.
+
+### Tests
+- `npm test`: **44/44**. New tests: coverage of all 780 summaries with linkable refs, content drawn from the company model, no answer-key leaks (and a negative test), and scoring with and without the truth.
+- `npm run test:smoke`: **88/88**. New tests:
+  - 7 sampled cases show the block above the tabs, undecided;
+  - the learner summary is saved, scored /65, and kept after reload;
+  - a simulator alert shows its summary;
+  - closing a case reveals the verdict and ATT&CK mapping, and the score becomes /100 with accuracy.
+- `npm run typecheck`: 0 errors. `npm run check:data`: pass.
+
+### Limits (stated, not hidden)
+- "Next three actions" are the first three steps of the matching playbook: correct triage steps, not a case-specific plan. Case-specific actions come with the scenario DSL (Phase 10), which will carry them per alert.
+- For records that name no company asset (external-only phishing), *who* shows the external sender and *at stake* shows email.

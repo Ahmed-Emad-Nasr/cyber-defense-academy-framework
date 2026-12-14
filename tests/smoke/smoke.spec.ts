@@ -218,3 +218,73 @@ test.describe("Phase 3: CMDB (file://)", () => {
     await expect(page.locator(".hm-col")).toHaveCount(15);
   });
 });
+
+test.describe("Phase 4: case & alert summaries (file://)", () => {
+  const SAMPLE = ["PA027", "N04", "FR01", "MS07", "S02", "QN05", "DE01"];
+  test("every sampled case shows a generated summary above its details, undecided until closed", async ({ page }) => {
+    const errors = trackErrors(page);
+    for (const id of SAMPLE) {
+      await page.goto(FILE + "investigations.html#c-" + id);
+      const sb = page.locator("main .sb");
+      await expect(sb).toBeVisible({ timeout: 20_000 });
+      await expect(sb.locator(".sb-hl")).not.toBeEmpty();
+      await expect(sb).toContainText("Undecided");
+      await expect(sb.locator(".sb-act li")).toHaveCount(3);
+      // the summary sits above the case tabs (the rule/alert details)
+      const [yS, yT] = await page.evaluate(() => [document.querySelector("main .sb")!.getBoundingClientRect().top, document.querySelector("main .tabs")!.getBoundingClientRect().top]);
+      expect(yS).toBeLessThan(yT);
+    }
+    expect(await page.evaluate(() => (window as any).CDA_SUMMARY_CTX("case:PA027").reveal)).toBe(false);
+    expect(errors).toEqual([]);
+  });
+
+  test("the learner's own summary is saved and scored (no accuracy before deciding)", async ({ page }) => {
+    await page.goto(FILE + "investigations.html#c-PA027");
+    const sb = page.locator("main .sb");
+    await expect(sb).toBeVisible({ timeout: 20_000 });
+    await sb.locator(".sb-w summary").click();
+    await sb.locator("textarea").fill("Y. Kareem submitted her password on corp-sso-verify.example at 10:51 via MAIL-GW; sign-in from 203.0.113.172 without MFA at 10:57. True positive, account compromised. Reset password, revoke sessions, escalate.");
+    await sb.locator(".sb-sc").click();
+    await expect(sb.locator(".sb-res")).toContainText("/65");
+    await expect(sb.locator(".sb-res")).not.toContainText("accuracy");
+    await page.reload();
+    await expect(page.locator("main .sb textarea")).toHaveValue(/corp-sso-verify/);
+  });
+
+  test("a simulator alert shows its summary when opened in the queue", async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto(FILE + "investigations.html#sim");
+    await page.locator("main button", { hasText: "Start scenario" }).first().click();
+    await page.locator("main button", { hasText: "Splunk" }).click();
+    await page.locator("main button", { hasText: "Continue to scenario" }).click();
+    await page.locator("#simNext").click();
+    await page.locator('[data-st="queue"]').click();
+    await page.locator("tr[data-sa]").first().click();
+    const sb = page.locator(".xrow .sb");
+    await expect(sb).toBeVisible({ timeout: 20_000 });
+    await expect(sb).toContainText("Undecided");
+    await expect(sb.locator(".sb-ev tr")).not.toHaveCount(0);
+    expect(errors).toEqual([]);
+  });
+
+  test("closing the case reveals the verdict, the ATT&CK mapping and accuracy scoring", async ({ page }) => {
+    page.on("dialog", d => d.accept());
+    await page.goto(FILE + "investigations.html#c-PA027");
+    await expect(page.locator("main .sb")).toBeVisible({ timeout: 20_000 });
+    await page.click("#bCloseC");
+    await page.check("dialog[open] input[value=TP]");
+    await page.selectOption("#cImp", { index: 1 }); await page.selectOption("#cObs", { index: 1 });
+    await page.fill("#cSum", "Credential phishing, account compromised; reset and revoke sessions; escalate.");
+    await page.click("#cDo");
+    await page.goto(FILE + "investigations.html#c-PA027");
+    const sb = page.locator("main .sb");
+    await expect(sb).toContainText("True positive · confidence: high", { timeout: 20_000 });
+    await expect(sb).toContainText("T1566.002");
+    await sb.locator(".sb-w summary").click();
+    await sb.locator("textarea").fill("True positive: Y. Kareem gave her password to corp-sso-verify.example at 10:51 via MAIL-GW; sign-in from 203.0.113.172. Reset, revoke sessions, escalate.");
+    await sb.locator(".sb-sc").click();
+    await expect(sb.locator(".sb-res")).toContainText("/100");
+    await expect(sb.locator(".sb-res")).toContainText("accuracy");
+  });
+});
+

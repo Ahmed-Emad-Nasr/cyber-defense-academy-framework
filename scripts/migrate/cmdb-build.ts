@@ -306,7 +306,7 @@ for (const h of inv.hosts) {
   const pr = rnd(h.id + "patch");
   h.patch = cls === "network" || cls === "iot" || cls === "ot" || sub === "printer" ? { status: pr < 0.25 ? "behind" : "current", level: pr < 0.25 ? "firmware 2 releases behind" : "latest vendor release", ring: "manual (change window)" }
     : EOL_OS.test(h.os) ? { status: "critical-behind", level: "no vendor updates (end of support)", missing: 40, ring: "none" }
-    : { status: pr < 0.08 ? "critical-behind" : pr < 0.28 ? "behind" : "current", level: pr < 0.08 ? "2026-12" : pr < 0.28 ? "2027-02" : "2027-03", missing: pr < 0.08 ? 9 : pr < 0.28 ? 3 : 0, ring: cls === "endpoint" ? pick(h.id + "ring", ["ring 1 (pilot)", "ring 2 (broad)", "ring 2 (broad)", "ring 2 (broad)"]) : "server window (2nd Sunday)" };
+    : { status: pr < 0.08 ? "critical-behind" : pr < 0.28 ? "behind" : "current", level: pr < 0.08 ? "2026-12" : pr < 0.28 ? "2027-02" : "2027-03", missing: pr < 0.08 ? 9 : pr < 0.28 ? 3 : 0, ring: cls === "endpoint" ? pick(h.id + "ring", ["ring 1 (pilot)", "ring 2 (broad)", "ring 2 (broad)", "ring 2 (broad)"]) : "monthly patch window (calendar cal-patch)" };
   h.encryption = ["laptop", "workstation", "paw", "kiosk", "vdi"].includes(sub) ? (sub === "laptop" ? "BitLocker (TPM+PIN)" : EOL_OS.test(h.os) || rnd(h.id + "enc") < 0.07 ? "none" : "BitLocker (TPM)") : sub === "mobile" ? "device encryption (MDM enforced)" : cls === "server" || cls === "security" ? (lnx ? "LUKS (data volumes)" : "BitLocker (data volumes)") : "n/a";
   h.lastSeen = new Date(Date.parse(CLOCK) - Math.floor(rnd(h.id + "seen") * (h.edr.status === "degraded" ? 9 : 1.5) * 864e5)).toISOString().replace(/\.\d+Z$/, "Z");
   // installed software (SBOM)

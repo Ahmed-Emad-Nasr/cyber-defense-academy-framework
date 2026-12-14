@@ -14,6 +14,7 @@ import * as esbuild from "esbuild";
 import { loadData, validateSchemas } from "./check-data.ts";
 import { runIntegrity } from "./checks/integrity.ts";
 import { buildRegistry, TYPE_INFO, scenarioEntityId } from "../src/lib/entities/registry.ts";
+import { buildSummaries } from "../src/lib/summary/build.ts";
 
 export const ROOT = path.resolve(import.meta.dirname, "..");
 const LEG = path.join(ROOT, "legacy");
@@ -87,6 +88,9 @@ export function generateLegacyData(data: Record<string, any>) {
   for (const id of [...used].sort()) { const x = reg.entities.get(id); if (x) e[id] = [TYPE_INFO[x.type].path, x.label]; }
   write("assets/data/entity-index.js", `${COPYRIGHT}\nwindow.CDA_ENTITIES=${json({ e, s: scen })};\n`);
 
+  /* Phase 4: generated case & alert summaries (loaded by assets/islands/summary.js on first use) */
+  write("assets/data/summaries.js", `${COPYRIGHT}\nwindow.CDA_SUMMARIES=${json(buildSummaries(data, reg))};\n`);
+
   /* Practice modules */
   for (let n = 1; n <= 12; n++) write(`data/m${n}.js`, `${COPYRIGHT}window.DQ=window.DQ||{};window.DQ[${n}]=${json(data[`practice/m${n}.json`])};\n`);
   write("data/advanced.js", `${COPYRIGHT}\nwindow.DQ_ADVANCED=${json(data["practice/advanced.json"])};\n`);
@@ -98,7 +102,7 @@ export async function bundleClient(outRoot = PUB) {
     external: ["js-yaml"], jsx: "automatic", jsxImportSource: "preact", logLevel: "warning",
   };
   await esbuild.build({ ...common, entryPoints: [path.join(ROOT, "src/client/legacy-lib.entry.ts")], outfile: path.join(outRoot, "assets/lib/cda-lib.js"), banner: { js: COPYRIGHT } });
-  for (const [entry, out] of [["route-index.entry.tsx", "route-index.js"], ["entity-search.entry.tsx", "entity-search.js"], ["entity-page.entry.ts", "entity.js"], ["entity-panel.entry.ts", "entity-panel.js"], ["cmdb-table.entry.tsx", "cmdb-table.js"]]) {
+  for (const [entry, out] of [["route-index.entry.tsx", "route-index.js"], ["entity-search.entry.tsx", "entity-search.js"], ["entity-page.entry.ts", "entity.js"], ["entity-panel.entry.ts", "entity-panel.js"], ["cmdb-table.entry.tsx", "cmdb-table.js"], ["summary.entry.ts", "summary.js"]]) {
     await esbuild.build({ ...common, entryPoints: [path.join(ROOT, "src/client", entry)], outfile: path.join(outRoot, "assets/islands", out), banner: { js: COPYRIGHT } });
   }
 }

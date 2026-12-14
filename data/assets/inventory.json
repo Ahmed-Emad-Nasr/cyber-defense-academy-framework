@@ -547,7 +547,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T04:10:39Z",
@@ -602,7 +602,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T10:36:39Z",
@@ -657,7 +657,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T05:22:47Z",
@@ -713,7 +713,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T10:01:10Z",
@@ -770,7 +770,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T19:19:33Z",
@@ -827,7 +827,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-12T00:36:12Z",
@@ -882,7 +882,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-10T21:55:58Z",
@@ -937,7 +937,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "n/a",
    "lastSeen": "2027-04-11T16:54:17Z",
@@ -985,7 +985,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "n/a",
    "lastSeen": "2027-04-06T22:40:50Z",
@@ -1032,7 +1032,7 @@
     "status": "behind",
     "level": "2027-02",
     "missing": 3,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-10T21:26:21Z",
@@ -1087,7 +1087,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T02:40:13Z",
@@ -1142,7 +1142,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T03:34:32Z",
@@ -1255,7 +1255,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-10T22:55:34Z",
@@ -1310,7 +1310,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T07:05:57Z",
@@ -1366,7 +1366,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-07T03:13:03Z",
@@ -1580,7 +1580,7 @@
     "status": "critical-behind",
     "level": "2026-12",
     "missing": 9,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T04:24:11Z",
@@ -1629,7 +1629,7 @@
     "status": "behind",
     "level": "2027-02",
     "missing": 3,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T20:17:28Z",
@@ -2074,7 +2074,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T20:13:14Z",
@@ -2128,7 +2128,7 @@
     "status": "behind",
     "level": "2027-02",
     "missing": 3,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-10T22:55:28Z",
@@ -2181,7 +2181,7 @@
     "status": "behind",
     "level": "2027-02",
     "missing": 3,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-12T03:19:21Z",
@@ -2235,7 +2235,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-10T18:46:02Z",
@@ -2289,7 +2289,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-12T00:18:13Z",
@@ -2344,7 +2344,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-12T05:47:14Z",
@@ -3071,7 +3071,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T04:39:52Z",
@@ -3126,7 +3126,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-10T18:38:00Z",
@@ -3179,7 +3179,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T19:43:16Z",
@@ -3231,7 +3231,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "LUKS (data volumes)",
    "lastSeen": "2027-04-12T05:16:45Z",
@@ -3287,7 +3287,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "n/a",
    "lastSeen": "2027-04-11T00:23:13Z",
@@ -3340,7 +3340,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "n/a",
    "lastSeen": "2027-04-10T22:05:44Z",
@@ -3395,7 +3395,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "n/a",
    "lastSeen": "2027-04-10T18:12:40Z",
@@ -3450,7 +3450,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "n/a",
    "lastSeen": "2027-04-10T20:30:09Z",
@@ -3505,7 +3505,7 @@
     "status": "behind",
     "level": "2027-02",
     "missing": 3,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "n/a",
    "lastSeen": "2027-04-12T05:13:48Z",
@@ -3560,7 +3560,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "n/a",
    "lastSeen": "2027-04-11T20:34:31Z",
@@ -3615,7 +3615,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "n/a",
    "lastSeen": "2027-04-10T21:05:28Z",
@@ -3670,7 +3670,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "n/a",
    "lastSeen": "2027-04-10T20:57:07Z",
@@ -3725,7 +3725,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "LUKS (data volumes)",
    "lastSeen": "2027-04-11T01:42:59Z",
@@ -3780,7 +3780,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "LUKS (data volumes)",
    "lastSeen": "2027-04-11T21:33:12Z",
@@ -3835,7 +3835,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "LUKS (data volumes)",
    "lastSeen": "2027-04-11T09:13:43Z",
@@ -3890,7 +3890,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "LUKS (data volumes)",
    "lastSeen": "2027-04-11T04:45:31Z",
@@ -3945,7 +3945,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "LUKS (data volumes)",
    "lastSeen": "2027-04-11T16:23:38Z",
@@ -4002,7 +4002,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "LUKS (data volumes)",
    "lastSeen": "2027-04-12T02:07:28Z",
@@ -4059,7 +4059,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "LUKS (data volumes)",
    "lastSeen": "2027-04-12T04:44:21Z",
@@ -4118,7 +4118,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "LUKS (data volumes)",
    "lastSeen": "2027-04-11T15:00:41Z",
@@ -4171,7 +4171,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "LUKS (data volumes)",
    "lastSeen": "2027-04-10T20:39:46Z",
@@ -4227,7 +4227,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "LUKS (data volumes)",
    "lastSeen": "2027-04-03T07:21:18Z",
@@ -5022,7 +5022,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T15:06:33Z",
@@ -5076,7 +5076,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-10T23:13:29Z",
@@ -5130,7 +5130,7 @@
     "status": "critical-behind",
     "level": "2026-12",
     "missing": 9,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-10T19:43:29Z",
@@ -5184,7 +5184,7 @@
     "status": "critical-behind",
     "level": "2026-12",
     "missing": 9,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-12T03:16:41Z",
@@ -5238,7 +5238,7 @@
     "status": "behind",
     "level": "2027-02",
     "missing": 3,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T02:57:13Z",
@@ -5292,7 +5292,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-12T01:32:53Z",
@@ -5347,7 +5347,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T09:30:18Z",
@@ -5685,7 +5685,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-10T19:54:32Z",
@@ -5740,7 +5740,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T15:33:23Z",
@@ -6145,7 +6145,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-12T04:45:24Z",
@@ -6214,7 +6214,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-10T19:23:02Z",
@@ -6271,7 +6271,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-06T12:51:44Z",
@@ -6325,7 +6325,7 @@
     "status": "critical-behind",
     "level": "2026-12",
     "missing": 9,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T22:07:22Z",
@@ -6380,7 +6380,7 @@
     "status": "behind",
     "level": "2027-02",
     "missing": 3,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T09:06:40Z",
@@ -6435,7 +6435,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-10T20:17:57Z",
@@ -6491,7 +6491,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T22:33:30Z",
@@ -6553,7 +6553,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T20:06:45Z",
@@ -6608,7 +6608,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T14:06:24Z",
@@ -6663,7 +6663,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T03:57:53Z",
@@ -6718,7 +6718,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T08:24:16Z",
@@ -6773,7 +6773,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T12:02:10Z",
@@ -6827,7 +6827,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T22:22:27Z",
@@ -6881,7 +6881,7 @@
     "status": "behind",
     "level": "2027-02",
     "missing": 3,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T08:43:22Z",
@@ -6942,7 +6942,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-10T18:58:03Z",
@@ -6997,7 +6997,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T10:57:01Z",
@@ -7051,7 +7051,7 @@
     "status": "critical-behind",
     "level": "2026-12",
     "missing": 9,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T11:17:54Z",
@@ -7107,7 +7107,7 @@
     "status": "behind",
     "level": "2027-02",
     "missing": 3,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-12T02:54:30Z",
@@ -7162,7 +7162,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-10T21:54:37Z",
@@ -7217,7 +7217,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T19:54:33Z",
@@ -7283,7 +7283,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-10T23:15:57Z",
@@ -7345,7 +7345,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T21:58:36Z",
@@ -7407,7 +7407,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-10T20:38:19Z",
@@ -7468,7 +7468,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T06:45:58Z",
@@ -7522,7 +7522,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T04:34:59Z",
@@ -7576,7 +7576,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-12T00:53:28Z",
@@ -7638,7 +7638,7 @@
     "status": "critical-behind",
     "level": "2026-12",
     "missing": 9,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T21:00:13Z",
@@ -7691,7 +7691,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-12T00:01:23Z",
@@ -7745,7 +7745,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T20:47:53Z",
@@ -7799,7 +7799,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T10:41:38Z",
@@ -7852,7 +7852,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-12T01:20:51Z",
@@ -7906,7 +7906,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T07:45:42Z",
@@ -7959,7 +7959,7 @@
     "status": "critical-behind",
     "level": "2026-12",
     "missing": 9,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T04:50:51Z",
@@ -8021,7 +8021,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T20:02:58Z",
@@ -8074,7 +8074,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T03:08:51Z",
@@ -8129,7 +8129,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T08:56:45Z",
@@ -8184,7 +8184,7 @@
     "status": "behind",
     "level": "2027-02",
     "missing": 3,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T18:58:37Z",
@@ -8246,7 +8246,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T07:24:11Z",
@@ -8300,7 +8300,7 @@
     "status": "behind",
     "level": "2027-02",
     "missing": 3,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T17:11:30Z",
@@ -8354,7 +8354,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T06:36:28Z",
@@ -8408,7 +8408,7 @@
     "status": "behind",
     "level": "2027-02",
     "missing": 3,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T22:27:14Z",
@@ -8469,7 +8469,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T05:01:39Z",
@@ -8525,7 +8525,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T12:14:57Z",
@@ -8582,7 +8582,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-07T07:23:19Z",
@@ -8638,7 +8638,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T21:54:27Z",
@@ -8693,7 +8693,7 @@
     "status": "behind",
     "level": "2027-02",
     "missing": 3,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-03T17:37:56Z",
@@ -8748,7 +8748,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-12T03:23:00Z",
@@ -8812,7 +8812,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T03:45:36Z",
@@ -8871,7 +8871,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-12T05:23:37Z",
@@ -8927,7 +8927,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T06:18:07Z",
@@ -9118,7 +9118,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T00:57:22Z",
@@ -16510,7 +16510,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-10T22:06:51Z",
@@ -17134,7 +17134,7 @@
     "status": "critical-behind",
     "level": "2026-12",
     "missing": 9,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T06:47:15Z",
@@ -17184,7 +17184,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-10T18:17:33Z",
@@ -17233,7 +17233,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T17:31:41Z",
@@ -17283,7 +17283,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "LUKS (data volumes)",
    "lastSeen": "2027-04-11T19:59:56Z",
@@ -17336,7 +17336,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "LUKS (data volumes)",
    "lastSeen": "2027-04-10T21:41:00Z",
@@ -17389,7 +17389,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T18:37:45Z",
@@ -17442,7 +17442,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "BitLocker (data volumes)",
    "lastSeen": "2027-04-11T07:49:26Z",
@@ -17766,7 +17766,7 @@
     "status": "current",
     "level": "2027-03",
     "missing": 0,
-    "ring": "server window (2nd Sunday)"
+    "ring": "monthly patch window (calendar cal-patch)"
    },
    "encryption": "LUKS (data volumes)",
    "lastSeen": "2027-04-12T01:06:00Z",

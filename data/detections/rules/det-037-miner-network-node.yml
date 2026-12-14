@@ -8,7 +8,7 @@ attack: [T1496.001]
 datasources: [ls-sysmon]
 tuned: 2027-07-13
 changelog:
-  - { version: 1, date: 2027-07-13, by: per-soc-de, note: "Created after S35 (xmrig on K8S-NODE-02)." }
+  - { version: 1, date: 2027-07-13, by: per-soc-de, note: "Created after an incident review." }
 logsource: { product: windows, category: network_connection }
 detection:
   pool:
@@ -23,7 +23,7 @@ ads:
   technical: Sysmon EventID 3 Image and DestinationIp. Port 4444 is left to det-028 because reverse shells use it too.
   blindspots: Pools reached on 443 or through a proxy; hosts without Sysmon.
   falsepositives: None expected in production; lab hosts.
-  validation: Connect to 198.51.100.10:3333 from a lab host with Sysmon; expect an alert. Simulator — S35 #103503.
+  validation: Connect to 198.51.100.10:3333 from a lab host with Sysmon; expect an alert.
   priority: High.
   response: Identify the container or process, stop it, check how it was deployed (det-027).
   resources: "Playbook: Cloud account and key compromise."

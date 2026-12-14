@@ -8,7 +8,7 @@ attack: [T1566.001, T1027.006]
 datasources: [ls-email]
 tuned: 2027-05-13
 changelog:
-  - { version: 1, date: 2027-05-13, by: per-soc-de, note: "Created after the S26 lure wave." }
+  - { version: 1, date: 2027-05-13, by: per-soc-de, note: "Created after an incident review lure wave." }
 logsource: { service: email }
 detection:
   risky:
@@ -24,7 +24,7 @@ ads:
   technical: Email events (ls-email). The voicemail-style .html lure and .iso "documents" are the common cases in this estate.
   blindspots: Attachments inside password-protected ZIPs; links instead of attachments.
   falsepositives: Some vendors send HTML receipts; finance macros from known partners (allow by sender domain after review).
-  validation: Send a test .html attachment to a lab mailbox; expect an alert. Simulator — S26 #102604, S26 #102601, S1 #8106.
+  validation: Send a test .html attachment to a lab mailbox; expect an alert.
   priority: Medium; High if the recipient opened it (proxy or Sysmon events from the recipient's host after delivery).
   response: Purge the message from all mailboxes, block the sender, check who opened it.
   resources: "Playbook: Phishing email."

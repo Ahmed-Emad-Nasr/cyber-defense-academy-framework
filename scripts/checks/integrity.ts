@@ -3,6 +3,7 @@ import { attackProblems } from "./attack.ts";
 import { companyProblems } from "./company.ts";
 import { cmdbProblems } from "./cmdb.ts";
 import { summaryChecks } from "./summary.ts";
+import { detectionChecks } from "./detections.ts";
 export interface Problem { file: string; msg: string }
 
 const dupes = (ids: unknown[]) => {
@@ -44,6 +45,7 @@ export function runIntegrity(data: Record<string, any>): Problem[] {
   const cmdb = cmdbProblems(data);
   P.push(...cmdb.problems);
   P.push(...summaryChecks(data));
+  P.push(...detectionChecks(data));
   /* ratchet: known violations may only shrink */
   const known = data["quality/known-violations.json"]?.violations ?? {};
   for (const f of [...company.ratchet, ...cmdb.ratchet]) if (!(known[f.check] ?? []).includes(f.key)) P.push({ file: "quality/known-violations.json", msg: `new violation (${f.check}): ${f.msg}` });

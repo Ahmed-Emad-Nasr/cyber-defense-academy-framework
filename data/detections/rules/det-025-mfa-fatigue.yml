@@ -24,7 +24,7 @@ ads:
   technical: Entra ID SigninLogs. A success shortly after the denials from the same IP is the compromise moment.
   blindspots: Attacks via SMS/voice codes (social engineering) without push denials; number matching removes most fatigue attacks but not all.
   falsepositives: A user who keeps tapping "deny" on a phone that lost its time sync; new phone migration.
-  validation: Trigger and deny three pushes for a test user; expect an alert. Simulator — S7 #8703, S20 #10006.
+  validation: Trigger and deny three pushes for a test user; expect an alert.
   priority: High; Critical if a success follows.
   response: Call the user, reset password, revoke sessions, review the MFA method registrations.
   resources: "Playbook: Sign-in attacks."

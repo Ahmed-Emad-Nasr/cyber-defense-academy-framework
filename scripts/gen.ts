@@ -15,6 +15,7 @@ import { loadData, validateSchemas } from "./check-data.ts";
 import { runIntegrity } from "./checks/integrity.ts";
 import { buildRegistry, TYPE_INFO, scenarioEntityId } from "../src/lib/entities/registry.ts";
 import { buildSummaries } from "../src/lib/summary/build.ts";
+import { detections, testCases } from "../src/data/detections.ts";
 
 export const ROOT = path.resolve(import.meta.dirname, "..");
 const LEG = path.join(ROOT, "legacy");
@@ -91,6 +92,22 @@ export function generateLegacyData(data: Record<string, any>) {
   /* Phase 4: generated case & alert summaries (loaded by assets/islands/summary.js on first use) */
   write("assets/data/summaries.js", `${COPYRIGHT}\nwindow.CDA_SUMMARIES=${json(buildSummaries(data, reg))};\n`);
 
+  /* Phase 5: detection library data for the browser (rule editor backtests, catalogue ADS, validation tests) */
+  {
+    const det = detections();
+    const att = { ...data["attack/attack.json"].mobile.techniques, ...data["attack/attack.json"].enterprise.techniques };
+    write("assets/data/detection-rules.js", `${COPYRIGHT}\nwindow.CDA_DET_RULES=${json({
+      rules: det.rules.map(r => ({ id: r.id, title: r.title, status: r.status, yaml: r.yamlText })),
+      attack: Object.fromEntries(Object.entries(att).map(([k, v]: [string, any]) => [k, [v.name, v.status, v.tactics]])),
+    })};\n`);
+    write("assets/data/detection-estates.js", `${COPYRIGHT}\nwindow.CDA_DET_DATA=${json({
+      scenarios: data["sim/scenarios.json"].map((s: any) => ({ id: s.id, estate: s.estate, alerts: s.alerts.map((a: any) => ({ id: a.id, rule: a.rule, type: a.type, f: a.f, truth: { check: a.truth.check, v: a.truth.v } })) })),
+      lab: data["assets/lab-estate.json"],
+    })};\n`);
+    write("assets/data/detection-catalog.js", `${COPYRIGHT}\nwindow.CDA_DET_CATALOG=${json(Object.fromEntries(det.catalog.map((c: any) => [c.id, [c.title, c.ads]])))};\n`);
+    write("assets/data/detection-tests.json", JSON.stringify({ note: "Cyber Defense Academy Framework — detection emulation & validation test cases (generated).", tests: testCases() }, null, 1) + "\n");
+  }
+
   /* Practice modules */
   for (let n = 1; n <= 12; n++) write(`data/m${n}.js`, `${COPYRIGHT}window.DQ=window.DQ||{};window.DQ[${n}]=${json(data[`practice/m${n}.json`])};\n`);
   write("data/advanced.js", `${COPYRIGHT}\nwindow.DQ_ADVANCED=${json(data["practice/advanced.json"])};\n`);
@@ -102,9 +119,11 @@ export async function bundleClient(outRoot = PUB) {
     external: ["js-yaml"], jsx: "automatic", jsxImportSource: "preact", logLevel: "warning",
   };
   await esbuild.build({ ...common, entryPoints: [path.join(ROOT, "src/client/legacy-lib.entry.ts")], outfile: path.join(outRoot, "assets/lib/cda-lib.js"), banner: { js: COPYRIGHT } });
-  for (const [entry, out] of [["route-index.entry.tsx", "route-index.js"], ["entity-search.entry.tsx", "entity-search.js"], ["entity-page.entry.ts", "entity.js"], ["entity-panel.entry.ts", "entity-panel.js"], ["cmdb-table.entry.tsx", "cmdb-table.js"], ["summary.entry.ts", "summary.js"]]) {
+  for (const [entry, out] of [["route-index.entry.tsx", "route-index.js"], ["entity-search.entry.tsx", "entity-search.js"], ["entity-page.entry.ts", "entity.js"], ["entity-panel.entry.ts", "entity-panel.js"], ["cmdb-table.entry.tsx", "cmdb-table.js"], ["summary.entry.ts", "summary.js"], ["detections.entry.ts", "detections.js"]]) {
     await esbuild.build({ ...common, entryPoints: [path.join(ROOT, "src/client", entry)], outfile: path.join(outRoot, "assets/islands", out), banner: { js: COPYRIGHT } });
   }
+  // the rule editor bundles its own js-yaml (load + dump); the legacy yaml-lite.js only parses
+  await esbuild.build({ ...common, external: [], entryPoints: [path.join(ROOT, "src/client/det-editor.entry.tsx")], outfile: path.join(outRoot, "assets/islands/det-editor.js"), banner: { js: COPYRIGHT } });
 }
 
 /** Service worker: precache the app shell found in `dir`; cache name changes whenever a shell file changes. */
@@ -115,6 +134,7 @@ export function writeServiceWorker(dir: string) {
   const core = [
     ...fs.readdirSync(dir).filter(f => f.endsWith(".html") && f !== "404.html" && !fs.readFileSync(path.join(dir, f), "utf8").slice(0, 1200).includes('<meta name="cda-route" content="redirect">')).sort((a, b) => (a === "index.html" ? -1 : b === "index.html" ? 1 : a.localeCompare(b, "en", { numeric: true }))),
     ...list("cmdb", /\.html$/).sort(), // CMDB pages work offline after the first visit
+    ...list("detections", /\.html$/).sort(), // detection library, rule pages, editor
     "manifest.webmanifest", "imgs/app-icon.svg",
     ...list("assets", /\.(js|css|woff2)$/).sort(),
     ...list("data", /^m\d+\.js$|^advanced\.js$/).sort((a, b) => a.localeCompare(b, "en", { numeric: true })),

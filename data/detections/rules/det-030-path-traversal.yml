@@ -8,7 +8,7 @@ attack: [T1190]
 datasources: [ls-web]
 tuned: 2027-04-27
 changelog:
-  - { version: 1, date: 2027-04-27, by: per-soc-de, note: "Created after S14 (VPN portal)." }
+  - { version: 1, date: 2027-04-27, by: per-soc-de, note: "Created after an incident review." }
 logsource: { category: webserver }
 detection:
   traversal:
@@ -23,7 +23,7 @@ ads:
   technical: Web/VPN portal access logs (ls-web). Status 200 on such a request needs immediate attention.
   blindspots: Double-encoded or Unicode variants; exploits that do not traverse (SSRF, deserialization).
   falsepositives: Broken relative links from old pages.
-  validation: GET /../../etc/passwd against the staging VPN portal; expect an alert. Simulator — S14 #9403.
+  validation: GET /../../etc/passwd against the staging VPN portal; expect an alert.
   priority: High; Critical on internet-facing appliances (CMDB exposure) with status 200.
   response: Check the appliance version against vendor advisories, look for sessions created by the source, patch or isolate.
   resources: "Playbook: Web server and Linux."

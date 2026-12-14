@@ -24,7 +24,7 @@ ads:
   technical: Sysmon EventID 11 TargetFilename. Run-key persistence is the companion pattern in registry_set events; it is tracked as a hunt because signed per-user updaters write Run keys daily.
   blindspots: Run keys, Winlogon and other autostart locations (hunt); files dropped by a process that Sysmon's file-create filter excludes.
   falsepositives: Software installers adding launchers (rare in a managed estate).
-  validation: Copy a .lnk into %APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup on a lab host; expect an alert. Simulator — S9 #8907, S45 #104504.
+  validation: Copy a .lnk into %APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup on a lab host; expect an alert.
   priority: Medium; High when the creating process is in Downloads, Temp or AppData.
   response: Preserve the file and what it launches, remove it, check the creating process.
   resources: "Playbook: Endpoint malware and ransomware."

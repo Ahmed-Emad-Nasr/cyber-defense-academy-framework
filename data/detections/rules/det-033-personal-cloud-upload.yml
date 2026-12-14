@@ -9,7 +9,7 @@ datasources: [ls-proxy]
 tuned: 2027-08-10
 changelog:
   - { version: 1, date: 2027-08-10, by: per-soc-de, note: "Created: > 5 MB uploads to Personal Storage / File Sharing categories." }
-  - { version: 2, date: 2027-08-12, by: per-soc-de, note: "Excluded the corporate OneDrive tenant (onedrive.corp.example): Marketing's weekly campaign uploads (S12 #9205)." }
+  - { version: 2, date: 2027-08-12, by: per-soc-de, note: "Excluded the corporate OneDrive tenant (onedrive.corp.example): Marketing's weekly campaign uploads." }
 logsource: { category: proxy }
 detection:
   category:
@@ -29,7 +29,7 @@ ads:
   technical: Proxy log (ls-proxy) bytes_out. Combine with DLP labels on the same host in the same hour.
   blindspots: Uploads through approved services (OneDrive personal accounts look like Microsoft traffic); encrypted archives split into small parts; mobile hotspots.
   falsepositives: Sending large files to customers through a file-sharing site when the approved one is down.
-  validation: Upload a 10 MB test file to a lab file-drop domain; expect an alert. Simulator — S8 #8803, S27 #102702, S39 #103905.
+  validation: Upload a 10 MB test file to a lab file-drop domain; expect an alert.
   priority: High; Critical with Confidential labels or a leaver (HR events in the company model).
   response: Identify the files (DLP, endpoint), talk to the manager and HR, block the destination, preserve evidence.
   resources: "Playbook: Insider and data loss."

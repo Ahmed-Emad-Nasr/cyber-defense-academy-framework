@@ -182,6 +182,12 @@ export const DATA_FILES: Record<string, z.ZodType> = {
   "assets/cmdb.json": Cmdb,
   "kb/cve-reference.json": z.looseObject({ cves: z.array(z.looseObject({ cve: z.string().regex(/^CVE-\d{4}-\d{4,7}$/), title: nonEmpty })) }),
   "assets/log-sources.json": LogSources,
+  "detections/catalog.json": z.looseObject({ note: str, rules: z.array(z.looseObject({
+    id: z.string().regex(/^cat-[0-9a-f]{8}$/), title: nonEmpty, origin: z.enum(["case", "simulator"]), records: z.array(str).min(1),
+    attack: z.array(z.string().regex(/^T\d{4}(\.\d{3})?$/)), datasources: z.array(z.string().regex(/^ls-/)), severity: z.enum(["CRITICAL", "HIGH", "MEDIUM", "LOW", "INFO"]),
+    implementedBy: z.array(z.string().regex(/^det-\d{3}$/)), status: z.enum(["draft", "testing", "production", "retired"]), owner: nonEmpty, version: z.number().int().positive(),
+    tuned: z.iso.date(), ads: z.record(z.string(), z.string()),
+  })) }),
   "quality/known-violations.json": z.looseObject({ violations: z.record(z.string(), z.array(z.string())) }),
   "legacy-layout.json": z.looseObject({ dataL: z.array(str) }),
   "cases/_order.json": z.looseObject({ files: z.array(z.looseObject({ file: str, count: z.number() })) }),

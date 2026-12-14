@@ -26,7 +26,7 @@ ads:
   technical: Windows Security 4625 on the target host. WorkstationName is the attacker's machine name (not trustworthy); IpAddress is the source. Check the CMDB for whether the target is internet-facing.
   blindspots: Slow guessing below the threshold; RDP through a gateway (the source becomes the gateway); NLA failures logged as type 3.
   falsepositives: A user with a saved old password retrying automatically; vulnerability scanners with credentials.
-  validation: Generate 25 failed RDP logons from a lab host in 5 minutes; expect one alert. Simulator — S16 #9602.
+  validation: Generate 25 failed RDP logons from a lab host in 5 minutes; expect one alert.
   priority: High; Critical if a 4624 type 10 from the same source follows.
   response: Block the source at the firewall, check for any successful logon from it, confirm the host should be reachable at all (CMDB exposure), enforce NLA and lockout.
   resources: "Playbook: Sign-in attacks."

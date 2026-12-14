@@ -1,0 +1,15 @@
+---
+/** Rule editor: validate, backtest in the browser, score, suggest, version, diff and promote — offline. */
+import Base from "../../layouts/Base.astro";
+import DetNav from "../../components/DetNav.astro";
+const R = "../";
+---
+<Base title="Detection rule editor" root={R} wide>
+  <h1>Detection rule editor</h1>
+  <DetNav root={R} here="detections/editor.html" />
+  <p>Write a rule in the library's YAML format (Sigma <code>logsource</code> + <code>detection</code>, plus ATT&CK, <code>covers</code> and an ADS). <b>Validate</b> checks fields against the log tables and ATT&CK v20.1; <b>Backtest & score</b> runs it on every labelled simulator scenario and the query-lab baseline in this browser, then grades it /100 and suggests fixes. Drafts are versioned in this browser under your learner name; a rule can be promoted only when it passes the same gate as CI.</p>
+  <div id="det-editor"><p class="mut">The editor needs JavaScript. The rule files are in <code>data/detections/rules/</code>.</p></div>
+  <script is:inline>window.CDA_ROOT="../";</script>
+  <script is:inline src="../assets/data/detection-rules.js"></script>
+  <script is:inline src="../assets/islands/det-editor.js"></script>
+</Base>

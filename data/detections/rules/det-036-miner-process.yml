@@ -23,7 +23,7 @@ ads:
   technical: Linux auditd (ls-auditd). Miners are often renamed (node-gyp, kworker) — the options give them away.
   blindspots: Miners with configuration files instead of options; containers whose execve events are not audited on the node (see det-037).
   falsepositives: Benchmarks on developer lab hosts (CMDB environment = lab).
-  validation: Run a renamed binary with -o 198.51.100.10:3333 on a lab host; expect an alert. Simulator — S11 #9104.
+  validation: Run a renamed binary with -o 198.51.100.10:3333 on a lab host; expect an alert.
   priority: High.
   response: Kill and preserve the binary, find the entry point (cron, CI job, SSH key), rotate secrets on the host.
   resources: "Playbook: Web server and Linux."

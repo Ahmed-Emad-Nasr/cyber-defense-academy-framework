@@ -27,7 +27,7 @@ ads:
   technical: Entra ID AuditLogs (ls-entra-audit). PIM activations are expected and appear as "Add member to role (PIM activation)" — not matched.
   blindspots: Privileges via group membership of a role-assignable group; app-role grants to service principals.
   falsepositives: Approved permanent assignments for break-glass accounts — must reference a change.
-  validation: Assign a test user a permanent role in the lab tenant; expect an alert. Simulator — S32 #103203, S34 #103404.
+  validation: Assign a test user a permanent role in the lab tenant; expect an alert.
   priority: High; Critical for Global Administrator or subscription Owner given to a guest.
   response: Remove the assignment, check who made it and from where, review the actor's other changes that day.
   resources: "Playbook: Cloud account and key compromise."

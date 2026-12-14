@@ -9,7 +9,7 @@ datasources: [ls-sysmon]
 tuned: 2027-04-16
 changelog:
   - { version: 1, date: 2026-10-30, by: per-soc-de, note: "Created from Sysmon EventID 10 on lsass.exe." }
-  - { version: 2, date: 2027-04-16, by: per-soc-de, note: "Excluded the EDR sensor (MsSense.exe) and Defender (MsMpEng.exe): 10 benign reads in S5." }
+  - { version: 2, date: 2027-04-16, by: per-soc-de, note: "Excluded the EDR sensor (MsSense.exe) and Defender (MsMpEng.exe): 10 benign reads a day across the estate." }
 logsource: { product: windows, category: process_access }
 detection:
   lsass:
@@ -28,7 +28,7 @@ ads:
   technical: Sysmon EventID 10 (requires a ProcessAccess rule for lsass.exe in the Sysmon configuration). GrantedAccess 0x1010 and 0x1410 are the minimum rights a dump needs; 0x1fffff is full access.
   blindspots: Credential Guard or RunAsPPL hosts deny the read (good) but the attempt still logs; drivers reading kernel memory; hosts without Sysmon or with an older configuration.
   falsepositives: EDR and antivirus scanners (excluded); crash dump tools during support calls (should have a ticket).
-  validation: On a test VM run rundll32 comsvcs.dll MiniDump against lsass; expect an alert. Simulator — S5 #8501 positive; S5 #8502 (MsSense) must stay quiet.
+  validation: On a test VM run rundll32 comsvcs.dll MiniDump against lsass; expect an alert.
   priority: Critical — assume every credential cached on the host is compromised.
   response: Isolate the host, list every account that logged on to it in the last 7 days, reset those passwords (and krbtgt twice if a domain admin logged on), hunt for the same SourceImage elsewhere.
   resources: "Playbook: Credential theft and lateral movement. ATT&CK T1003.001."

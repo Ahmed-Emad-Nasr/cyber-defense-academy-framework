@@ -26,7 +26,7 @@ ads:
   technical: Web access logs (ls-web). Status 200 with a large response is the sign it worked; 403 means the WAF blocked it.
   blindspots: Injection in POST bodies (not in access logs); obfuscated payloads; HTTPS terminated before logging.
   falsepositives: Search boxes with odd text, security scanners from the vulnerability team (SRV-DAST-01 — see CMDB).
-  validation: Request /products?id=1 UNION SELECT 1-- against the staging site; expect an alert. Simulator — S10 #9002, S37 #103701, S37 #103705.
+  validation: Request /products?id=1 UNION SELECT 1-- against the staging site; expect an alert.
   priority: High; Critical if status 200 and response size jumps.
   response: Block the source at the WAF, check the database audit log for the same window, involve the app owner.
   resources: "Playbook: Web server and Linux."

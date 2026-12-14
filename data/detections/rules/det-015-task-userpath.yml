@@ -26,7 +26,7 @@ ads:
   technical: Windows Security 4698 needs "Audit Other Object Access Events". Properties holds the task name and command in this estate.
   blindspots: Tasks created through the Task Scheduler COM API with logging disabled; tasks modified (4702) rather than created; actions that call a signed binary with a malicious argument.
   falsepositives: Per-user updaters (Teams, OneDrive, browser updaters) that install to AppData — keep an allow-list of signed updater paths.
-  validation: schtasks /create /tn Test /tr C:\Users\Public\t.exe /sc onlogon on a lab host; expect an alert. Simulator — S9 #8903, S24 #24003.
+  validation: schtasks /create /tn Test /tr C:\Users\Public\t.exe /sc onlogon on a lab host; expect an alert.
   priority: Medium; High when the creating account is not the user who owns the profile.
   response: Export the task, hash its binary, delete the task after evidence collection, search for the same task name across hosts.
   resources: "Playbook: Endpoint malware and ransomware."

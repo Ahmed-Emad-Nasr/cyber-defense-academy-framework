@@ -25,7 +25,7 @@ ads:
   technical: Entra ID SigninLogs (ls-signin). Browser/user agent strings such as python-requests and hosting-provider addresses raise confidence.
   blindspots: Sprays spread across many source IPs (botnets, residential proxies); sprays slower than one user per 6 minutes; legacy protocols that bypass Entra logging.
   falsepositives: A shared NAT address (the corporate egress 192.0.2.10) after a password-policy change — check the CMDB public IP list before blocking.
-  validation: Fail sign-ins for 6 test users from one lab address; expect an alert. Simulator — S7 #8701.
+  validation: Fail sign-ins for 6 test users from one lab address; expect an alert.
   priority: High; Critical if any of the targeted users then signs in successfully.
   response: Block the source in conditional access, look for successful sign-ins from it, force password resets for those accounts, confirm MFA coverage.
   resources: "Playbook: Sign-in attacks."

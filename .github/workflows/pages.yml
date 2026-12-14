@@ -29,6 +29,8 @@ jobs:
         run: npm run typecheck
       - name: Validate data (schemas and integrity)
         run: npm run check:data
+      - name: Detection rules (lint, SPL = Sigma, backtest thresholds)
+        run: npm run test:detections
       - name: Build the site (Astro + generated legacy apps)
         run: npm run build
       - name: Unit, characterisation, migration and site tests

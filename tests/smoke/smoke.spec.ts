@@ -288,3 +288,63 @@ test.describe("Phase 4: case & alert summaries (file://)", () => {
   });
 });
 
+
+test.describe("Phase 5: detection library (file://)", () => {
+  for (const p of ["detections.html", "detections/catalog.html", "detections/tests.html", "detections/editor.html", "detections/rule/det-001.html", "detections/rule/det-028.html"]) test(`loads ${p} with no errors`, async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto(FILE + p);
+    await expect(page.locator("h1")).toHaveCount(1);
+    expect(errors).toEqual([]);
+    const w = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
+    expect(w[0], "page itself does not scroll sideways").toBeLessThanOrEqual(w[1] + 1);
+  });
+
+  test("library: filters rules, precision hidden until the spoiler toggle", async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto(FILE + "detections.html");
+    const rows = page.locator("#rules-table tr[data-row]");
+    const all = await rows.count();
+    expect(all).toBeGreaterThanOrEqual(30);
+    await page.getByLabel("Search rules").fill("kerberos");
+    expect(await page.locator("#rules-table tr[data-row]:visible").count()).toBeLessThan(all);
+    await expect(page.locator("#rules-table")).not.toHaveClass(/show-sp/);
+    await page.locator("[data-spoiler=rules]").check();
+    await expect(page.locator("#rules-table")).toHaveClass(/show-sp/);
+    await expect(page.locator(".heat section").first()).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+
+  test("catalogue: backlog filter and on-demand ADS", async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto(FILE + "detections/catalog.html");
+    await page.getByLabel("Implemented").selectOption("no");
+    const first = page.locator("#cat-table tr[data-row]:visible").first();
+    await first.locator("[data-ads]").click();
+    await expect(page.locator("#ads-body dl.ads dt").first()).toHaveText("Goal");
+    expect(errors).toEqual([]);
+  });
+
+  test("editor: backtest a library rule, see quality, save a versioned draft, diff", async ({ page }) => {
+    test.setTimeout(180_000);
+    const errors = trackErrors(page);
+    await page.goto(FILE + "detections/editor.html#det-002");
+    await expect(page.getByLabel("Rule YAML")).toHaveValue(/id: det-002/);
+    await page.getByRole("button", { name: "Backtest & score" }).click();
+    await expect(page.getByRole("heading", { name: /^Quality \d+\/100$/ })).toBeVisible({ timeout: 120_000 });
+    await expect(page.getByText("Lint clean", { exact: false }).first()).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Promotion gate" })).toBeVisible();
+    await page.getByRole("button", { name: "Save draft" }).click();
+    await expect(page.getByText(/Saved version 1/)).toBeVisible();
+    await page.getByLabel("Rule YAML").fill((await page.getByLabel("Rule YAML").inputValue()).replace("version: ", "version: 9\n# tuned\nx_old_version: "));
+    await page.getByRole("button", { name: "Diff vs editor" }).click();
+    await expect(page.locator("pre.diff .add").first()).toBeVisible();
+    const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("soc-det-drafts") || "{}"));
+    expect(saved.rules["det-002"].length).toBe(1);
+    // a broken rule is caught by Validate
+    await page.getByLabel("Rule YAML").fill("id: det-901\ntitle: t\nstatus: draft\nowner: x\nversion: 1\nlogsource: { product: windows, category: process_creation }\ndetection:\n  sel:\n    NoSuchField: x\n  condition: sel and other\n");
+    await page.getByRole("button", { name: "Validate" }).click();
+    await expect(page.getByText("field 'NoSuchField' does not exist in Sysmon")).toBeVisible();
+    await expect(page.getByText("condition uses unknown selection 'other'")).toBeVisible();
+    expect(errors).toEqual([]);
+  });
+});

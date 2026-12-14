@@ -28,7 +28,7 @@ ads:
   technical: Windows Security 4769 on DCs ("Audit Kerberos Service Ticket Operations"). The CMDB lists the service accounts and whether they still allow RC4.
   blindspots: Attackers who request one ticket at a time, slowly; AES tickets (0x12) when the service supports AES (harder to crack but still possible); requests sent to a DC that does not forward logs.
   falsepositives: Legacy applications that only speak RC4, monitoring tools that check many services. Keep a list of approved requesters.
-  validation: Request tickets for three SPNs with RC4 from a lab workstation; expect one alert. Simulator — S31 #103101.
+  validation: Request tickets for three SPNs with RC4 from a lab workstation; expect one alert.
   priority: High; Critical if any targeted service account is privileged (CMDB identity page).
   response: Identify the host and user behind the requests, reset the passwords of the targeted service accounts to long random values, move them to AES-only or gMSA, check the source host for tooling.
   resources: "Playbook: Credential theft and lateral movement."

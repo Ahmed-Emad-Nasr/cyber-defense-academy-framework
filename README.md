@@ -87,6 +87,7 @@ The full documentation in Arabic follows below.
 | [`study.html`](./study.html) | Study Center: مراجعة متباعدة، بطاقات، تدريب كتابي، ملاحظات وروابط محفوظة، ونسخ احتياطي. |
 | [`foundations.html`](./foundations.html) | ثمانية دروس تأسيسية وجدول دراسة تقديري للمبتدئين. |
 | [`company.html`](./company.html) · [`entities.html`](./entities.html) | الشركة الوهمية Dark Souls وكل كياناتها (أشخاص، حسابات، أجهزة، شبكات، خدمات…) مع صفحة لكل كيان وبحث شامل. |
+| [`detections.html`](./detections.html) | مكتبة الـ detections: قواعد Sigma/SPL بالـ ADS، heat map للـ ATT&CK، كتالوج كل قواعد التنبيهات، محرر قواعد بيعمل backtest وتقييم وإصدارات جوه المتصفح، واختبارات التحقق. |
 | [`cmdb.html`](./cmdb.html) | الـ CMDB: الجرد، تغطية اللوجز والـ detections، لوحات EDR/patch/backup، المخاطر، الثغرات، الاعتماديات، الشبكة، السحابة، الهوية، البيانات وأدوات الأمن. |
 | [`labs.html`](./labs.html) | دليل وتنزيل ملفات التدريب مع تصفية بحسب المستوى والنوع والبحث. |
 | `module1.html` إلى `module12.html` | صفحات توافق قديمة تعيد التوجيه إلى الموديول المقابل في Practice. |
@@ -220,6 +221,7 @@ The full documentation in Arabic follows below.
 - بيانات Practice في `data/practice/m1.json` إلى `m12.json`، مع metadata والفهرسة في `legacy/index.html` و`legacy/assets/app.js`.
 - الحالات في `data/cases/*.json` (ملف لكل مصدر قديم، والترتيب في `data/cases/_order.json`). الـ Simulator في `data/sim/`، والـ TI في `data/ti/`، والأصول في `data/assets/`.
 - محرك الاستعلام ومحلل الهيدرز والتقييم وطبقة التخزين في `src/lib/` (TypeScript) ومغطيين باختبارات.
+- قواعد الـ detection في `data/detections/rules/*.yml`. بعد أي تعديل: `npm run test:detections` (lint + SPL = Sigma + backtest)، ثم `npm run migrate:detections` لتحديث الكتالوج.
 - نموذج الشركة والـ CMDB (`data/company/`، `data/assets/inventory.json`، `data/assets/cmdb.json`، `data/assets/log-sources.json`) بيتولدوا من المحتوى بـ `npm run migrate:company` (نفس النتيجة كل مرة). بعد ما تضيف حالة أو سيناريو فيه أسماء جديدة، شغّله ثم `npm run check:data`: لازم كل سطر لوج يوصل لأصل في الـ CMDB.
 - بيانات Workbench في `legacy/assets/wb_data.js` و`assets/wb_add*.js`، ومحرك الواجهة في `assets/wb.js`.
 - بيانات GRC في `legacy/assets/grc_lab_data.js` و`legacy/assets/grc_lab_data2.js`، ومحركها في `legacy/assets/grc_lab.js`.

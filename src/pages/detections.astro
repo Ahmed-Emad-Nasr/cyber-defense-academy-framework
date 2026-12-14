@@ -1,0 +1,76 @@
+---
+/** Detection library (prompt §6): every executable rule with its ATT&CK mapping, data source, quality score and
+ *  backtest, the ATT&CK coverage heat map and data-source coverage across library rules and the alert-rule catalogue. */
+import Base from "../layouts/Base.astro";
+import DetNav from "../components/DetNav.astro";
+import { load } from "../data/load.ts";
+import { detections, heatmap, TACTIC_ORDER } from "../data/detections.ts";
+const { data } = load();
+const { rules, catalog, attackName } = detections();
+const sources = data["assets/log-sources.json"].sources as { id: string; table: string; name: string }[];
+const ATT = data["attack/attack.json"].enterprise.tactics;
+const hm = heatmap();
+const prod = rules.filter(r => r.status === "production");
+const libTech = new Set(rules.flatMap(r => (r.attack ?? []) as string[]));
+const catTech = new Set(catalog.flatMap((c: any) => c.attack));
+const implemented = catalog.filter((c: any) => c.implementedBy.length).length;
+const avgQ = Math.round(rules.reduce((n, r) => n + r.quality.total, 0) / rules.length);
+const f2 = (x: number | null) => (x === null ? "—" : x.toFixed(2));
+const srcOf = (table: string | null) => sources.filter(s => s.table === table);
+const kpi: [string, string | number, string][] = [
+  ["Library rules", rules.length, `${prod.length} production · ${rules.length - prod.length} testing/draft`],
+  ["Catalogue entries", catalog.length, "every alert rule seen in cases and the simulator"],
+  ["Catalogue implemented", Math.round((100 * implemented) / catalog.length) + "%", `${implemented} entries backed by a library rule`],
+  ["Techniques (library)", libTech.size, `${catTech.size} in the catalogue`],
+  ["Average quality", avgQ + "/100", "rubric: logic, variants, FP handling, ADS…"],
+  ["Log sources used", new Set(rules.map(r => r.table)).size, `of ${new Set(sources.map(s => s.table)).size} tables collected`],
+];
+---
+<Base title="Detection library" root="" wide>
+  <h1>Detection library</h1>
+  <DetNav root="" here="detections.html" />
+  <p>Detection-as-code for the Dark Souls SOC: each rule is a YAML file in <code>data/detections/rules/</code> with Sigma logic, the equivalent SPL, ATT&CK v20.1 mapping and a full Alerting & Detection Strategy (ADS). CI lints every rule, proves the SPL returns the same events as the Sigma, and backtests it against the labelled simulator data and the query-lab baseline; production rules must keep precision ≥ 0.75 and recall ≥ 0.8.</p>
+  <div class="kpis">{kpi.map(([l, v, s]) => <div class="kpi"><b>{v}</b>{l}<br /><span>{s}</span></div>)}</div>
+
+  <h2 id="rules">Rules</h2>
+  <div class="filters" data-filter="rules">
+    <input type="search" placeholder="Search title, technique, field…" aria-label="Search rules" data-f="q" />
+    <select aria-label="Status" data-f="status"><option value="">Any status</option>{["production", "testing", "draft"].map(s => <option>{s}</option>)}</select>
+    <select aria-label="Log table" data-f="table"><option value="">Any log table</option>{[...new Set(rules.map(r => r.table))].sort().map(t => <option>{t}</option>)}</select>
+    <select aria-label="Tactic" data-f="tactic"><option value="">Any tactic</option>{TACTIC_ORDER.map(t => <option value={t}>{ATT[t]?.name ?? t}</option>)}</select>
+    <label><input type="checkbox" data-spoiler="rules" /> Show backtest precision / recall <span class="mut">(uses the simulator's answer key)</span></label>
+    <span class="mut" data-count="rules"></span>
+  </div>
+  <div class="tw" id="rules-wrap"><table class="t" id="rules-table">
+    <tr><th>Rule</th><th>Status</th><th>Severity</th><th>ATT&CK</th><th>Data source</th><th class="n">Quality</th><th class="n">ADS</th><th class="n">Alerts</th><th class="n">Precision</th><th class="n">Recall</th><th class="n">Noise/day</th><th>Tuned</th></tr>
+    {rules.map(r => {
+      const tac = [...new Set(((r.attack ?? []) as string[]).flatMap(a => detections().tactics[a] ?? []))];
+      return <tr data-row data-status={r.status} data-table={r.table} data-tactic={tac.join(" ")} data-q={`${r.id} ${r.title} ${(r.attack as string[]).join(" ")} ${(r.attack as string[]).map(attackName).join(" ")} ${r.table}`.toLowerCase()}>
+        <td><a href={`detections/rule/${r.id}.html`}><b>{r.id}</b></a> {r.title}</td>
+        <td>{r.status}</td><td class={`c-${String(r.severity).toLowerCase()}`}>{String(r.severity)}</td>
+        <td>{((r.attack ?? []) as string[]).map(a => <span class="chip" title={attackName(a)}>{a}</span>)}</td>
+        <td>{srcOf(r.table).map(s => <a href={`entity/log-source/${s.id}.html`}>{s.name}</a>)}{!srcOf(r.table).length && r.table}</td>
+        <td class="n"><b class={r.quality.total >= 85 ? "ok" : r.quality.total >= 70 ? "warn" : "bad"}>{r.quality.total}</b></td>
+        <td class="n">{r.adsPct}%</td><td class="n">{r.bt.alerts.length}</td>
+        <td class="n sp-cell">{f2(r.bt.precision)}</td><td class="n sp-cell">{f2(r.bt.recall)}</td>
+        <td class="n">{r.bt.noisePerDay.toFixed(1)}</td><td>{String(r.tuned ?? "")}</td>
+      </tr>;
+    })}
+  </table></div>
+
+  <h2 id="attack">ATT&CK coverage</h2>
+  <p class="legend"><span><i class="h-lib2"></i>two or more library rules</span><span><i class="h-lib"></i>one library rule</span><span><i class="h-cat"></i>alert rule in the catalogue only (no executable rule yet)</span></p>
+  <div class="heat">{TACTIC_ORDER.filter(t => hm[t]?.length).map(t => <section><h3>{ATT[t]?.name ?? t} <span class="mut">({hm[t].filter(x => x[1].lib.size).length}/{hm[t].length})</span></h3>
+    {hm[t].map(([id, v]) => v.lib.size
+      ? <a class={v.lib.size > 1 ? "h-lib2" : "h-lib"} href={`detections/rule/${[...v.lib][0]}.html`} title={`${attackName(id)} — ${[...v.lib].join(", ")} · ${v.cat} catalogue entries`}>{id} {attackName(id)}</a>
+      : <span class="t h-cat" title={`${v.cat} catalogue entries, no library rule`}>{id} {attackName(id)}</span>)}
+  </section>)}</div>
+
+  <h2 id="sources">Data-source coverage</h2>
+  <div class="tw"><table class="t"><tr><th>Log source</th><th>Table</th><th class="n">Library rules</th><th class="n">Catalogue entries</th><th class="n">Baseline noise/day</th></tr>
+    {sources.map(s => { const rs = rules.filter(r => r.table === s.table); const cs = catalog.filter((c: any) => c.datasources.includes(s.id)).length;
+      return <tr><td><a href={`entity/log-source/${s.id}.html`}>{s.name}</a></td><td><code>{s.table}</code></td><td class={`n ${rs.length ? "" : cs ? "bad" : "mut"}`}>{rs.length ? rs.map(r => <a class="chip" href={`detections/rule/${r.id}.html`}>{r.id}</a>) : "0"}</td><td class="n">{cs}</td><td class="n">{rs.reduce((n, r) => n + r.bt.noisePerDay, 0).toFixed(1)}</td></tr>; })}
+  </table></div>
+  <p class="mut">Red: the log source is collected and alert rules depend on it, but no executable library rule uses it yet — a detection-engineering backlog item.</p>
+  <script is:inline src="assets/islands/detections.js"></script>
+</Base>

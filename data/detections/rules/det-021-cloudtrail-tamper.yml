@@ -8,7 +8,7 @@ attack: [T1685.002]
 datasources: [ls-cloudtrail]
 tuned: 2027-04-17
 changelog:
-  - { version: 1, date: 2027-04-17, by: per-soc-de, note: "Created after S6." }
+  - { version: 1, date: 2027-04-17, by: per-soc-de, note: "Created after an incident review." }
 logsource: { product: aws, service: cloudtrail }
 detection:
   tamper:
@@ -23,7 +23,7 @@ ads:
   technical: CloudTrail (ls-cloudtrail) — the StopLogging call itself is still recorded. errorCode (if present) shows whether it was denied by an SCP.
   blindspots: Logging disabled at the organization level from another account; data events turned off through a console path not in the list; the S3 bucket holding logs deleted (separate rule).
   falsepositives: Planned trail reconfiguration by the cloud team — must have a change record.
-  validation: aws cloudtrail stop-logging --name lab-trail in the sandbox account; expect an alert. Simulator — S6 #8605.
+  validation: aws cloudtrail stop-logging --name lab-trail in the sandbox account; expect an alert.
   priority: Critical.
   response: Re-enable the trail, disable the calling key or session, review everything that principal did in the hour before.
   resources: "Playbook: Cloud account and key compromise."

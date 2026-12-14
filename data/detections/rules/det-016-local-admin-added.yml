@@ -9,7 +9,7 @@ datasources: [ls-winsec]
 tuned: 2027-05-07
 changelog:
   - { version: 1, date: 2026-08-10, by: per-soc-de, note: "Created on 4732 Administrators." }
-  - { version: 2, date: 2027-05-07, by: per-soc-de, note: "Excluded the LAPS-managed admin used by the helpdesk (S23 #10301)." }
+  - { version: 2, date: 2027-05-07, by: per-soc-de, note: "Excluded the LAPS-managed admin used by the helpdesk." }
 logsource: { product: windows, service: security }
 detection:
   added:
@@ -27,7 +27,7 @@ ads:
   technical: Windows Security 4732 on the endpoint. Account is who made the change; TargetUserName who was added.
   blindspots: Domain-level group changes (4728/4756 — see the identity rules); membership via GPO restricted groups (no 4732 on the host).
   falsepositives: Helpdesk elevation through LAPS (excluded); developer machines with a documented exception in the CMDB.
-  validation: net localgroup administrators testuser /add on a lab host; expect an alert. Simulator — S9 #8905.
+  validation: net localgroup administrators testuser /add on a lab host; expect an alert.
   priority: High.
   response: Ask the user and their manager, remove the member if unapproved, review logons by the added account.
   resources: "Playbook: Credential theft and lateral movement."

@@ -1,0 +1,41 @@
+---
+/** Alert-rule catalogue: every rule name that raises an alert in the cases and the simulator, with ATT&CK, data
+ *  sources, the library rule that implements it (if any) and a generated ADS (loaded on demand). */
+import Base from "../../layouts/Base.astro";
+import DetNav from "../../components/DetNav.astro";
+import { load } from "../../data/load.ts";
+import { detections } from "../../data/detections.ts";
+import { entityPathOf } from "../../lib/entities/registry.ts";
+const { data } = load();
+const { catalog, attackName } = detections();
+const R = "../";
+const src = Object.fromEntries((data["assets/log-sources.json"].sources as any[]).map(s => [s.id, s.name]));
+const sevs = ["CRITICAL", "HIGH", "MEDIUM", "LOW", "INFO"];
+---
+<Base title="Alert-rule catalogue" root={R} wide>
+  <h1>Alert-rule catalogue</h1>
+  <DetNav root={R} here="detections/catalog.html" />
+  <p>{catalog.length} alert rules: {catalog.filter((c: any) => c.origin === "case").length} from CaseDesk cases and {catalog.filter((c: any) => c.origin === "simulator").length} from the shift simulator. Each has an owner, status, version, last-tuned date and a generated ADS; entries without an executable library rule are the detection-engineering backlog.</p>
+  <div class="filters" data-filter="cat">
+    <input type="search" placeholder="Search rule, technique, source…" aria-label="Search catalogue" data-f="q" />
+    <select aria-label="Origin" data-f="origin"><option value="">Cases and simulator</option><option value="case">Cases</option><option value="simulator">Simulator</option></select>
+    <select aria-label="Severity" data-f="sev"><option value="">Any severity</option>{sevs.map(s => <option>{s}</option>)}</select>
+    <select aria-label="Implemented" data-f="impl"><option value="">Implemented or not</option><option value="yes">Has a library rule</option><option value="no">Backlog (no library rule)</option></select>
+    <span class="mut" data-count="cat"></span>
+  </div>
+  <div class="tw"><table class="t" id="cat-table">
+    <tr><th>Alert rule</th><th>Severity</th><th>ATT&CK</th><th>Data sources</th><th>Library rule</th><th>Records</th><th>ADS</th></tr>
+    {catalog.map((c: any) => <tr data-row data-origin={c.origin} data-sev={c.severity} data-impl={c.implementedBy.length ? "yes" : "no"} data-q={`${c.title} ${c.code ?? ""} ${c.attack.join(" ")} ${c.attack.map(attackName).join(" ")} ${c.datasources.map((d: string) => src[d]).join(" ")}`.toLowerCase()}>
+      <td>{c.code && <code>{c.code}</code>} {c.title}<br /><span class="mut">{c.origin}</span></td>
+      <td class={`c-${c.severity.toLowerCase()}`}>{c.severity}</td>
+      <td>{c.attack.map((a: string) => <span class="chip" title={attackName(a)}>{a}</span>)}</td>
+      <td>{c.datasources.map((d: string) => <a class="chip" href={`${R}entity/log-source/${d}.html`}>{src[d] ?? d}</a>)}</td>
+      <td>{c.implementedBy.map((x: string) => <a class="chip" href={`rule/${x}.html`}>{x}</a>)}</td>
+      <td>{c.records.slice(0, 3).map((x: string) => { const p = entityPathOf(x); return p ? <a class="chip" href={R + p}>{x.replace(/^(alert|case)-/, "")}</a> : <span class="chip">{x}</span>; })}{c.records.length > 3 && <span class="mut">+{c.records.length - 3}</span>}</td>
+      <td><button class="btn" type="button" data-ads={c.id}>ADS</button></td>
+    </tr>)}
+  </table></div>
+  <dialog id="ads-dlg" style="max-width:760px;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:12px"><div id="ads-body"></div><form method="dialog"><button class="btn">Close</button></form></dialog>
+  <script is:inline>window.CDA_ROOT="../";</script>
+  <script is:inline src="../assets/islands/detections.js"></script>
+</Base>

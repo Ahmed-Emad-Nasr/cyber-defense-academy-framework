@@ -8,7 +8,7 @@ attack: [T1505.003, T1059.004]
 datasources: [ls-auditd]
 tuned: 2027-04-21
 changelog:
-  - { version: 1, date: 2027-04-21, by: per-soc-de, note: "Created after S10." }
+  - { version: 1, date: 2027-04-21, by: per-soc-de, note: "Created after an incident review." }
 logsource: { product: linux, service: auditd }
 detection:
   web_parent:
@@ -25,7 +25,7 @@ ads:
   technical: Linux auditd (ls-auditd) with execve rules. User is usually www-data.
   blindspots: Code that runs inside the PHP interpreter without spawning a process; hosts without auditd onboarded.
   falsepositives: Applications that legitimately shell out (image conversion) — list them in the CMDB application record.
-  validation: Upload a test PHP page that calls system('id') to staging; expect an alert. Simulator — S10 #9004.
+  validation: Upload a test PHP page that calls system('id') to staging; expect an alert.
   priority: Critical.
   response: Isolate the server, preserve the web root and logs, find the uploaded file, rotate secrets the app could read.
   resources: "Playbook: Web server and Linux."

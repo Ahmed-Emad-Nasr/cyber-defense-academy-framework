@@ -9,7 +9,7 @@ datasources: [ls-winsec]
 tuned: 2027-05-07
 changelog:
   - { version: 1, date: 2026-08-10, by: per-soc-de, note: "Created on 1102." }
-  - { version: 2, date: 2027-05-07, by: per-soc-de, note: "SYSTEM clears during SCCM task sequences (re-imaging) excluded (S23 #10306)." }
+  - { version: 2, date: 2027-05-07, by: per-soc-de, note: "SYSTEM clears during SCCM task sequences (re-imaging) excluded." }
 logsource: { product: windows, service: security }
 detection:
   cleared:
@@ -26,7 +26,7 @@ ads:
   technical: Windows Security 1102 is written even when the log is cleared, and it has already been forwarded to the SIEM — use the SIEM copy for the history.
   blindspots: Logging stopped (service disabled, audit policy changed) instead of cleared — see the defence-impairment rules; logs deleted on a host that never forwarded them.
   falsepositives: Lab machines and re-imaging (excluded via SYSTEM).
-  validation: wevtutil cl Security as an admin in a lab VM; expect an alert. Simulator — S30 #103005, S44 #104405.
+  validation: wevtutil cl Security as an admin in a lab VM; expect an alert.
   priority: High; Critical on servers.
   response: Treat the host as compromised, pull the forwarded history from the SIEM, find the logon session of the clearing account.
   resources: "ATT&CK v20 Defense Impairment: T1685.005 Clear Windows Event Logs."

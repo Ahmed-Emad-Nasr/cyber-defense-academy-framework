@@ -8,7 +8,7 @@ attack: [T1136.003, T1098.003]
 datasources: [ls-cloudtrail]
 tuned: 2027-04-17
 changelog:
-  - { version: 1, date: 2027-04-17, by: per-soc-de, note: "Created after S6." }
+  - { version: 1, date: 2027-04-17, by: per-soc-de, note: "Created after an incident review." }
 logsource: { product: aws, service: cloudtrail }
 detection:
   attach_admin:
@@ -28,7 +28,7 @@ ads:
   technical: CloudTrail IAM events (global, logged in us-east-1 and copied). requestParameters carries the policy ARN.
   blindspots: Inline policies that grant "*" without the managed policy name; admin via role trust changes (UpdateAssumeRolePolicy).
   falsepositives: Break-glass setup by the cloud team during a ticketed change.
-  validation: Create a test user and attach AdministratorAccess in the sandbox; expect an alert. Simulator — S6 #8603.
+  validation: Create a test user and attach AdministratorAccess in the sandbox; expect an alert.
   priority: Critical.
   response: Delete or disable the new user and its keys, find the caller's session and source IP, rotate keys of the calling principal.
   resources: "Playbook: Cloud account and key compromise."

@@ -200,3 +200,39 @@ Summaries for 484 cases and 296 alerts must draw their who/where from the CMDB a
 ### Limits (stated, not hidden)
 - "Next three actions" are the first three steps of the matching playbook: correct triage steps, not a case-specific plan. Case-specific actions come with the scenario DSL (Phase 10), which will carry them per alert.
 - For records that name no company asset (external-only phishing), *who* shows the external sender and *at stake* shows email.
+
+## Phase 5 report — detection library, ADS and detection-as-code
+
+**Gate: 36 executable rules pass lint, SPL = Sigma and their backtest thresholds; every alert rule of the cases and the simulator is catalogued with an ADS — met.** Enforced by `npm run test:detections` (new CI step), `npm run check:data` (`scripts/checks/detections.ts`), unit and browser tests.
+
+### What it does
+- **Rules as code** — `data/detections/rules/det-0NN-*.yml`: Sigma `logsource` + `detection`, optional `threshold`, the equivalent SPL, ATT&CK v20.1 IDs, data sources, owner, status, version, changelog, `covers` (the alert names the rule is meant to catch) and a full ADS (goal, categorization, strategy, technical context, blind spots, false positives, validation, priority, response, resources).
+- **Engine** — the local query engine gained 15 Sigma log sources (firewall, DNS, auditd, AV, email, Entra audit, DLP, MDM, Kubernetes audit, SaaS, database, CI/CD, API gateway, badge, ERP) so every collected table can be targeted.
+- **Backtest** (`src/lib/detection/backtest.ts`, same code in Node and in the browser) — runs a rule over every labelled simulator scenario and the query-lab baseline. Hits are classified true / in-attack-context / benign / noise; recall is incident-level; reports precision, recall, missed positives, noise per day and search cost.
+- **Labels** (`labels.ts`) come from each alert's own investigation query; when that query is intentionally empty ("nobody clicked") the alert's own event is found by its distinctive values. All 296 simulator alerts are labelled.
+- **CI** (`scripts/detections.ts`) — lint (fields exist in the table, valid modifiers, condition selections, active ATT&CK), SPL and Sigma must return the same event set in every scenario, production rules must keep precision ≥ 0.75 and recall ≥ 0.8 (per-rule thresholds can be stricter). Result: **36 rules · 0 failing**.
+- **Quality** (`quality.ts`) — rubric /100 with a reason per criterion (logic, variants, FP handling, performance, data source, evasion resistance, ADS, response guidance, tuning history), tuning suggestions with a diff that can be applied (e.g. exclude a repeated benign parent that the CMDB documents as approved software), an ADS skeleton and an ADS completeness score. Library average 85/100.
+- **Catalogue** (`data/detections/catalog.json`, `npm run migrate:detections`) — 764 alert rules (479 from cases, 285 from the simulator), each with owner, status, version, last-tuned date, ATT&CK (708 mapped; the rest are policy/physical signals), data sources, a generated spoiler-free ADS, and the library rules that implement it.
+- **Pages** (offline, precached):
+  - `detections.html` — library with filters, quality, ADS %, alert volume, noise/day, last tuned; precision and recall blurred until the learner opts in (they come from the answer key); ATT&CK heat map by tactic (v20.1 tactics incl. Stealth and Defense Impairment); data-source coverage that flags collected sources no library rule uses;
+  - `detections/rule/det-NNN.html` — YAML and SPL side by side, ADS, response playbook, rubric, suggestions, backtest (answer-key part in a spoiler), the catalogue entries and records it implements, changelog;
+  - `detections/catalog.html` — searchable catalogue with backlog filter; ADS loaded on demand;
+  - `detections/editor.html` — rule editor: validate, backtest in the browser (≈0.1–0.3 s per rule), score, apply suggestions, fill the ADS skeleton, versioned drafts per learner (`soc-det-drafts`), diff versions, download `.yml`, and promote to production only through the same gate as CI;
+  - `detections/tests.html` + `assets/data/detection-tests.json` — emulation and validation test cases (safe lab step, pass criteria, expected positives behind a spoiler), exported for reuse by the simulator.
+
+### Bugs and fixes found while building it (with evidence)
+1. **The catalogue over-claimed coverage.** First version linked a library rule to any case rule sharing one technique and data source: det-001 (Office → script host) "implemented" 30 rules including *HackTool:Win32/AutoKMS* and *osascript password dialog*. Now a rule implements an entry only when its `covers` names it, when it maps every technique (≥ 2) of a case rule on the same source, or when its own events are a simulator alert's evidence for a technique it is written for. Honest figure: 80 of 764 entries implemented (the rest is the visible backlog).
+2. **`covers: macro-enabled` was too broad** — it pulled email-gateway alerts into an endpoint process rule's recall. Narrowed to "macro-enabled workbook opened"; recall unchanged (1.00).
+3. **Rubric text leaked the answer key** — "Precision 1.00 … 0 of 5 alerts benign" was shown outside the spoiler. Now qualitative; a unit test forbids numbers in rubric reasons.
+4. **Mobile layout** — the editor's rule picker widened the page to 759 px on a 412 px phone and covered the buttons (found by the mobile smoke test). Fixed; pages are checked for sideways scroll.
+5. **`js-yaml` in the browser** — the legacy `yaml-lite.js` only parses; the editor needs `dump`, so its bundle carries js-yaml (the engine now finds YAML lazily, which also fixed Node ESM loading).
+
+### Tests
+- `npm test`: **54/54** (10 new: rule CI, backtest maths, thresholds, empty-rule gate, rubric bounds and no-leak, ADS/skeleton, applied suggestion, drafts and diff, data gate with a negative test, catalogue completeness).
+- Browser smoke: Phase 5 adds 10 tests × desktop and mobile (page loads with no errors or sideways scroll, filters and spoiler toggle, catalogue ADS, editor backtest → quality → draft → diff → lint errors).
+- `npm run typecheck`, `npm run check:data`, `npm run test:detections`: pass.
+
+### Limits (stated, not hidden)
+- Backtests use the simulator's labelled estates (≈16 k events) and a 3-day baseline; noise/day is indicative, not a production forecast.
+- 684 catalogue entries have no executable rule yet; they are listed as the backlog rather than claimed.
+- Drafts live in this browser only (export with *Download .yml* or the Study Center backup, which includes `soc-*` keys).

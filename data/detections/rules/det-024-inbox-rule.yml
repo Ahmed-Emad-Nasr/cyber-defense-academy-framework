@@ -8,7 +8,7 @@ attack: [T1564.008, T1114.003]
 datasources: [ls-o365]
 tuned: 2027-04-14
 changelog:
-  - { version: 1, date: 2027-04-14, by: per-soc-de, note: "Created after S2/S3 BEC cases." }
+  - { version: 1, date: 2027-04-14, by: per-soc-de, note: "Created after an incident review." }
 logsource: { product: m365, service: exchange }
 detection:
   rule:
@@ -23,7 +23,7 @@ ads:
   technical: Unified audit log (ls-o365). Parameters contain the rule conditions and actions; ClientIP and AppName show where it was made from.
   blindspots: Rules made through EWS/Graph by an app (logged as UpdateInboxRules only with the right audit settings); mailbox-level forwarding (Set-Mailbox).
   falsepositives: Users organising their mail — most rules move newsletters; volume is low enough to review.
-  validation: Create a rule moving mail from a test sender to RSS Feeds; expect an alert. Simulator — S3 #8306, S2 #8205.
+  validation: Create a rule moving mail from a test sender to RSS Feeds; expect an alert.
   priority: Medium; High if the ClientIP is foreign or the rule forwards or deletes.
   response: Review the rule actions, remove malicious rules, reset the password and revoke sessions, check sent items for fraud.
   resources: "Playbook: BEC and invoice fraud."

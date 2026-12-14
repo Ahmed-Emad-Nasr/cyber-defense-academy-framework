@@ -8,7 +8,7 @@ attack: [T1528]
 datasources: [ls-o365]
 tuned: 2027-04-14
 changelog:
-  - { version: 1, date: 2027-04-14, by: per-soc-de, note: "Created after the PDF Viewer Pro consent phish (S3)." }
+  - { version: 1, date: 2027-04-14, by: per-soc-de, note: "Created after an incident review." }
 logsource: { product: m365, service: exchange }
 detection:
   consent:
@@ -23,7 +23,7 @@ ads:
   technical: Microsoft 365 unified audit log (ls-o365). Parameters show the app and scopes; the CMDB OAuth grant register lists approved apps.
   blindspots: Admin consent through the Entra portal (AuditLogs, separate source); apps that were approved earlier and later turn malicious.
   falsepositives: Users adding approved tools — compare with the CMDB OAuth grant register.
-  validation: Consent to a lab app with Mail.Read in the test tenant; expect an alert. Simulator — S3 #8305.
+  validation: Consent to a lab app with Mail.Read in the test tenant; expect an alert.
   priority: High; Critical when scopes include Mail.Read or Files.Read.All.
   response: Revoke the grant and the app's refresh tokens, check what the app read (MailItemsAccessed by AppName), block the app tenant-wide.
   resources: "Playbook: Cloud account and key compromise. CMDB: OAuth grants."

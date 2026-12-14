@@ -26,7 +26,7 @@ ads:
   technical: System log 7045 (forwarded with the Security channel in this estate). Compare the service binary hash with the CMDB software inventory.
   blindspots: Services created by modifying an existing service's ImagePath (registry) instead of installing a new one; services under Program Files placed by an admin-level attacker.
   falsepositives: IT using PsExec for support — must come from the IT admin workstations and carry a ticket; installers that stage in ProgramData.
-  validation: sc create testsvc binPath= C:\ProgramData\t.exe on a lab host; expect an alert. Simulator — S5 #8504, S45 #104503.
+  validation: sc create testsvc binPath= C:\ProgramData\t.exe on a lab host; expect an alert.
   priority: High; Critical on servers and DCs.
   response: Identify who installed it (4624 before 7045 from the same source), stop and preserve the binary, check other hosts for the same service name.
   resources: "Playbook: Credential theft and lateral movement."

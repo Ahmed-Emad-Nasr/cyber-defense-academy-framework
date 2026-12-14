@@ -19,7 +19,7 @@ detection:
     Image|endswith: ['\powershell.exe', '\pwsh.exe', '\cmd.exe', '\wscript.exe', '\cscript.exe', '\mshta.exe']
   condition: office_parent and script_child
 spl: index=sysmon EventID=1 (ParentImage="*\\WINWORD.EXE" OR ParentImage="*\\EXCEL.EXE" OR ParentImage="*\\POWERPNT.EXE" OR ParentImage="*\\ONENOTE.EXE" OR ParentImage="*\\OUTLOOK.EXE" OR ParentImage="*\\MSACCESS.EXE") (Image="*\\powershell.exe" OR Image="*\\pwsh.exe" OR Image="*\\cmd.exe" OR Image="*\\wscript.exe" OR Image="*\\cscript.exe" OR Image="*\\mshta.exe")
-covers: ["macro-enabled", "PowerShell downloads and runs code", "OneNote document launched"]
+covers: ["macro-enabled workbook opened", "PowerShell downloads and runs code", "OneNote document launched"]
 thresholds: { precision: 0.9, recall: 1.0 }
 ads:
   goal: Detect a user opening a malicious Office or OneNote document that starts a script interpreter — the usual first step of a phishing payload.
@@ -27,7 +27,7 @@ ads:
   technical: Sysmon EventID 1 with ParentImage and Image (full paths). The pair survives command-line obfuscation because it does not read the command line. Office add-ins that legitimately shell out are rare and should be inventoried in the CMDB software list before tuning.
   blindspots: Payloads that inject into the Office process or use COM/DDE without a child process; children launched through explorer.exe or a scheduled task; hosts without Sysmon (see the CMDB coverage matrix).
   falsepositives: Finance macros that call cmd.exe to copy files; IT-packaged Office templates. None were seen in the 90-day review.
-  validation: Open a macro-enabled workbook that runs powershell.exe -c Get-Date on a test workstation; expect one alert within a minute. Simulator positives — S1 #8106, S26 #102606, S28 #102803.
+  validation: Open a macro-enabled workbook that runs powershell.exe -c Get-Date on a test workstation; expect one alert within a minute.
   priority: High — code already ran on the endpoint; Critical if the child made a network connection (Sysmon EventID 3) or the user is in Finance or the Executive office.
   response: Isolate the host in EDR, collect the document and its hash, find every recipient of the same email, block the sender and any download domain, reset the user's password if credentials may have been typed.
   resources: "Playbook: Malicious attachment. ATT&CK T1204.002, T1059.001."

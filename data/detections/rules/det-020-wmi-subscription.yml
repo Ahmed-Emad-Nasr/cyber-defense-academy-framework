@@ -8,7 +8,7 @@ attack: [T1546.003]
 datasources: [ls-sysmon]
 tuned: 2027-04-20
 changelog:
-  - { version: 1, date: 2027-04-20, by: per-soc-de, note: "Created from S9." }
+  - { version: 1, date: 2027-04-20, by: per-soc-de, note: "Created after an incident review." }
 logsource: { product: windows, category: process_creation }
 detection:
   wmi_sub:
@@ -23,7 +23,7 @@ ads:
   technical: Sysmon EventID 1. Sysmon EventIDs 19–21 (WmiEvent) record the subscription itself when enabled — only 21 appears in this estate.
   blindspots: Subscriptions created through the WMI API from a process without a revealing command line; hosts without Sysmon WMI events.
   falsepositives: Monitoring agents and SCCM create subscriptions during installation; verify against the CMDB software list.
-  validation: Create a filter/consumer/binding with wmic on a lab host; expect an alert. Simulator — S9 #8908.
+  validation: Create a filter/consumer/binding with wmic on a lab host; expect an alert.
   priority: High.
   response: List subscriptions (Get-WmiObject -Namespace root\subscription), export and remove them, find the parent process.
   resources: "Playbook: Endpoint malware and ransomware."

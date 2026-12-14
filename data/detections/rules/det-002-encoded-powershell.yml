@@ -10,8 +10,8 @@ tuned: 2027-05-02
 changelog:
   - { version: 1, date: 2026-09-01, by: per-soc-de, note: "Created: -enc / -EncodedCommand." }
   - { version: 2, date: 2026-11-20, by: per-soc-de, note: "Added IEX + DownloadString / iwr download cradles." }
-  - { version: 3, date: 2027-01-19, by: per-soc-de, note: "Excluded SCCM (CcmExec.exe): 148,200 alerts in 30 days were all SCCM inventory scripts (case S02)." }
-  - { version: 4, date: 2027-05-02, by: per-soc-de, note: "Excluded services.exe running svc_backup maintenance scripts (simulator S28 #102805)." }
+  - { version: 3, date: 2027-01-19, by: per-soc-de, note: "Excluded SCCM (CcmExec.exe): 148,200 alerts in 30 days were all SCCM inventory scripts." }
+  - { version: 4, date: 2027-05-02, by: per-soc-de, note: "Excluded services.exe running svc_backup maintenance scripts." }
 logsource: { product: windows, category: process_creation }
 detection:
   powershell:
@@ -26,7 +26,7 @@ detection:
     ParentImage|endswith: ['\CcmExec.exe', '\services.exe']
   condition: powershell and (encoded or cradle or cradle_iwr) and not filter_management
 spl: index=sysmon EventID=1 (Image="*\\powershell.exe" OR Image="*\\pwsh.exe") (CommandLine="* -enc *" OR CommandLine="* -EncodedCommand *" OR CommandLine="* -e JAB*" OR CommandLine="* -ec *" OR (CommandLine="*IEX*" CommandLine="*http*") OR CommandLine="*DownloadString(*" OR CommandLine="*iwr http*" OR CommandLine="*Invoke-WebRequest http*") NOT (ParentImage="*\\CcmExec.exe" OR ParentImage="*\\services.exe")
-covers: ["Encoded PowerShell command$", "PowerShell downloads and runs code", "macro-enabled"]
+covers: ["Encoded PowerShell command$", "PowerShell downloads and runs code", "macro-enabled workbook opened"]
 thresholds: { precision: 0.8, recall: 1.0 }
 ads:
   goal: Detect PowerShell that hides its command (Base64) or downloads and runs code in memory, excluding the documented management tools.
@@ -34,7 +34,7 @@ ads:
   technical: Sysmon EventID 1, Image and CommandLine. The -e / -ec abbreviations are matched with a trailing space or the JAB prefix of encoded "$" to limit hits on unrelated switches. Decode the Base64 (UTF-16LE) during triage.
   blindspots: PowerShell hosted in another process (System.Management.Automation without powershell.exe); obfuscation that splits keywords; attacks that run through the excluded SCCM or services.exe parents.
   falsepositives: Software deployment and inventory scripts (excluded); admin one-liners that use -enc to avoid quoting problems.
-  validation: Run powershell.exe -nop -enc RwBlAHQALQBEAGEAdABlAA== (Get-Date) from cmd.exe on a test host; expect an alert. Simulator positives — S28 #102803, S1 #8106; FP fixtures — S18 #9801, S28 #102805 must not alert.
+  validation: Run powershell.exe -nop -enc RwBlAHQALQBEAGEAdABlAA== (Get-Date) from cmd.exe on a test host; expect an alert.
   priority: High; Critical when the parent is an Office application, a browser or a script host.
   response: Decode the command, check its network connections and children, isolate if a payload ran, search for the same command line on other hosts.
-  resources: "Case S02 (alert-fatigue review). Playbook: Endpoint malware and ransomware."
+  resources: "SCCM alert-fatigue review. Playbook: Endpoint malware and ransomware."

@@ -24,7 +24,7 @@ ads:
   technical: Firewall traffic log (ls-firewall). Port 4444 is also a common reverse-shell port, so hits need a process (Sysmon EventID 3) during triage.
   blindspots: Miners using 443 or a proxy (look at CPU and the proxy's crypto category); blocked sessions (action=deny) are not alerted here.
   falsepositives: Developers running test services on 4444/5555; lab hosts.
-  validation: Connect from a lab host to 198.51.100.10:3333; expect an alert. Simulator — S21 #10105, S29 #102901, S35 #103503.
+  validation: Connect from a lab host to 198.51.100.10:3333; expect an alert.
   priority: High (resource abuse means an attacker has execution).
   response: Find the process, isolate the host, check how it got there (build server, container, phishing).
   resources: "Playbook: Network and C2."

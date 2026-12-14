@@ -26,7 +26,7 @@ ads:
   technical: Sysmon EventID 13 (registry value set). The writing Image is often MsMpEng.exe itself when the change came through Set-MpPreference or Group Policy — look at what ran just before.
   blindspots: Tamper protection blocks the change (good) but may not log it here; third-party AV products; exclusions pushed by Intune policy (visible in Intune audit instead).
   falsepositives: IT exclusions for build folders or databases — should be in a change record (CMDB change list).
-  validation: Add-MpPreference -ExclusionPath C:\Test on a lab host; expect an alert. Simulator — S4 #8403, S23 #10303.
+  validation: Add-MpPreference -ExclusionPath C:\Test on a lab host; expect an alert.
   priority: High.
   response: Revert the setting, scan the excluded path, find the process that made the change.
   resources: "ATT&CK v20 Defense Impairment: T1685 Disable or Modify Tools."

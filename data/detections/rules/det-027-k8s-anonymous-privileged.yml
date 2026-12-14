@@ -8,7 +8,7 @@ attack: [T1610, T1611]
 datasources: [ls-k8s]
 tuned: 2027-07-13
 changelog:
-  - { version: 1, date: 2027-07-13, by: per-soc-de, note: "Created after S35." }
+  - { version: 1, date: 2027-07-13, by: per-soc-de, note: "Created after an incident review." }
 logsource: { product: kubernetes, service: audit }
 detection:
   anonymous:
@@ -26,7 +26,7 @@ ads:
   technical: Kubernetes API audit (ls-k8s) from cluster A. The deployer service account is expected to create deployments, not privileged pods.
   blindspots: Clusters whose audit policy drops request bodies; escapes through vulnerable kernels without privileged flags.
   falsepositives: Node-level DaemonSets (monitoring, CNI) — created by the platform team through the pipeline, not anonymously.
-  validation: kubectl run with --privileged in the staging cluster; expect an alert. Simulator — S35 #103502.
+  validation: kubectl run with --privileged in the staging cluster; expect an alert.
   priority: Critical.
   response: Delete the pod, close anonymous access (RBAC, API server flags), inspect the node for miners or persistence, rotate secrets in the namespace.
   resources: "Playbook: Cloud account and key compromise."

@@ -8,7 +8,7 @@ attack: [T1071.004, T1048]
 datasources: [ls-dns]
 tuned: 2027-08-10
 changelog:
-  - { version: 1, date: 2027-08-10, by: per-soc-de, note: "Created after S39; AV reputation lookups excluded." }
+  - { version: 1, date: 2027-08-10, by: per-soc-de, note: "Created after an incident review; AV reputation lookups excluded." }
 logsource: { category: dns }
 detection:
   long_label:
@@ -26,7 +26,7 @@ ads:
   technical: DNS server query log (ls-dns, reported by DC-01). Pair with qtype TXT and NXDOMAIN answers.
   blindspots: Slow tunnels; tunnels through DNS-over-HTTPS that bypass the corporate resolver; short labels.
   falsepositives: Security and CDN products that encode hashes in DNS (AV reputation lookups excluded).
-  validation: Run a DNS tunnel client in the lab for one minute; expect an alert. Simulator — S39 #103901.
+  validation: Run a DNS tunnel client in the lab for one minute; expect an alert.
   priority: High.
   response: Block the domain at the resolver, isolate the host, find the process making the queries (Sysmon EventID 22).
   resources: "Playbook: Network and C2."

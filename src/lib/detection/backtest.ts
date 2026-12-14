@@ -23,12 +23,12 @@ export interface Backtest {
   rowsScanned: number; rowsMatched: number; ms: number;
 }
 
-type YamlLib = { dump(o: unknown): string; load(s: string): unknown };
+type YamlLib = { dump(o: unknown, opts?: unknown): string; load(s: string): unknown };
 const yaml = (): YamlLib => (globalThis as any).jsyaml;
 
 /** the Sigma document the local engine runs (title + logsource + detection) */
 export function sigmaText(r: Pick<DetRule, "title" | "logsource" | "detection">): string {
-  return yaml().dump({ title: r.title, logsource: r.logsource, detection: r.detection }, { lineWidth: 200 } as any);
+  return yaml().dump({ title: r.title, logsource: r.logsource, detection: r.detection }, { lineWidth: 200 });
 }
 
 const ENTITY_FIELDS = ["Computer", "host", "Host", "Server", "Device", "UserPrincipalName", "user", "User", "UserId", "Actor", "actor", "userIdentity_arn", "src_ip", "IpAddress", "clientip", "sourceIP", "SrcIp", "RecipientEmailAddress", "Person"];

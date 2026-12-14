@@ -29,7 +29,7 @@ ads:
   technical: Windows Security 4662 requires "Audit Directory Service Access" on the DCs (GPO "SRV - Advanced audit policy" in the CMDB). Properties holds the GUIDs; IpAddress (when present) is the requesting host.
   blindspots: DCs without the audit subpolicy; attackers who first compromise a DC computer account; replication through a rogue DC (DCShadow) which looks like DC traffic.
   falsepositives: New domain controllers being promoted, the Entra Connect account (excluded), backup products that read AD over replication — each must be in the CMDB with an owner.
-  validation: From a test admin account run a replication request with an AD testing tool in the lab domain; expect one alert. Simulator — S5 #8507.
+  validation: From a test admin account run a replication request with an AD testing tool in the lab domain; expect one alert.
   priority: Critical. Treat the domain as compromised until proven otherwise.
   response: Disable the requesting account, isolate the source host, reset krbtgt twice (10 hours apart), reset privileged and service account passwords, start the major-incident procedure.
   resources: "Playbook: Credential theft and lateral movement. Phase 2 company model: DC-01, DC-02, SRV-AADC-01."

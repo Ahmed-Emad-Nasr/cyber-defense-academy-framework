@@ -61,3 +61,8 @@ Revoked or deprecated IDs still used in the content (replacement = MITRE `revoke
 - **Proxy vs DHCP at 10.10.1.20:** the simulator documentation says the proxy is at 10.10.1.20, while one case (rogue DHCP) calls 10.10.1.20 the real DHCP server. The CMDB follows the simulator; the case could say "DHCP relay on the proxy appliance" or use another address.
 - **Two user VPN pools** (10.99/16 in cases, 10.250/16 in the simulator): kept both. Confirm whether one should be retired in the story.
 - **Assigned values** (`src: "assigned"` or `cmdb`) such as patch levels, EDR state and software were chosen deterministically where the content says nothing. Change them in `scripts/migrate/cmdb-build.ts` (rules) or by import, never by hand in the JSON.
+
+## Added in Phase 5
+- **Rule owner and dates:** library rules are owned by the fictional detection-engineering team (`per-soc-de`), with changelog dates in the company's 2026–2027 timeline. Confirm the team name you want in class.
+- **Positive tests rely on `covers`** (alert names). When a simulator alert is renamed, update the rule's `covers` or CI will report "no positive test alerts".
+- **Baseline noise** is measured on the 3-day query-lab estate; if a longer baseline is added later, thresholds may need re-tuning.

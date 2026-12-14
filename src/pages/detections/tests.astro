@@ -1,0 +1,21 @@
+---
+/** Emulation & validation test-case library: how to trigger each rule safely in a lab and what CI expects. */
+import Base from "../../layouts/Base.astro";
+import DetNav from "../../components/DetNav.astro";
+import { detections, testCases } from "../../data/detections.ts";
+const R = "../";
+const { attackName } = detections();
+const tc = testCases();
+---
+<Base title="Detection validation tests" root={R} wide>
+  <h1>Emulation & validation tests</h1>
+  <DetNav root={R} here="detections/tests.html" />
+  <p>One test case per library rule: a safe, benign emulation step to run on a lab host, the telemetry it must produce, and the pass criteria CI enforces. The same cases are exported as <a href="../assets/data/detection-tests.json" download>detection-tests.json</a> so the shift simulator and purple-team exercises can reuse them. Expected alerts reference simulator records, so they stay behind the spoiler.</p>
+  <div class="tw"><table class="t"><tr><th>Rule</th><th>ATT&CK</th><th>Emulation (lab only)</th><th>Pass criteria</th></tr>
+    {tc.map(t => <tr><td><a href={`rule/${t.rule}.html`}><b>{t.rule}</b></a> {t.title}<br /><code>{t.table}</code></td>
+      <td>{(t.attack as string[]).map(a => <span class="chip" title={attackName(a)}>{a}</span>)}</td>
+      <td>{t.emulate}</td>
+      <td>precision ≥ {t.expect.minPrecision} · recall ≥ {t.expect.minRecall} · ≤ {t.expect.mustNotAlertOnBaselineMoreThanPerDay} alert/day on the baseline
+        <details class="sp"><summary>{t.positives.length} labelled malicious alerts must fire (spoiler)</summary><code>{t.positives.join(", ") || "—"}</code></details></td></tr>)}
+  </table></div>
+</Base>

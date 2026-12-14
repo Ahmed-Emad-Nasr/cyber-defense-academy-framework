@@ -1,0 +1,69 @@
+---
+/** One detection rule: YAML/Sigma and SPL side by side, the ADS, quality rubric, tuning suggestions and the backtest. */
+import Base from "../../../layouts/Base.astro";
+import DetNav from "../../../components/DetNav.astro";
+import { load } from "../../../data/load.ts";
+import { detections, suggestions, rowById, knownBenign } from "../../../data/detections.ts";
+import { ADS_SECTIONS, ADS_TITLES } from "../../../lib/detection/quality.ts";
+import { playbookIndex } from "../../../lib/summary/build.ts";
+import { entityPathOf } from "../../../lib/entities/registry.ts";
+export function getStaticPaths() { return detections().rules.map(r => ({ params: { id: r.id } })); }
+const { id } = Astro.params;
+const { data, reg } = load();
+const { rules, catalog, attackName } = detections();
+const r = rules.find(x => x.id === id)!;
+const R = "../../";
+const sources = (data["assets/log-sources.json"].sources as any[]).filter(s => s.table === r.table);
+const cats = catalog.filter((c: any) => c.implementedBy.includes(r.id));
+const pbs = data["sim/playbooks.json"] as [string, string[]][];
+const pb = pbs[playbookIndex(r.title, String(r.ads?.categorization ?? ""))];
+const sug = suggestions(r, r.bt, rowById, knownBenign());
+const f2 = (x: number | null) => (x === null ? "—" : x.toFixed(2));
+const alertLink = (key: string) => { const [sid, aid] = key.split("#"); const eid = `alert-${sid.toLowerCase()}-${aid}`; const p = entityPathOf(eid); return [p ? R + p : null, reg.entities.get(eid)?.label ?? key] as const; };
+const fpAlerts = r.bt.alerts.filter(a => !a.malicious).slice(0, 15);
+const changelog = (Array.isArray(r.changelog) ? r.changelog : []) as any[];
+---
+<Base title={`${r.id} ${r.title}`} root={R} wide>
+  <h1><span class="mut">{r.id}</span> {r.title}</h1>
+  <DetNav root={R} here="" />
+  <p>
+    <span class="chip">{r.status}</span><span class={`chip c-${String(r.severity).toLowerCase()}`}>{String(r.severity)}</span><span class="chip">v{String(r.version)}</span><span class="chip">owner <a href={`${R}entity/person/${r.owner}.html`}>{String(r.owner)}</a></span><span class="chip">tuned {String(r.tuned)}</span>
+    {((r.attack ?? []) as string[]).map(a => <span class="chip" title={attackName(a)}>{a} {attackName(a)}</span>)}
+    {sources.map(s => <a class="chip" href={`${R}entity/log-source/${s.id}.html`}>{s.name}</a>)}
+    <a class="btn pri" href={`${R}detections/editor.html#${r.id}`}>Open in the rule editor</a>
+  </p>
+
+  <div class="cols">
+    <section><h2>Rule (YAML · Sigma)</h2><pre class="code">{r.yamlText.replace(/\nads:[\s\S]*$/, "\n")}</pre></section>
+    <section><h2>SPL equivalent</h2><pre class="code">{String(r.spl ?? "—")}</pre>
+      <p class="mut">CI runs both on every simulator estate and fails if they return different events.</p>
+      {r.threshold && <p>Threshold: <b>{r.threshold.count}</b> {r.threshold.distinct ? `distinct ${r.threshold.distinct}` : "events"} within <b>{r.threshold.window} min</b>{r.threshold.by?.length ? ` per ${r.threshold.by.join(" + ")}` : ""}.</p>}
+    </section>
+  </div>
+
+  <div class="cols">
+    <section><h2>Alerting & Detection Strategy</h2><dl class="ads">{ADS_SECTIONS.map(s => <><dt>{ADS_TITLES[s]}</dt><dd>{s === "categorization" && !r.ads?.[s] ? ((r.attack ?? []) as string[]).map(a => `${a} ${attackName(a)}`).join("; ") : String(r.ads?.[s] ?? "—")}</dd></>)}</dl>
+      {pb && <><h3>Response playbook: {pb[0]}</h3><ol>{pb[1].slice(0, 4).map(s => <li>{s}</li>)}</ol></>}
+    </section>
+    <section>
+      <h2>Quality {r.quality.total}/100</h2>
+      <div class="tw"><table class="t"><tr><th>Criterion</th><th class="n">Score</th><th>Why</th></tr>{r.quality.items.map(i => <tr><td>{i.title}</td><td class="n">{i.score}/{i.max}</td><td>{i.why}</td></tr>)}</table></div>
+      <h2>Tuning suggestions</h2>
+      {sug.length ? sug.map(s => <details><summary><b>{s.title}</b></summary><p>{s.why}</p><pre class="code diff">{s.diff}</pre></details>) : <p class="ok">No suggestions — the rule meets every check.</p>}
+      <h2>Backtest</h2>
+      <p>{r.bt.rowsScanned.toLocaleString("en")} labelled events scanned in {r.bt.ms} ms · <b>{r.bt.alerts.length}</b> alerts across the simulator · baseline noise <b>{r.bt.noisePerDay.toFixed(1)}</b>/day on the query-lab estate.</p>
+      <details class="sp"><summary>Show results against the answer key (spoiler)</summary>
+        <p>Precision <b>{f2(r.bt.precision)}</b> ({r.bt.tp} true / {r.bt.fp} benign or unexplained) · recall <b>{f2(r.bt.recall)}</b> ({r.bt.caught.length}/{r.bt.positives.length} malicious alerts of the behaviour caught).</p>
+        {r.bt.missed.length > 0 && <p class="warn">Missed: {r.bt.missed.map(k => { const [h, l] = alertLink(k); return h ? <a class="chip" href={h}>{l}</a> : <span class="chip">{l}</span>; })}</p>}
+        {r.bt.caught.length > 0 && <p>Caught: {r.bt.caught.map(k => { const [h, l] = alertLink(k); return h ? <a class="chip" href={h}>{l}</a> : <span class="chip">{l}</span>; })}</p>}
+        {fpAlerts.length > 0 && <><h3>Benign / unexplained hits</h3><ul>{fpAlerts.map(a => <li><code>{a.scenario}</code> {a.first} · {a.rows.length} event(s) · {a.cls === "fp" ? "labelled benign" : "not part of any attack"}</li>)}</ul></>}
+      </details>
+    </section>
+  </div>
+
+  {cats.length > 0 && <><h2>Alert rules this rule implements ({cats.length})</h2>
+    <div class="tw"><table class="t"><tr><th>Alert rule</th><th>Origin</th><th>Records</th></tr>
+      {cats.map((c: any) => <tr><td>{c.title}</td><td>{c.origin}</td><td>{c.records.slice(0, 8).map((x: string) => { const p = entityPathOf(x); return p ? <a class="chip" href={R + p}>{reg.entities.get(x)?.label ?? x}</a> : <span class="chip">{x}</span>; })}{c.records.length > 8 && <span class="mut"> +{c.records.length - 8}</span>}</td></tr>)}
+    </table></div></>}
+  {changelog.length > 0 && <><h2>Changelog</h2><ul>{changelog.map(c => <li><b>v{c.version}</b> {c.date} — {c.note}</li>)}</ul></>}
+</Base>

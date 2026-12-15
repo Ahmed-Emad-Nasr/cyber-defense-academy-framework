@@ -76,7 +76,7 @@ export function riskRegister(d: Record<string, any>, results: ControlResult[], i
   const byId = new Map(results.map(r => [r.id, r]));
   return d["company/governance.json"].risks.map((r: any) => {
     const inherent = r.likelihood * r.impact;
-    const cs = (RISK_CONTROLS[r.id] ?? []).map(id => byId.get(id)!).filter(Boolean);
+    const cs = ((r.controls as string[] | undefined) ?? RISK_CONTROLS[r.id] ?? []).map(id => byId.get(id)!).filter(Boolean);
     const strength = cs.length ? cs.reduce((s, c) => s + (c.status === "effective" ? 1 : c.status === "partially effective" ? 0.5 : 0), 0) / cs.length : 0;
     const incidents = incidentsByRisk[r.id] ?? [];
     // controls lower the likelihood (up to 2 steps); recent true-positive incidents push it back up (1 step per 3, max 2)

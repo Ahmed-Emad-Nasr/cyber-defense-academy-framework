@@ -204,7 +204,55 @@
     "svc-files",
     "svc-backup"
    ],
-   "treatment": "EDR on all servers, immutable backups, tested restores"
+   "treatment": "EDR on all servers, immutable backups, tested restores",
+   "category": "Cyber attack",
+   "threat": "Ransomware operator (initial access broker → hands-on-keyboard)",
+   "vulnerability": "Flat server network, delayed patching, backups reachable with domain credentials",
+   "consequence": "ERP, file shares and backups encrypted; order-to-cash stops; ransom demand and data-leak extortion",
+   "controls": [
+    "ctl-dsc-02",
+    "ctl-dsc-03",
+    "ctl-dsc-04",
+    "ctl-dsc-05",
+    "ctl-dsc-09",
+    "ctl-dsc-19"
+   ],
+   "option": "Mitigate",
+   "match": "ransom|encrypt|shadow cop|vssadmin|lockbit|mass file",
+   "source": "Annual risk workshop 2027",
+   "actions": [
+    {
+     "id": "risk-ransomware-a1",
+     "text": "Make backups immutable (object lock) and separate the backup admin identity",
+     "owner": "per-a-helmy",
+     "due": "2027-05-15",
+     "status": "In progress"
+    },
+    {
+     "id": "risk-ransomware-a2",
+     "text": "Run a ransomware restore test of ERP from backup",
+     "owner": "per-cio",
+     "due": "2027-06-01",
+     "status": "Planned"
+    }
+   ],
+   "kri": [
+    {
+     "name": "Servers without healthy EDR",
+     "value": 3,
+     "threshold": 0,
+     "unit": "hosts"
+    },
+    {
+     "name": "Critical findings past SLA",
+     "value": 2,
+     "threshold": 0,
+     "unit": "findings"
+    }
+   ],
+   "status": "In treatment",
+   "reviewed": "2027-03-30",
+   "nextReview": "2027-06-30"
   },
   {
    "id": "risk-bec",
@@ -216,7 +264,47 @@
     "svc-mail",
     "proc-p2p"
    ],
-   "treatment": "Call-back verification for bank-detail changes, MFA, mail filtering"
+   "treatment": "Call-back verification for bank-detail changes, MFA, mail filtering",
+   "category": "Fraud",
+   "threat": "BEC fraudsters impersonating suppliers and executives",
+   "vulnerability": "Bank-detail changes accepted by email; finance staff targeted by look-alike domains",
+   "consequence": "Fraudulent payment (typical loss 50k–400k USD), supplier dispute, regulator interest",
+   "controls": [
+    "ctl-dsc-14",
+    "ctl-dsc-15",
+    "ctl-dsc-06",
+    "ctl-dsc-08"
+   ],
+   "option": "Mitigate",
+   "match": "bec|invoice|payment|bank|wire|supplier|ceo fraud|reply-to",
+   "source": "Incident INC-2027-031 (supplier payment redirected)",
+   "actions": [
+    {
+     "id": "risk-bec-a1",
+     "text": "Enforce call-back to a known number for every bank-detail change",
+     "owner": "per-cfo",
+     "due": "2027-04-30",
+     "status": "Done"
+    },
+    {
+     "id": "risk-bec-a2",
+     "text": "Add look-alike domain monitoring for corp.example",
+     "owner": "per-ciso",
+     "due": "2027-05-31",
+     "status": "In progress"
+    }
+   ],
+   "kri": [
+    {
+     "name": "Bank-detail change requests by email this quarter",
+     "value": 7,
+     "threshold": 3,
+     "unit": "requests"
+    }
+   ],
+   "status": "In treatment",
+   "reviewed": "2027-03-30",
+   "nextReview": "2027-06-30"
   },
   {
    "id": "risk-identity",
@@ -227,7 +315,47 @@
    "assets": [
     "svc-identity"
    ],
-   "treatment": "Tiering, PAWs, FIDO2 for admins, break-glass monitoring"
+   "treatment": "Tiering, PAWs, FIDO2 for admins, break-glass monitoring",
+   "category": "Cyber attack",
+   "threat": "Attacker with stolen admin credentials (AD or Entra ID)",
+   "vulnerability": "Admins log on to workstations; some service accounts privileged with old passwords",
+   "consequence": "Domain-wide compromise: every system, mailbox and backup is reachable",
+   "controls": [
+    "ctl-dsc-06",
+    "ctl-dsc-02",
+    "ctl-dsc-21",
+    "ctl-dsc-07"
+   ],
+   "option": "Mitigate",
+   "match": "lsass|dcsync|pass-the-hash|ntlm|golden|admin|privilege|replication|mimikatz",
+   "source": "Penetration test 2026-11",
+   "actions": [
+    {
+     "id": "risk-identity-a1",
+     "text": "Deploy privileged access workstations for Tier 0",
+     "owner": "per-a-helmy",
+     "due": "2027-07-31",
+     "status": "In progress"
+    },
+    {
+     "id": "risk-identity-a2",
+     "text": "Rotate service-account passwords and move to gMSA",
+     "owner": "per-a-helmy",
+     "due": "2027-05-31",
+     "status": "Planned"
+    }
+   ],
+   "kri": [
+    {
+     "name": "Privileged accounts without phishing-resistant MFA",
+     "value": 4,
+     "threshold": 0,
+     "unit": "accounts"
+    }
+   ],
+   "status": "In treatment",
+   "reviewed": "2027-03-30",
+   "nextReview": "2027-06-30"
   },
   {
    "id": "risk-portal",
@@ -238,7 +366,40 @@
    "assets": [
     "svc-portal"
    ],
-   "treatment": "WAF, patch SLA 7 days for critical, quarterly pentest"
+   "treatment": "WAF, patch SLA 7 days for critical, quarterly pentest",
+   "category": "Cyber attack",
+   "threat": "Opportunistic and targeted attackers scanning the internet",
+   "vulnerability": "Customer portal and API on the internet; framework CVEs patched late",
+   "consequence": "Customer data exposure, portal outage, contractual penalties",
+   "controls": [
+    "ctl-dsc-03",
+    "ctl-dsc-04",
+    "ctl-dsc-07",
+    "ctl-dsc-08"
+   ],
+   "option": "Mitigate",
+   "match": "sql|injection|xss|web shell|portal|exploit|cve-|traversal|scan",
+   "source": "Vulnerability scan 2027-02",
+   "actions": [
+    {
+     "id": "risk-portal-a1",
+     "text": "Put the portal API behind the WAF in blocking mode",
+     "owner": "per-a-farouk",
+     "due": "2027-05-15",
+     "status": "In progress"
+    }
+   ],
+   "kri": [
+    {
+     "name": "Internet-facing critical vulnerabilities open",
+     "value": 1,
+     "threshold": 0,
+     "unit": "findings"
+    }
+   ],
+   "status": "In treatment",
+   "reviewed": "2027-03-30",
+   "nextReview": "2027-06-30"
   },
   {
    "id": "risk-insider",
@@ -250,7 +411,40 @@
     "svc-files",
     "proc-jml"
    ],
-   "treatment": "Leaver checklist, DLP, access reviews"
+   "treatment": "Leaver checklist, DLP, access reviews",
+   "category": "Insider",
+   "threat": "Leavers and privileged insiders",
+   "vulnerability": "Leaver access removed late; bulk download not alerted for all shares",
+   "consequence": "Customer lists and pricing leaked to a competitor",
+   "controls": [
+    "ctl-dsc-13",
+    "ctl-dsc-07",
+    "ctl-dsc-12",
+    "ctl-dsc-20"
+   ],
+   "option": "Mitigate",
+   "match": "insider|leaver|dlp|bulk download|usb|personal mail|exfil",
+   "source": "HR case HR-0505",
+   "actions": [
+    {
+     "id": "risk-insider-a1",
+     "text": "Same-day access removal for leavers (HR → IT automation)",
+     "owner": "per-a-mansour",
+     "due": "2027-06-15",
+     "status": "In progress"
+    }
+   ],
+   "kri": [
+    {
+     "name": "Leaver accounts still enabled after last day",
+     "value": 2,
+     "threshold": 0,
+     "unit": "accounts"
+    }
+   ],
+   "status": "In treatment",
+   "reviewed": "2027-03-30",
+   "nextReview": "2027-06-30"
   },
   {
    "id": "risk-supplier",
@@ -261,7 +455,1118 @@
    "assets": [
     "site-partners"
    ],
-   "treatment": "Third-party tiering, partner VPN segmentation"
+   "treatment": "Third-party tiering, partner VPN segmentation",
+   "category": "Third party",
+   "threat": "Compromised supplier or partner network",
+   "vulnerability": "Partner VPN lands in a broad network segment; supplier security not reviewed yearly",
+   "consequence": "Attacker reaches internal servers through a trusted path",
+   "controls": [
+    "ctl-dsc-15",
+    "ctl-dsc-08",
+    "ctl-dsc-16"
+   ],
+   "option": "Mitigate",
+   "match": "partner|supplier|vendor|third.party|vpn",
+   "source": "Supplier review 2027-Q1",
+   "actions": [
+    {
+     "id": "risk-supplier-a1",
+     "text": "Restrict partner VPN to named application ports",
+     "owner": "per-a-soliman",
+     "due": "2027-05-30",
+     "status": "Planned"
+    }
+   ],
+   "kri": [
+    {
+     "name": "Tier-1 suppliers without a current assessment",
+     "value": 3,
+     "threshold": 0,
+     "unit": "suppliers"
+    }
+   ],
+   "status": "In treatment",
+   "reviewed": "2027-03-30",
+   "nextReview": "2027-06-30"
+  },
+  {
+   "id": "risk-cloud-misconfig",
+   "title": "Cloud misconfiguration exposes customer data",
+   "category": "Cyber attack",
+   "owner": "per-cio",
+   "likelihood": 3,
+   "impact": 4,
+   "assets": [
+    "svc-cloud",
+    "svc-portal"
+   ],
+   "threat": "Internet scanners looking for open storage and keys",
+   "vulnerability": "Storage and security groups changed outside change control; no posture scanning",
+   "consequence": "Customer files readable from the internet; breach notification",
+   "controls": [
+    "ctl-dsc-01",
+    "ctl-dsc-07",
+    "ctl-dsc-08",
+    "ctl-dsc-12"
+   ],
+   "option": "Mitigate",
+   "treatment": "Cloud security posture checks, deny public storage by policy, keys in a vault",
+   "actions": [
+    {
+     "id": "risk-cloud-misconfig-a1",
+     "text": "Enable an organisation policy that blocks public buckets",
+     "owner": "per-a-helmy",
+     "due": "2027-05-10",
+     "status": "In progress"
+    },
+    {
+     "id": "risk-cloud-misconfig-a2",
+     "text": "Weekly posture report to the cloud owner",
+     "owner": "per-ciso",
+     "due": "2027-05-31",
+     "status": "Planned"
+    }
+   ],
+   "kri": [
+    {
+     "name": "Public storage resources",
+     "value": 1,
+     "threshold": 0,
+     "unit": "resources"
+    },
+    {
+     "name": "Access keys older than 90 days",
+     "value": 5,
+     "threshold": 0,
+     "unit": "keys"
+    }
+   ],
+   "match": "cloud|s3|bucket|blob|aws|azure|storage|access key|cloudtrail",
+   "source": "Cloud review 2027-03",
+   "status": "In treatment",
+   "reviewed": "2027-03-30",
+   "nextReview": "2027-06-30"
+  },
+  {
+   "id": "risk-ddos",
+   "title": "DDoS takes the customer portal offline",
+   "category": "Availability",
+   "owner": "per-a-farouk",
+   "likelihood": 3,
+   "impact": 3,
+   "assets": [
+    "svc-portal",
+    "svc-network"
+   ],
+   "threat": "Hacktivists and extortion groups",
+   "vulnerability": "Single ISP link; no upstream scrubbing for the portal",
+   "consequence": "Portal unavailable for hours; lost orders and SLA credits",
+   "controls": [
+    "ctl-dsc-19",
+    "ctl-dsc-08"
+   ],
+   "option": "Transfer",
+   "treatment": "Contract an upstream DDoS scrubbing service; keep a static maintenance page on a CDN",
+   "actions": [
+    {
+     "id": "risk-ddos-a1",
+     "text": "Sign DDoS protection add-on with the ISP",
+     "owner": "per-a-soliman",
+     "due": "2027-06-30",
+     "status": "Planned"
+    }
+   ],
+   "kri": [
+    {
+     "name": "Portal minutes down this quarter (all causes)",
+     "value": 42,
+     "threshold": 60,
+     "unit": "minutes"
+    }
+   ],
+   "match": "ddos|flood|amplification|syn flood|botnet",
+   "source": "Business impact analysis 2027",
+   "status": "In treatment",
+   "reviewed": "2027-03-30",
+   "nextReview": "2027-06-30"
+  },
+  {
+   "id": "risk-misdirected-data",
+   "title": "Sensitive data emailed or shared externally by mistake",
+   "category": "Data protection",
+   "owner": "per-a-osman",
+   "likelihood": 4,
+   "impact": 3,
+   "assets": [
+    "svc-mail",
+    "proc-o2c"
+   ],
+   "threat": "Employee error",
+   "vulnerability": "No DLP block for customer data to personal mail; auto-complete picks external addresses",
+   "consequence": "Personal data disclosed; notification to regulator and customers",
+   "controls": [
+    "ctl-dsc-13",
+    "ctl-dsc-14",
+    "ctl-dsc-20"
+   ],
+   "option": "Mitigate",
+   "treatment": "DLP policy for customer IDs and card-like numbers; external-recipient warning banner",
+   "actions": [
+    {
+     "id": "risk-misdirected-data-a1",
+     "text": "DLP rules in block mode for finance and sales",
+     "owner": "per-a-osman",
+     "due": "2027-05-31",
+     "status": "In progress"
+    }
+   ],
+   "kri": [
+    {
+     "name": "DLP incidents with personal data this month",
+     "value": 6,
+     "threshold": 4,
+     "unit": "incidents"
+    }
+   ],
+   "match": "dlp|external share|forward|personal mail|misdirect|sensitive",
+   "source": "Privacy audit 2026",
+   "status": "In treatment",
+   "reviewed": "2027-03-30",
+   "nextReview": "2027-06-30"
+  },
+  {
+   "id": "risk-edge-vpn",
+   "title": "Edge VPN appliance exploited before a patch is applied",
+   "category": "Cyber attack",
+   "owner": "per-a-helmy",
+   "likelihood": 3,
+   "impact": 5,
+   "assets": [
+    "svc-network",
+    "svc-identity"
+   ],
+   "threat": "Exploit groups weaponising edge-device CVEs within days",
+   "vulnerability": "Appliance patched in the monthly window; admin interface reachable from the internet",
+   "consequence": "Attacker inside the network with VPN user credentials",
+   "controls": [
+    "ctl-dsc-03",
+    "ctl-dsc-04",
+    "ctl-dsc-08",
+    "ctl-dsc-22"
+   ],
+   "option": "Mitigate",
+   "treatment": "Emergency patch path for KEV-listed edge CVEs (72 h), admin UI internal only",
+   "actions": [
+    {
+     "id": "risk-edge-vpn-a1",
+     "text": "Remove internet access to the EdgeGate admin interface (8443)",
+     "owner": "per-a-helmy",
+     "due": "2027-04-20",
+     "status": "Done"
+    },
+    {
+     "id": "risk-edge-vpn-a2",
+     "text": "72-hour emergency patch procedure for KEV edge CVEs",
+     "owner": "per-ciso",
+     "due": "2027-05-15",
+     "status": "In progress"
+    }
+   ],
+   "kri": [
+    {
+     "name": "KEV-listed CVEs open on edge devices",
+     "value": 1,
+     "threshold": 0,
+     "unit": "findings"
+    }
+   ],
+   "match": "vpn|edgegate|appliance|8443|edge device",
+   "source": "Threat intel bulletin 2027-03",
+   "status": "In treatment",
+   "reviewed": "2027-03-30",
+   "nextReview": "2027-06-30"
+  },
+  {
+   "id": "risk-legacy-dc",
+   "title": "Legacy 2012 R2 domain controller compromised",
+   "category": "Cyber attack",
+   "owner": "per-ciso",
+   "likelihood": 2,
+   "impact": 5,
+   "assets": [
+    "svc-identity"
+   ],
+   "threat": "Attackers exploiting old Netlogon/Kerberos weaknesses",
+   "vulnerability": "Unsupported OS kept for a line-of-business app (exception exc-2027-004)",
+   "consequence": "Full domain compromise from one host",
+   "controls": [
+    "ctl-dsc-21",
+    "ctl-dsc-03",
+    "ctl-dsc-07"
+   ],
+   "option": "Accept",
+   "treatment": "Time-limited acceptance until migration MIG-17; isolated by firewall and monitored by Netlogon detections",
+   "actions": [
+    {
+     "id": "risk-legacy-dc-a1",
+     "text": "Complete migration MIG-17 and decommission DC-0410",
+     "owner": "per-a-helmy",
+     "due": "2027-09-30",
+     "status": "In progress"
+    }
+   ],
+   "kri": [
+    {
+     "name": "Days until the acceptance expires",
+     "value": 120,
+     "threshold": 30,
+     "unit": "days"
+    }
+   ],
+   "match": "netlogon|zerologon|dc-0410|2012 r2",
+   "source": "Exception register",
+   "status": "Accepted",
+   "reviewed": "2027-03-30",
+   "nextReview": "2027-06-30"
+  },
+  {
+   "id": "risk-payroll-diversion",
+   "title": "Salary payments diverted through HR self-service takeover",
+   "category": "Fraud",
+   "owner": "per-cfo",
+   "likelihood": 3,
+   "impact": 4,
+   "assets": [
+    "svc-payroll",
+    "proc-payroll"
+   ],
+   "threat": "Fraudsters phishing employees before payday",
+   "vulnerability": "Bank details changeable in self-service with password only",
+   "consequence": "Salaries paid to mule accounts; staff hardship; repayment",
+   "controls": [
+    "ctl-dsc-06",
+    "ctl-dsc-14",
+    "ctl-dsc-08"
+   ],
+   "option": "Mitigate",
+   "treatment": "MFA and a 48-hour hold with email confirmation for bank-detail changes",
+   "actions": [
+    {
+     "id": "risk-payroll-diversion-a1",
+     "text": "48-hour hold and notification for bank-detail changes",
+     "owner": "per-d-kamal",
+     "due": "2027-05-01",
+     "status": "Done"
+    }
+   ],
+   "kri": [
+    {
+     "name": "Bank-detail changes in the last payroll cycle",
+     "value": 11,
+     "threshold": 15,
+     "unit": "changes"
+    }
+   ],
+   "match": "payroll|bank detail|direct deposit|salary|self-service",
+   "source": "Fraud review 2027",
+   "status": "In treatment",
+   "reviewed": "2027-03-30",
+   "nextReview": "2027-06-30"
+  },
+  {
+   "id": "risk-ot-wms",
+   "title": "Warehouse automation (OT/WMS) disrupted by malware",
+   "category": "Availability",
+   "owner": "per-coo",
+   "likelihood": 2,
+   "impact": 5,
+   "assets": [
+    "svc-wms"
+   ],
+   "threat": "Ransomware spreading from IT to OT; careless vendor laptops",
+   "vulnerability": "Engineering workstation bridges IT and OT networks; vendor USB use",
+   "consequence": "Conveyors and picking stop; shipments delayed for days",
+   "controls": [
+    "ctl-dsc-19",
+    "ctl-dsc-12",
+    "ctl-dsc-07"
+   ],
+   "option": "Mitigate",
+   "treatment": "Segment OT behind an industrial DMZ; vendor access only through the jump host",
+   "actions": [
+    {
+     "id": "risk-ot-wms-a1",
+     "text": "Industrial DMZ between IT and the logistics hub",
+     "owner": "per-a-helmy",
+     "due": "2027-08-31",
+     "status": "Planned"
+    },
+    {
+     "id": "risk-ot-wms-a2",
+     "text": "USB control on engineering workstations",
+     "owner": "per-a-helmy",
+     "due": "2027-05-31",
+     "status": "In progress"
+    }
+   ],
+   "kri": [
+    {
+     "name": "IT→OT connections not through the jump host",
+     "value": 14,
+     "threshold": 0,
+     "unit": "flows/day"
+    }
+   ],
+   "match": "ot\\b|modbus|plc|scada|wms|conveyor|industrial|logistics hub",
+   "source": "OT assessment 2026",
+   "status": "In treatment",
+   "reviewed": "2027-03-30",
+   "nextReview": "2027-06-30"
+  },
+  {
+   "id": "risk-cicd-supply",
+   "title": "Build pipeline or code repository compromised",
+   "category": "Supply chain",
+   "owner": "per-a-farouk",
+   "likelihood": 2,
+   "impact": 5,
+   "assets": [
+    "svc-build",
+    "proc-release"
+   ],
+   "threat": "Attackers stealing CI/CD tokens to plant malicious code",
+   "vulnerability": "Long-lived deploy tokens; self-hosted runners with broad network access",
+   "consequence": "Malicious release shipped to customers; secrets leaked",
+   "controls": [
+    "ctl-dsc-12",
+    "ctl-dsc-06",
+    "ctl-dsc-07",
+    "ctl-dsc-15"
+   ],
+   "option": "Mitigate",
+   "treatment": "Short-lived OIDC tokens, signed releases, isolated runners, secret scanning",
+   "actions": [
+    {
+     "id": "risk-cicd-supply-a1",
+     "text": "Replace static deploy tokens with OIDC federation",
+     "owner": "per-a-farouk",
+     "due": "2027-06-30",
+     "status": "In progress"
+    }
+   ],
+   "kri": [
+    {
+     "name": "Secrets found in repositories this month",
+     "value": 2,
+     "threshold": 0,
+     "unit": "secrets"
+    }
+   ],
+   "match": "ci/cd|pipeline|build|runner|repository|deploy token|secret|github",
+   "source": "Engineering security review",
+   "status": "In treatment",
+   "reviewed": "2027-03-30",
+   "nextReview": "2027-06-30"
+  },
+  {
+   "id": "risk-shadow-ai",
+   "title": "Unsanctioned SaaS and AI tools leak confidential data",
+   "category": "Data protection",
+   "owner": "per-a-osman",
+   "likelihood": 4,
+   "impact": 3,
+   "assets": [
+    "svc-workplace"
+   ],
+   "threat": "Employees pasting confidential data into unapproved tools",
+   "vulnerability": "No CASB; approved alternatives not well known",
+   "consequence": "Confidential data stored by third parties without contracts",
+   "controls": [
+    "ctl-dsc-13",
+    "ctl-dsc-15",
+    "ctl-dsc-17"
+   ],
+   "option": "Mitigate",
+   "treatment": "Approved AI assistant with a data-processing agreement; block high-risk categories at the proxy",
+   "actions": [
+    {
+     "id": "risk-shadow-ai-a1",
+     "text": "Publish the approved AI tools list and block the rest",
+     "owner": "per-ciso",
+     "due": "2027-05-15",
+     "status": "Done"
+    }
+   ],
+   "kri": [
+    {
+     "name": "Users of blocked AI/SaaS tools this month",
+     "value": 9,
+     "threshold": 5,
+     "unit": "users"
+    }
+   ],
+   "match": "shadow|saas|ai assistant|unsanctioned|quicknotes",
+   "source": "Proxy review 2027-04",
+   "status": "In treatment",
+   "reviewed": "2027-03-30",
+   "nextReview": "2027-06-30"
+  },
+  {
+   "id": "risk-oauth-consent",
+   "title": "Malicious OAuth app gains mailbox and file access",
+   "category": "Cyber attack",
+   "owner": "per-ciso",
+   "likelihood": 3,
+   "impact": 4,
+   "assets": [
+    "svc-mail",
+    "svc-identity"
+   ],
+   "threat": "Consent-phishing campaigns",
+   "vulnerability": "Users may consent to apps that request Mail.Read and Files.Read.All",
+   "consequence": "Silent long-term access to mail and files that survives password resets",
+   "controls": [
+    "ctl-dsc-06",
+    "ctl-dsc-08",
+    "ctl-dsc-14"
+   ],
+   "option": "Mitigate",
+   "treatment": "Admin consent workflow for high-risk scopes; weekly review of new grants",
+   "actions": [
+    {
+     "id": "risk-oauth-consent-a1",
+     "text": "Require admin approval for Mail.* and Files.* scopes",
+     "owner": "per-a-helmy",
+     "due": "2027-04-25",
+     "status": "Done"
+    }
+   ],
+   "kri": [
+    {
+     "name": "New OAuth grants with high-risk scopes",
+     "value": 1,
+     "threshold": 0,
+     "unit": "grants"
+    }
+   ],
+   "match": "oauth|consent|app registration|mail.read|files.read",
+   "source": "Incident (pdf-viewer-pro grant)",
+   "status": "In treatment",
+   "reviewed": "2027-03-30",
+   "nextReview": "2027-06-30"
+  },
+  {
+   "id": "risk-lost-device",
+   "title": "Lost or stolen laptop exposes company data",
+   "category": "Data protection",
+   "owner": "per-a-helmy",
+   "likelihood": 3,
+   "impact": 3,
+   "assets": [
+    "svc-workplace"
+   ],
+   "threat": "Theft while travelling; loss",
+   "vulnerability": "A few laptops without full-disk encryption; local admin on some",
+   "consequence": "Data on the device readable; possible notification",
+   "controls": [
+    "ctl-dsc-20",
+    "ctl-dsc-01",
+    "ctl-dsc-02"
+   ],
+   "option": "Mitigate",
+   "treatment": "Encryption enforced by MDM; remote wipe; no local data for sensitive roles",
+   "actions": [
+    {
+     "id": "risk-lost-device-a1",
+     "text": "Encrypt the remaining laptops and block non-compliant devices",
+     "owner": "per-a-helmy",
+     "due": "2027-05-31",
+     "status": "In progress"
+    }
+   ],
+   "kri": [
+    {
+     "name": "Laptops without full-disk encryption",
+     "value": 4,
+     "threshold": 0,
+     "unit": "devices"
+    }
+   ],
+   "match": "lost|stolen|laptop|usb|removable|encryption",
+   "source": "Asset audit 2027-03",
+   "status": "In treatment",
+   "reviewed": "2027-03-30",
+   "nextReview": "2027-06-30"
+  },
+  {
+   "id": "risk-backup-restore",
+   "title": "Backups fail or cannot be restored when needed",
+   "category": "Availability",
+   "owner": "per-cio",
+   "likelihood": 3,
+   "impact": 5,
+   "assets": [
+    "svc-backup",
+    "svc-erp",
+    "svc-files"
+   ],
+   "threat": "Ransomware, operator error, silent backup failures",
+   "vulnerability": "Restore tests irregular; some servers without recent successful backups",
+   "consequence": "Permanent data loss or long outage after an incident",
+   "controls": [
+    "ctl-dsc-05",
+    "ctl-dsc-19"
+   ],
+   "option": "Mitigate",
+   "treatment": "Monthly restore tests with evidence; alert on any failed critical backup",
+   "actions": [
+    {
+     "id": "risk-backup-restore-a1",
+     "text": "Monthly restore test for ERP and file servers",
+     "owner": "per-a-helmy",
+     "due": "2027-05-31",
+     "status": "In progress"
+    }
+   ],
+   "kri": [
+    {
+     "name": "Critical servers without a successful backup in 7 days",
+     "value": 2,
+     "threshold": 0,
+     "unit": "servers"
+    }
+   ],
+   "match": "backup|restore|vss|shadow cop|wbadmin",
+   "source": "DR test 2027-02",
+   "status": "In treatment",
+   "reviewed": "2027-03-30",
+   "nextReview": "2027-06-30"
+  },
+  {
+   "id": "risk-mfa-fatigue",
+   "title": "MFA fatigue or token theft leads to account takeover",
+   "category": "Cyber attack",
+   "owner": "per-ciso",
+   "likelihood": 4,
+   "impact": 4,
+   "assets": [
+    "svc-identity",
+    "svc-mail"
+   ],
+   "threat": "Attackers with phished passwords spamming push prompts or stealing session tokens",
+   "vulnerability": "Push MFA without number matching for some users; long session lifetime",
+   "consequence": "Mailbox and SaaS takeover; BEC from a real internal account",
+   "controls": [
+    "ctl-dsc-06",
+    "ctl-dsc-14",
+    "ctl-dsc-08"
+   ],
+   "option": "Mitigate",
+   "treatment": "Number matching, phishing-resistant MFA for admins and finance, token protection",
+   "actions": [
+    {
+     "id": "risk-mfa-fatigue-a1",
+     "text": "Turn on number matching for all push MFA",
+     "owner": "per-a-helmy",
+     "due": "2027-04-30",
+     "status": "Done"
+    },
+    {
+     "id": "risk-mfa-fatigue-a2",
+     "text": "FIDO2 keys for finance and admins",
+     "owner": "per-ciso",
+     "due": "2027-06-30",
+     "status": "In progress"
+    }
+   ],
+   "kri": [
+    {
+     "name": "Push prompts denied/ignored per week",
+     "value": 37,
+     "threshold": 20,
+     "unit": "prompts"
+    }
+   ],
+   "match": "mfa|push|fatigue|impossible travel|sign-in|token|session",
+   "source": "Identity review 2027-Q1",
+   "status": "In treatment",
+   "reviewed": "2027-03-30",
+   "nextReview": "2027-06-30"
+  },
+  {
+   "id": "risk-breach-notification",
+   "title": "Personal-data breach not notified within legal deadlines",
+   "category": "Compliance",
+   "owner": "per-h-awad",
+   "likelihood": 2,
+   "impact": 4,
+   "assets": [
+    "svc-secops",
+    "proc-onboarding"
+   ],
+   "threat": "Slow escalation from SOC to Legal/DPO",
+   "vulnerability": "SOC playbooks did not name the DPO step; no 72-hour clock in tooling",
+   "consequence": "Regulatory fines (GDPR, Egypt PDPL) and loss of trust",
+   "controls": [
+    "ctl-dsc-16",
+    "ctl-dsc-17",
+    "ctl-dsc-09"
+   ],
+   "option": "Mitigate",
+   "treatment": "Breach clock in the incident process; DPO on the major-incident call list",
+   "actions": [
+    {
+     "id": "risk-breach-notification-a1",
+     "text": "Add the DPO decision step to every data-exposure playbook",
+     "owner": "per-a-osman",
+     "due": "2027-04-30",
+     "status": "Done"
+    }
+   ],
+   "kri": [
+    {
+     "name": "Data-exposure incidents without a DPO decision",
+     "value": 0,
+     "threshold": 0,
+     "unit": "incidents"
+    }
+   ],
+   "match": "personal data|pii|privacy|gdpr|pdpl|data exposure",
+   "source": "Compliance audit 2026",
+   "status": "In treatment",
+   "reviewed": "2027-03-30",
+   "nextReview": "2027-06-30"
+  },
+  {
+   "id": "risk-logging-gap",
+   "title": "Missing or tampered logs prevent detection and investigation",
+   "category": "Detection",
+   "owner": "per-ciso",
+   "likelihood": 3,
+   "impact": 4,
+   "assets": [
+    "svc-secops"
+   ],
+   "threat": "Attackers clearing logs or disabling sensors",
+   "vulnerability": "Some servers not onboarded to the SIEM; EDR tamper alerts not tested",
+   "consequence": "Attacks go unseen; investigations cannot prove scope",
+   "controls": [
+    "ctl-dsc-07",
+    "ctl-dsc-08",
+    "ctl-dsc-10"
+   ],
+   "option": "Mitigate",
+   "treatment": "Log-source health dashboard, tamper-protection on EDR, alert on log clearing",
+   "actions": [
+    {
+     "id": "risk-logging-gap-a1",
+     "text": "Onboard remaining servers to the SIEM",
+     "owner": "per-soc-de",
+     "due": "2027-05-31",
+     "status": "In progress"
+    }
+   ],
+   "kri": [
+    {
+     "name": "Assets with no logs in 24 h",
+     "value": 6,
+     "threshold": 0,
+     "unit": "assets"
+    }
+   ],
+   "match": "log clear|audit log|1102|logging disabled|tamper|edr-freeze|agent suspended",
+   "source": "SOC maturity assessment",
+   "status": "In treatment",
+   "reviewed": "2027-03-30",
+   "nextReview": "2027-06-30"
+  },
+  {
+   "id": "risk-soc-overload",
+   "title": "Alert overload makes the SOC miss real attacks",
+   "category": "Detection",
+   "owner": "per-ciso",
+   "likelihood": 3,
+   "impact": 4,
+   "assets": [
+    "svc-secops"
+   ],
+   "threat": "High alert volume and noisy rules",
+   "vulnerability": "Many rules never tuned; L1 staffing thin on night shift",
+   "consequence": "Real attacks closed as false positives or left past SLA",
+   "controls": [
+    "ctl-dsc-08",
+    "ctl-dsc-10"
+   ],
+   "option": "Mitigate",
+   "treatment": "Tune the noisiest rules monthly; SLA dashboards; escalation drills",
+   "actions": [
+    {
+     "id": "risk-soc-overload-a1",
+     "text": "Monthly tuning review of the 10 noisiest rules",
+     "owner": "per-soc-de",
+     "due": "2027-05-31",
+     "status": "In progress"
+    }
+   ],
+   "kri": [
+    {
+     "name": "Real attacks missed or late in SentinelDesk (live)",
+     "value": "live:missed",
+     "threshold": 0,
+     "unit": "alerts"
+    }
+   ],
+   "match": "",
+   "source": "SOC metrics review",
+   "status": "In treatment",
+   "reviewed": "2027-03-30",
+   "nextReview": "2027-06-30"
+  },
+  {
+   "id": "risk-api-abuse",
+   "title": "Customer API abused through broken access control",
+   "category": "Cyber attack",
+   "owner": "per-a-farouk",
+   "likelihood": 3,
+   "impact": 4,
+   "assets": [
+    "svc-portal"
+   ],
+   "threat": "Scrapers and fraudsters enumerating object IDs",
+   "vulnerability": "Object-level authorisation inconsistent across endpoints; weak rate limits",
+   "consequence": "Other customers' orders and invoices exposed",
+   "controls": [
+    "ctl-dsc-03",
+    "ctl-dsc-07",
+    "ctl-dsc-08"
+   ],
+   "option": "Mitigate",
+   "treatment": "Authorisation checks on every object; rate limits per client; API security testing in CI",
+   "actions": [
+    {
+     "id": "risk-api-abuse-a1",
+     "text": "Add object-level authorisation tests to CI",
+     "owner": "per-a-farouk",
+     "due": "2027-06-15",
+     "status": "Planned"
+    }
+   ],
+   "kri": [
+    {
+     "name": "API requests rejected for authorisation per day",
+     "value": 120,
+     "threshold": 500,
+     "unit": "requests"
+    }
+   ],
+   "match": "api|idor|enumerat|scrap|rate limit|token",
+   "source": "Pentest 2026-11",
+   "status": "In treatment",
+   "reviewed": "2027-03-30",
+   "nextReview": "2027-06-30"
+  },
+  {
+   "id": "risk-data-extortion",
+   "title": "Data theft and extortion without encryption",
+   "category": "Cyber attack",
+   "owner": "per-ciso",
+   "likelihood": 2,
+   "impact": 5,
+   "assets": [
+    "svc-files",
+    "svc-erp"
+   ],
+   "threat": "Extortion groups exfiltrating with cloud sync tools",
+   "vulnerability": "Egress to file-sharing sites allowed for all users",
+   "consequence": "Leak of customer and employee data; extortion demand",
+   "controls": [
+    "ctl-dsc-07",
+    "ctl-dsc-13",
+    "ctl-dsc-09"
+   ],
+   "option": "Mitigate",
+   "treatment": "Block unapproved file-sharing and sync tools; alert on large uploads",
+   "actions": [
+    {
+     "id": "risk-data-extortion-a1",
+     "text": "Proxy block for unapproved cloud-storage sites",
+     "owner": "per-a-helmy",
+     "due": "2027-05-15",
+     "status": "In progress"
+    }
+   ],
+   "kri": [
+    {
+     "name": "Uploads over 500 MB to uncategorised sites per week",
+     "value": 3,
+     "threshold": 1,
+     "unit": "uploads"
+    }
+   ],
+   "match": "exfil|rclone|mega|upload|archive|7z|staging",
+   "source": "Threat intel 2027",
+   "status": "In treatment",
+   "reviewed": "2027-03-30",
+   "nextReview": "2027-06-30"
+  },
+  {
+   "id": "risk-physical-access",
+   "title": "Unauthorised physical access to the server room",
+   "category": "Physical",
+   "owner": "per-a-hamed",
+   "likelihood": 2,
+   "impact": 4,
+   "assets": [
+    "svc-facilities",
+    "svc-network"
+   ],
+   "threat": "Tailgating visitors and contractors",
+   "vulnerability": "Shared contractor badge; door alarm not monitored after hours",
+   "consequence": "Hardware theft or rogue device on the core network",
+   "controls": [
+    "ctl-dsc-01"
+   ],
+   "option": "Mitigate",
+   "treatment": "Personal badges only, door-forced alarms to the SOC, visitor escort",
+   "actions": [
+    {
+     "id": "risk-physical-access-a1",
+     "text": "Replace the shared cleaning-crew badge with named badges",
+     "owner": "per-a-hamed",
+     "due": "2027-04-30",
+     "status": "Done"
+    }
+   ],
+   "kri": [
+    {
+     "name": "Shared or generic badges in use",
+     "value": 1,
+     "threshold": 0,
+     "unit": "badges"
+    }
+   ],
+   "match": "badge|tailgat|physical|server room|door",
+   "source": "Facilities audit",
+   "status": "In treatment",
+   "reviewed": "2027-03-30",
+   "nextReview": "2027-06-30"
+  },
+  {
+   "id": "risk-msp-remote",
+   "title": "Third-party remote access tool abused",
+   "category": "Third party",
+   "owner": "per-a-soliman",
+   "likelihood": 2,
+   "impact": 4,
+   "assets": [
+    "svc-network",
+    "svc-workplace"
+   ],
+   "threat": "Attackers abusing remote-support tools or compromised MSP accounts",
+   "vulnerability": "Several remote tools allowed; vendor accounts without MFA",
+   "consequence": "Silent attacker access to workstations and servers",
+   "controls": [
+    "ctl-dsc-15",
+    "ctl-dsc-06",
+    "ctl-dsc-21"
+   ],
+   "option": "Mitigate",
+   "treatment": "One approved remote tool with MFA and session recording; block the rest",
+   "actions": [
+    {
+     "id": "risk-msp-remote-a1",
+     "text": "Block unapproved remote-access tools by hash and domain",
+     "owner": "per-a-helmy",
+     "due": "2027-05-31",
+     "status": "Planned"
+    }
+   ],
+   "kri": [
+    {
+     "name": "Unapproved remote tools seen this month",
+     "value": 2,
+     "threshold": 0,
+     "unit": "tools"
+    }
+   ],
+   "match": "anydesk|teamviewer|remote access|screenconnect|msp|vishing",
+   "source": "Third-party review",
+   "status": "In treatment",
+   "reviewed": "2027-03-30",
+   "nextReview": "2027-06-30"
+  },
+  {
+   "id": "risk-cryptomining",
+   "title": "Cryptomining on servers or cloud raises cost",
+   "category": "Cyber attack",
+   "owner": "per-cio",
+   "likelihood": 3,
+   "impact": 2,
+   "assets": [
+    "svc-cloud",
+    "svc-build"
+   ],
+   "threat": "Opportunistic attackers exploiting exposed services",
+   "vulnerability": "Exposed services and leaked cloud keys",
+   "consequence": "Cloud bill spike; degraded performance",
+   "controls": [
+    "ctl-dsc-02",
+    "ctl-dsc-08"
+   ],
+   "option": "Mitigate",
+   "treatment": "Budget alerts, EDR on cloud hosts, block mining pools at the firewall",
+   "actions": [
+    {
+     "id": "risk-cryptomining-a1",
+     "text": "Cloud budget alerts at 120% of baseline",
+     "owner": "per-cio",
+     "due": "2027-04-30",
+     "status": "Done"
+    }
+   ],
+   "kri": [
+    {
+     "name": "Hosts contacting mining pools",
+     "value": 0,
+     "threshold": 0,
+     "unit": "hosts"
+    }
+   ],
+   "match": "miner|mining|stratum|xmrig|coin",
+   "source": "Cloud review 2027-03",
+   "status": "In treatment",
+   "reviewed": "2027-03-30",
+   "nextReview": "2027-06-30"
+  },
+  {
+   "id": "risk-kerberoast",
+   "title": "Service-account passwords cracked offline (Kerberoasting)",
+   "category": "Cyber attack",
+   "owner": "per-ciso",
+   "likelihood": 3,
+   "impact": 4,
+   "assets": [
+    "svc-identity"
+   ],
+   "threat": "Any domain user requesting service tickets",
+   "vulnerability": "Service accounts with old passwords and RC4 allowed",
+   "consequence": "Privileged service accounts taken over",
+   "controls": [
+    "ctl-dsc-06",
+    "ctl-dsc-21",
+    "ctl-dsc-08"
+   ],
+   "option": "Mitigate",
+   "treatment": "25+ character passwords or gMSA for service accounts; disable RC4; alert on ticket bursts",
+   "actions": [
+    {
+     "id": "risk-kerberoast-a1",
+     "text": "Disable RC4 for Kerberos where supported",
+     "owner": "per-a-helmy",
+     "due": "2027-06-30",
+     "status": "Planned"
+    }
+   ],
+   "kri": [
+    {
+     "name": "Service accounts with passwords older than 1 year",
+     "value": 8,
+     "threshold": 0,
+     "unit": "accounts"
+    }
+   ],
+   "match": "kerberoast|service ticket|4769|spn|rc4",
+   "source": "Pentest 2026-11",
+   "status": "In treatment",
+   "reviewed": "2027-03-30",
+   "nextReview": "2027-06-30"
+  },
+  {
+   "id": "risk-credential-phishing",
+   "title": "Employees give their credentials to phishing pages",
+   "category": "Cyber attack",
+   "owner": "per-ciso",
+   "likelihood": 5,
+   "impact": 3,
+   "assets": [
+    "svc-mail",
+    "svc-identity"
+   ],
+   "threat": "Mass and targeted phishing campaigns",
+   "vulnerability": "Look-alike login pages; users without phishing-resistant MFA",
+   "consequence": "Account takeover, BEC, data access",
+   "controls": [
+    "ctl-dsc-14",
+    "ctl-dsc-06",
+    "ctl-dsc-08"
+   ],
+   "option": "Mitigate",
+   "treatment": "Monthly phishing simulation, report button, URL rewriting, MFA",
+   "actions": [
+    {
+     "id": "risk-credential-phishing-a1",
+     "text": "Phishing simulation for all staff each month",
+     "owner": "per-a-osman",
+     "due": "2027-12-31",
+     "status": "In progress"
+    }
+   ],
+   "kri": [
+    {
+     "name": "Phishing simulation click rate",
+     "value": 8,
+     "threshold": 5,
+     "unit": "%"
+    }
+   ],
+   "match": "phish|credential|login page|harvest|lure|spoof",
+   "source": "Phishing simulation results",
+   "status": "In treatment",
+   "reviewed": "2027-03-30",
+   "nextReview": "2027-06-30"
+  },
+  {
+   "id": "risk-unsafe-change",
+   "title": "Unapproved or unsafe changes cause outage or exposure",
+   "category": "Operations",
+   "owner": "per-cio",
+   "likelihood": 3,
+   "impact": 3,
+   "assets": [
+    "proc-release",
+    "svc-network"
+   ],
+   "threat": "Engineers bypassing change control under time pressure",
+   "vulnerability": "Emergency changes not reviewed afterwards; firewall rules without expiry",
+   "consequence": "Outages and accidental exposure of internal services",
+   "controls": [
+    "ctl-dsc-12",
+    "ctl-dsc-21"
+   ],
+   "option": "Mitigate",
+   "treatment": "Post-implementation review for emergency changes; expiry dates on temporary rules",
+   "actions": [
+    {
+     "id": "risk-unsafe-change-a1",
+     "text": "Expiry date mandatory for temporary firewall rules",
+     "owner": "per-a-helmy",
+     "due": "2027-05-31",
+     "status": "In progress"
+    }
+   ],
+   "kri": [
+    {
+     "name": "Changes without an approved ticket this month",
+     "value": 3,
+     "threshold": 0,
+     "unit": "changes"
+    }
+   ],
+   "match": "change|firewall rule|unapproved|configuration|chg-",
+   "source": "Change audit 2027-Q1",
+   "status": "In treatment",
+   "reviewed": "2027-03-30",
+   "nextReview": "2027-06-30"
   }
  ],
  "changes": [

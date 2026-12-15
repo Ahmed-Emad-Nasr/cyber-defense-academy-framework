@@ -114,18 +114,18 @@ export function Replay({ a, c, st }: any) {
 /* ================================================================ Tickets (ITSM) + handover */
 export function Tickets({ pool, visible, st, simNow, soc, imp, fo, scen }: any) {
   const policy = soc?.alertSla; const now = nowOf(simNow);
-  const tk = ticketsOf(pool, st, now, policy).sort((x, y) => (x.status === "Resolved" ? 1 : 0) - (y.status === "Resolved" ? 1 : 0) || x.due - y.due);
+  const tk = ticketsOf(pool, st, now, policy, !simNow).sort((x, y) => (x.status === "Resolved" ? 1 : 0) - (y.status === "Resolved" ? 1 : 0) || x.due - y.due);
   const [show, setShow] = useState(false);
   const byK = new Map((pool as PAlert[]).map(a => [a.k, a]));
   const text = () => handover({
-    analyst: me(), shift: scen ? `Shift ${scen.id} · ${scen.title}` : "Practice queue", now: fmt(now),
-    open: (visible as PAlert[]).filter(a => !st.closed[a.k]), closed: Object.values(st.closed as Record<string, any>).filter(c => byK.has(c.k)).map(c => ({ a: byK.get(c.k)!, c })),
+    analyst: me(), shift: scen ? `Shift ${scen.id} · ${scen.title}` : "Practice queue", now: simNow ? `${fmt(now)} (company time)` : `written ${new Date().toLocaleString()}`,
+    open: (visible as PAlert[]).filter(a => st.owned[a.k] && !st.closed[a.k]), unassigned: (visible as PAlert[]).filter(a => !st.owned[a.k] && !st.closed[a.k]).length, closed: Object.values(st.closed as Record<string, any>).filter(c => byK.has(c.k)).map(c => ({ a: byK.get(c.k)!, c })),
     escalated: Object.entries(st.escalations as Record<string, any>).filter(([k]) => byK.has(k)).map(([k, e]) => ({ a: byK.get(k)!, note: e.note })),
     contained: st.contained, blocks: st.blocks, impacts: imp, followOns: fo,
   });
   return (
     <section>
-      <div class="px-panel dsh-head"><div><h1 class="px-h">Tickets (ITSM)</h1><p class="px-sub">Every alert you own opens an incident ticket with the company SLA: {policy ? Object.entries(policy).map(([k, v]) => `${sevName(k)} ${Number(v) >= 60 ? Number(v) / 60 + " h" : v + " min"}`).join(" · ") : ""}. {simNow ? "SLAs run on the shift clock." : "SLAs run on company alert time + your working time."}</p></div>
+      <div class="px-panel dsh-head"><div><h1 class="px-h">Tickets (ITSM)</h1><p class="px-sub">Every alert you own opens an incident ticket with the company SLA: {policy ? Object.entries(policy).map(([k, v]) => `${sevName(k)} ${Number(v) >= 60 ? Number(v) / 60 + " h" : v + " min"}`).join(" · ") : ""}. {simNow ? "SLAs run on the shift clock from the alert time." : "Outside a timed shift, each SLA starts when you take ownership."}</p></div>
         <button class="px-btn pri" onClick={() => setShow(!show)}>{show ? "Hide" : "Shift handover report"}</button></div>
       {show && <div class="px-panel"><h2>Shift handover</h2><pre class="px-pre">{text()}</pre><div class="px-row"><button class="px-btn sm" onClick={() => copy(text())}>Copy</button><button class="px-btn sm" onClick={() => download(`handover-${fmt(now).replace(/[: ]/g, "-")}.txt`, text(), "text/plain")}>Download .txt</button><button class="px-btn sm" onClick={() => print()}>Print</button></div></div>}
       {imp.length > 0 && <div class="px-panel tk-prb"><h2>Problem tickets from the business ({imp.length})</h2><table class="px-t"><tbody>{(imp as Impact[]).map(i => <tr><td class="px-nowrap">PRB-{i.id.slice(4)}</td><td>{i.text}</td><td class="bad">−{i.penalty} pts</td><td><a href={i.kind === "host" ? "#endpoint/" + encodeURIComponent(i.target) : "#firewall"}>Release</a></td></tr>)}</tbody></table></div>}

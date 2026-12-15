@@ -74,3 +74,14 @@ test("realistic queue: about 75% benign, deterministic, every false positive kep
   const share = fp / m.length; assert.ok(share > 0.72 && share < 0.78, String(share));
   assert.deepEqual(realisticMix(P.alerts).map(a => a.k), m.map(a => a.k));
 });
+
+test("practice queue: the SLA starts at ownership and never compares company dates with today", async () => {
+  const { slaState, tickets } = await import("../../src/lib/practice/world.ts");
+  const st = empty(); const now = Date.parse("2026-12-15T10:00:00Z");
+  const before = slaState(tpEndpoint, st, now, undefined, true); assert.equal(before.started, false); assert.equal(before.breached, false);
+  st.owned[tpEndpoint.k] = now - 5 * 6e4;
+  const s = slaState(tpEndpoint, st, now, { CRITICAL: 15, HIGH: 30, MEDIUM: 240, LOW: 1440 }, true);
+  assert.ok(s.started && !s.breached && s.left > 0 && s.left <= 1440 - 5, String(s.left));
+  st.owned[tpEndpoint.k] = now - 3000 * 6e4; assert.ok(slaState(tpEndpoint, st, now, undefined, true).breached);
+  assert.ok(tickets([tpEndpoint], st, now, undefined, true)[0].breached);
+});

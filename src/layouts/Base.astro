@@ -28,6 +28,7 @@ header.top nav a:hover{background:var(--panel)}header.top nav a[aria-current=pag
 .tbl-wrap,.table-wrap{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
 code{overflow-wrap:anywhere}img,svg,video{max-width:100%}
 h1,h2,h3{line-height:1.25;overflow-wrap:anywhere}
+.site-foot{border-top:1px solid var(--line);margin-top:40px;padding:18px;text-align:center;font-size:13px;color:var(--mut,#94a3b8)}.site-foot a{color:inherit;text-decoration:underline}
 @media (max-width:760px){header.top{padding:8px 12px;gap:6px}header.top nav{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}header.top nav::-webkit-scrollbar{display:none}.wrap{padding:16px 14px 56px}}
 .skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--panel);padding:8px;z-index:9}
 </style>
@@ -38,5 +39,6 @@ h1,h2,h3{line-height:1.25;overflow-wrap:anywhere}
 <nav aria-label="Main"><a href={`${root}index.html`}>Practice</a><a href={`${root}practice.html`}><b>SentinelDesk</b></a><a href={`${root}qbank.html`}>Question bank</a><a href={`${root}workbench.html`}>Workbench</a><a href={`${root}grc.html`}>GRC</a><a href={`${root}study.html`}>Study</a><a href={`${root}company.html`}>Company</a><a href={`${root}cmdb.html`}>CMDB</a><a href={`${root}detections.html`}>Detections</a><a href={`${root}vm/windows.html`}>VMs &amp; labs</a><a href={`${root}entities.html`}>Entities</a><a href={`${root}routes.html`}>All pages</a></nav></header>
 <script is:inline>(function(){var p=location.pathname.split("/").pop()||"index.html";document.querySelectorAll("header.top nav a").forEach(function(a){if((a.getAttribute("href")||"").split("/").pop().split("#")[0]===p)a.setAttribute("aria-current","page")})})()</script>
 <main id="main" class={wide ? "wrap wide" : "wrap"}><slot /></main>
+<footer class="site-foot"><p>Cyber Defense Academy Framework · built by <a href="https://ahmed-emad-nasr.github.io/ahmed.dev/" rel="author">Ahmed Emad Nasr</a> · <a href="https://github.com/Ahmed-Emad-Nasr/cyber-defense-academy-framework">Source</a> · <a href="https://ahmed-emad-nasr.github.io/">ahmed-emad-nasr.github.io</a> · fictional data, simulated integrations, progress stays in this browser.</p></footer>
 </body>
 </html>

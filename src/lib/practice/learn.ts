@@ -93,10 +93,11 @@ export function mistakes(alerts: PAlert[], closed: CR[]) {
 }
 
 /* ---------- handover ---------- */
-export function handover(o: { analyst: string; shift: string; now: string; open: PAlert[]; closed: { a: PAlert; c: CR }[]; escalated: { a: PAlert; note: string }[]; contained: string[]; blocks: { kind: string; value: string }[]; impacts: { text: string }[]; followOns: PAlert[] }) {
+export function handover(o: { analyst: string; shift: string; now: string; open: PAlert[]; unassigned?: number; closed: { a: PAlert; c: CR }[]; escalated: { a: PAlert; note: string }[]; contained: string[]; blocks: { kind: string; value: string }[]; impacts: { text: string }[]; followOns: PAlert[] }) {
   const L: string[] = [];
   L.push(`SHIFT HANDOVER — ${o.shift}`, `Analyst: ${o.analyst} · ${o.now}`, "");
-  L.push(`1. Open alerts (${o.open.length})`); for (const a of o.open.slice(0, 25)) L.push(`   - [${a.sev}] #${a.id} ${a.rule} (${a.t.slice(0, 16).replace("T", " ")})`); if (!o.open.length) L.push("   none");
+  L.push(`1. My open tickets — owned, not closed (${o.open.length})`); for (const a of o.open.slice(0, 25)) L.push(`   - [${a.sev}] #${a.id} ${a.rule} (${a.t.slice(0, 16).replace("T", " ")})`); if (!o.open.length) L.push("   none");
+  if (o.unassigned !== undefined) L.push(`   Unassigned alerts still in the queue: ${o.unassigned}`);
   L.push("", `2. Escalated to L2 (${o.escalated.length})`); for (const e of o.escalated) L.push(`   - #${e.a.id} ${e.a.rule}\n     note: ${e.note.replace(/\s+/g, " ").slice(0, 400)}`); if (!o.escalated.length) L.push("   none");
   const tp = o.closed.filter(x => x.c.verdict === "TP");
   L.push("", `3. Closed as true positive (${tp.length}) · false positive (${o.closed.length - tp.length})`); for (const x of tp.slice(0, 25)) L.push(`   - #${x.a.id} ${x.a.rule}${x.a.truth.iocs.length ? " · IOCs: " + x.a.truth.iocs.slice(0, 4).join(", ") : ""}`);

@@ -252,3 +252,4 @@ label.px-btn{display:inline-block;cursor:pointer;margin:6px 0}
 .rk-kri{font-size:12px;font-weight:800;text-transform:uppercase;border-radius:999px;padding:1px 9px}.rk-kri.green{background:#14532d;color:#bbf7d0}.rk-kri.amber{background:#713f12;color:#fde68a}.rk-kri.red{background:#7f1d1d;color:#fecaca}
 .inv-th button:disabled{cursor:default;color:inherit}
 .dsh-card .pg-bar{display:block}
+.px-credit{font-size:11.5px;color:var(--px-sub);margin:14px 0 4px;line-height:1.5}.px-credit a{color:var(--px-acc2)}

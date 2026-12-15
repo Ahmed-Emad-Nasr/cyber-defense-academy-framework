@@ -46,7 +46,7 @@ test("mistakes deck lists wrong answers and wrong verdicts with the explanation"
 
 test("handover report and instructor files", () => {
   const txt = handover({ analyst: "Student", shift: "S5", now: "2027-04-16 10:40", open: [a], closed: [{ a, c: rec(a, true, 0) }], escalated: [{ a, note: "LSASS dump on host, isolated" }], contained: ["WS-FIN-07"], blocks: [{ kind: "ip", value: "203.0.113.9" }], impacts: [], followOns: [] });
-  for (const s of ["SHIFT HANDOVER", "Open alerts (1)", "Escalated to L2 (1)", "WS-FIN-07", "203.0.113.9"]) assert.ok(txt.includes(s), s);
+  for (const s of ["SHIFT HANDOVER", "My open tickets — owned, not closed (1)", "Escalated to L2 (1)", "WS-FIN-07", "203.0.113.9"]) assert.ok(txt.includes(s), s);
   const p = validatePack({ format: "sentineldesk-shift-pack", mode: "S5", speed: 10, minutes: 40, injects: INJECT_LIBRARY });
   assert.ok(typeof p !== "string"); if (typeof p !== "string") { assert.equal(dueInjects(p, 13).length, 2); assert.equal(dueInjects(p, 0).length, 0); }
   assert.equal(typeof validatePack({ mode: "S5" }), "string"); assert.equal(typeof validatePack({ format: "sentineldesk-shift-pack", mode: "S1", speed: 7, minutes: 9999 }), "object");

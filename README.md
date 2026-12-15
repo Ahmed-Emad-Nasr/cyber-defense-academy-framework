@@ -2,236 +2,187 @@
 
 [![Validate and deploy](https://github.com/Ahmed-Emad-Nasr/cyber-defense-academy-framework/actions/workflows/pages.yml/badge.svg)](https://github.com/Ahmed-Emad-Nasr/cyber-defense-academy-framework/actions/workflows/pages.yml)
 
-**Live demo:** https://ahmed-emad-nasr.github.io/cyber-defense-academy-framework/
+**A free, offline-first cybersecurity training platform that puts a whole company's Security Operations Center in the browser.**
 
-An offline-first cybersecurity training platform covering SOC operations, incident response, threat hunting, digital forensics, detection engineering, and governance, risk and compliance (GRC). It runs entirely in the browser: no backend, no database. A build step (`npm run build`, Astro) produces the static site in `dist/`. Progress is saved locally, and the site can be installed as a PWA and used without internet after the first visit.
+**Live:** https://ahmed-emad-nasr.github.io/cyber-defense-academy-framework/ · **Author:** [Ahmed Emad Nasr](https://ahmed-emad-nasr.github.io/ahmed.dev/) · **Project page:** [ahmed.dev/projects/cyber-defense-academy](https://ahmed-emad-nasr.github.io/ahmed.dev/projects/cyber-defense-academy)
 
-![Practice home](docs/screenshots/practice.png)
+Students work realistic alerts in **SentinelDesk**: a SIEM, EDR, email gateway, threat intelligence platform, sandbox, SOAR, firewall and ITSM that all share one fictional company, one clock and one set of logs. Decisions have consequences. A missed attack comes back as the next stage of the intrusion, and isolating an innocent server raises a complaint from the business. Around it sit a 13,000-question bank, 202 packet captures and log files, labs for DFIR, threat hunting, detection engineering and GRC, and an instructor mode for running group shifts.
 
-## Features
+There is no backend, no database and no account. The site is static (GitHub Pages), runs from `file://` too, and works fully offline on a computer or a phone.
 
-- **Practice:** 12 modules with 12,517 learning items (lessons, labs, quizzes, glossary, investigation cases, written and interview questions), 9,282 of them auto-graded with explanations. Includes timed exams, a mistakes queue, and full-text search.
-- **CaseDesk (SOC investigation trainer):** 384 training alerts across L1–L3 queues, case management and handover notes, and a SOC Simulator with 45 scenarios (296 alerts). Every case and alert opens with a generated summary (who, what, when, where, what is at stake, evidence collected/missing, next three actions, related records, SLA and shift owner); the verdict and ATT&CK mapping appear only after you decide, and your own written summary is scored. Includes mock SIEM, EDR, TIP, and SOAR consoles, STIX 2.1 export, a Linux-style analyst terminal, and a simulated Windows workstation.
-- **Local query engine:** a teaching subset of Splunk SPL and Microsoft KQL that runs in the browser, with unsupported syntax reported as errors rather than ignored.
-- **SOC Workbench:** five multi-alert incident scenarios, a 200-alert alert-fatigue queue, Sigma, YARA, and Suricata rule testing against labelled events, IOC extraction, static malware triage, and tabletop exercises.
-- **GRC Lab:** 29 interactive simulations and 12 case files covering risk assessment, ALE/ROSI, Statement of Applicability, audit sampling, vendor risk, BIA, PCI DSS scoping, and DPIA.
-- **Specialist tracks:** 16 domains, including cloud, IAM, AppSec, CTI, DFIR, OT/IoT, Active Directory, and AI security.
-- **Training files:** 72 PCAP captures and 50 log files (Fresher to Senior) with step-by-step guides; the network pack also ships SHA-256 checksums. All data is synthetic and contains no malware.
-- **Dark Souls company model & CMDB:** a fictional company (`corp.example`) with sites, departments, people, accounts, services, policies, risks and changes, and a CMDB of every asset class (endpoints, servers, network, cloud, SaaS, identity, data, external assets, software and real CVEs) with owners, criticality, risk scores, log-source and detection coverage, and CSV/JSON import/export. Every alert, case and log row links to the entities behind it.
-- **Offline Study Coach:** rule-based hints and a transparent 100-point rubric for written answers. It is not an AI model and sends no data anywhere.
-
-| CaseDesk | SOC Workbench | GRC Lab |
-|---|---|---|
-| ![CaseDesk](docs/screenshots/casedesk.png) | ![SOC Workbench](docs/screenshots/workbench.png) | ![GRC Lab](docs/screenshots/grc.png) |
-
-## Roadmap
-
-The platform is being rebuilt as an Astro-based, company-in-a-box SOC academy. See [docs/plan.md](docs/plan.md) (phases and decisions), [docs/audit.md](docs/audit.md) (current state), [docs/open-questions.md](docs/open-questions.md) and [docs/coverage-gaps.md](docs/coverage-gaps.md).
-
-## Tech
-
-Astro 7 (static output) + TypeScript + Preact islands bundled as classic scripts, so the built site also works from `file://`. Content lives in `data/` (JSON validated by Zod); the legacy apps in `legacy/` are assembled with it at build time. Engines (query engine, header analyser, grading, storage) are TypeScript modules in `src/lib/`. A generated service worker provides offline caching. CI: typecheck → `npm run check:data` → `npm run build` → `npm test` → Playwright smoke (desktop + mobile, `file://` and offline) → deploy `dist/`.
-
-## Run locally
-
-No install: download the **cyber-defense-academy-offline** artifact from the latest GitHub Actions run, unzip it, and open `dist/index.html`.
-
-From source (Node.js ≥ 22.23): `npm install`, `npm run build`, then open `dist/index.html`, or run `start-offline.cmd` / `npm run preview` for localhost mode with the service worker.
-
-## Notes
-
-All scenarios, people, companies, and indicators are fictional, and every security integration is simulated. Product and course names belong to their owners; see [NOTICE.md](NOTICE.md). Copyright © 2026 Ahmed Emad Eldeen Nasr. All rights reserved; see [LICENSE](LICENSE).
-
-The full documentation in Arabic follows below.
+![SentinelDesk Log Search: beginner quick filters above a Splunk-style SPL search](docs/screenshots/sentineldesk-siem.webp)
 
 ---
 
-# منصة Cyber Defense Academy Framework
+## Contents
 
-موقع تدريبي ثابت يعمل داخل المتصفح، يجمع أسئلة الدبلومة، محاكاة شغل SOC، وتمارين عملية ببيانات تدريبية مصطنعة. لا يحتاج Backend أو قاعدة بيانات؛ التقدم يُحفظ محلياً في المتصفح.
+- [Highlights](#highlights)
+- [SentinelDesk — the SOC platform](#sentineldesk--the-soc-platform)
+- [Learning content](#learning-content)
+- [The company behind the alerts](#the-company-behind-the-alerts)
+- [Instructor mode](#instructor-mode)
+- [Your data: storage, backup and privacy](#your-data-storage-backup-and-privacy)
+- [Run it](#run-it)
+- [Deploy to GitHub Pages](#deploy-to-github-pages)
+- [Architecture](#architecture)
+- [Quality gates](#quality-gates)
+- [Content principles](#content-principles)
+- [Documentation](#documentation)
+- [License](#license)
 
-> **مهم:** المنصة للتدريب فقط. أسماء الأشخاص والشركات والأحداث ومؤشرات الاختراق في السيناريوهات بيانات خيالية. لا تتصل المنصة بـ SIEM أو EDR أو Firewall حقيقي، ولا تنفذ إجراءات أمنية على أجهزة فعلية.
+---
 
-## التشغيل
+## Highlights
 
-1. **بدون تثبيت:** نزّل artifact اسمه **cyber-defense-academy-offline** من آخر تشغيل في تبويب **Actions**، فكه، وافتح `dist/index.html`.
-   **من الكود:** ثبّت Node.js 22.23 أو أحدث، ثم `npm install` و`npm run build`، وافتح `dist/index.html`.
-2. صفحة Practice هي البوابة التي تحتوي على الموديولات والأسئلة؛ لذلك رابط **Practice questions** المحلي يرجع إلى هذه الصفحة.
-3. التنقل بين التطبيقات يتم من الشريط العلوي أو شريط الموبايل. داخل كل تطبيق، تغيّر روابط `#...` الصفحة الفرعية دون إعادة تحميل المستند.
-4. كل الصفحات لها كمان عناوين حقيقية (مثل `casedesk/tip/mitre.html` و`casedesk/cases/PA027.html` و`practice/m/10/18.html`) وقائمة بحث بكل الصفحات في `routes.html`؛ الروابط القديمة `#...` شغالة زي ما هي.
-
-يمكن فتح الموقع من مجلد محلي أو وضعه على استضافة ملفات ثابتة. عند الانتقال بين `file://` و`http(s)://` أو تغيير المتصفح/المسار، قد لا يظهر التقدم المحفوظ سابقاً؛ التخزين مرتبط بالمتصفح ومصدر الصفحة.
-
-## الرفع إلى GitHub Pages
-
-ملف `.github/workflows/pages.yml` عند كل push وpull request: يثبّت الحزم، يعمل typecheck، يتحقق من البيانات (`npm run check:data`)، يبني (`npm run build`)، يشغّل `npm test` واختبارات المتصفح (كمبيوتر وموبايل، `file://` ودون اتصال)، ثم ينشر `dist/` تلقائياً عند push إلى الفرع الافتراضي، وينشر كمان نسخة offline للتحميل.
-
-1. ارفع ملفات المشروع إلى مستودع GitHub.
-2. من **Settings → Pages → Build and deployment** اختر **GitHub Actions** كمصدر النشر.
-3. ادفع إلى الفرع الافتراضي؛ تابع التحقق والنشر من تبويب **Actions**، ثم افتح الرابط الظاهر في **Settings → Pages**.
-4. محلياً قبل الرفع: `npm run check:data` ثم `npm run build` ثم `npm test` (و`npm run test:smoke` لاختبارات المتصفح).
-
-المسارات النسبية في الموقع تسمح باستضافته على نطاق GitHub Pages أو تحت مسار مستودع. HTTPS على Pages يفعّل تسجيل Service Worker؛ يجب زيارة الصفحات والملفات الكبيرة مرة واحدة أثناء الاتصال حتى تُتاح لاحقاً دون إنترنت. التقدم يبقى محلياً في المتصفح ولا يُرفع إلى GitHub.
-
-قبل جعل المستودع عاماً، راجع الملفات للتأكد من عدم وجود بيانات خاصة أو مواد لا تملك حق نشرها. المشروع محمي بحقوق نشر كاملة (All rights reserved) حسب ملف [`LICENSE`](./LICENSE)، والخطوط ومكونات الطرف الثالث مذكورة بتراخيصها في [`NOTICE.md`](./NOTICE.md).
-
-## صفحات الموقع
-
-| الصفحة | الغرض |
+| | |
 |---|---|
-| [`index.html`](./index.html) | بوابة Practice: أسئلة الدبلومة، الاختبارات، البحث، المراجعة والتقدم. |
-| [`specialist.html`](./specialist.html) | تمارين تخصصية مستقلة عبر 16 مجالاً أمنياً، بأسئلة وقرارات حالات وتدريب كتابي. |
-| [`investigations.html`](./investigations.html) | CaseDesk: مكتب SOC تدريبي للحالات، الطوابير، المحاكاة وأدوات التحقيق. |
-| [`workbench.html`](./workbench.html) | SOC Workbench: تمارين استجابة للحوادث، أدوات تحليل، وقرارات على مدار محاكاة زمنية. |
-| [`grc_lab.html`](./grc_lab.html) | مختبر تفاعلي لحوكمة وأمن ومخاطر وامتثال (GRC). |
-| [`study.html`](./study.html) | Study Center: مراجعة متباعدة، بطاقات، تدريب كتابي، ملاحظات وروابط محفوظة، ونسخ احتياطي. |
-| [`foundations.html`](./foundations.html) | ثمانية دروس تأسيسية وجدول دراسة تقديري للمبتدئين. |
-| [`company.html`](./company.html) · [`entities.html`](./entities.html) | الشركة الوهمية Dark Souls وكل كياناتها (أشخاص، حسابات، أجهزة، شبكات، خدمات…) مع صفحة لكل كيان وبحث شامل. |
-| [`practice.html`](./practice.html) | **SentinelDesk — منصة الـ SOC الموحدة (كل الـ alerts والسيناريوهات وحالات CaseDesk):** طابور alerts (Main / Investigation / Closed) مع take ownership، playbook لكل alert بيتقيّم بالنقاط، SIEM بشكل Splunk (fields، timeline، statistics، visualization)، EDR فيه Processes وNetwork Action وTerminal History وBrowser History وcontainment، Email Gateway، Threat Intel، Sandbox، ووضع shift بساعة وDashboard وCase Reports (MTTR، dwell time، points). |
-| [`qbank.html`](./qbank.html) | **بنك الأسئلة:** 12,938 سؤال بمجالات ومستويات، practice تكيفي، flashcards، exam simulator بتقييم لكل مجال، خطة مذاكرة، وفورم لكتابة أسئلة جديدة. |
-| [`grc.html`](./grc.html) | مساحة الـ GRC: مكتبة controls واحدة مربوطة بـ 8 frameworks (ISO 27001:2022، NIST CSF 2.0، 800-53، CIS v8، SOC 2، PCI DSS 4.0، GDPR، قانون حماية البيانات المصري 151/2020)، فعاليتها محسوبة من البيانات، وissues أوتوماتيك، وrisk register بيتأثر بالحوادث، والموردين، والخصوصية (ساعة إبلاغ الاختراق)، والـ BCP/DR، وتمارين بتتقيّم. |
-| [`vm/windows.html`](./vm/windows.html) | الـ VMs واللابات: محطة Windows (Event Viewer وXML، Process Explorer، Autoruns، Registry، Defender، PowerShell، أدوات hash/strings/PE)، وسيرفر Linux بـ shell حقيقي فوق لوجز السيرفر، و8 لابات جديدة (purple-team وتحليل malware وإيميل وPCAP) + لابات الـ DFIR القديمة. المهام بتتصحح أوتوماتيك من بيانات الجهاز. |
-| [`soc.html`](./soc.html) | كونسولات الـ SOC: داشبوردات للمحلل والمدير والإدارة وشاشة wall حية، وEDR، وIdentity (مع تقييم الـ conditional access)، وNetwork (firewall/proxy/DNS/WAF)، وEmail gateway، وITSM، وSOAR مع approval وrollback وaudit log. كل رقم محسوب من البيانات وبيتغير مع أفعال الطالب. |
-| [`tip.html`](./tip.html) | منصة الـ Threat Intelligence: آلاف المؤشرات بأنواعها، الفاعلين والحملات والتقارير، الـ enrichment (WHOIS، passive DNS، ASN، شهادات، sandbox)، الـ sightings في اللوجز الحقيقية، تقييم جودة الـ feeds ومحاكي الـ ingestion، bulk lookup وdefang، وتصدير/استيراد STIX 2.1 وMISP وCSV، واقتراح قاعدة detection من أي مؤشر. |
-| [`detections.html`](./detections.html) | مكتبة الـ detections: قواعد Sigma/SPL بالـ ADS، heat map للـ ATT&CK، كتالوج كل قواعد التنبيهات، محرر قواعد بيعمل backtest وتقييم وإصدارات جوه المتصفح، واختبارات التحقق. |
-| [`cmdb.html`](./cmdb.html) | الـ CMDB: الجرد، تغطية اللوجز والـ detections، لوحات EDR/patch/backup، المخاطر، الثغرات، الاعتماديات، الشبكة، السحابة، الهوية، البيانات وأدوات الأمن. |
-| [`labs.html`](./labs.html) | دليل وتنزيل ملفات التدريب مع تصفية بحسب المستوى والنوع والبحث. |
-| `module1.html` إلى `module12.html` | صفحات توافق قديمة تعيد التوجيه إلى الموديول المقابل في Practice. |
-| [`404.html`](./404.html) | صفحة "غير موجودة" تظهر على GitHub Pages عند فتح رابط خاطئ، مع روابط للرجوع. |
+| **843 alerts** | 359 alerts in 54 timed shifts (Fresher → L3) plus 484 investigation cases, each with a playbook, an answer key, MITRE ATT&CK mapping and an Arabic explanation |
+| **Consequences** | Missed or late real attacks spawn follow-on alerts; containment stops them; containment without evidence costs points |
+| **13,499 questions** | Question bank with domains, levels, adaptive practice, exam simulator and flashcards; the same questions as the course's Google Forms |
+| **202 training files** | Packet captures and logs across four levels, each with steps, answers and a detection idea; answers verified against the files by tests |
+| **827 detection strategies** | Alerting & Detection Strategy (ADS) for every rule that fires, plus 36 executable Sigma/SPL rules with test logs |
+| **One company** | A fictional company with 349 CMDB assets, 258 people, a 30-risk register, policies, changes and an 8-framework control library |
+| **Offline** | Static site, service worker, local fonts, no external requests (enforced by a test) |
 
-توجد أيضاً صفحات [ARCHITECTURE.md](./ARCHITECTURE.md) لشرح البنية الحالية، و[PROJECT_BLUEPRINT.md](./PROJECT_BLUEPRINT.md) لمتطلبات المنتج ومخرجات التصميم وخطة التنفيذ المرحلية.
+## SentinelDesk — the SOC platform
 
-## Practice: محتوى الموديولات
+`practice.html` — one platform for every alert, scenario and case, organised the way a real SOC console is.
 
-تحتوي البوابة على 12 موديولاً. الأعداد التالية مأخوذة من بيانات الواجهة الحالية، وقد تتغير عند تحديث المحتوى. “العناصر” تشمل أنواعاً مختلفة من التعلم، وليست كلها أسئلة اختيار من متعدد.
+**Operations**
+- **Dashboard and Monitoring** — alert queue with Main / Investigation / Closed channels, take-ownership, a risk score (severity × asset criticality from the CMDB) and the company SLA for every alert.
+- **Case Management** — a playbook per alert type, artifact collection, analyst notes and scoring. After closing, the student's investigation is compared step by step with an experienced analyst's path.
+- **Tickets (ITSM)** — every owned alert opens an incident with an SLA, L2 escalation needs a handover note, and the shift handover report is generated at the end.
+- **Major Incident** — when several linked attacks are confirmed: timeline, scope and containment status, a NIST SP 800-61 response checklist, a management update and a 72-hour notification clock.
 
-| رقم | الموديول | الجلسات | عناصر المحتوى |
-|---:|---|---:|---:|
-| 1 | Network Fundamentals | 12 | 981 |
-| 2 | Operating Systems: Linux & Windows | 8 | 468 |
-| 3 | CompTIA Security+ | 17 | 2,011 |
-| 4 | Attack Module | 19 | 1,320 |
-| 5 | SANS SEC450 Blue Team | 17 | 1,306 |
-| 6 | QRadar & Splunk | 8 | 523 |
-| 7 | Bonus Sessions & SOC Tools | 27 | 656 |
-| 8 | Interview Prep · Questions & Handbook | 40 | 1,663 |
-| 9 | Threat Hunting · eCTHP syllabus | 16 | 605 |
-| 10 | Incident Response · eCIR syllabus | 21 | 1,214 |
-| 11 | Tools Lab · Walkthroughs & Hands-on Practice | 30 | 845 |
-| 12 | GRC Track · WE Innovate | 28 | 925 |
+**Investigation**
+- **Log Search** — a Splunk-style SIEM running a teaching subset of SPL in the browser (fields sidebar, timeline, statistics, visualisations, List / Raw / Table / Summary views), with **quick filters** for beginners that show the equivalent SPL so they learn the query.
+- **Endpoint Security** — process tree, network actions, terminal history and browser history per host, with containment.
+- **Network Sensor** — connections, web requests, DNS queries and packet captures in one list, with Wireshark-style display filters.
+- **Email Gateway, Threat Intel and Sandbox** — headers, SPF/DKIM/DMARC, attachments, indicator reputation and detonation reports.
+- **Contact the user** — interview the user from the case; answers come from the answer key, and users are sometimes unsure.
 
-تضم المسارات **12,517 عنصر محتوى**، منها **9,282** مصنفة للتقييم الآلي، وتشمل 48 سؤال حالة متقدماً جديداً. كل سؤال جديد يشرح الإجابة الصحيحة وأسباب استبعاد كل اختيار آخر. كشف فحص البنك القديم عن 223 سؤال اختيار من متعدد ينقصها شرح خيار خاطئ واحد أو أكثر؛ تعرض الواجهة عدد الشروح المتاحة بدلاً من ادعاء اكتمالها. تُحدّث metadata من بيانات الموديولات الحالية.
+**Response**
+- **SOAR, Firewall & Blocks, Identity** — run playbooks, block indicators, isolate hosts, disable accounts, reset passwords and revoke sessions. Each action changes what happens next.
 
-الأنواع تشمل دروساً، مختبرات، اختبارات، مصطلحات، حالات تحقيق، أسئلة كتابية ومقابلات. الإجابات الآلية تعرض تفسيراً، بينما بعض الأسئلة الكتابية ذاتية التقييم مع إجابات نموذجية وwalkthroughs.
+**Workspace**
+- **Asset Inventory** — a CMDB of hardware, applications, cloud, SaaS, data stores, software and vulnerabilities, with asset tags, filters, a column chooser, CSV export and per-asset security state, relationships, CVEs and alerts.
+- **ADS Library** — every detection strategy in the Palantir ADS format, with completeness score, implementing rules, the alerts that fired and markdown export.
+- **Risk Register** — 30 risks with threat, vulnerability, consequence, treatment option, action plan and KRIs (green / amber / red). Inherent and residual heat maps; residual risk rises live with the true positives the student confirms.
 
-### أدوات Practice
+**Learning**
+- **My Progress** — accuracy, score trend, missed attacks vs over-escalations, weakest family, most-missed playbook questions, a mistakes deck, badges, readiness level, and a timed **capstone exam** with a printable certificate.
+- **Realistic SOC day** — a queue mode where 75% of alerts are benign, as in a real SOC.
+- **Bilingual help** — an Arabic toggle explains every playbook step next to the English.
 
-- **Home:** الموديولات، التقدم، الرتبة، XP، وآخر موضع دراسة.
-- **Start here:** شرح طريقة الاستخدام ومسار مقترح للمتعلم.
-- **Exam:** أسئلة آلية عشوائية بحسب الموديول، مع مؤقت اختياري ونتيجة وتفسيرات.
-- **Mistakes:** إعادة الأسئلة الخاطئة أو المعلّمة، وتقارير الأخطاء المرسلة من المتعلم.
-- **Search:** البحث في نص السؤال والاختيارات والإجابات والشروح وبيانات الجلسة؛ رابط Course search متاح من تنقل الصفحات المنفصلة.
-- داخل السؤال: تنقل، إعادة مجموعة، إظهار الإجابة النموذجية، علامة للمراجعة، وإبلاغ عن مشكلة.
+| Tickets and shift handover | Network sensor | Asset inventory | Risk register |
+|---|---|---|---|
+| ![Tickets](docs/screenshots/sentineldesk-tickets.webp) | ![Network sensor](docs/screenshots/sentineldesk-network.webp) | ![Asset inventory](docs/screenshots/sentineldesk-assets.webp) | ![Risk register](docs/screenshots/sentineldesk-risks.webp) |
 
-## التدريب العملي والـ SOC
+## Learning content
 
-### CaseDesk / IMS
+| Area | Page | What is inside |
+|---|---|---|
+| Practice modules | `index.html` | 12 modules, 13,030 items: lessons, labs, quizzes, investigation cases, written and interview questions, with timed exams, a mistakes queue and full-text search |
+| Question bank | `qbank.html` | 13,499 questions by domain and level; adaptive practice, flashcards, exam simulator with per-domain scoring, study plan, and your own questions |
+| Training files | `labs.html` | 202 PCAPs and logs (RDP brute force, SQL injection, LLMNR poisoning, TLS beaconing, Modbus writes, Kerberoasting, password spraying, CloudTrail key abuse, Kubernetes audit, WAF bypass, …) with SHA-256 hashes |
+| Labs | `investigations.html` | Query lab, threat hunts, DFIR lab, flashcards, mock shift and knowledge base |
+| Virtual machines | `vm/windows.html` | Simulated Windows workstation (Event Viewer, Process Explorer, Autoruns, Registry, PowerShell) and a Linux server with a shell over its logs |
+| Detection engineering | `detections.html` | Sigma/SPL rules with ADS, ATT&CK heat map, in-browser rule editor with backtest and versioning, validation tests |
+| Threat intelligence | `tip.html` | 3,296 indicators, actors, campaigns and reports; enrichment, sightings, feed quality, bulk lookup, STIX 2.1 / MISP / CSV import and export |
+| GRC | `grc.html`, `grc_lab.html` | One control library mapped to 8 frameworks (ISO 27001:2022, NIST CSF 2.0, NIST 800-53, CIS v8, SOC 2, PCI DSS 4.0, GDPR, Egypt PDPL 151/2020), live control effectiveness, risk register, vendors, privacy, BCP/DR, and 29 interactive simulations |
+| SOC Workbench | `workbench.html` | Multi-alert incidents, a 200-alert fatigue queue, Sigma / YARA / Suricata rule testing, IOC extraction, tabletop exercises |
+| Specialist tracks | `specialist.html` | 16 domains including cloud, IAM, AppSec, CTI, DFIR, OT/IoT, Active Directory and AI security |
+| Foundations | `foundations.html` | Eight starter lessons and study plans for SOC L1, DFIR, threat hunting and junior GRC |
 
-`investigations.html` يحتوي على 384 تنبيهاً تدريبياً، إضافة إلى واجهة لإدارة الحالات التي ينشئها المتعلم والتحقيق فيها. عدد التنبيهات لا يعني عدد الحالات المفتوحة. يشمل:
+## The company behind the alerts
 
-- طوابير وتنبيهات، حالات، مستويات L1/L2/L3، إسناد وملاحظات وتسليم المناوبة.
-- Dashboard / Command Center، تقارير الحالات، playbooks، قاعدة معرفة، flashcards وخطة دراسة.
-- SOC Simulator، Mock Shift، مختبر استعلامات، Threat Hunts وDFIR.
-- واجهات تدريبية لـ SIEM وEDR وTIP وSOAR وFirewall/blocks.
-- SOC Simulator يتيح اختيار ملف تدريب Splunk أو Elastic أو Sentinel، ويعرض Dashboard حسب نوع التنبيه أو شدته مع قائمة للتنبيهات المفتوحة والفرز.
-- سبع حالات تدريب CaseDesk إضافية تغطي إساءة استخدام الجلسات والهويات وSaaS، سلسلة حيازة الأدلة، التعافي وBCDR، تعرّض البيانات السحابية، وفجوات الضوابط.
-- Command Center يتضمن Asset & Vulnerability Triage محلياً بـ12 أصلاً خيالياً، مع مالك وخدمة وحساسية وcriticality وتعرض وCVSS وknown exploitation وجودة الدليل والضوابط والتاريخ المستهدف. يعرض heat map بمعادلة تعليمية منفصلة عن نقاط الترتيب، ويتيح تمريناً بدرجة وتفسير للنواقص؛ لا يفحص أنظمة حقيقية أو يتصل بمصادر خارجية.
-- Documentation داخل السيناريو مقسمة إلى Welcome وTriage وClassification وReporting وHandover وCompany وAsset inventory؛ ملاحظات التسليم تُحفظ محلياً مع التشغيل.
-- SIEM يدعم سجلّاً محلياً منفصلاً حسب سياق التدريب لآخر 20 استعلاماً، وتصدير نتائج الاستعلامات الناجحة إلى CSV؛ السجل والبيانات يظلان على الجهاز.
-- TIP يصدّر مؤشرات STIX 2.1 بمعرّفات UUIDv4 وتوقيت التصدير الحالي، ويرفض قيم hash المختصرة التي لا تصلح كنمط STIX. EDR يصدّر حزمة triage محلية بصيغة JSON.
-- إجراءات الاستجابة المنفّذة داخل تشغيلات SOC Simulator تظهر في Firewall & blocks تحت قسم منفصل، ولا تختلط بحالة مختبر الـ lab estate.
-- Analyst Terminal بواجهة Linux-like تدريبية، وWindows VM simulation مستقلة تضم Mail وThreat Intel وCyberChef Lite وEvent Viewer وPacket Viewer وTerminal وFiles. كلاهما محاكاة محلية وليس نظام تشغيل حقيقياً.
-- تقييم جودة تقارير الحالات من 100، وتقييم نتائج سيناريوهات المحاكاة مع تفسير عناصر التقييم.
-- عرض نتائج تشغيلات SOC Simulator في Command Center. تبقى نتائج التدريب منفصلة عن إغلاق الحالات ومقاييس الطابور المصطنعة.
+Every alert, log line, email, host and ticket belongs to **Dark Souls** (`corp.example`), a fictional company with sites in Cairo and Alexandria, 258 people and their accounts, 15 business services, 349 assets in the CMDB, policies, changes, an alert SLA policy and SOC shifts. Entity pages (`company.html`, `entities.html`) link every record to the people, hosts and services behind it.
 
-### SOC Simulator
+All 484 investigation cases sit on the company's own calendar, so alert times, log lines and narratives agree with the 54 shifts.
 
-يتضمن حالياً 24 سيناريوً و170 تنبيهاً تدريبياً وفق البيانات الحالية. يدرّب على قراءة الأدلة، اختيار التصنيف، تحديد التصعيد، وكتابة التقرير. تُحفظ النتيجة وسجل التشغيل محلياً، وتُعرض التقارير في سجل المحاكاة وCommand Center.
+## Instructor mode
 
-### SOC Workbench
+SentinelDesk → **Instructor** runs a group shift with no server:
 
-يحتوي على خمسة سيناريوهات حوادث متعددة التنبيهات وثلاثة تمارين tabletop حالياً، بالإضافة إلى تمارين مستقلة:
+1. Build a **shift pack**: the shift, speed, length, whether it counts as the capstone, and timed events (a manager asking for status, a call from the CEO's office, an EDR outage, a threat intelligence bulletin).
+2. Students load the pack, work the shift and reply to the events.
+3. Students download a **results file**. The instructor imports all of them and compares the group (accuracy, score, missed attacks, business impact, capstone, replies), with CSV export.
 
-- طابور alert fatigue من 200 تنبيه، منها 3 حقيقية.
-- كتابة واختبار قواعد Sigma وYARA وSuricata على أحداث معنونة.
-- استخراج IOCs، static malware triage، وPurple Team لتوضيح أثر إعدادات التسجيل.
-- تحديات Python/PowerShell، ثلاثة تمارين tabletop بخمسة injects لكل تمرين، ومراجعة ما بعد الحادث.
-- Scenario Builder، تقارير صفية من ملفات تقدم المتعلمين، وشهادة تدريبية غير معتمدة.
+## Your data: storage, backup and privacy
 
-تقييم سيناريو Workbench من 100 ويغطي الأدلة، الاحتواء، التواصل والتوثيق.
+Progress is stored **only in the browser's `localStorage`** on that device. Nothing is sent anywhere. A storage guard runs first on every page:
 
-### GRC Lab
+- **Full storage** — when the site's data hits the quota, histories and caches are pruned (never progress) and the write is retried. As a last resort the value is kept in memory and the learner is asked to download a backup.
+- **Blocked storage** (private windows, disabled site data) — the site keeps working in memory mode and says that progress will not be kept.
+- **Backups** — SentinelDesk → **My Data & Backup** downloads one checksummed file with every platform key. Restore can **replace** or **merge**; merge keeps cases from both devices. Files with foreign keys or a wrong checksum are rejected.
+- **Safety** — persistent storage is requested from the browser, damaged values are copied aside before they can be overwritten, and two open tabs follow each other instead of overwriting each other's progress.
 
-يحتوي على 29 محاكاة تفاعلية و12 ملف حالة حالياً، بما فيها تقييم المخاطر، ALE/ROSI، تصنيف الضوابط، SoA، التدقيق والعينات، الموردون، BIA، PCI DSS، DPIA، ومطابقة الأطر.
+Storage is tied to the browser and the address, so moving between `file://` and `https://`, or to another device, starts empty until a backup is restored.
 
-### Specialist Practice
+## Run it
 
-صفحة مستقلة تضم 16 مساراً: Cloud Security، IAM، AppSec، Vulnerability Management، CTI، DFIR، OT/IoT، Privacy، Security Architecture/Resilience، AI Security/Governance، Business Continuity & Disaster Recovery، Network Defense (IP وIDS/IPS)، Active Directory، Web/Proxy، Cryptography/TLS، وDefensive Scripting. يحتوي كل مسار على أربعة أسئلة معرفة، وثلاثة قرارات سيناريو، وتمرين كتابي مع rubric وإجابة نموذجية. المسارات الخمسة الجديدة تشرح سبب كل اختيار، بما فيه المشتتات الخاطئة. الإجابات والتقدم محفوظان محلياً؛ التقييم الكتابي ذاتي، والأمثلة خيالية ولا تمثل استشارة قانونية أو شهادة مهنية.
+- **Online:** https://ahmed-emad-nasr.github.io/cyber-defense-academy-framework/
+- **Offline, no install:** download the **cyber-defense-academy-offline** artifact from the latest GitHub Actions run, unzip it and open `dist/index.html`. Or run `start-offline.cmd` for a local server on `127.0.0.1` with the service worker.
+- **From source** (Node.js ≥ 22.23):
 
-### Foundations وملفات التدريب
+```bash
+git clone https://github.com/Ahmed-Emad-Nasr/cyber-defense-academy-framework.git
+cd cyber-defense-academy-framework
+npm ci
+npm run build       # generates data, builds the static site into dist/
+npm run preview     # or open dist/index.html directly
+```
 
-- **Foundations:** 8 دروس تأسيسية، شرح عربي/إنجليزي، أسئلة قصيرة، مؤشر إكمال، ومسارات وجدول ساعات لـ SOC L1 وDFIR وThreat Hunting وJunior GRC.
-- **Training files:** 72 ملف PCAP و50 ملف سجل CSV/LOG/JSONL، بمستويات Fresher وJunior وMid وSenior. أضيفت حزمة شبكة مترابطة للـProxy وIDS/IPS وActive Directory وCapstone متعدد المصادر، مع checksums SHA-256. تتضمن بقية التمارين أساسيات التدفقات وDNS وWindows وSysmon وLinux والبريد وجرد الأصول وDFIR والسحابة والثغرات والتعافي. الملفات التدريبية لا تحتوي على malware ولا تتصل بعناوين أو خدمات خارجية؛ عناوين الشبكات التدريبية توثيقية أو خاصة، والنطاقات المحجوزة تنتهي بـ`.example`.
-- ملفات Windows هي CSV exports وليست ملفات `.evtx`.
+## Deploy to GitHub Pages
 
-## الحفظ والنسخ الاحتياطي
+`.github/workflows/pages.yml` runs on every push and pull request: install → typecheck → data checks → build → unit tests → browser smoke tests (desktop and mobile, `file://` and offline) → deploy `dist/` on the default branch, and publish the offline artifact.
 
-كل تطبيق يحفظ بياناته في `localStorage` الخاص بالمتصفح. لا يوجد حساب مستخدم أو مزامنة خادم، لذلك لا تنتقل البيانات تلقائياً إلى جهاز أو متصفح آخر.
+1. Push the repository to GitHub.
+2. **Settings → Pages → Build and deployment → Source: GitHub Actions.**
+3. Push to the default branch and follow the run in **Actions**.
 
-- Practice يوفّر تنزيل واستعادة ملف تقدم.
-- Study Center يصدّر مفاتيح التطبيقات المعروفة فقط، ويتحقق من صيغة النسخة قبل الاستعادة ويسترجع القيم السابقة إذا فشلت الكتابة. لا يصدّر أو يعدّل مفاتيح التخزين غير التابعة للتطبيق.
-- CaseDesk يوفّر أدوات نسخ احتياطي/استعادة من Settings.
-- Workbench يتيح تصدير تقدم المتعلم واستخدام ملفات التقدم في تقارير الصف.
-- Study Center يحفظ الملاحظات والروابط المرجعية محلياً ضمن تقدمه، ويمكن البحث فيها وتعديلها أو حذفها.
+Dependabot (`.github/dependabot.yml`) opens weekly grouped updates for npm packages and GitHub Actions. Every update runs the full pipeline, including the offline guard that fails the build if any page loads a remote resource.
 
-احتفظ بنسخة احتياطية قبل مسح بيانات المتصفح أو تغيير الجهاز. لا ترسل ملف تقدم يحتوي على بيانات شخصية إلا لمن تثق به.
+## Architecture
 
-## العمل دون إنترنت وحدوده
+| Layer | Technology |
+|---|---|
+| Site | Astro 7 static output; Preact islands bundled as classic scripts by esbuild, so every page also works from `file://` |
+| Content | JSON in `data/`, validated by Zod schemas and integrity checks; generated into lazy data files under `assets/data/` |
+| Engines | TypeScript modules in `src/lib/`: query engine (SPL/KQL teaching subsets), practice model, living-company engine (`world.ts`), learning layer (`learn.ts`), network filters, detection quality, GRC model, storage guard |
+| Legacy apps | Pages in `legacy/`, assembled with the data at build time |
+| Offline | Generated service worker, local fonts, storage guard injected into every page |
 
-- الواجهات والبيانات والخطوط الأساسية محلية؛ لا توجد قاعدة بيانات أو خدمة SIEM خارجية.
-- للاستخدام المباشر، افتح `dist/index.html` (بعد `npm run build` أو من حزمة offline). هذا الوضع لا يحتاج خادماً ولا يفعّل Service Worker.
-- لوضع localhost الاختياري، شغّل `start-offline.cmd` (أو مرّر رقماً كمنفذ، مثل `start-offline.cmd 8765`). يحتاج Node.js أو Python 3؛ الخادم يستمع على هذا الجهاز فقط (`127.0.0.1`) ويفتح الموقع في المتصفح. أغلق نافذة الخادم لإيقافه.
-- عند أول زيارة عبر localhost أو استضافة HTTPS مثل GitHub Pages، يخزّن Service Worker صفحات التطبيق وملفات JavaScript والخطوط محلياً؛ ملفات التدريب الكبيرة تُخزّن عند فتحها أو تنزيلها أول مرة. بعد ذلك يمكن استخدام هذه المواد دون اتصال ما دامت بيانات الموقع وذاكرة المتصفح لم تُمسح.
-- تعرض صفحة Training Files حالة الاتصال/الكاش، وتُظهر checksums للحزمة الجديدة؛ ملفات الكاش الاختيارية لا تصبح متاحة دون اتصال قبل طلبها بنجاح مرة واحدة.
-- Workbench يستخدم محلل YAML محلياً. يدعم المحلل صيغة Sigma المستخدمة هنا، وليس كل ميزات YAML؛ anchors وtags وblock scalars غير مدعومة.
-- **Offline Study Coach:** واجهته وإجاباته بالإنجليزية. زر مساعدة عائم وتلميحات متدرجة تظهر أيضاً بجوار أسئلة الاختيار وحقول الكتابة والاستعلام. يمكنه إعطاء إرشاد محلي حسب السياق وتقييم المسودة بروبريك شفاف من 100، مع عرض الوقت منفصلاً دون خصم بسبب السرعة. هذا مساعد قواعد محلية وليس نموذج ذكاء اصطناعي؛ لا يرسل النص أو البيانات للخارج، وتبقى درجته التقديرية أداة مراجعة وليست حكماً على صحة القرار المهني.
-- قد تحتوي بعض صفحات التعليم على روابط اختيارية لمراجع خارجية، لكنها ليست مطلوبة لتشغيل المنصة.
-- المخرجات والتكاملات الأمنية **محاكاة**: لا يوجد اتصال فعلي بـ Splunk أو VirusTotal أو AbuseIPDB أو EDR أو SOAR أو Firewall.
-- اختيار Splunk/Elastic/Sentinel هو ملف تدريب فقط؛ محرك البحث المحلي يطبّق المجموعة التعليمية التالية ولا يحاكي منتجاً أو خدمة سحابية كاملة:
-  - **SPL:** `search`, `where`, `eval`, `stats`, `eventstats`, `top`, `rare`, `table`, `fields`, `rename`, `sort`, `head`, `tail`, `dedup`, `bin`/`bucket`, `timechart`, و`regex`. التجميعات: `count`/`c`, `dc`/`distinct_count`, `sum`, `avg`/`mean`, `min`, `max`, `values`, `list`, `earliest`, `latest`, و`range`.
-  - **KQL:** اختيار جدول أو `union`، و`search`, `where`/`filter`, `extend`, `project`, `project-away`, `project-rename`, `summarize`, `count`, `distinct`, `top`, `sort`/`order`, و`take`/`limit`. التجميعات: `count`, `dcount`, `sum`, `avg`, `min`, `max`, `countif`, `dcountif`, `make_set`, `make_list`, `arg_max`, `arg_min`, `take_any`, و`any`.
-  - **Expressions:** المقارنات `==`/`=`/`!=`/`=~`/`!~`/`<`/`>`/`<=`/`>=`، `and`/`or`/`not`، الحساب `+ - * / %`، `in`/`!in`/`in~`/`!in~`، `between`, وعمليات النص `contains`, `contains_cs`, `has`, `has_cs`, `startswith`, `endswith`, `matches regex`, و`like`. الدوال المضمّنة: `isnull`, `isnotnull`, `isempty`, `isnotempty`, `len`, `strlen`, `lower`, `tolower`, `upper`, `toupper`, `tostring`, `tonumber`, `toint`, `tolong`, `todouble`, `toreal`, `round`, `abs`, `if`, `iif`, `iff`, `case`, `coalesce`, `like`, `match`, `cidrmatch`, `ipv4_is_in_range`, `ipv4_is_private`, `substr`, `substring`, `strcat`, `replace`, `replace_string`, `replace_regex`, `split`, `array_length`, `mvcount`, `extract`, `countof`, `base64_decode_tostring`, `base64decode`, `now`, `ago`, `datetime`, `todatetime`, `bin`, `floor`, `strftime`, `hourofday`, `dayofweek`, `datetime_part`, `format_datetime`, `datetime_diff`, `in`, `searchmatch`, و`not`. SPL يرفض صراحة `rex`, `transaction`, `lookup`, `join`, `append`؛ KQL يرفض `let`, `join`, `lookup`, `parse`, `mv-expand`, و`make-series` (`render` لا يرسم مخططاً). أي دالة أو صيغة غير مدعومة تظهر كخطأ بدلاً من تجاهلها.
-  - **Sigma:** YAML subset للمفاتيح والقيم والقوائم النصية والمضمنة؛ selections كخرائط أو قوائم خرائط؛ modifiers: `contains`, `endswith`, `startswith`, `re`, `all`; قيم القوائم تُطابق OR؛ condition يدعم `and`/`or`/`not` والأقواس وwildcard من نوع `selection*`. anchors وtags وblock scalars غير مدعومة.
-  - **YARA:** نصوص strings مع `nocase`، وشروط `$x` و`and`/`or`/`not` و`all`/`any`/`N of them`، و`uint16(0) == 0x5A4D`؛ `filesize` لا يغيّر المطابقة في هذا المختبر.
-- Command Center يحتوي مقاييس مولدة لتدريب العرض؛ إغلاق الحالات التي ينفذها المتعلم هو الجزء المرتبط بالفعل المحلي، وليس قياساً إنتاجياً.
-- خريطة المصادر مبسطة ومصطنعة؛ IPs في نطاقات التوثيق لا تحدد موقع مهاجم حقيقي.
-- ترتيب ATT&CK في بعض العروض تعليمي حسب التكتيك، وليس بالضرورة تسلسلاً زمنياً حقيقياً.
-- إجراءات SOAR وTIP تُحدّث قوائم تدريب محلية؛ تظهر قواعد الشبكة في Firewall & blocks وحظر المرسلين في Mail gateway، ولا تتصل بخدمة حقيقية.
-- Windows VM واجهة محاكاة، وليست نظام Windows أو VM حقيقية؛ ملفاتها وبياناتها محلية.
-- Packet Viewer يدعم classic `.pcap` فقط، وليس `pcapng`، ومجموعة الفلاتر محدودة؛ ليس بديلاً عن Wireshark للتحليل العميق.
-- التحقق اليدوي السابق شمل Chromium ومحاكاة قياسات موبايل، وليس اختباراً على هاتف حقيقي أو كل المتصفحات. `npm test` يشغّل اختبارات البيانات والتطبيقات ويمر على ملفات JavaScript للتحقق من صياغتها.
+See [ARCHITECTURE.md](ARCHITECTURE.md) for the full picture.
 
-## تعديل المحتوى
+## Quality gates
 
-- **مصدر البيانات الوحيد هو `data/`** (JSON). ملفات `data/m*.js` و`assets/casedesk_*.js` وبيانات `investigations.html` بتتولد منه عند `npm run build` — عدّل `data/` مش الملفات المتولدة. `npm run check:data` بيرفض أي ملف مش مطابق للـ schema (`src/schemas`) أو فيه ID مكرر أو مرجع ناقص.
-- بيانات Practice في `data/practice/m1.json` إلى `m12.json`، مع metadata والفهرسة في `legacy/index.html` و`legacy/assets/app.js`.
-- الحالات في `data/cases/*.json` (ملف لكل مصدر قديم، والترتيب في `data/cases/_order.json`). الـ Simulator في `data/sim/`، والـ TI في `data/ti/`، والأصول في `data/assets/`.
-- محرك الاستعلام ومحلل الهيدرز والتقييم وطبقة التخزين في `src/lib/` (TypeScript) ومغطيين باختبارات.
-- قواعد الـ detection في `data/detections/rules/*.yml`. بعد أي تعديل: `npm run test:detections` (lint + SPL = Sigma + backtest)، ثم `npm run migrate:detections` لتحديث الكتالوج.
-- نموذج الشركة والـ CMDB (`data/company/`، `data/assets/inventory.json`، `data/assets/cmdb.json`، `data/assets/log-sources.json`) بيتولدوا من المحتوى بـ `npm run migrate:company` (نفس النتيجة كل مرة). بعد ما تضيف حالة أو سيناريو فيه أسماء جديدة، شغّله ثم `npm run check:data`: لازم كل سطر لوج يوصل لأصل في الـ CMDB.
-- بيانات Workbench في `legacy/assets/wb_data.js` و`assets/wb_add*.js`، ومحرك الواجهة في `assets/wb.js`.
-- بيانات GRC في `legacy/assets/grc_lab_data.js` و`legacy/assets/grc_lab_data2.js`، ومحركها في `legacy/assets/grc_lab.js`.
-- Study Center يعيد استخدام بيانات Practice؛ لا تنسخ الأسئلة إليه.
-- دليل التدريب يعتمد على `legacy/labs/manifest.js` والملفات داخل مجلد `legacy/labs/`.
-- الاختبارات: `tests/legacy/*.test.cjs` (الاختبارات الأصلية، بقت بتفحص الموقع المبني `dist/`)، `tests/characterisation.test.ts` (الكود الجديد بيطلع نفس نتايج الكود القديم بالظبط)، `tests/migration.test.ts` (نفس الـ IDs والأعداد زي ما كانت)، `tests/unit/*`، و`tests/smoke/` (Playwright). تفاصيل كل مرحلة في [`docs/report.md`](docs/report.md).
+```bash
+npm run check:data        # schemas, integrity, ATT&CK v20.1 validity, ratchets
+npm run test:detections   # 36 detection rules against their test logs
+npm test                  # 121 unit tests
+npm run test:smoke        # 204 Playwright runs: desktop + mobile, file:// + offline
+```
 
+The unit tests also check that every training-file answer matches the file, that every log filter returns the same events as its SPL translation, and that the built site makes no remote requests.
+
+## Content principles
+
+- **Fictional data only.** People, companies and indicators are invented. IP addresses use documentation and private ranges (RFC 5737, `2001:db8::`), and domains end in `.example`.
+- **Real references.** MITRE ATT&CK IDs are valid for v20.1, and CVEs are real and published.
+- **Defensive.** Attack activity is simulated output for analysis: no exploit code, no malware, no real credentials, no live targets.
+- **Simulated integrations.** Nothing connects to a real SIEM, EDR, firewall or threat feed.
+- **Honest scoring.** Uncertain items are listed in [docs/open-questions.md](docs/open-questions.md) rather than guessed.
+
+## Documentation
+
+- [docs/report.md](docs/report.md) — what changed in each phase, with evidence
+- [docs/migration.md](docs/migration.md) — migration guide from the legacy apps
+- [docs/plan.md](docs/plan.md) — phases and decisions
+- [docs/coverage.md](docs/coverage.md) — question-bank coverage by domain and level
+- [docs/open-questions.md](docs/open-questions.md) — items that need a human decision
+- [ARCHITECTURE.md](ARCHITECTURE.md) and [PROJECT_BLUEPRINT.md](PROJECT_BLUEPRINT.md)
+
+## License
+
+Copyright © 2026 Ahmed Emad Eldeen Nasr. All rights reserved — see [LICENSE](LICENSE). Product, course and framework names belong to their owners; fonts and third-party components are listed with their licenses in [NOTICE.md](NOTICE.md).

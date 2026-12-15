@@ -59,11 +59,19 @@ export function isContained(a: PAlert, st: WorldStore) {
 
 /* ---------- SLA ---------- */
 export function slaMinutes(sev: string, policy: Record<string, number> = SLA_DEFAULT) { return policy[sev] ?? SLA_DEFAULT[sev] ?? 240; }
-export function slaState(a: PAlert, st: WorldStore, now: number, policy?: Record<string, number>) {
-  const due = Date.parse(a.t) + slaMinutes(a.sev, policy) * 6e4;
-  const c = st.closed[a.k];
-  const at = c ? Date.parse(a.t) + (c.closed - (st.owned[a.k] ?? c.owned)) : now; // closed: alert time + work time
-  return { due, breached: (c ? at : now) > due, left: Math.round((due - now) / 6e4) };
+/** Timed shift (`practice` false): the SLA runs on company time from the alert time.
+ *  Practice queue (`practice` true, no shift clock): the SLA starts when the student takes ownership and runs on
+ *  real working time — company dates (2027) and today's date must never be compared. */
+export function slaState(a: PAlert, st: WorldStore, now: number, policy?: Record<string, number>, practice = false) {
+  const sla = slaMinutes(a.sev, policy) * 6e4, c = st.closed[a.k], owned = st.owned[a.k] ?? c?.owned;
+  if (practice) {
+    if (!owned) return { due: Date.parse(a.t) + sla, breached: false, left: Math.round(sla / 6e4), started: false };
+    const used = (c ? c.closed : now) - owned;
+    return { due: owned + sla, breached: used > sla, left: Math.round((sla - used) / 6e4), started: true };
+  }
+  const due = Date.parse(a.t) + sla;
+  const at = c ? Date.parse(a.t) + (c.closed - (owned ?? c.owned)) : now; // closed: alert time + work time
+  return { due, breached: (c ? at : now) > due, left: Math.round((due - now) / 6e4), started: true };
 }
 
 /* ---------- consequences ---------- */
@@ -133,9 +141,9 @@ export function riskOf(a: PAlert, hosts: Host[]) {
 
 /* ---------- ITSM tickets ---------- */
 export interface Ticket { id: string; k: string; title: string; sev: string; status: "New" | "In progress" | "Escalated to L2" | "Resolved" | "Reopened"; due: number; breached: boolean; left: number; note?: string; kind: "incident" | "complaint" }
-export function tickets(alerts: PAlert[], st: WorldStore, now: number, policy?: Record<string, number>): Ticket[] {
+export function tickets(alerts: PAlert[], st: WorldStore, now: number, policy?: Record<string, number>, practice = false): Ticket[] {
   return alerts.filter(a => st.owned[a.k] || st.closed[a.k]).map(a => {
-    const s = slaState(a, st, now, policy), c = st.closed[a.k], esc = st.escalations?.[a.k];
+    const s = slaState(a, st, now, policy, practice), c = st.closed[a.k], esc = st.escalations?.[a.k];
     return { id: `INC-${a.id}`, k: a.k, title: a.rule, sev: a.sev, status: esc ? "Escalated to L2" : c ? "Resolved" : "In progress", due: s.due, breached: s.breached, left: s.left, note: esc?.note, kind: "incident" } as Ticket;
   });
 }

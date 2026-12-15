@@ -22,5 +22,6 @@ const C: [string, string, string][] = [
   <h1>SOC consoles</h1>
   <SocNav root="" here="soc.html" />
   <p>Every console uses one set of data — the company model, the CMDB, the simulator's log estates and the alerts — and one set of learner actions. Block a domain in the network console and it shows in the executive dashboard; isolate a host in the EDR and the SOAR playbook sees it; close an alert as a true positive and ITSM asks for an incident. Product profiles are generic; no vendor logos or exact interfaces are copied.</p>
+  <h2 class="sr-only">Consoles</h2>
   <div class="grid3">{C.map(([h, t, d]) => <a class="card" href={h} style="text-decoration:none;color:var(--text)"><h3>{t}</h3><p class="mut" style="margin:0">{d}</p></a>)}</div>
 </Base>

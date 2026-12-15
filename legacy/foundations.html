@@ -42,7 +42,7 @@ var LS=[
 ];
 var K="soc-found",done={};try{done=JSON.parse(localStorage.getItem(K)||"{}")}catch(e){}
 function save(){try{localStorage.setItem(K,JSON.stringify(done))}catch(e){}}
-function draw(){var h="";LS.forEach(function(l){h+='<section class="fc"><h3>Lesson '+l[0]+': '+l[1]+'</h3><ol>'+l[2].map(function(s){return'<li>'+s+'</li>'}).join('')+'</ol><p class="ar" lang="ar">'+l[3]+'</p>'+(l[4]?l[4].map(function(q){return'<details><summary>'+q[0]+'</summary><p>'+q[1]+'</p></details>'}).join(''):'')+'<label class="done"><input type="checkbox" data-l="'+l[0]+'"'+(done[l[0]]?' checked':'')+'> Done</label></section>'});document.getElementById("lessons").innerHTML=h;bar()}
+function draw(){var h='<h2 class="sr-only">Lessons</h2>';LS.forEach(function(l){h+='<section class="fc"><h3>Lesson '+l[0]+': '+l[1]+'</h3><ol>'+l[2].map(function(s){return'<li>'+s+'</li>'}).join('')+'</ol><p class="ar" lang="ar">'+l[3]+'</p>'+(l[4]?l[4].map(function(q){return'<details><summary>'+q[0]+'</summary><p>'+q[1]+'</p></details>'}).join(''):'')+'<label class="done"><input type="checkbox" data-l="'+l[0]+'"'+(done[l[0]]?' checked':'')+'> Done</label></section>'});document.getElementById("lessons").innerHTML=h;bar()}
 function bar(){var n=Object.keys(done).filter(function(k){return done[k]}).length;document.getElementById("pb").style.width=(n/LS.length*100)+"%"}
 document.addEventListener("change",function(e){var l=e.target.getAttribute&&e.target.getAttribute("data-l");if(l){done[l]=e.target.checked;save();bar()}});
 var T={"SOC L1":[1,2,3,5,6,8],"DFIR":[1,2,10,11],"Threat hunting":[1,2,4,5,9],"Junior GRC":[3,12]};

@@ -33,6 +33,9 @@ jobs:
         run: npm run test:detections
       - name: Build the site (Astro + generated legacy apps)
         run: npm run build
+        env:
+          # optional: re-encrypts the instructor console; without it the committed secure/instructor.enc.json is published
+          CDA_INSTRUCTOR_PASSWORD: ${{ secrets.CDA_INSTRUCTOR_PASSWORD }}
       - name: Unit, characterisation, migration and site tests
         run: npm test
       - name: Browser smoke tests (file:// and offline, desktop and mobile)

@@ -48,9 +48,9 @@ export function buildRoutes(): Route[] {
   const order = read("cases/_order.json").files as { file: string }[];
   for (const o of order) for (const c of read(`cases/${o.file}.json`)) add(`casedesk/cases/${c.id}`, `investigations.html#c-${c.id}`, `${c.id} · ${c.title}`, "CaseDesk cases");
   for (const s of read("sim/scenarios.json")) add(`casedesk/sim/${s.id}`, `investigations.html#sim-${s.id}`, `${s.id} · ${s.title}`, "SOC Simulator scenarios");
-  for (const h of read("training/hunts.json")) add(`casedesk/hunt/${h.id}`, `investigations.html#hunt-${h.id}`, `Hunt ${h.id} · ${h.title ?? ""}`.trim(), "Threat hunts");
-  for (const d of read("training/dfir.json")) add(`casedesk/dfir/${d.id}`, `investigations.html#dfir-${d.id}`, `DFIR ${d.id} · ${d.title ?? ""}`.trim(), "DFIR lab");
-  for (const c of read("training/challenges.json")) add(`casedesk/lab/${c.id}`, `investigations.html#lab-${c.id}`, `Lab ${c.id} · ${c.title ?? ""}`.trim(), "Query lab challenges");
+  for (const h of read("training/hunts.json")) add(`casedesk/hunt/${h.id}`, `practice.html#hunt/${h.id}`, `Hunt ${h.id} · ${h.title ?? ""}`.trim(), "Threat hunts");
+  for (const d of read("training/dfir.json")) add(`casedesk/dfir/${d.id}`, `practice.html#dfir/${d.id}`, `DFIR ${d.id} · ${d.title ?? ""}`.trim(), "DFIR lab");
+  for (const c of read("training/challenges.json")) add(`casedesk/lab/${c.id}`, `practice.html#lab/${c.id}`, `Lab ${c.id} · ${c.title ?? ""}`.trim(), "Query lab challenges");
 
   /* other apps */
   for (const [h, t] of WORKBENCH) add(h ? `workbench/${h}` : "workbench", `workbench.html#/${h}`, t, "SOC Workbench");

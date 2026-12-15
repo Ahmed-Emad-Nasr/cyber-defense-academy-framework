@@ -39,7 +39,7 @@ There is no backend, no database and no account. The site is static (GitHub Page
 | **843 alerts** | 359 alerts in 54 timed shifts (Fresher → L3) plus 484 investigation cases, each with a playbook, an answer key, MITRE ATT&CK mapping and an Arabic explanation |
 | **Consequences** | Missed or late real attacks spawn follow-on alerts; containment stops them; containment without evidence costs points |
 | **13,499 questions** | Question bank with domains, levels, adaptive practice, exam simulator and flashcards; the same questions as the course's Google Forms |
-| **202 training files** | Packet captures and logs across four levels, each with steps, answers and a detection idea; answers verified against the files by tests |
+| **234 training files** | Packet captures and logs across four levels, each with steps, answers and a detection idea; answers verified against the files by tests |
 | **827 detection strategies** | Alerting & Detection Strategy (ADS) for every rule that fires, plus 36 executable Sigma/SPL rules with test logs |
 | **One company** | A fictional company with 349 CMDB assets, 258 people, a 30-risk register, policies, changes and an 8-framework control library |
 | **Offline** | Static site, service worker, local fonts, no external requests (enforced by a test) |
@@ -69,6 +69,20 @@ There is no backend, no database and no account. The site is static (GitHub Page
 - **ADS Library** — every detection strategy in the Palantir ADS format, with completeness score, implementing rules, the alerts that fired and markdown export.
 - **Risk Register** — 30 risks with threat, vulnerability, consequence, treatment option, action plan and KRIs (green / amber / red). Inherent and residual heat maps; residual risk rises live with the true positives the student confirms.
 
+**Training labs** (ported from the classic CaseDesk and wired into the same workstation)
+- **Start here** — a guided first week: first alert, the 20 event IDs, first queries, ten alerts at 70%+, a hunt, an escalation call, a memory image, a live shift.
+- **Query Lab** — 33 SPL / KQL / Sigma challenges against three days of company logs (9,700+ events, 9 sources). The local engine checks the result exactly (missing or extra events), with hints, common mistakes, lessons and reference answers.
+- **Threat Hunts** — 13 hypothesis-driven hunts: query the estate, submit findings, then see how a senior hunter proved it.
+- **DFIR Lab** — 6 simulated terminals (Volatility 3, KAPE + Eric Zimmerman tools, Velociraptor, a Linux shell, Zeek logs, REMnux) from one intrusion, with command history and graded questions.
+- **Flashcards** — spaced repetition (Leitner boxes) over event IDs, the SOC glossary, SPL ↔ KQL syntax, interview questions and ATT&CK techniques; keyboard driven.
+- **Knowledge base and Study plan** — 121 model answers by level, and exam domains (BTL1, CCD L1, CDSA) mapped to the alerts, queries, hunts, labs and cards that train them, with "do next".
+
+**Case-desk tools**
+- **Close with impact and a deciding observable**, then generate an **incident report** (copy, Markdown download, print) scored by a seven-point report rubric.
+- **Merge** a duplicate alert into the case of the same incident (scored), and an **escalation call drill**: say it in 60 seconds — situation, impact, evidence, done so far, ask.
+- **Review flags** on alerts, challenges, hunts and questions, exported from My Data as Markdown for the author.
+- **Level queues** (Fresher / L1 / L2 / L3 / Easy / Medium / Hard), a collapsible menu and **Go to… (Ctrl K)** inside SentinelDesk.
+
 **Learning**
 - **My Progress** — accuracy, score trend, missed attacks vs over-escalations, weakest family, most-missed playbook questions, a mistakes deck, badges, readiness level, and a timed **capstone exam** with a printable certificate.
 - **Realistic SOC day** — a queue mode where 75% of alerts are benign, as in a real SOC.
@@ -84,8 +98,8 @@ There is no backend, no database and no account. The site is static (GitHub Page
 |---|---|---|
 | Practice modules | `index.html` | 12 modules, 13,030 items: lessons, labs, quizzes, investigation cases, written and interview questions, with timed exams, a mistakes queue and full-text search |
 | Question bank | `qbank.html` | 13,499 questions by domain and level; adaptive practice, flashcards, exam simulator with per-domain scoring, study plan, and your own questions |
-| Training files | `labs.html` | 202 PCAPs and logs (RDP brute force, SQL injection, LLMNR poisoning, TLS beaconing, Modbus writes, Kerberoasting, password spraying, CloudTrail key abuse, Kubernetes audit, WAF bypass, …) with SHA-256 hashes |
-| Labs | `investigations.html` | Query lab, threat hunts, DFIR lab, flashcards, mock shift and knowledge base |
+| Training files | `labs.html` | 234 PCAPs and logs (RDP brute force, SQL injection, LLMNR poisoning, TLS beaconing, Modbus writes, Kerberoasting, password spraying, CloudTrail key abuse, Kubernetes audit, WAF bypass, …) with SHA-256 hashes, including a **Network module** set of 32 captures for Network Fundamentals: TCP port states, a wrong subnet mask seen through ARP, VLAN double tagging, SNMP default communities, TLS 1.0 with RC4, a Wi-Fi deauthentication flood and evil twin (raw 802.11), DNS spoofing and an ARP sweep |
+| Classic CaseDesk | `investigations.html?classic=1` | The original single-page trainer, kept for its mock shift and phishing toolkit; its labs now open in SentinelDesk |
 | Virtual machines | `vm/windows.html` | Simulated Windows workstation (Event Viewer, Process Explorer, Autoruns, Registry, PowerShell) and a Linux server with a shell over its logs |
 | Detection engineering | `detections.html` | Sigma/SPL rules with ADS, ATT&CK heat map, in-browser rule editor with backtest and versioning, validation tests |
 | Threat intelligence | `tip.html` | 3,296 indicators, actors, campaigns and reports; enrichment, sightings, feed quality, bulk lookup, STIX 2.1 / MISP / CSV import and export |
@@ -102,11 +116,13 @@ All 484 investigation cases sit on the company's own calendar, so alert times, l
 
 ## Instructor mode
 
-SentinelDesk → **Instructor** runs a group shift with no server:
+The instructor console is **unlisted and password-protected**: open `practice.html#instructor`. On a static site a password check alone can be read in the page source, so the console is not in the public bundle at all — it is built separately and published **encrypted with AES-256-GCM**, with the key derived from the password (PBKDF2-SHA-256, 310,000 iterations). The browser decrypts it only when the right password is entered.
 
 1. Build a **shift pack**: the shift, speed, length, whether it counts as the capstone, and timed events (a manager asking for status, a call from the CEO's office, an EDR outage, a threat intelligence bulletin).
-2. Students load the pack, work the shift and reply to the events.
-3. Students download a **results file**. The instructor imports all of them and compares the group (accuracy, score, missed attacks, business impact, capstone, replies), with CSV export.
+2. Students open **Class & Results**, enter their name and group, load the pack, work the shift and reply to the events.
+3. Students download a **results file** (scores, verdicts and lab progress, no notes). The instructor imports the group — SentinelDesk files and classic CaseDesk files — then ranks and filters by group, sees the alerts and Query Lab challenges the group gets wrong most, and exports CSV. A **demo class** shows the page before a real group exists.
+
+**Password handling.** The password is never stored in the repository; only `secure/instructor.enc.json` (the encrypted console) is committed. To change the password or re-encrypt after editing the console, build with `CDA_INSTRUCTOR_PASSWORD=… npm run build` and commit the new `secure/instructor.enc.json`. In GitHub Actions, add a repository secret named `CDA_INSTRUCTOR_PASSWORD`; without it the build publishes the committed encrypted file and warns if the console code changed.
 
 ## Your data: storage, backup and privacy
 
@@ -135,6 +151,8 @@ npm run preview     # or open dist/index.html directly
 
 ## Deploy to GitHub Pages
 
+Every page also has **Find a page (Ctrl K or /)** — a search over the main destinations and all 900 routes.
+
 `.github/workflows/pages.yml` runs on every push and pull request: install → typecheck → data checks → build → unit tests → browser smoke tests (desktop and mobile, `file://` and offline) → deploy `dist/` on the default branch, and publish the offline artifact.
 
 1. Push the repository to GitHub.
@@ -160,8 +178,8 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for the full picture.
 ```bash
 npm run check:data        # schemas, integrity, ATT&CK v20.1 validity, ratchets
 npm run test:detections   # 36 detection rules against their test logs
-npm test                  # 121 unit tests
-npm run test:smoke        # 204 Playwright runs: desktop + mobile, file:// + offline
+npm test                  # 132 unit tests (including every training-file answer)
+npm run test:smoke        # 206 Playwright runs: desktop + mobile, file:// + offline
 ```
 
 The unit tests also check that every training-file answer matches the file, that every log filter returns the same events as its SPL translation, and that the built site makes no remote requests.

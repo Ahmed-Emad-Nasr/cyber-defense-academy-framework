@@ -577,7 +577,7 @@ test("unified platform: a CaseDesk case is worked in SentinelDesk with its evide
   await page.goto(FILE + "practice.html#endpoint/WS-LOG-05");
   await expect(page.locator(".edr-t")).toContainText("mshta.exe");
   await page.goto(FILE + "investigations.html#home");
-  await expect(page).toHaveURL(/practice\.html#monitoring/);
+  await expect(page).toHaveURL(/practice\.html#start/);
   expect(errors).toEqual([]);
 });
 

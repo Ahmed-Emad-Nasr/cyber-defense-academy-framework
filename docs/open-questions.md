@@ -101,3 +101,7 @@ Revoked or deprecated IDs still used in the content (replacement = MITRE `revoke
 - When the same question had two wordings, the sync kept the one whose correct answer is not the longest option, to remove the "pick the longest" giveaway. Otherwise it kept the site's wording. Model answers always use the site's text.
 - The duplicate-stem baseline went from 852 to 2,906. These are deliberate repeats: the same question appears in a session quiz, the extra-questions set and the exam review, on both the site and the forms.
 - The query-lab estate (`lab`, 3 days of logs, 9,722 events) keeps its own dates (from March 2027). It is a separate training dataset, and its challenge answers are checked against reference queries. It was not moved onto the company calendar, so dated challenge wording stays correct. Revisit if the lab should become part of the company timeline.
+
+## Dec 15 (part 2)
+- **Instructor password on a static site.** The console is encrypted, so its code is unreadable without the password, but anyone with the password can open it, and nothing stops repeated guesses offline. Use a long password and change it per cohort if it leaks (rebuild with `CDA_INSTRUCTOR_PASSWORD`). Student results and the shift pack format are not secret.
+- **Classic mock shift and phishing toolkit** stay in `investigations.html?classic=1`; SentinelDesk shifts cover the same skill with the company clock. Decide later whether to port the mock-shift report as well.

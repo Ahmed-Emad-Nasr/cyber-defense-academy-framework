@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
 <script>/* Phase 10c: the SOC console moved to SentinelDesk. SOC routes redirect there; training labs stay here (?classic=1). */
-(function(){try{var h=location.hash||"#home";if(/[?&]classic=1/.test(location.search)&&!/^#(home|alerts|cases|l[123]|dash|handover|siem|edr|tip|soar|fw|sim|c-|a-)/.test(h))return;if(/^#(lab|hunt|dfir|cards|plan|kb|teach|settings|shift|q-)/.test(h))return;var m,t="#monitoring";
+(function(){try{var h=location.hash||"#home";if(/[?&]classic=1/.test(location.search)&&!/^#(home|alerts|cases|l[123]|dash|handover|siem|edr|tip|soar|fw|sim|c-|a-)/.test(h))return;if(/^#(settings|shift|q-|kb-)/.test(h))return;var m,t="#monitoring";
+if((m=h.match(/^#(lab|hunt|dfir|cards)(?:-(.+))?$/)))t="#"+m[1]+(m[2]?"/"+m[2]:"");else if(/^#(plan|kb)$/.test(h))t=h;else if(h==="#teach")t="#instructor";else if(h==="#home")t="#start";else 
 if(/^#siem/.test(h))t="#logs";else if(/^#edr-?(.*)/.test(h)){m=h.match(/^#edr-?(.*)/);t="#endpoint"+(m[1]?"/"+m[1]:"")}else if(/^#tip/.test(h))t="#ti";else if(/^#soar/.test(h))t="#soar";else if(h==="#fw")t="#firewall";
 else if((m=h.match(/^#[ca]-(.+)$/)))t="#case/"+encodeURIComponent("CD#"+decodeURIComponent(m[1]));else if(/^#sim/.test(h))t="#dashboard";else if(h==="#dash")t="#dashboard";else if(h==="#cases")t="#cases";
 location.replace("practice.html"+t)}catch(e){}})();</script>

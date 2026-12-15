@@ -23,6 +23,7 @@ import { buildBank, DOMAINS } from "../src/lib/qbank/build.ts";
 import { grc } from "../src/data/grc.ts";
 import { adsScore } from "../src/lib/detection/quality.ts";
 import { lockInstructor } from "./instructor-lock.ts";
+import { buildRoutes } from "../src/routes.ts";
 
 export const ROOT = path.resolve(import.meta.dirname, "..");
 const LEG = path.join(ROOT, "legacy");
@@ -158,6 +159,24 @@ export function generateLegacyData(data: Record<string, any>) {
   write("assets/data/practice-cd.js", `${COPYRIGHT}\nwindow.CDA_PRACTICE_CD=${json({ ev: cd.ev, logs: cd.logs, emails: cd.emails, hosts: cd.hosts, intel: cd.intel, sandbox: cd.sandbox })};\n`);
 
   /* Phase 8: hands-on labs (new purple/analysis labs + the original DFIR labs) */
+  /* site-wide "Find a page" index: main destinations first, then every real route */
+  const mods = Array.from({ length: 12 }, (_, i) => data[`practice/m${i + 1}.json`]);
+  const MAIN: [string, string, string][] = [
+    ["Practice home", "index.html", "Start"], ["Foundations — start here if you are new", "foundations.html", "Start"], ["SentinelDesk — SOC practice range", "practice.html", "SentinelDesk"],
+    ["Start here (guided first week)", "practice.html#start", "SentinelDesk"], ["Alert queue (Monitoring)", "practice.html#monitoring", "SentinelDesk"], ["Log Search (SIEM)", "practice.html#logs", "SentinelDesk"],
+    ["Endpoint Security (EDR)", "practice.html#endpoint", "SentinelDesk"], ["Network Sensor", "practice.html#network", "SentinelDesk"], ["Email Gateway", "practice.html#email", "SentinelDesk"],
+    ["Threat Intel", "practice.html#ti", "SentinelDesk"], ["SOAR", "practice.html#soar", "SentinelDesk"], ["Asset Inventory", "practice.html#assets", "SentinelDesk"], ["ADS Library", "practice.html#ads", "SentinelDesk"],
+    ["Risk Register", "practice.html#risks", "SentinelDesk"], ["Query Lab (SPL / KQL / Sigma)", "practice.html#lab", "Training labs"], ["Threat Hunts", "practice.html#hunt", "Training labs"],
+    ["DFIR Lab", "practice.html#dfir", "Training labs"], ["Flashcards", "practice.html#cards", "Training labs"], ["Knowledge base", "practice.html#kb", "Training labs"], ["Study plan", "practice.html#plan", "Training labs"],
+    ["Class & Results (group training)", "practice.html#class", "SentinelDesk"], ["My Data & Backup", "practice.html#data", "SentinelDesk"],
+    ["Training files (pcaps and logs)", "labs.html", "Labs"], ["Question bank", "qbank.html", "Study"], ["Study Center", "study.html", "Study"], ["Workbench", "workbench.html", "Labs"],
+    ["Specialist tracks", "specialist.html", "Study"], ["GRC workspace", "grc.html", "GRC"], ["GRC Lab", "grc_lab.html", "GRC"], ["Company", "company.html", "Company"], ["CMDB", "cmdb.html", "Company"],
+    ["Detection library", "detections.html", "Detections"], ["Threat intelligence platform", "tip.html", "Threat intel"], ["SOC consoles", "soc.html", "SOC"], ["Windows analyst VM", "vm/windows.html", "Labs"],
+    ["Linux analyst VM", "vm/linux.html", "Labs"], ["Entities", "entities.html", "Company"], ["All pages (site map)", "routes.html", "Site"],
+    ...mods.map((m: any, i: number) => [`Module ${i + 1} · ${m.title}`, `module${i + 1}.html`, "Modules"] as [string, string, string]),
+  ];
+  const site = [...MAIN.map(([t, h, g]) => ({ t, h, g })), ...buildRoutes().filter(r => !/^Module \d+$|^Practice modules$/.test(r.group)).map(r => ({ t: r.title, h: `${r.path}.html`, g: r.group }))];
+  write("assets/data/site-index.js", `${COPYRIGHT}\nwindow.CDA_SITE=${json(site)};\n`);
   /* SentinelDesk training labs (Query Lab, Threat Hunts, DFIR Lab, Flashcards, Knowledge base, Study plan) */
   write("assets/data/learn.js", `${COPYRIGHT}\nwindow.CDA_LEARN=${json({ ch: data["training/challenges.json"], hunts: data["training/hunts.json"], dfir: data["training/dfir.json"], study: data["kb/study.json"], kbq: data["questions/casedesk-study.json"] })};\n`);
   write("assets/data/lab-estate.js", `${COPYRIGHT}\nwindow.CDA_LAB_ESTATE=${json(data["assets/lab-estate.json"])};\n`);
@@ -174,7 +193,7 @@ export async function bundleClient(outRoot = PUB) {
     external: ["js-yaml"], jsx: "automatic", jsxImportSource: "preact", logLevel: "warning",
   };
   await esbuild.build({ ...common, entryPoints: [path.join(ROOT, "src/client/legacy-lib.entry.ts")], outfile: path.join(outRoot, "assets/lib/cda-lib.js"), banner: { js: COPYRIGHT } });
-  for (const [entry, out] of [["route-index.entry.tsx", "route-index.js"], ["entity-search.entry.tsx", "entity-search.js"], ["entity-page.entry.ts", "entity.js"], ["entity-panel.entry.ts", "entity-panel.js"], ["cmdb-table.entry.tsx", "cmdb-table.js"], ["summary.entry.ts", "summary.js"], ["detections.entry.ts", "detections.js"], ["tip.entry.tsx", "tip.js"], ["soc.entry.tsx", "soc.js"], ["vm.entry.tsx", "vm.js"], ["grc.entry.ts", "grc.js"], ["practice.entry.tsx", "practice.js"], ["storage-guard.entry.ts", "storage-guard.js"], ["qbank.entry.tsx", "qbank.js"]]) {
+  for (const [entry, out] of [["route-index.entry.tsx", "route-index.js"], ["entity-search.entry.tsx", "entity-search.js"], ["entity-page.entry.ts", "entity.js"], ["entity-panel.entry.ts", "entity-panel.js"], ["cmdb-table.entry.tsx", "cmdb-table.js"], ["summary.entry.ts", "summary.js"], ["detections.entry.ts", "detections.js"], ["tip.entry.tsx", "tip.js"], ["soc.entry.tsx", "soc.js"], ["vm.entry.tsx", "vm.js"], ["grc.entry.ts", "grc.js"], ["practice.entry.tsx", "practice.js"], ["storage-guard.entry.ts", "storage-guard.js"], ["find-page.entry.ts", "find-page.js"], ["qbank.entry.tsx", "qbank.js"]]) {
     await esbuild.build({ ...common, entryPoints: [path.join(ROOT, "src/client", entry)], outfile: path.join(outRoot, "assets/islands", out), banner: { js: COPYRIGHT } });
   }
   /* instructor console: bundled separately, published only encrypted */

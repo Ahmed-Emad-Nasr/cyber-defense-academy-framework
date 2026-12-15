@@ -21,6 +21,8 @@ import { playbook, grade, shiftMetrics, skillReport, pivotQuery, fieldOf, type P
 
 const w = window as any;
 export const PRACTICE_KEY = "soc-practice";
+/* views whose own content starts with an h2 or a table: give them a page title for screen readers */
+const NO_H1 = new Set(["monitoring", "email", "ti", "sandbox", "reports"]);
 type View = "dashboard" | "monitoring" | "logs" | "cases" | "case" | "endpoint" | "ti" | "email" | "sandbox" | "reports" | "docs" | "soar" | "firewall" | "progress" | "tickets" | "identity" | "network" | "incident" | "instructor" | "certificate" | "assets" | "ads" | "risks" | "data" | "start" | "lab" | "hunt" | "dfir" | "cards" | "kb" | "plan" | "class";
 interface CaseRec extends Closed { answers: Answers; note: string; graded: Graded; impact?: string; decider?: string; merged?: string; sum?: { total: number; max: number; completeness: number; accuracy: number | null; brevity: number; missing: string[] } }
 interface Block { id: string; kind: "ip" | "domain" | "url" | "hash" | "sender" | "account"; value: string; t: number; src: string; alert?: string }
@@ -216,6 +218,7 @@ export function PracticeApp({ P, soc }: { P: any; soc: any }) {
           <span class="px-user" title="Analyst">{me()}</span>
         </header>
         <main id="main" class="px-body" tabIndex={-1}>
+          {NO_H1.has(cur) && <h1 class="sr-only">{NAV.find(n => n[0] === cur)?.[1] ?? "SentinelDesk"}</h1>}
           <InjectInbox {...ctx} />
           {fo.length > 0 && view === "dashboard" && <div class="px-panel px-alarm"><b>⚠ The attacker is progressing:</b> {fo.length} follow-on alert{fo.length > 1 ? "s" : ""} because real attacks were missed or handled late. Contain the affected hosts and accounts, then reopen the original alerts.</div>}
           {view === "dashboard" && <Dashboard {...ctx} />}
@@ -320,7 +323,7 @@ function Monitoring({ visible, st, take, tab, P, scen, simNow, soc }: any) {
         </div>
         <div class="px-tw">
           <table class="px-t px-queue">
-            <thead><tr><th aria-label="Expand" /><th>Severity</th><th title="Severity × asset criticality from the CMDB">Risk</th><th>Date</th><th>Rule name</th><th>EventID</th><th>Type</th><th>{ch === "closed" ? "Result" : "SLA / Action"}</th></tr></thead>
+            <thead><tr><th><span class="sr-only">Expand</span></th><th>Severity</th><th title="Severity × asset criticality from the CMDB">Risk</th><th>Date</th><th>Rule name</th><th>EventID</th><th>Type</th><th>{ch === "closed" ? "Result" : "SLA / Action"}</th></tr></thead>
             <tbody>
               {list.slice((pg - 1) * PER, pg * PER).map((a: PAlert) => <>
                 <tr class={open[a.k] ? "open" : ""}>
@@ -343,11 +346,11 @@ function Monitoring({ visible, st, take, tab, P, scen, simNow, soc }: any) {
     </section>
   );
 }
-function Pager({ page, pages, set }: { page: number; pages: number; set: (n: number) => void }) {
+function Pager({ page, pages, set, label = "Pages" }: { page: number; pages: number; set: (n: number) => void; label?: string }) {
   if (pages <= 1) return null;
   const nums = [...new Set([1, page - 1, page, page + 1, pages].filter(n => n >= 1 && n <= pages))].sort((a, b) => a - b);
   return (
-    <nav class="px-pager" aria-label="Pages">
+    <nav class="px-pager" aria-label={label}>
       <button disabled={page === 1} onClick={() => set(page - 1)} aria-label="Previous page">‹</button>
       {nums.map((n, i) => <>{i > 0 && n - nums[i - 1] > 1 && <span>…</span>}<button class={n === page ? "on" : ""} aria-current={n === page ? "page" : undefined} onClick={() => set(n)}>{n}</button></>)}
       <button disabled={page === pages} onClick={() => set(page + 1)} aria-label="Next page">›</button>
@@ -449,7 +452,8 @@ function CaseView({ a, st, save, P, take, setToast, cd, track, byK, flag, visibl
                 </div>}
             </div>}
         </div>
-        <aside>
+        <aside aria-label="Case tools">
+          <h2 class="sr-only">Case tools</h2>
           <div class="px-panel"><h3>Investigate</h3>
             <ul class="px-links">
               <li><a href={"#logs/" + encodeURIComponent(pivotQuery(a))}>Log Search for this alert</a></li>
@@ -499,17 +503,17 @@ function MergeDialog({ a, st, byK, onPick, onClose }: { a: PAlert; st: Store; by
 }
 function GoTo({ items, close }: { items: [string, string][]; close: () => void }) {
   const [q, setQ] = useState(""); const [i, setI] = useState(0);
-  const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => { try { ref.current?.showModal(); } catch { ref.current?.setAttribute("open", ""); } }, []);
+  const ref = useRef<HTMLDialogElement>(null); const inp = useRef<HTMLInputElement>(null);
+  useEffect(() => { try { ref.current?.showModal(); } catch { ref.current?.setAttribute("open", ""); } inp.current?.focus(); }, []);
   const extra: [string, string][] = [["logs", "Search logs (SPL)"], ["lab/free", "Query Lab · free search"], ["monitoring/investigation", "My open cases"], ["monitoring/closed", "Closed alerts"], ["network/pcap", "Network · packet view"]];
   const all = [...items, ...extra];
   const list = all.filter(([h, l]) => !q || `${l} ${h}`.toLowerCase().includes(q.toLowerCase())).slice(0, 12);
   const go = (h: string) => { location.hash = h; close(); };
   return <dialog ref={ref} class="lb-dlg px-godlg" aria-label="Go to" onClose={close} onCancel={close}>
-    <input autoFocus type="search" aria-label="Go to a page" placeholder="Go to… (type a page name)" value={q} aria-controls="go-list" aria-activedescendant={list[i] ? "go-" + i : undefined}
+    <input ref={inp} type="search" aria-label="Go to a page" placeholder="Go to… (type a page name)" value={q} aria-controls="go-list" aria-activedescendant={list[i] ? "go-" + i : undefined}
       onInput={e => { setQ((e.target as HTMLInputElement).value); setI(0); }}
       onKeyDown={e => { if (e.key === "ArrowDown") { e.preventDefault(); setI(Math.min(list.length - 1, i + 1)); } else if (e.key === "ArrowUp") { e.preventDefault(); setI(Math.max(0, i - 1)); } else if (e.key === "Enter" && list[i]) go(list[i][0]); }} />
-    <ul id="go-list" role="listbox" aria-label="Pages">{list.map(([h, l], j) => <li id={"go-" + j} role="option" aria-selected={j === i}><a href={"#" + h} onClick={close} class={j === i ? "on" : ""}>{l}</a></li>)}</ul>
+    <ul id="go-list" role="listbox" aria-label="Pages">{list.map(([h, l], j) => <li id={"go-" + j} role="option" aria-selected={j === i} class={j === i ? "on" : ""} onClick={() => go(h)} onMouseMove={() => setI(j)}>{l}</li>)}</ul>
   </dialog>;
 }
 function Result({ a, c, reopen, E, lang }: { a: PAlert; c: CaseRec; reopen: () => void; E?: any; lang?: string }) {
@@ -566,6 +570,7 @@ function View({ v }: { v: any }) {
 function Evidence({ E }: { E: any }) {
   return (
     <div>
+      <h2 class="sr-only">Case evidence</h2>
       {E.notice && <div class="px-panel ev-note"><b>What stands out:</b> {E.notice}</div>}
       {E.raw?.length > 0 && <div class="px-panel"><div class="ev-win">{E.rawsrc ?? E.src}</div><h3>Raw evidence</h3><pre class="px-pre">{E.raw.join("\n")}</pre></div>}
       <View v={E.view} /><View v={E.view2} />
@@ -699,15 +704,15 @@ function LogSearch({ est, st, save, simNow, initial, cd, track }: any) {
           <div class="spl-tools">
             <select value={fmtMode} onChange={e => setFmt((e.target as HTMLSelectElement).value as any)} aria-label="Format"><option value="list">List</option><option value="raw">Raw</option><option value="table">Table</option><option value="summary">Summary</option></select>
             <select value={per} onChange={e => { setPer(+(e.target as HTMLSelectElement).value); setPage(1); }} aria-label="Events per page">{[10, 20, 50, 100].map(n => <option value={n}>{n} Per Page</option>)}</select>
-            <span class="px-grow" /><Pager page={pg} pages={pages} set={setPage} />
+            <span class="px-grow" /><Pager page={pg} pages={pages} set={setPage} label="Result pages, top" />
           </div>
           <div class={"spl-body" + (showFields ? "" : " nofields")}>
             <aside class="spl-fields">
               <button class="spl-link" onClick={() => setShowFields(!showFields)}>{showFields ? "‹ Hide Fields" : "›"}</button>
               {showFields && <>
-                <h4>SELECTED FIELDS</h4>
+                <h2 class="spl-fh">SELECTED FIELDS</h2>
                 {selected.map(k => fields.find(f => f.k === k)).filter(Boolean).map((f: any) => FieldEntry({ f }))}
-                <h4>INTERESTING FIELDS</h4>
+                <h2 class="spl-fh">INTERESTING FIELDS</h2>
                 {fields.filter(f => !selected.includes(f.k) && (allFields || f.cov >= 0.2 || fields.length < 25)).map(f => FieldEntry({ f }))}
                 {fields.length >= 25 && fields.some(f => f.cov < 0.2 && !selected.includes(f.k)) && <button class="spl-link spl-more" onClick={() => setAllFields(!allFields)} aria-expanded={allFields}>{allFields ? "− Show only interesting fields" : `+${fields.filter(f => f.cov < 0.2 && !selected.includes(f.k)).length} more fields (in under 20% of events)`}</button>}
               </>}
@@ -729,7 +734,7 @@ function LogSearch({ est, st, save, simNow, initial, cd, track }: any) {
                       </tbody></table>}
                     </td>
                   </tr>); })}</tbody></table>}
-              <Pager page={pg} pages={pages} set={setPage} />
+              <Pager page={pg} pages={pages} set={setPage} label="Result pages, bottom" />
             </div>
           </div>
         </>}
@@ -1085,7 +1090,7 @@ function Firewall({ st, save, setToast, byK }: any) {
       <div class="edr-tabs" role="tablist">{([["blocks", "Deny list", blocks.length], ["hosts", "Isolated hosts", st.contained.length], ["accounts", "Disabled accounts", accts.length], ["mail", "Purged emails", st.deleted.length]] as [string, string, number][]).map(([k, l, n]) => <button role="tab" aria-selected={tab === k} class={tab === k ? "on" : ""} onClick={() => setTab(k as any)}>{l} <span class="px-count">{n}</span></button>)}</div>
       <div class="px-panel">
         {(tab === "blocks" || tab === "accounts") && <div class="px-filters"><select value={tab === "accounts" ? "account" : kind} onChange={e => setKind((e.target as HTMLSelectElement).value as any)} aria-label="Type" disabled={tab === "accounts"}>{(tab === "accounts" ? ["account"] : ["ip", "domain", "url", "hash", "sender"]).map(x => <option>{x}</option>)}</select><input placeholder={tab === "accounts" ? "account name" : "value to block"} value={val} onInput={e => { setVal((e.target as HTMLInputElement).value); if (tab === "accounts") setKind("account"); }} aria-label="Value" /><button class="px-btn pri" onClick={add}>{tab === "accounts" ? "Disable" : "Add deny rule"}</button></div>}
-        {(tab === "blocks" || tab === "accounts") && <div class="px-tw"><table class="px-t"><thead><tr><th>Type</th><th>Value</th><th>Source</th><th>Alert</th><th>Added</th><th /></tr></thead><tbody>
+        {(tab === "blocks" || tab === "accounts") && <div class="px-tw"><table class="px-t"><thead><tr><th>Type</th><th>Value</th><th>Source</th><th>Alert</th><th>Added</th><th><span class="sr-only">Actions</span></th></tr></thead><tbody>
           {(tab === "blocks" ? blocks : accts).slice().reverse().map(b => <tr><td>{b.kind}</td><td class="px-mono">{b.value}</td><td>{b.src}</td><td>{b.alert && byK.get(b.alert) ? <a href={"#case/" + encodeURIComponent(b.alert)}>{byK.get(b.alert).rule}</a> : "—"}</td><td class="px-nowrap">{new Date(b.t).toLocaleString()}</td><td><button class="px-btn sm" onClick={() => del(b)}>Remove</button></td></tr>)}
           {!(tab === "blocks" ? blocks : accts).length && <tr><td colSpan={6} class="px-empty">Nothing yet. Playbooks and manual actions add entries here.</td></tr>}</tbody></table></div>}
         {tab === "hosts" && <ul>{st.contained.map((h: string) => <li><a href={"#endpoint/" + encodeURIComponent(h)}>{h}</a> <button class="px-btn sm" onClick={() => { save((s: Store) => ({ ...s, contained: s.contained.filter(x => x !== h) })); mirror("release", h); }}>Release</button></li>)}{!st.contained.length && <li class="px-sub">No isolated hosts.</li>}</ul>}

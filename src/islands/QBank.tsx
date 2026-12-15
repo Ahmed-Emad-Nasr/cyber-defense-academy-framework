@@ -59,7 +59,7 @@ function Home({ bank, st, stats, DN, weak }: any) {
         <div class="card"><span class="mut">Flashcards due</span><b>{due}</b></div>
       </div>
       <h2>Domains</h2>
-      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Domain</th><th>Questions</th><th>Answers</th><th>Accuracy</th><th /></tr></thead>
+      <div class="tbl-wrap"><table class="tbl"><thead><tr><th>Domain</th><th>Questions</th><th>Answers</th><th>Accuracy</th><th><span class="sr-only">Actions</span></th></tr></thead>
         <tbody>{Object.entries(stats as Record<string, any>).map(([d, s]: [string, any]) => <tr><td>{DN[d]}</td><td class="n">{s.total}</td><td class="n">{s.n}</td><td><span class="qb-bar"><i style={{ width: (s.n ? (s.ok / s.n) * 100 : 0) + "%" }} /></span> {s.n ? Math.round((s.ok / s.n) * 100) + "%" : "—"}</td><td><a href={"#practice"} onClick={() => sessionStorage.setItem("qb-dom", d)}>Practise</a></td></tr>)}</tbody></table></div>
       <h2>Your 7-day study plan</h2>
       <p class="mut">Generated from your weakest domains and the flashcards that fall due.</p>

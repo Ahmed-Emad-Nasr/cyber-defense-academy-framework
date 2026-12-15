@@ -94,7 +94,7 @@ export function QueryLab({ arg, flag }: { arg?: string; flag: (ref: string) => v
   const total = Object.values(eng.est.tables as Record<string, any>).reduce((n, t) => n + t.rows.length, 0);
   if (!c && arg !== "free") return (
     <section><Head kicker="Training labs" title="Query Lab" sub={`Write SPL, KQL or Sigma against three days of logs from the training company (${total.toLocaleString()} events, 9 sources). The lab runs your query and checks the result exactly.`} />
-      <div class="lb-split">{list}<div>
+      <div class={"lb-split" + (arg ? " has-item" : "")}>{list}<div>
         <div class="px-panel"><h2>How it works</h2><p>Every challenge has an exact answer — a set of events or a table. Run your query, then press <b>Check</b>. The lab compares your result with the reference and tells you what is missing or extra. The reference answers in SPL, KQL and Sigma give identical results in the same engine.</p>
           <div class="lb-kpis">{[1, 2, 3].map(l => { const g = CH.filter(x => x.lvl === l); return <div style={{ borderColor: LVL[l][1] }}><span>{LVL[l][0]}</span><b>{g.filter(x => L.lab[x.id]?.pass).length}/{g.length}</b></div>; })}</div>
           <p class="px-sub">Supported: SPL search, where, eval, stats, eventstats, top, table, sort, dedup, bin, timechart, regex · KQL where, extend, project, summarize, count, distinct, top, sort, take, union · Sigma selections, lists, modifiers and conditions.</p>
@@ -103,7 +103,7 @@ export function QueryLab({ arg, flag }: { arg?: string; flag: (ref: string) => v
       </div></div></section>);
   if (arg === "free") return (
     <section><Head kicker="Query Lab" title="Free search" sub="Any query, any table. Good for exploring before a hunt." />
-      <div class="lb-split">{list}<div><div class="px-panel"><QueryConsole value={L.lab._free?.q ?? ""} onChange={v => save(s => ({ ...s, lab: { ...s.lab, _free: { tries: 0, hints: 0, q: v } } }))} onRun={r => eng.ready() && setRes(r)} /><ResultTable r={res} /></div>
+      <div class={"lb-split" + (arg ? " has-item" : "")}>{list}<div><div class="px-panel"><QueryConsole value={L.lab._free?.q ?? ""} onChange={v => save(s => ({ ...s, lab: { ...s.lab, _free: { tries: 0, hints: 0, q: v } } }))} onRun={r => eng.ready() && setRes(r)} /><ResultTable r={res} /></div>
         <div class="px-panel"><h2>Fields</h2><Fields est={eng.est} tables={Object.keys(eng.est.tables)} /></div></div></div></section>);
   const s = L.lab[c.id] ?? { tries: 0, hints: 0 };
   const i = CH.indexOf(c);
@@ -119,7 +119,7 @@ export function QueryLab({ arg, flag }: { arg?: string; flag: (ref: string) => v
   };
   return (
     <section>
-      <div class="lb-split">{list}<div>
+      <div class={"lb-split" + (arg ? " has-item" : "")}>{list}<div>
         <div class="px-panel">
           <div class="lb-tags"><span class="px-chip" style={{ color: LVL[c.lvl][1] }}>{LVL[c.lvl][0]}</span>{c.att && <span class="px-chip px-mono">{c.att}</span>}{c.src.map((t: string) => <span class="px-chip">{t}</span>)}{s.pass && <span class="px-chip ok">Solved</span>}
             <span class="px-grow" /><button class="px-btn sm" onClick={() => flag("lab:" + c.id)}>Flag</button>{i > 0 && <a class="px-btn sm" href={"#lab/" + CH[i - 1].id} aria-label="Previous challenge">‹</a>}{i < CH.length - 1 && <a class="px-btn sm" href={"#lab/" + CH[i + 1].id} aria-label="Next challenge">›</a>}</div>
@@ -249,11 +249,11 @@ export function decksOf(data: any, alerts: any[]): Record<string, { n: string; d
   const st = data.study;
   const ttp = new Map<string, string>(); for (const a of alerts) for (const m of a.mitre ?? []) if (!ttp.has(m)) ttp.set(m, a.rule);
   return {
-    events: { n: "Event IDs", d: `Windows and Sysmon event IDs (${st.events.length})`, c: st.events.map((e: string[]) => ({ id: e[0], front: <><span class="px-chip">Event ID</span><h3 class="lb-big">{e[0]}</h3><p class="px-sub">What does it record, and why does a SOC care?</p></>, back: <><h3>{e[1]}</h3><p>{e[2]}</p></> })) },
-    gloss: { n: "SOC glossary", d: `Terms every analyst uses (${st.gloss.length})`, c: st.gloss.map((g: string[]) => ({ id: g[0], front: <><span class="px-chip">Term</span><h3 class="lb-big">{g[0]}</h3></>, back: <><p>{g[1]}</p>{g[2] && <p dir="rtl" lang="ar" class="px-ar">{g[2]}</p>}</> })) },
-    syntax: { n: "SPL ↔ KQL", d: `Query syntax side by side (${st.syntax.length})`, c: st.syntax.map((x: string[]) => ({ id: x[0], front: <><span class="px-chip">Syntax</span><h3>{x[0]}</h3><p class="px-sub">Write it in SPL and in KQL.</p></>, back: <><p><b>SPL</b> <code>{x[1]}</code></p><p><b>KQL</b> <code>{x[2]}</code></p></> })) },
-    questions: { n: "Study questions", d: `Interview-style questions (${data.kbq.length})`, c: data.kbq.map((q: any, i: number) => ({ id: String(q.id ?? "q" + i), front: <><span class="px-chip">{q.level ?? q.topic}</span><h3>{q.q}</h3></>, back: <><p>{q.a}</p>{q.pts?.length > 0 && <ul>{q.pts.map((p: string) => <li>{p}</li>)}</ul>}</> })) },
-    attack: { n: "ATT&CK techniques", d: `Technique IDs used in the alerts (${ttp.size})`, c: [...ttp.entries()].sort().map(([k, rule]) => ({ id: k, front: <><span class="px-chip">ATT&amp;CK</span><h3 class="lb-big px-mono">{k}</h3><p class="px-sub">Which technique is this, and what would you look for?</p></>, back: <><p>Seen in the alert <b>{rule}</b>.</p><p><a href={"https://attack.mitre.org/techniques/" + k.replace(".", "/") + "/"} target="_blank" rel="noopener">Read it on MITRE ATT&amp;CK</a> <span class="px-sub">(needs internet)</span></p></> })) },
+    events: { n: "Event IDs", d: `Windows and Sysmon event IDs (${st.events.length})`, c: st.events.map((e: string[]) => ({ id: e[0], front: <><span class="px-chip">Event ID</span><b class="lb-big">{e[0]}</b><p class="px-sub">What does it record, and why does a SOC care?</p></>, back: <><b class="lb-ct">{e[1]}</b><p>{e[2]}</p></> })) },
+    gloss: { n: "SOC glossary", d: `Terms every analyst uses (${st.gloss.length})`, c: st.gloss.map((g: string[]) => ({ id: g[0], front: <><span class="px-chip">Term</span><b class="lb-big">{g[0]}</b></>, back: <><p>{g[1]}</p>{g[2] && <p dir="rtl" lang="ar" class="px-ar">{g[2]}</p>}</> })) },
+    syntax: { n: "SPL ↔ KQL", d: `Query syntax side by side (${st.syntax.length})`, c: st.syntax.map((x: string[]) => ({ id: x[0], front: <><span class="px-chip">Syntax</span><b class="lb-ct">{x[0]}</b><p class="px-sub">Write it in SPL and in KQL.</p></>, back: <><p><b>SPL</b> <code>{x[1]}</code></p><p><b>KQL</b> <code>{x[2]}</code></p></> })) },
+    questions: { n: "Study questions", d: `Interview-style questions (${data.kbq.length})`, c: data.kbq.map((q: any, i: number) => ({ id: String(q.id ?? "q" + i), front: <><span class="px-chip">{q.level ?? q.topic}</span><b class="lb-ct">{q.q}</b></>, back: <><p>{q.a}</p>{q.pts?.length > 0 && <ul>{q.pts.map((p: string) => <li>{p}</li>)}</ul>}</> })) },
+    attack: { n: "ATT&CK techniques", d: `Technique IDs used in the alerts (${ttp.size})`, c: [...ttp.entries()].sort().map(([k, rule]) => ({ id: k, front: <><span class="px-chip">ATT&amp;CK</span><b class="lb-big px-mono">{k}</b><p class="px-sub">Which technique is this, and what would you look for?</p></>, back: <><p>Seen in the alert <b>{rule}</b>.</p><p><a href={"https://attack.mitre.org/techniques/" + k.replace(".", "/") + "/"} target="_blank" rel="noopener">Read it on MITRE ATT&amp;CK</a> <span class="px-sub">(needs internet)</span></p></> })) },
   };
 }
 export function Flashcards({ arg, P }: { arg?: string; P: any }) {
@@ -281,7 +281,8 @@ export function Flashcards({ arg, P }: { arg?: string; P: any }) {
     <section><a class="px-back" href="#cards">← All decks</a><Head title={D.n} sub={`${done} reviewed this session · ${Math.max(0, q.length - i)} left`} />
       {!card ? <div class="px-panel"><p><b>Session done.</b> Come back tomorrow for the cards that are due.</p><a class="px-btn pri" href="#cards">Back to decks</a></div> : (
         <div class="lb-flash">
-          <button class={"px-panel lb-fcard" + (flip ? " flip" : "")} onClick={() => setFlip(!flip)} aria-label={flip ? "Card back — press to show the front" : "Card front — press to show the answer"}>{flip ? card.back : card.front}</button>
+          <button class={"px-panel lb-fcard" + (flip ? " flip" : "")} onClick={() => setFlip(!flip)} aria-describedby="lb-fhint">{flip ? card.back : card.front}</button>
+          <p id="lb-fhint" class="lb-sr">{flip ? "Showing the answer. Press to see the question again." : "Press to show the answer."}</p>
           {flip ? <div class="lb-grades" role="group" aria-label="How well did you know it?">{([[1, "Again"], [2, "Hard"], [3, "Good"], [4, "Easy"]] as [1 | 2 | 3 | 4, string][]).map(([g, l]) => <button class={"px-btn" + (g === 3 ? " pri" : "")} onClick={() => grade(g)}><kbd>{g}</kbd> {l}</button>)}</div>
             : <button class="px-btn pri" onClick={() => setFlip(true)}>Show answer <kbd>Space</kbd></button>}
         </div>)}
@@ -378,7 +379,7 @@ export function StartHere({ P, st }: { P: any; st: any }) {
         {next && <a class="px-btn pri" href={next.href}>Next: {next.t} →</a>}</div>
       <ol class="lb-path">{steps.map((s, i) => <li class={s.done ? "done" : s === next ? "next" : ""}><span class="lb-num" aria-hidden="true">{s.done ? "✓" : i + 1}</span><div><a href={s.href}><b>{s.t}</b></a><p class="px-sub">{s.d}{s.prog && <> · <span>{s.prog}</span></>}</p></div>{s.done && <span class="lb-sr">done</span>}</li>)}</ol>
       <div class="lb-grid">
-        {[["#lab", "Query Lab", "33 SPL / KQL / Sigma challenges"], ["#hunt", "Threat Hunts", "13 hypothesis-driven hunts"], ["#dfir", "DFIR Lab", "6 simulated forensic terminals"], ["#cards", "Flashcards", "Spaced repetition decks"], ["#kb", "Knowledge base", `${data?.kbq.length ?? 121} interview questions`], ["#plan", "Study plan", "BTL1, CySA+, SC-200 and more"]].map(([h, t, d]) => <a class="px-panel lb-card" href={h}><b>{t}</b><p class="px-sub">{d}</p></a>)}
+        {[["#lab", "Query Lab", "33 SPL / KQL / Sigma challenges"], ["#hunt", "Threat Hunts", "13 hypothesis-driven hunts"], ["#dfir", "DFIR Lab", "6 simulated forensic terminals"], ["#cards", "Flashcards", "Spaced repetition decks"], ["#kb", "Knowledge base", `${data?.kbq.length ?? 121} interview questions`], ["#plan", "Study plan", "BTL1, CCD L1 and CDSA domains"]].map(([h, t, d]) => <a class="px-panel lb-card" href={h}><b>{t}</b><p class="px-sub">{d}</p></a>)}
       </div>
     </section>
   );

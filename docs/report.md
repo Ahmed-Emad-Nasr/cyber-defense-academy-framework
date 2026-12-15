@@ -429,3 +429,28 @@ A full-screen analyst workstation, one page, offline on file:// and on phones:
   - The 404 page used system fonts.
   - CaseDesk counts such as "14 servers" became a host named "14".
 - **Dependabot** (`.github/dependabot.yml`): weekly grouped npm and GitHub Actions updates. Every update PR runs the full pipeline. A new offline guard test fails the build if any page loads a remote script, stylesheet, font, image or fetch.
+
+## Dec 15 report — the living company
+SentinelDesk now behaves like one company's SOC, where the analyst's decisions have consequences. The logic is in `src/lib/practice/{clock,world,learn,netfilter}.ts` (pure functions with unit tests); the views are in `src/islands/SentinelWorld.tsx`.
+- **One company clock.** The 484 CaseDesk cases ran from Oct 2026 to Oct 2027, so many were dated before the company opened (12 Apr 2027). They now move onto the company calendar in order, by whole weeks, so weekdays and times stay true. Every date inside each case moves with it: ISO, US, "05 Nov 2026", syslog and epoch formats. Older history inside the evidence (for example "password last set") stays before the event. The source data is not changed.
+- **Consequences.** A real attack closed as a false positive, or left past its SLA in a timed shift, produces a follow-on alert for the next stage, at a higher severity, up to two stages. Containing the host, disabling the account or blocking the indicator stops it. Follow-ons are pinned to the top of the queue, flagged on the dashboard and in the case, and listed in the handover.
+- **Business impact.** Containment that no real attack justifies opens a problem ticket and costs points: 15 for a critical server, 10 for high, 5 for a workstation or account, 3 for an indicator.
+- **Integration.**
+  - The queue shows a risk score (severity × CMDB asset criticality) and the company SLA per alert (from the SOC policy), with sorting by risk or by SLA.
+  - **Tickets (ITSM)** tracks status, SLA met or breached, problem tickets and escalations, and produces a **shift handover report** (copy, download or print).
+  - **Escalate to L2** requires a handover note.
+  - **Contact the user** gives deterministic answers drawn from the answer key, and users are sometimes unsure.
+  - **Identity** offers disable, enable, reset, revoke, and a pivot to sign-ins.
+  - **Network Sensor** shows 10,500+ connections, requests, DNS queries and pcap frames, with Wireshark-style display filters.
+  - **Major Incident** is offered after two or more confirmed attacks, or one critical. It includes a timeline, scope and containment status, a NIST SP 800-61 checklist, a management update and a 72-hour notification clock.
+  - **Tune the detection** after a false positive: choose an exclusion, backtest it in Log Search, and get a warning if it would also hide real attacks.
+- **Realistic SOC day.** A queue mode in which 75% of alerts are benign, because the default queue is 73% true positives and teaches the wrong instinct.
+- **Learning.**
+  - Investigation replay against an experienced analyst's path. Searches, hosts, intel lookups, emails, sandbox runs and interviews are recorded per case.
+  - Badges and a readiness level (Trainee → L1 → L2 ready).
+  - A Mistakes deck.
+  - A timed 45-minute capstone on a hard shift, with a pass mark of 70% and a printable certificate.
+  - Bilingual Arabic help for all 16 playbook steps and the docs.
+- **Instructor.** Shift packs (shift, speed, length, timed events: manager questions, a CEO call, an EDR outage, a threat bulletin), student results files, and a group comparison table with CSV export. All of it works with no server.
+- **Fixes found on the way.** The case summary showed the SLA as raw JSON. "Practise next" now starts at the easiest level when there are fewer than 5 closed cases.
+- **Tests:** 108 unit tests (new: clock, world, learn, netfilter, realistic mix) and 202 browser smoke tests (new: the full living-company flow on desktop and mobile).

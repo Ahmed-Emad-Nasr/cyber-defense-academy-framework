@@ -163,3 +163,14 @@ export function interview(a: PAlert): { who: string; qs: Interview[] } {
   }
   return { who, qs };
 }
+
+/* ---------- realistic queue ---------- */
+/** A real SOC day is mostly noise: every false positive plus an even spread of real attacks, so ~75% of the
+ *  queue is benign (the default practice queue is ~73% true positives, which teaches the wrong instinct). */
+export function realisticMix(alerts: PAlert[], benignShare = 0.75): PAlert[] {
+  const fp = alerts.filter(a => a.truth.v === "FP"), tp = alerts.filter(a => a.truth.v === "TP");
+  const want = Math.round((fp.length * (1 - benignShare)) / benignShare);
+  const step = tp.length / Math.max(1, want);
+  const pick = new Set<string>(); for (let i = 0; i < want && i * step < tp.length; i++) pick.add(tp[Math.floor(i * step)].k);
+  return alerts.filter(a => a.truth.v === "FP" || pick.has(a.k));
+}

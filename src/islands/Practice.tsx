@@ -11,13 +11,14 @@ import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import { QE } from "../lib/query-engine/index.ts";
 import { decodeRow } from "../lib/logs/rows.ts";
 import { scoreSummary } from "../lib/summary/score.ts";
-import { followOns, impacts, riskOf, tickets as ticketsOf, interview, entitiesOf, slaState, type FollowOn } from "../lib/practice/world.ts";
+import { realisticMix, followOns, impacts, riskOf, tickets as ticketsOf, interview, entitiesOf, slaState, type FollowOn } from "../lib/practice/world.ts";
+import { Tickets, Identity, Network, Incident, Instructor, InjectInbox, ContactUser, Escalate, TuneRule, Replay, ProgressExtras, Certificate, ArHelp, outageActive } from "./SentinelWorld.tsx";
 import { OPS, GROUPS, MESSAGE, opInfo, problem, toSPL, type Filter, type Op } from "../lib/practice/filters.ts";
 import { playbook, grade, shiftMetrics, skillReport, pivotQuery, fieldOf, type PAlert, type Answers, type Graded, type Closed } from "../lib/practice/model.ts";
 
 const w = window as any;
 export const PRACTICE_KEY = "soc-practice";
-type View = "dashboard" | "monitoring" | "logs" | "cases" | "case" | "endpoint" | "ti" | "email" | "sandbox" | "reports" | "docs" | "soar" | "firewall" | "progress";
+type View = "dashboard" | "monitoring" | "logs" | "cases" | "case" | "endpoint" | "ti" | "email" | "sandbox" | "reports" | "docs" | "soar" | "firewall" | "progress" | "tickets" | "identity" | "network" | "incident" | "instructor" | "certificate";
 interface CaseRec extends Closed { answers: Answers; note: string; graded: Graded; sum?: { total: number; max: number; completeness: number; accuracy: number | null; brevity: number; missing: string[] } }
 interface Block { id: string; kind: "ip" | "domain" | "url" | "hash" | "sender" | "account"; value: string; t: number; src: string; alert?: string }
 interface Run { id: string; pb: string; alert: string; t: number; status: "waiting approval" | "completed" | "rolled back"; acts: Block[]; log: string[] }
@@ -50,7 +51,7 @@ const go = (v: string) => { location.hash = v; };
 const Ico = ({ d }: { d: string }) => <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={d} /></svg>;
 const I = {
   dash: "M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 9h8V3h-8z", soar: "M5 4h14v16H5zM9 8h6M9 12h6M9 16h3", fw: "M3 4h18v16H3zM3 9h18M3 15h18M9 4v5M15 9v6M9 15v5", train: "M4 4h10a4 4 0 014 4v12H8a4 4 0 01-4-4z", mon: "M3 5h18v11H3zM8 21h8M12 16v5", logs: "M4 6h16M4 12h16M4 18h10", cases: "M9 3h6v3H9zM6 5h12v16H6z", edr: "M3 7h18v10H3zM7 11h2M15 11h2",
-  ti: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z", mail: "M3 6h18v12H3zM3 7l9 6 9-6", box: "M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5", rep: "M4 20V10M10 20V4M16 20v-7M22 20H2", prog: "M3 17l6-6 4 4 8-8M15 7h6v6", doc: "M6 3h9l3 3v15H6zM9 9h6M9 13h6M9 17h4",
+  ti: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z", mail: "M3 6h18v12H3zM3 7l9 6 9-6", box: "M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5", rep: "M4 20V10M10 20V4M16 20v-7M22 20H2", prog: "M3 17l6-6 4 4 8-8M15 7h6v6", tk: "M4 5h16v4a2 2 0 000 4v4H4v-4a2 2 0 000-4zM10 5v14", idn: "M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0", net: "M12 3v6M12 15v6M3 12h6M15 12h6M12 9a3 3 0 110 6 3 3 0 010-6", ir: "M12 3l9 16H3zM12 10v4M12 17v.5", ins: "M3 7l9-4 9 4-9 4zM7 9v5c0 2 10 2 10 0V9", doc: "M6 3h9l3 3v15H6zM9 9h6M9 13h6M9 17h4",
   own: "M15 19a6 6 0 00-12 0M9 11a4 4 0 100-8 4 4 0 000 8zM19 8v6M16 11h6", chev: "M6 9l6 6 6-6", case: "M4 7h16v13H4zM9 7V4h6v3", back: "M15 18l-6-6 6-6",
 };
 
@@ -85,7 +86,7 @@ function Summary({ a }: { a: PAlert }) {
         {sm.ev?.have?.length > 0 && <><dt>Evidence available :</dt><dd><ul>{sm.ev.have.map((x: string) => <li>{x}</li>)}</ul>{sm.ev.miss?.length > 0 && <p class="warn">Missing: {sm.ev.miss.join(" · ")}</p>}</dd></>}
         {sm.act?.length > 0 && <><dt>Next steps :</dt><dd><ol>{sm.act.map((x: string) => <li>{x}</li>)}</ol></dd></>}
         {sm.pb && <><dt>Playbook :</dt><dd>{sm.pb}</dd></>}
-        {sm.sla && <><dt>SLA :</dt><dd>{typeof sm.sla === "string" ? sm.sla : JSON.stringify(sm.sla)}</dd></>}
+        {sm.sla && <><dt>SLA :</dt><dd>{typeof sm.sla === "string" ? sm.sla : <>{sm.sla.minutes ? <b>{sm.sla.minutes >= 60 ? `${sm.sla.minutes / 60} h` : `${sm.sla.minutes} min`}</b> : null} {sm.sla.basis ?? ""}{sm.sla.shift ? <span class="px-sub"> · {sm.sla.shift}</span> : null}{Array.isArray(sm.sla.lead) && sm.sla.lead[1] ? <span class="px-sub"> · shift lead {sm.sla.lead[1]}</span> : null}</>}</dd></>}
         {sm.rel?.records?.length > 0 && <><dt>Related :</dt><dd>{sm.rel.records.slice(0, 5).map((x: any[]) => <div>{link(x)} <span class="px-sub">{x[2]}</span></div>)}</dd></>}
       </dl>
     </details>
@@ -96,18 +97,19 @@ function useCD(need: boolean) {
   useEffect(() => { if (!need || ok) return; const s = document.createElement("script"); s.src = (w.CDA_ROOT ?? "") + "assets/data/practice-cd.js"; s.onload = () => setOk(true); document.head.appendChild(s); }, [need]);
   return ok ? w.CDA_PRACTICE_CD : null;
 }
-const withLab = (mode: string) => mode === "all" || mode.startsWith("CD-");
+const isAllMode = (mode: string) => mode === "all" || mode === "mix";
+const withLab = (mode: string) => isAllMode(mode) || mode.startsWith("CD-");
 function rowsFor(est: any, mode: string): Row[] {
   const key = "__rows_" + mode; if (est[key]) return est[key];
   const out: Row[] = [];
-  const srcs = [...est.scenarios.filter((s: any) => mode === "all" || s.id === mode), ...(withLab(mode) && est.lab ? [{ id: "LAB", estate: est.lab }] : [])];
+  const srcs = [...est.scenarios.filter((s: any) => isAllMode(mode) || s.id === mode), ...(withLab(mode) && est.lab ? [{ id: "LAB", estate: est.lab }] : [])];
   for (const s of srcs) for (const [table, tb] of Object.entries(s.estate.tables) as [string, any][]) for (const raw of tb.rows) { const r = decodeRow(tb, raw); out.push({ sc: s.id, table, r, t: tsec(r) }); }
   out.sort((a, b) => b.t - a.t); est[key] = out; return out;
 }
 function mergedEstate(est: any, mode: string, cd: any) {
   const key = "__est_" + mode + (cd ? "_cd" : ""); if (est[key]) return est[key];
   const tables: Record<string, any> = {};
-  const srcs = [...est.scenarios.filter((s: any) => mode === "all" || s.id === mode), ...(withLab(mode) && est.lab ? [{ id: "LAB", estate: est.lab }] : [])];
+  const srcs = [...est.scenarios.filter((s: any) => isAllMode(mode) || s.id === mode), ...(withLab(mode) && est.lab ? [{ id: "LAB", estate: est.lab }] : [])];
   for (const s of srcs) {
     for (const [name, tb] of Object.entries(s.estate.tables) as [string, any][]) {
       let k = name; let n = 2; while (tables[k] && (tables[k].index !== tb.index || tables[k].sourcetype !== tb.sourcetype)) k = `${name}_${n++}`;
@@ -145,9 +147,9 @@ export function PracticeApp({ P, soc }: { P: any; soc: any }) {
   const [navOpen, setNavOpen] = useState(false);
 
   const [view, arg] = route.split("/") as [View, string | undefined];
-  const scen = st.mode === "all" ? null : P.scenarios.find((s: any) => s.id === st.mode);
+  const scen = isAllMode(st.mode) ? null : P.scenarios.find((s: any) => s.id === st.mode);
   const simNow = scen && !scen.queue && st.shiftStart ? Date.parse(scen.start) + (now - st.shiftStart) * st.speed : null;
-  const base0: PAlert[] = useMemo(() => (scen ? P.alerts.filter((a: PAlert) => a.sc === scen.id) : P.alerts), [st.mode]);
+  const base0: PAlert[] = useMemo(() => (scen ? P.alerts.filter((a: PAlert) => a.sc === scen.id) : st.mode === "mix" ? realisticMix(P.alerts) : P.alerts), [st.mode]);
   /* consequences: missed or late real attacks let the attacker move on (follow-on alerts) */
   const fo: FollowOn[] = useMemo(() => followOns(base0, st as any, simNow, soc?.alertSla), [base0, st.closed, st.contained, st.blocks, simNow === null ? -1 : Math.floor(simNow / 30000)]);
   const pool: PAlert[] = useMemo(() => [...base0, ...fo], [base0, fo]);
@@ -158,13 +160,14 @@ export function PracticeApp({ P, soc }: { P: any; soc: any }) {
   const points = Object.values(st.closed).reduce((s, c) => s + c.points, 0) - imp.reduce((s, i) => s + i.penalty, 0);
   useEffect(() => { const fresh = fo.filter(f => !st.seenFo.includes(f.k)); if (fresh.length) { setToast(`⚠ The attacker moved on: ${fresh[0].rule}. A missed alert has consequences — check the queue.`); save(s => ({ ...s, seenFo: [...s.seenFo, ...fresh.map(f => f.k)] })); } }, [fo.length]);
   const track = (kind: Act["kind"], v: string) => save(s => ({ ...s, activity: [...s.activity.slice(-599), { t: Date.now(), k: s.active, kind, v: String(v).slice(0, 300) }] }));
-  const needEst = ["logs", "endpoint", "email"].includes(view);
+  const needEst = ["logs", "endpoint", "email", "network"].includes(view);
   const est = useEstates(needEst);
   const cd = useCD(needEst || ["case", "ti", "sandbox"].includes(view));
-  const ctx = { P, soc, st, save, setToast, byK, pool, visible, est, scen, simNow, cd, fo, imp, track };
+  const rowsOf = () => (est ? rowsFor(est, st.mode) : []);
+  const ctx = { P, soc, st, save, setToast, byK, pool, visible, est, scen, simNow, cd, fo, imp, track, rowsOf };
 
   const take = (k: string) => { save(s => ({ ...s, owned: { ...s.owned, [k]: Date.now() } })); mirror("assign", k); setToast("Alert assigned to you — it is now in the Investigation channel."); };
-  const NAV: [View, string, string][] = [["dashboard", "Dashboard", I.dash], ["monitoring", "Monitoring", I.mon], ["logs", "Log Search", I.logs], ["cases", "Case Management", I.cases], ["endpoint", "Endpoint Security", I.edr], ["ti", "Threat Intel", I.ti], ["email", "Email Gateway", I.mail], ["sandbox", "Sandbox", I.box], ["soar", "SOAR", I.soar], ["firewall", "Firewall & Blocks", I.fw], ["reports", "Case Reports", I.rep], ["progress", "My Progress", I.prog], ["docs", "Documentation", I.doc]];
+  const NAV: [View, string, string][] = [["dashboard", "Dashboard", I.dash], ["monitoring", "Monitoring", I.mon], ["logs", "Log Search", I.logs], ["cases", "Case Management", I.cases], ["endpoint", "Endpoint Security", I.edr], ["ti", "Threat Intel", I.ti], ["email", "Email Gateway", I.mail], ["sandbox", "Sandbox", I.box], ["soar", "SOAR", I.soar], ["firewall", "Firewall & Blocks", I.fw], ["tickets", "Tickets (ITSM)", I.tk], ["identity", "Identity", I.idn], ["network", "Network Sensor", I.net], ["incident", "Major Incident", I.ir], ["reports", "Case Reports", I.rep], ["progress", "My Progress", I.prog], ["instructor", "Instructor", I.ins], ["docs", "Documentation", I.doc]];
   const cur = view === "case" ? "cases" : view;
   return (
     <div class="px">
@@ -180,6 +183,7 @@ export function PracticeApp({ P, soc }: { P: any; soc: any }) {
           <label class="px-mode">Queue&nbsp;
             <select value={st.mode} onChange={e => { const m = (e.target as HTMLSelectElement).value; save(s => ({ ...s, mode: m, shiftStart: undefined })); }}>
               <option value="all">Practice — all alerts ({P.alerts.length})</option>
+              <option value="mix">Realistic SOC day — 75% benign ({realisticMix(P.alerts).length})</option>
               <optgroup label="CaseDesk queues">{P.scenarios.filter((s: any) => s.queue).map((s: any) => <option value={s.id}>{s.title}</option>)}</optgroup>
               <optgroup label="Live shifts (scenarios against the clock)">{P.scenarios.filter((s: any) => !s.queue).map((s: any) => <option value={s.id}>Shift {s.id} · {s.title}</option>)}</optgroup>
             </select>
@@ -187,9 +191,12 @@ export function PracticeApp({ P, soc }: { P: any; soc: any }) {
           {scen && !scen.queue && <ShiftClock scen={scen} st={st} save={save} simNow={simNow} />}
           <span class="px-grow" />
           <span class="px-pts" title="Points collected">★ {points} pts</span>
+          <button class="px-lang" onClick={() => save(s => ({ ...s, lang: s.lang === "ar" ? "en" : "ar" }))} aria-pressed={st.lang === "ar"} title="Show Arabic explanations next to the English">{st.lang === "ar" ? "EN + عربي ✓" : "عربي"}</button>
           <span class="px-user" title="Analyst">{me()}</span>
         </header>
         <main id="main" class="px-body">
+          <InjectInbox {...ctx} />
+          {fo.length > 0 && view === "dashboard" && <div class="px-panel px-alarm"><b>⚠ The attacker is progressing:</b> {fo.length} follow-on alert{fo.length > 1 ? "s" : ""} because real attacks were missed or handled late. Contain the affected hosts and accounts, then reopen the original alerts.</div>}
           {view === "dashboard" && <Dashboard {...ctx} />}
           {(view === "monitoring" || !NAV.some(n => n[0] === cur)) && <Monitoring {...ctx} take={take} tab={arg} />}
           {view === "logs" && <LogSearch {...ctx} initial={arg ? decodeURIComponent(arg) : undefined} />}
@@ -200,7 +207,13 @@ export function PracticeApp({ P, soc }: { P: any; soc: any }) {
           {view === "email" && <EmailGateway {...ctx} open0={arg ? decodeURIComponent(arg) : undefined} />}
           {view === "sandbox" && <Sandbox {...ctx} q0={arg ? decodeURIComponent(arg) : ""} />}
           {view === "reports" && <Reports {...ctx} />}
-          {view === "progress" && <Progress {...ctx} />}
+          {view === "progress" && <><Progress {...ctx} /><ProgressExtras {...ctx} /></>}
+          {view === "tickets" && <Tickets {...ctx} />}
+          {view === "identity" && <Identity {...ctx} />}
+          {view === "network" && <Network {...ctx} arg={arg} />}
+          {view === "incident" && <Incident {...ctx} />}
+          {view === "instructor" && <Instructor {...ctx} />}
+          {view === "certificate" && <Certificate {...ctx} />}
           {view === "docs" && <Docs {...ctx} />}
           {view === "soar" && <Soar {...ctx} alertK={arg ? decodeURIComponent(arg) : undefined} />}
           {view === "firewall" && <Firewall {...ctx} />}
@@ -250,7 +263,7 @@ function Monitoring({ visible, st, take, tab, P, scen, simNow, soc }: any) {
   const ch = tab === "investigation" ? "investigation" : tab === "closed" ? "closed" : "main";
   const list = (visible as PAlert[]).filter(a => ch === "main" ? !st.owned[a.k] && !st.closed[a.k] : ch === "investigation" ? st.owned[a.k] && !st.closed[a.k] : st.closed[a.k])
     .filter(a => (!sev || a.sev === sev) && (!type || a.type === type) && (!q || `${a.rule} ${a.id} ${(a as any).label ?? ""} ${a.f.map(x => x[1]).join(" ")}`.toLowerCase().includes(q.toLowerCase())))
-    .sort((a, b) => sort === "risk" ? rk(b).score - rk(a).score || b.t.localeCompare(a.t) : sort === "sla" ? slaState(a, st, nowT, soc?.alertSla).due - slaState(b, st, nowT, soc?.alertSla).due : 0);
+    .sort((a, b) => (((b as any).origin ? 1 : 0) - ((a as any).origin ? 1 : 0)) || (sort === "risk" ? rk(b).score - rk(a).score || b.t.localeCompare(a.t) : sort === "sla" ? slaState(a, st, nowT, soc?.alertSla).due - slaState(b, st, nowT, soc?.alertSla).due : 0));
   const types = [...new Set((visible as PAlert[]).map(a => a.type))].sort();
   const PER = 10, pages = Math.max(1, Math.ceil(list.length / PER)), pg = Math.min(page, pages);
   useEffect(() => setPage(1), [ch, q, sev, type]);
@@ -325,7 +338,8 @@ function Cases({ st, byK }: any) {
   );
 }
 
-function CaseView({ a, st, save, P, take, setToast, cd }: { a: PAlert; [k: string]: any }) {
+function CaseView({ a, st, save, P, take, setToast, cd, track, byK }: { a: PAlert; [k: string]: any }) {
+  useEffect(() => { if (st.active !== a.k) save((s: Store) => ({ ...s, active: a.k })); }, [a.k]);
   const steps = useMemo(() => playbook(a), [a.k]);
   const ans: Answers = st.answers[a.k] ?? {};
   const closed: CaseRec | undefined = st.closed[a.k];
@@ -360,12 +374,12 @@ function CaseView({ a, st, save, P, take, setToast, cd }: { a: PAlert; [k: strin
           <Summary a={a} />
           {(a as any).cd && (E ? <Evidence E={E} /> : <p class="px-sub">Loading case evidence…</p>)}
           {!owned && !closed ? <div class="px-panel"><p>Take ownership before you work the case.</p><button class="px-btn pri" onClick={() => take(a.k)}>Take ownership</button></div>
-          : closed ? <Result a={a} c={closed} reopen={reopen} E={E} />
+          : closed ? <><Result a={a} c={closed} reopen={reopen} E={E} lang={st.lang} /><Replay a={a} c={closed} st={st} />{a.truth.v === "FP" && <TuneRule a={a} all={[...byK.values()]} st={st} save={save} />}</>
           : <div class="px-panel px-pb">
               <ol class="px-steps">{[...steps, { id: "close", title: "Close alert" }].map((s, j) => <li class={(j === i ? "on " : "") + ((s.id === "close" ? verdict : ans[s.id]) ? "done" : "")}><button onClick={() => setI(j)}>{j + 1}. {s.title}</button></li>)}</ol>
               {i < steps.length ? (() => { const s = steps[i]; return (
                 <div class="px-step">
-                  <h2>{s.title}</h2><p class="px-sub">{s.help}</p>
+                  <h2>{s.title}</h2><p class="px-sub">{s.help}</p><ArHelp title={s.title} lang={st.lang} />
                   {s.kind === "choice" && <div class="px-opts" role="radiogroup" aria-label={s.title}>{s.options!.map(o => <label class={ans[s.id] === o ? "on" : ""}><input type="radio" name={s.id} checked={ans[s.id] === o} onChange={() => setAns(s.id, o)} />{o}</label>)}</div>}
                   {s.kind === "iocs" && <textarea rows={6} placeholder={"203.0.113.10\nbad-domain.example\nfile.exe"} value={String(ans.artifacts ?? "")} onInput={e => setAns("artifacts", (e.target as HTMLTextAreaElement).value)} aria-label="Artifacts, one per line" />}
                   {s.kind === "note" && E?.tasks?.length > 0 && <ul class="px-notes">{E.tasks.map((t: string) => <li>{t}</li>)}</ul>}
@@ -373,7 +387,7 @@ function CaseView({ a, st, save, P, take, setToast, cd }: { a: PAlert; [k: strin
                   <div class="px-row"><button class="px-btn" disabled={i === 0} onClick={() => setI(i - 1)}>Back</button><button class="px-btn pri" onClick={() => setI(i + 1)}>Next</button></div>
                 </div>); })()
               : <div class="px-step">
-                  <h2>Close alert</h2><p class="px-sub">Your classification is scored together with the playbook answers and artifacts. You can reopen the case afterwards.</p>
+                  <h2>Close alert</h2><p class="px-sub">Your classification is scored together with the playbook answers and artifacts. You can reopen the case afterwards.</p><ArHelp title="Close alert" lang={st.lang} />
                   <div class="px-opts" role="radiogroup" aria-label="Verdict">
                     <label class={verdict === "TP" ? "on" : ""}><input type="radio" name="v" checked={verdict === "TP"} onChange={() => setVerdict("TP")} />True Positive</label>
                     <label class={verdict === "FP" ? "on" : ""}><input type="radio" name="v" checked={verdict === "FP"} onChange={() => setVerdict("FP")} />False Positive</label>
@@ -395,6 +409,9 @@ function CaseView({ a, st, save, P, take, setToast, cd }: { a: PAlert; [k: strin
               {iocLike.slice(0, 4).map(v => <li><a href={"#ti/" + encodeURIComponent(v)}>Threat Intel: {v.length > 30 ? v.slice(0, 28) + "…" : v}</a></li>)}
             </ul>
           </div>
+          {(a as any).origin && <div class="px-panel px-alarm"><b>Follow-on alert</b><p>An earlier real attack was {(a as any).reason === "missed" ? "closed as a false positive" : "not handled within its SLA"}, so the attacker moved on. <a href={"#case/" + encodeURIComponent((a as any).origin)}>Open the original alert</a> and contain the asset.</p></div>}
+          {(owned || closed) && <ContactUser a={a} st={st} save={save} track={track} closed={!!closed} />}
+          {owned && !closed && <Escalate a={a} st={st} save={save} setToast={setToast} />}
           {scen?.notes?.length > 0 && <div class="px-panel"><h3>Company notes for this shift</h3><ul class="px-notes">{scen.notes.map((n: string[]) => <li><b>{n[0]}:</b> {n[1]}</li>)}</ul></div>}
           {a.truth.hint && !closed && <details class="px-panel"><summary>Hint</summary><p>{a.truth.hint}</p></details>}
           {E?.tags && <div class="px-panel"><h3>Tags</h3>{E.tags.map((t: string) => <span class="px-chip">{t}</span>)}<p class="px-sub">{E.cat}</p></div>}
@@ -403,7 +420,7 @@ function CaseView({ a, st, save, P, take, setToast, cd }: { a: PAlert; [k: strin
     </section>
   );
 }
-function Result({ a, c, reopen, E }: { a: PAlert; c: CaseRec; reopen: () => void; E?: any }) {
+function Result({ a, c, reopen, E, lang }: { a: PAlert; c: CaseRec; reopen: () => void; E?: any; lang?: string }) {
   const g = c.graded;
   return (
     <div class="px-panel">
@@ -466,7 +483,7 @@ function Evidence({ E }: { E: any }) {
 
 /* ============================================================ Log Search (SIEM) */
 const RANGES: [string, number][] = [["All time", 0], ["Last 15 minutes", 900], ["Last 60 minutes", 3600], ["Last 4 hours", 14400], ["Last 24 hours", 86400], ["Last 7 days", 604800]];
-function LogSearch({ est, st, save, simNow, initial, cd }: any) {
+function LogSearch({ est, st, save, simNow, initial, cd, track }: any) {
   const [q, setQ] = useState(initial ?? "index=*");
   const [ran, setRan] = useState(initial ?? "index=*");
   const [range, setRange] = useState(0);
@@ -489,7 +506,7 @@ function LogSearch({ est, st, save, simNow, initial, cd }: any) {
   const setF = (id: number, patch: Partial<Filter>) => setFilters(fs => fs.map(f => (f.id === id ? { ...f, ...patch } : f)));
   const loaded = useRef("");
   const eff = applied.length ? toSPL(ran, applied, est && loaded.current ? new Set(QE.fields()) : undefined) : ran;
-  useEffect(() => { if (initial) { setQ(initial); setRan(initial); } }, [initial]);
+  useEffect(() => { if (initial) { setQ(initial); setRan(initial); track?.("siem", initial); } }, [initial]);
   const res: any = useMemo(() => {
     if (!est || (withLab(st.mode) && !cd)) return { ok: true, rows: [], cols: [], took: 0, loading: true };
     if (loaded.current !== st.mode) { QE.load(mergedEstate(est, st.mode, cd)); loaded.current = st.mode; }
@@ -499,7 +516,7 @@ function LogSearch({ est, st, save, simNow, initial, cd }: any) {
   const nowT = res.ok && res.rows.length ? Math.max(...res.rows.slice(0, 5000).map((r: any) => r._time ?? 0)) : 0;
   const rows: any[] = !res.ok ? [] : evMode ? res.rows.filter((r: any) => (!range || r._time >= nowT - range) && (!win || (r._time >= win[0] && r._time < win[1]))) : res.rows;
   useEffect(() => { setPage(1); setTab(evMode ? "events" : "stats"); }, [res, range, win]);
-  const run = (qq = q) => { setQ(qq); setRan(qq); setWin(null); save((s: Store) => ({ ...s, history: [qq, ...s.history.filter(h => h !== qq)].slice(0, 15) })); };
+  const run = (qq = q) => { setQ(qq); setRan(qq); setWin(null); save((s: Store) => ({ ...s, history: [qq, ...s.history.filter(h => h !== qq)].slice(0, 15) })); track?.("siem", qq); };
   const addTerm = (f: string, v: unknown, neg = false) => { const term = `${neg ? "NOT " : ""}${f}="${String(v).replace(/"/g, '\\"')}"`; const parts = q.split("|"); parts[0] = parts[0].trim() + " " + term; run(parts.join(" |")); setPop(null); };
   const disp = (r: any) => ({ host: r.host ?? r.src_ip ?? "—", source: r.source ?? String(r._table).replace(/_\d+$/, ""), sourcetype: r.sourcetype });
   /* one-line event summary (log-management view): time | type | source → destination | user | host */
@@ -559,7 +576,7 @@ function LogSearch({ est, st, save, simNow, initial, cd }: any) {
       <div class="spl-bar">
         <span class="spl-app">Search &amp; Reporting</span>
         <span class="px-grow" />
-        <span class="spl-ds">{st.mode === "all" ? "All data: every shift, the lab estate and CaseDesk evidence (index=casedesk)" : st.mode.startsWith("CD-") ? `Lab estate + ${st.mode} case evidence` : `Shift ${st.mode}`}</span>
+        <span class="spl-ds">{isAllMode(st.mode) ? "All data: every shift, the lab estate and CaseDesk evidence (index=casedesk)" : st.mode.startsWith("CD-") ? `Lab estate + ${st.mode} case evidence` : `Shift ${st.mode}`}</span>
       </div>
       <div class="lf-bar"><span class="lf-lab">Quick filters <small>(beginner)</small></span>
         <button class={"lf-btn" + (fOpen ? " on" : "")} onClick={() => (filters.length ? setFOpen(!fOpen) : addFilter())} aria-expanded={fOpen}><Ico d="M3 5h18l-7 8v6l-4 2v-8z" /> Filters {filters.length > 0 && <span class="lf-n">{filters.length}</span>}</button>
@@ -662,7 +679,9 @@ function hostData(rows: Row[], h: any) {
   }
   return { procs, net, term, web, logons };
 }
-function Endpoint({ soc, est, st, save, host, setToast, cd }: any) {
+function Endpoint({ soc, est, st, save, host, setToast, cd, track, scen, simNow }: any) {
+  useEffect(() => { if (host) track?.("edr", host); }, [host]);
+  const outage = outageActive(st, scen, simNow);
   const [q, setQ] = useState("");
   const [tab, setTab] = useState<"procs" | "net" | "term" | "web">("procs");
   const [per, setPer] = useState(10); const [page, setPage] = useState(1); const [exp, setExp] = useState<Record<string, boolean>>({});
@@ -700,6 +719,7 @@ function Endpoint({ soc, est, st, save, host, setToast, cd }: any) {
         <ul>{list.slice(0, 400).map((h: any) => <li><a href={"#endpoint/" + encodeURIComponent(h.name)} class={sel?.id === h.id ? "on" : ""} ref={el => { if (el && sel?.id === h.id && !(el as any)._sc) { (el as any)._sc = 1; el.scrollIntoView({ block: "nearest" }); } }}><Ico d={I.edr} /><span><b>{h.name}</b><small>{h.ip ?? "no IP"}{active.has(h.name.toUpperCase()) ? " · telemetry" : ""}</small></span></a></li>)}</ul>
       </aside>
       <div class="edr-main">
+        {outage && <div class="px-panel px-alarm" style={{ gridColumn: "1 / -1" }}><b>⚠ EDR sensor outage</b> — workstation telemetry is delayed for 15 minutes (instructor event). Use Log Search (sysmon, wineventlog) for process and network evidence meanwhile.</div>}
         {!sel ? <div class="px-panel"><h1 class="px-h">Endpoint Security</h1><p class="px-sub">Pick a host from the list. Hosts with telemetry in the current queue are listed first. Each host shows its processes, network actions, terminal history and browser history from the EDR sensor, and lets you contain it.</p></div>
         : <>
           <div class="px-panel edr-head">
@@ -740,10 +760,10 @@ function useTipData() {
   return ok ? w.CDA_TIP : null;
 }
 const TI_TYPES: [string, string, RegExp][] = [["URL", "#f59e0b", /^url$/], ["IP", "#eab308", /^ipv?6?$/], ["Hash", "#65a30d", /^(sha256|sha1|md5)$/], ["Domain", "#38bdf8", /^domain$/]];
-function ThreatIntel({ q0, cd }: any) {
+function ThreatIntel({ q0, cd, track }: any) {
   const tip = useTipData();
   const [q, setQ] = useState(q0 ?? ""); const [ty, setTy] = useState(""); const [page, setPage] = useState(1); const [sel, setSel] = useState<any>(null);
-  useEffect(() => { setQ(q0 ?? ""); }, [q0]);
+  useEffect(() => { setQ(q0 ?? ""); if (q0) track?.("ti", q0); }, [q0]);
   const all: any[] = useMemo(() => {
     if (!tip) return [];
     const L: any[] = [...tip.observed, ...tip.intel];
@@ -767,7 +787,7 @@ function ThreatIntel({ q0, cd }: any) {
         <select value={ty} onChange={e => setTy((e.target as HTMLSelectElement).value)} aria-label="Type"><option value="">All types</option>{TI_TYPES.map(t => <option>{t[0]}</option>)}</select><span class="px-sub">{list.length.toLocaleString()} results</span></div>
       <div class="px-panel px-tw"><table class="px-t">
         <thead><tr><th>Date</th><th>Data Type</th><th>Data</th><th>Tag</th><th>Data Source</th></tr></thead>
-        <tbody>{list.slice((pg - 1) * PER, pg * PER).map(i => <tr class="px-click" onClick={() => setSel(i)} tabIndex={0} onKeyDown={e => e.key === "Enter" && setSel(i)}>
+        <tbody>{list.slice((pg - 1) * PER, pg * PER).map(i => <tr class="px-click" onClick={() => { setSel(i); track?.("ti", i.value ?? ""); }} tabIndex={0} onKeyDown={e => e.key === "Enter" && setSel(i)}>
           <td class="px-nowrap">{fmt(i.firstSeen)}</td><td>{String(i.type).toUpperCase()}</td><td class="px-mono ti-v">{i.value}</td>
           <td><span class={"ti-tag v-" + i.verdict}>{i.verdict}{i.killChain ? ` · ${i.killChain}` : ""}</span></td><td>{(i.feeds ?? []).map((f: string) => feeds.get(f) ?? f).join(", ") || i.src}</td></tr>)}
           {!list.length && <tr><td colSpan={5} class="px-empty">No intelligence matches “{q}”. No match is not the same as clean — check the logs and the sandbox too.</td></tr>}</tbody>
@@ -783,7 +803,8 @@ function ThreatIntel({ q0, cd }: any) {
 }
 
 /* ================================================================ Email Gateway */
-function EmailGateway({ est, st, save, P, open0, setToast, simNow, cd }: any) {
+function EmailGateway({ est, st, save, P, open0, setToast, simNow, cd, track }: any) {
+  useEffect(() => { if (open0) track?.("email", open0); }, [open0]);
   const [q, setQ] = useState(""); const [fl, setFl] = useState(""); const [page, setPage] = useState(1);
   const rows: Row[] = est ? rowsFor(est, st.mode) : [];
   const mails = useMemo(() => {
@@ -865,9 +886,9 @@ function EmailGateway({ est, st, save, P, open0, setToast, simNow, cd }: any) {
 }
 
 /* ================================================================ Sandbox */
-function Sandbox({ P, q0, cd }: any) {
+function Sandbox({ P, q0, cd, track }: any) {
   const [q, setQ] = useState(q0 ?? "");
-  useEffect(() => setQ(q0 ?? ""), [q0]);
+  useEffect(() => { setQ(q0 ?? ""); if (q0) track?.("sandbox", q0); }, [q0]);
   const reps = Object.entries({ ...(P.sandbox as Record<string, any>), ...(cd?.sandbox ?? {}) }) as [string, any][];
   const ql = q.trim().toLowerCase().replace(/^sha256=/, "");
   const hit = ql ? reps.filter(([h, r]) => h.toLowerCase() === ql || h.toLowerCase().startsWith(ql) || String(r.file).toLowerCase().includes(ql)) : [];
@@ -1072,11 +1093,20 @@ function Reports({ visible, st, byK }: any) {
     </section>
   );
 }
-function Docs({ P, scen, soc }: any) {
+function Docs({ P, scen, soc, st }: any) {
   const list = scen ? [scen] : P.scenarios;
   return (
     <section>
       <h1 class="px-h">Documentation</h1>
+      <div class="px-panel"><h2>How the company reacts to you</h2><ul>
+        <li><b>Consequences</b>: close a real attack as a false positive — or leave it past its SLA in a timed shift — and the attacker moves on: a <span class="px-fo">FOLLOW-ON</span> alert appears (next stage, higher severity, two stages at most). Isolating the host, disabling the account or blocking the indicator stops it.</li>
+        <li><b>Business impact</b>: isolating a host, disabling an account or blocking an indicator that no real attack involves opens a problem ticket and costs points (more for critical servers). Contain on evidence, not on suspicion.</li>
+        <li><b>Risk and SLA</b>: the queue shows risk = severity × asset criticality from the CMDB, and the company SLA per severity ({soc?.alertSla ? Object.entries(soc.alertSla).map(([k, v]) => `${k.toLowerCase()} ${Number(v) >= 60 ? Number(v) / 60 + " h" : v + " min"}`).join(", ") : ""}). Tickets (ITSM) tracks every owned alert; escalate to L2 with a handover note; write the shift handover at the end.</li>
+        <li><b>People and tools</b>: contact the user from the case (users can be unsure — check the logs), act on accounts in Identity, read connections and DNS in the Network Sensor with Wireshark-style filters, and run a Major Incident when several real attacks are linked.</li>
+        <li><b>Learning</b>: after closing, compare your investigation with an experienced analyst's path, tune the detection after a false positive, review the Mistakes deck, earn badges, and take the timed Capstone for a certificate. Instructors run group shifts with shift packs and timed events from the Instructor page.</li>
+      </ul>
+      {st?.lang === "ar" && <div class="px-arhelp" dir="rtl" lang="ar"><b>الشركة بتتفاعل مع قراراتك</b><span>لو قفلت هجوم حقيقي على إنه FP أو اتأخرت عن الـ SLA، المهاجم بيكمّل ويطلع alert متابعة أخطر. عزل الجهاز أو تعطيل الحساب أو عمل block للمؤشر بيوقفه. لكن عزل جهاز أو تعطيل حساب من غير دليل بيفتح شكوى من البيزنس ويخصم نقط. استخدم Tickets للـ SLA والتصعيد وتسليم الشيفت، و Identity للحسابات، و Network Sensor للترافيك، و Major Incident لما تتأكد من أكتر من هجوم مرتبطين.</span></div>}
+      </div>
       <div class="px-panel"><h2>How to work an alert</h2><ol>
         <li><b>Monitoring</b>: expand the alert, read every field and the L1 note, then <b>take ownership</b>. It moves to the Investigation Channel.</li>
         <li><b>Case</b>: work the playbook step by step. Use Log Search, Endpoint Security, Email Gateway, Threat Intel and the Sandbox; the company notes say what is approved.</li>

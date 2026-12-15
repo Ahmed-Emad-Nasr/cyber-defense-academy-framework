@@ -66,3 +66,11 @@ test("risk = severity × asset criticality; tickets carry the company SLA; inter
   const ans: Record<string, string> = {}; for (const s of playbook(tpEndpoint)) if (s.kind === "choice") ans[s.id] = s.answer as string;
   assert.ok(grade(tpEndpoint, ans, "TP").verdictOk);
 });
+
+test("realistic queue: about 75% benign, deterministic, every false positive kept", async () => {
+  const { realisticMix } = await import("../../src/lib/practice/world.ts");
+  const m = realisticMix(P.alerts); const fp = m.filter(a => a.truth.v === "FP").length;
+  assert.equal(fp, P.alerts.filter(a => a.truth.v === "FP").length);
+  const share = fp / m.length; assert.ok(share > 0.72 && share < 0.78, String(share));
+  assert.deepEqual(realisticMix(P.alerts).map(a => a.k), m.map(a => a.k));
+});

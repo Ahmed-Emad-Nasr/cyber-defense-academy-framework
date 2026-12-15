@@ -149,7 +149,8 @@ export function skillReport(alerts: PAlert[], closed: CaseResult[]) {
   const weak = fams.find(f => f.score < 80)?.k ?? null;
   /* target level: the easiest level still under 70%; when every level is 70%+, one level above the hardest done */
   const weakLvl = levels.filter(l => l.score < 70).map(l => rank(l.k)); const done70 = levels.map(l => rank(l.k));
-  const lvl = weakLvl.length ? Math.min(...weakLvl) : done70.length ? Math.min(3, Math.max(...done70) + 1) : 0;
+  /* with fewer than 5 closed cases there is not enough evidence: start at the easiest level */
+  const lvl = c.length < 5 ? 0 : weakLvl.length ? Math.min(...weakLvl) : done70.length ? Math.min(3, Math.max(...done70) + 1) : 0;
   const pool = alerts.filter(a => !done.has(a.k) && (weak ? a.family === weak : true));
   const next = pool.sort((a, b) => Math.abs(rank(a.diff) - lvl) - Math.abs(rank(b.diff) - lvl) || ["LOW", "MEDIUM", "HIGH", "CRITICAL"].indexOf(a.sev) - ["LOW", "MEDIUM", "HIGH", "CRITICAL"].indexOf(b.sev)).slice(0, 6);
   return {

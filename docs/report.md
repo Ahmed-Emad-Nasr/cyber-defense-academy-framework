@@ -454,3 +454,20 @@ SentinelDesk now behaves like one company's SOC, where the analyst's decisions h
 - **Instructor.** Shift packs (shift, speed, length, timed events: manager questions, a CEO call, an EDR outage, a threat bulletin), student results files, and a group comparison table with CSV export. All of it works with no server.
 - **Fixes found on the way.** The case summary showed the SLA as raw JSON. "Practise next" now starts at the easiest level when there are fewer than 5 closed cases.
 - **Tests:** 108 unit tests (new: clock, world, learn, netfilter, realistic mix) and 202 browser smoke tests (new: the full living-company flow on desktop and mobile).
+
+## Dec 15 report — workspace tabs, storage, training files
+- **SentinelDesk workspace tabs.**
+  - **Asset Inventory** (CMDB) covers hardware (349 assets) plus applications, cloud, SaaS, data stores, software and vulnerabilities, with asset tags, sortable columns, a column chooser, filters, CSV export, and asset detail (security state, relationships, installed software, CVEs, and the alerts on the asset, with links to EDR, Log Search and the Network sensor).
+  - **ADS Library** holds 827 Alerting & Detection Strategies in the Palantir format, with ATT&CK and data sources, a completeness score, implementing rules, the alerts that fired, and a markdown export.
+  - **Risk Register** grew from 6 to 30 risks. Each has a threat, vulnerability, consequence, treatment option, action plan with owners and due dates, KRIs (green/amber/red with direction and tolerance), and acceptances. There are inherent and residual 5×5 heat maps, and the live residual rises with the true positives the student closes. A "missed attacks" KRI is fed by SentinelDesk. Data: `data/company/governance.json`. The GRC model honours per-risk `controls`.
+  - The sidebar is grouped into Operations, Investigation, Response, Workspace and Learning.
+- **Storage.** A storage guard runs first on all 4,755 pages:
+  - When a site key hits the quota, it prunes safely (histories and caches, never progress), retries, and as a last resort keeps the value in memory with a backup prompt.
+  - When storage is blocked, it falls back to memory mode with a notice.
+  - It requests persistent storage.
+  - It provides checksummed backups (platform keys only). Restore can replace or merge, where merge keeps cases from both devices.
+  - Corrupt values are quarantined before they can be overwritten.
+  - SentinelDesk follows saves made in another tab instead of overwriting them.
+  - A new **My Data & Backup** page shows usage, last backup and persistence.
+- **Training files, batch 2.** 80 new files (40 pcaps, 40 logs; 10 + 10 topics × 4 levels) come from a deterministic generator (`scripts/training/generate.ts`) with SHA-256 hashes. All 11,086 packets have valid IP/TCP/UDP checksums (checked with Scapy), and DNS/LLMNR, DHCP, TLS SNI and Modbus decode correctly. Every manifest answer is re-checked against the file contents by `tests/unit/training-files.test.ts`.
+- **Tests:** 120 unit tests and 203 smoke tests.

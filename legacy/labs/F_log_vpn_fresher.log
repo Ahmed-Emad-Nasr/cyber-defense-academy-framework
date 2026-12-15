@@ -1,0 +1,19 @@
+2027-04-14T08:05:33.628Z vpn-gw-01 session-start user=n.adel src=41.33.27.187 country=EG assigned=10.99.0.154 client=SecureConnect/5.1
+2027-04-14T08:10:18.708Z vpn-gw-01 session-start user=a.badr src=41.33.80.169 country=EG assigned=10.99.0.30 client=SecureConnect/5.1
+2027-04-14T08:13:29.207Z vpn-gw-01 session-start user=s.lotfy src=41.33.34.99 country=EG assigned=10.99.0.14 client=SecureConnect/5.1
+2027-04-14T08:18:08.720Z vpn-gw-01 session-start user=h.lotfy src=41.33.80.190 country=EG assigned=10.99.0.52 client=SecureConnect/5.1
+2027-04-14T08:21:05.088Z vpn-gw-01 session-start user=n.adel src=41.33.21.236 country=EG assigned=10.99.0.71 client=SecureConnect/5.1
+2027-04-14T08:23:43.796Z vpn-gw-01 session-start user=r.sobhy src=41.33.77.113 country=EG assigned=10.99.0.154 client=SecureConnect/5.1
+2027-04-14T08:25:16.285Z vpn-gw-01 session-start user=s.lotfy src=41.33.75.10 country=EG assigned=10.99.0.85 client=SecureConnect/5.1
+2027-04-14T08:29:46.756Z vpn-gw-01 session-start user=d.kamal src=41.33.15.13 country=EG assigned=10.99.0.244 client=SecureConnect/5.1
+2027-04-14T08:34:34.350Z vpn-gw-01 session-start user=m.saad src=41.33.84.60 country=EG assigned=10.99.0.241 client=SecureConnect/5.1
+2027-04-14T08:39:17.566Z vpn-gw-01 session-start user=r.sobhy src=41.33.64.154 country=EG assigned=10.99.0.88 client=SecureConnect/5.1
+2027-04-14T08:43:51.686Z vpn-gw-01 session-start user=n.adel src=41.33.89.3 country=EG assigned=10.99.0.149 client=SecureConnect/5.1
+2027-04-14T08:46:50.320Z vpn-gw-01 session-start user=a.helmy src=41.33.71.134 country=EG assigned=10.99.0.161 client=SecureConnect/5.1
+2027-04-14T08:47:50.530Z vpn-gw-01 session-start user=s.lotfy src=41.33.16.101 country=EG assigned=10.99.0.148 client=SecureConnect/5.1
+2027-04-14T08:50:29.849Z vpn-gw-01 session-start user=a.helmy src=41.33.87.89 country=EG assigned=10.99.0.230 client=SecureConnect/5.1
+2027-04-14T08:53:12.437Z vpn-gw-01 session-start user=n.adel src=41.33.48.186 country=EG assigned=10.99.0.170 client=SecureConnect/5.1
+2027-04-14T08:53:42.437Z vpn-gw-01 session-start user=l.hassan src=41.33.22.14 country=EG assigned=10.99.0.41 client=SecureConnect/5.1
+2027-04-14T09:23:42.437Z vpn-gw-01 session-start user=l.hassan src=203.0.113.66 country=RO assigned=10.99.0.42 client=SecureConnect/5.1
+2027-04-14T09:38:42.437Z vpn-gw-01 session-end user=l.hassan assigned=10.99.0.42 bytes_in=18874368 bytes_out=641728512
+2027-04-14T10:03:42.437Z vpn-gw-01 session-end user=l.hassan assigned=10.99.0.41 bytes_in=41943040 bytes_out=3145728

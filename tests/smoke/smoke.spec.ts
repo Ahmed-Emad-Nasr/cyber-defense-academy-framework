@@ -659,3 +659,25 @@ test("living company: a missed attack spawns a follow-on; tickets, identity, net
   await expect(page.locator(".bd-grid")).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test("workspace tabs (Asset Inventory, ADS Library, Risk Register) and My Data & Backup work offline (Dec 15)", async ({ page }) => {
+  const errors = trackErrors(page);
+  await page.goto(FILE + "practice.html#assets");
+  await expect(page.locator(".inv-t tbody tr").first()).toBeVisible({ timeout: 30000 });
+  await page.getByLabel("Search assets").fill("DC-");
+  await page.locator(".inv-t tbody tr").first().click();
+  await expect(page.locator(".inv-detail")).toContainText("Installed software");
+  await page.locator(".inv-tabs button", { hasText: "Vulnerabilities" }).click();
+  await expect(page.locator(".inv-t")).toContainText("CVE-");
+  await page.goto(FILE + "practice.html#ads");
+  await page.locator(".ads-ul button").first().click();
+  await expect(page.locator(".ads-doc")).toContainText("False positives");
+  await page.goto(FILE + "practice.html#risks");
+  await expect(page.locator(".rk-t tbody tr")).toHaveCount(30);
+  await page.locator(".rk-t tbody tr").first().click();
+  await expect(page.locator(".rk-detail")).toContainText("Action plan");
+  await page.goto(FILE + "practice.html#data");
+  await expect(page.locator("h1")).toContainText("My data");
+  expect(await page.evaluate(() => (window as any).CDA_STORAGE?.mode)).toBe("local");
+  expect(errors).toEqual([]);
+});

@@ -13,12 +13,13 @@ import { decodeRow } from "../lib/logs/rows.ts";
 import { scoreSummary } from "../lib/summary/score.ts";
 import { realisticMix, followOns, impacts, riskOf, tickets as ticketsOf, interview, entitiesOf, slaState, type FollowOn } from "../lib/practice/world.ts";
 import { Tickets, Identity, Network, Incident, Instructor, InjectInbox, ContactUser, Escalate, TuneRule, Replay, ProgressExtras, Certificate, ArHelp, outageActive } from "./SentinelWorld.tsx";
+import { AssetInventory, AdsLibrary, RiskRegister } from "./Workspace.tsx";
 import { OPS, GROUPS, MESSAGE, opInfo, problem, toSPL, type Filter, type Op } from "../lib/practice/filters.ts";
 import { playbook, grade, shiftMetrics, skillReport, pivotQuery, fieldOf, type PAlert, type Answers, type Graded, type Closed } from "../lib/practice/model.ts";
 
 const w = window as any;
 export const PRACTICE_KEY = "soc-practice";
-type View = "dashboard" | "monitoring" | "logs" | "cases" | "case" | "endpoint" | "ti" | "email" | "sandbox" | "reports" | "docs" | "soar" | "firewall" | "progress" | "tickets" | "identity" | "network" | "incident" | "instructor" | "certificate";
+type View = "dashboard" | "monitoring" | "logs" | "cases" | "case" | "endpoint" | "ti" | "email" | "sandbox" | "reports" | "docs" | "soar" | "firewall" | "progress" | "tickets" | "identity" | "network" | "incident" | "instructor" | "certificate" | "assets" | "ads" | "risks";
 interface CaseRec extends Closed { answers: Answers; note: string; graded: Graded; sum?: { total: number; max: number; completeness: number; accuracy: number | null; brevity: number; missing: string[] } }
 interface Block { id: string; kind: "ip" | "domain" | "url" | "hash" | "sender" | "account"; value: string; t: number; src: string; alert?: string }
 interface Run { id: string; pb: string; alert: string; t: number; status: "waiting approval" | "completed" | "rolled back"; acts: Block[]; log: string[] }
@@ -51,7 +52,7 @@ const go = (v: string) => { location.hash = v; };
 const Ico = ({ d }: { d: string }) => <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={d} /></svg>;
 const I = {
   dash: "M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 9h8V3h-8z", soar: "M5 4h14v16H5zM9 8h6M9 12h6M9 16h3", fw: "M3 4h18v16H3zM3 9h18M3 15h18M9 4v5M15 9v6M9 15v5", train: "M4 4h10a4 4 0 014 4v12H8a4 4 0 01-4-4z", mon: "M3 5h18v11H3zM8 21h8M12 16v5", logs: "M4 6h16M4 12h16M4 18h10", cases: "M9 3h6v3H9zM6 5h12v16H6z", edr: "M3 7h18v10H3zM7 11h2M15 11h2",
-  ti: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z", mail: "M3 6h18v12H3zM3 7l9 6 9-6", box: "M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5", rep: "M4 20V10M10 20V4M16 20v-7M22 20H2", prog: "M3 17l6-6 4 4 8-8M15 7h6v6", tk: "M4 5h16v4a2 2 0 000 4v4H4v-4a2 2 0 000-4zM10 5v14", idn: "M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0", net: "M12 3v6M12 15v6M3 12h6M15 12h6M12 9a3 3 0 110 6 3 3 0 010-6", ir: "M12 3l9 16H3zM12 10v4M12 17v.5", ins: "M3 7l9-4 9 4-9 4zM7 9v5c0 2 10 2 10 0V9", doc: "M6 3h9l3 3v15H6zM9 9h6M9 13h6M9 17h4",
+  ti: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z", mail: "M3 6h18v12H3zM3 7l9 6 9-6", box: "M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5", rep: "M4 20V10M10 20V4M16 20v-7M22 20H2", prog: "M3 17l6-6 4 4 8-8M15 7h6v6", tk: "M4 5h16v4a2 2 0 000 4v4H4v-4a2 2 0 000-4zM10 5v14", idn: "M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0", net: "M12 3v6M12 15v6M3 12h6M15 12h6M12 9a3 3 0 110 6 3 3 0 010-6", ir: "M12 3l9 16H3zM12 10v4M12 17v.5", ins: "M3 7l9-4 9 4-9 4zM7 9v5c0 2 10 2 10 0V9", inv: "M3 4h18v6H3zM3 14h18v6H3zM7 7h.01M7 17h.01", ads: "M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5", rsk: "M4 20h16M6 16l4-5 3 3 5-7", doc: "M6 3h9l3 3v15H6zM9 9h6M9 13h6M9 17h4",
   own: "M15 19a6 6 0 00-12 0M9 11a4 4 0 100-8 4 4 0 000 8zM19 8v6M16 11h6", chev: "M6 9l6 6 6-6", case: "M4 7h16v13H4zM9 7V4h6v3", back: "M15 18l-6-6 6-6",
 };
 
@@ -167,14 +168,18 @@ export function PracticeApp({ P, soc }: { P: any; soc: any }) {
   const ctx = { P, soc, st, save, setToast, byK, pool, visible, est, scen, simNow, cd, fo, imp, track, rowsOf };
 
   const take = (k: string) => { save(s => ({ ...s, owned: { ...s.owned, [k]: Date.now() } })); mirror("assign", k); setToast("Alert assigned to you — it is now in the Investigation channel."); };
-  const NAV: [View, string, string][] = [["dashboard", "Dashboard", I.dash], ["monitoring", "Monitoring", I.mon], ["logs", "Log Search", I.logs], ["cases", "Case Management", I.cases], ["endpoint", "Endpoint Security", I.edr], ["ti", "Threat Intel", I.ti], ["email", "Email Gateway", I.mail], ["sandbox", "Sandbox", I.box], ["soar", "SOAR", I.soar], ["firewall", "Firewall & Blocks", I.fw], ["tickets", "Tickets (ITSM)", I.tk], ["identity", "Identity", I.idn], ["network", "Network Sensor", I.net], ["incident", "Major Incident", I.ir], ["reports", "Case Reports", I.rep], ["progress", "My Progress", I.prog], ["instructor", "Instructor", I.ins], ["docs", "Documentation", I.doc]];
+  const NAV: [View | "", string, string][] = [["", "Operations", ""], ["dashboard", "Dashboard", I.dash], ["monitoring", "Monitoring", I.mon], ["cases", "Case Management", I.cases], ["tickets", "Tickets (ITSM)", I.tk], ["incident", "Major Incident", I.ir],
+    ["", "Investigation", ""], ["logs", "Log Search", I.logs], ["endpoint", "Endpoint Security", I.edr], ["network", "Network Sensor", I.net], ["email", "Email Gateway", I.mail], ["ti", "Threat Intel", I.ti], ["sandbox", "Sandbox", I.box],
+    ["", "Response", ""], ["soar", "SOAR", I.soar], ["firewall", "Firewall & Blocks", I.fw], ["identity", "Identity", I.idn],
+    ["", "Workspace", ""], ["assets", "Asset Inventory", I.inv], ["ads", "ADS Library", I.ads], ["risks", "Risk Register", I.rsk], ["docs", "Documentation", I.doc],
+    ["", "Learning", ""], ["reports", "Case Reports", I.rep], ["progress", "My Progress", I.prog], ["instructor", "Instructor", I.ins]];
   const cur = view === "case" ? "cases" : view;
   return (
     <div class="px">
       <aside class={"px-side" + (navOpen ? " open" : "")}>
         <div class="px-brand"><span class="px-logo" aria-hidden="true">◈</span><div><b>SentinelDesk</b><small>SOC practice range</small></div></div>
         <button class="px-burger" aria-label="Menu" aria-expanded={navOpen} onClick={() => setNavOpen(!navOpen)}>☰</button>
-        <nav aria-label="Practice tools">{NAV.map(([v, l, d]) => <a href={"#" + v} class={cur === v ? "on" : ""} aria-current={cur === v ? "page" : undefined} onClick={() => setNavOpen(false)}><Ico d={d} /><span>{l}</span></a>)}</nav>
+        <nav aria-label="Practice tools">{NAV.map(([v, l, d]) => !v ? <span class="px-navh">{l}</span> : <a href={"#" + v} class={cur === v ? "on" : ""} aria-current={cur === v ? "page" : undefined} onClick={() => setNavOpen(false)}><Ico d={d} /><span>{l}</span></a>)}</nav>
         <div class="px-train"><details open><summary>Training labs</summary>{[["Query lab", "lab"], ["Threat hunts", "hunt"], ["DFIR lab", "dfir"], ["Flashcards", "cards"], ["Mock shift", "shift"], ["Knowledge base", "kb"]].map(([l, h]) => <a href={(w.CDA_ROOT ?? "") + "investigations.html?classic=1#" + h}>{l}</a>)}<a href={(w.CDA_ROOT ?? "") + "qbank.html"}>Question bank</a></details><details><summary>Advanced consoles</summary>{[["TIP · feeds, STIX & MISP", "tip.html"], ["SOC dashboards & wall", "soc/dashboards.html"], ["ITSM tickets", "soc/itsm.html"], ["Identity console", "soc/identity.html"], ["Detection engineering", "detections.html"], ["CMDB & vulnerabilities", "cmdb.html"]].map(([l, h]) => <a href={(w.CDA_ROOT ?? "") + h}>{l}</a>)}</details></div>
         <a class="px-exit" href={(w.CDA_ROOT ?? "") + "index.html"}>← Back to the academy</a>
       </aside>
@@ -214,6 +219,9 @@ export function PracticeApp({ P, soc }: { P: any; soc: any }) {
           {view === "incident" && <Incident {...ctx} />}
           {view === "instructor" && <Instructor {...ctx} />}
           {view === "certificate" && <Certificate {...ctx} />}
+          {view === "assets" && <AssetInventory {...ctx} arg={arg} />}
+          {view === "ads" && <AdsLibrary {...ctx} arg={arg} />}
+          {view === "risks" && <RiskRegister {...ctx} />}
           {view === "docs" && <Docs {...ctx} />}
           {view === "soar" && <Soar {...ctx} alertK={arg ? decodeURIComponent(arg) : undefined} />}
           {view === "firewall" && <Firewall {...ctx} />}

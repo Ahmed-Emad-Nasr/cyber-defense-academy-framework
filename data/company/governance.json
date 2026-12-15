@@ -241,13 +241,15 @@
      "name": "Servers without healthy EDR",
      "value": 3,
      "threshold": 0,
-     "unit": "hosts"
+     "unit": "hosts",
+     "limit": 2
     },
     {
      "name": "Critical findings past SLA",
      "value": 2,
      "threshold": 0,
-     "unit": "findings"
+     "unit": "findings",
+     "limit": 2
     }
    ],
    "status": "In treatment",
@@ -299,7 +301,8 @@
      "name": "Bank-detail change requests by email this quarter",
      "value": 7,
      "threshold": 3,
-     "unit": "requests"
+     "unit": "requests",
+     "limit": 4
     }
    ],
    "status": "In treatment",
@@ -350,7 +353,8 @@
      "name": "Privileged accounts without phishing-resistant MFA",
      "value": 4,
      "threshold": 0,
-     "unit": "accounts"
+     "unit": "accounts",
+     "limit": 2
     }
    ],
    "status": "In treatment",
@@ -394,7 +398,8 @@
      "name": "Internet-facing critical vulnerabilities open",
      "value": 1,
      "threshold": 0,
-     "unit": "findings"
+     "unit": "findings",
+     "limit": 2
     }
    ],
    "status": "In treatment",
@@ -439,7 +444,8 @@
      "name": "Leaver accounts still enabled after last day",
      "value": 2,
      "threshold": 0,
-     "unit": "accounts"
+     "unit": "accounts",
+     "limit": 2
     }
    ],
    "status": "In treatment",
@@ -482,7 +488,8 @@
      "name": "Tier-1 suppliers without a current assessment",
      "value": 3,
      "threshold": 0,
-     "unit": "suppliers"
+     "unit": "suppliers",
+     "limit": 2
     }
    ],
    "status": "In treatment",
@@ -532,13 +539,15 @@
      "name": "Public storage resources",
      "value": 1,
      "threshold": 0,
-     "unit": "resources"
+     "unit": "resources",
+     "limit": 2
     },
     {
      "name": "Access keys older than 90 days",
      "value": 5,
      "threshold": 0,
-     "unit": "keys"
+     "unit": "keys",
+     "limit": 2
     }
    ],
    "match": "cloud|s3|bucket|blob|aws|azure|storage|access key|cloudtrail",
@@ -581,7 +590,8 @@
      "name": "Portal minutes down this quarter (all causes)",
      "value": 42,
      "threshold": 60,
-     "unit": "minutes"
+     "unit": "minutes",
+     "limit": 90
     }
    ],
    "match": "ddos|flood|amplification|syn flood|botnet",
@@ -625,7 +635,8 @@
      "name": "DLP incidents with personal data this month",
      "value": 6,
      "threshold": 4,
-     "unit": "incidents"
+     "unit": "incidents",
+     "limit": 6
     }
    ],
    "match": "dlp|external share|forward|personal mail|misdirect|sensitive",
@@ -677,7 +688,8 @@
      "name": "KEV-listed CVEs open on edge devices",
      "value": 1,
      "threshold": 0,
-     "unit": "findings"
+     "unit": "findings",
+     "limit": 2
     }
    ],
    "match": "vpn|edgegate|appliance|8443|edge device",
@@ -720,7 +732,9 @@
      "name": "Days until the acceptance expires",
      "value": 120,
      "threshold": 30,
-     "unit": "days"
+     "unit": "days",
+     "direction": "below",
+     "limit": 14
     }
    ],
    "match": "netlogon|zerologon|dc-0410|2012 r2",
@@ -764,7 +778,8 @@
      "name": "Bank-detail changes in the last payroll cycle",
      "value": 11,
      "threshold": 15,
-     "unit": "changes"
+     "unit": "changes",
+     "limit": 22
     }
    ],
    "match": "payroll|bank detail|direct deposit|salary|self-service",
@@ -814,7 +829,8 @@
      "name": "IT→OT connections not through the jump host",
      "value": 14,
      "threshold": 0,
-     "unit": "flows/day"
+     "unit": "flows/day",
+     "limit": 2
     }
    ],
    "match": "ot\\b|modbus|plc|scada|wms|conveyor|industrial|logistics hub",
@@ -859,7 +875,8 @@
      "name": "Secrets found in repositories this month",
      "value": 2,
      "threshold": 0,
-     "unit": "secrets"
+     "unit": "secrets",
+     "limit": 2
     }
    ],
    "match": "ci/cd|pipeline|build|runner|repository|deploy token|secret|github",
@@ -902,7 +919,8 @@
      "name": "Users of blocked AI/SaaS tools this month",
      "value": 9,
      "threshold": 5,
-     "unit": "users"
+     "unit": "users",
+     "limit": 8
     }
    ],
    "match": "shadow|saas|ai assistant|unsanctioned|quicknotes",
@@ -946,7 +964,8 @@
      "name": "New OAuth grants with high-risk scopes",
      "value": 1,
      "threshold": 0,
-     "unit": "grants"
+     "unit": "grants",
+     "limit": 2
     }
    ],
    "match": "oauth|consent|app registration|mail.read|files.read",
@@ -989,7 +1008,8 @@
      "name": "Laptops without full-disk encryption",
      "value": 4,
      "threshold": 0,
-     "unit": "devices"
+     "unit": "devices",
+     "limit": 2
     }
    ],
    "match": "lost|stolen|laptop|usb|removable|encryption",
@@ -1033,7 +1053,8 @@
      "name": "Critical servers without a successful backup in 7 days",
      "value": 2,
      "threshold": 0,
-     "unit": "servers"
+     "unit": "servers",
+     "limit": 2
     }
    ],
    "match": "backup|restore|vss|shadow cop|wbadmin",
@@ -1084,7 +1105,8 @@
      "name": "Push prompts denied/ignored per week",
      "value": 37,
      "threshold": 20,
-     "unit": "prompts"
+     "unit": "prompts",
+     "limit": 30
     }
    ],
    "match": "mfa|push|fatigue|impossible travel|sign-in|token|session",
@@ -1128,7 +1150,8 @@
      "name": "Data-exposure incidents without a DPO decision",
      "value": 0,
      "threshold": 0,
-     "unit": "incidents"
+     "unit": "incidents",
+     "limit": 2
     }
    ],
    "match": "personal data|pii|privacy|gdpr|pdpl|data exposure",
@@ -1171,7 +1194,8 @@
      "name": "Assets with no logs in 24 h",
      "value": 6,
      "threshold": 0,
-     "unit": "assets"
+     "unit": "assets",
+     "limit": 2
     }
    ],
    "match": "log clear|audit log|1102|logging disabled|tamper|edr-freeze|agent suspended",
@@ -1213,7 +1237,8 @@
      "name": "Real attacks missed or late in SentinelDesk (live)",
      "value": "live:missed",
      "threshold": 0,
-     "unit": "alerts"
+     "unit": "alerts",
+     "limit": 2
     }
    ],
    "match": "",
@@ -1256,7 +1281,8 @@
      "name": "API requests rejected for authorisation per day",
      "value": 120,
      "threshold": 500,
-     "unit": "requests"
+     "unit": "requests",
+     "limit": 750
     }
    ],
    "match": "api|idor|enumerat|scrap|rate limit|token",
@@ -1300,7 +1326,8 @@
      "name": "Uploads over 500 MB to uncategorised sites per week",
      "value": 3,
      "threshold": 1,
-     "unit": "uploads"
+     "unit": "uploads",
+     "limit": 2
     }
    ],
    "match": "exfil|rclone|mega|upload|archive|7z|staging",
@@ -1342,7 +1369,8 @@
      "name": "Shared or generic badges in use",
      "value": 1,
      "threshold": 0,
-     "unit": "badges"
+     "unit": "badges",
+     "limit": 2
     }
    ],
    "match": "badge|tailgat|physical|server room|door",
@@ -1386,7 +1414,8 @@
      "name": "Unapproved remote tools seen this month",
      "value": 2,
      "threshold": 0,
-     "unit": "tools"
+     "unit": "tools",
+     "limit": 2
     }
    ],
    "match": "anydesk|teamviewer|remote access|screenconnect|msp|vishing",
@@ -1429,7 +1458,8 @@
      "name": "Hosts contacting mining pools",
      "value": 0,
      "threshold": 0,
-     "unit": "hosts"
+     "unit": "hosts",
+     "limit": 2
     }
    ],
    "match": "miner|mining|stratum|xmrig|coin",
@@ -1472,7 +1502,8 @@
      "name": "Service accounts with passwords older than 1 year",
      "value": 8,
      "threshold": 0,
-     "unit": "accounts"
+     "unit": "accounts",
+     "limit": 2
     }
    ],
    "match": "kerberoast|service ticket|4769|spn|rc4",
@@ -1516,7 +1547,8 @@
      "name": "Phishing simulation click rate",
      "value": 8,
      "threshold": 5,
-     "unit": "%"
+     "unit": "%",
+     "limit": 8
     }
    ],
    "match": "phish|credential|login page|harvest|lure|spoof",
@@ -1559,7 +1591,8 @@
      "name": "Changes without an approved ticket this month",
      "value": 3,
      "threshold": 0,
-     "unit": "changes"
+     "unit": "changes",
+     "limit": 2
     }
    ],
    "match": "change|firewall rule|unapproved|configuration|chg-",

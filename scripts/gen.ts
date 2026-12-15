@@ -20,6 +20,8 @@ import { buildSocData } from "../src/lib/soc/build.ts";
 import { buildPractice } from "../src/lib/practice/build.ts";
 import { buildCaseDesk } from "../src/lib/practice/casedesk.ts";
 import { buildBank, DOMAINS } from "../src/lib/qbank/build.ts";
+import { grc } from "../src/data/grc.ts";
+import { adsScore } from "../src/lib/detection/quality.ts";
 
 export const ROOT = path.resolve(import.meta.dirname, "..");
 const LEG = path.join(ROOT, "legacy");
@@ -118,6 +120,24 @@ export function generateLegacyData(data: Record<string, any>) {
     write("assets/data/tip.js", `${COPYRIGHT}\nwindow.CDA_TIP=${json({
       observed: data["ti/indicators.json"].indicators, intel: data["ti/intel.json"].indicators, objects: data["ti/objects.json"],
       feeds: data["ti/feeds.json"], enrichment: data["ti/enrichment.json"], attack: Object.fromEntries(Object.entries(att).map(([k, v]: [string, any]) => [k, v.name])),
+    })};\n`);
+  }
+
+  /* Dec 15: SentinelDesk workspace tabs — Asset Inventory (CMDB), ADS library, Risk Register (lazy file) */
+  {
+    const inv = data["assets/inventory.json"], cm = data["assets/cmdb.json"], biz = data["company/business.json"];
+    const det = detections(), G = grc();
+    const people = Object.fromEntries(data["company/people.json"].people.map((p: any) => [p.id, [p.name, p.title, p.dept ?? null]]));
+    write("assets/data/workspace.js", `${COPYRIGHT}\nwindow.CDA_WORKSPACE=${json({
+      clock: cm.policy.clock, policy: cm.policy, people,
+      sites: inv.network.sites, subnets: (inv.network.subnets ?? []).map((n: any) => ({ id: n.id, cidr: n.cidr ?? n.address, name: n.name, site: n.site, zone: n.zone, vlan: n.vlan })),
+      services: Object.fromEntries(biz.services.map((x: any) => [x.id, x.name])), processes: Object.fromEntries(biz.processes.map((x: any) => [x.id, x.name])),
+      logSources: Object.fromEntries(data["assets/log-sources.json"].sources.map((x: any) => [x.id, x.name])),
+      hosts: inv.hosts.filter((h: any) => h.src !== "attacker"),
+      applications: cm.applications, cloud: cm.cloud, saas: cm.saas, dataStores: cm.dataStores, software: cm.software, vulnerabilities: cm.vulnerabilities, findings: cm.findings, exceptions: cm.exceptions, scans: cm.scans,
+      ads: det.catalog.map((c: any) => ({ id: c.id, code: c.code, title: c.title, origin: c.origin, attack: c.attack, ds: c.datasources, sev: c.severity, status: c.status, owner: c.owner, version: c.version, tuned: c.tuned, impl: c.implementedBy, records: (c.records ?? []).length, ads: c.ads, score: adsScore(c.ads, c.attack).score })),
+      rules: det.rules.map((r: any) => ({ id: r.id, title: r.title, status: r.status, level: r.level, attack: r.attack ?? r.tags ?? [], ads: r.ads ?? null })),
+      risks: G.risks, controls: G.results.map((r: any) => ({ id: r.id, title: r.title, status: r.status, owner: r.owner, evidence: r.evidence ?? r.detail ?? "" })), appetite: 10,
     })};\n`);
   }
 

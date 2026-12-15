@@ -146,3 +146,6 @@ details>summary{cursor:pointer}
 .ev-win{font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--px-acc2);margin-bottom:2px}
 .ev-view h3{margin:2px 0 4px}.ev-hl,.ev-hl td{background:#3a2a0a!important}.ev-tl{list-style:none;padding:0}.ev-tl li{padding:4px 0;border-bottom:1px solid #1b2640}
 .ev-note{border-color:#854d0e;background:#1f1806}
+.soar-steps li{margin:4px 0}.soar-steps li.gate{color:#fbbf24;font-weight:700}.soar-run{border-top:1px solid var(--px-line);padding:8px 0}
+.px-train{display:flex;flex-direction:column;gap:2px;margin-top:10px;padding:8px 12px;border-top:1px solid var(--px-line);font-size:13px}.px-train b{color:var(--px-sub);font-size:11px;text-transform:uppercase;letter-spacing:1px;margin-bottom:2px}.px-train a{color:#b8c3d8;text-decoration:none;padding:3px 0}
+@media (max-width:820px){.px-train{display:none;width:100%}.px-side.open .px-train{display:flex}}

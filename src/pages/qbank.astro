@@ -1,0 +1,24 @@
+---
+/** Phase 11: the unified question bank and learning engine. */
+import Base from "../layouts/Base.astro";
+---
+<Base title="Question bank & learning engine" root="" wide>
+  <h1>Question bank &amp; learning engine</h1>
+  <p class="mut">Every practice question on the platform in one bank — module sessions, the CaseDesk study set, original SEC504-style attack-and-detection items, coverage gap fill, and triage questions generated from every SentinelDesk alert. Adaptive practice, flashcards, a timed exam simulator, a study plan and an authoring form. Coverage by domain, level and certification: <code>docs/coverage.md</code> in the source.</p>
+  <div id="qbank-app"><p class="mut">Loading the bank…</p></div>
+  <style is:global>
+    .qb-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 16px}.qb-tabs a{padding:8px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none}.qb-tabs a.on{background:var(--acc,#0f766e);color:#fff;border-color:transparent}
+    .qb-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.qb-cards b{display:block;font-size:30px}
+    .qb-q .qb-stem{font-size:18px;line-height:1.45}.qb-meta{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12px}
+    .qb-opts{display:grid;gap:8px;margin:12px 0}.qb-opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px;cursor:pointer}
+    .qb-opt.on{border-color:var(--acc,#0f766e)}.qb-opt.good{border-color:#16a34a;background:rgba(22,163,74,.12)}.qb-opt.bad{border-color:#dc2626;background:rgba(220,38,38,.1)}
+    .qb-fb{border-radius:10px;padding:12px;margin-top:10px;border:1px solid var(--line)}.qb-fb.ok{border-color:#16a34a}.qb-fb.bad{border-color:#dc2626}
+    .qb-model pre,.qb-flash pre{white-space:pre-wrap;font:inherit}.qb-flash{display:block;width:100%;min-height:220px;text-align:left;cursor:pointer}
+    .qb-bar{display:inline-block;width:90px;height:8px;background:var(--line);border-radius:4px;vertical-align:middle}.qb-bar i{display:block;height:100%;background:#16a34a;border-radius:4px}
+    .qb-grid{display:flex;flex-wrap:wrap;gap:4px;margin-top:12px}.qb-grid button{width:34px;height:30px;border:1px solid var(--line);border-radius:6px;background:transparent;color:inherit}.qb-grid .done{background:rgba(22,163,74,.2)}.qb-grid .on{outline:2px solid var(--acc,#0f766e)}
+    .qb-form label{display:flex;flex-direction:column;gap:4px;margin:8px 0}.qb-form label.row{flex-direction:row;align-items:center}.qb-form textarea,.qb-form input:not([type]){width:100%}.qb-plan li{margin:4px 0}.qb-order li{margin:6px 0}
+    .tbl tr.click{cursor:pointer}
+  </style>
+  <script is:inline>window.CDA_ROOT="";</script>
+  <script is:inline src="assets/islands/qbank.js"></script>
+</Base>

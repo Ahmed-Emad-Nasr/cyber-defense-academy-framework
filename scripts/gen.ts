@@ -19,6 +19,7 @@ import { detections, testCases } from "../src/data/detections.ts";
 import { buildSocData } from "../src/lib/soc/build.ts";
 import { buildPractice } from "../src/lib/practice/build.ts";
 import { buildCaseDesk } from "../src/lib/practice/casedesk.ts";
+import { buildBank, DOMAINS } from "../src/lib/qbank/build.ts";
 
 export const ROOT = path.resolve(import.meta.dirname, "..");
 const LEG = path.join(ROOT, "legacy");
@@ -131,6 +132,8 @@ export function generateLegacyData(data: Record<string, any>) {
   for (const a of cd.alerts) { a.mitre = a.mitre.filter(t => cdAttack[t]); for (const t of a.mitre) (practice.attack as any)[t] ??= cdAttack[t].name; }
   practice.alerts.push(...cd.alerts); (practice.scenarios as any[]).push(...cd.scenarios);
   write("assets/data/practice.js", `${COPYRIGHT}\nwindow.CDA_PRACTICE=${json(practice)};\n`);
+  /* Phase 11: unified question bank */
+  write("assets/data/qbank.js", `${COPYRIGHT}\nwindow.CDA_QBANK=${json({ bank: buildBank(data, practice.alerts), domains: DOMAINS.map(d => [d[0], d[1]]) })};\n`);
   write("assets/data/practice-cd.js", `${COPYRIGHT}\nwindow.CDA_PRACTICE_CD=${json({ ev: cd.ev, logs: cd.logs, emails: cd.emails, hosts: cd.hosts, intel: cd.intel, sandbox: cd.sandbox })};\n`);
 
   /* Phase 8: hands-on labs (new purple/analysis labs + the original DFIR labs) */
@@ -147,7 +150,7 @@ export async function bundleClient(outRoot = PUB) {
     external: ["js-yaml"], jsx: "automatic", jsxImportSource: "preact", logLevel: "warning",
   };
   await esbuild.build({ ...common, entryPoints: [path.join(ROOT, "src/client/legacy-lib.entry.ts")], outfile: path.join(outRoot, "assets/lib/cda-lib.js"), banner: { js: COPYRIGHT } });
-  for (const [entry, out] of [["route-index.entry.tsx", "route-index.js"], ["entity-search.entry.tsx", "entity-search.js"], ["entity-page.entry.ts", "entity.js"], ["entity-panel.entry.ts", "entity-panel.js"], ["cmdb-table.entry.tsx", "cmdb-table.js"], ["summary.entry.ts", "summary.js"], ["detections.entry.ts", "detections.js"], ["tip.entry.tsx", "tip.js"], ["soc.entry.tsx", "soc.js"], ["vm.entry.tsx", "vm.js"], ["grc.entry.ts", "grc.js"], ["practice.entry.tsx", "practice.js"]]) {
+  for (const [entry, out] of [["route-index.entry.tsx", "route-index.js"], ["entity-search.entry.tsx", "entity-search.js"], ["entity-page.entry.ts", "entity.js"], ["entity-panel.entry.ts", "entity-panel.js"], ["cmdb-table.entry.tsx", "cmdb-table.js"], ["summary.entry.ts", "summary.js"], ["detections.entry.ts", "detections.js"], ["tip.entry.tsx", "tip.js"], ["soc.entry.tsx", "soc.js"], ["vm.entry.tsx", "vm.js"], ["grc.entry.ts", "grc.js"], ["practice.entry.tsx", "practice.js"], ["qbank.entry.tsx", "qbank.js"]]) {
     await esbuild.build({ ...common, entryPoints: [path.join(ROOT, "src/client", entry)], outfile: path.join(outRoot, "assets/islands", out), banner: { js: COPYRIGHT } });
   }
   // the rule editor bundles its own js-yaml (load + dump); the legacy yaml-lite.js only parses

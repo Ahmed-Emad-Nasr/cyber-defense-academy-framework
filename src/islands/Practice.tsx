@@ -10,14 +10,17 @@
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import { QE } from "../lib/query-engine/index.ts";
 import { decodeRow } from "../lib/logs/rows.ts";
+import { scoreSummary } from "../lib/summary/score.ts";
 import { playbook, grade, shiftMetrics, pivotQuery, fieldOf, type PAlert, type Answers, type Graded, type Closed } from "../lib/practice/model.ts";
 
 const w = window as any;
 export const PRACTICE_KEY = "soc-practice";
-type View = "dashboard" | "monitoring" | "logs" | "cases" | "case" | "endpoint" | "ti" | "email" | "sandbox" | "reports" | "docs";
-interface CaseRec extends Closed { answers: Answers; note: string; graded: Graded }
-interface Store { owned: Record<string, number>; answers: Record<string, Answers>; closed: Record<string, CaseRec>; deleted: string[]; contained: string[]; mode: string; shiftStart?: number; speed: number; history: string[] }
-const EMPTY: Store = { owned: {}, answers: {}, closed: {}, deleted: [], contained: [], mode: "all", speed: 10, history: [] };
+type View = "dashboard" | "monitoring" | "logs" | "cases" | "case" | "endpoint" | "ti" | "email" | "sandbox" | "reports" | "docs" | "soar" | "firewall";
+interface CaseRec extends Closed { answers: Answers; note: string; graded: Graded; sum?: { total: number; max: number; completeness: number; accuracy: number | null; brevity: number; missing: string[] } }
+interface Block { id: string; kind: "ip" | "domain" | "url" | "hash" | "sender" | "account"; value: string; t: number; src: string; alert?: string }
+interface Run { id: string; pb: string; alert: string; t: number; status: "waiting approval" | "completed" | "rolled back"; acts: Block[]; log: string[] }
+interface Store { owned: Record<string, number>; answers: Record<string, Answers>; closed: Record<string, CaseRec>; deleted: string[]; contained: string[]; mode: string; shiftStart?: number; speed: number; history: string[]; blocks: Block[]; runs: Run[] }
+const EMPTY: Store = { owned: {}, answers: {}, closed: {}, deleted: [], contained: [], mode: "all", speed: 10, history: [], blocks: [], runs: [] };
 const load = (): Store => { try { return { ...EMPTY, ...JSON.parse(localStorage.getItem(PRACTICE_KEY) || "{}") }; } catch { return { ...EMPTY }; } };
 const me = () => { try { return (JSON.parse(localStorage.getItem("soc-student") || "{}").name || "").trim() || "Analyst"; } catch { return "Analyst"; } };
 function mirror(kind: string, target: string, extra: Record<string, unknown> = {}) {
@@ -37,7 +40,7 @@ const pidOf = (s: string) => { let h = 7; for (const c of s) h = (h * 31 + c.cha
 const go = (v: string) => { location.hash = v; };
 const Ico = ({ d }: { d: string }) => <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={d} /></svg>;
 const I = {
-  dash: "M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 9h8V3h-8z", mon: "M3 5h18v11H3zM8 21h8M12 16v5", logs: "M4 6h16M4 12h16M4 18h10", cases: "M9 3h6v3H9zM6 5h12v16H6z", edr: "M3 7h18v10H3zM7 11h2M15 11h2",
+  dash: "M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 9h8V3h-8z", soar: "M5 4h14v16H5zM9 8h6M9 12h6M9 16h3", fw: "M3 4h18v16H3zM3 9h18M3 15h18M9 4v5M15 9v6M9 15v5", train: "M4 4h10a4 4 0 014 4v12H8a4 4 0 01-4-4z", mon: "M3 5h18v11H3zM8 21h8M12 16v5", logs: "M4 6h16M4 12h16M4 18h10", cases: "M9 3h6v3H9zM6 5h12v16H6z", edr: "M3 7h18v10H3zM7 11h2M15 11h2",
   ti: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z", mail: "M3 6h18v12H3zM3 7l9 6 9-6", box: "M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5", rep: "M4 20V10M10 20V4M16 20v-7M22 20H2", doc: "M6 3h9l3 3v15H6zM9 9h6M9 13h6M9 17h4",
   own: "M15 19a6 6 0 00-12 0M9 11a4 4 0 100-8 4 4 0 000 8zM19 8v6M16 11h6", chev: "M6 9l6 6 6-6", case: "M4 7h16v13H4zM9 7V4h6v3", back: "M15 18l-6-6 6-6",
 };
@@ -51,6 +54,33 @@ function useEstates(need: boolean) {
     const s = document.createElement("script"); s.src = (w.CDA_ROOT ?? "") + "assets/data/detection-estates.js"; s.onload = () => setOk(true); document.head.appendChild(s);
   }, [need]);
   return ok ? w.CDA_DET_DATA : null;
+}
+function useScript(file: string, key: string, need: boolean) {
+  const [ok, setOk] = useState(!!w[key]);
+  useEffect(() => { if (!need || ok) return; const s = document.createElement("script"); s.src = (w.CDA_ROOT ?? "") + file; s.onload = () => setOk(true); document.head.appendChild(s); }, [need]);
+  return ok ? w[key] : null;
+}
+/** Phase 4 case summary (who, where, impact, evidence, next steps, related) — same generated data CaseDesk showed */
+function Summary({ a }: { a: PAlert }) {
+  const S = useScript("assets/data/summaries.js", "CDA_SUMMARIES", true), E = useScript("assets/data/entity-index.js", "CDA_ENTITIES", true);
+  const sm = S ? ((a as any).cd ? S.cases[(a as any).cd] : S.sims[a.k]) : null;
+  if (!sm) return null;
+  const link = (x: any[]) => { const t = E?.e?.[x[0]]?.[0]; return t ? <a href={(w.CDA_ROOT ?? "") + `entity/${t}/${x[0]}.html`}>{x[1]}</a> : <b>{x[1]}</b>; };
+  return (
+    <details class="px-panel" open><summary><b>Case summary</b> <span class="px-sub">generated from the company model</span></summary>
+      <p class="px-sub">{sm.h}</p>
+      <dl class="px-dl">
+        {sm.who?.length > 0 && <><dt>Who :</dt><dd>{sm.who.map((x: any[]) => <div>{link(x)} <span class="px-sub">{x[2]}</span></div>)}</dd></>}
+        {sm.where?.length > 0 && <><dt>Where :</dt><dd>{sm.where.map((x: any[]) => <div>{link(x)} <span class="px-sub">{x[2]}</span></div>)}</dd></>}
+        {sm.impact?.services?.length > 0 && <><dt>Business impact :</dt><dd>{sm.impact.services.map((x: any[]) => <div>{link(x)} <span class="px-sub">{x[2]}</span></div>)}{sm.impact.data && <div>Data: {sm.impact.data}</div>}</dd></>}
+        {sm.ev?.have?.length > 0 && <><dt>Evidence available :</dt><dd><ul>{sm.ev.have.map((x: string) => <li>{x}</li>)}</ul>{sm.ev.miss?.length > 0 && <p class="warn">Missing: {sm.ev.miss.join(" · ")}</p>}</dd></>}
+        {sm.act?.length > 0 && <><dt>Next steps :</dt><dd><ol>{sm.act.map((x: string) => <li>{x}</li>)}</ol></dd></>}
+        {sm.pb && <><dt>Playbook :</dt><dd>{sm.pb}</dd></>}
+        {sm.sla && <><dt>SLA :</dt><dd>{typeof sm.sla === "string" ? sm.sla : JSON.stringify(sm.sla)}</dd></>}
+        {sm.rel?.records?.length > 0 && <><dt>Related :</dt><dd>{sm.rel.records.slice(0, 5).map((x: any[]) => <div>{link(x)} <span class="px-sub">{x[2]}</span></div>)}</dd></>}
+      </dl>
+    </details>
+  );
 }
 function useCD(need: boolean) {
   const [ok, setOk] = useState(!!w.CDA_PRACTICE_CD);
@@ -118,7 +148,7 @@ export function PracticeApp({ P, soc }: { P: any; soc: any }) {
   const ctx = { P, soc, st, save, setToast, byK, pool, visible, est, scen, simNow, cd };
 
   const take = (k: string) => { save(s => ({ ...s, owned: { ...s.owned, [k]: Date.now() } })); mirror("assign", k); setToast("Alert assigned to you — it is now in the Investigation channel."); };
-  const NAV: [View, string, string][] = [["dashboard", "Dashboard", I.dash], ["monitoring", "Monitoring", I.mon], ["logs", "Log Search", I.logs], ["cases", "Case Management", I.cases], ["endpoint", "Endpoint Security", I.edr], ["ti", "Threat Intel", I.ti], ["email", "Email Gateway", I.mail], ["sandbox", "Sandbox", I.box], ["reports", "Case Reports", I.rep], ["docs", "Documentation", I.doc]];
+  const NAV: [View, string, string][] = [["dashboard", "Dashboard", I.dash], ["monitoring", "Monitoring", I.mon], ["logs", "Log Search", I.logs], ["cases", "Case Management", I.cases], ["endpoint", "Endpoint Security", I.edr], ["ti", "Threat Intel", I.ti], ["email", "Email Gateway", I.mail], ["sandbox", "Sandbox", I.box], ["soar", "SOAR", I.soar], ["firewall", "Firewall & Blocks", I.fw], ["reports", "Case Reports", I.rep], ["docs", "Documentation", I.doc]];
   const cur = view === "case" ? "cases" : view;
   return (
     <div class="px">
@@ -126,6 +156,7 @@ export function PracticeApp({ P, soc }: { P: any; soc: any }) {
         <div class="px-brand"><span class="px-logo" aria-hidden="true">◈</span><div><b>SentinelDesk</b><small>SOC practice range</small></div></div>
         <button class="px-burger" aria-label="Menu" aria-expanded={navOpen} onClick={() => setNavOpen(!navOpen)}>☰</button>
         <nav aria-label="Practice tools">{NAV.map(([v, l, d]) => <a href={"#" + v} class={cur === v ? "on" : ""} aria-current={cur === v ? "page" : undefined} onClick={() => setNavOpen(false)}><Ico d={d} /><span>{l}</span></a>)}</nav>
+        <div class="px-train"><b>Training labs</b>{[["Query lab", "lab"], ["Threat hunts", "hunt"], ["DFIR lab", "dfir"], ["Flashcards", "cards"], ["Mock shift", "shift"], ["Knowledge base", "kb"]].map(([l, h]) => <a href={(w.CDA_ROOT ?? "") + "investigations.html?classic=1#" + h}>{l}</a>)}<a href={(w.CDA_ROOT ?? "") + "qbank.html"}>Question bank</a><b style={{ marginTop: "8px" }}>Advanced consoles</b>{[["TIP · feeds, STIX & MISP", "tip.html"], ["SOC dashboards & wall", "soc/dashboards.html"], ["ITSM tickets", "soc/itsm.html"], ["Identity console", "soc/identity.html"], ["Detection engineering", "detections.html"], ["CMDB & vulnerabilities", "cmdb.html"]].map(([l, h]) => <a href={(w.CDA_ROOT ?? "") + h}>{l}</a>)}</div>
         <a class="px-exit" href={(w.CDA_ROOT ?? "") + "index.html"}>← Back to the academy</a>
       </aside>
       <div class="px-main">
@@ -154,6 +185,8 @@ export function PracticeApp({ P, soc }: { P: any; soc: any }) {
           {view === "sandbox" && <Sandbox {...ctx} q0={arg ? decodeURIComponent(arg) : ""} />}
           {view === "reports" && <Reports {...ctx} />}
           {view === "docs" && <Docs {...ctx} />}
+          {view === "soar" && <Soar {...ctx} alertK={arg ? decodeURIComponent(arg) : undefined} />}
+          {view === "firewall" && <Firewall {...ctx} />}
         </main>
       </div>
       {toast && <div class="px-toast" role="status">{toast}</div>}
@@ -287,7 +320,10 @@ function CaseView({ a, st, save, P, take, setToast, cd }: { a: PAlert; [k: strin
   const submit = () => {
     if (!verdict) return;
     const g = grade(a, ans, verdict);
-    const rec: CaseRec = { k: a.k, owned: owned ?? Date.now(), closed: Date.now(), verdict, points: g.points, correct: g.verdictOk, answers: ans, note: String(ans.note ?? ""), graded: g };
+    const sm = w.CDA_SUMMARIES ? ((a as any).cd ? w.CDA_SUMMARIES.cases[(a as any).cd] : w.CDA_SUMMARIES.sims[a.k]) : null;
+    const note = String(ans.note ?? "");
+    const sum = sm && note.trim() ? (({ total, max, completeness, accuracy, brevity, missing }) => ({ total, max, completeness, accuracy, brevity, missing }))(scoreSummary(note, sm, { v: a.truth.vc ?? a.truth.v, esc: a.truth.esc, keys: a.truth.iocs })) : undefined;
+    const rec: CaseRec = { k: a.k, owned: owned ?? Date.now(), closed: Date.now(), verdict, points: g.points, correct: g.verdictOk, answers: ans, note, graded: g, ...(sum ? { sum } : {}) };
     save((s: Store) => ({ ...s, owned: { ...s.owned, [a.k]: rec.owned }, closed: { ...s.closed, [a.k]: rec } }));
     mirror("close", a.k, { verdict, note: rec.note.slice(0, 500) });
     setToast(g.verdictOk ? `Correct — ${g.points} points.` : `Incorrect verdict — ${g.points} points.`);
@@ -300,6 +336,7 @@ function CaseView({ a, st, save, P, take, setToast, cd }: { a: PAlert; [k: strin
       <div class="px-case">
         <div>
           <details class="px-panel" open={!owned || !!closed}><summary><b>Alert details</b></summary><AlertDetails a={a} P={P} /></details>
+          <Summary a={a} />
           {(a as any).cd && (E ? <Evidence E={E} /> : <p class="px-sub">Loading case evidence…</p>)}
           {!owned && !closed ? <div class="px-panel"><p>Take ownership before you work the case.</p><button class="px-btn pri" onClick={() => take(a.k)}>Take ownership</button></div>
           : closed ? <Result a={a} c={closed} reopen={reopen} E={E} />
@@ -328,6 +365,7 @@ function CaseView({ a, st, save, P, take, setToast, cd }: { a: PAlert; [k: strin
           <div class="px-panel"><h3>Investigate</h3>
             <ul class="px-links">
               <li><a href={"#logs/" + encodeURIComponent(pivotQuery(a))}>Log Search for this alert</a></li>
+              <li><a href={"#soar/" + encodeURIComponent(a.k)}>Run a SOAR playbook</a></li>
               {(a as any).cd && <li><a href={"#logs/" + encodeURIComponent(`index=casedesk case=${(a as any).cd}`)}>This case's raw evidence in Log Search</a></li>}
               {host && <li><a href={"#endpoint/" + encodeURIComponent(host.split(" ")[0])}>Endpoint: {host.split(" ")[0]}</a></li>}
               {(a as any).cd && a.family === "email" && <li><a href={"#email/" + encodeURIComponent("cd:" + a.k)}>Open the email in the gateway</a></li>}
@@ -359,6 +397,7 @@ function Result({ a, c, reopen, E }: { a: PAlert; c: CaseRec; reopen: () => void
       {E?.lesson && <><h3>Lesson</h3><p>{E.lesson}</p></>}
       {a.truth.ar && <p dir="rtl" lang="ar" class="px-ar">{a.truth.ar}</p>}
       {c.note && <><h3>Your note</h3><p class="px-pre">{c.note}</p></>}
+      {c.sum && <div class="px-panel px-sum"><b>Summary score: {c.sum.total}/{c.sum.max}</b> — completeness {c.sum.completeness}, accuracy {c.sum.accuracy ?? "—"}, brevity {c.sum.brevity}{c.sum.missing.length > 0 && <p class="px-sub">Missing: {c.sum.missing.join(", ")}</p>}</div>}
       <button class="px-btn" onClick={reopen}>Reopen case</button>
     </div>
   );
@@ -466,6 +505,7 @@ function LogSearch({ est, st, save, simNow, initial, cd }: any) {
         <select value={range} onChange={e => setRange(+(e.target as HTMLSelectElement).value)} aria-label="Time range">{RANGES.map(([l, v]) => <option value={v}>{l}</option>)}</select>
         <button type="submit" class="spl-go" aria-label="Search">⌕</button>
       </form>
+      <div class="spl-hist"><span>Dashboards &amp; saved searches:</span>{([["Events by source", "index=* | stats count by sourcetype | sort -count"], ["Failed logons by account", "index=wineventlog EventID=4625 | stats count by TargetUserName | sort -count"], ["Failed logons by source", "index=wineventlog EventID=4625 | stats count by IpAddress | sort -count"], ["Top web clients", "index=web | stats count by clientip | sort -count | head 20"], ["Blocked proxy traffic", "index=proxy action=blocked | stats count by domain | sort -count"], ["Firewall denies", "index=firewall action=deny | stats count by src_ip dest_port | sort -count"], ["DNS TXT queries", "index=dns qtype=TXT | stats count by query | sort -count"], ["Process creation by host", "index=sysmon EventID=1 | stats count by Computer | sort -count"], ["Email by delivery action", "index=email | stats count by DeliveryAction"], ["Events over time", "index=* | timechart span=1h count"]] as [string, string][]).map(([l, qq]) => <button class="spl-chip" onClick={() => run(qq)} title={qq}>{l}</button>)}</div>
       {st.history.length > 0 && <div class="spl-hist"><span>Recent:</span>{st.history.slice(0, 5).map((h: string) => <button class="spl-chip" onClick={() => run(h)} title={h}>{h.length > 48 ? h.slice(0, 46) + "…" : h}</button>)}</div>}
       {!res.ok ? <div class="spl-err" role="alert">Error in search: {res.error}</div> : <>
         <div class="spl-status"><span class="ok">✓</span> <b>{rows.length.toLocaleString()} {evMode ? "events" : "results"}</b> ({win ? `${fmt(new Date(win[0] * 1000).toISOString())} – ${fmt(new Date(win[1] * 1000).toISOString())}` : RANGES.find(r => r[1] === range)?.[0]}) <span class="px-sub">· {Math.round(res.took)} ms · No Event Sampling</span>{win && <button class="spl-chip" onClick={() => setWin(null)}>Zoom out</button>}</div>
@@ -789,6 +829,93 @@ function Sandbox({ P, q0, cd }: any) {
               <h4>Process tree</h4><ul class="sb-tree">{r.procs.map((p: any[]) => <li style={{ paddingLeft: p[0] * 20 + "px" }} class={p[3]}>└ <b>{p[1]}</b> <span class="px-mono">{p[2]}</span></li>)}</ul>
               <h4>Network</h4>{r.net.length ? <table class="px-t"><tbody>{r.net.map((n: string[]) => <tr><td>{n[0]}</td><td class="px-mono">{n[1]}</td><td>{n[2]}</td></tr>)}</tbody></table> : <p class="px-sub">No network activity.</p>}
             </div>); })()}
+      </div>
+    </section>
+  );
+}
+
+/* ================================================================ SOAR */
+const PLAYBOOKS: [string, string, RegExp, string[]][] = [
+  ["PB-01", "IOC enrichment", /./, ["Extract indicators", "Look up each in Threat Intel", "Count sightings in Log Search", "Write the summary to the case"]],
+  ["PB-02", "Phishing triage & purge", /phish|email|mail/i, ["Extract sender, links and attachments", "Enrich in Threat Intel and the Sandbox", "Approval gate", "Purge the message from mailboxes", "Block the sender at the gateway", "Block malicious domains and IPs", "Notify the recipient"]],
+  ["PB-03", "Malware containment", /malware|endpoint|apt|privilege|web shell|c2|tunnel/i, ["Extract hashes, hosts and C2", "Enrich hashes in the Sandbox", "Approval gate", "Isolate the host", "Block the hash on all endpoints", "Block C2 domains and IPs", "Open an ITSM incident"]],
+  ["PB-04", "Compromised account", /identity|account|logon|credential|mfa/i, ["Confirm risky sign-ins", "Approval gate", "Disable the account and revoke sessions", "Block the source IP", "Notify the user's manager"]],
+  ["PB-05", "Web attack block", /web|sql|xss|injection/i, ["Extract the attacker IP and URL", "Check for a planned test", "Approval gate", "Block the source IP at the edge", "Create a WAF rule ticket"]],
+  ["PB-06", "Cloud key compromise", /cloud|aws|azure|key/i, ["Extract the identity and source IP", "Approval gate", "Disable the access key / identity", "Block the source IP", "Open a cloud incident"]],
+];
+const IPV4 = /\b(\d{1,3}(?:\.\d{1,3}){3})\b/g, DOM = /\b([a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:example|com|net|org|io|site|ru|cn))\b/gi, SHA = /\b[a-f0-9]{64}\b/gi, MAILRE = /\b[\w.+-]+@[\w-]+(?:\.[\w-]+)+\b/g;
+function extract(a: PAlert) {
+  const txt = a.f.map(x => x[1]).join(" ");
+  const priv = /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/;
+  return { ip: [...new Set((txt.match(IPV4) ?? []).filter(x => !priv.test(x)))], domain: [...new Set((txt.replace(MAILRE, m => m.split("@")[1]).match(DOM) ?? []).map(x => x.toLowerCase()).filter(x => x !== "corp.example" && !x.endsWith(".corp.example")))], hash: [...new Set(txt.match(SHA) ?? [])], sender: [...new Set((txt.match(MAILRE) ?? []).filter(x => !x.endsWith("@corp.example")))], host: fieldOf(a, /^host(name)?$/i, /^computer$/i)?.split(" ")[0], user: fieldOf(a, /^user$/i, /^account$/i)?.replace(/\s*\(.*$/, "").replace(/^CORP\\?/i, "") };
+}
+function Soar({ st, save, byK, visible, alertK, setToast }: any) {
+  const [k, setK] = useState<string>(alertK ?? Object.keys(st.owned).find(x => !st.closed[x]) ?? (visible[0]?.k ?? ""));
+  useEffect(() => { if (alertK) setK(alertK); }, [alertK]);
+  const a: PAlert | undefined = byK.get(k);
+  const fits = a ? PLAYBOOKS.filter(p => p[2].test(`${a.type} ${a.rule}`)) : [];
+  const [pb, setPb] = useState<string>("");
+  const P = PLAYBOOKS.find(p => p[0] === (pb || fits[fits.length - 1]?.[0])) ?? PLAYBOOKS[0];
+  const x = a ? extract(a) : null;
+  const plan: Block[] = !a || !x ? [] : [
+    ...(/purge/i.test(P[3].join()) ? st.deleted.includes("cd:" + a.k) ? [] : [{ id: "", kind: "url", value: `purge mail for ${a.rule}`, t: 0, src: P[0] } as Block] : []),
+    ...(/sender/i.test(P[3].join()) ? x.sender.map(v => ({ id: "", kind: "sender", value: v, t: 0, src: P[0] } as Block)) : []),
+    ...(/block (malicious domains|c2|the source ip)|block the source ip|c2 domains/i.test(P[3].join()) ? [...x.ip.map(v => ({ id: "", kind: "ip", value: v, t: 0, src: P[0] } as Block)), ...x.domain.map(v => ({ id: "", kind: "domain", value: v, t: 0, src: P[0] } as Block))] : []),
+    ...(/hash/i.test(P[3].join()) ? x.hash.map(v => ({ id: "", kind: "hash", value: v, t: 0, src: P[0] } as Block)) : []),
+    ...(/disable/i.test(P[3].join()) && x.user ? [{ id: "", kind: "account", value: x.user, t: 0, src: P[0] } as Block] : []),
+  ] as Block[];
+  const isolate = !!(a && x?.host && /isolate/i.test(P[3].join()));
+  const runs: Run[] = st.runs.filter((r: Run) => r.alert === k);
+  const approve = () => {
+    if (!a) return; const t = Date.now(); const acts = plan.filter(b => !b.value.startsWith("purge")).map((b, i) => ({ ...b, id: `${t}-${i}`, t, alert: a.k }));
+    const log = [`${new Date(t).toLocaleTimeString()} · ${P[1]} approved by ${me()}`, ...acts.map(b => `blocked ${b.kind} ${b.value}`), ...(isolate ? [`isolated ${x!.host}`] : []), ...(plan.some(b => b.value.startsWith("purge")) ? ["purged the message from mailboxes"] : [])];
+    save((s: Store) => ({ ...s, blocks: [...s.blocks, ...acts], contained: isolate && !s.contained.includes(x!.host!) ? [...s.contained, x!.host!] : s.contained, deleted: plan.some(b => b.value.startsWith("purge")) ? [...s.deleted, "cd:" + a.k] : s.deleted, runs: [...s.runs, { id: "run-" + t, pb: P[0], alert: a.k, t, status: "completed", acts, log }] }));
+    acts.forEach(b => mirror(b.kind === "account" ? "disable" : b.kind === "sender" ? "block-sender" : "block", b.value, { ref: a.k }));
+    if (isolate) mirror("isolate", x!.host!, { ref: a.k });
+    setToast(`${P[1]} ran: ${acts.length} block${acts.length === 1 ? "" : "s"}${isolate ? `, ${x!.host} isolated` : ""}.`);
+  };
+  const rollback = (r: Run) => { save((s: Store) => ({ ...s, blocks: s.blocks.filter(b => !r.acts.some(x => x.id === b.id)), runs: s.runs.map(y => (y.id === r.id ? { ...y, status: "rolled back", log: [...y.log, `${new Date().toLocaleTimeString()} · rolled back by ${me()}`] } : y)) })); setToast("Playbook actions rolled back."); };
+  return (
+    <section>
+      <h1 class="px-h">SOAR</h1>
+      <div class="px-filters"><label class="px-sub">Alert <select value={k} onChange={e => setK((e.target as HTMLSelectElement).value)} style={{ maxWidth: "min(640px, 86vw)" }}>{(visible as PAlert[]).slice(0, 900).map(x => <option value={x.k}>{(x as any).label ?? x.id} · {x.rule}</option>)}</select></label></div>
+      {!a ? <p class="px-empty">Pick an alert.</p> : <div class="px-case">
+        <div>
+          <div class="px-panel"><h2>Playbook</h2>
+            <div class="px-opts">{PLAYBOOKS.map(p => <label class={P[0] === p[0] ? "on" : ""}><input type="radio" name="pb" checked={P[0] === p[0]} onChange={() => setPb(p[0])} /><span><b>{p[0]}</b> {p[1]}{fits.some(f => f[0] === p[0]) && p[0] !== "PB-01" ? <span class="px-chip">fits</span> : ""}</span></label>)}</div>
+            <ol class="soar-steps">{P[3].map(s => <li class={/approval/i.test(s) ? "gate" : ""}>{s}</li>)}</ol>
+          </div>
+          <div class="px-panel"><h2>Planned actions <small class="px-sub">wait at the approval gate</small></h2>
+            {!plan.length && !isolate ? <p class="px-sub">This playbook only enriches — nothing to change for this alert.</p> : <ul>{plan.map(b => <li><span class="px-chip">{b.kind}</span> <span class="px-mono">{b.value}</span></li>)}{isolate && <li><span class="px-chip">isolate</span> {x!.host}</li>}</ul>}
+            <p class="px-sub">Indicators extracted from the alert: {[...x!.ip, ...x!.domain, ...x!.sender, ...x!.hash.map(h => h.slice(0, 12) + "…")].join(", ") || "none"}.</p>
+            <button class="px-btn pri" disabled={!plan.length && !isolate} onClick={approve}>Approve and run</button> <a class="px-btn" href={"#case/" + encodeURIComponent(a.k)}>Open the case</a>
+          </div>
+        </div>
+        <aside><div class="px-panel"><h3>Run history</h3>{!runs.length ? <p class="px-sub">No runs for this alert.</p> : runs.slice().reverse().map(r => <div class="soar-run"><b>{r.pb}</b> · {r.status}<pre class="px-pre">{r.log.join("\n")}</pre>{r.status === "completed" && r.acts.length > 0 && <button class="px-btn sm" onClick={() => rollback(r)}>Roll back</button>}</div>)}</div></aside>
+      </div>}
+    </section>
+  );
+}
+
+/* ================================================================ Firewall & blocks */
+function Firewall({ st, save, setToast, byK }: any) {
+  const [tab, setTab] = useState<"blocks" | "hosts" | "accounts" | "mail">("blocks");
+  const [kind, setKind] = useState<Block["kind"]>("ip"); const [val, setVal] = useState("");
+  const blocks: Block[] = st.blocks.filter((b: Block) => b.kind !== "account"), accts: Block[] = st.blocks.filter((b: Block) => b.kind === "account");
+  const add = () => { const v = val.trim(); if (!v) return; save((s: Store) => ({ ...s, blocks: [...s.blocks, { id: "m-" + Date.now(), kind, value: v, t: Date.now(), src: "manual" }] })); mirror(kind === "account" ? "disable" : kind === "sender" ? "block-sender" : "block", v); setVal(""); setToast(`${kind} ${v} blocked.`); };
+  const del = (b: Block) => { save((s: Store) => ({ ...s, blocks: s.blocks.filter(x => x.id !== b.id) })); mirror("unblock", b.value); };
+  return (
+    <section>
+      <h1 class="px-h">Firewall &amp; Blocks</h1>
+      <p class="px-sub">Every deny rule, isolated host, disabled account and purged email from your cases, playbooks and manual actions. Firewall traffic itself is in <a href={"#logs/" + encodeURIComponent("index=firewall | stats count by action rule | sort -count")}>Log Search (index=firewall)</a>.</p>
+      <div class="edr-tabs" role="tablist">{([["blocks", "Deny list", blocks.length], ["hosts", "Isolated hosts", st.contained.length], ["accounts", "Disabled accounts", accts.length], ["mail", "Purged emails", st.deleted.length]] as [string, string, number][]).map(([k, l, n]) => <button role="tab" aria-selected={tab === k} class={tab === k ? "on" : ""} onClick={() => setTab(k as any)}>{l} <span class="px-count">{n}</span></button>)}</div>
+      <div class="px-panel">
+        {(tab === "blocks" || tab === "accounts") && <div class="px-filters"><select value={tab === "accounts" ? "account" : kind} onChange={e => setKind((e.target as HTMLSelectElement).value as any)} aria-label="Type" disabled={tab === "accounts"}>{(tab === "accounts" ? ["account"] : ["ip", "domain", "url", "hash", "sender"]).map(x => <option>{x}</option>)}</select><input placeholder={tab === "accounts" ? "account name" : "value to block"} value={val} onInput={e => { setVal((e.target as HTMLInputElement).value); if (tab === "accounts") setKind("account"); }} aria-label="Value" /><button class="px-btn pri" onClick={add}>{tab === "accounts" ? "Disable" : "Add deny rule"}</button></div>}
+        {(tab === "blocks" || tab === "accounts") && <div class="px-tw"><table class="px-t"><thead><tr><th>Type</th><th>Value</th><th>Source</th><th>Alert</th><th>Added</th><th /></tr></thead><tbody>
+          {(tab === "blocks" ? blocks : accts).slice().reverse().map(b => <tr><td>{b.kind}</td><td class="px-mono">{b.value}</td><td>{b.src}</td><td>{b.alert && byK.get(b.alert) ? <a href={"#case/" + encodeURIComponent(b.alert)}>{byK.get(b.alert).rule}</a> : "—"}</td><td class="px-nowrap">{new Date(b.t).toLocaleString()}</td><td><button class="px-btn sm" onClick={() => del(b)}>Remove</button></td></tr>)}
+          {!(tab === "blocks" ? blocks : accts).length && <tr><td colSpan={6} class="px-empty">Nothing yet. Playbooks and manual actions add entries here.</td></tr>}</tbody></table></div>}
+        {tab === "hosts" && <ul>{st.contained.map((h: string) => <li><a href={"#endpoint/" + encodeURIComponent(h)}>{h}</a> <button class="px-btn sm" onClick={() => { save((s: Store) => ({ ...s, contained: s.contained.filter(x => x !== h) })); mirror("release", h); }}>Release</button></li>)}{!st.contained.length && <li class="px-sub">No isolated hosts.</li>}</ul>}
+        {tab === "mail" && <ul>{st.deleted.map((m: string) => <li><a href={"#email/" + encodeURIComponent(m)}>{m}</a></li>)}{!st.deleted.length && <li class="px-sub">No purged emails.</li>}</ul>}
       </div>
     </section>
   );

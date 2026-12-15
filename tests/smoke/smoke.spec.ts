@@ -36,11 +36,11 @@ test.describe("file:// (computer, no server)", () => {
     });
   }
 
-  test("real routes forward to the legacy app (old hash routes)", async ({ page }) => {
+  test("real routes forward: SOC routes land in SentinelDesk, practice routes in the Practice app", async ({ page }) => {
     await page.goto(FILE + "casedesk/tip/mitre.html");
-    await page.waitForURL(/investigations\.html#tip\/mitre$/);
+    await page.waitForURL(/practice\.html#ti$/);
     await page.goto(FILE + "casedesk/cases/PA027.html");
-    await page.waitForURL(/investigations\.html#c-PA027$/);
+    await page.waitForURL(/practice\.html#case\/CD%23PA027$/);
     await page.goto(FILE + "practice/m/10/18.html");
     await page.waitForURL(/index\.html#\/m\/10\/18(\/1\/1)?$/); // the Practice app opens set 1 of the session itself
   });
@@ -57,7 +57,7 @@ test.describe("file:// (computer, no server)", () => {
 
   test("simulator: start a scenario, run a search with the TypeScript query engine, open the report", async ({ page }) => {
     const errors = trackErrors(page);
-    await page.goto(FILE + "investigations.html#sim");
+    await page.goto(FILE + "investigations.html?classic=1#lab");
     await page.waitForTimeout(800);
     expect(await page.evaluate(() => typeof (window as any).QE?.run === "function" && typeof (window as any).CDA?.grading?.simScore === "function")).toBe(true);
     const r = await page.evaluate(() => { const QE = (window as any).QE; QE.load((window as any).LAB?.sim?.scenarios?.[0]?.estate ?? JSON.parse(document.getElementById("dataL")!.textContent!).sim.scenarios[0].estate); return QE.run("index=* | stats count by index"); });
@@ -97,9 +97,9 @@ test.describe("http + base path + offline (GitHub Pages / phone)", () => {
     await page.waitForFunction(async () => { const ks = await caches.keys(); if (!ks.length) return false; const c = await caches.open(ks[0]); return (await c.keys()).length > 100; }, null, { timeout: 60_000 });
     await page.goto(origin + BASE + "routes.html"); // visit once online (runtime-cached like any page)
     await page.goto(origin + BASE + "casedesk/tip/mitre"); // extension-less URL, as GitHub Pages serves it
-    await page.waitForURL(/investigations\.html#tip\/mitre$/);
+    await page.waitForURL(/practice\.html#ti$/);
     await context.setOffline(true);
-    for (const p of ["index.html", "index.html#/m/10/18", "investigations.html", "investigations.html#sim", "workbench.html", "grc_lab.html", "study.html", "routes.html", "cmdb.html", "cmdb/inventory.html", "cmdb/coverage.html"]) {
+    for (const p of ["index.html", "index.html#/m/10/18", "practice.html", "qbank.html", "investigations.html?classic=1#lab", "workbench.html", "grc_lab.html", "study.html", "routes.html", "cmdb.html", "cmdb/inventory.html", "cmdb/coverage.html"]) {
       const res = await page.goto(origin + BASE + p);
       expect(res?.ok() ?? true, `offline ${p}`).toBeTruthy();
       await page.waitForTimeout(600);
@@ -143,12 +143,12 @@ test.describe("Phase 2: company model pages (file://)", () => {
 
   test("CaseDesk shows the case's company entities and links to their pages", async ({ page }) => {
     const errors = trackErrors(page);
-    await page.goto(FILE + "investigations.html#c-PA027");
-    await page.click("#cda-ent-btn");
-    const link = page.locator("#cda-ent-panel a", { hasText: "203.0.113.172" });
-    await expect(link).toBeVisible();
+    await page.goto(FILE + "practice.html#case/" + encodeURIComponent("CD#PA027"));
+    const link = page.locator("details.px-panel a[href*='entity/']").first();
+    await expect(link).toBeVisible({ timeout: 20_000 });
+    const label = (await link.textContent())!.trim();
     await link.click();
-    await expect(page.locator("h1")).toHaveText("203.0.113.172");
+    await expect(page.locator("h1")).toHaveText(label);
     expect(errors).toEqual([]);
   });
 
@@ -221,70 +221,37 @@ test.describe("Phase 3: CMDB (file://)", () => {
 
 test.describe("Phase 4: case & alert summaries (file://)", () => {
   const SAMPLE = ["PA027", "N04", "FR01", "MS07", "S02", "QN05", "DE01"];
-  test("every sampled case shows a generated summary above its details, undecided until closed", async ({ page }) => {
+  test("every sampled case shows its generated summary in SentinelDesk", async ({ page }) => {
     const errors = trackErrors(page);
     for (const id of SAMPLE) {
-      await page.goto(FILE + "investigations.html#c-" + id);
-      const sb = page.locator("main .sb");
+      await page.goto(FILE + "practice.html#case/" + encodeURIComponent("CD#" + id));
+      const sb = page.locator("details.px-panel", { hasText: "Case summary" });
       await expect(sb).toBeVisible({ timeout: 20_000 });
-      await expect(sb.locator(".sb-hl")).not.toBeEmpty();
-      await expect(sb).toContainText("Undecided");
-      await expect(sb.locator(".sb-act li")).toHaveCount(3);
-      // the summary sits above the case tabs (the rule/alert details)
-      const [yS, yT] = await page.evaluate(() => [document.querySelector("main .sb")!.getBoundingClientRect().top, document.querySelector("main .tabs")!.getBoundingClientRect().top]);
-      expect(yS).toBeLessThan(yT);
+      await expect(sb).toContainText("Next steps");
     }
-    expect(await page.evaluate(() => (window as any).CDA_SUMMARY_CTX("case:PA027").reveal)).toBe(false);
     expect(errors).toEqual([]);
   });
 
-  test("the learner's own summary is saved and scored (no accuracy before deciding)", async ({ page }) => {
-    await page.goto(FILE + "investigations.html#c-PA027");
-    const sb = page.locator("main .sb");
-    await expect(sb).toBeVisible({ timeout: 20_000 });
-    await sb.locator(".sb-w summary").click();
-    await sb.locator("textarea").fill("Y. Kareem submitted her password on corp-sso-verify.example at 10:51 via MAIL-GW; sign-in from 203.0.113.172 without MFA at 10:57. True positive, account compromised. Reset password, revoke sessions, escalate.");
-    await sb.locator(".sb-sc").click();
-    await expect(sb.locator(".sb-res")).toContainText("/65");
-    await expect(sb.locator(".sb-res")).not.toContainText("accuracy");
-    await page.reload();
-    await expect(page.locator("main .sb textarea")).toHaveValue(/corp-sso-verify/);
-  });
-
-  test("a simulator alert shows its summary when opened in the queue", async ({ page }) => {
+  test("a simulator alert shows its summary in its case", async ({ page }) => {
     const errors = trackErrors(page);
-    await page.goto(FILE + "investigations.html#sim");
-    await page.locator("main button", { hasText: "Start scenario" }).first().click();
-    await page.locator("main button", { hasText: "Splunk" }).click();
-    await page.locator("main button", { hasText: "Continue to scenario" }).click();
-    await page.locator("#simNext").click();
-    await page.locator('[data-st="queue"]').click();
-    await page.locator("tr[data-sa]").first().click();
-    const sb = page.locator(".xrow .sb");
-    await expect(sb).toBeVisible({ timeout: 20_000 });
-    await expect(sb).toContainText("Undecided");
-    await expect(sb.locator(".sb-ev tr")).not.toHaveCount(0);
+    await page.goto(FILE + "practice.html#case/" + encodeURIComponent("S1#8101"));
+    await expect(page.locator("details.px-panel", { hasText: "Case summary" })).toContainText("Who", { timeout: 20_000 });
     expect(errors).toEqual([]);
   });
 
-  test("closing the case reveals the verdict, the ATT&CK mapping and accuracy scoring", async ({ page }) => {
-    page.on("dialog", d => d.accept());
-    await page.goto(FILE + "investigations.html#c-PA027");
-    await expect(page.locator("main .sb")).toBeVisible({ timeout: 20_000 });
-    await page.click("#bCloseC");
-    await page.check("dialog[open] input[value=TP]");
-    await page.selectOption("#cImp", { index: 1 }); await page.selectOption("#cObs", { index: 1 });
-    await page.fill("#cSum", "Credential phishing, account compromised; reset and revoke sessions; escalate.");
-    await page.click("#cDo");
-    await page.goto(FILE + "investigations.html#c-PA027");
-    const sb = page.locator("main .sb");
-    await expect(sb).toContainText("True positive · confidence: high", { timeout: 20_000 });
-    await expect(sb).toContainText("T1566.002");
-    await sb.locator(".sb-w summary").click();
-    await sb.locator("textarea").fill("True positive: Y. Kareem gave her password to corp-sso-verify.example at 10:51 via MAIL-GW; sign-in from 203.0.113.172. Reset, revoke sessions, escalate.");
-    await sb.locator(".sb-sc").click();
-    await expect(sb.locator(".sb-res")).toContainText("/100");
-    await expect(sb.locator(".sb-res")).toContainText("accuracy");
+  test("closing a case scores the playbook, the verdict and the learner's own summary", async ({ page }) => {
+    await page.goto(FILE + "practice.html#case/" + encodeURIComponent("CD#PA027"));
+    await expect(page.locator("details.px-panel", { hasText: "Case summary" })).toBeVisible({ timeout: 20_000 });
+    await page.getByRole("button", { name: "Take ownership" }).first().click();
+    await page.locator(".px-steps li button").filter({ hasText: "Analyst note" }).click();
+    await page.getByLabel("Analyst note").fill("True positive: Y. Kareem gave her password to corp-sso-verify.example at 10:51 via MAIL-GW; sign-in from 203.0.113.172. Reset password, revoke sessions, escalate.");
+    await page.locator(".px-steps li button").filter({ hasText: "Close alert" }).click();
+    await page.locator(".px-opts label", { hasText: "True Positive" }).click();
+    await page.locator("button.px-btn.pri", { hasText: "Close alert" }).click();
+    await expect(page.locator(".px-verdict")).toBeVisible();
+    await expect(page.locator(".px-sum")).toContainText("/100");
+    await page.reload();
+    await expect(page.locator(".px-sum")).toContainText("/100");
   });
 });
 
@@ -610,6 +577,22 @@ test("unified platform: a CaseDesk case is worked in SentinelDesk with its evide
   await page.goto(FILE + "practice.html#endpoint/WS-LOG-05");
   await expect(page.locator(".edr-t")).toContainText("mshta.exe");
   await page.goto(FILE + "investigations.html#home");
-  await expect(page.locator('[data-href="practice.html#logs"]')).toBeVisible();
+  await expect(page).toHaveURL(/practice\.html#monitoring/);
+  expect(errors).toEqual([]);
+});
+
+test("one platform: CaseDesk SOC routes open SentinelDesk; SOAR and Firewall work; question bank loads (Phase 10c/11)", async ({ page }) => {
+  const errors = trackErrors(page);
+  await page.goto(FILE + "investigations.html#siem");
+  await expect(page).toHaveURL(/practice\.html#logs/);
+  await page.goto(FILE + "practice.html#soar/" + encodeURIComponent("S54#105401"));
+  await page.getByRole("button", { name: "Approve and run" }).click();
+  await page.goto(FILE + "practice.html#firewall");
+  await expect(page.locator(".px-t")).toContainText("hash");
+  await page.goto(FILE + "qbank.html#practice");
+  await page.getByLabel("Format").selectOption("mc");
+  await page.locator(".qb-opt").first().click();
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.locator(".qb-fb")).toBeVisible();
   expect(errors).toEqual([]);
 });

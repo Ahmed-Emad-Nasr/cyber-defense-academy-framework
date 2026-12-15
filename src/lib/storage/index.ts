@@ -13,7 +13,7 @@ export const KNOWN_KEYS: readonly string[] = [
   "soc-trainer-v1", "soc-trainer-study-v1", "soc-sim", "soc-lab", "soc-hunt", "soc-dfir", "soc-cards",
   "soc-shift", "soc-review", "soc-soar", "soc-query-history", "soc-siem-history", "soc-sim-query-*",
   "soc-ims-*", "soc-coach-last-score", "soc-rs:*", "soc-clock", "soc-entity-notes", "soc-wb-v1", "grclab-v1", "soc-study", "soc-specialist-v1", "soc-found", "soc-labs-done", "soc-labs-*",
-  "soc-cmdb-views", "soc-cmdb-overlay", "soc-det-drafts", "soc-tip", "soc-actions", "soc-vm", "soc-grc", "soc-practice",
+  "soc-cmdb-views", "soc-cmdb-overlay", "soc-det-drafts", "soc-tip", "soc-actions", "soc-vm", "soc-grc", "soc-practice", "soc-qbank", "soc-qbank-custom",
 ];
 
 export const isKnownKey = (key: string): boolean =>

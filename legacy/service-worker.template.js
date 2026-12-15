@@ -42,6 +42,11 @@ self.addEventListener("fetch", function (event) {
     }).catch(function (error) {
       return cache.match(request).then(function (cached) {
         if (cached) return cached;
+        /* pages opened with a query string (e.g. investigations.html?classic=1) fall back to the precached page */
+        if (request.mode === "navigate" || url.search) return cache.match(request, { ignoreSearch: true }).then(function (page) {
+          if (page) return page;
+          throw error;
+        });
         throw error;
       });
     });

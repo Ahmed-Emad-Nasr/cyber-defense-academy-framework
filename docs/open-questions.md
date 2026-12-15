@@ -87,3 +87,11 @@ Revoked or deprecated IDs still used in the content (replacement = MITRE `revoke
 - **Malware family names** (Denis, Zebrocy, CosmicDuke, Lumma) appear only as "the same pattern as …" in model answers; all hashes, domains and IPs are fictional. Actor attribution in the alerts uses the fictional TA-CD-xx actors.
 - **Scale targets** (≈150 alerts per level, 40+ scenarios, ≥2,000 questions) remain open; the DSL batch is 9 scenarios / 63 alerts.
 - **Playbook answers for the 296 original alerts** are derived (verdict, escalation, device action, traffic direction, artifacts); steps without a derivable answer are left out rather than guessed. Authoring `pb:` keys for them would add the C2/opened/success steps.
+
+## Phase 10c–12
+- **Security+ V8 (SY0-801)** launched 17 Nov 2026; the coverage matrix still maps to the five SY0-701 domains (V7 retires 11 Jun 2027 in English). Re-map once the V8 objective list is reviewed in full.
+- **CISSP** maps to the April 2024 outline; ISC2 publishes a refreshed outline effective 15 Apr 2027.
+- **CySA+ CS0-004** weights used: Security Operations 34%, Vulnerability Management 26%, Incident Response 24% (Reporting & Communication makes up the rest).
+- **Arabic explanations** exist for the new authored questions and for alert-generated questions that carry an Arabic summary; the 11,916 legacy module items are English-only (flagged, not machine-translated).
+- **CaseDesk training labs** (query lab, hunts, DFIR, cards, KB, mock shift) still use the classic CaseDesk look at `?classic=1`; moving them into SentinelDesk's style is the next step if wanted.
+- **TIP, SOC dashboards, ITSM and identity consoles** keep their own pages (linked from SentinelDesk → Advanced consoles) because they hold features SentinelDesk does not duplicate (STIX/MISP export, feed quality, manager/executive dashboards).

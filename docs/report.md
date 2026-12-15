@@ -379,3 +379,31 @@ A full-screen analyst workstation, one page, offline on file:// and on phones:
 - `check:data` (scenario gate included), detections CI 36/36, typecheck, build (4,730 pages), unit tests 81/81 (new: practice playbooks and grading — every alert's answer key is one of its options; an ideal case scores the maximum; a wrong verdict scores under a third), smoke on desktop and mobile including two new end-to-end practice tests.
 - CVE facts checked against NVD/CISA/vendor advisories (e.g. CVE-2025-32463 affects sudo 1.9.14–1.9.17, fixed in 1.9.17p1, in CISA KEV since 2025-09-29).
 - Regression found and fixed while verifying: the longer rule names of the new alerts widened the alert `<select>` on the SOAR console, which made phones lay the page out at 744 px and broke the approval-gate test on mobile. Selects in the SOC consoles are now capped to the screen width (smoke 196/196 on desktop and mobile).
+
+## Phase 10c report — one platform
+
+**Gate: every SOC task happens in SentinelDesk — met.**
+- All **484 CaseDesk cases** are queue alerts (with their exact 8-way classification, L1 lead, MITRE, tags, notice, analyst path and lesson). Their raw lines and log views are searchable as `index=casedesk`; EDR trees and command lines feed the EDR host tabs (case hosts added to the host list); 116 email views and the phishing headers feed the Email Gateway; TI and sandbox views feed Threat Intel and the Sandbox. The lab estate (CaseDesk's 3-day SIEM data) is in Log Search, EDR and the gateway.
+- New **SOAR** (six playbooks, indicator extraction from the alert, approval gate, actions, run history, rollback) and **Firewall & Blocks** (deny list, isolated hosts, disabled accounts, purged emails; manual add/remove). Log Search gained ten saved searches/dashboards.
+- **CaseDesk's old SOC console is gone from view:** its SOC routes redirect into SentinelDesk, its SOC sidebar groups are removed, and the header no longer links to it. Its training labs stay reachable at `?classic=1` so no content is lost.
+- Phase 4 summaries are shown in every SentinelDesk case and the analyst note is scored with the same scorer (completeness, accuracy, brevity).
+- **Scenario targets are now met:** Fresher 173, L1 199, L2 292, L3 172 alerts (+7 Senior); 54 timed shifts plus 4 CaseDesk queues.
+
+## Phase 11 report — question bank and learning engine
+
+**Gate: ≥ 2,000 questions with metadata, quality checks and a learning engine — met (12,938).**
+- One bank (`qbank.html`) from: 12 module sets (11,916 auto-graded, written, card and ordering items), the CaseDesk study set (121), 40 original SEC504-style attack-and-detection questions and 18 coverage gap-fill questions (OT/IoT, data protection, BC/DR) — each with an Arabic explanation, a reason for every wrong option and references — and 843 triage questions generated from the alerts (answers come from each alert's verdict and explanation).
+- Every item: stable ID, up to three domains (15-domain taxonomy), level, difficulty, format, explanation or model answer, review status (`reviewed` or `generated`).
+- Learning engine: adaptive practice (weakest domains, wrong-before and unseen first), Leitner flashcards (0/1/3/7/14/30 days), timed exam simulator with per-domain scoring and review, a 7-day study plan, progress analytics, a browsable bank, and an authoring form with validation (length, ≥3 distinct options, one answer, explanation, domain, no duplicate stem, no "all/none of the above"); export to JSON.
+- `scripts/checks/qbank.ts` in `check:data`: no broken answers, no missing explanations, unique IDs and options; duplicate stems may not grow past the baseline (852 legacy repeats today).
+- `docs/coverage.md` (generated): questions and alerts per domain × level, mapped to CISSP (2024 outline), Security+ (SY0-701 domains; SY0-801 launched 17 Nov 2026), CySA+ (CS0-004), blue-team practical topics, SC-200/SC-300 topics and SEC504-style areas. The checks found and fixed one revoked ATT&CK reference (T1070.001 → T1685.005) in the new questions.
+
+## Phase 12 report — hardening, docs and migration
+
+- **Offline hardening:** the service worker now serves the precached page for URLs with a query string when offline (found by the offline smoke test on `investigations.html?classic=1`).
+- **Mobile hardening:** SOC console selects are capped to the screen width (long rule names pushed phones to a 744 px layout); SentinelDesk, the question bank and every new view pass the "page does not scroll sideways" check on a phone viewport.
+- **Performance:** heavy data loads only when a view needs it (logs and estates, CaseDesk evidence, summaries, intel, the bank); the queue itself loads from one file.
+- **Accessibility:** tabs use `role=tab`/`aria-selected`, every icon button has a label, the containment control is a `role=switch`, toasts are `role=status`, forms have labels; keyboard works for all row actions.
+- **Docs:** `docs/migration.md` (this release), `docs/coverage.md`, README rows for SentinelDesk and the question bank, open questions updated.
+- **Verification:** `check:data` (67 files), detections CI 36/36, typecheck, unit tests 86/86, build 4,731 pages, Playwright smoke on desktop and mobile (file://, http + base path, offline) — see the final run below.
+- Final run: smoke **198/198** (desktop + mobile), unit 86/86, check:data 67 files, detections 36/36, build 4,731 pages.

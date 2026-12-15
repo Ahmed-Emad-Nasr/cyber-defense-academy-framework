@@ -10,6 +10,12 @@ const nonEmpty = z.string().min(1);
 const pair = z.tuple([z.string(), z.any()]);
 
 /* ---------------- CaseDesk cases ---------------- */
+/** Phase 11: original authored questions (SEC504-style coverage, gap fill) */
+const AuthoredQuestions = z.array(z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/), dom: z.array(z.string()).min(1), lvl: z.enum(["Fresher", "L1", "L2", "L3"]), diff: z.enum(["easy", "medium", "hard"]),
+  fmt: z.enum(["mc", "order"]), q: z.string().min(20), o: z.array(z.string().min(1)).min(3), a: z.number().int().min(0), w: z.string().min(20), ar: z.string().min(10),
+  wn: z.record(z.string(), z.string().min(5)), refs: z.array(z.string()).min(1), status: z.enum(["draft", "reviewed"]),
+}).strict().refine(q => q.a < q.o.length && Object.keys(q.wn).length === q.o.length - 1 && !(String(q.a) in q.wn), "answer index valid; every wrong option explained"));
 export const Case = z.looseObject({
   id: z.string().regex(/^[A-Za-z0-9_-]+$/, "case id must be alphanumeric"),
   title: nonEmpty,
@@ -178,6 +184,8 @@ export const DATA_FILES: Record<string, z.ZodType> = {
   "sim/docs.json": z.record(str, z.any()),
   "ti/lab-ti.json": LabTi,
   "questions/casedesk-study.json": StudyQuestions,
+  "questions/sec504-style.json": AuthoredQuestions,
+  "questions/gap-fill.json": AuthoredQuestions,
   "questions/casedesk-dataC.json": z.array(z.any()),
   "kb/study.json": z.looseObject({ events: z.array(z.any()), gloss: z.array(z.any()) }),
   "training/challenges.json": z.array(z.looseObject({ id: z.any() })),
@@ -214,6 +222,7 @@ export const DATA_FILES: Record<string, z.ZodType> = {
     implementedBy: z.array(z.string().regex(/^det-\d{3}$/)), status: z.enum(["draft", "testing", "production", "retired"]), owner: nonEmpty, version: z.number().int().positive(),
     tuned: z.iso.date(), ads: z.record(z.string(), z.string()),
   })) }),
+  "quality/qbank-baseline.json": z.object({ duplicates: z.number().int().min(0), note: z.string() }).strict(),
   "quality/known-violations.json": z.looseObject({ violations: z.record(z.string(), z.array(z.string())) }),
   "legacy-layout.json": z.looseObject({ dataL: z.array(str) }),
   "cases/_order.json": z.looseObject({ files: z.array(z.looseObject({ file: str, count: z.number() })) }),

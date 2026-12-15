@@ -596,3 +596,25 @@ test("one platform: CaseDesk SOC routes open SentinelDesk; SOAR and Firewall wor
   await expect(page.locator(".qb-fb")).toBeVisible();
   expect(errors).toEqual([]);
 });
+
+test("SIEM quick filters translate to SPL and narrow events; My Progress loads (Dec 15)", async ({ page }) => {
+  const errors = trackErrors(page);
+  await page.goto(FILE + "practice.html#logs");
+  await expect(page.locator(".spl-status")).toContainText("events", { timeout: 30000 });
+  const total = Number((await page.locator(".spl-status b").textContent())!.replace(/\D/g, ""));
+  await page.locator(".lf-btn").click();
+  await page.getByLabel("Filter field").selectOption("Event ID");
+  await page.getByLabel("Filter operator").selectOption("equals");
+  await page.getByLabel("Filter value").fill("4625");
+  await expect(page.locator(".lf-spl code")).toContainText('EventID="4625"');
+  await expect(page.locator(".lf-chip")).toContainText("Event ID");
+  const narrowed = Number((await page.locator(".spl-status b").textContent())!.replace(/\D/g, ""));
+  expect(narrowed).toBeGreaterThan(0); expect(narrowed).toBeLessThan(total);
+  await page.getByRole("button", { name: "Open in search bar" }).click();
+  await expect(page.getByLabel("Search query (SPL)")).toHaveValue(/EventID="4625"/);
+  await expect(page.locator(".spl-status b")).toHaveText(new RegExp(narrowed.toLocaleString("en-US")));
+  await expect(page.locator(".spl-fields")).toContainText("SELECTED FIELDS");
+  await page.goto(FILE + "practice.html#progress");
+  await expect(page.locator("h1")).toContainText("My Progress");
+  expect(errors).toEqual([]);
+});

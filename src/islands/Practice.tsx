@@ -520,12 +520,12 @@ function LogSearch({ est, st, save, simNow, initial, cd }: any) {
     <div class="lf-h"><b>FILTERS ({filters.length})</b><button class="px-ic" aria-label="Close filters" onClick={() => setFOpen(false)}>×</button></div>
     {filters.length === 0 && <p class="px-sub lf-empty">No filters yet. Add one to narrow the events — each filter is translated to SPL below, so you learn the query too.</p>}
     {filters.map(f => { const o = opInfo(f.op), pr = problem(f); return <div class="lf-row" key={f.id}>
-      <select value={f.field} onChange={e => setF(f.id, { field: (e.target as HTMLSelectElement).value })} aria-label="Field">
+      <select value={f.field} onChange={e => setF(f.id, { field: (e.target as HTMLSelectElement).value })} aria-label="Filter field">
         <optgroup label="Common fields">{[...Object.keys(GROUPS), MESSAGE].map(k => <option value={k}>{k}</option>)}</optgroup>
         <optgroup label="All fields in these events">{fieldNames.map(k => <option value={k}>{k}</option>)}</optgroup>
       </select>
-      <select value={f.op} onChange={e => setF(f.id, { op: (e.target as HTMLSelectElement).value as Op })} aria-label="Operator">{OPS.map(x => <option value={x.op} title={x.hint}>{x.label}</option>)}</select>
-      <input value={f.value} disabled={!o.needsValue} placeholder={o.needsValue ? "Value" : "—"} title={o.hint} aria-label="Value" aria-invalid={!!pr && f.value !== ""} onInput={e => setF(f.id, { value: (e.target as HTMLInputElement).value })} list={`lf-v-${f.id}`} />
+      <select value={f.op} onChange={e => setF(f.id, { op: (e.target as HTMLSelectElement).value as Op })} aria-label="Filter operator">{OPS.map(x => <option value={x.op} title={x.hint}>{x.label}</option>)}</select>
+      <input value={f.value} disabled={!o.needsValue} placeholder={o.needsValue ? "Value" : "—"} title={o.hint} aria-label="Filter value" aria-invalid={!!pr && f.value !== ""} onInput={e => setF(f.id, { value: (e.target as HTMLInputElement).value })} list={`lf-v-${f.id}`} />
       <datalist id={`lf-v-${f.id}`}>{(fields.find(x => x.k === f.field)?.top ?? []).map(([v]: [string, number]) => <option value={v} />)}</datalist>
       <button class="px-ic lf-x" aria-label="Remove filter" onClick={() => setFilters(fs => fs.filter(x => x.id !== f.id))}>×</button>
       {pr && f.value !== "" && <span class="lf-err">{pr}</span>}

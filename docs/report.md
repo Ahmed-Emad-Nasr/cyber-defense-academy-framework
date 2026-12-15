@@ -414,3 +414,18 @@ A full-screen analyst workstation, one page, offline on file:// and on phones:
 - Module 13 in the forms carries the question bank: SEC504-style, gap-fill, CaseDesk study and alert triage at four levels (1,022 questions).
 - Revoked ATT&CK IDs that came from the forms were remapped: T1562 → T1685, T1574.002 → T1574.001.
 - Forms: 616 forms and 13,580 questions, none with more than 30 questions. The migration test now checks that every baseline session and set survives in order and that items never shrink.
+
+## Dec 15 report — beginner tools, site polish, Dependabot
+- **SIEM quick filters (beginner).** A log-management-style filter builder sits above the Splunk view, which is unchanged. Each filter is a field, an operator and a value. Friendly fields such as "Source Address" check every raw field name that means the same thing. The equivalent SPL is shown live, with "Open in search bar" so students learn the query. A unit test runs each filter and its SPL on the lab estate and gets identical results. A new **Summary** format shows one line per event.
+- **SIEM fields sidebar.** Every SIEM event now has the default `host` and `source` fields. Before this, `host=WS-HR-02` missed Sysmon and Windows events, and the sidebar showed two different counts for `host`. Selected fields can be clicked like the others, and "+N more fields" expands the list.
+- **My Progress** (new SentinelDesk page): verdict accuracy, average score, artifact recall, trend, missed attacks vs over-escalations, score by family and difficulty, the playbook questions missed most (with the last wrong answer), and the next open alerts to practise.
+- **Fixes found by the visual audit** (every page, desktop and mobile; 0 remote requests, 0 console errors):
+  - The SentinelDesk tool menu was a small inner scroll box that hid Sandbox, SOAR, Firewall, Reports and Docs. "Email Gateway" was cut in half, so it looked like "Gatewav".
+  - The mobile site bar overflowed with 5–6 items; it now shows 3 + More.
+  - The coach button covered the question buttons on phones.
+  - The query-lab KPI cards were squeezed into 5 columns.
+  - The lab SHA-256 strings overflowed the page on mobile.
+  - The Astro page header wrapped onto 4 lines on phones.
+  - The 404 page used system fonts.
+  - CaseDesk counts such as "14 servers" became a host named "14".
+- **Dependabot** (`.github/dependabot.yml`): weekly grouped npm and GitHub Actions updates. Every update PR runs the full pipeline. A new offline guard test fails the build if any page loads a remote script, stylesheet, font, image or fetch.

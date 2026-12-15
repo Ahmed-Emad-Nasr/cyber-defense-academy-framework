@@ -1,0 +1,42 @@
+# Dependabot: weekly dependency updates. Every update PR runs the full pipeline in
+# .github/workflows/pages.yml (type-check, data checks, build, unit tests and the
+# offline smoke tests on file:// and with the network blocked), so an update that
+# breaks the site or adds a network request fails before it can be merged.
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "saturday"
+      time: "06:00"
+      timezone: "Africa/Cairo"
+    open-pull-requests-limit: 10
+    labels: ["dependencies"]
+    commit-message:
+      prefix: "deps"
+    groups:
+      astro-and-preact:
+        patterns: ["astro", "@astrojs/*", "preact"]
+      testing:
+        patterns: ["@playwright/test", "@types/*"]
+      build-tooling:
+        patterns: ["esbuild", "typescript", "zod", "js-yaml"]
+    ignore:
+      # major versions change APIs; review them by hand
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "saturday"
+      time: "06:00"
+      timezone: "Africa/Cairo"
+    labels: ["dependencies", "ci"]
+    commit-message:
+      prefix: "ci"
+    groups:
+      actions:
+        patterns: ["*"]

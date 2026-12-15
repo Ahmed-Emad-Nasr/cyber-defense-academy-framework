@@ -160,3 +160,6 @@ mark{background:color-mix(in srgb,var(--act) 30%,transparent);color:var(--ink);b
 .spts{margin:0 0 14px;padding-left:22px;line-height:1.55}.spts li{margin:3px 0}
 
 .topnav a.ext{white-space:nowrap}
+/* mobile question header: one line, no wrapped "Question / 1" or "Score: / 0/0" */
+.qh b,.qh .sc{white-space:nowrap}
+@media(max-width:520px){.qh{gap:8px;padding:10px 12px;flex-wrap:wrap}.qh b{font-size:16px}.qh .sc{font-size:13px}.qh .flag{margin-left:4px;width:30px}.qq{max-width:none}}

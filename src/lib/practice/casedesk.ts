@@ -12,7 +12,9 @@ const BIN: Record<string, "TP" | "FP"> = { TP: "TP", TPA: "TP", TPC: "TP", GAP: 
 const IOC_T = /^(IP|DOMAIN|URL|EMAIL|HASH|SHA256|MD5|SHA1|FILE|PATH|PROCESS|REGISTRY|SENDER|ACCOUNT)$/i;
 const fv = (c: any, ...ks: string[]) => { for (const k of ks) { const x = (c.alert as any[]).find(a => a[0].toUpperCase() === k); if (x && x[1]) return String(x[1]); } return undefined; };
 const toIso = (s?: string) => { if (!s) return undefined; const m = s.match(/(\d{4}-\d\d-\d\d)[ T](\d\d:\d\d(?::\d\d)?)/); return m ? new Date(`${m[1]}T${m[2].length === 5 ? m[2] + ":00" : m[2]}Z`).toISOString() : undefined; };
-const hostOf = (c: any) => { const h = fv(c, "HOST", "DEVICE", "ENDPOINT", "SERVER"); if (!h || /MAIL-GW|gateway/i.test(h)) return undefined; const m = h.match(/^([A-Za-z0-9][\w-]*\d[\w-]*)/); return m ? { name: m[1].toUpperCase(), ip: (h.match(/\((\d{1,3}(?:\.\d{1,3}){3})\)/) ?? [])[1] } : undefined; };
+const hostOf = (c: any) => { const h = fv(c, "HOST", "DEVICE", "ENDPOINT", "SERVER"); if (!h || /MAIL-GW|gateway/i.test(h)) return undefined; const m = h.match(/^((?=[\w-]*[A-Za-z])[A-Za-z0-9][\w-]*\d[\w-]*)(?![\w-])/); /* a host name has a letter: "14 servers (SRV-FS-*)" is a count, not a host */ return m ? { name: m[1].toUpperCase(), ip: (h.match(/\((\d{1,3}(?:\.\d{1,3}){3})\)/) ?? [])[1] } : undefined; };
+/** "MAIL-GW · mx1.corp.example" → "MAIL-GW" (Splunk host = the reporting device); counts and descriptions → "" */
+const hostTok = (h?: string) => { const t = (h ?? "").split(/\s+[·(]|,\s/)[0].trim(); return /^[A-Za-z][\w.-]*$/.test(t) ? t : ""; };
 const userOf = (c: any) => (fv(c, "USER", "ACCOUNT") ?? "").replace(/\s*\(.*$/, "").replace(/^CORP\\\\?/i, "") || undefined;
 const familyOfCase = (c: any): PAlert["family"] => /phish|email|bec/i.test(c.cat + " " + (c.grp ?? "")) || fv(c, "FROM", "SUBJECT") ? "email" : /web|api|waf|sql|xss/i.test(c.cat + " " + (c.grp ?? "")) ? "web" : "endpoint";
 
@@ -40,7 +42,7 @@ export function buildCaseDesk(cases: any[]) {
     (alerts[alerts.length - 1] as any).cd = c.id; (alerts[alerts.length - 1] as any).label = (c.ed === "s" ? "S-" : "A-") + String(c.n).padStart(3, "0");
     ev[k] = { id: c.id, title: c.title, lead: c.lead, notice: c.notice, tasks: c.tasks, path: c.path, lesson: c.lesson, src: c.src, rawsrc: c.rawsrc, raw: c.raw, view: c.view, view2: c.view2, vc: code, vtext: c.verdict[1], obs: c.obs, cat: c.cat, tags: c.tags };
     /* Log Search events */
-    const base = { case: c.id, host: host?.name ?? fv(c, "HOST") ?? "", user: user ?? "", sourcetype: "casedesk:raw", source: c.rawsrc ?? c.src ?? "case evidence" };
+    const base = { case: c.id, host: host?.name ?? hostTok(fv(c, "HOST")), user: user ?? "", sourcetype: "casedesk:raw", source: c.rawsrc ?? c.src ?? "case evidence" };
     (c.raw ?? []).forEach((line: string, i: number) => logs.push({ ...base, t, n: i, _raw: line }));
     for (const view of [c.view, c.view2]) {
       if (!view) continue;

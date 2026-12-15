@@ -157,7 +157,7 @@ export function PracticeApp({ P, soc }: { P: any; soc: any }) {
         <div class="px-brand"><span class="px-logo" aria-hidden="true">◈</span><div><b>SentinelDesk</b><small>SOC practice range</small></div></div>
         <button class="px-burger" aria-label="Menu" aria-expanded={navOpen} onClick={() => setNavOpen(!navOpen)}>☰</button>
         <nav aria-label="Practice tools">{NAV.map(([v, l, d]) => <a href={"#" + v} class={cur === v ? "on" : ""} aria-current={cur === v ? "page" : undefined} onClick={() => setNavOpen(false)}><Ico d={d} /><span>{l}</span></a>)}</nav>
-        <div class="px-train"><b>Training labs</b>{[["Query lab", "lab"], ["Threat hunts", "hunt"], ["DFIR lab", "dfir"], ["Flashcards", "cards"], ["Mock shift", "shift"], ["Knowledge base", "kb"]].map(([l, h]) => <a href={(w.CDA_ROOT ?? "") + "investigations.html?classic=1#" + h}>{l}</a>)}<a href={(w.CDA_ROOT ?? "") + "qbank.html"}>Question bank</a><b style={{ marginTop: "8px" }}>Advanced consoles</b>{[["TIP · feeds, STIX & MISP", "tip.html"], ["SOC dashboards & wall", "soc/dashboards.html"], ["ITSM tickets", "soc/itsm.html"], ["Identity console", "soc/identity.html"], ["Detection engineering", "detections.html"], ["CMDB & vulnerabilities", "cmdb.html"]].map(([l, h]) => <a href={(w.CDA_ROOT ?? "") + h}>{l}</a>)}</div>
+        <div class="px-train"><details open><summary>Training labs</summary>{[["Query lab", "lab"], ["Threat hunts", "hunt"], ["DFIR lab", "dfir"], ["Flashcards", "cards"], ["Mock shift", "shift"], ["Knowledge base", "kb"]].map(([l, h]) => <a href={(w.CDA_ROOT ?? "") + "investigations.html?classic=1#" + h}>{l}</a>)}<a href={(w.CDA_ROOT ?? "") + "qbank.html"}>Question bank</a></details><details><summary>Advanced consoles</summary>{[["TIP · feeds, STIX & MISP", "tip.html"], ["SOC dashboards & wall", "soc/dashboards.html"], ["ITSM tickets", "soc/itsm.html"], ["Identity console", "soc/identity.html"], ["Detection engineering", "detections.html"], ["CMDB & vulnerabilities", "cmdb.html"]].map(([l, h]) => <a href={(w.CDA_ROOT ?? "") + h}>{l}</a>)}</details></div>
         <a class="px-exit" href={(w.CDA_ROOT ?? "") + "index.html"}>← Back to the academy</a>
       </aside>
       <div class="px-main">
@@ -680,7 +680,7 @@ function Endpoint({ soc, est, st, save, host, setToast, cd }: any) {
         <ul>{list.slice(0, 400).map((h: any) => <li><a href={"#endpoint/" + encodeURIComponent(h.name)} class={sel?.id === h.id ? "on" : ""} ref={el => { if (el && sel?.id === h.id && !(el as any)._sc) { (el as any)._sc = 1; el.scrollIntoView({ block: "nearest" }); } }}><Ico d={I.edr} /><span><b>{h.name}</b><small>{h.ip ?? "no IP"}{active.has(h.name.toUpperCase()) ? " · telemetry" : ""}</small></span></a></li>)}</ul>
       </aside>
       <div class="edr-main">
-        {!sel ? <div class="px-panel"><h1 class="px-h">Endpoint Security</h1><p class="px-sub">Pick a host on the left. Hosts with telemetry in the current queue are listed first. Each host shows its processes, network actions, terminal history and browser history from the EDR sensor, and lets you contain it.</p></div>
+        {!sel ? <div class="px-panel"><h1 class="px-h">Endpoint Security</h1><p class="px-sub">Pick a host from the list. Hosts with telemetry in the current queue are listed first. Each host shows its processes, network actions, terminal history and browser history from the EDR sensor, and lets you contain it.</p></div>
         : <>
           <div class="px-panel edr-head">
             <dl class="edr-info">

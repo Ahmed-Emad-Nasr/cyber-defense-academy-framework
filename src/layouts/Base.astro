@@ -46,5 +46,6 @@ h1,h2,h3{line-height:1.25;overflow-wrap:anywhere}
 <script is:inline>document.addEventListener("click",function(e){document.querySelectorAll("details.nav-more[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})});document.addEventListener("keydown",function(e){if(e.key==="Escape")document.querySelectorAll("details.nav-more[open]").forEach(function(d){d.removeAttribute("open");d.querySelector("summary").focus()})});</script>
 <main id="main" class={wide ? "wrap wide" : "wrap"}><slot /></main>
 <footer class="site-foot"><p>Cyber Defense Academy Framework · built by <a href="https://ahmed-emad-nasr.github.io/ahmed.dev/" rel="author">Ahmed Emad Nasr</a> · <a href="https://github.com/Ahmed-Emad-Nasr/cyber-defense-academy-framework">Source</a> · <a href="https://ahmed-emad-nasr.github.io/">ahmed-emad-nasr.github.io</a> · fictional data, simulated integrations, progress stays in this browser.</p></footer>
+<script is:inline>window.CDA_COACH_NO_INLINE=true;</script><script is:inline defer src={`${root}assets/coach.js`}></script>
 </body>
 </html>

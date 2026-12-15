@@ -14,7 +14,8 @@ import { scoreSummary } from "../lib/summary/score.ts";
 import { realisticMix, followOns, impacts, riskOf, tickets as ticketsOf, interview, entitiesOf, slaState, type FollowOn } from "../lib/practice/world.ts";
 import { MyData, Tickets, Identity, Network, Incident, InjectInbox, ContactUser, Escalate, TuneRule, Replay, ProgressExtras, Certificate, ArHelp, outageActive } from "./SentinelWorld.tsx";
 import { AssetInventory, AdsLibrary, RiskRegister } from "./Workspace.tsx";
-import { QueryLab, Hunts, DfirLab, Flashcards, KnowledgeBase, StudyPlan, StartHere, FlagDialog, ReportDialog, CallDrill } from "./Labs.tsx";
+import { QueryLab, Hunts, DfirLab, Flashcards, KnowledgeBase, StudyPlan, StartHere, FlagDialog, ReportDialog, CallDrill, useCoach, coachUsed } from "./Labs.tsx";
+import { rubric } from "../lib/practice/labs.ts";
 import { InstructorGate, ClassShift } from "./InstructorGate.tsx";
 import { OPS, GROUPS, MESSAGE, opInfo, problem, toSPL, type Filter, type Op } from "../lib/practice/filters.ts";
 import { playbook, grade, shiftMetrics, skillReport, pivotQuery, fieldOf, type PAlert, type Answers, type Graded, type Closed } from "../lib/practice/model.ts";
@@ -393,6 +394,16 @@ function CaseView({ a, st, save, P, take, setToast, cd, track, byK, flag, visibl
   const hash = fieldOf(a, /hash|sha256/i) ?? (a.f.map(x => x[1]).join(" ").match(/\b[a-f0-9]{64}\b/i) ?? [])[0];
   const host = fieldOf(a, /^host(name)?$/i, /^computer$/i, /^device$/i);
   const iocLike = a.f.map(x => x[1]).filter(v => !/^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(v) && /^(\d{1,3}\.){3}\d{1,3}$|^[\w.-]+\.(example|com|net|org|site|io)$|^[a-f0-9]{32,64}$/i.test(v));
+  /* offline coach: staged hints for this alert, least to most revealing; the report rubric reviews the analyst note */
+  useCoach({ key: "alert:" + a.k, kind: "alert", title: `${(a as any).label ?? a.id} · ${a.rule}`, suggest: [...a.mitre.slice(0, 1).map(m => `What is ${m}?`), "How do I tell a true positive from a false positive?", "How do I escalate a case to L2?"],
+    steps: [
+      { text: "Read the alert fields first: who (user), where (host), what (process, URL, file) and when. Write one sentence of what the rule claims happened.", ar: "اقرا الـ fields الأول: مين (اليوزر)، فين (الجهاز)، إيه (البروسيس أو اللينك أو الملف) وإمتى. واكتب جملة واحدة عن اللي القاعدة بتقول إنه حصل." },
+      { text: `Pivot into the logs around ${host ? host.split(" ")[0] : "the main entity"} and the alert time (±15 minutes). Look at what happened just before and just after.`, ar: `ادخل على الـ logs حوالين ${host ? host.split(" ")[0] : "الكيان الأساسي"} ووقت الـ alert (±15 دقيقة). شوف إيه اللي حصل قبله وبعده على طول.`, links: [["Log Search for this alert", "practice.html#logs/" + encodeURIComponent(pivotQuery(a))], ...(host ? [["Open the host in Endpoint", "practice.html#endpoint/" + encodeURIComponent(host.split(" ")[0])] as [string, string]] : [])] },
+      { text: iocLike.length ? `Check the external indicator${iocLike.length > 1 ? "s" : ""} (${iocLike.slice(0, 3).join(", ")}) in Threat Intel and the company notes: is it known, approved or expected?` : "Check the company notes and change calendar: is this activity approved or expected for this user and host?", ar: "راجع الـ Threat Intel وملاحظات الشركة: هل ده معروف، أو معتمد، أو متوقع؟", links: iocLike.slice(0, 2).map(v => [`Threat Intel: ${v}`, "practice.html#ti/" + encodeURIComponent(v)] as [string, string]) },
+      { text: a.truth.hint || "Decide what single fact would prove it malicious and what would prove it harmless, then look for that fact. Correlation alone is not proof.", ar: a.truth.hint ? undefined : "حدد إيه الحقيقة الواحدة اللي تثبت إنه ضار وإيه اللي تثبت إنه سليم، ودوّر عليها. الارتباط لوحده مش دليل." },
+      { text: `${a.truth.v === "TP" ? "This is a true positive." : "This is a false positive."} ${a.truth.why}`, ar: a.truth.ar, reveals: true },
+    ],
+    review: (t: string) => { const R = rubric({ note: t, fields: a.f, artifacts: String(ans.artifacts ?? "").split(/\n+/).filter(Boolean), verdict: verdict || "TP", decider: "", impact: "" }).filter(r => !/Deciding observable chosen/.test(r.label)); const ok = R.filter(r => r.ok).length; return { total: Math.round((100 * ok) / R.length), parts: R.map(r => [r.label, 1, r.ok ? 1 : 0, r.tip] as [string, number, number, string]) }; } }, [a.k, verdict]);
   const submit = () => {
     if (!verdict) return;
     const g = grade(a, ans, verdict);
@@ -426,7 +437,7 @@ function CaseView({ a, st, save, P, take, setToast, cd, track, byK, flag, visibl
           <Summary a={a} />
           {(a as any).cd && (E ? <Evidence E={E} /> : <p class="px-sub">Loading case evidence…</p>)}
           {!owned && !closed ? <div class="px-panel"><p>Take ownership before you work the case.</p><button class="px-btn pri" onClick={() => take(a.k)}>Take ownership</button></div>
-          : closed ? <><div class="px-row px-caseact"><button class="px-btn pri" onClick={() => setDlg("report")}>Incident report</button><button class="px-btn" onClick={() => flag("alert:" + a.k)}>Flag an issue</button></div><Result a={a} c={closed} reopen={reopen} E={E} lang={st.lang} /><Replay a={a} c={closed} st={st} />{a.truth.v === "FP" && <TuneRule a={a} all={[...byK.values()]} st={st} save={save} />}</>
+          : closed ? <><div class="px-row px-caseact"><button class="px-btn pri" onClick={() => setDlg("report")}>Incident report</button><button class="px-btn" onClick={() => flag("alert:" + a.k)}>Flag an issue</button>{coachUsed("alert:" + a.k) > 0 && <span class="px-sub">Coach hints used: {coachUsed("alert:" + a.k)} of 5{coachUsed("alert:" + a.k) >= 5 ? " (answer revealed)" : ""}</span>}</div><Result a={a} c={closed} reopen={reopen} E={E} lang={st.lang} /><Replay a={a} c={closed} st={st} />{a.truth.v === "FP" && <TuneRule a={a} all={[...byK.values()]} st={st} save={save} />}</>
           : <div class="px-panel px-pb">
               <ol class="px-steps">{[...steps, { id: "close", title: "Close alert" }].map((s, j) => <li class={(j === i ? "on " : "") + ((s.id === "close" ? verdict : ans[s.id]) ? "done" : "")}><button onClick={() => setI(j)}>{j + 1}. {s.title}</button></li>)}</ol>
               {i < steps.length ? (() => { const s = steps[i]; return (
@@ -504,7 +515,7 @@ function MergeDialog({ a, st, byK, onPick, onClose }: { a: PAlert; st: Store; by
 function GoTo({ items, close }: { items: [string, string][]; close: () => void }) {
   const [q, setQ] = useState(""); const [i, setI] = useState(0);
   const ref = useRef<HTMLDialogElement>(null); const inp = useRef<HTMLInputElement>(null);
-  useEffect(() => { try { ref.current?.showModal(); } catch { ref.current?.setAttribute("open", ""); } inp.current?.focus(); }, []);
+  useEffect(() => { try { ref.current?.showModal(); } catch { ref.current?.setAttribute("open", ""); } inp.current?.focus(); requestAnimationFrame(() => inp.current?.focus()); }, []);
   const extra: [string, string][] = [["logs", "Search logs (SPL)"], ["lab/free", "Query Lab · free search"], ["monitoring/investigation", "My open cases"], ["monitoring/closed", "Closed alerts"], ["network/pcap", "Network · packet view"]];
   const all = [...items, ...extra];
   const list = all.filter(([h, l]) => !q || `${l} ${h}`.toLowerCase().includes(q.toLowerCase())).slice(0, 12);
@@ -512,8 +523,8 @@ function GoTo({ items, close }: { items: [string, string][]; close: () => void }
   return <dialog ref={ref} class="lb-dlg px-godlg" aria-label="Go to" onClose={close} onCancel={close}>
     <input ref={inp} type="search" aria-label="Go to a page" placeholder="Go to… (type a page name)" value={q} aria-controls="go-list" aria-activedescendant={list[i] ? "go-" + i : undefined}
       onInput={e => { setQ((e.target as HTMLInputElement).value); setI(0); }}
-      onKeyDown={e => { if (e.key === "ArrowDown") { e.preventDefault(); setI(Math.min(list.length - 1, i + 1)); } else if (e.key === "ArrowUp") { e.preventDefault(); setI(Math.max(0, i - 1)); } else if (e.key === "Enter" && list[i]) go(list[i][0]); }} />
-    <ul id="go-list" role="listbox" aria-label="Pages">{list.map(([h, l], j) => <li id={"go-" + j} role="option" aria-selected={j === i} class={j === i ? "on" : ""} onClick={() => go(h)} onMouseMove={() => setI(j)}>{l}</li>)}</ul>
+      onKeyDown={e => { if (e.key === "ArrowDown") { e.preventDefault(); setI(Math.min(list.length - 1, i + 1)); } else if (e.key === "ArrowUp") { e.preventDefault(); setI(Math.max(0, i - 1)); } else if (e.key === "Enter" && (list[i] ?? list[0])) { e.preventDefault(); go((list[i] ?? list[0])[0]); } }} />
+    <ul id="go-list" role="listbox" aria-label="Pages">{list.map(([h, l], j) => <li id={"go-" + j} role="option" aria-selected={j === i} class={j === i ? "on" : ""} onClick={() => go(h)} onMouseMove={e => { if (e.movementX || e.movementY) setI(j); }}>{l}</li>)}</ul>
   </dialog>;
 }
 function Result({ a, c, reopen, E, lang }: { a: PAlert; c: CaseRec; reopen: () => void; E?: any; lang?: string }) {

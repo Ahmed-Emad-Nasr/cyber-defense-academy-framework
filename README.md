@@ -151,6 +151,18 @@ npm run preview     # or open dist/index.html directly
 
 ## Deploy to GitHub Pages
 
+### Offline coach
+
+Every page has a **Coach** (button bottom-right, or press `?`). Everything runs in the browser — nothing is sent anywhere.
+
+- **Hints** — staged hints for the exact activity: in a SentinelDesk case (read the fields → pivot into the logs with a ready link → check intel and company notes → what decides it → the answer, clearly marked), a Query Lab challenge, a hunt or a DFIR question. Hints used are recorded per activity and shown on the closed case.
+- **Ask** — answers from a local knowledge base: glossary, event IDs, SPL ↔ KQL, 121 model answers, Query Lab lessons, hunts, DFIR commands, ATT&CK v20.1 names, CVEs, ports and platform help. Arabic questions work too (Egyptian terms like باك اب or الرت are understood).
+- **Explain** — paste a log line, command, URL, email header, hash, JWT or Base64: it decodes PowerShell `-EncodedCommand`, flags LOLBins, credential dumping, shadow-copy deletion, look-alike domains, SPF/DKIM/DMARC results, logon types and failure codes, Kerberos RC4, ports, IP ranges, and links company hosts, accounts and indicators to their records.
+- **Review** — structured feedback on the note or report you are writing (the case's own report rubric inside SentinelDesk).
+- English / Arabic switch.
+
+**Start over.** SentinelDesk → My Data & Backup → *Start over — delete all my data* removes everything the site saved in this browser (type `DELETE` to confirm; download a backup first if needed).
+
 Every page also has **Find a page (Ctrl K or /)** — a search over the main destinations and all 900 routes.
 
 `.github/workflows/pages.yml` runs on every push and pull request: install → typecheck → data checks → build → unit tests → browser smoke tests (desktop and mobile, `file://` and offline) → deploy `dist/` on the default branch, and publish the offline artifact.
@@ -178,8 +190,8 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for the full picture.
 ```bash
 npm run check:data        # schemas, integrity, ATT&CK v20.1 validity, ratchets
 npm run test:detections   # 36 detection rules against their test logs
-npm test                  # 132 unit tests (including every training-file answer)
-npm run test:smoke        # 206 Playwright runs: desktop + mobile, file:// + offline
+npm test                  # 138 unit tests (including every training-file answer)
+npm run test:smoke        # 208 Playwright runs: desktop + mobile, file:// + offline
 ```
 
 The unit tests also check that every training-file answer matches the file, that every log filter returns the same events as its SPL translation, and that the built site makes no remote requests.

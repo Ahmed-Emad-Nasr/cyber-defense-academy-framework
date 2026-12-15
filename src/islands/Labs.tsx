@@ -42,6 +42,15 @@ function download(name: string, text: string, type = "text/markdown") {
 const Loading = ({ err, what }: { err?: boolean; what: string }) => <div class="px-panel"><p class="px-sub" role="status">{err ? `Could not load ${what}. Reload the page; if you opened the site from a zip, extract it first.` : `Loading ${what}…`}</p></div>;
 const Head = ({ title, sub, kicker }: { title: string; sub?: string; kicker?: string }) => <header class="lb-head">{kicker && <p class="lb-kick">{kicker}</p>}<h1 class="px-h">{title}</h1>{sub && <p class="px-sub">{sub}</p>}</header>;
 
+/* ---------------------------------------------------------------- offline coach context */
+export interface CoachStep { text: string; ar?: string; links?: [string, string][]; reveals?: boolean }
+export interface CoachCtx { key: string; title: string; kind: string; steps: CoachStep[]; review?: (t: string) => { total: number; parts: [string, number, number, string][] }; suggest?: string[] }
+/** tells the floating coach what the learner is working on; cleared when the view unmounts */
+export function useCoach(ctx: CoachCtx | null, deps: unknown[]) {
+  useEffect(() => { w.CDA_COACH_CTX = ctx; try { dispatchEvent(new Event("cda-coach-context")); } catch { /* ignore */ } return () => { if (w.CDA_COACH_CTX === ctx) { w.CDA_COACH_CTX = null; try { dispatchEvent(new Event("cda-coach-context")); } catch { /* ignore */ } } }; }, deps);
+}
+export const coachUsed = (key: string): number => { try { return JSON.parse(localStorage.getItem("soc-coach") || "{}").used?.[key] ?? 0; } catch { return 0; } };
+
 /* ---------------------------------------------------------------- shared query console (lab estate) */
 function useLabEngine(need: boolean) {
   const { data: est, err } = useScriptData("assets/data/lab-estate.js", "CDA_LAB_ESTATE", need);
@@ -82,6 +91,11 @@ export function QueryLab({ arg, flag }: { arg?: string; flag: (ref: string) => v
   const [L, save] = useLearn();
   const eng = useLabEngine(true);
   const [res, setRes] = useState<any>(null); const [chk, setChk] = useState<{ pass: boolean; msg: string } | null>(null); const [ans, setAns] = useState(""); const [ansMsg, setAnsMsg] = useState("");
+  const c0 = data?.ch.find((x: any) => x.id === arg);
+  useCoach(c0 ? { key: "lab:" + c0.id, kind: "query challenge", title: `${c0.id} · ${c0.title}`, suggest: ["SPL vs KQL count by field", `What is ${c0.att ?? "T1110"}?`, "How does the Query Lab check my answer?"],
+    steps: [{ text: `Read the task again and name the data source: ${c0.src.join(", ")}. Which fields do you need?`, ar: `اقرا المهمة تاني وحدد مصدر البيانات: ${c0.src.join(", ")}. محتاج أنهي fields؟` },
+      ...c0.hints.map((h: string) => ({ text: h })), ...(c0.mistakes ?? []).slice(0, 2).map((m: string) => ({ text: "Common mistake: " + m, ar: "غلطة شائعة: " + m })),
+      { text: `Reference answer (SPL): ${c0.ref.spl ?? c0.ref.sigma ?? Object.values(c0.ref)[0]}`, ar: `الإجابة المرجعية: ${c0.ref.spl ?? c0.ref.sigma ?? Object.values(c0.ref)[0]}`, reveals: true }] } : null, [arg, !!c0]);
   if (!data || !eng.est) return <Loading err={err || eng.err} what="the Query Lab" />;
   const CH: any[] = data.ch; const c = CH.find(x => x.id === arg);
   const passed = CH.filter(x => L.lab[x.id]?.pass).length;
@@ -153,6 +167,10 @@ export function Hunts({ arg, flag }: { arg?: string; flag: (ref: string) => void
   const [L, save] = useLearn();
   const eng = useLabEngine(!!arg);
   const [q, setQ] = useState(""); const [res, setRes] = useState<any>(null); const [vals, setVals] = useState<Record<string, string>>({});
+  const h0 = data?.hunts.find((x: any) => x.id === arg);
+  useCoach(h0 ? { key: "hunt:" + h0.id, kind: "threat hunt", title: `${h0.id} · ${h0.title}`, suggest: h0.att.slice(0, 2).map((t: string) => `What is ${t}?`).concat("How do I write a good incident report?"),
+    steps: [{ text: `Turn the hypothesis into one query: which data source (${h0.data.join(", ")}) would show it first?`, ar: `حوّل الفرضية لـ query واحد: أنهي مصدر بيانات (${h0.data.join(", ")}) هيبيّنها الأول؟` },
+      ...h0.steps.map((s: string) => ({ text: s })), ...Object.entries(h0.proof ?? {}).slice(0, 1).map(([k, v]) => ({ text: `How a senior hunter proved "${k}": ${v}`, reveals: true }))] } : null, [arg, !!h0]);
   if (!data) return <Loading err={err} what="the hunts" />;
   const HS: any[] = data.hunts; const h = HS.find(x => x.id === arg);
   if (!h) return (
@@ -201,6 +219,10 @@ export function DfirLab({ arg, flag }: { arg?: string; flag: (ref: string) => vo
   const lab = data?.dfir.find((x: any) => x.id === arg);
   useEffect(() => { if (lab) setOut(o => (o.length ? o : [lab.banner])); }, [!!lab]);
   useEffect(() => { term.current?.scrollTo(0, term.current.scrollHeight); }, [out.length]);
+  const sd = lab ? (L.dfir[lab.id] ?? { ok: {}, cmds: 0 }) : null; const qj = lab ? lab.q.findIndex((_: any, j: number) => !sd!.ok[j]) : -1;
+  useCoach(lab && qj >= 0 ? { key: `dfir:${lab.id}:${qj}`, kind: "DFIR question", title: `${lab.id} · Q${qj + 1}: ${lab.q[qj].q}`, suggest: [`${lab.tool} commands`, "What is chain of custody?"],
+    steps: [{ text: "Type 'help' in the terminal to list the commands this lab supports, then pick the one that shows this kind of evidence.", ar: "اكتب help في الـ terminal تشوف الأوامر المتاحة، واختار اللي بيبيّن نوع الدليل ده." },
+      { text: lab.q[qj].hint }, { text: lab.q[qj].explain, reveals: true }] } : null, [lab?.id, qj]);
   if (!data) return <Loading err={err} what="the DFIR lab" />;
   if (!lab) return (
     <section><Head kicker="Training labs" title="DFIR Lab" sub="Six simulated terminals from the same intrusion. Type the commands, read the output, answer the questions." />

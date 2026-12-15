@@ -24,6 +24,8 @@ import { grc } from "../src/data/grc.ts";
 import { adsScore } from "../src/lib/detection/quality.ts";
 import { lockInstructor } from "./instructor-lock.ts";
 import { buildRoutes } from "../src/routes.ts";
+import { COACH_HELP } from "../src/data/coach-help.ts";
+import { PORTS } from "../src/lib/coach/explain.ts";
 
 export const ROOT = path.resolve(import.meta.dirname, "..");
 const LEG = path.join(ROOT, "legacy");
@@ -177,6 +179,24 @@ export function generateLegacyData(data: Record<string, any>) {
   ];
   const site = [...MAIN.map(([t, h, g]) => ({ t, h, g })), ...buildRoutes().filter(r => !/^Module \d+$|^Practice modules$/.test(r.group)).map(r => ({ t: r.title, h: `${r.path}.html`, g: r.group }))];
   write("assets/data/site-index.js", `${COPYRIGHT}\nwindow.CDA_SITE=${json(site)};\n`);
+  /* offline coach knowledge base (loaded on first use of the coach) */
+  {
+    const st = data["kb/study.json"], ch = data["training/challenges.json"], hunts = data["training/hunts.json"], dfir = data["training/dfir.json"], kbq = data["questions/casedesk-study.json"];
+    const tech = data["attack/attack.json"].enterprise.techniques as Record<string, { name: string }>;
+    const cves: Record<string, string> = {}; for (const c of data["kb/cve-reference.json"].cves) cves[c.cve] = c.title; for (const v of data["assets/cmdb.json"].vulnerabilities ?? []) if (v.cve) cves[v.cve] = v.title;
+    const docs = [
+      ...COACH_HELP.map((h, i) => ({ id: "help" + i, t: h.t, x: h.x, ar: h.ar, kw: h.kw, src: "Platform help", href: h.href })),
+      ...st.gloss.map((g: string[], i: number) => ({ id: "gl" + i, t: g[0], x: g[1], ar: g[2] || undefined, kw: "glossary term define meaning", src: "SOC glossary", href: "practice.html#cards/gloss" })),
+      ...st.events.map((e: string[]) => ({ id: "ev" + e[0], t: `Event ${e[0]} — ${e[1]}`, x: e[2] || e[1], kw: `event id ${e[0]} windows sysmon log`, src: "Event IDs", href: "practice.html#cards/events" })),
+      ...st.syntax.map((x: string[], i: number) => ({ id: "sx" + i, t: `SPL / KQL: ${x[0]}`, x: `SPL: ${x[1]}  ·  KQL: ${x[2]}`, kw: "spl kql syntax query splunk kusto", src: "Query syntax", href: "practice.html#cards/syntax" })),
+      ...kbq.map((q: any) => ({ id: "kb" + q.id, t: q.q, x: [q.a, ...(q.pts ?? []).map((p: string) => "• " + p)].join("\n"), ar: q.ar || undefined, kw: `${q.topic} ${q.level ?? ""} ${q.tag ?? ""}`, src: `Knowledge base · ${q.level ?? q.topic}`, href: "practice.html#kb" })),
+      ...ch.map((c: any) => ({ id: "ql" + c.id, t: `Query Lab ${c.id}: ${c.title}`, x: `${c.task} Lesson: ${c.lesson}`, kw: `${c.src.join(" ")} ${c.att ?? ""} query lab challenge`, src: "Query Lab", href: `practice.html#lab/${c.id}` })),
+      ...hunts.map((h: any) => ({ id: "hu" + h.id, t: `Hunt ${h.id}: ${h.title}`, x: `Hypothesis: ${h.hyp} Data: ${h.data.join(", ")}. Steps: ${h.steps.join(" ")}`, kw: `${h.att.join(" ")} threat hunt hunting`, src: "Threat Hunts", href: `practice.html#hunt/${h.id}` })),
+      ...dfir.map((d: any) => ({ id: "df" + d.id, t: `${d.tool} commands (DFIR ${d.id})`, x: d.help.map((h: string[]) => `${h[0]} — ${h[1]}`).join("\n"), kw: `${d.tool} dfir forensic command memory disk`, src: "DFIR Lab", href: `practice.html#dfir/${d.id}` })),
+      ...Object.entries(PORTS).map(([n, p]) => ({ id: "port" + n, t: `Port ${n} — ${p[0]}`, x: p[1], kw: `port ${n} tcp udp service protocol`, src: "Port reference" })),
+    ];
+    write("assets/data/coach-kb.js", `${COPYRIGHT}\nwindow.CDA_COACH_KB=${json({ docs, events: Object.fromEntries(st.events.flatMap((e: string[]) => e[0].split(/\s*\/\s*/).map(id => [id, [e[1], e[2]]]))), attack: Object.fromEntries(Object.entries(tech).map(([k, v]) => [k, v.name])), cves, syntax: st.syntax })};\n`);
+  }
   /* SentinelDesk training labs (Query Lab, Threat Hunts, DFIR Lab, Flashcards, Knowledge base, Study plan) */
   write("assets/data/learn.js", `${COPYRIGHT}\nwindow.CDA_LEARN=${json({ ch: data["training/challenges.json"], hunts: data["training/hunts.json"], dfir: data["training/dfir.json"], study: data["kb/study.json"], kbq: data["questions/casedesk-study.json"] })};\n`);
   write("assets/data/lab-estate.js", `${COPYRIGHT}\nwindow.CDA_LAB_ESTATE=${json(data["assets/lab-estate.json"])};\n`);
@@ -196,6 +216,8 @@ export async function bundleClient(outRoot = PUB) {
   for (const [entry, out] of [["route-index.entry.tsx", "route-index.js"], ["entity-search.entry.tsx", "entity-search.js"], ["entity-page.entry.ts", "entity.js"], ["entity-panel.entry.ts", "entity-panel.js"], ["cmdb-table.entry.tsx", "cmdb-table.js"], ["summary.entry.ts", "summary.js"], ["detections.entry.ts", "detections.js"], ["tip.entry.tsx", "tip.js"], ["soc.entry.tsx", "soc.js"], ["vm.entry.tsx", "vm.js"], ["grc.entry.ts", "grc.js"], ["practice.entry.tsx", "practice.js"], ["storage-guard.entry.ts", "storage-guard.js"], ["find-page.entry.ts", "find-page.js"], ["qbank.entry.tsx", "qbank.js"]]) {
     await esbuild.build({ ...common, entryPoints: [path.join(ROOT, "src/client", entry)], outfile: path.join(outRoot, "assets/islands", out), banner: { js: COPYRIGHT } });
   }
+  /* offline coach: replaces the old hand-written assets/coach.js (same path, same window.OfflineCoach API) */
+  await esbuild.build({ ...common, entryPoints: [path.join(ROOT, "src/client/coach.entry.ts")], outfile: path.join(outRoot, "assets/coach.js") });
   /* instructor console: bundled separately, published only encrypted */
   const ib = await esbuild.build({ ...common, write: false, entryPoints: [path.join(ROOT, "src/client/instructor.entry.tsx")], outfile: "instructor.js" });
   const lock = lockInstructor(ib.outputFiles[0].text, ROOT);

@@ -10,6 +10,7 @@ import { tickets as ticketsOf, interview, entitiesOf, containment, slaState, typ
 import { replay, handover, dueInjects, mistakes, badges, capstoneScore, CAPSTONE_PASS, type Inject } from "../lib/practice/learn.ts";
 import { toPackets, applyNetFilter, type Pkt } from "../lib/practice/netfilter.ts";
 import { useLearn, flagsMd } from "./Labs.tsx";
+import { wipeAll } from "../lib/storage/guard.ts";
 
 const w = window as any;
 const SEVC: Record<string, string> = { LOW: "#22c55e", MEDIUM: "#eab308", HIGH: "#f97316", CRITICAL: "#ef4444" };
@@ -363,6 +364,31 @@ export function MyData({ setToast }: any) {
           <div class="px-row"><button class="px-btn" onClick={() => download("review-notes.md", flagsMd(L), "text/markdown")}>Export notes (.md)</button><button class="px-btn" onClick={() => { if (confirm("Delete all review notes from this browser?")) saveL(s => ({ ...s, flags: [] })); }}>Clear notes</button></div></>
           : <p class="px-sub">No notes yet. Use the <b>Flag</b> buttons on alerts, Query Lab challenges, hunts and knowledge-base questions.</p>}
       </div>
+      <StartOver backup={() => g?.download?.()} />
     </section>
+  );
+}
+
+/* "Start over": delete every piece of this site's data from this browser (progress, labs, notes, settings) */
+function StartOver({ backup }: { backup: () => void }) {
+  const [typed, setTyped] = useState(""); const [msg, setMsg] = useState("");
+  const ok = typed.trim().toUpperCase() === "DELETE";
+  const wipe = () => {
+    if (!ok) return;
+    const removed = wipeAll(localStorage);
+    try { sessionStorage.clear(); } catch { /* ignore */ }
+    setMsg(`Deleted ${removed.length} item${removed.length === 1 ? "" : "s"}. Reloading…`);
+    setTimeout(() => { location.href = location.pathname; }, 600);
+  };
+  return (
+    <div class="px-panel px-danger">
+      <h2>Start over — delete all my data</h2>
+      <p>Removes everything this site saved in <b>this browser</b>: SentinelDesk progress and cases, training-lab progress, flashcards, review notes, your name, settings and quiz history. Other browsers and devices are not touched. This cannot be undone.</p>
+      <div class="px-row"><button class="px-btn" onClick={backup}>Download a backup first</button></div>
+      <label class="in-f">Type <b>DELETE</b> to confirm <input value={typed} autocomplete="off" onInput={e => setTyped((e.target as HTMLInputElement).value)} aria-describedby="so-hint" /></label>
+      <p id="so-hint" class="px-sub">The button unlocks when the word matches.</p>
+      <button class="px-btn px-btn-danger" disabled={!ok} onClick={wipe}>Delete all my data</button>
+      {msg && <p role="status">{msg}</p>}
+    </div>
   );
 }

@@ -100,3 +100,11 @@ export function readJSON<T>(store: KV, key: string, fallback: T): T {
   const raw = store.getItem(key); if (raw === null || raw === "") return fallback;
   try { return JSON.parse(raw) as T; } catch { quarantine(store, key, raw); return fallback; }
 }
+
+/** "Delete all my data": removes every platform key (progress, labs, notes, settings, backups metadata) and nothing
+ *  else that may share the origin. Returns the removed keys. */
+export function wipeAll(store: KV): string[] {
+  const keys = keysOf(store).filter(k => isKnownKey(k) || /^(soc-|cda-|casedesk)/i.test(k));
+  for (const k of keys) store.removeItem(k);
+  return keys;
+}

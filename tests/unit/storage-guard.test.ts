@@ -48,3 +48,11 @@ test("a corrupt value is quarantined before it can be overwritten", () => {
   assert.deepEqual(readJSON(s, "soc-practice", { empty: true }), { empty: true });
   const q = [...s.m.keys()].find(k => k.startsWith("soc-corrupt:soc-practice:")); assert.ok(q); assert.equal(s.getItem(q!), "{broken");
 });
+
+test("wipeAll removes every platform key and leaves foreign keys alone", async () => {
+  const { wipeAll } = await import("../../src/lib/storage/guard.ts");
+  const m = new Map<string, string>([["soc-practice", "{}"], ["soc-learn", "{}"], ["soc-coach", "{}"], ["soc-student", "{}"], ["other-app", "x"]]);
+  const kv = { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => void m.set(k, v), removeItem: (k: string) => void m.delete(k), get length() { return m.size; }, key: (i: number) => [...m.keys()][i] ?? null };
+  const gone = wipeAll(kv);
+  assert.equal(gone.length, 4); assert.deepEqual([...m.keys()], ["other-app"]);
+});

@@ -43,7 +43,7 @@ export function buildCaseDesk(raw: any[]) {
       f: [...(c.alert as any[]).filter(a => !/^(ALERT|SEVERITY|TIME)$/i.test(a[0])).map(a => [a[0].toLowerCase().replace(/ /g, "_"), String(a[1])] as [string, string]), ["datasource", c.src ?? ""]],
       mitre, role: (c.tier ?? 0) >= 2 ? "Incident Responder" : "Security Analyst", diff: CD_TIERS[c.tier ?? 0], l1: c.lead, pb, family: fam,
       truth: { v, vc: code, esc: undefined as any, iocs, ents: [host?.name, user].filter(Boolean) as string[], why: c.why, acts: (c.path ?? []).map((p: string[]) => `${p[0]}: ${p[1]}`).join(" · "), ar: c.ar, hint: c.notice, kind: code === "BTP" ? "authorised" : undefined } as any });
-    (alerts[alerts.length - 1] as any).cd = c.id; (alerts[alerts.length - 1] as any).label = (c.ed === "s" ? "S-" : "A-") + String(c.n).padStart(3, "0");
+    (alerts[alerts.length - 1] as any).cd = c.id; (alerts[alerts.length - 1] as any).cat = c.cat; (alerts[alerts.length - 1] as any).label = (c.ed === "s" ? "S-" : "A-") + String(c.n).padStart(3, "0");
     ev[k] = { id: c.id, title: c.title, lead: c.lead, notice: c.notice, tasks: c.tasks, path: c.path, lesson: c.lesson, src: c.src, rawsrc: c.rawsrc, raw: c.raw, view: c.view, view2: c.view2, vc: code, vtext: c.verdict[1], obs: c.obs, cat: c.cat, tags: c.tags };
     /* Log Search events */
     const base = { case: c.id, host: host?.name ?? hostTok(fv(c, "HOST")), user: user ?? "", sourcetype: "casedesk:raw", source: c.rawsrc ?? c.src ?? "case evidence" };

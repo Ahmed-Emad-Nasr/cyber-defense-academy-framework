@@ -12,15 +12,17 @@ import { QE } from "../lib/query-engine/index.ts";
 import { decodeRow } from "../lib/logs/rows.ts";
 import { scoreSummary } from "../lib/summary/score.ts";
 import { realisticMix, followOns, impacts, riskOf, tickets as ticketsOf, interview, entitiesOf, slaState, type FollowOn } from "../lib/practice/world.ts";
-import { MyData, Tickets, Identity, Network, Incident, Instructor, InjectInbox, ContactUser, Escalate, TuneRule, Replay, ProgressExtras, Certificate, ArHelp, outageActive } from "./SentinelWorld.tsx";
+import { MyData, Tickets, Identity, Network, Incident, InjectInbox, ContactUser, Escalate, TuneRule, Replay, ProgressExtras, Certificate, ArHelp, outageActive } from "./SentinelWorld.tsx";
 import { AssetInventory, AdsLibrary, RiskRegister } from "./Workspace.tsx";
+import { QueryLab, Hunts, DfirLab, Flashcards, KnowledgeBase, StudyPlan, StartHere, FlagDialog, ReportDialog, CallDrill } from "./Labs.tsx";
+import { InstructorGate, ClassShift } from "./InstructorGate.tsx";
 import { OPS, GROUPS, MESSAGE, opInfo, problem, toSPL, type Filter, type Op } from "../lib/practice/filters.ts";
 import { playbook, grade, shiftMetrics, skillReport, pivotQuery, fieldOf, type PAlert, type Answers, type Graded, type Closed } from "../lib/practice/model.ts";
 
 const w = window as any;
 export const PRACTICE_KEY = "soc-practice";
-type View = "dashboard" | "monitoring" | "logs" | "cases" | "case" | "endpoint" | "ti" | "email" | "sandbox" | "reports" | "docs" | "soar" | "firewall" | "progress" | "tickets" | "identity" | "network" | "incident" | "instructor" | "certificate" | "assets" | "ads" | "risks" | "data";
-interface CaseRec extends Closed { answers: Answers; note: string; graded: Graded; sum?: { total: number; max: number; completeness: number; accuracy: number | null; brevity: number; missing: string[] } }
+type View = "dashboard" | "monitoring" | "logs" | "cases" | "case" | "endpoint" | "ti" | "email" | "sandbox" | "reports" | "docs" | "soar" | "firewall" | "progress" | "tickets" | "identity" | "network" | "incident" | "instructor" | "certificate" | "assets" | "ads" | "risks" | "data" | "start" | "lab" | "hunt" | "dfir" | "cards" | "kb" | "plan" | "class";
+interface CaseRec extends Closed { answers: Answers; note: string; graded: Graded; impact?: string; decider?: string; merged?: string; sum?: { total: number; max: number; completeness: number; accuracy: number | null; brevity: number; missing: string[] } }
 interface Block { id: string; kind: "ip" | "domain" | "url" | "hash" | "sender" | "account"; value: string; t: number; src: string; alert?: string }
 interface Run { id: string; pb: string; alert: string; t: number; status: "waiting approval" | "completed" | "rolled back"; acts: Block[]; log: string[] }
 export interface Act { t: number; k?: string; kind: "siem" | "edr" | "ti" | "email" | "sandbox" | "interview" | "network" | "identity"; v: string }
@@ -52,6 +54,7 @@ const pidOf = (s: string) => { let h = 7; for (const c of s) h = (h * 31 + c.cha
 const go = (v: string) => { location.hash = v; };
 const Ico = ({ d }: { d: string }) => <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={d} /></svg>;
 const I = {
+  flag: "M5 21V4m0 0h11l-2 4 2 4H5", hunt: "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zm9 16-4.3-4.3M11 8v6M8 11h6", term: "M4 5h16v14H4zM7 9l3 3-3 3m5 0h5", cards: "M7 4h12v14H7zM4 7v13h12",
   dash: "M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 9h8V3h-8z", soar: "M5 4h14v16H5zM9 8h6M9 12h6M9 16h3", fw: "M3 4h18v16H3zM3 9h18M3 15h18M9 4v5M15 9v6M9 15v5", train: "M4 4h10a4 4 0 014 4v12H8a4 4 0 01-4-4z", mon: "M3 5h18v11H3zM8 21h8M12 16v5", logs: "M4 6h16M4 12h16M4 18h10", cases: "M9 3h6v3H9zM6 5h12v16H6z", edr: "M3 7h18v10H3zM7 11h2M15 11h2",
   ti: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z", mail: "M3 6h18v12H3zM3 7l9 6 9-6", box: "M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5", rep: "M4 20V10M10 20V4M16 20v-7M22 20H2", prog: "M3 17l6-6 4 4 8-8M15 7h6v6", tk: "M4 5h16v4a2 2 0 000 4v4H4v-4a2 2 0 000-4zM10 5v14", idn: "M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0", net: "M12 3v6M12 15v6M3 12h6M15 12h6M12 9a3 3 0 110 6 3 3 0 010-6", ir: "M12 3l9 16H3zM12 10v4M12 17v.5", ins: "M3 7l9-4 9 4-9 4zM7 9v5c0 2 10 2 10 0V9", inv: "M3 4h18v6H3zM3 14h18v6H3zM7 7h.01M7 17h.01", ads: "M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5", rsk: "M4 20h16M6 16l4-5 3 3 5-7", dat: "M4 6c0-1.7 3.6-3 8-3s8 1.3 8 3-3.6 3-8 3-8-1.3-8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3", doc: "M6 3h9l3 3v15H6zM9 9h6M9 13h6M9 17h4",
   own: "M15 19a6 6 0 00-12 0M9 11a4 4 0 100-8 4 4 0 000 8zM19 8v6M16 11h6", chev: "M6 9l6 6 6-6", case: "M4 7h16v13H4zM9 7V4h6v3", back: "M15 18l-6-6 6-6",
@@ -142,13 +145,19 @@ export function PracticeApp({ P, soc }: { P: any; soc: any }) {
   const save = (f: (s: Store) => Store) => setSt(s => { const n = f(s); try { localStorage.setItem(PRACTICE_KEY, JSON.stringify(n)); } catch { /* ignore */ } return n; });
   /* two tabs open: follow the other tab's saves instead of overwriting them with stale state */
   useEffect(() => { const on = (e: StorageEvent) => { if (e.key === PRACTICE_KEY && e.newValue) { try { setSt({ ...EMPTY, ...JSON.parse(e.newValue) }); } catch { /* ignore */ } } }; addEventListener("storage", on); return () => removeEventListener("storage", on); }, []);
-  const [route, setRoute] = useState(location.hash.slice(1) || "monitoring");
-  useEffect(() => { const f = () => { setRoute(location.hash.slice(1) || "monitoring"); window.scrollTo(0, 0); }; addEventListener("hashchange", f); return () => removeEventListener("hashchange", f); }, []);
+  const home = () => (Object.keys(st.closed).length || Object.keys(st.owned).length ? "monitoring" : "start");
+  const [route, setRoute] = useState(location.hash.slice(1) || home());
+  useEffect(() => { const f = () => { setRoute(location.hash.slice(1) || "monitoring"); window.scrollTo(0, 0); setNavOpen(false); requestAnimationFrame(() => (document.getElementById("main") as HTMLElement | null)?.focus({ preventScroll: true })); }; addEventListener("hashchange", f); return () => removeEventListener("hashchange", f); }, []);
   const [now, setNow] = useState(Date.now());
   useEffect(() => { const t = setInterval(() => setNow(Date.now()), 1000); return () => clearInterval(t); }, []);
   const [toast, setToast] = useState("");
   useEffect(() => { if (toast) { const t = setTimeout(() => setToast(""), 2600); return () => clearTimeout(t); } }, [toast]);
   const [navOpen, setNavOpen] = useState(false);
+  const [flagRef, setFlagRef] = useState<string | null>(null);
+  const [fold, setFold] = useState<string[]>(() => { try { return JSON.parse(localStorage.getItem("soc-nav-fold") || "[]"); } catch { return []; } });
+  const toggleFold = (g: string) => { const n = fold.includes(g) ? fold.filter(x => x !== g) : [...fold, g]; setFold(n); try { localStorage.setItem("soc-nav-fold", JSON.stringify(n)); } catch { /* ignore */ } };
+  const [goOpen, setGoOpen] = useState(false);
+  useEffect(() => { const k = (e: KeyboardEvent) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setGoOpen(o => !o); } }; addEventListener("keydown", k); return () => removeEventListener("keydown", k); }, []);
 
   const [view, arg] = route.split("/") as [View, string | undefined];
   const scen = isAllMode(st.mode) ? null : P.scenarios.find((s: any) => s.id === st.mode);
@@ -171,19 +180,23 @@ export function PracticeApp({ P, soc }: { P: any; soc: any }) {
   const ctx = { P, soc, st, save, setToast, byK, pool, visible, est, scen, simNow, cd, fo, imp, track, rowsOf };
 
   const take = (k: string) => { save(s => ({ ...s, owned: { ...s.owned, [k]: Date.now() } })); mirror("assign", k); setToast("Alert assigned to you — it is now in the Investigation channel."); };
-  const NAV: [View | "", string, string][] = [["", "Operations", ""], ["dashboard", "Dashboard", I.dash], ["monitoring", "Monitoring", I.mon], ["cases", "Case Management", I.cases], ["tickets", "Tickets (ITSM)", I.tk], ["incident", "Major Incident", I.ir],
+  const NAV: [View | "", string, string][] = [["", "Start", ""], ["start", "Start here", I.flag], ["", "Operations", ""], ["dashboard", "Dashboard", I.dash], ["monitoring", "Monitoring", I.mon], ["cases", "Case Management", I.cases], ["tickets", "Tickets (ITSM)", I.tk], ["incident", "Major Incident", I.ir],
     ["", "Investigation", ""], ["logs", "Log Search", I.logs], ["endpoint", "Endpoint Security", I.edr], ["network", "Network Sensor", I.net], ["email", "Email Gateway", I.mail], ["ti", "Threat Intel", I.ti], ["sandbox", "Sandbox", I.box],
     ["", "Response", ""], ["soar", "SOAR", I.soar], ["firewall", "Firewall & Blocks", I.fw], ["identity", "Identity", I.idn],
     ["", "Workspace", ""], ["assets", "Asset Inventory", I.inv], ["ads", "ADS Library", I.ads], ["risks", "Risk Register", I.rsk], ["docs", "Documentation", I.doc],
-    ["", "Learning", ""], ["reports", "Case Reports", I.rep], ["progress", "My Progress", I.prog], ["instructor", "Instructor", I.ins], ["data", "My Data & Backup", I.dat]];
+    ["", "Training labs", ""], ["lab", "Query Lab", I.logs], ["hunt", "Threat Hunts", I.hunt], ["dfir", "DFIR Lab", I.term], ["cards", "Flashcards", I.cards], ["kb", "Knowledge Base", I.doc], ["plan", "Study Plan", I.prog],
+    ["", "My work", ""], ["reports", "Case Reports", I.rep], ["progress", "My Progress", I.prog], ["class", "Class & Results", I.ins], ["data", "My Data & Backup", I.dat]];
+  /* the instructor console is unlisted and password-locked: reach it at practice.html#instructor */
+  const groupOf = (v: string) => { let g = ""; for (const n of NAV) { if (!n[0]) g = n[1]; else if (n[0] === v) return g; } return ""; };
   const cur = view === "case" ? "cases" : view;
   return (
     <div class="px">
       <aside class={"px-side" + (navOpen ? " open" : "")}>
         <div class="px-brand"><span class="px-logo" aria-hidden="true">◈</span><div><b>SentinelDesk</b><small>SOC practice range</small></div></div>
         <button class="px-burger" aria-label="Menu" aria-expanded={navOpen} onClick={() => setNavOpen(!navOpen)}>☰</button>
-        <nav aria-label="Practice tools">{NAV.map(([v, l, d]) => !v ? <span class="px-navh">{l}</span> : <a href={"#" + v} class={cur === v ? "on" : ""} aria-current={cur === v ? "page" : undefined} onClick={() => setNavOpen(false)}><Ico d={d} /><span>{l}</span></a>)}</nav>
-        <div class="px-train"><details open><summary>Training labs</summary>{[["Query lab", "lab"], ["Threat hunts", "hunt"], ["DFIR lab", "dfir"], ["Flashcards", "cards"], ["Mock shift", "shift"], ["Knowledge base", "kb"]].map(([l, h]) => <a href={(w.CDA_ROOT ?? "") + "investigations.html?classic=1#" + h}>{l}</a>)}<a href={(w.CDA_ROOT ?? "") + "qbank.html"}>Question bank</a></details><details><summary>Advanced consoles</summary>{[["TIP · feeds, STIX & MISP", "tip.html"], ["SOC dashboards & wall", "soc/dashboards.html"], ["ITSM tickets", "soc/itsm.html"], ["Identity console", "soc/identity.html"], ["Detection engineering", "detections.html"], ["CMDB & vulnerabilities", "cmdb.html"]].map(([l, h]) => <a href={(w.CDA_ROOT ?? "") + h}>{l}</a>)}</details><p class="px-credit">Built by <a href="https://ahmed-emad-nasr.github.io/ahmed.dev/" target="_blank" rel="author noopener">Ahmed Emad Nasr</a> · <a href="https://github.com/Ahmed-Emad-Nasr/cyber-defense-academy-framework" target="_blank" rel="noopener">Source</a></p></div>
+        <button class="px-go" onClick={() => setGoOpen(true)} aria-haspopup="dialog"><span>Go to…</span><kbd>Ctrl K</kbd></button>
+        <nav aria-label="SentinelDesk">{NAV.map(([v, l, d]) => { const g = groupOf(v); const hidden = !!v && fold.includes(g) && cur !== v; return !v ? <button class="px-navh" aria-expanded={!fold.includes(l)} onClick={() => toggleFold(l)}><span>{l}</span><span aria-hidden="true">{fold.includes(l) ? "+" : "−"}</span></button> : hidden ? null : <a href={"#" + v} class={cur === v ? "on" : ""} aria-current={cur === v ? "page" : undefined} onClick={() => setNavOpen(false)}><Ico d={d} /><span>{l}</span></a>; })}</nav>
+        <div class="px-train"><details><summary>More practice</summary><a href={(w.CDA_ROOT ?? "") + "qbank.html"}>Question bank</a><a href={(w.CDA_ROOT ?? "") + "investigations.html?classic=1#shift"}>Mock shift (classic CaseDesk)</a><a href={(w.CDA_ROOT ?? "") + "investigations.html?classic=1"}>Classic CaseDesk</a></details><details><summary>Advanced consoles</summary>{[["TIP · feeds, STIX & MISP", "tip.html"], ["SOC dashboards & wall", "soc/dashboards.html"], ["ITSM tickets", "soc/itsm.html"], ["Identity console", "soc/identity.html"], ["Detection engineering", "detections.html"], ["CMDB & vulnerabilities", "cmdb.html"]].map(([l, h]) => <a href={(w.CDA_ROOT ?? "") + h}>{l}</a>)}</details><p class="px-credit">Built by <a href="https://ahmed-emad-nasr.github.io/ahmed.dev/" target="_blank" rel="author noopener">Ahmed Emad Nasr</a> · <a href="https://github.com/Ahmed-Emad-Nasr/cyber-defense-academy-framework" target="_blank" rel="noopener">Source</a></p></div>
         <a class="px-exit" href={(w.CDA_ROOT ?? "") + "index.html"}>← Back to the academy</a>
       </aside>
       <div class="px-main">
@@ -202,14 +215,14 @@ export function PracticeApp({ P, soc }: { P: any; soc: any }) {
           <button class="px-lang" onClick={() => save(s => ({ ...s, lang: s.lang === "ar" ? "en" : "ar" }))} aria-pressed={st.lang === "ar"} title="Show Arabic explanations next to the English">{st.lang === "ar" ? "EN + عربي ✓" : "عربي"}</button>
           <span class="px-user" title="Analyst">{me()}</span>
         </header>
-        <main id="main" class="px-body">
+        <main id="main" class="px-body" tabIndex={-1}>
           <InjectInbox {...ctx} />
           {fo.length > 0 && view === "dashboard" && <div class="px-panel px-alarm"><b>⚠ The attacker is progressing:</b> {fo.length} follow-on alert{fo.length > 1 ? "s" : ""} because real attacks were missed or handled late. Contain the affected hosts and accounts, then reopen the original alerts.</div>}
           {view === "dashboard" && <Dashboard {...ctx} />}
-          {(view === "monitoring" || !NAV.some(n => n[0] === cur)) && <Monitoring {...ctx} take={take} tab={arg} />}
+          {(view === "monitoring" || (!NAV.some(n => n[0] === cur) && cur !== "instructor" && cur !== "certificate")) && <Monitoring {...ctx} take={take} tab={arg} />}
           {view === "logs" && <LogSearch {...ctx} initial={arg ? decodeURIComponent(arg) : undefined} />}
           {view === "cases" && <Cases {...ctx} />}
-          {view === "case" && arg && byK.get(decodeURIComponent(arg)) && <CaseView {...ctx} a={byK.get(decodeURIComponent(arg))!} take={take} />}
+          {view === "case" && arg && byK.get(decodeURIComponent(arg)) && <CaseView {...ctx} a={byK.get(decodeURIComponent(arg))!} take={take} flag={setFlagRef} />}
           {view === "endpoint" && <Endpoint {...ctx} host={arg ? decodeURIComponent(arg) : undefined} />}
           {view === "ti" && <ThreatIntel {...ctx} q0={arg ? decodeURIComponent(arg) : ""} />}
           {view === "email" && <EmailGateway {...ctx} open0={arg ? decodeURIComponent(arg) : undefined} />}
@@ -220,7 +233,15 @@ export function PracticeApp({ P, soc }: { P: any; soc: any }) {
           {view === "identity" && <Identity {...ctx} />}
           {view === "network" && <Network {...ctx} arg={arg} />}
           {view === "incident" && <Incident {...ctx} />}
-          {view === "instructor" && <Instructor {...ctx} />}
+          {view === "instructor" && <InstructorGate {...ctx} />}
+          {view === "class" && <ClassShift {...ctx} />}
+          {view === "start" && <StartHere {...ctx} />}
+          {view === "lab" && <QueryLab key={arg} arg={arg} flag={setFlagRef} />}
+          {view === "hunt" && <Hunts key={arg} arg={arg} flag={setFlagRef} />}
+          {view === "dfir" && <DfirLab key={arg} arg={arg} flag={setFlagRef} />}
+          {view === "cards" && <Flashcards key={arg} arg={arg} P={P} />}
+          {view === "kb" && <KnowledgeBase flag={setFlagRef} />}
+          {view === "plan" && <StudyPlan P={P} st={st} />}
           {view === "certificate" && <Certificate {...ctx} />}
           {view === "assets" && <AssetInventory {...ctx} arg={arg} />}
           {view === "ads" && <AdsLibrary {...ctx} arg={arg} />}
@@ -232,6 +253,8 @@ export function PracticeApp({ P, soc }: { P: any; soc: any }) {
         </main>
       </div>
       {toast && <div class="px-toast" role="status">{toast}</div>}
+      {flagRef && <FlagDialog refId={flagRef} onClose={() => setFlagRef(null)} />}
+      {goOpen && <GoTo items={NAV.filter(n => n[0]).map(n => [n[0], n[1]] as [string, string])} close={() => setGoOpen(false)} />}
     </div>
   );
 }
@@ -269,16 +292,17 @@ function AlertDetails({ a, P }: { a: PAlert; P: any }) {
 }
 function Monitoring({ visible, st, take, tab, P, scen, simNow, soc }: any) {
   const [open, setOpen] = useState<Record<string, boolean>>({});
-  const [q, setQ] = useState(""); const [sev, setSev] = useState(""); const [type, setType] = useState(""); const [page, setPage] = useState(1); const [sort, setSort] = useState<"new" | "risk" | "sla">("new");
+  const [q, setQ] = useState(""); const [sev, setSev] = useState(""); const [type, setType] = useState(""); const [lvl, setLvl] = useState(""); const [page, setPage] = useState(1); const [sort, setSort] = useState<"new" | "risk" | "sla">("new");
   const hosts = soc?.hosts ?? []; const rk = (a: PAlert) => riskOf(a, hosts);
   const nowT = simNow ?? Date.now();
   const ch = tab === "investigation" ? "investigation" : tab === "closed" ? "closed" : "main";
   const list = (visible as PAlert[]).filter(a => ch === "main" ? !st.owned[a.k] && !st.closed[a.k] : ch === "investigation" ? st.owned[a.k] && !st.closed[a.k] : st.closed[a.k])
-    .filter(a => (!sev || a.sev === sev) && (!type || a.type === type) && (!q || `${a.rule} ${a.id} ${(a as any).label ?? ""} ${a.f.map(x => x[1]).join(" ")}`.toLowerCase().includes(q.toLowerCase())))
+    .filter(a => (!sev || a.sev === sev) && (!type || a.type === type) && (!lvl || a.diff === lvl) && (!q || `${a.rule} ${a.id} ${(a as any).label ?? ""} ${a.f.map(x => x[1]).join(" ")}`.toLowerCase().includes(q.toLowerCase())))
     .sort((a, b) => (((b as any).origin ? 1 : 0) - ((a as any).origin ? 1 : 0)) || (sort === "risk" ? rk(b).score - rk(a).score || b.t.localeCompare(a.t) : sort === "sla" ? slaState(a, st, nowT, soc?.alertSla, !simNow).due - slaState(b, st, nowT, soc?.alertSla, !simNow).due : 0));
   const types = [...new Set((visible as PAlert[]).map(a => a.type))].sort();
   const PER = 10, pages = Math.max(1, Math.ceil(list.length / PER)), pg = Math.min(page, pages);
-  useEffect(() => setPage(1), [ch, q, sev, type]);
+  useEffect(() => setPage(1), [ch, q, sev, type, lvl]);
+  const LV_ORDER = ["Fresher", "L1", "Easy", "L2", "Medium", "L3", "Hard"]; const levels = [...new Set((visible as PAlert[]).map(a => a.diff).filter(Boolean))].sort((x, y) => LV_ORDER.indexOf(x) - LV_ORDER.indexOf(y));
   const count = (c: string) => (visible as PAlert[]).filter(a => c === "main" ? !st.owned[a.k] && !st.closed[a.k] : c === "investigation" ? st.owned[a.k] && !st.closed[a.k] : st.closed[a.k]).length;
   return (
     <section>
@@ -290,6 +314,7 @@ function Monitoring({ visible, st, take, tab, P, scen, simNow, soc }: any) {
         <div class="px-filters">
           <input type="search" placeholder="Search rule, EventID, host, IP…" value={q} onInput={e => setQ((e.target as HTMLInputElement).value)} aria-label="Search alerts" />
           <select value={sev} onChange={e => setSev((e.target as HTMLSelectElement).value)} aria-label="Severity"><option value="">All severities</option>{["CRITICAL", "HIGH", "MEDIUM", "LOW"].map(s => <option value={s}>{sevName(s)}</option>)}</select>
+          {levels.length > 1 && <select value={lvl} onChange={e => setLvl((e.target as HTMLSelectElement).value)} aria-label="Level"><option value="">All levels</option>{levels.map(l => <option value={l}>{/^L\d$/.test(l) ? `${l} · ${l === "L1" ? "Triage" : l === "L2" ? "Investigation" : "Response"}` : l}</option>)}</select>}
           <select value={type} onChange={e => setType((e.target as HTMLSelectElement).value)} aria-label="Type"><option value="">All types</option>{types.map(t => <option>{t}</option>)}</select>
           <select value={sort} onChange={e => setSort((e.target as HTMLSelectElement).value as any)} aria-label="Sort"><option value="new">Newest first</option><option value="risk">Risk (severity × asset criticality)</option><option value="sla">SLA due first</option></select>
         </div>
@@ -350,7 +375,8 @@ function Cases({ st, byK }: any) {
   );
 }
 
-function CaseView({ a, st, save, P, take, setToast, cd, track, byK }: { a: PAlert; [k: string]: any }) {
+function CaseView({ a, st, save, P, take, setToast, cd, track, byK, flag, visible }: { a: PAlert; [k: string]: any }) {
+  const [impact, setImpact] = useState(""); const [decider, setDecider] = useState(""); const [dlg, setDlg] = useState<"" | "report" | "drill" | "merge">("");
   useEffect(() => { if (st.active !== a.k) save((s: Store) => ({ ...s, active: a.k })); }, [a.k]);
   const steps = useMemo(() => playbook(a), [a.k]);
   const ans: Answers = st.answers[a.k] ?? {};
@@ -370,11 +396,22 @@ function CaseView({ a, st, save, P, take, setToast, cd, track, byK }: { a: PAler
     const sm = w.CDA_SUMMARIES ? ((a as any).cd ? w.CDA_SUMMARIES.cases[(a as any).cd] : w.CDA_SUMMARIES.sims[a.k]) : null;
     const note = String(ans.note ?? "");
     const sum = sm && note.trim() ? (({ total, max, completeness, accuracy, brevity, missing }) => ({ total, max, completeness, accuracy, brevity, missing }))(scoreSummary(note, sm, { v: a.truth.vc ?? a.truth.v, esc: a.truth.esc, keys: a.truth.iocs })) : undefined;
-    const rec: CaseRec = { k: a.k, owned: owned ?? Date.now(), closed: Date.now(), verdict, points: g.points, correct: g.verdictOk, answers: ans, note, graded: g, ...(sum ? { sum } : {}) };
+    const rec: CaseRec = { k: a.k, owned: owned ?? Date.now(), closed: Date.now(), verdict, points: g.points, correct: g.verdictOk, answers: ans, note, graded: g, ...(sum ? { sum } : {}), ...(impact ? { impact } : {}), ...(decider ? { decider } : {}) };
     save((s: Store) => ({ ...s, owned: { ...s.owned, [a.k]: rec.owned }, closed: { ...s.closed, [a.k]: rec } }));
     mirror("close", a.k, { verdict, note: rec.note.slice(0, 500) });
     setToast(g.verdictOk ? `Correct — ${g.points} points.` : `Incorrect verdict — ${g.points} points.`);
   };
+  const mergeInto = (tk: string) => {
+    const t = byK.get(tk) as PAlert | undefined; if (!t) return;
+    const g = grade(a, ans, "TP");
+    const right = a.truth.v === "TP" && t.truth.v === "TP" && t.sc === a.sc;
+    const rec: CaseRec = { k: a.k, owned: owned ?? Date.now(), closed: Date.now(), verdict: "TP", points: right ? g.points : 0, correct: right, answers: ans, note: `Merged into ${(t as any).label ?? t.id} · ${t.rule} (same incident).\n` + String(ans.note ?? ""), graded: g, merged: tk };
+    save((s: Store) => ({ ...s, owned: { ...s.owned, [a.k]: rec.owned }, closed: { ...s.closed, [a.k]: rec } }));
+    mirror("close", a.k, { verdict: "TP", note: rec.note.slice(0, 500) }); setDlg("");
+    setToast(right ? "Merged — same incident. Points kept." : "Merged, but these alerts are not the same incident: no points.");
+  };
+  const reportOf = (c: CaseRec) => ({ k: a.k, rule: a.rule, sev: a.sev, t: a.t, type: a.type, mitre: a.mitre, fields: a.f, verdict: c.verdict, correct: c.correct, truth: a.truth.why, note: c.note, artifacts: String(c.answers?.artifacts ?? "").split(/\n+/).map(x => x.trim()).filter(Boolean), impact: c.impact, decider: c.decider,
+    owned: c.owned, closed: c.closed, analyst: me(), escalated: st.escalations?.[a.k]?.note, contained: (st.contained as string[]).filter(x => a.truth.ents.concat(a.f.map(f => f[1])).some(e => String(e).toLowerCase().includes(String(x).toLowerCase()))), merged: c.merged ? ((byK.get(c.merged) as any)?.label ?? c.merged) : undefined, points: c.points, max: c.graded?.max ?? 0 });
   const reopen = () => { save((s: Store) => { const c = { ...s.closed }; delete c[a.k]; return { ...s, closed: c }; }); mirror("reopen", a.k); setI(0); };
   return (
     <section>
@@ -386,7 +423,7 @@ function CaseView({ a, st, save, P, take, setToast, cd, track, byK }: { a: PAler
           <Summary a={a} />
           {(a as any).cd && (E ? <Evidence E={E} /> : <p class="px-sub">Loading case evidence…</p>)}
           {!owned && !closed ? <div class="px-panel"><p>Take ownership before you work the case.</p><button class="px-btn pri" onClick={() => take(a.k)}>Take ownership</button></div>
-          : closed ? <><Result a={a} c={closed} reopen={reopen} E={E} lang={st.lang} /><Replay a={a} c={closed} st={st} />{a.truth.v === "FP" && <TuneRule a={a} all={[...byK.values()]} st={st} save={save} />}</>
+          : closed ? <><div class="px-row px-caseact"><button class="px-btn pri" onClick={() => setDlg("report")}>Incident report</button><button class="px-btn" onClick={() => flag("alert:" + a.k)}>Flag an issue</button></div><Result a={a} c={closed} reopen={reopen} E={E} lang={st.lang} /><Replay a={a} c={closed} st={st} />{a.truth.v === "FP" && <TuneRule a={a} all={[...byK.values()]} st={st} save={save} />}</>
           : <div class="px-panel px-pb">
               <ol class="px-steps">{[...steps, { id: "close", title: "Close alert" }].map((s, j) => <li class={(j === i ? "on " : "") + ((s.id === "close" ? verdict : ans[s.id]) ? "done" : "")}><button onClick={() => setI(j)}>{j + 1}. {s.title}</button></li>)}</ol>
               {i < steps.length ? (() => { const s = steps[i]; return (
@@ -404,6 +441,10 @@ function CaseView({ a, st, save, P, take, setToast, cd, track, byK }: { a: PAler
                     <label class={verdict === "TP" ? "on" : ""}><input type="radio" name="v" checked={verdict === "TP"} onChange={() => setVerdict("TP")} />True Positive</label>
                     <label class={verdict === "FP" ? "on" : ""}><input type="radio" name="v" checked={verdict === "FP"} onChange={() => setVerdict("FP")} />False Positive</label>
                   </div>
+                  <h3 class="pg-h3">Impact</h3>
+                  <div class="px-opts" role="radiogroup" aria-label="Impact">{["With impact", "No impact", "Not applicable"].map(o => <label class={impact === o ? "on" : ""}><input type="radio" name="imp" checked={impact === o} onChange={() => setImpact(o)} />{o}</label>)}</div>
+                  <label class="in-f">Deciding observable <span class="px-sub">— the one fact your verdict depends on (goes into the incident report)</span>
+                    <select value={decider} onChange={e => setDecider((e.target as HTMLSelectElement).value)}><option value="">Choose…</option>{a.f.filter(x => x[1] && x[1].length < 120).map(x => <option value={`${x[0]}: ${x[1]}`}>{x[0]}: {x[1]}</option>)}</select></label>
                   <div class="px-row"><button class="px-btn" onClick={() => setI(i - 1)}>Back</button><button class="px-btn pri" disabled={!verdict} onClick={submit}>Close alert</button></div>
                 </div>}
             </div>}
@@ -424,13 +465,52 @@ function CaseView({ a, st, save, P, take, setToast, cd, track, byK }: { a: PAler
           {(a as any).origin && <div class="px-panel px-alarm"><b>Follow-on alert</b><p>An earlier real attack was {(a as any).reason === "missed" ? "closed as a false positive" : "not handled within its SLA"}, so the attacker moved on. <a href={"#case/" + encodeURIComponent((a as any).origin)}>Open the original alert</a> and contain the asset.</p></div>}
           {(owned || closed) && <ContactUser a={a} st={st} save={save} track={track} closed={!!closed} />}
           {owned && !closed && <Escalate a={a} st={st} save={save} setToast={setToast} />}
+          {owned && !closed && <div class="px-panel"><h3>Practise the call</h3><p class="px-sub">Escalating by phone? Say it in 60 seconds: situation, impact, evidence, done so far, ask.</p><button class="px-btn" onClick={() => setDlg("drill")}>Escalation call drill</button></div>}
+          {owned && !closed && <div class="px-panel"><h3>Duplicate?</h3><p class="px-sub">Same incident as another alert you are working? Merge it so one incident is one case.</p><button class="px-btn" onClick={() => setDlg("merge")}>Merge into another case…</button></div>}
+          {!closed && <button class="px-btn sm px-flagbtn" onClick={() => flag("alert:" + a.k)}>Flag an issue with this alert</button>}
           {scen?.notes?.length > 0 && <div class="px-panel"><h3>Company notes for this shift</h3><ul class="px-notes">{scen.notes.map((n: string[]) => <li><b>{n[0]}:</b> {n[1]}</li>)}</ul></div>}
           {a.truth.hint && !closed && <details class="px-panel"><summary>Hint</summary><p>{a.truth.hint}</p></details>}
           {E?.tags && <div class="px-panel"><h3>Tags</h3>{E.tags.map((t: string) => <span class="px-chip">{t}</span>)}<p class="px-sub">{E.cat}</p></div>}
         </aside>
       </div>
+      {dlg === "report" && closed && <ReportDialog r={reportOf(closed)} onClose={() => setDlg("")} />}
+      {dlg === "drill" && <CallDrill a={{ k: a.k, rule: a.rule, f: a.f, truth: a.truth, host: host?.split(" ")[0] }} onClose={() => setDlg("")} />}
+      {dlg === "merge" && <MergeDialog a={a} st={st} byK={byK} onPick={mergeInto} onClose={() => setDlg("")} />}
     </section>
   );
+}
+function MergeDialog({ a, st, byK, onPick, onClose }: { a: PAlert; st: Store; byK: Map<string, PAlert>; onPick: (k: string) => void; onClose: () => void }) {
+  const [q, setQ] = useState(""); const [pick, setPick] = useState("");
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => { try { ref.current?.showModal(); } catch { ref.current?.setAttribute("open", ""); } }, []);
+  const ents = new Set(a.truth.ents.concat(a.f.map(f => f[1])).map(x => String(x).toLowerCase()));
+  const list = [...new Set([...Object.keys(st.owned), ...Object.keys(st.closed)])].filter(k => k !== a.k && byK.has(k) && !st.closed[k]?.merged).map(k => byK.get(k)!)
+    .map(t => ({ t, rel: t.f.some(f => ents.has(String(f[1]).toLowerCase())) }))
+    .filter(({ t }) => !q || `${t.rule} ${(t as any).label ?? t.id} ${t.f.map(f => f[1]).join(" ")}`.toLowerCase().includes(q.toLowerCase()))
+    .sort((x, y) => Number(y.rel) - Number(x.rel)).slice(0, 30);
+  return <dialog ref={ref} class="lb-dlg" aria-labelledby="mg-t" onClose={onClose} onCancel={onClose}>
+    <div class="lb-dlgh"><h2 id="mg-t">Merge alert into a case</h2><button class="px-ic" aria-label="Close" onClick={onClose}>✕</button></div>
+    <p class="px-sub">Merging closes <b>{a.rule}</b> as a duplicate and adds it to the timeline of the case you pick. Alerts sharing a host, user or IP are listed first.</p>
+    <input type="search" aria-label="Find a case" placeholder="Find by rule, ID, host, user…" value={q} onInput={e => setQ((e.target as HTMLInputElement).value)} />
+    <ul class="lb-mlist">{list.map(({ t, rel }) => <li><label class={pick === t.k ? "on" : ""}><input type="radio" name="mg" checked={pick === t.k} onChange={() => setPick(t.k)} /> <span style={{ color: SEVC[t.sev] }}>●</span> <b>{(t as any).label ?? t.id}</b> {t.rule}{rel && <span class="px-chip">shares an entity</span>}{st.closed[t.k] && <span class="px-sub"> · closed</span>}</label></li>)}
+      {!list.length && <li class="px-empty">No other case you own. Take ownership of the related alert first.</li>}</ul>
+    <div class="px-row"><button class="px-btn" onClick={onClose}>Cancel</button><button class="px-btn pri" disabled={!pick} onClick={() => onPick(pick)}>Merge</button></div>
+  </dialog>;
+}
+function GoTo({ items, close }: { items: [string, string][]; close: () => void }) {
+  const [q, setQ] = useState(""); const [i, setI] = useState(0);
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => { try { ref.current?.showModal(); } catch { ref.current?.setAttribute("open", ""); } }, []);
+  const extra: [string, string][] = [["logs", "Search logs (SPL)"], ["lab/free", "Query Lab · free search"], ["monitoring/investigation", "My open cases"], ["monitoring/closed", "Closed alerts"], ["network/pcap", "Network · packet view"]];
+  const all = [...items, ...extra];
+  const list = all.filter(([h, l]) => !q || `${l} ${h}`.toLowerCase().includes(q.toLowerCase())).slice(0, 12);
+  const go = (h: string) => { location.hash = h; close(); };
+  return <dialog ref={ref} class="lb-dlg px-godlg" aria-label="Go to" onClose={close} onCancel={close}>
+    <input autoFocus type="search" aria-label="Go to a page" placeholder="Go to… (type a page name)" value={q} aria-controls="go-list" aria-activedescendant={list[i] ? "go-" + i : undefined}
+      onInput={e => { setQ((e.target as HTMLInputElement).value); setI(0); }}
+      onKeyDown={e => { if (e.key === "ArrowDown") { e.preventDefault(); setI(Math.min(list.length - 1, i + 1)); } else if (e.key === "ArrowUp") { e.preventDefault(); setI(Math.max(0, i - 1)); } else if (e.key === "Enter" && list[i]) go(list[i][0]); }} />
+    <ul id="go-list" role="listbox" aria-label="Pages">{list.map(([h, l], j) => <li id={"go-" + j} role="option" aria-selected={j === i}><a href={"#" + h} onClick={close} class={j === i ? "on" : ""}>{l}</a></li>)}</ul>
+  </dialog>;
 }
 function Result({ a, c, reopen, E, lang }: { a: PAlert; c: CaseRec; reopen: () => void; E?: any; lang?: string }) {
   const g = c.graded;
@@ -521,7 +601,7 @@ function LogSearch({ est, st, save, simNow, initial, cd, track }: any) {
   useEffect(() => { if (initial) { setQ(initial); setRan(initial); track?.("siem", initial); } }, [initial]);
   const res: any = useMemo(() => {
     if (!est || (withLab(st.mode) && !cd)) return { ok: true, rows: [], cols: [], took: 0, loading: true };
-    if (loaded.current !== st.mode) { QE.load(mergedEstate(est, st.mode, cd)); loaded.current = st.mode; }
+    if (loaded.current !== st.mode || w.__cdaQE !== "practice") { QE.load(mergedEstate(est, st.mode, cd)); loaded.current = st.mode; w.__cdaQE = "practice"; }
     const t0 = performance.now(); const r: any = QE.run(eff, "spl", simNow ? { maxTime: simNow / 1000 } : undefined); r.took = performance.now() - t0; return r;
   }, [eff, st.mode, !!est, !!cd, simNow === null ? -1 : Math.floor(simNow / 30000)]);
   const evMode = res.ok && !res.table && (res.rows.length === 0 || res.rows[0]._raw !== undefined);

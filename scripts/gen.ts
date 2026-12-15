@@ -22,6 +22,7 @@ import { buildCaseDesk } from "../src/lib/practice/casedesk.ts";
 import { buildBank, DOMAINS } from "../src/lib/qbank/build.ts";
 import { grc } from "../src/data/grc.ts";
 import { adsScore } from "../src/lib/detection/quality.ts";
+import { lockInstructor } from "./instructor-lock.ts";
 
 export const ROOT = path.resolve(import.meta.dirname, "..");
 const LEG = path.join(ROOT, "legacy");
@@ -157,6 +158,9 @@ export function generateLegacyData(data: Record<string, any>) {
   write("assets/data/practice-cd.js", `${COPYRIGHT}\nwindow.CDA_PRACTICE_CD=${json({ ev: cd.ev, logs: cd.logs, emails: cd.emails, hosts: cd.hosts, intel: cd.intel, sandbox: cd.sandbox })};\n`);
 
   /* Phase 8: hands-on labs (new purple/analysis labs + the original DFIR labs) */
+  /* SentinelDesk training labs (Query Lab, Threat Hunts, DFIR Lab, Flashcards, Knowledge base, Study plan) */
+  write("assets/data/learn.js", `${COPYRIGHT}\nwindow.CDA_LEARN=${json({ ch: data["training/challenges.json"], hunts: data["training/hunts.json"], dfir: data["training/dfir.json"], study: data["kb/study.json"], kbq: data["questions/casedesk-study.json"] })};\n`);
+  write("assets/data/lab-estate.js", `${COPYRIGHT}\nwindow.CDA_LAB_ESTATE=${json(data["assets/lab-estate.json"])};\n`);
   write("assets/data/labs.js", `${COPYRIGHT}\nwindow.CDA_LABS=${json({ labs: data["training/labs.json"].labs, dfir: data["training/dfir.json"] })};\n`);
 
   /* Practice modules */
@@ -173,6 +177,12 @@ export async function bundleClient(outRoot = PUB) {
   for (const [entry, out] of [["route-index.entry.tsx", "route-index.js"], ["entity-search.entry.tsx", "entity-search.js"], ["entity-page.entry.ts", "entity.js"], ["entity-panel.entry.ts", "entity-panel.js"], ["cmdb-table.entry.tsx", "cmdb-table.js"], ["summary.entry.ts", "summary.js"], ["detections.entry.ts", "detections.js"], ["tip.entry.tsx", "tip.js"], ["soc.entry.tsx", "soc.js"], ["vm.entry.tsx", "vm.js"], ["grc.entry.ts", "grc.js"], ["practice.entry.tsx", "practice.js"], ["storage-guard.entry.ts", "storage-guard.js"], ["qbank.entry.tsx", "qbank.js"]]) {
     await esbuild.build({ ...common, entryPoints: [path.join(ROOT, "src/client", entry)], outfile: path.join(outRoot, "assets/islands", out), banner: { js: COPYRIGHT } });
   }
+  /* instructor console: bundled separately, published only encrypted */
+  const ib = await esbuild.build({ ...common, write: false, entryPoints: [path.join(ROOT, "src/client/instructor.entry.tsx")], outfile: "instructor.js" });
+  const lock = lockInstructor(ib.outputFiles[0].text, ROOT);
+  if (lock.note.startsWith("WARNING") || !lock.enc) console.warn(lock.note);
+  fs.mkdirSync(path.join(outRoot, "assets/data"), { recursive: true });
+  fs.writeFileSync(path.join(outRoot, "assets/data/instructor.enc.js"), `${COPYRIGHT}\nwindow.CDA_INSTRUCTOR_ENC=${lock.enc ? JSON.stringify({ iter: lock.enc.iter, salt: lock.enc.salt, iv: lock.enc.iv, ct: lock.enc.ct }) : "null"};\n`);
   // the rule editor bundles its own js-yaml (load + dump); the legacy yaml-lite.js only parses
   await esbuild.build({ ...common, external: [], entryPoints: [path.join(ROOT, "src/client/det-editor.entry.tsx")], outfile: path.join(outRoot, "assets/islands/det-editor.js"), banner: { js: COPYRIGHT } });
 }
@@ -193,7 +203,7 @@ export function writeServiceWorker(dir: string) {
     "manifest.webmanifest", "imgs/app-icon.svg",
     ...list("assets", /\.(js|css|woff2)$/).sort(),
     ...list("data", /^m\d+\.js$|^advanced\.js$/).sort((a, b) => a.localeCompare(b, "en", { numeric: true })),
-    "labs/manifest.js", "labs/advanced_manifest.js", "labs/foundation_manifest.js",
+    "labs/manifest.js", "labs/advanced_manifest.js", "labs/foundation_manifest.js", "labs/more_manifest.js", "labs/network_manifest.js",
     ...extra,
   ];
   const uniq = [...new Set(core)];

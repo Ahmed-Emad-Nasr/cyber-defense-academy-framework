@@ -26,7 +26,7 @@ export function usage(store: KV) {
 
 /* ---------- prune: never deletes progress ---------- */
 /** caches and preferences that are safe to drop (re-created on next use) */
-export const DISPOSABLE = ["soc-sim-query-", "soc-query-history", "soc-siem-history", "soc-coach-last-score", "soc-ims-navc", "soc-inv-cols"];
+export const DISPOSABLE = ["soc-sim-query-", "soc-query-history", "soc-siem-history", "soc-coach-last-score", "soc-ims-navc", "soc-inv-cols", "soc-nav-fold"];
 const isDisposable = (k: string) => DISPOSABLE.some(d => (d.endsWith("-") ? k.startsWith(d) : k === d));
 const parse = (s: string | null) => { if (s === null) return undefined; try { return JSON.parse(s); } catch { return undefined; } };
 /** trims inside progress values: long logs keep their newest entries */

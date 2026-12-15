@@ -7,8 +7,9 @@ import { useMemo, useState } from "preact/hooks";
 import type { PAlert } from "../lib/practice/model.ts";
 import { pivotQuery } from "../lib/practice/model.ts";
 import { tickets as ticketsOf, interview, entitiesOf, containment, slaState, type Impact } from "../lib/practice/world.ts";
-import { replay, handover, validatePack, validateResults, INJECT_LIBRARY, dueInjects, mistakes, badges, capstoneScore, CAPSTONE_PASS, type ShiftPack, type ResultFile, type Inject } from "../lib/practice/learn.ts";
+import { replay, handover, dueInjects, mistakes, badges, capstoneScore, CAPSTONE_PASS, type Inject } from "../lib/practice/learn.ts";
 import { toPackets, applyNetFilter, type Pkt } from "../lib/practice/netfilter.ts";
+import { useLearn, flagsMd } from "./Labs.tsx";
 
 const w = window as any;
 const SEVC: Record<string, string> = { LOW: "#22c55e", MEDIUM: "#eab308", HIGH: "#f97316", CRITICAL: "#ef4444" };
@@ -276,53 +277,7 @@ export function outageActive(st: any, scen: any, simNow: number | null) {
 }
 
 /* ================================================================ Instructor */
-export function Instructor({ P, st, save, setToast, imp, fo }: any) {
-  const shifts = P.scenarios.filter((s: any) => !s.queue);
-  const [mode, setMode] = useState(shifts[0]?.id ?? "S1"); const [speed, setSpeed] = useState(10); const [minutes, setMinutes] = useState(40); const [title, setTitle] = useState("Group shift");
-  const [inj, setInj] = useState<(Inject & { on: boolean })[]>(INJECT_LIBRARY.map(i => ({ ...i, on: true })));
-  const [cap, setCap] = useState(false);
-  const [group, setGroup] = useState<ResultFile[]>([]);
-  const readFiles = (files: FileList | null, f: (x: any, name: string) => void) => { for (const file of Array.from(files ?? [])) { const r = new FileReader(); r.onload = () => { try { f(JSON.parse(String(r.result)), file.name); } catch { setToast(`${file.name}: not a JSON file.`); } }; r.readAsText(file); } };
-  const loadPack = (x: any) => { const p = validatePack(x); if (typeof p === "string") return setToast(p); save((s: any) => ({ ...s, pack: { ...p, replies: [] }, mode: p.mode, speed: p.speed, shiftStart: undefined, injAck: [], capstone: p.capstone ? { scen: p.mode, start: Date.now(), name: me() } : s.capstone })); setToast(`Shift pack loaded: ${p.title}. Press ▶ Start shift when your instructor says go.`); };
-  const myResults = (): ResultFile => {
-    const byK = new Map((P.alerts as PAlert[]).concat(fo).map(a => [a.k, a]));
-    const cl = Object.values(st.closed as Record<string, any>).filter(c => byK.has(c.k));
-    const cap2 = st.capstone ? capstoneScore(P.alerts.filter((a: PAlert) => a.sc === st.capstone.scen), cl, st.capstone.start, 45, imp.reduce((n: number, i: Impact) => n + i.penalty, 0)) : null;
-    return { format: "sentineldesk-results", v: 1, student: me(), exported: new Date().toISOString(), pack: st.pack?.title, closed: cl.length, accuracy: cl.length ? Math.round((cl.filter(c => c.correct).length / cl.length) * 100) : 0, score: cl.length ? Math.round(cl.reduce((n, c) => n + (c.graded?.pct ?? 0), 0) / cl.length) : 0,
-      points: cl.reduce((n, c) => n + c.points, 0) - imp.reduce((n: number, i: Impact) => n + i.penalty, 0), missedAttacks: cl.filter(c => byK.get(c.k)!.truth.v === "TP" && c.verdict === "FP").length, impacts: imp.length, followOns: fo.length,
-      capstone: cap2 ? { score: cap2.score, pass: cap2.pass } : undefined, replies: (st.pack?.replies ?? []).map((r: any) => ({ title: r.title, text: r.text })),
-      cases: cl.map(c => ({ k: c.k, rule: byK.get(c.k)!.rule, verdict: c.verdict, correct: c.correct, pct: c.graded?.pct ?? 0, minutes: Math.round((c.closed - c.owned) / 6e4) })) };
-  };
-  const csv = () => ["student,closed,accuracy,score,points,missed_attacks,business_impacts,follow_ons,capstone", ...group.map(g => [g.student, g.closed, g.accuracy, g.score, g.points, g.missedAttacks, g.impacts, g.followOns, g.capstone ? `${g.capstone.score}${g.capstone.pass ? " pass" : " fail"}` : ""].map(v => `"${String(v).replace(/"/g, '""')}"`).join(","))].join("\n");
-  return (
-    <section>
-      <div class="px-panel"><h1 class="px-h">Instructor</h1><p class="px-sub">Run a group shift with no server: build a shift pack, send the file to students, they load it here, work the shift, and send back their results file. Everything stays offline.</p></div>
-      <div class="dsh-grid">
-        <div class="px-panel"><h2>1 · Build a shift pack</h2>
-          <label class="in-f">Title <input value={title} onInput={e => setTitle((e.target as HTMLInputElement).value)} /></label>
-          <label class="in-f">Shift <select value={mode} onChange={e => setMode((e.target as HTMLSelectElement).value)}>{shifts.map((s: any) => <option value={s.id}>{s.id} · {s.title} ({s.level})</option>)}</select></label>
-          <label class="in-f">Speed <select value={speed} onChange={e => setSpeed(+(e.target as HTMLSelectElement).value)}>{[1, 5, 10, 30].map(x => <option value={x}>×{x}</option>)}</select></label>
-          <label class="in-f">Shift length (minutes of company time) <input type="number" min={5} max={480} value={minutes} onInput={e => setMinutes(+(e.target as HTMLInputElement).value)} /></label>
-          <label class="in-f"><input type="checkbox" checked={cap} onChange={e => setCap((e.target as HTMLInputElement).checked)} /> Count as the capstone exam</label>
-          <h3 class="pg-h3">Events during the shift</h3>
-          {inj.map((x, i) => <div class="in-inj"><label><input type="checkbox" checked={x.on} onChange={e => setInj(inj.map((y, j) => j === i ? { ...y, on: (e.target as HTMLInputElement).checked } : y))} /> <b>{x.title}</b></label> at minute <input type="number" min={0} value={x.at} onInput={e => setInj(inj.map((y, j) => j === i ? { ...y, at: +(e.target as HTMLInputElement).value } : y))} aria-label={`Minute for ${x.title}`} /><textarea rows={2} value={x.text} onInput={e => setInj(inj.map((y, j) => j === i ? { ...y, text: (e.target as HTMLTextAreaElement).value } : y))} aria-label={`Text for ${x.title}`} /></div>)}
-          <button class="px-btn pri" onClick={() => { const p: ShiftPack = { format: "sentineldesk-shift-pack", v: 1, title, mode, speed, minutes, capstone: cap, injects: inj.filter(x => x.on).map(({ on, ...r }) => r), by: me() }; download(`shift-pack-${mode}.json`, JSON.stringify(p, null, 1)); }}>Download shift pack</button>
-        </div>
-        <div class="px-panel"><h2>2 · Student: load a pack and send results</h2>
-          <label class="px-btn">Load shift pack… <input type="file" accept=".json,application/json" hidden onChange={e => readFiles((e.target as HTMLInputElement).files, x => loadPack(x))} /></label>
-          {st.pack && <p class="px-sub">Loaded: <b>{st.pack.title}</b> · shift {st.pack.mode} · {st.pack.injects.length} events · {(st.pack.replies ?? []).length} replies sent <button class="spl-link" onClick={() => save((s: any) => ({ ...s, pack: undefined, injAck: [] }))}>unload</button></p>}
-          <button class="px-btn pri" onClick={() => download(`results-${me().replace(/\W+/g, "_")}.json`, JSON.stringify(myResults(), null, 1))}>Download my results</button>
-          <h2 style={{ marginTop: "22px" }}>3 · Instructor: compare the group</h2>
-          <label class="px-btn">Import results files… <input type="file" multiple accept=".json,application/json" hidden onChange={e => readFiles((e.target as HTMLInputElement).files, (x, name) => { const r = validateResults(x); if (typeof r === "string") setToast(`${name}: ${r}`); else setGroup(g => [...g.filter(y => y.student !== r.student), r]); })} /></label>
-          {group.length > 0 && <><div class="px-tw"><table class="px-t"><thead><tr><th>Student</th><th>Closed</th><th>Accuracy</th><th>Score</th><th>Missed attacks</th><th>Impacts</th><th>Capstone</th></tr></thead>
-            <tbody>{group.sort((x, y) => y.score - x.score).map(g => <tr><td>{g.student}</td><td>{g.closed}</td><td>{g.accuracy}%</td><td>{g.score}%</td><td class={g.missedAttacks ? "bad" : ""}>{g.missedAttacks}</td><td class={g.impacts ? "bad" : ""}>{g.impacts}</td><td>{g.capstone ? `${g.capstone.score}% ${g.capstone.pass ? "✓" : "✗"}` : "—"}</td></tr>)}</tbody></table></div>
-            <button class="px-btn sm" onClick={() => download("group-results.csv", csv(), "text/csv")}>Download CSV</button>
-            <details><summary>Replies to shift events</summary>{group.map(g => <div><b>{g.student}</b><ul>{g.replies.map(r => <li><i>{r.title}:</i> {r.text}</li>)}</ul></div>)}</details></>}
-        </div>
-      </div>
-    </section>
-  );
-}
+/* Instructor console: moved to InstructorTools.tsx (password-locked, shipped encrypted); the student side is ClassShift in InstructorGate.tsx */
 
 /* ================================================================ Progress add-ons: badges, mistakes deck, capstone */
 export function ProgressExtras({ P, st, save, byK, imp, setToast }: any) {
@@ -375,11 +330,12 @@ export function Certificate({ st, P }: any) {
 /* ================================================================ My data & backup */
 export function MyData({ setToast }: any) {
   const g = w.CDA_STORAGE;
+  const [L, saveL] = useLearn();
   const [tick, setTick] = useState(0); const [mode, setMode] = useState<"merge" | "replace">("merge");
   if (!g) return <div class="px-panel"><p>Storage tools are not available on this page.</p></div>;
   const u = g.usage(); const last = g.lastBackup();
   const kb = (n: number) => (n / 1024 < 1024 ? `${(n / 1024).toFixed(1)} KB` : `${(n / 1048576).toFixed(2)} MB`);
-  const LABEL: Record<string, string> = { "soc-practice": "SentinelDesk progress", "soc-qbank": "Question bank answers", "soc-qbank-custom": "Your own questions", "soc-actions": "Containment & SOC console actions", "dqp": "Module quizzes", "soc-xp": "XP", "soc-student": "Your name", "soc-lab": "Query lab", "soc-hunt": "Threat hunts", "soc-dfir": "DFIR lab", "soc-cards": "Flashcards", "grclab-v1": "GRC lab", "soc-det-drafts": "Detection drafts", "soc-tip": "Threat intel notes", "soc-backup-meta": "Last backup time" };
+  const LABEL: Record<string, string> = { "soc-practice": "SentinelDesk progress", "soc-qbank": "Question bank answers", "soc-qbank-custom": "Your own questions", "soc-actions": "Containment & SOC console actions", "dqp": "Module quizzes", "soc-xp": "XP", "soc-student": "Your name", "soc-lab": "Query lab", "soc-hunt": "Threat hunts", "soc-dfir": "DFIR lab", "soc-cards": "Flashcards", "grclab-v1": "GRC lab", "soc-det-drafts": "Detection drafts", "soc-tip": "Threat intel notes", "soc-backup-meta": "Last backup time", "soc-learn": "Training labs (Query Lab, hunts, DFIR, flashcards, KB, flags)", "soc-nav-fold": "Menu layout" };
   const days = last ? Math.floor((Date.now() - last) / 864e5) : null;
   const onFile = (f: File | undefined) => { if (!f) return; const r = new FileReader(); r.onload = () => { const res = g.restore(String(r.result), mode); if (typeof res === "string") setToast(res); else { setToast(`Restored ${res} items (${mode}). Reloading…`); setTimeout(() => location.reload(), 900); } }; r.readAsText(f); };
   return (
@@ -401,6 +357,12 @@ export function MyData({ setToast }: any) {
       <div class="px-panel"><h2>What is stored</h2><div class="px-tw"><table class="px-t"><thead><tr><th>Item</th><th>Key</th><th>Size</th></tr></thead>
         <tbody>{u.rows.filter((r: any) => r.platform).map((r: any) => <tr><td>{LABEL[r.key] ?? (r.key.startsWith("soc-corrupt:") ? "Damaged copy kept for recovery" : r.key.startsWith("soc-rs:") ? "Summary score" : "Site data")}</td><td class="px-mono">{r.key}</td><td>{kb(r.bytes)}</td></tr>)}</tbody></table></div>
         <div class="px-row"><button class="px-btn sm" onClick={() => { const r = g.prune(1); setToast(`Freed ${kb(Math.max(0, r.freed))} — histories and caches only, no progress removed.`); setTick(tick + 1); }}>Free space safely</button></div></div>
+      <div class="px-panel"><h2>Review notes <small class="px-sub">{L.flags.length}</small></h2>
+        <p class="px-sub">Issues you flagged on alerts, labs and questions. Export them and send the file to the author.</p>
+        {L.flags.length > 0 ? <><ul class="lb-flags">{L.flags.slice(-20).reverse().map(f => <li><b class="px-mono">{f.ref}</b> · {f.type} <span class="px-sub">· {new Date(f.t).toLocaleString()}</span><p>{f.note}</p></li>)}</ul>
+          <div class="px-row"><button class="px-btn" onClick={() => download("review-notes.md", flagsMd(L), "text/markdown")}>Export notes (.md)</button><button class="px-btn" onClick={() => { if (confirm("Delete all review notes from this browser?")) saveL(s => ({ ...s, flags: [] })); }}>Clear notes</button></div></>
+          : <p class="px-sub">No notes yet. Use the <b>Flag</b> buttons on alerts, Query Lab challenges, hunts and knowledge-base questions.</p>}
+      </div>
     </section>
   );
 }

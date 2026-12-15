@@ -647,7 +647,7 @@ test("living company: a missed attack spawns a follow-on; tickets, identity, net
   await expect(page.locator("h1")).toContainText("Major incident");
   const pack = path.join(info.outputDir, "pack.json"); fs.mkdirSync(info.outputDir, { recursive: true });
   fs.writeFileSync(pack, JSON.stringify({ format: "sentineldesk-shift-pack", v: 1, title: "Smoke pack", mode: "S5", speed: 120, minutes: 30, injects: [{ at: 0, kind: "manager", title: "SOC manager", text: "Status?", needsReply: true }] }));
-  await page.goto(FILE + "practice.html#instructor");
+  await page.goto(FILE + "practice.html#class");
   await page.locator("input[type=file]").first().setInputFiles(pack);
   await expect(page.locator("p.px-sub", { hasText: "Loaded:" })).toContainText("Smoke pack");
   await page.getByRole("button", { name: "▶ Start shift" }).click();
@@ -680,4 +680,45 @@ test("workspace tabs (Asset Inventory, ADS Library, Risk Register) and My Data &
   await expect(page.locator("h1")).toContainText("My data");
   expect(await page.evaluate(() => (window as any).CDA_STORAGE?.mode)).toBe("local");
   expect(errors).toEqual([]);
+});
+
+test("training labs (Query Lab, hunts, DFIR, flashcards, KB, study plan), case tools and the locked instructor console work offline (Dec 15)", async ({ page }) => {
+  const errs: string[] = []; page.on("pageerror", e => errs.push(e.message));
+  await page.goto(FILE + "practice.html");
+  await expect(page.locator("h1", { hasText: "Start here" })).toBeVisible();
+  await page.goto(FILE + "practice.html#lab/Q01");
+  await page.locator("#lb-q").fill("index=wineventlog EventID=4625");
+  await page.getByRole("button", { name: "Check" }).click();
+  await expect(page.locator(".lb-check")).toContainText("Correct");
+  await page.goto(FILE + "practice.html#hunt/H01");
+  await page.locator("#hq-user").fill("s.fouad"); await page.getByRole("button", { name: "Submit findings" }).click();
+  await expect(page.locator(".lb-ans .ok")).toHaveCount(1);
+  await page.goto(FILE + "practice.html#dfir/D1");
+  await page.locator("#lb-cmd").fill("vol -f mem.raw windows.netscan"); await page.locator("#lb-cmd").press("Enter");
+  await expect(page.locator(".lb-term")).toContainText("5900");
+  await page.goto(FILE + "practice.html#cards/events");
+  await page.getByRole("button", { name: /Show answer/ }).click(); await page.getByRole("button", { name: /Good/ }).click();
+  await expect(page.locator(".lb-head")).toContainText("1 reviewed");
+  await page.goto(FILE + "practice.html#kb"); await expect(page.locator(".lb-kb > li")).toHaveCount(121);
+  await page.goto(FILE + "practice.html#plan"); await expect(page.locator(".lb-kpis")).toContainText("Overall readiness");
+  await page.goto(FILE + "practice.html#instructor");
+  await expect(page.locator(".px-side nav a[href='#instructor']")).toHaveCount(0);
+  await page.locator("#ig-pw").fill("not-the-password"); await page.getByRole("button", { name: "Unlock" }).click();
+  await expect(page.locator("#ig-err")).toContainText("Wrong password", { timeout: 15000 });
+  const pw = process.env.CDA_INSTRUCTOR_PASSWORD;
+  if (pw) { await page.locator("#ig-pw").fill(pw); await page.getByRole("button", { name: "Unlock" }).click(); await expect(page.getByRole("heading", { name: /Build a shift pack/ })).toBeVisible({ timeout: 15000 }); }
+  await page.goto(FILE + "practice.html#monitoring");
+  await page.locator("button[aria-label^='Take ownership']").first().click();
+  await page.goto(FILE + "practice.html#monitoring/investigation"); await page.locator("a[aria-label^='Open case']").first().click();
+  await page.getByRole("button", { name: "Escalation call drill" }).click();
+  await page.getByRole("button", { name: "Check my call" }).click(); await expect(page.locator("dialog")).toContainText("Call score");
+  await page.getByRole("button", { name: "Done", exact: true }).click();
+  await page.locator(".px-steps li button").last().click();
+  await page.getByText("False Positive", { exact: true }).click(); await page.getByText("No impact", { exact: true }).click();
+  await page.locator(".px-step button.pri").click();
+  await page.getByRole("button", { name: "Incident report" }).click(); await expect(page.locator(".lb-rub li")).toHaveCount(7);
+  await page.getByRole("button", { name: "Done", exact: true }).click();
+  await page.keyboard.press("Control+k"); await page.keyboard.type("threat hunts"); await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#hunt$/);
+  expect(errs).toEqual([]);
 });

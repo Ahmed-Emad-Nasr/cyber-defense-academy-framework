@@ -17,35 +17,39 @@ type Lv = (typeof LEVELS)[number];
 
 /* ---------- deterministic randomness ---------- */
 export function rng(seed: number) { let a = seed >>> 0; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
-const seedOf = (s: string) => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } return h; };
-const pick = <T,>(r: () => number, xs: readonly T[]) => xs[Math.floor(r() * xs.length)];
-const int = (r: () => number, a: number, b: number) => a + Math.floor(r() * (b - a + 1));
+export const seedOf = (s: string) => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619) >>> 0; } return h; };
+export const pick = <T,>(r: () => number, xs: readonly T[]) => xs[Math.floor(r() * xs.length)];
+export const int = (r: () => number, a: number, b: number) => a + Math.floor(r() * (b - a + 1));
 
 /* ---------- pcap writer ---------- */
-const ipB = (ip: string) => Buffer.from(ip.split(".").map(Number));
-const macOf = (ip: string) => "02:00:" + ip.split(".").map(n => (+n).toString(16).padStart(2, "0")).join(":");
-const macB = (m: string) => Buffer.from(m.split(":").map(h => parseInt(h, 16)));
-function csum(b: Buffer) { let s = 0; for (let i = 0; i < b.length; i += 2) s += (b[i] << 8) + (i + 1 < b.length ? b[i + 1] : 0); while (s >> 16) s = (s & 0xffff) + (s >> 16); return ~s & 0xffff; }
+export const ipB = (ip: string) => Buffer.from(ip.split(".").map(Number));
+export const macOf = (ip: string) => "02:00:" + ip.split(".").map(n => (+n).toString(16).padStart(2, "0")).join(":");
+export const macB = (m: string) => Buffer.from(m.split(":").map(h => parseInt(h, 16)));
+export function csum(b: Buffer) { let s = 0; for (let i = 0; i < b.length; i += 2) s += (b[i] << 8) + (i + 1 < b.length ? b[i + 1] : 0); while (s >> 16) s = (s & 0xffff) + (s >> 16); return ~s & 0xffff; }
 let ipId = 1;
-function ipv4(src: string, dst: string, proto: number, payload: Buffer, ttl = 64) {
+export function ipv4(src: string, dst: string, proto: number, payload: Buffer, ttl = 64) {
   const h = Buffer.alloc(20); h[0] = 0x45; h.writeUInt16BE(20 + payload.length, 2); h.writeUInt16BE(ipId++ & 0xffff, 4); h.writeUInt16BE(0x4000, 6); h[8] = ttl; h[9] = proto; ipB(src).copy(h, 12); ipB(dst).copy(h, 16); h.writeUInt16BE(csum(h), 10);
   return Buffer.concat([h, payload]);
 }
-function l4(src: string, dst: string, proto: number, seg: Buffer, off: number) {
+export function l4(src: string, dst: string, proto: number, seg: Buffer, off: number) {
   const ph = Buffer.alloc(12); ipB(src).copy(ph, 0); ipB(dst).copy(ph, 4); ph[9] = proto; ph.writeUInt16BE(seg.length, 10);
   seg.writeUInt16BE(0, off); seg.writeUInt16BE(csum(Buffer.concat([ph, seg])) || 0xffff, off); return seg;
 }
-function tcpSeg(src: string, dst: string, sp: number, dp: number, seq: number, ack: number, flags: number, data: Buffer = Buffer.alloc(0)) {
+export function tcpSeg(src: string, dst: string, sp: number, dp: number, seq: number, ack: number, flags: number, data: Buffer = Buffer.alloc(0)) {
   const h = Buffer.alloc(20); h.writeUInt16BE(sp, 0); h.writeUInt16BE(dp, 2); h.writeUInt32BE(seq >>> 0, 4); h.writeUInt32BE(ack >>> 0, 8); h[12] = 0x50; h[13] = flags; h.writeUInt16BE(64240, 14);
   return ipv4(src, dst, 6, l4(src, dst, 6, Buffer.concat([h, data]), 16));
 }
-function udpSeg(src: string, dst: string, sp: number, dp: number, data: Buffer) {
+export function udpSeg(src: string, dst: string, sp: number, dp: number, data: Buffer) {
   const h = Buffer.alloc(8); h.writeUInt16BE(sp, 0); h.writeUInt16BE(dp, 2); h.writeUInt16BE(8 + data.length, 4);
   return ipv4(src, dst, 17, l4(src, dst, 17, Buffer.concat([h, data]), 6));
 }
-const F = { FIN: 1, SYN: 2, RST: 4, PSH: 8, ACK: 16 };
+export const F = { FIN: 1, SYN: 2, RST: 4, PSH: 8, ACK: 16 };
 export class Pcap {
   recs: Buffer[] = []; n = 0;
+  linktype: number;
+  constructor(linktype = 1) { this.linktype = linktype; }
+  /** a complete link-layer frame (Ethernet with any EtherType, or 802.11 when linktype is 105) */
+  frame(t: number, fr: Buffer) { const h = Buffer.alloc(16); h.writeUInt32LE(Math.floor(t), 0); h.writeUInt32LE(Math.round((t % 1) * 1e6) % 1000000, 4); h.writeUInt32LE(fr.length, 8); h.writeUInt32LE(fr.length, 12); this.recs.push(h, fr); this.n++; }
   add(t: number, src: string, dst: string, ipPkt: Buffer, dstMac?: string, srcMac?: string) {
     const fr = Buffer.concat([macB(dstMac ?? macOf(dst)), macB(srcMac ?? macOf(src)), Buffer.from([0x08, 0x00]), ipPkt]);
     const h = Buffer.alloc(16); h.writeUInt32LE(Math.floor(t), 0); h.writeUInt32LE(Math.round((t % 1) * 1e6) % 1000000, 4); h.writeUInt32LE(fr.length, 8); h.writeUInt32LE(fr.length, 12);
@@ -61,7 +65,7 @@ export class Pcap {
     this.tcp(t, cli, srv, sp, dp, cs, ss, F.FIN | F.ACK); this.tcp(t + gap, srv, cli, dp, sp, ss, cs + 1, F.FIN | F.ACK); this.tcp(t + 2 * gap, cli, srv, sp, dp, cs + 1, ss + 1, F.ACK);
     return t + 3 * gap;
   }
-  buf() { const g = Buffer.alloc(24); g.writeUInt32LE(0xa1b2c3d4, 0); g.writeUInt16LE(2, 4); g.writeUInt16LE(4, 6); g.writeUInt32LE(65535, 16); g.writeUInt32LE(1, 20); return Buffer.concat([g, ...this.recs]); }
+  buf() { const g = Buffer.alloc(24); g.writeUInt32LE(0xa1b2c3d4, 0); g.writeUInt16LE(2, 4); g.writeUInt16LE(4, 6); g.writeUInt32LE(65535, 16); g.writeUInt32LE(this.linktype, 20); return Buffer.concat([g, ...this.recs]); }
 }
 /* protocol payloads */
 function dnsName(n: string) { return Buffer.concat([...n.split(".").map(l => Buffer.concat([Buffer.from([l.length]), Buffer.from(l)])), Buffer.from([0])]); }

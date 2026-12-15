@@ -11,6 +11,7 @@ import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import { QE } from "../lib/query-engine/index.ts";
 import { decodeRow } from "../lib/logs/rows.ts";
 import { scoreSummary } from "../lib/summary/score.ts";
+import { OPS, GROUPS, MESSAGE, opInfo, problem, toSPL, type Filter, type Op } from "../lib/practice/filters.ts";
 import { playbook, grade, shiftMetrics, pivotQuery, fieldOf, type PAlert, type Answers, type Graded, type Closed } from "../lib/practice/model.ts";
 
 const w = window as any;
@@ -120,7 +121,7 @@ function mergedEstate(est: any, mode: string, cd: any) {
       T.rows.push(T.cols.map((c: string) => (r[c] === "" ? undefined : r[c])));
     }
   }
-  est[key] = { tables }; return est[key];
+  est[key] = { tables, splDefaults: true }; return est[key];
 }
 
 /* ===================================================================== App */
@@ -452,30 +453,43 @@ function LogSearch({ est, st, save, simNow, initial, cd }: any) {
   const [win, setWin] = useState<[number, number] | null>(null);
   const [page, setPage] = useState(1); const [per, setPer] = useState(20);
   const [tab, setTab] = useState<"events" | "stats" | "viz">("events");
-  const [fmtMode, setFmt] = useState<"list" | "raw" | "table">("list");
+  const [fmtMode, setFmt] = useState<"list" | "raw" | "table" | "summary">("list");
   const [exp, setExp] = useState<Record<string, boolean>>({});
   const [pop, setPop] = useState<string | null>(null);
   const [showFields, setShowFields] = useState(true);
   const [selected, setSelected] = useState<string[]>(["host", "source", "sourcetype"]);
+  const [allFields, setAllFields] = useState(false);
+  /* LetsDefend-style filter builder: field + operator + value rows, translated to SPL */
+  const [filters, setFilters] = useState<Filter[]>([]);
+  const [applied, setApplied] = useState<Filter[]>([]);
+  const [fOpen, setFOpen] = useState(false);
+  const fid = useRef(1);
+  useEffect(() => { const t = setTimeout(() => setApplied(filters.filter(f => !problem(f))), 300); return () => clearTimeout(t); }, [filters]);
+  const addFilter = (field = "Source Address", op: Op = "contains", value = "") => { setFilters(fs => [...fs, { id: fid.current++, field, op, value }]); setFOpen(true); };
+  const setF = (id: number, patch: Partial<Filter>) => setFilters(fs => fs.map(f => (f.id === id ? { ...f, ...patch } : f)));
   const loaded = useRef("");
+  const eff = applied.length ? toSPL(ran, applied, est && loaded.current ? new Set(QE.fields()) : undefined) : ran;
   useEffect(() => { if (initial) { setQ(initial); setRan(initial); } }, [initial]);
   const res: any = useMemo(() => {
     if (!est || (withLab(st.mode) && !cd)) return { ok: true, rows: [], cols: [], took: 0, loading: true };
     if (loaded.current !== st.mode) { QE.load(mergedEstate(est, st.mode, cd)); loaded.current = st.mode; }
-    const t0 = performance.now(); const r: any = QE.run(ran, "spl", simNow ? { maxTime: simNow / 1000 } : undefined); r.took = performance.now() - t0; return r;
-  }, [ran, st.mode, !!est, !!cd, simNow === null ? -1 : Math.floor(simNow / 30000)]);
+    const t0 = performance.now(); const r: any = QE.run(eff, "spl", simNow ? { maxTime: simNow / 1000 } : undefined); r.took = performance.now() - t0; return r;
+  }, [eff, st.mode, !!est, !!cd, simNow === null ? -1 : Math.floor(simNow / 30000)]);
   const evMode = res.ok && !res.table && (res.rows.length === 0 || res.rows[0]._raw !== undefined);
   const nowT = res.ok && res.rows.length ? Math.max(...res.rows.slice(0, 5000).map((r: any) => r._time ?? 0)) : 0;
   const rows: any[] = !res.ok ? [] : evMode ? res.rows.filter((r: any) => (!range || r._time >= nowT - range) && (!win || (r._time >= win[0] && r._time < win[1]))) : res.rows;
   useEffect(() => { setPage(1); setTab(evMode ? "events" : "stats"); }, [res, range, win]);
   const run = (qq = q) => { setQ(qq); setRan(qq); setWin(null); save((s: Store) => ({ ...s, history: [qq, ...s.history.filter(h => h !== qq)].slice(0, 15) })); };
   const addTerm = (f: string, v: unknown, neg = false) => { const term = `${neg ? "NOT " : ""}${f}="${String(v).replace(/"/g, '\\"')}"`; const parts = q.split("|"); parts[0] = parts[0].trim() + " " + term; run(parts.join(" |")); setPop(null); };
-  const disp = (r: any) => ({ host: r.Computer ?? r.host ?? r.Host ?? r.src_ip ?? "—", source: r.source ?? String(r._table).replace(/_\d+$/, ""), sourcetype: r.sourcetype });
+  const disp = (r: any) => ({ host: r.host ?? r.src_ip ?? "—", source: r.source ?? String(r._table).replace(/_\d+$/, ""), sourcetype: r.sourcetype });
+  /* one-line event summary (log-management view): time | type | source → destination | user | host */
+  const summ = (r: any) => { const pick = (k: string) => GROUPS[k].map(f => r[f]).find(v => v !== undefined && v !== null && v !== ""); const src = pick("Source Address"), dst = pick("Destination Address") ?? pick("URL / Domain"), u = pick("User"), ev = r.EventID ?? r.action ?? r.Operation ?? r.eventName ?? r.DeliveryAction;
+    return [fmt(new Date(r._time * 1000).toISOString()), String(r.index).toUpperCase(), src || dst ? `${src ?? "—"} → ${dst ?? "—"}` : null, u ? `User: ${u}` : null, `Host: ${disp(r).host}`, ev !== undefined ? String(ev) : null].filter(Boolean).join(" | "); };
   /* fields sidebar */
   const fields = useMemo(() => {
     if (!evMode) return [];
     const m = new Map<string, Map<string, number>>(); const sample = rows.slice(0, 5000);
-    for (const r of sample) for (const [k, v] of Object.entries(r)) { if (k.startsWith("_") || k.startsWith("date_") || v === undefined || v === null || v === "") continue; const x = m.get(k) ?? m.set(k, new Map()).get(k)!; const s = String(v); x.set(s, (x.get(s) ?? 0) + 1); }
+    for (const r of sample) for (const [k, v] of Object.entries(r)) { if (k.startsWith("_") || v === undefined || v === null || v === "") continue; const x = m.get(k) ?? m.set(k, new Map()).get(k)!; const s = String(v); x.set(s, (x.get(s) ?? 0) + 1); }
     return [...m].map(([k, vals]) => ({ k, n: [...vals.values()].reduce((s, x) => s + x, 0), d: vals.size, num: [...vals.keys()].every(x => /^-?\d+(\.\d+)?$/.test(x)), top: [...vals].sort((a, b) => b[1] - a[1]).slice(0, 10), cov: [...vals.values()].reduce((s, x) => s + x, 0) / Math.max(1, sample.length) })).sort((a, b) => a.k.localeCompare(b.k));
   }, [res, range, win]);
   /* timeline */
@@ -490,6 +504,35 @@ function LogSearch({ est, st, save, simNow, initial, cd }: any) {
   const terms = (ran.split("|")[0].match(/"[^"]+"|[^\s=]+=("[^"]*"|\S+)|\S+/g) ?? []).map((x: string) => x.includes("=") ? x.split("=").slice(1).join("=").replace(/"/g, "") : x.replace(/"/g, "")).filter((x: string) => x && !/^(index|sourcetype|NOT|AND|OR|\*)$/i.test(x) && !x.includes("*") && x.length > 2);
   const hl = (s: string) => { if (!terms.length) return s; const re = new RegExp("(" + terms.map((t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")", "gi"); return s.split(re).map((p, i) => (i % 2 ? <mark>{p}</mark> : p)); };
   const statCols: string[] = res.ok ? (res.cols?.length ? res.cols : Object.keys(rows[0] ?? {})).filter((c: string) => !c.startsWith("_") || c === "_time") : [];
+  const FieldEntry = ({ f }: { f: any }) => <div class="spl-fwrap" key={f.k}>
+    <button class="spl-f" onClick={() => setPop(pop === f.k ? null : f.k)} aria-expanded={pop === f.k}><span class="spl-ty">{f.num ? "#" : "a"}</span><span class="spl-fk">{f.k}</span> <span class="px-sub">{f.d}</span></button>
+    {pop === f.k && <div class="spl-pop" role="dialog" aria-label={`Values of ${f.k}`}>
+      <div class="spl-pop-h"><b>{f.k}</b><button class="px-ic spl-pop-x" aria-label="Close" onClick={() => setPop(null)}>×</button><span class="px-sub">{f.d} value{f.d === 1 ? "" : "s"}, {Math.round(f.cov * 100)}% of events</span>
+        <label><input type="checkbox" checked={selected.includes(f.k)} onChange={() => setSelected(selected.includes(f.k) ? selected.filter(x => x !== f.k) : [...selected, f.k])} /> Selected</label></div>
+      <div class="spl-pop-links"><button class="spl-link" onClick={() => run(`${ran.split("|")[0].trim()} | top limit=20 ${f.k}`)}>Top values</button><button class="spl-link" onClick={() => run(`${ran.split("|")[0].trim()} | rare ${f.k}`)}>Rare values</button><button class="spl-link" onClick={() => run(`${ran.split("|")[0].trim()} ${f.k}=* | stats count by ${f.k} | sort -count`)}>Events with this field</button><button class="spl-link" onClick={() => { addFilter(f.k, "contains"); setPop(null); }}>Filter on this field</button></div>
+      <table class="spl-vt"><thead><tr><th>Top 10 Values</th><th>Count</th><th>%</th></tr></thead>
+        <tbody>{f.top.map(([v, n]: [string, number]) => <tr><td><button class="spl-link" onClick={() => addTerm(f.k, v)} title="Add to search">{v.length > 60 ? v.slice(0, 58) + "…" : v}</button></td><td>{n}</td><td><span class="spl-pct" style={{ width: Math.round((n / f.n) * 60) + "px" }} />{((n / f.n) * 100).toFixed(1)}%</td></tr>)}</tbody></table>
+    </div>}
+  </div>;
+  const fieldNames = [...new Set([...fields.map(f => f.k), ...selected])].sort((a, b) => a.localeCompare(b));
+  const FilterPanel = () => <div class="lf-panel" role="dialog" aria-label="Filters">
+    <div class="lf-h"><b>FILTERS ({filters.length})</b><button class="px-ic" aria-label="Close filters" onClick={() => setFOpen(false)}>×</button></div>
+    {filters.length === 0 && <p class="px-sub lf-empty">No filters yet. Add one to narrow the events — each filter is translated to SPL below, so you learn the query too.</p>}
+    {filters.map(f => { const o = opInfo(f.op), pr = problem(f); return <div class="lf-row" key={f.id}>
+      <select value={f.field} onChange={e => setF(f.id, { field: (e.target as HTMLSelectElement).value })} aria-label="Field">
+        <optgroup label="Common fields">{[...Object.keys(GROUPS), MESSAGE].map(k => <option value={k}>{k}</option>)}</optgroup>
+        <optgroup label="All fields in these events">{fieldNames.map(k => <option value={k}>{k}</option>)}</optgroup>
+      </select>
+      <select value={f.op} onChange={e => setF(f.id, { op: (e.target as HTMLSelectElement).value as Op })} aria-label="Operator">{OPS.map(x => <option value={x.op} title={x.hint}>{x.label}</option>)}</select>
+      <input value={f.value} disabled={!o.needsValue} placeholder={o.needsValue ? "Value" : "—"} title={o.hint} aria-label="Value" aria-invalid={!!pr && f.value !== ""} onInput={e => setF(f.id, { value: (e.target as HTMLInputElement).value })} list={`lf-v-${f.id}`} />
+      <datalist id={`lf-v-${f.id}`}>{(fields.find(x => x.k === f.field)?.top ?? []).map(([v]: [string, number]) => <option value={v} />)}</datalist>
+      <button class="px-ic lf-x" aria-label="Remove filter" onClick={() => setFilters(fs => fs.filter(x => x.id !== f.id))}>×</button>
+      {pr && f.value !== "" && <span class="lf-err">{pr}</span>}
+      {GROUPS[f.field] && <span class="lf-map px-sub">checks: {GROUPS[f.field].join(", ")}</span>}
+    </div>; })}
+    <div class="lf-f"><button class="lf-add" onClick={() => addFilter()}>+ Add filter</button><span class="px-grow" />{filters.length > 0 && <button class="spl-link" onClick={() => setFilters([])}>Clear all</button>}</div>
+    {applied.length > 0 && <div class="lf-spl"><span class="px-sub">Same search in SPL:</span><code>{eff}</code><button class="spl-chip" onClick={() => { setFilters([]); setApplied([]); run(eff); }}>Open in search bar</button><button class="spl-chip" onClick={() => { try { navigator.clipboard?.writeText(eff); } catch { /* ignore */ } }}>Copy</button></div>}
+  </div>;
   if (res.loading) return <p class="px-empty">Loading the log estate…</p>;
   return (
     <section class="spl">
@@ -509,6 +552,11 @@ function LogSearch({ est, st, save, simNow, initial, cd }: any) {
       {st.history.length > 0 && <div class="spl-hist"><span>Recent:</span>{st.history.slice(0, 5).map((h: string) => <button class="spl-chip" onClick={() => run(h)} title={h}>{h.length > 48 ? h.slice(0, 46) + "…" : h}</button>)}</div>}
       {!res.ok ? <div class="spl-err" role="alert">Error in search: {res.error}</div> : <>
         <div class="spl-status"><span class="ok">✓</span> <b>{rows.length.toLocaleString()} {evMode ? "events" : "results"}</b> ({win ? `${fmt(new Date(win[0] * 1000).toISOString())} – ${fmt(new Date(win[1] * 1000).toISOString())}` : RANGES.find(r => r[1] === range)?.[0]}) <span class="px-sub">· {Math.round(res.took)} ms · No Event Sampling</span>{win && <button class="spl-chip" onClick={() => setWin(null)}>Zoom out</button>}</div>
+        <div class="lf-bar">
+          <button class={"lf-btn" + (fOpen ? " on" : "")} onClick={() => (filters.length ? setFOpen(!fOpen) : addFilter())} aria-expanded={fOpen}><Ico d="M3 5h18l-7 8v6l-4 2v-8z" /> Filters {filters.length > 0 && <span class="lf-n">{filters.length}</span>}</button>
+          {applied.map(f => <span class="lf-chip">{f.field} <i>{opInfo(f.op).label}</i> {opInfo(f.op).needsValue && <b>{f.value}</b>}<button aria-label={`Remove filter ${f.field}`} onClick={() => setFilters(fs => fs.filter(x => x.id !== f.id))}>×</button></span>)}
+        </div>
+        {fOpen && FilterPanel()}
         <div class="spl-tabs" role="tablist">
           <button role="tab" aria-selected={tab === "events"} class={tab === "events" ? "on" : ""} disabled={!evMode} onClick={() => setTab("events")}>Events ({evMode ? rows.length : 0})</button>
           <button role="tab" aria-selected={tab === "stats"} class={tab === "stats" ? "on" : ""} onClick={() => setTab("stats")}>Statistics {evMode ? "" : `(${rows.length})`}</button>
@@ -520,7 +568,7 @@ function LogSearch({ est, st, save, simNow, initial, cd }: any) {
             <div class="spl-tl-ax"><span>{fmt(new Date(hist.lo * 1000).toISOString())}</span><span>{fmt(new Date(hist.hi * 1000).toISOString())}</span></div>
           </div>}
           <div class="spl-tools">
-            <select value={fmtMode} onChange={e => setFmt((e.target as HTMLSelectElement).value as any)} aria-label="Format"><option value="list">List</option><option value="raw">Raw</option><option value="table">Table</option></select>
+            <select value={fmtMode} onChange={e => setFmt((e.target as HTMLSelectElement).value as any)} aria-label="Format"><option value="list">List</option><option value="raw">Raw</option><option value="table">Table</option><option value="summary">Summary</option></select>
             <select value={per} onChange={e => { setPer(+(e.target as HTMLSelectElement).value); setPage(1); }} aria-label="Events per page">{[10, 20, 50, 100].map(n => <option value={n}>{n} Per Page</option>)}</select>
             <span class="px-grow" /><Pager page={pg} pages={pages} set={setPage} />
           </div>
@@ -529,33 +577,26 @@ function LogSearch({ est, st, save, simNow, initial, cd }: any) {
               <button class="spl-link" onClick={() => setShowFields(!showFields)}>{showFields ? "‹ Hide Fields" : "›"}</button>
               {showFields && <>
                 <h4>SELECTED FIELDS</h4>
-                {selected.map(f => <div class="spl-f"><span class="spl-ty">a</span>{f} <span class="px-sub">{f === "host" ? new Set(rows.slice(0, 5000).map(r => disp(r).host)).size : f === "source" ? new Set(rows.map(r => r._table)).size : f === "sourcetype" ? new Set(rows.map(r => r.sourcetype)).size : fields.find(x => x.k === f)?.d ?? 0}</span></div>)}
+                {selected.map(k => fields.find(f => f.k === k)).filter(Boolean).map((f: any) => FieldEntry({ f }))}
                 <h4>INTERESTING FIELDS</h4>
-                {fields.filter(f => f.cov >= 0.2 || fields.length < 25).map(f => <div class="spl-fwrap">
-                  <button class="spl-f" onClick={() => setPop(pop === f.k ? null : f.k)} aria-expanded={pop === f.k}><span class="spl-ty">{f.num ? "#" : "a"}</span>{f.k} <span class="px-sub">{f.d}</span></button>
-                  {pop === f.k && <div class="spl-pop" role="dialog" aria-label={`Values of ${f.k}`}>
-                    <div class="spl-pop-h"><b>{f.k}</b><span class="px-sub">{f.d} value{f.d === 1 ? "" : "s"}, {Math.round(f.cov * 100)}% of events</span>
-                      <label><input type="checkbox" checked={selected.includes(f.k)} onChange={() => setSelected(selected.includes(f.k) ? selected.filter(x => x !== f.k) : [...selected, f.k])} /> Selected</label></div>
-                    <div class="spl-pop-links"><button class="spl-link" onClick={() => run(`${ran.split("|")[0].trim()} | top limit=20 ${f.k}`)}>Top values</button><button class="spl-link" onClick={() => run(`${ran.split("|")[0].trim()} | rare ${f.k}`)}>Rare values</button><button class="spl-link" onClick={() => run(`${ran.split("|")[0].trim()} | stats count by ${f.k}`)}>Events with this field</button></div>
-                    <table class="spl-vt"><thead><tr><th>Top 10 Values</th><th>Count</th><th>%</th></tr></thead>
-                      <tbody>{f.top.map(([v, n]) => <tr><td><button class="spl-link" onClick={() => addTerm(f.k, v)} title="Add to search">{v.length > 60 ? v.slice(0, 58) + "…" : v}</button></td><td>{n}</td><td><span class="spl-pct" style={{ width: Math.round((n / f.n) * 60) + "px" }} />{((n / f.n) * 100).toFixed(1)}%</td></tr>)}</tbody></table>
-                  </div>}
-                </div>)}
-                {fields.some(f => f.cov < 0.2) && fields.length >= 25 && <p class="px-sub">+{fields.filter(f => f.cov < 0.2).length} more fields (in under 20% of events)</p>}
+                {fields.filter(f => !selected.includes(f.k) && (allFields || f.cov >= 0.2 || fields.length < 25)).map(f => FieldEntry({ f }))}
+                {fields.length >= 25 && fields.some(f => f.cov < 0.2 && !selected.includes(f.k)) && <button class="spl-link spl-more" onClick={() => setAllFields(!allFields)} aria-expanded={allFields}>{allFields ? "− Show only interesting fields" : `+${fields.filter(f => f.cov < 0.2 && !selected.includes(f.k)).length} more fields (in under 20% of events)`}</button>}
               </>}
             </aside>
             <div class="spl-events">
               {fmtMode === "table" ? <div class="px-tw"><table class="px-t spl-tt"><thead><tr><th>_time</th>{[...new Set(["host", ...selected.filter(s => s !== "host" && s !== "source" && s !== "sourcetype")])].map(c => <th>{c}</th>)}<th>_raw</th></tr></thead>
                 <tbody>{rows.slice((pg - 1) * per, pg * per).map(r => <tr><td class="px-nowrap">{fmt(new Date(r._time * 1000).toISOString())}</td>{[...new Set(["host", ...selected.filter(s => s !== "host" && s !== "source" && s !== "sourcetype")])].map(c => <td>{c === "host" ? disp(r).host : r[c] ?? ""}</td>)}<td class="px-mono">{hl(r._raw)}</td></tr>)}</tbody></table></div>
+              : rows.length === 0 ? <p class="px-empty">No events match.{applied.length > 0 && <> Your {applied.length} filter{applied.length > 1 ? "s" : ""} may be too narrow — <button class="spl-link" onClick={() => setFilters(fs => fs.slice(0, -1))}>remove the last filter</button> or <button class="spl-link" onClick={() => setFilters([])}>clear all</button>.</>}</p>
               : <table class="spl-ev"><thead><tr><th aria-label="Expand">i</th><th>Time</th><th>Event</th></tr></thead>
                 <tbody>{rows.slice((pg - 1) * per, pg * per).map(r => { const id = r._table + r._id + r._time; const d = disp(r); return (
                   <tr>
                     <td><button class="px-ic" aria-label="Show event fields" aria-expanded={!!exp[id]} onClick={() => setExp({ ...exp, [id]: !exp[id] })}>{exp[id] ? "▾" : "▸"}</button></td>
                     <td class="spl-time">{fmtSplunk(r._time)}</td>
-                    <td><div class="spl-raw">{fmtMode === "raw" ? hl(r._raw) : hl(r._raw.length > 420 && !exp[id] ? r._raw.slice(0, 420) + " …" : r._raw)}</div>
-                      {fmtMode === "list" && <div class="spl-meta">{selected.map(s => <span><span class="px-sub">{s} =</span> <button class="spl-link" onClick={() => addTerm(s === "source" ? "sourcetype" : s, s === "source" ? r.sourcetype : (d as any)[s] ?? r[s])}>{String((d as any)[s] ?? r[s] ?? "")}</button></span>)}</div>}
+                    <td>{fmtMode === "summary" ? <div class="spl-sum">{hl(summ(r))}</div> : <div class="spl-raw">{fmtMode === "raw" ? hl(r._raw) : hl(r._raw.length > 420 && !exp[id] ? r._raw.slice(0, 420) + " …" : r._raw)}</div>}
+                      {fmtMode === "list" && <div class="spl-meta">{selected.map(s => <span><span class="px-sub">{s} =</span> <button class="spl-link" onClick={() => r[s] !== undefined ? addTerm(s, r[s]) : undefined}>{String((d as any)[s] ?? r[s] ?? "")}</button></span>)}</div>}
+                      {exp[id] && fmtMode === "summary" && <div class="spl-raw spl-sumraw">{hl(r._raw)}</div>}
                       {exp[id] && <table class="spl-evf"><thead><tr><th>Field</th><th>Value</th><th>Actions</th></tr></thead><tbody>
-                        {Object.entries(r).filter(([k, v]) => !k.startsWith("_") && !k.startsWith("date_") && v !== undefined && v !== null && v !== "").map(([k, v]) => [k === "_table" ? "source" : k, v] as [string, any]).map(([k, v]) => <tr><td>{k}</td><td class="px-mono">{String(v)}</td><td><button class="spl-link" onClick={() => addTerm(k, v)}>+ add</button> <button class="spl-link" onClick={() => addTerm(k, v, true)}>− exclude</button></td></tr>)}
+                        {Object.entries(r).filter(([k, v]) => !k.startsWith("_") && !k.startsWith("date_") && v !== undefined && v !== null && v !== "").map(([k, v]) => [k === "_table" ? "source" : k, v] as [string, any]).map(([k, v]) => <tr><td>{k}</td><td class="px-mono">{String(v)}</td><td class="px-nowrap"><button class="spl-link" onClick={() => addTerm(k, v)}>+ add</button> <button class="spl-link" onClick={() => addTerm(k, v, true)}>− exclude</button> <button class="spl-link" onClick={() => addFilter(k, "equals", String(v))}>⧩ filter</button></td></tr>)}
                       </tbody></table>}
                     </td>
                   </tr>); })}</tbody></table>}

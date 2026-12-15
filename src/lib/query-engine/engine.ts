@@ -29,13 +29,15 @@ const QE = (() => {
         { const d = new Date(o._time * 1000); o.date_hour = d.getUTCHours(); o.date_wday = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"][d.getUTCDay()]; }
         if (o._time > now) now = o._time;
         o._raw = t.cols.filter(c => o[c] !== undefined).map(c => c + "=" + o[c]).join(" ");
+        /* opt-in Splunk default fields (SentinelDesk SIEM): every event gets host and source, without changing _raw */
+        if (est.splDefaults) { if (o.host === undefined) { const h = o.Computer ?? o.Host ?? o.Server ?? o.DeviceName; if (h !== undefined) o.host = h; } if (o.source === undefined) o.source = name.replace(/_\d+$/, ""); }
         n++;
         return o;
       });
       tables[name] = { name, index: t.index, sourcetype: t.sourcetype, cols: t.cols, rows };
       t.cols.forEach(c => FIELDS.add(c));
     }
-    ["_time", "_raw", "index", "sourcetype", "_table", "date_hour", "date_wday"].forEach(f => FIELDS.add(f));
+    ["_time", "_raw", "index", "sourcetype", "_table", "date_hour", "date_wday", ...(est.splDefaults ? ["host", "source"] : [])].forEach(f => FIELDS.add(f));
     FIELDS.forEach(f => FIELD_LC[f.toLowerCase()] = f);
     DB = { tables, now: now + 60, all: Object.values(tables).flatMap(t => t.rows), count: n };
     return DB;

@@ -3,7 +3,7 @@ import { QE as engine, TERM as term } from "./engine.ts";
 
 export type Lang = "spl" | "kql" | "sigma";
 export interface EstateTable { index: string; sourcetype: string; cols: string[]; rows: unknown[][]; dicts?: Record<string, string[]> }
-export interface Estate { start?: string; end?: string; tables: Record<string, EstateTable> }
+export interface Estate { start?: string; end?: string; tables: Record<string, EstateTable>; /** add Splunk default fields host/source to every event */ splDefaults?: boolean }
 export interface QueryOk { ok: true; lang: Lang; cols: string[]; rows: Record<string, unknown>[]; warn: string[]; ms: number; [k: string]: unknown }
 export interface QueryErr { ok: false; lang: Lang; error: string; warn: string[] }
 export type QueryResult = QueryOk | QueryErr;

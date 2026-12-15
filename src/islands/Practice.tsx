@@ -541,7 +541,12 @@ function LogSearch({ est, st, save, simNow, initial, cd }: any) {
         <span class="px-grow" />
         <span class="spl-ds">{st.mode === "all" ? "All data: every shift, the lab estate and CaseDesk evidence (index=casedesk)" : st.mode.startsWith("CD-") ? `Lab estate + ${st.mode} case evidence` : `Shift ${st.mode}`}</span>
       </div>
-      <h1 class="spl-h">New Search</h1>
+      <div class="lf-bar"><span class="lf-lab">Quick filters <small>(beginner)</small></span>
+        <button class={"lf-btn" + (fOpen ? " on" : "")} onClick={() => (filters.length ? setFOpen(!fOpen) : addFilter())} aria-expanded={fOpen}><Ico d="M3 5h18l-7 8v6l-4 2v-8z" /> Filters {filters.length > 0 && <span class="lf-n">{filters.length}</span>}</button>
+        {applied.map(f => <span class="lf-chip">{f.field} <i>{opInfo(f.op).label}</i> {opInfo(f.op).needsValue && <b>{f.value}</b>}<button aria-label={`Remove filter ${f.field}`} onClick={() => setFilters(fs => fs.filter(x => x.id !== f.id))}>×</button></span>)}
+      </div>
+      {fOpen && FilterPanel()}
+      <h1 class="spl-h">New Search <small class="spl-hsub">SPL — the way real Splunk works</small></h1>
       <form class="spl-search" onSubmit={e => { e.preventDefault(); run(); }}>
         <span class="spl-gt" aria-hidden="true">&gt;</span>
         <textarea rows={Math.min(4, q.split("\n").length)} value={q} onInput={e => setQ((e.target as HTMLTextAreaElement).value)} onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); run(); } }} aria-label="Search query (SPL)" spellcheck={false} />
@@ -552,11 +557,6 @@ function LogSearch({ est, st, save, simNow, initial, cd }: any) {
       {st.history.length > 0 && <div class="spl-hist"><span>Recent:</span>{st.history.slice(0, 5).map((h: string) => <button class="spl-chip" onClick={() => run(h)} title={h}>{h.length > 48 ? h.slice(0, 46) + "…" : h}</button>)}</div>}
       {!res.ok ? <div class="spl-err" role="alert">Error in search: {res.error}</div> : <>
         <div class="spl-status"><span class="ok">✓</span> <b>{rows.length.toLocaleString()} {evMode ? "events" : "results"}</b> ({win ? `${fmt(new Date(win[0] * 1000).toISOString())} – ${fmt(new Date(win[1] * 1000).toISOString())}` : RANGES.find(r => r[1] === range)?.[0]}) <span class="px-sub">· {Math.round(res.took)} ms · No Event Sampling</span>{win && <button class="spl-chip" onClick={() => setWin(null)}>Zoom out</button>}</div>
-        <div class="lf-bar">
-          <button class={"lf-btn" + (fOpen ? " on" : "")} onClick={() => (filters.length ? setFOpen(!fOpen) : addFilter())} aria-expanded={fOpen}><Ico d="M3 5h18l-7 8v6l-4 2v-8z" /> Filters {filters.length > 0 && <span class="lf-n">{filters.length}</span>}</button>
-          {applied.map(f => <span class="lf-chip">{f.field} <i>{opInfo(f.op).label}</i> {opInfo(f.op).needsValue && <b>{f.value}</b>}<button aria-label={`Remove filter ${f.field}`} onClick={() => setFilters(fs => fs.filter(x => x.id !== f.id))}>×</button></span>)}
-        </div>
-        {fOpen && FilterPanel()}
         <div class="spl-tabs" role="tablist">
           <button role="tab" aria-selected={tab === "events"} class={tab === "events" ? "on" : ""} disabled={!evMode} onClick={() => setTab("events")}>Events ({evMode ? rows.length : 0})</button>
           <button role="tab" aria-selected={tab === "stats"} class={tab === "stats" ? "on" : ""} onClick={() => setTab("stats")}>Statistics {evMode ? "" : `(${rows.length})`}</button>

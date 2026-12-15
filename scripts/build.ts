@@ -44,6 +44,14 @@ for (const f of walk(DIST)) {
   const pos = charset ? at + charset[0].length : at;
   fs.writeFileSync(f, html.slice(0, pos) + `<script src="${prefix}assets/islands/storage-guard.js"></script>` + html.slice(pos)); guarded++;
 }
+/* sitemap.xml for search engines: every real page (redirect stubs and 404 left out). The github.io root repo's
+   robots.txt and sitemap index point at it, because crawlers only read those at the root of the host. */
+const SITE = (process.env.SITE_URL || "https://ahmed-emad-nasr.github.io/cyber-defense-academy-framework/").replace(/\/?$/, "/");
+const today = new Date().toISOString().slice(0, 10);
+const urls = walk(DIST).filter(f => f.endsWith(".html") && !/(^|[\\/])(404|_[^\\/]*)\.html$/.test(f)).filter(f => !/http-equiv="refresh"/i.test(fs.readFileSync(f, "utf8").slice(0, 2000)))
+  .map(f => path.relative(DIST, f).split(path.sep).join("/")).sort((a, b) => (a === "index.html" ? -1 : b === "index.html" ? 1 : a.split("/").length - b.split("/").length || a.localeCompare(b)));
+const esc = (u: string) => u.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+fs.writeFileSync(path.join(DIST, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${esc(SITE + (u === "index.html" ? "" : encodeURI(u)))}</loc><lastmod>${today}</lastmod>${u.includes("/") ? "" : "<priority>0.8</priority>"}</url>`).join("\n")}\n</urlset>\n`);
 const sw = writeServiceWorker(DIST); // re-run on the final file list (adds routes.html)
 const pages = walk(DIST).filter(f => f.endsWith(".html")).length;
-console.log(`build: dist/ ready — ${pages} HTML pages (${guarded} with the storage guard), service worker ${sw.cache} (${sw.count} files)`);
+console.log(`build: dist/ ready — ${pages} HTML pages (${guarded} with the storage guard, ${urls.length} in sitemap.xml), service worker ${sw.cache} (${sw.count} files)`);

@@ -18,6 +18,7 @@ import { buildSummaries } from "../src/lib/summary/build.ts";
 import { detections, testCases } from "../src/data/detections.ts";
 import { buildSocData } from "../src/lib/soc/build.ts";
 import { buildPractice } from "../src/lib/practice/build.ts";
+import { buildCaseDesk } from "../src/lib/practice/casedesk.ts";
 
 export const ROOT = path.resolve(import.meta.dirname, "..");
 const LEG = path.join(ROOT, "legacy");
@@ -123,7 +124,14 @@ export function generateLegacyData(data: Record<string, any>) {
   const socData = buildSocData(data, reg);
   write("assets/data/soc.js", `${COPYRIGHT}\nwindow.CDA_SOC=${json({ ...socData, rules: detections().rules.map(r => r.id) })};\n`);
   /* Phase 10b: SOC Practice console (alert queue, case playbooks, shift dashboard) */
-  write("assets/data/practice.js", `${COPYRIGHT}\nwindow.CDA_PRACTICE=${json(buildPractice(data, new Map(socData.alerts.map((a: any) => [a.k, a.ev]))))};\n`);
+  const practice = buildPractice(data, new Map(socData.alerts.map((a: any) => [a.k, a.ev])));
+  /* Phase 10c: CaseDesk cases join the same platform (queue alerts here, evidence in a lazy file) */
+  const cd = buildCaseDesk(data["cases/_order.json"].files.flatMap((o: { file: string }) => data[`cases/${o.file}.json`]));
+  const cdAttack = { ...data["attack/attack.json"].enterprise.techniques };
+  for (const a of cd.alerts) { a.mitre = a.mitre.filter(t => cdAttack[t]); for (const t of a.mitre) (practice.attack as any)[t] ??= cdAttack[t].name; }
+  practice.alerts.push(...cd.alerts); (practice.scenarios as any[]).push(...cd.scenarios);
+  write("assets/data/practice.js", `${COPYRIGHT}\nwindow.CDA_PRACTICE=${json(practice)};\n`);
+  write("assets/data/practice-cd.js", `${COPYRIGHT}\nwindow.CDA_PRACTICE_CD=${json({ ev: cd.ev, logs: cd.logs, emails: cd.emails, hosts: cd.hosts, intel: cd.intel, sandbox: cd.sandbox })};\n`);
 
   /* Phase 8: hands-on labs (new purple/analysis labs + the original DFIR labs) */
   write("assets/data/labs.js", `${COPYRIGHT}\nwindow.CDA_LABS=${json({ labs: data["training/labs.json"].labs, dfir: data["training/dfir.json"] })};\n`);

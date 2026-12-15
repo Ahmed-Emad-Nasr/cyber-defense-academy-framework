@@ -46,3 +46,18 @@ test("derivations: direction, blocked, defanged artifacts, metrics", () => {
   const m = shiftMetrics([a], [{ k: a.k, owned: 0, closed: 12 * 6e4, verdict: "TP", points: 40, correct: true }]);
   assert.equal(m.closed, 1); assert.equal(m.mttr, 12); assert.equal(m.points, 40); assert.equal(m.highPct, 100);
 });
+
+test("CaseDesk cases join the unified queue with their exact classification and evidence", async () => {
+  const { buildCaseDesk } = await import("../../src/lib/practice/casedesk.ts");
+  const cases = d["cases/_order.json"].files.flatMap((o: any) => d[`cases/${o.file}.json`]);
+  const cd = buildCaseDesk(cases);
+  assert.equal(cd.alerts.length, cases.length);
+  for (const a of cd.alerts) {
+    const S = playbook(a); const cl = S.find(s => s.id === "classify");
+    assert.ok(cl && cl.options!.includes(cl.answer as string), a.k);
+    const ans: Record<string, string> = { artifacts: a.truth.iocs.join("\n") }; for (const s of S) if (s.kind === "choice") ans[s.id] = s.answer as string;
+    assert.equal(grade(a, ans, a.truth.v).points, grade(a, ans, a.truth.v).max, a.k);
+    assert.ok(cd.ev[a.k].raw || cd.ev[a.k].view, `${a.k} has evidence`);
+  }
+  assert.ok(cd.logs.length > 1500 && cd.emails.length >= 100 && Object.keys(cd.hosts).length > 50);
+});

@@ -600,3 +600,16 @@ test.describe("SOC practice range (Phase 10b)", () => {
     expect(errors).toEqual([]);
   });
 });
+
+test("unified platform: a CaseDesk case is worked in SentinelDesk with its evidence (Phase 10c)", async ({ page }) => {
+  const errors = trackErrors(page);
+  await page.goto(FILE + "practice.html#case/" + encodeURIComponent("CD#E06"));
+  await expect(page.locator(".px-case")).toContainText("Raw evidence");
+  await page.goto(FILE + "practice.html#logs/" + encodeURIComponent("index=casedesk case=E06"));
+  await expect(page.locator(".spl-status")).toContainText("events");
+  await page.goto(FILE + "practice.html#endpoint/WS-LOG-05");
+  await expect(page.locator(".edr-t")).toContainText("mshta.exe");
+  await page.goto(FILE + "investigations.html#home");
+  await expect(page.locator('[data-href="practice.html#logs"]')).toBeVisible();
+  expect(errors).toEqual([]);
+});

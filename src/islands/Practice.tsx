@@ -52,22 +52,42 @@ function useEstates(need: boolean) {
   }, [need]);
   return ok ? w.CDA_DET_DATA : null;
 }
+function useCD(need: boolean) {
+  const [ok, setOk] = useState(!!w.CDA_PRACTICE_CD);
+  useEffect(() => { if (!need || ok) return; const s = document.createElement("script"); s.src = (w.CDA_ROOT ?? "") + "assets/data/practice-cd.js"; s.onload = () => setOk(true); document.head.appendChild(s); }, [need]);
+  return ok ? w.CDA_PRACTICE_CD : null;
+}
+const withLab = (mode: string) => mode === "all" || mode.startsWith("CD-");
 function rowsFor(est: any, mode: string): Row[] {
   const key = "__rows_" + mode; if (est[key]) return est[key];
   const out: Row[] = [];
-  for (const s of est.scenarios) { if (mode !== "all" && s.id !== mode) continue; for (const [table, tb] of Object.entries(s.estate.tables) as [string, any][]) for (const raw of tb.rows) { const r = decodeRow(tb, raw); out.push({ sc: s.id, table, r, t: tsec(r) }); } }
+  const srcs = [...est.scenarios.filter((s: any) => mode === "all" || s.id === mode), ...(withLab(mode) && est.lab ? [{ id: "LAB", estate: est.lab }] : [])];
+  for (const s of srcs) for (const [table, tb] of Object.entries(s.estate.tables) as [string, any][]) for (const raw of tb.rows) { const r = decodeRow(tb, raw); out.push({ sc: s.id, table, r, t: tsec(r) }); }
   out.sort((a, b) => b.t - a.t); est[key] = out; return out;
 }
-function mergedEstate(est: any, mode: string) {
-  const key = "__est_" + mode; if (est[key]) return est[key];
+function mergedEstate(est: any, mode: string, cd: any) {
+  const key = "__est_" + mode + (cd ? "_cd" : ""); if (est[key]) return est[key];
   const tables: Record<string, any> = {};
-  for (const s of est.scenarios) {
-    if (mode !== "all" && s.id !== mode) continue;
+  const srcs = [...est.scenarios.filter((s: any) => mode === "all" || s.id === mode), ...(withLab(mode) && est.lab ? [{ id: "LAB", estate: est.lab }] : [])];
+  for (const s of srcs) {
     for (const [name, tb] of Object.entries(s.estate.tables) as [string, any][]) {
       let k = name; let n = 2; while (tables[k] && (tables[k].index !== tb.index || tables[k].sourcetype !== tb.sourcetype)) k = `${name}_${n++}`;
       const T = (tables[k] ??= { index: tb.index, sourcetype: tb.sourcetype, cols: [] as string[], rows: [] as unknown[][] });
       for (const c of tb.cols) if (!T.cols.includes(c)) { T.cols.push(c); T.rows.forEach((r: unknown[]) => r.push(undefined)); }
       for (const raw of tb.rows) { const r = decodeRow(tb, raw); T.rows.push(T.cols.map((c: string) => (r[c] === null ? undefined : r[c]))); }
+    }
+  }
+  /* CaseDesk evidence: raw lines and log views of every case, searchable as index=casedesk */
+  if (cd && withLab(mode)) {
+    const tier = mode.startsWith("CD-") ? mode : null; const allowed = tier ? new Set((w.CDA_PRACTICE.alerts as PAlert[]).filter(a => a.sc === tier).map(a => (a as any).cd)) : null;
+    for (const l of cd.logs as any[]) {
+      if (allowed && !allowed.has(l.case)) continue;
+      const name = "CaseDesk_" + l.sourcetype.split(":")[1];
+      const T = (tables[name] ??= { index: "casedesk", sourcetype: l.sourcetype, cols: ["TimeGenerated", "case", "host", "user", "source"], rows: [] as unknown[][] });
+      const r: Record<string, unknown> = { ...l, TimeGenerated: l.t, message: l._raw };
+      delete r._raw; delete r.t; delete r.n; delete r.sourcetype;
+      for (const c of Object.keys(r)) if (!T.cols.includes(c)) { T.cols.push(c); T.rows.forEach((x: unknown[]) => x.push(undefined)); }
+      T.rows.push(T.cols.map((c: string) => (r[c] === "" ? undefined : r[c])));
     }
   }
   est[key] = { tables }; return est[key];
@@ -87,14 +107,15 @@ export function PracticeApp({ P, soc }: { P: any; soc: any }) {
 
   const [view, arg] = route.split("/") as [View, string | undefined];
   const scen = st.mode === "all" ? null : P.scenarios.find((s: any) => s.id === st.mode);
-  const simNow = scen && st.shiftStart ? Date.parse(scen.start) + (now - st.shiftStart) * st.speed : null;
+  const simNow = scen && !scen.queue && st.shiftStart ? Date.parse(scen.start) + (now - st.shiftStart) * st.speed : null;
   const pool: PAlert[] = useMemo(() => (scen ? P.alerts.filter((a: PAlert) => a.sc === scen.id) : P.alerts), [st.mode]);
-  const visible = useMemo(() => (simNow === null ? (scen ? [] : pool) : pool.filter(a => Date.parse(a.t) <= simNow)).slice().sort((a, b) => b.t.localeCompare(a.t)), [pool, simNow === null ? -1 : Math.floor(simNow / 5000)]);
+  const visible = useMemo(() => (simNow === null ? (scen && !scen.queue ? [] : pool) : pool.filter(a => Date.parse(a.t) <= simNow)).slice().sort((a, b) => b.t.localeCompare(a.t)), [pool, simNow === null ? -1 : Math.floor(simNow / 5000)]);
   const byK = useMemo(() => new Map<string, PAlert>(P.alerts.map((a: PAlert) => [a.k, a])), []);
   const points = Object.values(st.closed).reduce((s, c) => s + c.points, 0);
   const needEst = ["logs", "endpoint", "email"].includes(view);
   const est = useEstates(needEst);
-  const ctx = { P, soc, st, save, setToast, byK, pool, visible, est, scen, simNow };
+  const cd = useCD(needEst || ["case", "ti", "sandbox"].includes(view));
+  const ctx = { P, soc, st, save, setToast, byK, pool, visible, est, scen, simNow, cd };
 
   const take = (k: string) => { save(s => ({ ...s, owned: { ...s.owned, [k]: Date.now() } })); mirror("assign", k); setToast("Alert assigned to you — it is now in the Investigation channel."); };
   const NAV: [View, string, string][] = [["dashboard", "Dashboard", I.dash], ["monitoring", "Monitoring", I.mon], ["logs", "Log Search", I.logs], ["cases", "Case Management", I.cases], ["endpoint", "Endpoint Security", I.edr], ["ti", "Threat Intel", I.ti], ["email", "Email Gateway", I.mail], ["sandbox", "Sandbox", I.box], ["reports", "Case Reports", I.rep], ["docs", "Documentation", I.doc]];
@@ -112,10 +133,11 @@ export function PracticeApp({ P, soc }: { P: any; soc: any }) {
           <label class="px-mode">Queue&nbsp;
             <select value={st.mode} onChange={e => { const m = (e.target as HTMLSelectElement).value; save(s => ({ ...s, mode: m, shiftStart: undefined })); }}>
               <option value="all">Practice — all alerts ({P.alerts.length})</option>
-              {P.scenarios.map((s: any) => <option value={s.id}>Shift {s.id} · {s.title}</option>)}
+              <optgroup label="CaseDesk queues">{P.scenarios.filter((s: any) => s.queue).map((s: any) => <option value={s.id}>{s.title}</option>)}</optgroup>
+              <optgroup label="Live shifts (scenarios against the clock)">{P.scenarios.filter((s: any) => !s.queue).map((s: any) => <option value={s.id}>Shift {s.id} · {s.title}</option>)}</optgroup>
             </select>
           </label>
-          {scen && <ShiftClock scen={scen} st={st} save={save} simNow={simNow} />}
+          {scen && !scen.queue && <ShiftClock scen={scen} st={st} save={save} simNow={simNow} />}
           <span class="px-grow" />
           <span class="px-pts" title="Points collected">★ {points} pts</span>
           <span class="px-user" title="Analyst">{me()}</span>
@@ -158,7 +180,7 @@ function ShiftClock({ scen, st, save, simNow }: any) {
 
 /* ============================================================ Monitoring */
 function AlertDetails({ a, P }: { a: PAlert; P: any }) {
-  const rows: [string, any][] = [["EventID", a.id], ["Event Time", fmt(a.t)], ["Rule", a.rule], ["Role", a.role], ["Alert Type", a.type], ["Difficulty", a.diff]];
+  const rows: [string, any][] = [["EventID", (a as any).label ?? a.id], ["Event Time", fmt(a.t)], ["Rule", a.rule], ["Role", a.role], ["Alert Type", a.type], ["Difficulty", a.diff]];
   const extra = a.f.filter(([k]) => !/^(datasource|timestamp)$/i.test(k));
   return (
     <dl class="px-dl">
@@ -175,7 +197,7 @@ function Monitoring({ visible, st, take, tab, P, scen, simNow }: any) {
   const [q, setQ] = useState(""); const [sev, setSev] = useState(""); const [type, setType] = useState(""); const [page, setPage] = useState(1);
   const ch = tab === "investigation" ? "investigation" : tab === "closed" ? "closed" : "main";
   const list = (visible as PAlert[]).filter(a => ch === "main" ? !st.owned[a.k] && !st.closed[a.k] : ch === "investigation" ? st.owned[a.k] && !st.closed[a.k] : st.closed[a.k])
-    .filter(a => (!sev || a.sev === sev) && (!type || a.type === type) && (!q || `${a.rule} ${a.id} ${a.f.map(x => x[1]).join(" ")}`.toLowerCase().includes(q.toLowerCase())));
+    .filter(a => (!sev || a.sev === sev) && (!type || a.type === type) && (!q || `${a.rule} ${a.id} ${(a as any).label ?? ""} ${a.f.map(x => x[1]).join(" ")}`.toLowerCase().includes(q.toLowerCase())));
   const types = [...new Set((visible as PAlert[]).map(a => a.type))].sort();
   const PER = 10, pages = Math.max(1, Math.ceil(list.length / PER)), pg = Math.min(page, pages);
   useEffect(() => setPage(1), [ch, q, sev, type]);
@@ -186,7 +208,7 @@ function Monitoring({ visible, st, take, tab, P, scen, simNow }: any) {
         {[["main", "Main Queue"], ["investigation", "Investigation Channel"], ["closed", "Closed Alerts"]].map(([k, l]) => <a role="tab" aria-selected={ch === k} class={ch === k ? "on" : ""} href={"#monitoring/" + k}>{l} <span class="px-count">{count(k)}</span></a>)}
       </div>
       <div class="px-panel">
-        {scen && !simNow && <p class="px-empty">Shift {scen.id} is ready — <b>{scen.title}</b>. {scen.blurb} Press <b>▶ Start shift</b> in the top bar; alerts arrive as the shift clock runs.</p>}
+        {scen && !scen.queue && !simNow && <p class="px-empty">Shift {scen.id} is ready — <b>{scen.title}</b>. {scen.blurb} Press <b>▶ Start shift</b> in the top bar; alerts arrive as the shift clock runs.</p>}
         <div class="px-filters">
           <input type="search" placeholder="Search rule, EventID, host, IP…" value={q} onInput={e => setQ((e.target as HTMLInputElement).value)} aria-label="Search alerts" />
           <select value={sev} onChange={e => setSev((e.target as HTMLSelectElement).value)} aria-label="Severity"><option value="">All severities</option>{["CRITICAL", "HIGH", "MEDIUM", "LOW"].map(s => <option value={s}>{sevName(s)}</option>)}</select>
@@ -199,7 +221,7 @@ function Monitoring({ visible, st, take, tab, P, scen, simNow }: any) {
               {list.slice((pg - 1) * PER, pg * PER).map((a: PAlert) => <>
                 <tr class={open[a.k] ? "open" : ""}>
                   <td><button class="px-ic" aria-label={open[a.k] ? "Collapse" : "Expand"} aria-expanded={!!open[a.k]} onClick={() => setOpen({ ...open, [a.k]: !open[a.k] })}><span style={{ display: "inline-block", transform: open[a.k] ? "rotate(180deg)" : "" }}><Ico d={I.chev} /></span></button></td>
-                  <td style={{ color: SEVC[a.sev] }}>{sevName(a.sev)}</td><td class="px-nowrap">{fmt(a.t)}</td><td>{a.rule}</td><td>{a.id}</td><td>{a.type}</td>
+                  <td style={{ color: SEVC[a.sev] }}>{sevName(a.sev)}</td><td class="px-nowrap">{fmt(a.t)}</td><td>{a.rule}</td><td>{(a as any).label ?? a.id}</td><td>{a.type}</td>
                   <td>{ch === "main" ? <button class="px-ic" title="Take ownership" aria-label={`Take ownership of ${a.id}`} onClick={() => take(a.k)}><Ico d={I.own} /></button>
                     : ch === "investigation" ? <a class="px-ic" title="Open case" aria-label={`Open case for ${a.id}`} href={"#case/" + encodeURIComponent(a.k)}><Ico d={I.case} /></a>
                     : <a href={"#case/" + encodeURIComponent(a.k)} class={"px-res " + (st.closed[a.k].correct ? "ok" : "bad")}>{st.closed[a.k].correct ? "✓ Correct" : "✗ Incorrect"} · {st.closed[a.k].points} pts</a>}</td>
@@ -249,7 +271,7 @@ function Cases({ st, byK }: any) {
   );
 }
 
-function CaseView({ a, st, save, P, take, setToast }: { a: PAlert; [k: string]: any }) {
+function CaseView({ a, st, save, P, take, setToast, cd }: { a: PAlert; [k: string]: any }) {
   const steps = useMemo(() => playbook(a), [a.k]);
   const ans: Answers = st.answers[a.k] ?? {};
   const closed: CaseRec | undefined = st.closed[a.k];
@@ -257,6 +279,7 @@ function CaseView({ a, st, save, P, take, setToast }: { a: PAlert; [k: string]: 
   const [verdict, setVerdict] = useState<"" | "TP" | "FP">("");
   const setAns = (id: string, v: string) => save((s: Store) => ({ ...s, answers: { ...s.answers, [a.k]: { ...(s.answers[a.k] ?? {}), [id]: v } } }));
   const scen = P.scenarios.find((s: any) => s.id === a.sc);
+  const E = cd?.ev?.[a.k];
   const owned = st.owned[a.k];
   const hash = fieldOf(a, /hash|sha256/i) ?? (a.f.map(x => x[1]).join(" ").match(/\b[a-f0-9]{64}\b/i) ?? [])[0];
   const host = fieldOf(a, /^host(name)?$/i, /^computer$/i, /^device$/i);
@@ -273,12 +296,13 @@ function CaseView({ a, st, save, P, take, setToast }: { a: PAlert; [k: string]: 
   return (
     <section>
       <a class="px-back" href="#monitoring/investigation"><Ico d={I.back} /> Investigation Channel</a>
-      <h1 class="px-h"><span style={{ color: SEVC[a.sev] }}>●</span> {a.rule} <small class="px-sub">EventID {a.id}</small></h1>
+      <h1 class="px-h"><span style={{ color: SEVC[a.sev] }}>●</span> {a.rule} <small class="px-sub">EventID {(a as any).label ?? a.id}</small></h1>
       <div class="px-case">
         <div>
           <details class="px-panel" open={!owned || !!closed}><summary><b>Alert details</b></summary><AlertDetails a={a} P={P} /></details>
+          {(a as any).cd && (E ? <Evidence E={E} /> : <p class="px-sub">Loading case evidence…</p>)}
           {!owned && !closed ? <div class="px-panel"><p>Take ownership before you work the case.</p><button class="px-btn pri" onClick={() => take(a.k)}>Take ownership</button></div>
-          : closed ? <Result a={a} c={closed} reopen={reopen} />
+          : closed ? <Result a={a} c={closed} reopen={reopen} E={E} />
           : <div class="px-panel px-pb">
               <ol class="px-steps">{[...steps, { id: "close", title: "Close alert" }].map((s, j) => <li class={(j === i ? "on " : "") + ((s.id === "close" ? verdict : ans[s.id]) ? "done" : "")}><button onClick={() => setI(j)}>{j + 1}. {s.title}</button></li>)}</ol>
               {i < steps.length ? (() => { const s = steps[i]; return (
@@ -286,6 +310,7 @@ function CaseView({ a, st, save, P, take, setToast }: { a: PAlert; [k: string]: 
                   <h2>{s.title}</h2><p class="px-sub">{s.help}</p>
                   {s.kind === "choice" && <div class="px-opts" role="radiogroup" aria-label={s.title}>{s.options!.map(o => <label class={ans[s.id] === o ? "on" : ""}><input type="radio" name={s.id} checked={ans[s.id] === o} onChange={() => setAns(s.id, o)} />{o}</label>)}</div>}
                   {s.kind === "iocs" && <textarea rows={6} placeholder={"203.0.113.10\nbad-domain.example\nfile.exe"} value={String(ans.artifacts ?? "")} onInput={e => setAns("artifacts", (e.target as HTMLTextAreaElement).value)} aria-label="Artifacts, one per line" />}
+                  {s.kind === "note" && E?.tasks?.length > 0 && <ul class="px-notes">{E.tasks.map((t: string) => <li>{t}</li>)}</ul>}
                   {s.kind === "note" && <textarea rows={7} placeholder="What happened, the evidence (time, host, user, process, IP), your verdict and the actions taken or recommended." value={String(ans.note ?? "")} onInput={e => setAns("note", (e.target as HTMLTextAreaElement).value)} aria-label="Analyst note" />}
                   <div class="px-row"><button class="px-btn" disabled={i === 0} onClick={() => setI(i - 1)}>Back</button><button class="px-btn pri" onClick={() => setI(i + 1)}>Next</button></div>
                 </div>); })()
@@ -303,7 +328,9 @@ function CaseView({ a, st, save, P, take, setToast }: { a: PAlert; [k: string]: 
           <div class="px-panel"><h3>Investigate</h3>
             <ul class="px-links">
               <li><a href={"#logs/" + encodeURIComponent(pivotQuery(a))}>Log Search for this alert</a></li>
-              {host && <li><a href={"#endpoint/" + encodeURIComponent(host)}>Endpoint: {host}</a></li>}
+              {(a as any).cd && <li><a href={"#logs/" + encodeURIComponent(`index=casedesk case=${(a as any).cd}`)}>This case's raw evidence in Log Search</a></li>}
+              {host && <li><a href={"#endpoint/" + encodeURIComponent(host.split(" ")[0])}>Endpoint: {host.split(" ")[0]}</a></li>}
+              {(a as any).cd && a.family === "email" && <li><a href={"#email/" + encodeURIComponent("cd:" + a.k)}>Open the email in the gateway</a></li>}
               {a.mail && <li><a href={"#email/" + encodeURIComponent(`${a.sc}:${a.mail}`)}>Open the email in the gateway</a></li>}
               {hash && <li><a href={"#sandbox/" + encodeURIComponent(hash)}>Sandbox report for the hash</a></li>}
               {iocLike.slice(0, 4).map(v => <li><a href={"#ti/" + encodeURIComponent(v)}>Threat Intel: {v.length > 30 ? v.slice(0, 28) + "…" : v}</a></li>)}
@@ -311,12 +338,13 @@ function CaseView({ a, st, save, P, take, setToast }: { a: PAlert; [k: string]: 
           </div>
           {scen?.notes?.length > 0 && <div class="px-panel"><h3>Company notes for this shift</h3><ul class="px-notes">{scen.notes.map((n: string[]) => <li><b>{n[0]}:</b> {n[1]}</li>)}</ul></div>}
           {a.truth.hint && !closed && <details class="px-panel"><summary>Hint</summary><p>{a.truth.hint}</p></details>}
+          {E?.tags && <div class="px-panel"><h3>Tags</h3>{E.tags.map((t: string) => <span class="px-chip">{t}</span>)}<p class="px-sub">{E.cat}</p></div>}
         </aside>
       </div>
     </section>
   );
 }
-function Result({ a, c, reopen }: { a: PAlert; c: CaseRec; reopen: () => void }) {
+function Result({ a, c, reopen, E }: { a: PAlert; c: CaseRec; reopen: () => void; E?: any }) {
   const g = c.graded;
   return (
     <div class="px-panel">
@@ -326,7 +354,9 @@ function Result({ a, c, reopen }: { a: PAlert; c: CaseRec; reopen: () => void })
           <tr><td>Artifacts</td><td class={g.artifacts.ratio >= 0.99 ? "ok" : g.artifacts.ratio > 0 ? "warn" : "bad"}>{g.artifacts.hit.length} of {a.truth.iocs.length} found</td><td class="px-mono">{a.truth.iocs.join(", ") || "none (nothing to block)"}</td></tr>
         </tbody></table>
       <h3>What happened</h3><p>{a.truth.why}</p>
-      {a.truth.acts && <><h3>Expected actions</h3><p>{a.truth.acts}</p></>}
+      {E?.vtext && <p><b>Classification:</b> {E.vtext}</p>}
+      {E?.path?.length ? <><h3>Analyst path</h3><ol>{E.path.map((p: string[]) => <li><b>{p[0]}</b> — {p[1]}</li>)}</ol></> : a.truth.acts && <><h3>Expected actions</h3><p>{a.truth.acts}</p></>}
+      {E?.lesson && <><h3>Lesson</h3><p>{E.lesson}</p></>}
       {a.truth.ar && <p dir="rtl" lang="ar" class="px-ar">{a.truth.ar}</p>}
       {c.note && <><h3>Your note</h3><p class="px-pre">{c.note}</p></>}
       <button class="px-btn" onClick={reopen}>Reopen case</button>
@@ -334,9 +364,49 @@ function Result({ a, c, reopen }: { a: PAlert; c: CaseRec; reopen: () => void })
   );
 }
 
+/* --------------------------------------------- CaseDesk evidence (every view kind) */
+const ST: Record<string, string> = { ok: "ok", bad: "bad", warn: "warn", hit: "warn", tgt: "bad", info: "px-sub" };
+function View({ v }: { v: any }) {
+  if (!v) return null;
+  const cell = (x: any) => (Array.isArray(x) ? <span style={{ color: "#" + x[1] }}>{x[0]}</span> : String(x ?? ""));
+  return (
+    <div class="px-panel ev-view">
+      <div class="ev-win">{v.win}</div><h3>{v.t}</h3>{v.l && <p class="px-sub">{v.l}</p>}
+      {v.q && <pre class="px-pre">{v.q}</pre>}{v.spl && <pre class="px-pre">{v.spl.join("\n")}</pre>}{v.filter && <p class="px-mono px-sub">{v.filter}</p>}
+      {v.fields && Array.isArray(v.fields[0]) && <dl class="px-dl">{v.fields.map((f: any[]) => <><dt>{f[0]}</dt><dd class={f[2] ? "bad" : ""}>{f[1]}</dd></>)}</dl>}
+      {v.tree && <ul class="sb-tree">{v.tree.map((p: any[], i: number) => <li style={{ paddingLeft: i * 18 + "px" }} class={p[2]}>└ <b>{p[0]}</b> <span class="px-sub">{p[1]}</span></li>)}{(v.kids ?? []).map((p: any[]) => <li style={{ paddingLeft: ((v.kidof ?? 0) + 1) * 18 + "px" }} class={ST[p[1]] ?? ""}>└ {p[0]}</li>)}</ul>}
+      {v.cols && v.rows && <div class="px-tw"><table class="px-t"><thead><tr>{v.cols.map((c: string) => <th>{c}</th>)}</tr></thead><tbody>{v.rows.map((r: any[], i: number) => <tr class={(v.hl ?? []).includes(i) ? "ev-hl" : ""}>{r.map(x => <td class="px-mono">{cell(x)}</td>)}</tr>)}</tbody></table></div>}
+      {v.ev && <ul class="ev-tl">{v.ev.map((e: any[]) => <li class={e[3] ? "ev-hl" : ""}><b>{e[0]}</b> <span class="px-chip">{e[1]}</span> {e[2]}</li>)}</ul>}
+      {v.hdr && <table class="px-t"><tbody>{v.hdr.map((h: any[], i: number) => <tr class={(v.hl ?? []).includes(i) ? "ev-hl" : ""}><th style={{ width: "170px" }}>{h[0]}</th><td class="px-mono">{h[1]}</td></tr>)}</tbody></table>}
+      {v.checks && <div class="px-row">{v.checks.map((c: any[]) => <span class="px-chip" style={{ borderColor: "#" + c[2], color: "#" + c[2], background: "transparent" }}>{c[0]}: {c[1]}</span>)}</div>}
+      {v.body && <div class="mail-body px-pre">{Array.isArray(v.body) ? v.body.join("\n") : v.body}</div>}
+      {v.lines && <pre class="px-pre">{v.lines.map((l: any, i: number) => <span class={(v.hl ?? []).includes(i) ? "ev-hl" : ""}>{typeof l === "string" ? l : JSON.stringify(l)}{"\n"}</span>)}</pre>}
+      {v.packets && <div class="px-tw"><table class="px-t"><tbody>{v.packets.map((p: any[]) => <tr>{p.map(x => <td class="px-mono">{x}</td>)}</tr>)}</tbody></table></div>}
+      {v.steps && <ol>{v.steps.map((x: any[]) => <li class={ST[x[2]] ?? ""}><b>{x[0]}</b> — {x[1]}</li>)}</ol>}
+      {v.facts && <dl class="px-dl">{v.facts.map((f: any[]) => <><dt>{f[0]}</dt><dd>{f[1]}</dd></>)}</dl>}
+      {v.ioc && <p><b class="px-mono">{v.ioc}</b> · {v.type} · score {v.score} · <b class={ST[v.vst] ?? ""}>{v.verdict}</b></p>}
+      {v.sigs && <ul class="sb-sigs">{v.sigs.map((x: any[]) => <li class={ST[x[1]] ?? ""}>{x[0]}</li>)}</ul>}
+      {v.basic && <dl class="px-dl">{v.basic.map((f: any[]) => <><dt>{f[0]}</dt><dd class={f[2] ? "bad" : ""}>{f[1]}</dd></>)}</dl>}
+      {v.desc && <p>{v.desc}</p>}{v.meta && typeof v.meta === "string" && <p class="px-sub">{v.meta}</p>}
+      {v.log && Array.isArray(v.log) && <pre class="px-pre">{v.log.map((x: any) => (Array.isArray(x) ? x.join("  ") : String(x))).join("\n")}</pre>}
+      {v.vals && <table class="px-t"><tbody>{v.vals.map((r: any[]) => <tr>{r.map(x => <td class="px-mono">{cell(x)}</td>)}</tr>)}</tbody></table>}
+      {v.nodes && <p class="px-mono">{v.nodes.map((n: any) => (Array.isArray(n) ? n[0] : n.label ?? n)).join(" → ")}</p>}
+    </div>
+  );
+}
+function Evidence({ E }: { E: any }) {
+  return (
+    <div>
+      {E.notice && <div class="px-panel ev-note"><b>What stands out:</b> {E.notice}</div>}
+      {E.raw?.length > 0 && <div class="px-panel"><div class="ev-win">{E.rawsrc ?? E.src}</div><h3>Raw evidence</h3><pre class="px-pre">{E.raw.join("\n")}</pre></div>}
+      <View v={E.view} /><View v={E.view2} />
+    </div>
+  );
+}
+
 /* ============================================================ Log Search (SIEM) */
 const RANGES: [string, number][] = [["All time", 0], ["Last 15 minutes", 900], ["Last 60 minutes", 3600], ["Last 4 hours", 14400], ["Last 24 hours", 86400], ["Last 7 days", 604800]];
-function LogSearch({ est, st, save, simNow, initial }: any) {
+function LogSearch({ est, st, save, simNow, initial, cd }: any) {
   const [q, setQ] = useState(initial ?? "index=*");
   const [ran, setRan] = useState(initial ?? "index=*");
   const [range, setRange] = useState(0);
@@ -351,17 +421,17 @@ function LogSearch({ est, st, save, simNow, initial }: any) {
   const loaded = useRef("");
   useEffect(() => { if (initial) { setQ(initial); setRan(initial); } }, [initial]);
   const res: any = useMemo(() => {
-    if (!est) return { ok: true, rows: [], cols: [], took: 0, loading: true };
-    if (loaded.current !== st.mode) { QE.load(mergedEstate(est, st.mode)); loaded.current = st.mode; }
+    if (!est || (withLab(st.mode) && !cd)) return { ok: true, rows: [], cols: [], took: 0, loading: true };
+    if (loaded.current !== st.mode) { QE.load(mergedEstate(est, st.mode, cd)); loaded.current = st.mode; }
     const t0 = performance.now(); const r: any = QE.run(ran, "spl", simNow ? { maxTime: simNow / 1000 } : undefined); r.took = performance.now() - t0; return r;
-  }, [ran, st.mode, !!est, simNow === null ? -1 : Math.floor(simNow / 30000)]);
+  }, [ran, st.mode, !!est, !!cd, simNow === null ? -1 : Math.floor(simNow / 30000)]);
   const evMode = res.ok && !res.table && (res.rows.length === 0 || res.rows[0]._raw !== undefined);
   const nowT = res.ok && res.rows.length ? Math.max(...res.rows.slice(0, 5000).map((r: any) => r._time ?? 0)) : 0;
   const rows: any[] = !res.ok ? [] : evMode ? res.rows.filter((r: any) => (!range || r._time >= nowT - range) && (!win || (r._time >= win[0] && r._time < win[1]))) : res.rows;
   useEffect(() => { setPage(1); setTab(evMode ? "events" : "stats"); }, [res, range, win]);
   const run = (qq = q) => { setQ(qq); setRan(qq); setWin(null); save((s: Store) => ({ ...s, history: [qq, ...s.history.filter(h => h !== qq)].slice(0, 15) })); };
   const addTerm = (f: string, v: unknown, neg = false) => { const term = `${neg ? "NOT " : ""}${f}="${String(v).replace(/"/g, '\\"')}"`; const parts = q.split("|"); parts[0] = parts[0].trim() + " " + term; run(parts.join(" |")); setPop(null); };
-  const disp = (r: any) => ({ host: r.Computer ?? r.host ?? r.Host ?? r.src_ip ?? "—", source: String(r._table).replace(/_\d+$/, ""), sourcetype: r.sourcetype });
+  const disp = (r: any) => ({ host: r.Computer ?? r.host ?? r.Host ?? r.src_ip ?? "—", source: r.source ?? String(r._table).replace(/_\d+$/, ""), sourcetype: r.sourcetype });
   /* fields sidebar */
   const fields = useMemo(() => {
     if (!evMode) return [];
@@ -387,7 +457,7 @@ function LogSearch({ est, st, save, simNow, initial }: any) {
       <div class="spl-bar">
         <span class="spl-app">Search &amp; Reporting</span>
         <span class="px-grow" />
-        <span class="spl-ds">{st.mode === "all" ? "All shifts" : `Shift ${st.mode}`}</span>
+        <span class="spl-ds">{st.mode === "all" ? "All data: every shift, the lab estate and CaseDesk evidence (index=casedesk)" : st.mode.startsWith("CD-") ? `Lab estate + ${st.mode} case evidence` : `Shift ${st.mode}`}</span>
       </div>
       <h1 class="spl-h">New Search</h1>
       <form class="spl-search" onSubmit={e => { e.preventDefault(); run(); }}>
@@ -456,7 +526,7 @@ function LogSearch({ est, st, save, simNow, initial }: any) {
         {tab === "stats" && <div class="px-tw">{rows.length ? <table class="px-t"><thead><tr>{statCols.map(c => <th>{c}</th>)}</tr></thead><tbody>{rows.slice(0, 500).map(r => <tr>{statCols.map(c => <td class={typeof r[c] === "number" ? "n" : ""}>{c === "_time" && typeof r[c] === "number" ? fmt(new Date(r[c] * 1000).toISOString()) : String(r[c] ?? "")}</td>)}</tr>)}</tbody></table> : <p class="px-empty">Your search did not return any results. Try <code>| stats count by host</code>.</p>}</div>}
         {tab === "viz" && !evMode && <Viz rows={rows} cols={statCols} />}
       </>}
-      <details class="spl-help"><summary>Search help</summary><p class="px-sub">Search terms, <code>field=value</code>, wildcards <code>*</code>, <code>NOT</code>/<code>OR</code>, then pipes: <code>| stats count by field</code>, <code>| top field</code>, <code>| rare field</code>, <code>| table a b c</code>, <code>| sort -count</code>, <code>| timechart span=5m count</code>, <code>| where</code>, <code>| eval</code>, <code>| rex</code>, <code>| dedup</code>, <code>| head</code>. Indexes: sysmon, wineventlog, linux, web, proxy, firewall, dns, email, azure, aws, o365, av, dlp…</p></details>
+      <details class="spl-help"><summary>Search help</summary><p class="px-sub">Search terms, <code>field=value</code>, wildcards <code>*</code>, <code>NOT</code>/<code>OR</code>, then pipes: <code>| stats count by field</code>, <code>| top field</code>, <code>| rare field</code>, <code>| table a b c</code>, <code>| sort -count</code>, <code>| timechart span=5m count</code>, <code>| where</code>, <code>| eval</code>, <code>| rex</code>, <code>| dedup</code>, <code>| head</code>. Indexes: sysmon, wineventlog, linux, web, proxy, firewall, dns, email, azure, aws, o365, av, dlp… and <code>casedesk</code> (every CaseDesk case's raw evidence: <code>index=casedesk case=E06</code>).</p></details>
     </section>
   );
 }
@@ -491,15 +561,29 @@ function hostData(rows: Row[], h: any) {
   }
   return { procs, net, term, web, logons };
 }
-function Endpoint({ soc, est, st, save, host, setToast }: any) {
+function Endpoint({ soc, est, st, save, host, setToast, cd }: any) {
   const [q, setQ] = useState("");
   const [tab, setTab] = useState<"procs" | "net" | "term" | "web">("procs");
   const [per, setPer] = useState(10); const [page, setPage] = useState(1); const [exp, setExp] = useState<Record<string, boolean>>({});
-  const hosts = useMemo(() => soc.hosts.filter((h: any) => h.ip || h.cls === "endpoint" || h.cls === "server").sort((a: any, b: any) => a.name.localeCompare(b.name)), []);
+  const hosts = useMemo(() => {
+    const H = soc.hosts.filter((h: any) => h.ip || h.cls === "endpoint" || h.cls === "server").map((h: any) => ({ ...h }));
+    if (cd && withLab(st.mode)) for (const c of Object.values(cd.hosts) as any[]) { const x = H.find((h: any) => h.name.toUpperCase() === c.name); if (x) x.cd = c; else H.push({ id: "cd-" + c.name, name: c.name, ip: c.ip, os: /^(SRV|DC|LNX|ESX)/.test(c.name) ? "Server" : "Windows 11", cls: /^(SRV|DC|LNX|ESX)/.test(c.name) ? "server" : "endpoint", edr: "CaseDesk evidence", cd: c }); }
+    return H.sort((a: any, b: any) => a.name.localeCompare(b.name));
+  }, [!!cd, st.mode]);
   const rows: Row[] = est ? rowsFor(est, st.mode) : [];
-  const active = useMemo(() => { if (!est) return new Set<string>(); const s = new Set<string>(); for (const x of rows) { const n = x.r.Computer ?? x.r.host ?? x.r.Host; if (n) s.add(String(n).toUpperCase()); } return s; }, [est, st.mode]);
+  const active = useMemo(() => { if (!est) return new Set<string>(); const s = new Set<string>(); for (const x of rows) { const n = x.r.Computer ?? x.r.host ?? x.r.Host; if (n) s.add(String(n).toUpperCase()); } hosts.forEach((h: any) => h.cd && s.add(h.name.toUpperCase())); return s; }, [est, st.mode, hosts]);
   const sel = hosts.find((h: any) => h.name.toUpperCase() === String(host ?? "").toUpperCase()) ?? null;
-  const data = useMemo(() => (sel && est ? hostData(rows, sel) : null), [sel?.id, est, st.mode]);
+  const data = useMemo(() => {
+    if (!sel || !est) return null; const d = hostData(rows, sel); const c = sel.cd;
+    if (c) {
+      const t0 = (x: any) => Date.parse(x.t) / 1000;
+      c.procs.forEach((p: any) => d.procs.push({ t: t0(p), pid: pidOf(p.name + p.case + (p.i ?? "")), name: base(p.name.split(" ")[0]), parent: base(String(p.parent).split(" ")[0]), cmd: p.name + (p.note ? `  — ${p.note}` : ""), user: "", image: p.name, pimage: p.parent, case: p.case, st: p.st }));
+      c.net.forEach((n: any) => d.net.push({ t: t0(n), dst: n.name, port: "", proc: "", act: `case ${n.case}${n.st ? " · " + n.st : ""}` }));
+      c.term.forEach((x: any) => d.term.push({ t: t0(x), cmd: x.cmd, user: x.user ? `${x.user} · case ${x.case}` : `case ${x.case}` }));
+      c.web.forEach((x: any) => d.web.push({ t: t0(x), url: x.url, method: "GET", status: "", action: `case ${x.case}`, user: x.user }));
+    }
+    return d;
+  }, [sel?.id, est, st.mode]);
   useEffect(() => { setPage(1); setExp({}); }, [tab, sel?.id]);
   const list = hosts.filter((h: any) => !q || `${h.name} ${h.ip ?? ""}`.toLowerCase().includes(q.toLowerCase())).sort((a: any, b: any) => (active.has(b.name.toUpperCase()) ? 1 : 0) - (active.has(a.name.toUpperCase()) ? 1 : 0) || a.name.localeCompare(b.name));
   const person = (id: string) => soc.people.find((p: any) => p.id === id);
@@ -520,7 +604,7 @@ function Endpoint({ soc, est, st, save, host, setToast }: any) {
           <div class="px-panel edr-head">
             <dl class="edr-info">
               <dt>Hostname:</dt><dd>{sel.name}</dd><dt>Domain:</dt><dd>CORP</dd><dt>Host IP:</dt><dd>{sel.ip ?? "—"}</dd>
-              <dt>OS:</dt><dd>{sel.os}</dd><dt>Primary User:</dt><dd>{sel.user ? (person(sel.user)?.account ?? String(sel.user).replace(/^(per|usr)-/, "").replace("-", ".")) : "—"}</dd><dt>Client/Server:</dt><dd>{sel.cls === "server" ? "Server" : "Client"}</dd>
+              <dt>OS:</dt><dd>{sel.os}</dd><dt>Primary User:</dt><dd>{sel.user ? String(person(sel.user)?.account ?? sel.user).replace(/^(per|usr)-/, "").replace("-", ".") : "—"}</dd><dt>Client/Server:</dt><dd>{sel.cls === "server" ? "Server" : "Client"}</dd>
               <dt>Last Login:</dt><dd>{lastLogin ? `${fmt(new Date(lastLogin.t * 1000).toISOString())} (${lastLogin.user}${lastLogin.from ? " from " + lastLogin.from : ""})` : sel.lastSeen ?? "—"}</dd><dt>EDR sensor:</dt><dd>{sel.edr}</dd>
             </dl>
             <div class="edr-contain"><span>Containment</span><button role="switch" aria-checked={!!contained} class={"edr-sw" + (contained ? " on" : "")} onClick={toggle}><i /></button><small>{contained ? "Contained" : "Not contained"}</small></div>
@@ -534,7 +618,7 @@ function Endpoint({ soc, est, st, save, host, setToast }: any) {
               {tab === "procs" && <><thead><tr><th aria-label="Expand" /><th>Event Time</th><th>Process ID</th><th>Process Name</th><th>Parent Process</th><th>Command Line</th></tr></thead>
                 <tbody>{T.slice().sort((a: any, b: any) => b.t - a.t).slice((pg - 1) * per, pg * per).map((p: any, i: number) => { const id = "p" + p.t + i; return <>
                   <tr><td><button class="px-ic" aria-expanded={!!exp[id]} aria-label="Details" onClick={() => setExp({ ...exp, [id]: !exp[id] })}>{exp[id] ? "▾" : "▸"}</button></td><td class="px-nowrap">{fmt(new Date(p.t * 1000).toISOString())}</td><td>{p.pid}</td><td>{p.name}</td><td>{p.parent}</td><td class="px-mono edr-cl">{p.cmd}</td></tr>
-                  {exp[id] && <tr class="px-detail"><td colSpan={6}><dl class="px-dl"><dt>User :</dt><dd>{p.user}</dd><dt>Image :</dt><dd class="px-mono">{p.image}</dd><dt>Parent image :</dt><dd class="px-mono">{p.pimage}</dd>{p.hash && <><dt>Hashes :</dt><dd class="px-mono">{p.hash} <a href={"#sandbox/" + encodeURIComponent(String(p.hash).replace(/^SHA256=/, ""))}>sandbox</a> · <a href={"#ti/" + encodeURIComponent(String(p.hash).replace(/^SHA256=/, ""))}>intel</a></dd></>}{p.signed && <><dt>Signed :</dt><dd>{p.signed}</dd></>}<dt>Command line :</dt><dd class="px-mono">{p.cmd}</dd></dl></td></tr>}
+                  {exp[id] && <tr class="px-detail"><td colSpan={6}><dl class="px-dl"><dt>User :</dt><dd>{p.user}</dd><dt>Image :</dt><dd class="px-mono">{p.image}</dd><dt>Parent image :</dt><dd class="px-mono">{p.pimage}</dd>{p.hash && <><dt>Hashes :</dt><dd class="px-mono">{p.hash} <a href={"#sandbox/" + encodeURIComponent(String(p.hash).replace(/^SHA256=/, ""))}>sandbox</a> · <a href={"#ti/" + encodeURIComponent(String(p.hash).replace(/^SHA256=/, ""))}>intel</a></dd></>}{p.signed && <><dt>Signed :</dt><dd>{p.signed}</dd></>}{p.case && <><dt>From case :</dt><dd><a href={"#case/" + encodeURIComponent("CD#" + p.case)}>{p.case}</a> · verdict marker {p.st}</dd></>}<dt>Command line :</dt><dd class="px-mono">{p.cmd}</dd></dl></td></tr>}
                 </>; })}</tbody></>}
               {tab === "net" && <><thead><tr><th>Event Time</th><th>Destination</th><th>Port</th><th>Process / protocol</th><th>Action</th></tr></thead><tbody>{T.slice().sort((a: any, b: any) => b.t - a.t).slice((pg - 1) * per, pg * per).map((n: any) => <tr><td class="px-nowrap">{fmt(new Date(n.t * 1000).toISOString())}</td><td class="px-mono"><a href={"#ti/" + encodeURIComponent(n.dst)}>{n.dst}</a></td><td>{n.port}</td><td>{n.proc}</td><td>{n.act}</td></tr>)}</tbody></>}
               {tab === "term" && <><thead><tr><th>Event Time</th><th>Command</th><th>User</th></tr></thead><tbody>{T.slice().sort((a: any, b: any) => b.t - a.t).slice((pg - 1) * per, pg * per).map((c: any) => <tr><td class="px-nowrap">{fmt(new Date(c.t * 1000).toISOString())}</td><td class="px-mono edr-cl">{c.cmd}</td><td>{c.user}</td></tr>)}</tbody></>}
@@ -555,11 +639,21 @@ function useTipData() {
   return ok ? w.CDA_TIP : null;
 }
 const TI_TYPES: [string, string, RegExp][] = [["URL", "#f59e0b", /^url$/], ["IP", "#eab308", /^ipv?6?$/], ["Hash", "#65a30d", /^(sha256|sha1|md5)$/], ["Domain", "#38bdf8", /^domain$/]];
-function ThreatIntel({ q0 }: any) {
+function ThreatIntel({ q0, cd }: any) {
   const tip = useTipData();
   const [q, setQ] = useState(q0 ?? ""); const [ty, setTy] = useState(""); const [page, setPage] = useState(1); const [sel, setSel] = useState<any>(null);
   useEffect(() => { setQ(q0 ?? ""); }, [q0]);
-  const all: any[] = useMemo(() => (tip ? [...tip.observed, ...tip.intel].sort((a, b) => String(b.firstSeen).localeCompare(String(a.firstSeen))) : []), [tip]);
+  const all: any[] = useMemo(() => {
+    if (!tip) return [];
+    const L: any[] = [...tip.observed, ...tip.intel];
+    if (cd) {
+      const TY: Record<string, string> = { IP: "ipv4", DOMAIN: "domain", URL: "url", HASH: "sha256", SHA256: "sha256", MD5: "md5", EMAIL: "email", SENDER: "email", FILE: "filename" };
+      const byCase = new Map<string, PAlert>((w.CDA_PRACTICE.alerts as PAlert[]).filter(a => (a as any).cd).map(a => [(a as any).cd, a]));
+      for (const e of Object.values(cd.ev) as any[]) for (const o of e.obs ?? []) { const ty = TY[String(o[0]).toUpperCase()]; if (!ty) continue; const a = byCase.get(e.id); L.push({ id: "cd-" + e.id + o[1], firstSeen: a?.t ?? "2027-01-01T00:00:00Z", lastSeen: a?.t ?? "2027-01-01T00:00:00Z", type: /^\d+\.\d+\.\d+\.\d+$/.test(o[1]) ? "ipv4" : ty, value: o[1], verdict: a?.truth.v === "TP" ? "malicious" : "clean", feeds: [], src: `CaseDesk ${e.id}`, desc: o[2], tlp: "amber", killChain: null }); }
+      for (const x of cd.intel as any[]) L.push({ id: "cdti-" + x.case, firstSeen: x.t, lastSeen: x.t, type: /domain/i.test(x.type) ? "domain" : /ip/i.test(x.type) ? "ipv4" : /hash|sha/i.test(x.type) ? "sha256" : "url", value: x.ioc ?? x.value, verdict: /low|clean|benign/i.test(x.verdict) ? "clean" : "malicious", feeds: [], src: `CaseDesk ${x.case} · score ${x.score}`, desc: (x.facts ?? []).map((f: any[]) => f.join(": ")).join(" · "), tlp: "amber" });
+    }
+    return L.sort((a, b) => String(b.firstSeen).localeCompare(String(a.firstSeen)));
+  }, [tip, !!cd]);
   const feeds = useMemo(() => new Map<string, string>((tip?.feeds.feeds ?? []).map((f: any) => [f.id, f.name])), [tip]);
   if (!tip) return <p class="px-empty">Loading threat intelligence…</p>;
   const ql = q.trim().toLowerCase().replace(/\[\.\]/g, ".").replace(/^hxxp/, "http");
@@ -588,7 +682,7 @@ function ThreatIntel({ q0 }: any) {
 }
 
 /* ================================================================ Email Gateway */
-function EmailGateway({ est, st, save, P, open0, setToast, simNow }: any) {
+function EmailGateway({ est, st, save, P, open0, setToast, simNow, cd }: any) {
   const [q, setQ] = useState(""); const [fl, setFl] = useState(""); const [page, setPage] = useState(1);
   const rows: Row[] = est ? rowsFor(est, st.mode) : [];
   const mails = useMemo(() => {
@@ -597,13 +691,36 @@ function EmailGateway({ est, st, save, P, open0, setToast, simNow }: any) {
       const mid = Object.keys(box).find(m => (box[m].h.match(/^Subject: (.*)$/m)?.[1] ?? "").trim() === subj.trim());
       return { id: `${x.sc}:${x.r.NetworkMessageId ?? x.t}:${x.r.RecipientEmailAddress}`, sc: x.sc, mid, t: x.t, r: x.r };
     });
-    return out;
-  }, [est, st.mode, simNow === null ? -1 : Math.floor(simNow / 10000)]);
+    if (cd && withLab(st.mode)) for (const e of cd.emails as any[]) {
+      if (st.mode.startsWith("CD-") && !(P.alerts as PAlert[]).some(a => a.k === e.k && a.sc === st.mode)) continue;
+      const h = (n: RegExp) => ((e.hdr ?? []).find((x: any[]) => n.test(x[0])) ?? [])[1] ?? "";
+      out.push({ id: "cd:" + e.k, sc: "CD", mid: undefined, t: Date.parse(e.t) / 1000, cd: e, r: { SenderFromAddress: String(h(/^from$/i)).replace(/^.*<([^>]+)>.*$/, "$1"), RecipientEmailAddress: h(/^(to|user|recipients?)$/i), Subject: h(/^subject$/i) || e.title, DeliveryAction: String(h(/^(action|gateway)$/i)).split(/[;·]/)[0] || "Delivered" } } as any);
+    }
+    return out.sort((a: any, b: any) => b.t - a.t);
+  }, [est, st.mode, !!cd, simNow === null ? -1 : Math.floor(simNow / 10000)]);
   const sel = open0 ? mails.find(m => m.id === open0 || `${m.sc}:${m.mid}` === open0) : null;
   if (!est) return <p class="px-empty">Loading the mail gateway…</p>;
   const act = (m: any) => (st.deleted.includes(m.id) ? "Deleted" : String(m.r.DeliveryAction ?? "Delivered"));
   const list = mails.filter(m => (!fl || act(m).toLowerCase().startsWith(fl)) && (!q || `${m.r.SenderFromAddress} ${m.r.RecipientEmailAddress} ${m.r.Subject}`.toLowerCase().includes(q.toLowerCase())));
   const PER = 12, pages = Math.max(1, Math.ceil(list.length / PER)), pg = Math.min(page, pages);
+  if (sel && (sel as any).cd) {
+    const e = (sel as any).cd, del = st.deleted.includes(sel.id), k = e.k;
+    return (
+      <section>
+        <a class="px-back" href="#email"><Ico d={I.back} /> All emails</a>
+        <div class="px-panel mail">
+          <h1 class="px-h">{sel.r.Subject}</h1>
+          <table class="px-t"><tbody>{(e.hdr ?? []).map((x: any[]) => <tr><th style={{ width: "180px" }}>{x[0]}</th><td class="px-mono">{x[1]}</td></tr>)}</tbody></table>
+          {e.checks && <div class="px-row">{e.checks.map((c: any[]) => <span class="px-chip" style={{ borderColor: "#" + c[2], color: "#" + c[2], background: "transparent" }}>{c[0]}: {c[1]}</span>)}</div>}
+          <div class="px-row"><button class="px-btn" disabled={del} onClick={() => { save((s: Store) => ({ ...s, deleted: [...s.deleted, sel.id] })); mirror("quarantine", sel.id, { note: "email deleted from mailbox" }); setToast("Email deleted from the recipient's mailbox."); }}>Delete from mailbox</button>
+            {del && <button class="px-btn" onClick={() => save((s: Store) => ({ ...s, deleted: s.deleted.filter(x => x !== sel.id) }))}>Restore</button>}
+            <a class="px-btn" href={"#case/" + encodeURIComponent(k)}>Open the alert</a></div>
+          <h3>Message</h3><div class="mail-body px-pre">{Array.isArray(e.body) ? e.body.join("\n") : e.body ?? "(Body not archived — headers only.)"}</div>
+          {e.raw?.length > 0 && <details open><summary>Raw headers</summary><pre class="px-pre">{e.raw.join("\n")}</pre></details>}
+        </div>
+      </section>
+    );
+  }
   if (sel) {
     const box = sel.mid ? P.mails[sel.sc][sel.mid] : null; const r = sel.r;
     const del = st.deleted.includes(sel.id);
@@ -647,10 +764,10 @@ function EmailGateway({ est, st, save, P, open0, setToast, simNow }: any) {
 }
 
 /* ================================================================ Sandbox */
-function Sandbox({ P, q0 }: any) {
+function Sandbox({ P, q0, cd }: any) {
   const [q, setQ] = useState(q0 ?? "");
   useEffect(() => setQ(q0 ?? ""), [q0]);
-  const reps = Object.entries(P.sandbox as Record<string, any>);
+  const reps = Object.entries({ ...(P.sandbox as Record<string, any>), ...(cd?.sandbox ?? {}) }) as [string, any][];
   const ql = q.trim().toLowerCase().replace(/^sha256=/, "");
   const hit = ql ? reps.filter(([h, r]) => h.toLowerCase() === ql || h.toLowerCase().startsWith(ql) || String(r.file).toLowerCase().includes(ql)) : [];
   const one = hit.length === 1 ? hit[0] : null;

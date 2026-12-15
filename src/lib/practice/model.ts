@@ -8,12 +8,13 @@ export interface PAlert {
   k: string; sc: string; id: number; rule: string; sev: string; type: string; t: string; ev?: string | null;
   f: [string, string][]; mitre: string[]; role: string; diff: string; l1?: string; mail?: string;
   pb?: Record<string, any>; family: Family;
-  truth: { v: "TP" | "FP"; esc: boolean; iocs: string[]; ents: string[]; why: string; acts?: string; ar?: string; hint?: string; check?: string; kind?: string };
+  truth: { v: "TP" | "FP"; vc?: string; esc?: boolean; iocs: string[]; ents: string[]; why: string; acts?: string; ar?: string; hint?: string; check?: string; kind?: string };
 }
 export interface Step { id: string; title: string; help: string; kind: "choice" | "iocs" | "note"; options?: string[]; answer?: string | string[]; why?: string }
 
 export const INDICATORS = ["Known malicious hash or tool", "Suspicious process or command line", "Unexpected file or persistence change", "Unusual outbound traffic", "Exploit / vulnerability pattern", "Other"];
 export const ATTACK_TYPES = ["SQL injection", "Cross-site scripting", "Command injection", "Path traversal / LFI", "Deserialisation / RCE", "Malicious file upload", "Authentication bypass", "Brute force", "Not an attack", "Other"];
+export const VERDICTS: Record<string, string> = { TP: "True positive", TPA: "True positive — attempt that failed", TPC: "True positive — already contained", BTP: "Benign true positive (expected or authorised)", POL: "Policy violation", FP: "False positive", DUP: "Duplicate of another alert", GAP: "Detection gap (missed by the controls)" };
 export const DIRECTIONS = ["Internet → Company", "Company → Internet", "Company → Company", "Internet → Internet"];
 const YN = ["Yes", "No"];
 
@@ -67,6 +68,7 @@ export function playbook(a: PAlert): Step[] {
     add({ id: "analyse", title: "Analyse the file or process", help: "Hash in Threat Intel, behaviour in the Sandbox, parent and children in the EDR.", kind: "choice", options: ["Malicious", "Non-malicious"], answer: mal });
     add({ id: "c2", title: "Did the host talk to attacker infrastructure (C2 or remote access)?", help: "EDR Network Action and Browser History; firewall, proxy and DNS in Log Search.", kind: "choice", options: YN, answer: yn(pb.c2) });
   }
+  if (T.vc && VERDICTS[T.vc]) add({ id: "classify", title: "Classify the alert precisely", help: "Pick the exact outcome — the same classification CaseDesk uses.", kind: "choice", options: Object.values(VERDICTS), answer: VERDICTS[T.vc] });
   add({ id: "escalate", title: "Does this need Tier 2 escalation?", help: "Escalate when the threat succeeded or is still active; contained or harmless alerts are closed at Tier 1.", kind: "choice", options: YN, answer: yn(T.esc) });
   S.push({ id: "artifacts", title: "Add artifacts", help: "Indicators to block or hunt (IPs, domains, hashes, file names, accounts) — one per line.", kind: "iocs", answer: T.iocs });
   S.push({ id: "note", title: "Analyst note", help: "Write what happened, the evidence, and what you did or recommend.", kind: "note" });

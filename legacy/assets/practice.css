@@ -142,3 +142,7 @@ details>summary{cursor:pointer}
  .px-dl{grid-template-columns:1fr}.px-dl dt{margin-top:6px}.dsh-card b{font-size:40px}
 }
 @media print{.px-side,.px-top{display:none}.px{display:block}}
+/* CaseDesk evidence views */
+.ev-win{font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--px-acc2);margin-bottom:2px}
+.ev-view h3{margin:2px 0 4px}.ev-hl,.ev-hl td{background:#3a2a0a!important}.ev-tl{list-style:none;padding:0}.ev-tl li{padding:4px 0;border-bottom:1px solid #1b2640}
+.ev-note{border-color:#854d0e;background:#1f1806}

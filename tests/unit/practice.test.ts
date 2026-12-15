@@ -61,3 +61,21 @@ test("CaseDesk cases join the unified queue with their exact classification and 
   }
   assert.ok(cd.logs.length > 1500 && cd.emails.length >= 100 && Object.keys(cd.hosts).length > 50);
 });
+
+test("My Progress: finds the weakest family and the steps missed most, and suggests open alerts there", async () => {
+  const { skillReport } = await import("../../src/lib/practice/model.ts");
+  const email = P.alerts.filter(a => a.family === "email").slice(0, 4), ep = P.alerts.filter(a => a.family === "endpoint").slice(0, 4);
+  const mk = (a: PAlert, good: boolean, i: number) => {
+    const ans: Record<string, string> = { artifacts: good ? a.truth.iocs.join("\n") : "" };
+    for (const s of playbook(a)) if (s.kind === "choice") ans[s.id] = good ? (s.answer as string) : (s.options!.find(o => o !== s.answer) as string);
+    const v = good ? a.truth.v : a.truth.v === "TP" ? "FP" : "TP"; const g = grade(a, ans, v as "TP" | "FP");
+    return { k: a.k, owned: i * 1000, closed: i * 1000 + 600000, verdict: v as "TP" | "FP", points: g.points, correct: g.verdictOk, graded: g };
+  };
+  const closed = [...email.map((a, i) => mk(a, false, i)), ...ep.map((a, i) => mk(a, true, 10 + i))];
+  const r = skillReport(P.alerts, closed);
+  assert.equal(r.closed, 8); assert.equal(r.accuracy, 50); assert.equal(r.weak, "email");
+  assert.ok(r.missed.length > 0 && r.missed[0].rate === 100);
+  assert.ok(r.next.length > 0 && r.next.every((a: PAlert) => a.family === "email" && !closed.some(c => c.k === a.k)));
+  assert.equal(r.tpAsFp + r.fpAsTp, 4);
+  assert.equal(skillReport(P.alerts, []).closed, 0);
+});

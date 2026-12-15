@@ -12,11 +12,11 @@ import { QE } from "../lib/query-engine/index.ts";
 import { decodeRow } from "../lib/logs/rows.ts";
 import { scoreSummary } from "../lib/summary/score.ts";
 import { OPS, GROUPS, MESSAGE, opInfo, problem, toSPL, type Filter, type Op } from "../lib/practice/filters.ts";
-import { playbook, grade, shiftMetrics, pivotQuery, fieldOf, type PAlert, type Answers, type Graded, type Closed } from "../lib/practice/model.ts";
+import { playbook, grade, shiftMetrics, skillReport, pivotQuery, fieldOf, type PAlert, type Answers, type Graded, type Closed } from "../lib/practice/model.ts";
 
 const w = window as any;
 export const PRACTICE_KEY = "soc-practice";
-type View = "dashboard" | "monitoring" | "logs" | "cases" | "case" | "endpoint" | "ti" | "email" | "sandbox" | "reports" | "docs" | "soar" | "firewall";
+type View = "dashboard" | "monitoring" | "logs" | "cases" | "case" | "endpoint" | "ti" | "email" | "sandbox" | "reports" | "docs" | "soar" | "firewall" | "progress";
 interface CaseRec extends Closed { answers: Answers; note: string; graded: Graded; sum?: { total: number; max: number; completeness: number; accuracy: number | null; brevity: number; missing: string[] } }
 interface Block { id: string; kind: "ip" | "domain" | "url" | "hash" | "sender" | "account"; value: string; t: number; src: string; alert?: string }
 interface Run { id: string; pb: string; alert: string; t: number; status: "waiting approval" | "completed" | "rolled back"; acts: Block[]; log: string[] }
@@ -42,7 +42,7 @@ const go = (v: string) => { location.hash = v; };
 const Ico = ({ d }: { d: string }) => <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={d} /></svg>;
 const I = {
   dash: "M3 13h8V3H3zM13 21h8V11h-8zM3 21h8v-6H3zM13 9h8V3h-8z", soar: "M5 4h14v16H5zM9 8h6M9 12h6M9 16h3", fw: "M3 4h18v16H3zM3 9h18M3 15h18M9 4v5M15 9v6M9 15v5", train: "M4 4h10a4 4 0 014 4v12H8a4 4 0 01-4-4z", mon: "M3 5h18v11H3zM8 21h8M12 16v5", logs: "M4 6h16M4 12h16M4 18h10", cases: "M9 3h6v3H9zM6 5h12v16H6z", edr: "M3 7h18v10H3zM7 11h2M15 11h2",
-  ti: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z", mail: "M3 6h18v12H3zM3 7l9 6 9-6", box: "M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5", rep: "M4 20V10M10 20V4M16 20v-7M22 20H2", doc: "M6 3h9l3 3v15H6zM9 9h6M9 13h6M9 17h4",
+  ti: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z", mail: "M3 6h18v12H3zM3 7l9 6 9-6", box: "M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5", rep: "M4 20V10M10 20V4M16 20v-7M22 20H2", prog: "M3 17l6-6 4 4 8-8M15 7h6v6", doc: "M6 3h9l3 3v15H6zM9 9h6M9 13h6M9 17h4",
   own: "M15 19a6 6 0 00-12 0M9 11a4 4 0 100-8 4 4 0 000 8zM19 8v6M16 11h6", chev: "M6 9l6 6 6-6", case: "M4 7h16v13H4zM9 7V4h6v3", back: "M15 18l-6-6 6-6",
 };
 
@@ -149,7 +149,7 @@ export function PracticeApp({ P, soc }: { P: any; soc: any }) {
   const ctx = { P, soc, st, save, setToast, byK, pool, visible, est, scen, simNow, cd };
 
   const take = (k: string) => { save(s => ({ ...s, owned: { ...s.owned, [k]: Date.now() } })); mirror("assign", k); setToast("Alert assigned to you — it is now in the Investigation channel."); };
-  const NAV: [View, string, string][] = [["dashboard", "Dashboard", I.dash], ["monitoring", "Monitoring", I.mon], ["logs", "Log Search", I.logs], ["cases", "Case Management", I.cases], ["endpoint", "Endpoint Security", I.edr], ["ti", "Threat Intel", I.ti], ["email", "Email Gateway", I.mail], ["sandbox", "Sandbox", I.box], ["soar", "SOAR", I.soar], ["firewall", "Firewall & Blocks", I.fw], ["reports", "Case Reports", I.rep], ["docs", "Documentation", I.doc]];
+  const NAV: [View, string, string][] = [["dashboard", "Dashboard", I.dash], ["monitoring", "Monitoring", I.mon], ["logs", "Log Search", I.logs], ["cases", "Case Management", I.cases], ["endpoint", "Endpoint Security", I.edr], ["ti", "Threat Intel", I.ti], ["email", "Email Gateway", I.mail], ["sandbox", "Sandbox", I.box], ["soar", "SOAR", I.soar], ["firewall", "Firewall & Blocks", I.fw], ["reports", "Case Reports", I.rep], ["progress", "My Progress", I.prog], ["docs", "Documentation", I.doc]];
   const cur = view === "case" ? "cases" : view;
   return (
     <div class="px">
@@ -185,6 +185,7 @@ export function PracticeApp({ P, soc }: { P: any; soc: any }) {
           {view === "email" && <EmailGateway {...ctx} open0={arg ? decodeURIComponent(arg) : undefined} />}
           {view === "sandbox" && <Sandbox {...ctx} q0={arg ? decodeURIComponent(arg) : ""} />}
           {view === "reports" && <Reports {...ctx} />}
+          {view === "progress" && <Progress {...ctx} />}
           {view === "docs" && <Docs {...ctx} />}
           {view === "soar" && <Soar {...ctx} alertK={arg ? decodeURIComponent(arg) : undefined} />}
           {view === "firewall" && <Firewall {...ctx} />}
@@ -990,6 +991,39 @@ function Dashboard({ P, st, visible, pool, scen, simNow, save }: any) {
         <div class="px-panel"><h2>Open alerts</h2><p class="px-sub">Sorted by severity. Take them from the Monitoring queue.</p>
           <table class="px-t"><tbody>{open.map(a => <tr><td>{a.id}</td><td><a href={"#case/" + encodeURIComponent(a.k)}>{a.rule}</a></td><td style={{ color: SEVC[a.sev] }}>{sevName(a.sev)}</td><td>{a.type}</td></tr>)}{!open.length && <tr><td class="px-empty">No open alerts.</td></tr>}</tbody></table></div>
       </div>
+    </section>
+  );
+}
+
+/* ================================================================ My Progress */
+const FAM: Record<string, string> = { email: "Phishing & email", web: "Web & application", endpoint: "Endpoint, identity & network" };
+function Progress({ P, st, byK, visible }: any) {
+  const [scope, setScope] = useState<"all" | "queue">("all");
+  const alerts: PAlert[] = scope === "all" ? P.alerts : visible;
+  const closed = Object.values(st.closed as Record<string, CaseRec>).filter(c => byK.has(c.k));
+  const r = skillReport(alerts, closed as any);
+  const Bar = ({ v }: { v: number }) => <span class="pg-bar"><i style={{ width: `${v}%`, background: v >= 80 ? "#22c55e" : v >= 60 ? "#eab308" : "#ef4444" }} /></span>;
+  if (!r.closed) return <section><div class="px-panel"><h1 class="px-h">My Progress</h1><p class="px-sub">Close your first alerts and this page shows where you are strong, which playbook questions you miss most, whether you over-escalate or miss real attacks, and which alerts to practise next.</p><a class="px-btn pri" href="#monitoring">Open the alert queue</a></div></section>;
+  return (
+    <section>
+      <div class="px-panel dsh-head"><div><h1 class="px-h">My Progress</h1><p class="px-sub">Built from every case you closed ({r.closed}). Saved in this browser only.</p></div>
+        <label class="px-sub">Scope&nbsp;<select class="pg-sel" value={scope} onChange={e => setScope((e.target as HTMLSelectElement).value as any)}><option value="all">All alerts</option><option value="queue">Current queue</option></select></label></div>
+      <div class="dsh-cards">
+        <div class="px-panel dsh-card"><span>Correct verdicts</span><small>true / false positive</small><b>{r.accuracy}<em>%</em></b><Bar v={r.accuracy} /></div>
+        <div class="px-panel dsh-card"><span>Average case score</span><small>playbook + artifacts + verdict</small><b>{r.score}<em>%</em></b>{r.trend !== null && <small class={r.trend >= 0 ? "pg-up" : "pg-down"}>{r.trend >= 0 ? "▲" : "▼"} {Math.abs(r.trend)} points vs your previous 10 cases</small>}</div>
+        <div class="px-panel dsh-card"><span>Artifact recall</span><small>IOCs you found / IOCs in the case</small><b>{r.recall}<em>%</em></b><Bar v={r.recall} /></div>
+        <div class="px-panel dsh-card"><span>Verdict mistakes</span><small>missed attacks · over-escalations</small><b>{r.tpAsFp}<em> · {r.fpAsTp}</em></b><small>{r.tpAsFp > r.fpAsTp ? "Missing real attacks costs most — check every IOC before closing as FP." : r.fpAsTp ? "You over-escalate benign activity — look for the approved-change or known-good evidence." : "No verdict mistakes."}</small></div>
+      </div>
+      <div class="dsh-grid">
+        <div class="px-panel"><h2>By alert family</h2><table class="px-t"><thead><tr><th>Family</th><th>Cases</th><th>Verdicts</th><th>Score</th></tr></thead>
+          <tbody>{r.families.map(f => <tr class={f.k === r.weak ? "pg-weak" : ""}><td>{FAM[f.k] ?? f.k}{f.k === r.weak && <span class="px-pill pg-tag">focus</span>}</td><td>{f.n}</td><td>{f.acc}%</td><td><Bar v={f.score} /> {f.score}%</td></tr>)}</tbody></table>
+          <h3 class="pg-h3">By difficulty</h3><table class="px-t"><tbody>{r.levels.map(l => <tr><td>{l.k}</td><td>{l.n} cases</td><td><Bar v={l.score} /> {l.score}%</td></tr>)}</tbody></table></div>
+        <div class="px-panel"><h2>Questions you miss most</h2>{r.missed.length ? <ol class="pg-miss">{r.missed.map(m => <li><b>{m.title}</b> <span class="px-sub">— wrong {m.wrong} of {m.n} ({m.rate}%)</span>
+          {m.ex[0] && <div class="px-sub pg-ex">Last time you answered <q>{m.ex[0].given}</q>; the answer was <q>{m.ex[0].answer}</q> · <a href={"#case/" + encodeURIComponent(m.ex[0].k)}>review that case</a></div>}</li>)}</ol> : <p class="px-sub">No wrong playbook answers yet. Keep going with harder alerts.</p>}
+          <p class="px-sub">The playbook for each alert type is under <a href="#docs">Documentation</a>.</p></div>
+      </div>
+      <div class="px-panel"><h2>Practise next</h2><p class="px-sub">{r.weak ? <>Open alerts in your weakest family (<b>{FAM[r.weak] ?? r.weak}</b>), starting at the level that stretches you.</> : "You score 80%+ in every family — here are open alerts one level up."}</p>
+        <table class="px-t"><tbody>{r.next.map((a: PAlert) => <tr><td>{a.id}</td><td><a href={"#case/" + encodeURIComponent(a.k)}>{a.rule}</a></td><td style={{ color: SEVC[a.sev] }}>{sevName(a.sev)}</td><td>{a.diff}</td><td>{a.type}</td></tr>)}{!r.next.length && <tr><td class="px-empty">Nothing left in this scope — switch the queue in the top bar.</td></tr>}</tbody></table></div>
     </section>
   );
 }

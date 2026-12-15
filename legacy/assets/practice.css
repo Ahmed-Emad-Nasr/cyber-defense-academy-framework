@@ -186,3 +186,9 @@ details>summary{cursor:pointer}
 .px-train summary::-webkit-details-marker{display:none}.px-train summary::after{content:"▾";transition:transform .15s}.px-train details:not([open]) summary::after{transform:rotate(-90deg)}
 .px-train details a{display:block;padding:3px 0}
 @media (max-width:820px){.spl-bar{flex-wrap:wrap;gap:2px 10px}.spl-ds{flex-basis:100%;font-size:12px}.spl-tabs{overflow-x:auto;scrollbar-width:none}.spl-tabs button{white-space:nowrap;padding:9px 12px}.spl-h{font-size:18px;margin:12px 10px 8px}.spl-hsub{display:block;margin:2px 0 0}.spl-search,.spl-hist,.spl-status,.spl-tabs,.spl-tl,.spl-tools,.spl-body,.spl-help{margin-left:10px;margin-right:10px}}
+/* My Progress */
+.pg-bar{display:inline-block;width:90px;height:8px;border-radius:99px;background:#1f2a44;vertical-align:middle;overflow:hidden;margin-right:6px}.pg-bar i{display:block;height:100%;border-radius:99px}
+.dsh-card .pg-bar{width:100%;margin-top:6px}.pg-up{color:#4ade80}.pg-down{color:#f87171}
+.pg-weak td{background:#2a1d0a}.pg-tag{margin-left:8px;background:#92400e;color:#fde68a;font-size:11px}
+.pg-h3{font-size:15px;margin:18px 0 6px;color:var(--px-sub)}.pg-miss{padding-left:20px}.pg-miss li{margin:0 0 12px}.pg-ex{font-size:13px;margin-top:3px}.pg-ex q{color:var(--px-text)}
+.pg-sel{background:#0f182b;color:var(--px-text);border:1px solid var(--px-line);border-radius:8px;padding:6px 10px;font:inherit}

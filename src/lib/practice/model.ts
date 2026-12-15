@@ -119,3 +119,42 @@ export function pivotQuery(a: PAlert): string {
   const v = host ?? ip ?? user;
   return v ? `index=* "${v.replace(/^CORP\\\\?/i, "")}"` : "index=*";
 }
+
+/* ---------- My Progress: where the student is strong or weak, and what to practise next ---------- */
+export interface CaseResult extends Closed { graded: Graded }
+/** difficulty rank across the shift labels (Easy/Medium/Hard) and the CaseDesk tiers */
+const RANK: Record<string, number> = { Easy: 0, Fresher: 0, Junior: 0, Medium: 1, L1: 1, Mid: 1, Hard: 2, L2: 2, L3: 3, Senior: 3 };
+const rank = (d: string) => RANK[d] ?? 1;
+export function skillReport(alerts: PAlert[], closed: CaseResult[]) {
+  const by = new Map(alerts.map(a => [a.k, a]));
+  const c = closed.filter(x => by.has(x.k) && x.graded).sort((a, b) => a.closed - b.closed);
+  const pct = (n: number, d: number) => (d ? Math.round((n / d) * 100) : 0);
+  const avg = (xs: number[]) => (xs.length ? Math.round(xs.reduce((s, x) => s + x, 0) / xs.length) : 0);
+  const group = (key: (a: PAlert) => string) => {
+    const m = new Map<string, { n: number; ok: number; score: number[] }>();
+    for (const x of c) { const k = key(by.get(x.k)!); const g = m.get(k) ?? m.set(k, { n: 0, ok: 0, score: [] }).get(k)!; g.n++; if (x.correct) g.ok++; g.score.push(x.graded.pct); }
+    return [...m].map(([k, g]) => ({ k, n: g.n, acc: pct(g.ok, g.n), score: avg(g.score) })).sort((a, b) => a.score - b.score || b.n - a.n);
+  };
+  const steps = new Map<string, { title: string; n: number; wrong: number; ex: { k: string; given?: string; answer?: string }[] }>();
+  for (const x of c) for (const s of x.graded.steps) { if (s.given === undefined) continue; const g = steps.get(s.title) ?? steps.set(s.title, { title: s.title, n: 0, wrong: 0, ex: [] }).get(s.title)!; g.n++; if (!s.ok) { g.wrong++; if (g.ex.length < 3) g.ex.push({ k: x.k, given: s.given, answer: s.answer }); } }
+  const missed = [...steps.values()].filter(s => s.wrong).map(s => ({ ...s, rate: pct(s.wrong, s.n) })).sort((a, b) => b.rate - a.rate || b.wrong - a.wrong).slice(0, 6);
+  const fams = group(a => a.family), levels = group(a => a.diff).sort((a, b) => rank(a.k) - rank(b.k));
+  const recent = c.slice(-10), before = c.slice(-20, -10);
+  const trend = recent.length >= 3 && before.length >= 3 ? avg(recent.map(x => x.graded.pct)) - avg(before.map(x => x.graded.pct)) : null;
+  /* verdict mistakes: calling a benign alert malicious (over-escalation) vs missing a real attack (the costly one) */
+  const fpAsTp = c.filter(x => x.verdict === "TP" && by.get(x.k)!.truth.v === "FP").length, tpAsFp = c.filter(x => x.verdict === "FP" && by.get(x.k)!.truth.v === "TP").length;
+  /* next practice: open alerts in the weakest family (min 1 case closed there), at the level the student already handles, easiest first */
+  const done = new Set(closed.map(x => x.k));
+  const types = group(a => a.type);
+  const weak = fams.find(f => f.score < 80)?.k ?? null;
+  /* target level: the easiest level still under 70%; when every level is 70%+, one level above the hardest done */
+  const weakLvl = levels.filter(l => l.score < 70).map(l => rank(l.k)); const done70 = levels.map(l => rank(l.k));
+  const lvl = weakLvl.length ? Math.min(...weakLvl) : done70.length ? Math.min(3, Math.max(...done70) + 1) : 0;
+  const pool = alerts.filter(a => !done.has(a.k) && (weak ? a.family === weak : true));
+  const next = pool.sort((a, b) => Math.abs(rank(a.diff) - lvl) - Math.abs(rank(b.diff) - lvl) || ["LOW", "MEDIUM", "HIGH", "CRITICAL"].indexOf(a.sev) - ["LOW", "MEDIUM", "HIGH", "CRITICAL"].indexOf(b.sev)).slice(0, 6);
+  return {
+    closed: c.length, accuracy: pct(c.filter(x => x.correct).length, c.length), score: avg(c.map(x => x.graded.pct)),
+    recall: avg(c.map(x => Math.round(x.graded.artifacts.ratio * 100))), trend, fpAsTp, tpAsFp,
+    families: fams, types: types.slice(0, 8), levels, missed, weak, next,
+  };
+}

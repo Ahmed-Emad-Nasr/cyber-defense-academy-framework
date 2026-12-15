@@ -5,6 +5,7 @@
  * taken from the case record. Light alert data ships in practice.js; the evidence ships in practice-cd.js (lazy).
  */
 import { VERDICTS, type PAlert } from "./model.ts";
+import { alignCases, COMPANY_START, COMPANY_END } from "./clock.ts";
 export { VERDICTS };
 
 export const CD_TIERS = ["Fresher", "L1", "L2", "L3"];
@@ -18,11 +19,14 @@ const hostTok = (h?: string) => { const t = (h ?? "").split(/\s+[·(]|,\s/)[0].t
 const userOf = (c: any) => (fv(c, "USER", "ACCOUNT") ?? "").replace(/\s*\(.*$/, "").replace(/^CORP\\\\?/i, "") || undefined;
 const familyOfCase = (c: any): PAlert["family"] => /phish|email|bec/i.test(c.cat + " " + (c.grp ?? "")) || fv(c, "FROM", "SUBJECT") ? "email" : /web|api|waf|sql|xss/i.test(c.cat + " " + (c.grp ?? "")) ? "web" : "endpoint";
 
-export function buildCaseDesk(cases: any[]) {
+export function buildCaseDesk(raw: any[]) {
+  /* one company clock: move every case (and every date inside it) onto the Dark Souls calendar */
+  const cases = alignCases(raw, c => { const t = toIso(fv(c, "TIME")); return t ? Date.parse(t) : undefined; });
   const alerts: PAlert[] = []; const ev: Record<string, any> = {}; const logs: any[] = []; const emails: any[] = []; const hosts: Record<string, any> = {}; const intel: any[] = []; const sandbox: Record<string, any> = {};
   for (const c of cases) {
     const k = `CD#${c.id}`, code = c.verdict[0] as string, v = BIN[code] ?? "TP";
-    const t = toIso(fv(c, "TIME")) ?? "2027-01-01T00:00:00.000Z";
+    /* a case with no TIME field gets a working-hours slot on the company calendar, spread by its position */
+    const t = toIso(fv(c, "TIME")) ?? new Date(Math.floor((COMPANY_START + (cases.indexOf(c) / cases.length) * (COMPANY_END - COMPANY_START)) / 864e5) * 864e5 + 9.5 * 36e5).toISOString();
     const host = hostOf(c), user = userOf(c);
     const fam = familyOfCase(c);
     const ua = (fv(c, "USER ACTION") ?? "").toLowerCase(), gw = (fv(c, "GATEWAY", "ACTION", "DEVICE ACTION") ?? "").toLowerCase();

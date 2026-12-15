@@ -11,6 +11,7 @@ import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import { QE } from "../lib/query-engine/index.ts";
 import { decodeRow } from "../lib/logs/rows.ts";
 import { scoreSummary } from "../lib/summary/score.ts";
+import { followOns, impacts, riskOf, tickets as ticketsOf, interview, entitiesOf, slaState, type FollowOn } from "../lib/practice/world.ts";
 import { OPS, GROUPS, MESSAGE, opInfo, problem, toSPL, type Filter, type Op } from "../lib/practice/filters.ts";
 import { playbook, grade, shiftMetrics, skillReport, pivotQuery, fieldOf, type PAlert, type Answers, type Graded, type Closed } from "../lib/practice/model.ts";
 
@@ -20,8 +21,15 @@ type View = "dashboard" | "monitoring" | "logs" | "cases" | "case" | "endpoint" 
 interface CaseRec extends Closed { answers: Answers; note: string; graded: Graded; sum?: { total: number; max: number; completeness: number; accuracy: number | null; brevity: number; missing: string[] } }
 interface Block { id: string; kind: "ip" | "domain" | "url" | "hash" | "sender" | "account"; value: string; t: number; src: string; alert?: string }
 interface Run { id: string; pb: string; alert: string; t: number; status: "waiting approval" | "completed" | "rolled back"; acts: Block[]; log: string[] }
-interface Store { owned: Record<string, number>; answers: Record<string, Answers>; closed: Record<string, CaseRec>; deleted: string[]; contained: string[]; mode: string; shiftStart?: number; speed: number; history: string[]; blocks: Block[]; runs: Run[] }
-const EMPTY: Store = { owned: {}, answers: {}, closed: {}, deleted: [], contained: [], mode: "all", speed: 10, history: [], blocks: [], runs: [] };
+export interface Act { t: number; k?: string; kind: "siem" | "edr" | "ti" | "email" | "sandbox" | "interview" | "network" | "identity"; v: string }
+interface Store {
+  owned: Record<string, number>; answers: Record<string, Answers>; closed: Record<string, CaseRec>; deleted: string[]; contained: string[]; mode: string; shiftStart?: number; speed: number; history: string[]; blocks: Block[]; runs: Run[];
+  /* living company (Dec 15) */
+  containedAt: Record<string, number>; escalations: Record<string, { note: string; t: number }>; asked: Record<string, number[]>; activity: Act[]; active?: string;
+  ir: Record<string, { t: number; checks: Record<string, boolean>; msg?: string }>; tune: Record<string, string>; lang: "en" | "ar"; seenFo: string[];
+  capstone?: { scen: string; start: number; done?: number; score?: number; name?: string }; pack?: any; injAck: string[];
+}
+const EMPTY: Store = { owned: {}, answers: {}, closed: {}, deleted: [], contained: [], mode: "all", speed: 10, history: [], blocks: [], runs: [], containedAt: {}, escalations: {}, asked: {}, activity: [], ir: {}, tune: {}, lang: "en", seenFo: [], injAck: [] };
 const load = (): Store => { try { return { ...EMPTY, ...JSON.parse(localStorage.getItem(PRACTICE_KEY) || "{}") }; } catch { return { ...EMPTY }; } };
 const me = () => { try { return (JSON.parse(localStorage.getItem("soc-student") || "{}").name || "").trim() || "Analyst"; } catch { return "Analyst"; } };
 function mirror(kind: string, target: string, extra: Record<string, unknown> = {}) {
@@ -139,14 +147,21 @@ export function PracticeApp({ P, soc }: { P: any; soc: any }) {
   const [view, arg] = route.split("/") as [View, string | undefined];
   const scen = st.mode === "all" ? null : P.scenarios.find((s: any) => s.id === st.mode);
   const simNow = scen && !scen.queue && st.shiftStart ? Date.parse(scen.start) + (now - st.shiftStart) * st.speed : null;
-  const pool: PAlert[] = useMemo(() => (scen ? P.alerts.filter((a: PAlert) => a.sc === scen.id) : P.alerts), [st.mode]);
+  const base0: PAlert[] = useMemo(() => (scen ? P.alerts.filter((a: PAlert) => a.sc === scen.id) : P.alerts), [st.mode]);
+  /* consequences: missed or late real attacks let the attacker move on (follow-on alerts) */
+  const fo: FollowOn[] = useMemo(() => followOns(base0, st as any, simNow, soc?.alertSla), [base0, st.closed, st.contained, st.blocks, simNow === null ? -1 : Math.floor(simNow / 30000)]);
+  const pool: PAlert[] = useMemo(() => [...base0, ...fo], [base0, fo]);
   const visible = useMemo(() => (simNow === null ? (scen && !scen.queue ? [] : pool) : pool.filter(a => Date.parse(a.t) <= simNow)).slice().sort((a, b) => b.t.localeCompare(a.t)), [pool, simNow === null ? -1 : Math.floor(simNow / 5000)]);
-  const byK = useMemo(() => new Map<string, PAlert>(P.alerts.map((a: PAlert) => [a.k, a])), []);
-  const points = Object.values(st.closed).reduce((s, c) => s + c.points, 0);
+  const byK = useMemo(() => new Map<string, PAlert>([...P.alerts, ...fo].map((a: PAlert) => [a.k, a])), [fo]);
+  /* business impact: containment that no real attack justifies costs points */
+  const imp = useMemo(() => impacts(P.alerts, st as any, soc?.hosts ?? []), [st.contained, st.blocks]);
+  const points = Object.values(st.closed).reduce((s, c) => s + c.points, 0) - imp.reduce((s, i) => s + i.penalty, 0);
+  useEffect(() => { const fresh = fo.filter(f => !st.seenFo.includes(f.k)); if (fresh.length) { setToast(`⚠ The attacker moved on: ${fresh[0].rule}. A missed alert has consequences — check the queue.`); save(s => ({ ...s, seenFo: [...s.seenFo, ...fresh.map(f => f.k)] })); } }, [fo.length]);
+  const track = (kind: Act["kind"], v: string) => save(s => ({ ...s, activity: [...s.activity.slice(-599), { t: Date.now(), k: s.active, kind, v: String(v).slice(0, 300) }] }));
   const needEst = ["logs", "endpoint", "email"].includes(view);
   const est = useEstates(needEst);
   const cd = useCD(needEst || ["case", "ti", "sandbox"].includes(view));
-  const ctx = { P, soc, st, save, setToast, byK, pool, visible, est, scen, simNow, cd };
+  const ctx = { P, soc, st, save, setToast, byK, pool, visible, est, scen, simNow, cd, fo, imp, track };
 
   const take = (k: string) => { save(s => ({ ...s, owned: { ...s.owned, [k]: Date.now() } })); mirror("assign", k); setToast("Alert assigned to you — it is now in the Investigation channel."); };
   const NAV: [View, string, string][] = [["dashboard", "Dashboard", I.dash], ["monitoring", "Monitoring", I.mon], ["logs", "Log Search", I.logs], ["cases", "Case Management", I.cases], ["endpoint", "Endpoint Security", I.edr], ["ti", "Threat Intel", I.ti], ["email", "Email Gateway", I.mail], ["sandbox", "Sandbox", I.box], ["soar", "SOAR", I.soar], ["firewall", "Firewall & Blocks", I.fw], ["reports", "Case Reports", I.rep], ["progress", "My Progress", I.prog], ["docs", "Documentation", I.doc]];
@@ -227,12 +242,15 @@ function AlertDetails({ a, P }: { a: PAlert; P: any }) {
     </dl>
   );
 }
-function Monitoring({ visible, st, take, tab, P, scen, simNow }: any) {
+function Monitoring({ visible, st, take, tab, P, scen, simNow, soc }: any) {
   const [open, setOpen] = useState<Record<string, boolean>>({});
-  const [q, setQ] = useState(""); const [sev, setSev] = useState(""); const [type, setType] = useState(""); const [page, setPage] = useState(1);
+  const [q, setQ] = useState(""); const [sev, setSev] = useState(""); const [type, setType] = useState(""); const [page, setPage] = useState(1); const [sort, setSort] = useState<"new" | "risk" | "sla">("new");
+  const hosts = soc?.hosts ?? []; const rk = (a: PAlert) => riskOf(a, hosts);
+  const nowT = simNow ?? Date.now();
   const ch = tab === "investigation" ? "investigation" : tab === "closed" ? "closed" : "main";
   const list = (visible as PAlert[]).filter(a => ch === "main" ? !st.owned[a.k] && !st.closed[a.k] : ch === "investigation" ? st.owned[a.k] && !st.closed[a.k] : st.closed[a.k])
-    .filter(a => (!sev || a.sev === sev) && (!type || a.type === type) && (!q || `${a.rule} ${a.id} ${(a as any).label ?? ""} ${a.f.map(x => x[1]).join(" ")}`.toLowerCase().includes(q.toLowerCase())));
+    .filter(a => (!sev || a.sev === sev) && (!type || a.type === type) && (!q || `${a.rule} ${a.id} ${(a as any).label ?? ""} ${a.f.map(x => x[1]).join(" ")}`.toLowerCase().includes(q.toLowerCase())))
+    .sort((a, b) => sort === "risk" ? rk(b).score - rk(a).score || b.t.localeCompare(a.t) : sort === "sla" ? slaState(a, st, nowT, soc?.alertSla).due - slaState(b, st, nowT, soc?.alertSla).due : 0);
   const types = [...new Set((visible as PAlert[]).map(a => a.type))].sort();
   const PER = 10, pages = Math.max(1, Math.ceil(list.length / PER)), pg = Math.min(page, pages);
   useEffect(() => setPage(1), [ch, q, sev, type]);
@@ -248,24 +266,25 @@ function Monitoring({ visible, st, take, tab, P, scen, simNow }: any) {
           <input type="search" placeholder="Search rule, EventID, host, IP…" value={q} onInput={e => setQ((e.target as HTMLInputElement).value)} aria-label="Search alerts" />
           <select value={sev} onChange={e => setSev((e.target as HTMLSelectElement).value)} aria-label="Severity"><option value="">All severities</option>{["CRITICAL", "HIGH", "MEDIUM", "LOW"].map(s => <option value={s}>{sevName(s)}</option>)}</select>
           <select value={type} onChange={e => setType((e.target as HTMLSelectElement).value)} aria-label="Type"><option value="">All types</option>{types.map(t => <option>{t}</option>)}</select>
+          <select value={sort} onChange={e => setSort((e.target as HTMLSelectElement).value as any)} aria-label="Sort"><option value="new">Newest first</option><option value="risk">Risk (severity × asset criticality)</option><option value="sla">SLA due first</option></select>
         </div>
         <div class="px-tw">
           <table class="px-t px-queue">
-            <thead><tr><th aria-label="Expand" /><th>Severity</th><th>Date</th><th>Rule name</th><th>EventID</th><th>Type</th><th>{ch === "closed" ? "Result" : "Action"}</th></tr></thead>
+            <thead><tr><th aria-label="Expand" /><th>Severity</th><th title="Severity × asset criticality from the CMDB">Risk</th><th>Date</th><th>Rule name</th><th>EventID</th><th>Type</th><th>{ch === "closed" ? "Result" : "SLA / Action"}</th></tr></thead>
             <tbody>
               {list.slice((pg - 1) * PER, pg * PER).map((a: PAlert) => <>
                 <tr class={open[a.k] ? "open" : ""}>
                   <td><button class="px-ic" aria-label={open[a.k] ? "Collapse" : "Expand"} aria-expanded={!!open[a.k]} onClick={() => setOpen({ ...open, [a.k]: !open[a.k] })}><span style={{ display: "inline-block", transform: open[a.k] ? "rotate(180deg)" : "" }}><Ico d={I.chev} /></span></button></td>
-                  <td style={{ color: SEVC[a.sev] }}>{sevName(a.sev)}</td><td class="px-nowrap">{fmt(a.t)}</td><td>{a.rule}</td><td>{(a as any).label ?? a.id}</td><td>{a.type}</td>
-                  <td>{ch === "main" ? <button class="px-ic" title="Take ownership" aria-label={`Take ownership of ${a.id}`} onClick={() => take(a.k)}><Ico d={I.own} /></button>
+                  <td style={{ color: SEVC[a.sev] }}>{sevName(a.sev)}</td><td>{(() => { const r = rk(a); return <span class={"px-risk r-" + r.level} title={r.host ? `${r.host}: ${r.crit} criticality (CMDB)` : "No CMDB asset — medium assumed"}>{r.score}</span>; })()}</td><td class="px-nowrap">{fmt(a.t)}</td><td>{(a as any).origin && <span class="px-fo" title="Follow-on: an earlier real attack was missed or handled late">FOLLOW-ON</span>} {a.rule}</td><td>{(a as any).label ?? a.id}</td><td>{a.type}</td>
+                  <td>{ch !== "closed" && (() => { const s = slaState(a, st, nowT, soc?.alertSla); return <span class={"px-sla" + (s.breached ? " late" : s.left < 15 ? " soon" : "")} title="Company alert SLA (from the SOC policy)">{s.breached ? "SLA breached" : s.left > 120 ? `${Math.round(s.left / 60)} h` : `${s.left} min`}</span>; })()} {ch === "main" ? <button class="px-ic" title="Take ownership" aria-label={`Take ownership of ${a.id}`} onClick={() => take(a.k)}><Ico d={I.own} /></button>
                     : ch === "investigation" ? <a class="px-ic" title="Open case" aria-label={`Open case for ${a.id}`} href={"#case/" + encodeURIComponent(a.k)}><Ico d={I.case} /></a>
                     : <a href={"#case/" + encodeURIComponent(a.k)} class={"px-res " + (st.closed[a.k].correct ? "ok" : "bad")}>{st.closed[a.k].correct ? "✓ Correct" : "✗ Incorrect"} · {st.closed[a.k].points} pts</a>}</td>
                 </tr>
-                {open[a.k] && <tr class="px-detail"><td colSpan={7}><AlertDetails a={a} P={P} />
+                {open[a.k] && <tr class="px-detail"><td colSpan={8}><AlertDetails a={a} P={P} />
                   {ch === "main" && <button class="px-btn pri" onClick={() => take(a.k)}>Take ownership</button>}
                   {ch === "investigation" && <a class="px-btn pri" href={"#case/" + encodeURIComponent(a.k)}>Go to case</a>}</td></tr>}
               </>)}
-              {!list.length && <tr><td colSpan={7} class="px-empty">{ch === "main" ? "No open alerts in the queue." : ch === "investigation" ? "Nothing assigned to you. Take ownership of an alert in the Main Queue." : "No closed alerts yet."}</td></tr>}
+              {!list.length && <tr><td colSpan={8} class="px-empty">{ch === "main" ? "No open alerts in the queue." : ch === "investigation" ? "Nothing assigned to you. Take ownership of an alert in the Main Queue." : "No closed alerts yet."}</td></tr>}
             </tbody>
           </table>
         </div>
@@ -670,7 +689,7 @@ function Endpoint({ soc, est, st, save, host, setToast, cd }: any) {
   const list = hosts.filter((h: any) => !q || `${h.name} ${h.ip ?? ""}`.toLowerCase().includes(q.toLowerCase())).sort((a: any, b: any) => (active.has(b.name.toUpperCase()) ? 1 : 0) - (active.has(a.name.toUpperCase()) ? 1 : 0) || a.name.localeCompare(b.name));
   const person = (id: string) => soc.people.find((p: any) => p.id === id);
   const contained = sel && st.contained.includes(sel.name);
-  const toggle = () => { if (!sel) return; save((s: Store) => ({ ...s, contained: contained ? s.contained.filter(x => x !== sel.name) : [...s.contained, sel.name] })); mirror(contained ? "release" : "isolate", sel.id); setToast(contained ? `${sel.name} released from containment.` : `${sel.name} contained — network isolated except the EDR channel.`); };
+  const toggle = () => { if (!sel) return; save((s: Store) => ({ ...s, contained: contained ? s.contained.filter(x => x !== sel.name) : [...s.contained, sel.name], containedAt: { ...s.containedAt, [sel.name]: Date.now() } })); mirror(contained ? "release" : "isolate", sel.id); setToast(contained ? `${sel.name} released from containment.` : `${sel.name} contained — network isolated except the EDR channel.`); };
   const T = data ? { procs: data.procs, net: data.net, term: data.term, web: data.web }[tab] : [];
   const pages = Math.max(1, Math.ceil(T.length / per)), pg = Math.min(page, pages);
   const lastLogin = data?.logons.sort((a, b) => b.t - a.t)[0];

@@ -371,3 +371,36 @@ export function Certificate({ st, P }: any) {
     </div></div>
   );
 }
+
+/* ================================================================ My data & backup */
+export function MyData({ setToast }: any) {
+  const g = w.CDA_STORAGE;
+  const [tick, setTick] = useState(0); const [mode, setMode] = useState<"merge" | "replace">("merge");
+  if (!g) return <div class="px-panel"><p>Storage tools are not available on this page.</p></div>;
+  const u = g.usage(); const last = g.lastBackup();
+  const kb = (n: number) => (n / 1024 < 1024 ? `${(n / 1024).toFixed(1)} KB` : `${(n / 1048576).toFixed(2)} MB`);
+  const LABEL: Record<string, string> = { "soc-practice": "SentinelDesk progress", "soc-qbank": "Question bank answers", "soc-qbank-custom": "Your own questions", "soc-actions": "Containment & SOC console actions", "dqp": "Module quizzes", "soc-xp": "XP", "soc-student": "Your name", "soc-lab": "Query lab", "soc-hunt": "Threat hunts", "soc-dfir": "DFIR lab", "soc-cards": "Flashcards", "grclab-v1": "GRC lab", "soc-det-drafts": "Detection drafts", "soc-tip": "Threat intel notes", "soc-backup-meta": "Last backup time" };
+  const days = last ? Math.floor((Date.now() - last) / 864e5) : null;
+  const onFile = (f: File | undefined) => { if (!f) return; const r = new FileReader(); r.onload = () => { const res = g.restore(String(r.result), mode); if (typeof res === "string") setToast(res); else { setToast(`Restored ${res} items (${mode}). Reloading…`); setTimeout(() => location.reload(), 900); } }; r.readAsText(f); };
+  return (
+    <section key={tick}>
+      <div class="px-panel"><h1 class="px-h">My data &amp; backup</h1>
+        <p class="px-sub">This site has no server or account: your progress is saved <b>only in this browser</b> on this device. Clearing browser data, using another browser or another device starts from zero — keep a backup file and restore it anywhere, even offline.</p>
+        {g.mode === "memory" && <p class="tn-bad">Storage is blocked in this browser mode — progress is lost when the tab closes. Download a backup before you leave.</p>}
+        {g.memoryKeys.length > 0 && <p class="tn-bad">Storage is full: {g.memoryKeys.length} item(s) are kept in memory only. Download a backup, then free space below.</p>}
+        <div class="dsh-cards">
+          <div class="px-panel dsh-card"><span>Used</span><small>of about 5 MB for this site</small><b>{kb(u.total)}</b><span class="pg-bar"><i style={{ width: Math.min(100, u.pct) + "%", background: u.pct > 85 ? "#ef4444" : u.pct > 60 ? "#eab308" : "#22c55e" }} /></span></div>
+          <div class="px-panel dsh-card"><span>Last backup</span><small>{last ? new Date(last).toLocaleString() : "never"}</small><b class={days === null || days > 7 ? "bad" : ""}>{days === null ? "—" : days === 0 ? "today" : `${days} d`}</b></div>
+          <div class="px-panel dsh-card"><span>Protected from eviction</span><small>browser "persistent storage"</small><b class={g.persisted ? "ok" : ""}>{g.persisted === null ? "—" : g.persisted ? "yes" : "no"}</b></div>
+        </div>
+        <div class="px-row"><button class="px-btn pri" onClick={() => { g.download(); setTimeout(() => setTick(tick + 1), 300); }}>Download backup</button>
+          <label class="px-btn">Restore from file… <input type="file" accept=".json,application/json" hidden onChange={e => onFile((e.target as HTMLInputElement).files?.[0])} /></label>
+          <label class="px-sub"><input type="radio" name="rm" checked={mode === "merge"} onChange={() => setMode("merge")} /> Merge with this browser (keeps cases from both devices)</label>
+          <label class="px-sub"><input type="radio" name="rm" checked={mode === "replace"} onChange={() => setMode("replace")} /> Replace everything</label></div>
+      </div>
+      <div class="px-panel"><h2>What is stored</h2><div class="px-tw"><table class="px-t"><thead><tr><th>Item</th><th>Key</th><th>Size</th></tr></thead>
+        <tbody>{u.rows.filter((r: any) => r.platform).map((r: any) => <tr><td>{LABEL[r.key] ?? (r.key.startsWith("soc-corrupt:") ? "Damaged copy kept for recovery" : r.key.startsWith("soc-rs:") ? "Summary score" : "Site data")}</td><td class="px-mono">{r.key}</td><td>{kb(r.bytes)}</td></tr>)}</tbody></table></div>
+        <div class="px-row"><button class="px-btn sm" onClick={() => { const r = g.prune(1); setToast(`Freed ${kb(Math.max(0, r.freed))} — histories and caches only, no progress removed.`); setTick(tick + 1); }}>Free space safely</button></div></div>
+    </section>
+  );
+}

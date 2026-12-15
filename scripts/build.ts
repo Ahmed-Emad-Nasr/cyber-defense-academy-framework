@@ -33,6 +33,17 @@ if (fs.existsSync(astroDir)) {
   if (!used) fs.rmSync(astroDir, { recursive: true });
 }
 
+/* Storage guard first on every page: safe localStorage on a static site (quota, blocked storage, backups) */
+let guarded = 0;
+for (const f of walk(DIST)) {
+  if (!f.endsWith(".html")) continue;
+  const html = fs.readFileSync(f, "utf8"); if (html.includes("storage-guard.js")) continue;
+  const prefix = "../".repeat(path.relative(DIST, f).split(path.sep).length - 1);
+  const m = html.match(/<head[^>]*>/i); if (!m) continue;
+  const at = m.index! + m[0].length; const charset = html.slice(at).match(/^\s*<meta charset[^>]*>/i);
+  const pos = charset ? at + charset[0].length : at;
+  fs.writeFileSync(f, html.slice(0, pos) + `<script src="${prefix}assets/islands/storage-guard.js"></script>` + html.slice(pos)); guarded++;
+}
 const sw = writeServiceWorker(DIST); // re-run on the final file list (adds routes.html)
 const pages = walk(DIST).filter(f => f.endsWith(".html")).length;
-console.log(`build: dist/ ready — ${pages} HTML pages, service worker ${sw.cache} (${sw.count} files)`);
+console.log(`build: dist/ ready — ${pages} HTML pages (${guarded} with the storage guard), service worker ${sw.cache} (${sw.count} files)`);

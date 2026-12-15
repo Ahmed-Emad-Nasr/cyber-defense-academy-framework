@@ -170,7 +170,7 @@ export async function bundleClient(outRoot = PUB) {
     external: ["js-yaml"], jsx: "automatic", jsxImportSource: "preact", logLevel: "warning",
   };
   await esbuild.build({ ...common, entryPoints: [path.join(ROOT, "src/client/legacy-lib.entry.ts")], outfile: path.join(outRoot, "assets/lib/cda-lib.js"), banner: { js: COPYRIGHT } });
-  for (const [entry, out] of [["route-index.entry.tsx", "route-index.js"], ["entity-search.entry.tsx", "entity-search.js"], ["entity-page.entry.ts", "entity.js"], ["entity-panel.entry.ts", "entity-panel.js"], ["cmdb-table.entry.tsx", "cmdb-table.js"], ["summary.entry.ts", "summary.js"], ["detections.entry.ts", "detections.js"], ["tip.entry.tsx", "tip.js"], ["soc.entry.tsx", "soc.js"], ["vm.entry.tsx", "vm.js"], ["grc.entry.ts", "grc.js"], ["practice.entry.tsx", "practice.js"], ["qbank.entry.tsx", "qbank.js"]]) {
+  for (const [entry, out] of [["route-index.entry.tsx", "route-index.js"], ["entity-search.entry.tsx", "entity-search.js"], ["entity-page.entry.ts", "entity.js"], ["entity-panel.entry.ts", "entity-panel.js"], ["cmdb-table.entry.tsx", "cmdb-table.js"], ["summary.entry.ts", "summary.js"], ["detections.entry.ts", "detections.js"], ["tip.entry.tsx", "tip.js"], ["soc.entry.tsx", "soc.js"], ["vm.entry.tsx", "vm.js"], ["grc.entry.ts", "grc.js"], ["practice.entry.tsx", "practice.js"], ["storage-guard.entry.ts", "storage-guard.js"], ["qbank.entry.tsx", "qbank.js"]]) {
     await esbuild.build({ ...common, entryPoints: [path.join(ROOT, "src/client", entry)], outfile: path.join(outRoot, "assets/islands", out), banner: { js: COPYRIGHT } });
   }
   // the rule editor bundles its own js-yaml (load + dump); the legacy yaml-lite.js only parses

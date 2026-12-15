@@ -251,3 +251,4 @@ label.px-btn{display:inline-block;cursor:pointer;margin:6px 0}
 @media (max-width:900px){.ads-grid{grid-template-columns:minmax(0,1fr)}.ads-list{position:static;max-height:none}.inv-dl{grid-template-columns:minmax(0,1fr)}.inv-dl dt{margin-top:6px}}
 .rk-kri{font-size:12px;font-weight:800;text-transform:uppercase;border-radius:999px;padding:1px 9px}.rk-kri.green{background:#14532d;color:#bbf7d0}.rk-kri.amber{background:#713f12;color:#fde68a}.rk-kri.red{background:#7f1d1d;color:#fecaca}
 .inv-th button:disabled{cursor:default;color:inherit}
+.dsh-card .pg-bar{display:block}

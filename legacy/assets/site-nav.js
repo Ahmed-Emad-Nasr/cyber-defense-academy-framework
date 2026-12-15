@@ -30,8 +30,9 @@
     const a = document.createElement("a");
     a.href = item[0];
     a.textContent = item[1];
-    a.className = "ext";
-    linksHost.appendChild(a);
+    const more = linksHost.querySelector(".nav-more-p"); // grouped bars: extra links go in the More menu
+    if (!more) a.className = "ext";
+    (more || linksHost).appendChild(a);
   });
   if (/workbench\.html$/i.test(location.pathname)) {
     const detectionLink = linksHost.querySelector('a[href="#/det"]');

@@ -151,6 +151,10 @@ npm run preview     # or open dist/index.html directly
 
 ## Deploy to GitHub Pages
 
+### Look and feel
+
+A cyberpunk layer (`assets/cyber.css`, added last to every page at build time) gives the whole site one visual language: neon cyan and magenta on a near-black grid, glowing focus and hover states, monospace labels and offline SVG icons on the navigation. It only overrides colour tokens and adds decoration, so every page keeps its layout; text stays at WCAG AA contrast (checked with axe-core), and `prefers-reduced-motion` turns transitions off.
+
 ### Offline coach
 
 Every page has a **Coach** (button bottom-right, or press `?`). Everything runs in the browser — nothing is sent anywhere.

@@ -44,6 +44,16 @@ for (const f of walk(DIST)) {
   const pos = charset ? at + charset[0].length : at;
   fs.writeFileSync(f, html.slice(0, pos) + `<script src="${prefix}assets/islands/storage-guard.js"></script>` + html.slice(pos)); guarded++;
 }
+/* cyberpunk layer last in <head> on every page (the classic CaseDesk keeps its own look) */
+let themed = 0;
+for (const f of walk(DIST)) {
+  if (!f.endsWith(".html") || /(^|[\\/])investigations\.html$/.test(f)) continue;
+  const html = fs.readFileSync(f, "utf8"); if (html.includes("assets/cyber.css") || /http-equiv="refresh"/i.test(html.slice(0, 2000))) continue;
+  const prefix = "../".repeat(path.relative(DIST, f).split(path.sep).length - 1);
+  const i = html.search(/<\/head>/i); if (i < 0) continue;
+  const tc = /name="theme-color"/i.test(html) ? "" : `<meta name="theme-color" content="#070a12">`;
+  fs.writeFileSync(f, html.slice(0, i) + `<link rel="stylesheet" href="${prefix}assets/cyber.css">${tc}` + html.slice(i)); themed++;
+}
 /* "Find a page" (Ctrl+K) on every page except SentinelDesk and the classic CaseDesk, which have their own */
 let findable = 0;
 for (const f of walk(DIST)) {
@@ -63,4 +73,4 @@ const esc = (u: string) => u.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 fs.writeFileSync(path.join(DIST, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${esc(SITE + (u === "index.html" ? "" : encodeURI(u)))}</loc><lastmod>${today}</lastmod>${u.includes("/") ? "" : "<priority>0.8</priority>"}</url>`).join("\n")}\n</urlset>\n`);
 const sw = writeServiceWorker(DIST); // re-run on the final file list (adds routes.html)
 const pages = walk(DIST).filter(f => f.endsWith(".html")).length;
-console.log(`build: dist/ ready — ${pages} HTML pages (${guarded} with the storage guard, ${findable} with Find a page, ${urls.length} in sitemap.xml), service worker ${sw.cache} (${sw.count} files)`);
+console.log(`build: dist/ ready — ${pages} HTML pages (${guarded} with the storage guard, ${themed} with the cyber theme, ${findable} with Find a page, ${urls.length} in sitemap.xml), service worker ${sw.cache} (${sw.count} files)`);

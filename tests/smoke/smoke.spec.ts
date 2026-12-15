@@ -718,7 +718,8 @@ test("training labs (Query Lab, hunts, DFIR, flashcards, KB, study plan), case t
   await page.locator(".px-step button.pri").click();
   await page.getByRole("button", { name: "Incident report" }).click(); await expect(page.locator(".lb-rub li")).toHaveCount(7);
   await page.getByRole("button", { name: "Done", exact: true }).click();
-  await page.keyboard.press("Control+k"); await page.keyboard.type("threat hunts"); await page.keyboard.press("Enter");
+  await page.keyboard.press("Control+k"); await expect(page.locator("dialog.px-godlg input")).toBeFocused();
+  await page.keyboard.type("threat hunts"); await expect(page.locator("#go-list li")).toHaveCount(1); await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/#hunt$/);
   expect(errs).toEqual([]);
 });

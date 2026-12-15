@@ -480,3 +480,8 @@ SentinelDesk now behaves like one company's SOC, where the analyst's decisions h
 - **Navigation**: Find a page (Ctrl K or /) on every page over the main destinations and 900 routes; grouped top menus ("More") on Astro pages and the practice home; SentinelDesk menu groups collapse and Go to… (Ctrl K).
 - **Accessibility** (axe-core 4 on 60+ page states): fixed contrast (detection heat map, intel tags, intel cards), heading order on 8 pages, empty table headers, duplicate landmark names, page titles for views without an h1, focusable content inside list options, flashcard naming; dialogs use native `<dialog>` (focus trap, Esc).
 - **Bug fix found by the tests**: lab inputs could be cleared by a reset that ran after the first paint; views now remount per item instead.
+
+## Dec 15 (part 3) — offline coach, start over, cyberpunk look
+- **Coach** rebuilt from `src/lib/coach/*` into `assets/coach.js` (same `window.OfflineCoach` API): staged context hints, Ask (BM25 over 382 local docs, Arabic synonyms), Explain (artifact decoder), Review; on every page including SentinelDesk and Astro pages.
+- **Start over**: My Data & Backup can delete every platform key in this browser (`wipeAll`, typed confirmation).
+- **Cyberpunk layer** `assets/cyber.css` injected last on 3,848 pages (classic CaseDesk excluded): token overrides, grid background, neon accents, nav icons as CSS masks. axe color-contrast: 0 violations on 23 page states; no horizontal overflow on mobile.

@@ -317,13 +317,13 @@
        "q": "Which term matches this definition?",
        "h": "“Governance, risk and compliance — the management system around security”",
        "o": [
-        "Non-repudiation",
-        "GRC",
-        "Vulnerability",
-        "Asset"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "GRC — Governance, risk and compliance — the management system around security.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Non-repudiation — A person cannot deny an action they performed.",
         "2": "Vulnerability — A weakness a threat can exploit.",
@@ -352,13 +352,13 @@
        "q": "Which term matches this definition?",
        "h": "“Information is accurate and changed only by authorised means”",
        "o": [
-        "Integrity",
-        "Asset",
-        "Confidentiality",
-        "Non-repudiation"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Integrity — Information is accurate and changed only by authorised means.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Asset — Anything of value to the organisation.",
         "2": "Confidentiality — Only authorised people can access the information.",
@@ -387,13 +387,13 @@
        "q": "Which term matches this definition?",
        "h": "“Disclosure, alteration, destruction/denial — the attacks on CIA”",
        "o": [
-        "DAD triad",
-        "Vulnerability",
-        "Least privilege",
-        "Separation of duties"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "DAD triad — Disclosure, alteration, destruction/denial — the attacks on CIA.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Vulnerability — A weakness a threat can exploit.",
         "2": "Least privilege — Only the access needed for the job.",
@@ -404,13 +404,13 @@
        "t": "mc",
        "q": "What does “Non-repudiation” mean?",
        "o": [
-        "A person cannot deny an action they performed",
-        "Anything that can cause harm to an asset",
-        "Disclosure, alteration, destruction/denial — the attacks on CIA",
-        "Risk remaining after controls"
+        "The sender cannot deny an action later, proven by a digital signature or a log",
+        "Only authorised people can read the data (encryption, access control)",
+        "Data is not changed without detection (hashes, signatures)",
+        "Proving you are who you claim to be"
        ],
        "a": 0,
-       "w": "Non-repudiation — A person cannot deny an action they performed.",
+       "w": "Non-repudiation — The sender cannot deny an action later, proven by a digital signature or a log.",
        "wn": {
         "1": "That describes Threat.",
         "2": "That describes DAD triad.",
@@ -422,13 +422,13 @@
        "q": "Which term matches this definition?",
        "h": "“Actions can be traced to an individual”",
        "o": [
-        "Accountability",
-        "Least privilege",
-        "Availability",
-        "Detective control"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Accountability — Actions can be traced to an individual.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Least privilege — Only the access needed for the job.",
         "2": "Availability — Systems and data are usable when needed.",
@@ -457,13 +457,13 @@
        "q": "Which term matches this definition?",
        "h": "“Anything that can cause harm to an asset”",
        "o": [
-        "Vulnerability",
-        "Threat",
-        "Integrity",
-        "Administrative control"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Threat — Anything that can cause harm to an asset.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Vulnerability — A weakness a threat can exploit.",
         "2": "Integrity — Information is accurate and changed only by authorised means.",
@@ -474,13 +474,13 @@
        "t": "mc",
        "q": "What does “Vulnerability” mean?",
        "o": [
-        "A weakness a threat can exploit",
-        "Only the access needed for the job",
-        "A failed control denies access",
-        "Systems and data are usable when needed"
+        "Context-rich host and network artifacts for analysts and IR",
+        "Long-term, for leaders: threat landscape, risk and budget",
+        "A weakness in software, configuration, process or visibility",
+        "Raw, perishable indicators consumed by automated tools"
        ],
-       "a": 0,
-       "w": "Vulnerability — A weakness a threat can exploit.",
+       "a": 2,
+       "w": "Vulnerability — A weakness in software, configuration, process or visibility.",
        "wn": {
         "1": "That describes Least privilege.",
         "2": "That describes Fail secure.",
@@ -492,13 +492,13 @@
        "q": "Which term matches this definition?",
        "h": "“Likelihood of harm × impact”",
        "o": [
-        "Risk",
-        "Compensating control",
-        "Three lines model",
-        "Administrative control"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Risk — Likelihood of harm × impact.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Compensating control — Alternative control used when the primary one is not feasible.",
         "2": "Three lines model — Operations, oversight functions, independent internal audit.",
@@ -527,13 +527,13 @@
        "q": "Which term matches this definition?",
        "h": "“Policy, procedure or training control”",
        "o": [
-        "DAD triad",
-        "Non-repudiation",
-        "Mandatory vacation",
-        "Administrative control"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Administrative control — Policy, procedure or training control.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "DAD triad — Disclosure, alteration, destruction/denial — the attacks on CIA.",
         "1": "Non-repudiation — A person cannot deny an action they performed.",
@@ -562,13 +562,13 @@
        "q": "Which term matches this definition?",
        "h": "“Finds an event after or while it happens”",
        "o": [
-        "Non-repudiation",
-        "Risk",
-        "Detective control",
-        "Vulnerability"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Detective control — Finds an event after or while it happens.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Non-repudiation — A person cannot deny an action they performed.",
         "1": "Risk — Likelihood of harm × impact.",
@@ -597,13 +597,13 @@
        "q": "Which term matches this definition?",
        "h": "“Only the access needed for the job”",
        "o": [
-        "Asset",
-        "Integrity",
-        "Least privilege",
-        "Risk"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Least privilege — Only the access needed for the job.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Asset — Anything of value to the organisation.",
         "1": "Integrity — Information is accurate and changed only by authorised means.",
@@ -632,13 +632,13 @@
        "q": "Which term matches this definition?",
        "h": "“No one person can complete a critical process alone”",
        "o": [
-        "Non-repudiation",
-        "Separation of duties",
-        "Vulnerability",
-        "Deterrent control"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Separation of duties — No one person can complete a critical process alone.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Non-repudiation — A person cannot deny an action they performed.",
         "2": "Vulnerability — A weakness a threat can exploit.",
@@ -667,13 +667,13 @@
        "q": "Which term matches this definition?",
        "h": "“Operations, oversight functions, independent internal audit”",
        "o": [
-        "Three lines model",
-        "DAD triad",
-        "Least privilege",
-        "Availability"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Three lines model — Operations, oversight functions, independent internal audit.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "DAD triad — Disclosure, alteration, destruction/denial — the attacks on CIA.",
         "2": "Least privilege — Only the access needed for the job.",
@@ -1017,13 +1017,13 @@
        "q": "Which term matches this definition?",
        "h": "“Evaluate, direct and monitor — setting direction and accountability”",
        "o": [
-        "Roadmap",
-        "Governance",
-        "KRI",
-        "KGI"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Governance — Evaluate, direct and monitor — setting direction and accountability.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Roadmap — Prioritised projects with owners, budget and dates.",
         "2": "KRI — Early-warning indicator that risk is changing.",
@@ -1052,13 +1052,13 @@
        "q": "Which term matches this definition?",
        "h": "“ISACA framework for governance and management of enterprise IT”",
        "o": [
-        "Escalation",
-        "COBIT 2019",
-        "Security strategy",
-        "ISO/IEC 27014"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "COBIT 2019 — ISACA framework for governance and management of enterprise IT.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Escalation — Raising a decision to the level with authority to make it.",
         "2": "Security strategy — Long-term plan linking security to business objectives.",
@@ -1087,13 +1087,13 @@
        "q": "Which term matches this definition?",
        "h": "“Senior group that aligns and oversees the security programme”",
        "o": [
-        "ISO/IEC 27014",
-        "Risk appetite",
-        "KPI",
-        "Steering committee"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Steering committee — Senior group that aligns and oversees the security programme.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "ISO/IEC 27014 — Standard for governance of information security.",
         "1": "Risk appetite — Amount of risk the organisation is willing to accept.",
@@ -1122,13 +1122,13 @@
        "q": "Which term matches this definition?",
        "h": "“Business manager accountable for information and its risk”",
        "o": [
-        "Management",
-        "Data owner",
-        "CBE framework",
-        "Roadmap"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Data owner — Business manager accountable for information and its risk.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Management — Plan, build, run and monitor — delivering the direction.",
         "2": "CBE framework — Central Bank of Egypt cybersecurity framework for banks.",
@@ -1157,13 +1157,13 @@
        "q": "Which term matches this definition?",
        "h": "“Responsible, accountable, consulted, informed”",
        "o": [
-        "RACI",
-        "CBE framework",
-        "Escalation",
-        "KGI"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "RACI — Responsible, accountable, consulted, informed.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "CBE framework — Central Bank of Egypt cybersecurity framework for banks.",
         "2": "Escalation — Raising a decision to the level with authority to make it.",
@@ -1192,13 +1192,13 @@
        "q": "Which term matches this definition?",
        "h": "“Long-term plan linking security to business objectives”",
        "o": [
-        "CISO",
-        "Security strategy",
-        "KPI",
-        "Accountable"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Security strategy — Long-term plan linking security to business objectives.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "CISO — Executive who owns the security programme and reports risk.",
         "2": "KPI — Indicator of process performance.",
@@ -1227,13 +1227,13 @@
        "q": "Which term matches this definition?",
        "h": "“Indicator of process performance”",
        "o": [
-        "Data custodian",
-        "KRI",
-        "KGI",
-        "KPI"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "KPI — Indicator of process performance.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Data custodian — Role that implements the owner's protection decisions.",
         "1": "KRI — Early-warning indicator that risk is changing.",
@@ -1262,13 +1262,13 @@
        "q": "Which term matches this definition?",
        "h": "“Indicator that a goal was achieved”",
        "o": [
-        "KGI",
-        "Risk appetite",
-        "RACI",
-        "CISO"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "KGI — Indicator that a goal was achieved.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Risk appetite — Amount of risk the organisation is willing to accept.",
         "2": "RACI — Responsible, accountable, consulted, informed.",
@@ -1297,13 +1297,13 @@
        "q": "Which term matches this definition?",
        "h": "“Behaviour for everyone vs role-specific skills”",
        "o": [
-        "Roadmap",
-        "CISO",
-        "Escalation",
-        "Awareness vs training"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Awareness vs training — Behaviour for everyone vs role-specific skills.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Roadmap — Prioritised projects with owners, budget and dates.",
         "1": "CISO — Executive who owns the security programme and reports risk.",
@@ -1332,13 +1332,13 @@
        "q": "Which term matches this definition?",
        "h": "“Raising a decision to the level with authority to make it”",
        "o": [
-        "Steering committee",
-        "Escalation",
-        "Risk appetite",
-        "KGI"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Escalation — Raising a decision to the level with authority to make it.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Steering committee — Senior group that aligns and oversees the security programme.",
         "2": "Risk appetite — Amount of risk the organisation is willing to accept.",
@@ -1711,13 +1711,13 @@
        "q": "Which term matches this definition?",
        "h": "“Management's mandatory statement of intent”",
        "o": [
-        "Shall",
-        "Baseline",
-        "Policy",
-        "Compensating control"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Policy — Management's mandatory statement of intent.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Shall — Mandatory requirement wording.",
         "1": "Baseline — Mandatory minimum configuration for a system type.",
@@ -1728,13 +1728,13 @@
        "t": "mc",
        "q": "What does “Standard” mean?",
        "o": [
-        "Consequences for not following a policy",
-        "Scheduled policy review, at least yearly",
-        "Proof that a control operates — logs, tickets, reports",
-        "Mandatory specific requirement, e.g. key length"
+        "Decides why data is processed / processes it on the controller's behalf",
+        "Acceptable use policy: what users may and may not do",
+        "Mandatory specific requirement that supports a policy",
+        "Accountable / implements protection / manages quality and use"
        ],
-       "a": 3,
-       "w": "Standard — Mandatory specific requirement, e.g. key length.",
+       "a": 2,
+       "w": "Standard — Mandatory specific requirement that supports a policy.",
        "wn": {
         "0": "That describes Enforcement.",
         "1": "That describes Review cycle.",
@@ -1746,13 +1746,13 @@
        "q": "Which term matches this definition?",
        "h": "“Mandatory minimum configuration for a system type”",
        "o": [
-        "Should",
-        "Policy",
-        "Baseline",
-        "Documented information"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Baseline — Mandatory minimum configuration for a system type.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Should — Recommended wording; deviations explained.",
         "1": "Policy — Management's mandatory statement of intent.",
@@ -1763,13 +1763,13 @@
        "t": "mc",
        "q": "What does “Procedure” mean?",
        "o": [
-        "Mandatory step-by-step instructions",
-        "Mandatory minimum configuration for a system type",
-        "Linking one control to requirements in several frameworks",
-        "Mandatory specific requirement, e.g. key length"
+        "A specific variant, e.g. T1059.001 PowerShell",
+        "JSON file that scores and colours techniques for a view",
+        "How a particular actor or tool implements a technique",
+        "The adversary's goal in a step, e.g. Execution (TA0002)"
        ],
-       "a": 0,
-       "w": "Procedure — Mandatory step-by-step instructions.",
+       "a": 2,
+       "w": "Procedure — How a particular actor or tool implements a technique.",
        "wn": {
         "1": "That describes Baseline.",
         "2": "That describes Control mapping.",
@@ -1781,13 +1781,13 @@
        "q": "Which term matches this definition?",
        "h": "“Recommended, non-mandatory advice”",
        "o": [
-        "Guideline",
-        "Enforcement",
-        "Baseline",
-        "Evidence"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Guideline — Recommended, non-mandatory advice.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Enforcement — Consequences for not following a policy.",
         "2": "Baseline — Mandatory minimum configuration for a system type.",
@@ -1816,13 +1816,13 @@
        "q": "Which term matches this definition?",
        "h": "“Version, owner, approval, distribution and retention of documents”",
        "o": [
-        "Review cycle",
-        "Enforcement",
-        "Document control",
-        "Topic-specific policy"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Document control — Version, owner, approval, distribution and retention of documents.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Review cycle — Scheduled policy review, at least yearly.",
         "1": "Enforcement — Consequences for not following a policy.",
@@ -1851,13 +1851,13 @@
        "q": "Which term matches this definition?",
        "h": "“Recommended wording; deviations explained”",
        "o": [
-        "Should",
-        "Standard",
-        "Policy exception",
-        "Compensating control"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Should — Recommended wording; deviations explained.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Standard — Mandatory specific requirement, e.g. key length.",
         "2": "Policy exception — Time-limited, risk-accepted deviation with compensating controls.",
@@ -1886,13 +1886,13 @@
        "q": "Which term matches this definition?",
        "h": "“Alternative control that reduces risk when the rule cannot be met”",
        "o": [
-        "Should",
-        "Compensating control",
-        "Policy",
-        "Guideline"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Compensating control — Alternative control that reduces risk when the rule cannot be met.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Should — Recommended wording; deviations explained.",
         "2": "Policy — Management's mandatory statement of intent.",
@@ -1921,13 +1921,13 @@
        "q": "Which term matches this definition?",
        "h": "“Scheduled policy review, at least yearly”",
        "o": [
-        "Review cycle",
-        "Enforcement",
-        "Statement of Applicability",
-        "Policy exception"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Review cycle — Scheduled policy review, at least yearly.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Enforcement — Consequences for not following a policy.",
         "2": "Statement of Applicability — List of Annex A controls, applicability and justification.",
@@ -1956,13 +1956,13 @@
        "q": "Which term matches this definition?",
        "h": "“List of Annex A controls, applicability and justification”",
        "o": [
-        "Review cycle",
-        "Shall",
-        "Evidence",
-        "Statement of Applicability"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Statement of Applicability — List of Annex A controls, applicability and justification.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Review cycle — Scheduled policy review, at least yearly.",
         "1": "Shall — Mandatory requirement wording.",
@@ -1991,13 +1991,13 @@
        "q": "Which term matches this definition?",
        "h": "“Linking one control to requirements in several frameworks”",
        "o": [
-        "Control mapping",
-        "Evidence",
-        "Review cycle",
-        "Procedure"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Control mapping — Linking one control to requirements in several frameworks.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Evidence — Proof that a control operates — logs, tickets, reports.",
         "2": "Review cycle — Scheduled policy review, at least yearly.",
@@ -2387,13 +2387,13 @@
        "q": "Which term matches this definition?",
        "h": "“Meeting obligations from laws, regulations, standards, contracts and policies”",
        "o": [
-        "Compliance",
-        "Third-party audit",
-        "Continuous control monitoring",
-        "Condition / criteria / cause / effect"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Compliance — Meeting obligations from laws, regulations, standards, contracts and policies.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Third-party audit — Independent body audits, e.g. certification.",
         "2": "Continuous control monitoring — Automated, frequent testing of controls.",
@@ -2422,13 +2422,13 @@
        "q": "Which term matches this definition?",
        "h": "“Binding rules issued by a regulator under law, e.g. CBE”",
        "o": [
-        "Population",
-        "Third-party audit",
-        "Sampling",
-        "Regulation"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Regulation — Binding rules issued by a regulator under law, e.g. CBE.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Population — All occurrences of a control during the period.",
         "1": "Third-party audit — Independent body audits, e.g. certification.",
@@ -2457,13 +2457,13 @@
        "q": "Which term matches this definition?",
        "h": "“Customer audits its supplier”",
        "o": [
-        "Design effectiveness",
-        "Regulation",
-        "Second-party audit",
-        "Re-performance"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Second-party audit — Customer audits its supplier.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Design effectiveness — The control is designed to meet the requirement.",
         "1": "Regulation — Binding rules issued by a regulator under law, e.g. CBE.",
@@ -2492,13 +2492,13 @@
        "q": "Which term matches this definition?",
        "h": "“The requirements the audit tests against”",
        "o": [
-        "Audit criteria",
-        "Corrective action",
-        "Re-performance",
-        "Population"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Audit criteria — The requirements the audit tests against.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Corrective action — Action that removes the cause of a nonconformity.",
         "2": "Re-performance — Auditor repeats the control — strongest evidence.",
@@ -2527,13 +2527,13 @@
        "q": "Which term matches this definition?",
        "h": "“The control actually worked over the period”",
        "o": [
-        "Operating effectiveness",
-        "Major nonconformity",
-        "OFI",
-        "GRC platform"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Operating effectiveness — The control actually worked over the period.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Major nonconformity — Systemic or missing requirement; blocks certification.",
         "2": "OFI — Opportunity for improvement; not a nonconformity.",
@@ -2562,13 +2562,13 @@
        "q": "Which term matches this definition?",
        "h": "“Testing a subset of a population to conclude on the whole”",
        "o": [
-        "Major nonconformity",
-        "Regulation",
-        "Sampling",
-        "Audit criteria"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Sampling — Testing a subset of a population to conclude on the whole.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Major nonconformity — Systemic or missing requirement; blocks certification.",
         "1": "Regulation — Binding rules issued by a regulator under law, e.g. CBE.",
@@ -2597,13 +2597,13 @@
        "q": "Which term matches this definition?",
        "h": "“Elements of a well-written finding”",
        "o": [
-        "Condition / criteria / cause / effect",
-        "Compliance",
-        "Regulation",
-        "Sampling"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Condition / criteria / cause / effect — Elements of a well-written finding.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Compliance — Meeting obligations from laws, regulations, standards, contracts and policies.",
         "2": "Regulation — Binding rules issued by a regulator under law, e.g. CBE.",
@@ -2632,13 +2632,13 @@
        "q": "Which term matches this definition?",
        "h": "“Isolated lapse in meeting a requirement”",
        "o": [
-        "Minor nonconformity",
-        "Condition / criteria / cause / effect",
-        "Design effectiveness",
-        "Audit criteria"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Minor nonconformity — Isolated lapse in meeting a requirement.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Condition / criteria / cause / effect — Elements of a well-written finding.",
         "2": "Design effectiveness — The control is designed to meet the requirement.",
@@ -2667,13 +2667,13 @@
        "q": "Which term matches this definition?",
        "h": "“Action that removes the cause of a nonconformity”",
        "o": [
-        "Continuous control monitoring",
-        "Regulation",
-        "Corrective action",
-        "Second-party audit"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Corrective action — Action that removes the cause of a nonconformity.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Continuous control monitoring — Automated, frequent testing of controls.",
         "1": "Regulation — Binding rules issued by a regulator under law, e.g. CBE.",
@@ -2702,13 +2702,13 @@
        "q": "Which term matches this definition?",
        "h": "“Tool linking obligations, controls, risks, evidence and findings”",
        "o": [
-        "Population",
-        "OFI",
-        "Condition / criteria / cause / effect",
-        "GRC platform"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "GRC platform — Tool linking obligations, controls, risks, evidence and findings.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Population — All occurrences of a control during the period.",
         "1": "OFI — Opportunity for improvement; not a nonconformity.",
@@ -3081,13 +3081,13 @@
        "q": "Which term matches this definition?",
        "h": "“Offences prosecuted by the state; prison and fines”",
        "o": [
-        "Law 175/2018",
-        "GDPR Article 3",
-        "Trade secret",
-        "Criminal law"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Criminal law — Offences prosecuted by the state; prison and fines.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Law 175/2018 — Egypt's anti-cybercrime and IT crimes law.",
         "1": "GDPR Article 3 — Territorial scope reaching non-EU organisations.",
@@ -3116,13 +3116,13 @@
        "q": "Which term matches this definition?",
        "h": "“Regulator rules with administrative penalties”",
        "o": [
-        "Trade secret",
-        "Criminal law",
-        "Due care",
-        "Administrative law"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Administrative law — Regulator rules with administrative penalties.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Trade secret — Confidential valuable information protected by secrecy.",
         "1": "Criminal law — Offences prosecuted by the state; prison and fines.",
@@ -3151,13 +3151,13 @@
        "q": "Which term matches this definition?",
        "h": "“Egypt's Personal Data Protection Law (PDPL)”",
        "o": [
-        "Lawful basis",
-        "Law 151/2020",
-        "Due care",
-        "Administrative law"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Law 151/2020 — Egypt's Personal Data Protection Law (PDPL).",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Lawful basis — Legal ground for processing, e.g. contract or consent.",
         "2": "Due care — Reasonable actions a prudent organisation takes.",
@@ -3186,13 +3186,13 @@
        "q": "Which term matches this definition?",
        "h": "“Decides why and how personal data is processed”",
        "o": [
-        "GDPR Article 3",
-        "72-hour notification",
-        "PDPC",
-        "Controller"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Controller — Decides why and how personal data is processed.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "GDPR Article 3 — Territorial scope reaching non-EU organisations.",
         "1": "72-hour notification — Deadline to report a personal-data breach to the regulator.",
@@ -3221,13 +3221,13 @@
        "q": "Which term matches this definition?",
        "h": "“Data protection officer overseeing privacy compliance”",
        "o": [
-        "PDPC",
-        "Administrative law",
-        "DPO",
-        "Negligence"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "DPO — Data protection officer overseeing privacy compliance.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "PDPC — Personal Data Protection Center — Egypt's data protection regulator.",
         "1": "Administrative law — Regulator rules with administrative penalties.",
@@ -3256,13 +3256,13 @@
        "q": "Which term matches this definition?",
        "h": "“Territorial scope reaching non-EU organisations”",
        "o": [
-        "GDPR Article 3",
-        "Law 151/2020",
-        "Criminal law",
-        "Lawful basis"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "GDPR Article 3 — Territorial scope reaching non-EU organisations.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Law 151/2020 — Egypt's Personal Data Protection Law (PDPL).",
         "2": "Criminal law — Offences prosecuted by the state; prison and fines.",
@@ -3291,13 +3291,13 @@
        "q": "Which term matches this definition?",
        "h": "“Collect only what the purpose needs”",
        "o": [
-        "Law 175/2018",
-        "Chain of custody",
-        "Data minimisation",
-        "Due care"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Data minimisation — Collect only what the purpose needs.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Law 175/2018 — Egypt's anti-cybercrime and IT crimes law.",
         "1": "Chain of custody — Record of every handling of evidence.",
@@ -3326,13 +3326,13 @@
        "q": "Which term matches this definition?",
        "h": "“Deadline to report a personal-data breach to the regulator”",
        "o": [
-        "Data minimisation",
-        "Law 175/2018",
-        "ISC2 canons",
-        "72-hour notification"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "72-hour notification — Deadline to report a personal-data breach to the regulator.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Data minimisation — Collect only what the purpose needs.",
         "1": "Law 175/2018 — Egypt's anti-cybercrime and IT crimes law.",
@@ -3361,13 +3361,13 @@
        "q": "Which term matches this definition?",
        "h": "“Ongoing verification that protections work”",
        "o": [
-        "PDPC",
-        "Due diligence",
-        "Law 175/2018",
-        "Data minimisation"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Due diligence — Ongoing verification that protections work.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "PDPC — Personal Data Protection Center — Egypt's data protection regulator.",
         "2": "Law 175/2018 — Egypt's anti-cybercrime and IT crimes law.",
@@ -3396,13 +3396,13 @@
        "q": "Which term matches this definition?",
        "h": "“Confidential valuable information protected by secrecy”",
        "o": [
-        "ISC2 canons",
-        "Trade secret",
-        "Controller",
-        "Civil law (dispute)"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Trade secret — Confidential valuable information protected by secrecy.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "ISC2 canons — Society, honour, principals, profession — in that order.",
         "2": "Controller — Decides why and how personal data is processed.",
@@ -3413,13 +3413,13 @@
        "t": "mc",
        "q": "What does “Chain of custody” mean?",
        "o": [
-        "Offences prosecuted by the state; prison and fines",
-        "Regulator rules with administrative penalties",
-        "Record of every handling of evidence",
-        "Confidential valuable information protected by secrecy"
+        "Knowledge base of adversary tactics and techniques",
+        "Documented record of who handled evidence, when and why",
+        "Mean time to acknowledge an alert",
+        "Proactively searching for threats that did not raise an alert"
        ],
-       "a": 2,
-       "w": "Chain of custody — Record of every handling of evidence.",
+       "a": 1,
+       "w": "Chain of custody — Documented record of who handled evidence, when and why.",
        "wn": {
         "0": "That describes Criminal law.",
         "1": "That describes Administrative law.",
@@ -3431,13 +3431,13 @@
        "q": "Which term matches this definition?",
        "h": "“Collect the most short-lived evidence first”",
        "o": [
-        "Law 151/2020",
-        "Order of volatility",
-        "GDPR Article 3",
-        "Administrative law"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Order of volatility — Collect the most short-lived evidence first.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Law 151/2020 — Egypt's Personal Data Protection Law (PDPL).",
         "2": "GDPR Article 3 — Territorial scope reaching non-EU organisations.",
@@ -3827,13 +3827,13 @@
        "q": "Which term matches this definition?",
        "h": "“Generic risk management principles and process”",
        "o": [
-        "ISO 31000",
-        "Likelihood",
-        "Risk mitigation",
-        "Risk register"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "ISO 31000 — Generic risk management principles and process.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Likelihood — Chance that the risk event happens.",
         "2": "Risk mitigation — Reducing risk with controls (modify).",
@@ -3862,13 +3862,13 @@
        "q": "Which term matches this definition?",
        "h": "“Identification, analysis and evaluation of risk”",
        "o": [
-        "Risk assessment",
-        "Risk acceptance",
-        "Inherent risk",
-        "Risk appetite"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Risk assessment — Identification, analysis and evaluation of risk.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Risk acceptance — Owner formally retains risk within criteria.",
         "2": "Inherent risk — Risk before any controls.",
@@ -3897,13 +3897,13 @@
        "q": "Which term matches this definition?",
        "h": "“Risk the organisation is willing to pursue or retain”",
        "o": [
-        "Risk appetite",
-        "Inherent risk",
-        "Event-based approach",
-        "ALE"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Risk appetite — Risk the organisation is willing to pursue or retain.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Inherent risk — Risk before any controls.",
         "2": "Event-based approach — Identify risks from scenarios and consequences.",
@@ -3932,13 +3932,13 @@
        "q": "Which term matches this definition?",
        "h": "“Maximum risk the organisation can absorb”",
        "o": [
-        "Risk acceptance",
-        "Risk capacity",
-        "Likelihood",
-        "Risk transfer"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Risk capacity — Maximum risk the organisation can absorb.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Risk acceptance — Owner formally retains risk within criteria.",
         "2": "Likelihood — Chance that the risk event happens.",
@@ -3967,13 +3967,13 @@
        "q": "Which term matches this definition?",
        "h": "“Identify risks from scenarios and consequences”",
        "o": [
-        "Event-based approach",
-        "SLE",
-        "ALE",
-        "Heat map"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Event-based approach — Identify risks from scenarios and consequences.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "SLE — Single loss expectancy = AV × EF.",
         "2": "ALE — Annualised loss expectancy = SLE × ARO.",
@@ -4002,13 +4002,13 @@
        "q": "Which term matches this definition?",
        "h": "“Consequence on objectives if it happens”",
        "o": [
-        "Event-based approach",
-        "Heat map",
-        "ARO",
-        "Impact"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Impact — Consequence on objectives if it happens.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Event-based approach — Identify risks from scenarios and consequences.",
         "1": "Heat map — Likelihood × impact matrix showing risk levels.",
@@ -4037,13 +4037,13 @@
        "q": "Which term matches this definition?",
        "h": "“Single loss expectancy = AV × EF”",
        "o": [
-        "Risk assessment",
-        "Risk capacity",
-        "Asset-based approach",
-        "SLE"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "SLE — Single loss expectancy = AV × EF.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Risk assessment — Identification, analysis and evaluation of risk.",
         "1": "Risk capacity — Maximum risk the organisation can absorb.",
@@ -4072,13 +4072,13 @@
        "q": "Which term matches this definition?",
        "h": "“Annualised loss expectancy = SLE × ARO”",
        "o": [
-        "ARO",
-        "Risk avoidance",
-        "Risk tolerance",
-        "ALE"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "ALE — Annualised loss expectancy = SLE × ARO.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "ARO — Annualised rate of occurrence.",
         "1": "Risk avoidance — Stopping the activity that causes the risk.",
@@ -4089,13 +4089,13 @@
        "t": "mc",
        "q": "What does “Exposure factor” mean?",
        "o": [
-        "Annualised loss expectancy = SLE × ARO",
-        "Risk before any controls",
-        "Share of asset value lost in one event",
-        "Maximum risk the organisation can absorb"
+        "The share of an asset's value lost in one incident",
+        "No patch yet / a known flaw with a patch that is not yet applied",
+        "A decision tree for what to do about a vulnerability: track, attend or act",
+        "CISA list of vulnerabilities known to be exploited in the wild"
        ],
-       "a": 2,
-       "w": "Exposure factor — Share of asset value lost in one event.",
+       "a": 0,
+       "w": "Exposure factor — The share of an asset's value lost in one incident.",
        "wn": {
         "0": "That describes ALE.",
         "1": "That describes Inherent risk.",
@@ -4107,13 +4107,13 @@
        "q": "Which term matches this definition?",
        "h": "“Likelihood × impact matrix showing risk levels”",
        "o": [
-        "Risk mitigation",
-        "Heat map",
-        "Exposure factor",
-        "Residual risk"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Heat map — Likelihood × impact matrix showing risk levels.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Risk mitigation — Reducing risk with controls (modify).",
         "2": "Exposure factor — Share of asset value lost in one event.",
@@ -4142,13 +4142,13 @@
        "q": "Which term matches this definition?",
        "h": "“Stopping the activity that causes the risk”",
        "o": [
-        "Risk transfer",
-        "ALE",
-        "Risk avoidance",
-        "Risk capacity"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Risk avoidance — Stopping the activity that causes the risk.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Risk transfer — Sharing financial impact, e.g. insurance.",
         "1": "ALE — Annualised loss expectancy = SLE × ARO.",
@@ -4177,13 +4177,13 @@
        "q": "Which term matches this definition?",
        "h": "“Owner formally retains risk within criteria”",
        "o": [
-        "Risk acceptance",
-        "Asset-based approach",
-        "Impact",
-        "ARO"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Risk acceptance — Owner formally retains risk within criteria.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Asset-based approach — Identify risks from assets, threats and vulnerabilities.",
         "2": "Impact — Consequence on objectives if it happens.",
@@ -4212,13 +4212,13 @@
        "q": "Which term matches this definition?",
        "h": "“Risk remaining after treatment”",
        "o": [
-        "Impact",
-        "Residual risk",
-        "Risk avoidance",
-        "Exposure factor"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Residual risk — Risk remaining after treatment.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Impact — Consequence on objectives if it happens.",
         "2": "Risk avoidance — Stopping the activity that causes the risk.",
@@ -4608,13 +4608,13 @@
        "q": "Which term matches this definition?",
        "h": "“SP 800-37 seven-step framework: prepare to monitor”",
        "o": [
-        "NIST RMF",
-        "Risk workshop",
-        "Acceptance matrix",
-        "FIPS 199"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "NIST RMF — SP 800-37 seven-step framework: prepare to monitor.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Risk workshop — Facilitated session where owners identify and score risks.",
         "2": "Acceptance matrix — Who may accept which risk level.",
@@ -4643,13 +4643,13 @@
        "q": "Which term matches this definition?",
        "h": "“NIST catalogue of security and privacy controls”",
        "o": [
-        "COSO ERM",
-        "CSF tiers",
-        "SP 800-53",
-        "Threat source"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "SP 800-53 — NIST catalogue of security and privacy controls.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "COSO ERM — Enterprise risk management framework.",
         "1": "CSF tiers — Partial, risk-informed, repeatable, adaptive.",
@@ -4678,13 +4678,13 @@
        "q": "Which term matches this definition?",
        "h": "“NIST guide for conducting risk assessments”",
        "o": [
-        "SP 800-30",
-        "Threat source",
-        "FAIR",
-        "NIST RMF"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "SP 800-30 — NIST guide for conducting risk assessments.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Threat source — Adversarial, accidental, structural or environmental origin.",
         "2": "FAIR — Quantitative model: loss event frequency × loss magnitude.",
@@ -4713,13 +4713,13 @@
        "q": "Which term matches this definition?",
        "h": "“CSF outcomes achieved today”",
        "o": [
-        "Current profile",
-        "COSO ERM",
-        "FIPS 199",
-        "OCTAVE Allegro"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Current profile — CSF outcomes achieved today.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "COSO ERM — Enterprise risk management framework.",
         "2": "FIPS 199 — Categorises systems as low, moderate or high impact.",
@@ -4748,13 +4748,13 @@
        "q": "Which term matches this definition?",
        "h": "“Partial, risk-informed, repeatable, adaptive”",
        "o": [
-        "FAIR",
-        "CSF tiers",
-        "Acceptance matrix",
-        "Target profile"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "CSF tiers — Partial, risk-informed, repeatable, adaptive.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "FAIR — Quantitative model: loss event frequency × loss magnitude.",
         "2": "Acceptance matrix — Who may accept which risk level.",
@@ -4783,13 +4783,13 @@
        "q": "Which term matches this definition?",
        "h": "“Lightweight workshop-based risk method”",
        "o": [
-        "KRI threshold",
-        "CSF tiers",
-        "Threat source",
-        "OCTAVE Allegro"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "OCTAVE Allegro — Lightweight workshop-based risk method.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "KRI threshold — Level that triggers escalation.",
         "1": "CSF tiers — Partial, risk-informed, repeatable, adaptive.",
@@ -4818,13 +4818,13 @@
        "q": "Which term matches this definition?",
        "h": "“Facilitated session where owners identify and score risks”",
        "o": [
-        "Threat source",
-        "Risk workshop",
-        "Acceptance matrix",
-        "Anchoring"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Risk workshop — Facilitated session where owners identify and score risks.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Threat source — Adversarial, accidental, structural or environmental origin.",
         "2": "Acceptance matrix — Who may accept which risk level.",
@@ -4835,13 +4835,13 @@
        "t": "mc",
        "q": "What does “Anchoring” mean?",
        "o": [
-        "Bias toward the first number heard",
-        "Facilitated session where owners identify and score risks",
-        "Level that triggers escalation",
-        "NIST guide for conducting risk assessments"
+        "Sticking to the first piece of information",
+        "How well evidence tells hypotheses apart",
+        "Slow, deliberate thinking",
+        "Fast, intuitive thinking"
        ],
        "a": 0,
-       "w": "Anchoring — Bias toward the first number heard.",
+       "w": "Anchoring — Sticking to the first piece of information.",
        "wn": {
         "1": "That describes Risk workshop.",
         "2": "That describes KRI threshold.",
@@ -4853,13 +4853,13 @@
        "q": "Which term matches this definition?",
        "h": "“Level that triggers escalation”",
        "o": [
-        "FIPS 199",
-        "Risk workshop",
-        "SP 800-53",
-        "KRI threshold"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "KRI threshold — Level that triggers escalation.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "FIPS 199 — Categorises systems as low, moderate or high impact.",
         "1": "Risk workshop — Facilitated session where owners identify and score risks.",
@@ -5220,13 +5220,13 @@
        "q": "Which term matches this definition?",
        "h": "“Information security management system”",
        "o": [
-        "Stage 1 audit",
-        "Control themes",
-        "ISMS",
-        "ISMS scope"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "ISMS — Information security management system.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Stage 1 audit — Readiness and documentation review.",
         "1": "Control themes — Organisational, people, physical, technological.",
@@ -5255,13 +5255,13 @@
        "q": "Which term matches this definition?",
        "h": "“Stakeholders whose needs the ISMS considers (clause 4.2)”",
        "o": [
-        "PDCA",
-        "ISO 27701",
-        "Annex A",
-        "Interested parties"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Interested parties — Stakeholders whose needs the ISMS considers (clause 4.2).",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "PDCA — Plan, do, check, act.",
         "1": "ISO 27701 — Privacy extension to 27001/27002.",
@@ -5290,13 +5290,13 @@
        "q": "Which term matches this definition?",
        "h": "“93 reference controls in ISO 27001:2022”",
        "o": [
-        "SoA",
-        "ISO 27701",
-        "Annex A",
-        "Control themes"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Annex A — 93 reference controls in ISO 27001:2022.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "SoA — Statement of Applicability: controls, applicability, justification, status.",
         "1": "ISO 27701 — Privacy extension to 27001/27002.",
@@ -5325,13 +5325,13 @@
        "q": "Which term matches this definition?",
        "h": "“Tags such as control type and CIA in ISO 27002”",
        "o": [
-        "Control attributes",
-        "Control themes",
-        "Exclusion",
-        "SoA"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Control attributes — Tags such as control type and CIA in ISO 27002.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Control themes — Organisational, people, physical, technological.",
         "2": "Exclusion — Annex A control not applied, with justification.",
@@ -5360,13 +5360,13 @@
        "q": "Which term matches this definition?",
        "h": "“Annex A control not applied, with justification”",
        "o": [
-        "Accreditation",
-        "SoA",
-        "Exclusion",
-        "Interested parties"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Exclusion — Annex A control not applied, with justification.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Accreditation — Recognition of a certification body's competence.",
         "1": "SoA — Statement of Applicability: controls, applicability, justification, status.",
@@ -5395,13 +5395,13 @@
        "q": "Which term matches this definition?",
        "h": "“Audit of implementation and effectiveness”",
        "o": [
-        "ISMS",
-        "Stage 2 audit",
-        "SoA",
-        "ISO 27701"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Stage 2 audit — Audit of implementation and effectiveness.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "ISMS — Information security management system.",
         "2": "SoA — Statement of Applicability: controls, applicability, justification, status.",
@@ -5430,13 +5430,13 @@
        "q": "Which term matches this definition?",
        "h": "“Full audit every three years”",
        "o": [
-        "Stage 1 audit",
-        "Recertification",
-        "ISMS scope",
-        "PDCA"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Recertification — Full audit every three years.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Stage 1 audit — Readiness and documentation review.",
         "2": "ISMS scope — Boundaries of the ISMS, documented (clause 4.3).",
@@ -5465,13 +5465,13 @@
        "q": "Which term matches this definition?",
        "h": "“Guidance for implementing Annex A controls”",
        "o": [
-        "ISO 27002",
-        "Stage 1 audit",
-        "Exclusion",
-        "Control themes"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "ISO 27002 — Guidance for implementing Annex A controls.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Stage 1 audit — Readiness and documentation review.",
         "2": "Exclusion — Annex A control not applied, with justification.",
@@ -5814,13 +5814,13 @@
        "q": "Which term matches this definition?",
        "h": "“Person leading the ISMS implementation project”",
        "o": [
-        "Lead implementer",
-        "ISO 19011",
-        "Internal audit programme",
-        "Risk treatment plan"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Lead implementer — Person leading the ISMS implementation project.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "ISO 19011 — Guidelines for auditing management systems.",
         "2": "Internal audit programme — Planned audits covering the ISMS over a cycle.",
@@ -5849,13 +5849,13 @@
        "q": "Which term matches this definition?",
        "h": "“Links between in-scope and out-of-scope activities”",
        "o": [
-        "ISO 19011",
-        "Interfaces and dependencies",
-        "Risk owner approval",
-        "Risk treatment plan"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Interfaces and dependencies — Links between in-scope and out-of-scope activities.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "ISO 19011 — Guidelines for auditing management systems.",
         "2": "Risk owner approval — Owners accept plan and residual risk.",
@@ -5884,13 +5884,13 @@
        "q": "Which term matches this definition?",
        "h": "“Measurable goal with owner and plan (clause 6.2)”",
        "o": [
-        "Security objective",
-        "ISMS policy",
-        "Correction",
-        "Corrective action"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Security objective — Measurable goal with owner and plan (clause 6.2).",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "ISMS policy — Top-level security policy (clause 5.2).",
         "2": "Correction — Immediate fix of a nonconformity.",
@@ -5919,13 +5919,13 @@
        "q": "Which term matches this definition?",
        "h": "“Who does what by when to treat risks”",
        "o": [
-        "Internal audit programme",
-        "Management mandate",
-        "Risk treatment plan",
-        "ISMS policy"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Risk treatment plan — Who does what by when to treat risks.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Internal audit programme — Planned audits covering the ISMS over a cycle.",
         "1": "Management mandate — Top-management approval and sponsorship.",
@@ -5954,13 +5954,13 @@
        "q": "Which term matches this definition?",
        "h": "“Planned audits covering the ISMS over a cycle”",
        "o": [
-        "Internal audit programme",
-        "Lead implementer",
-        "Interfaces and dependencies",
-        "Management review"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Internal audit programme — Planned audits covering the ISMS over a cycle.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Lead implementer — Person leading the ISMS implementation project.",
         "2": "Interfaces and dependencies — Links between in-scope and out-of-scope activities.",
@@ -5989,13 +5989,13 @@
        "q": "Which term matches this definition?",
        "h": "“Top management's planned evaluation of the ISMS”",
        "o": [
-        "Risk treatment plan",
-        "Management review",
-        "Correction",
-        "Corrective action"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Management review — Top management's planned evaluation of the ISMS.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Risk treatment plan — Who does what by when to treat risks.",
         "2": "Correction — Immediate fix of a nonconformity.",
@@ -6024,13 +6024,13 @@
        "q": "Which term matches this definition?",
        "h": "“Action removing the cause of a nonconformity”",
        "o": [
-        "ISO 19011",
-        "Security objective",
-        "Corrective action",
-        "Risk treatment plan"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Corrective action — Action removing the cause of a nonconformity.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "ISO 19011 — Guidelines for auditing management systems.",
         "1": "Security objective — Measurable goal with owner and plan (clause 6.2).",
@@ -6355,13 +6355,13 @@
        "q": "Which term matches this definition?",
        "h": "“Guidance standard for information security controls”",
        "o": [
-        "Monitoring activities",
-        "ISO/IEC 27002",
-        "DLP",
-        "Organisational controls"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "ISO/IEC 27002 — Guidance standard for information security controls.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Monitoring activities — Watching networks and systems for anomalous behaviour.",
         "2": "DLP — Data leakage prevention.",
@@ -6390,13 +6390,13 @@
        "q": "Which term matches this definition?",
        "h": "“Annex A 5.1–5.37”",
        "o": [
-        "Data masking",
-        "Organisational controls",
-        "Configuration management",
-        "People controls"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Organisational controls — Annex A 5.1–5.37.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Data masking — Hiding data, e.g. in test environments.",
         "2": "Configuration management — Defined, controlled and monitored configurations.",
@@ -6425,13 +6425,13 @@
        "q": "Which term matches this definition?",
        "h": "“Annex A 7.1–7.14”",
        "o": [
-        "Information deletion",
-        "Physical controls",
-        "Data masking",
-        "Screening"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Physical controls — Annex A 7.1–7.14.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Information deletion — Removing data when no longer required.",
         "2": "Data masking — Hiding data, e.g. in test environments.",
@@ -6460,13 +6460,13 @@
        "q": "Which term matches this definition?",
        "h": "“Background verification before hiring”",
        "o": [
-        "Screening",
-        "Monitoring activities",
-        "Configuration management",
-        "Organisational controls"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Screening — Background verification before hiring.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Monitoring activities — Watching networks and systems for anomalous behaviour.",
         "2": "Configuration management — Defined, controlled and monitored configurations.",
@@ -6495,13 +6495,13 @@
        "q": "Which term matches this definition?",
        "h": "“Defined, controlled and monitored configurations”",
        "o": [
-        "Physical controls",
-        "Information deletion",
-        "Screening",
-        "Configuration management"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Configuration management — Defined, controlled and monitored configurations.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Physical controls — Annex A 7.1–7.14.",
         "1": "Information deletion — Removing data when no longer required.",
@@ -6530,13 +6530,13 @@
        "q": "Which term matches this definition?",
        "h": "“Hiding data, e.g. in test environments”",
        "o": [
-        "Secure coding",
-        "Organisational controls",
-        "People controls",
-        "Data masking"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Data masking — Hiding data, e.g. in test environments.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Secure coding — Principles applied to software development.",
         "1": "Organisational controls — Annex A 5.1–5.37.",
@@ -6547,13 +6547,13 @@
        "t": "mc",
        "q": "What does “DLP” mean?",
        "o": [
-        "Background verification before hiring",
-        "Data leakage prevention",
-        "Watching networks and systems for anomalous behaviour",
-        "Annex A 6.1–6.8"
+        "Data loss prevention: detects and blocks sensitive data leaving",
+        "Professional rules such as honesty, legality and confidentiality",
+        "Evaluating how a system affects personal data",
+        "Identity removed for good / replaced by a reversible token"
        ],
-       "a": 1,
-       "w": "DLP — Data leakage prevention.",
+       "a": 0,
+       "w": "DLP — Data loss prevention: detects and blocks sensitive data leaving.",
        "wn": {
         "0": "That describes Screening.",
         "2": "That describes Monitoring activities.",
@@ -6565,13 +6565,13 @@
        "q": "Which term matches this definition?",
        "h": "“Restricting access to harmful websites”",
        "o": [
-        "Web filtering",
-        "Configuration management",
-        "Monitoring activities",
-        "Technological controls"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Web filtering — Restricting access to harmful websites.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Configuration management — Defined, controlled and monitored configurations.",
         "2": "Monitoring activities — Watching networks and systems for anomalous behaviour.",
@@ -6600,13 +6600,13 @@
        "q": "Which term matches this definition?",
        "h": "“Watching networks and systems for anomalous behaviour”",
        "o": [
-        "Web filtering",
-        "Technological controls",
-        "Organisational controls",
-        "Monitoring activities"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Monitoring activities — Watching networks and systems for anomalous behaviour.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Web filtering — Restricting access to harmful websites.",
         "1": "Technological controls — Annex A 8.1–8.34.",
@@ -6914,13 +6914,13 @@
        "q": "Which term matches this definition?",
        "h": "“Comparison of current state against a framework's requirements”",
        "o": [
-        "Maturity level",
-        "Target state",
-        "Readiness assessment",
-        "Gap assessment"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Gap assessment — Comparison of current state against a framework's requirements.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Maturity level — Score of how established a practice is.",
         "1": "Target state — Required or desired level.",
@@ -6949,13 +6949,13 @@
        "q": "Which term matches this definition?",
        "h": "“How things are done today, supported by evidence”",
        "o": [
-        "Self-assessment",
-        "CMMI-style scale",
-        "Current state",
-        "Remediation roadmap"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Current state — How things are done today, supported by evidence.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Self-assessment — Organisation assesses itself, e.g. CBE phases.",
         "1": "CMMI-style scale — 0 non-existent to 5 optimising.",
@@ -6984,13 +6984,13 @@
        "q": "Which term matches this definition?",
        "h": "“Score of how established a practice is”",
        "o": [
-        "Maturity level",
-        "CMMI-style scale",
-        "Self-assessment",
-        "Radar chart"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Maturity level — Score of how established a practice is.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "CMMI-style scale — 0 non-existent to 5 optimising.",
         "2": "Self-assessment — Organisation assesses itself, e.g. CBE phases.",
@@ -7019,13 +7019,13 @@
        "q": "Which term matches this definition?",
        "h": "“High-value, low-effort remediation”",
        "o": [
-        "Target state",
-        "Current state",
-        "CMMI-style scale",
-        "Quick win"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Quick win — High-value, low-effort remediation.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Target state — Required or desired level.",
         "1": "Current state — How things are done today, supported by evidence.",
@@ -7054,13 +7054,13 @@
        "q": "Which term matches this definition?",
        "h": "“Area or evidence not covered”",
        "o": [
-        "Assessment limitation",
-        "CMMI-style scale",
-        "Remediation roadmap",
-        "Current state"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Assessment limitation — Area or evidence not covered.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "CMMI-style scale — 0 non-existent to 5 optimising.",
         "2": "Remediation roadmap — Sequenced actions to close gaps.",
@@ -7089,13 +7089,13 @@
        "q": "Which term matches this definition?",
        "h": "“Domain maturity visual”",
        "o": [
-        "Target state",
-        "Self-assessment",
-        "Radar chart",
-        "Maturity level"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Radar chart — Domain maturity visual.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Target state — Required or desired level.",
         "1": "Self-assessment — Organisation assesses itself, e.g. CBE phases.",
@@ -7421,13 +7421,13 @@
        "q": "Which term matches this definition?",
        "h": "“Council that maintains PCI standards”",
        "o": [
-        "PAN",
-        "PCI SSC",
-        "SAD",
-        "Segmentation"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "PCI SSC — Council that maintains PCI standards.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "PAN — Primary account number.",
         "2": "SAD — Sensitive authentication data — never stored after auth.",
@@ -7456,13 +7456,13 @@
        "q": "Which term matches this definition?",
        "h": "“Cardholder data”",
        "o": [
-        "CHD",
-        "QSA",
-        "Tokenisation",
-        "Targeted risk analysis"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "CHD — Cardholder data.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "QSA — Qualified Security Assessor.",
         "2": "Tokenisation — Replacing PAN with a token.",
@@ -7491,13 +7491,13 @@
        "q": "Which term matches this definition?",
        "h": "“Cardholder data environment”",
        "o": [
-        "Customized approach",
-        "CDE",
-        "ROC",
-        "PAN"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "CDE — Cardholder data environment.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Customized approach — Meeting a requirement's objective with own controls.",
         "2": "ROC — Report on Compliance.",
@@ -7526,13 +7526,13 @@
        "q": "Which term matches this definition?",
        "h": "“Isolating the CDE to reduce scope”",
        "o": [
-        "Connected-to system",
-        "Segmentation",
-        "SAQ",
-        "PAN"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Segmentation — Isolating the CDE to reduce scope.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Connected-to system — System that can reach or affect the CDE.",
         "2": "SAQ — Self-Assessment Questionnaire.",
@@ -7561,13 +7561,13 @@
        "q": "Which term matches this definition?",
        "h": "“Point-to-point encryption for card terminals”",
        "o": [
-        "SAQ",
-        "Tokenisation",
-        "P2PE",
-        "Connected-to system"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "P2PE — Point-to-point encryption for card terminals.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "SAQ — Self-Assessment Questionnaire.",
         "1": "Tokenisation — Replacing PAN with a token.",
@@ -7596,13 +7596,13 @@
        "q": "Which term matches this definition?",
        "h": "“Approved Scanning Vendor”",
        "o": [
-        "PAN",
-        "CDE",
-        "ASV",
-        "P2PE"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "ASV — Approved Scanning Vendor.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "PAN — Primary account number.",
         "1": "CDE — Cardholder data environment.",
@@ -7631,13 +7631,13 @@
        "q": "Which term matches this definition?",
        "h": "“Self-Assessment Questionnaire”",
        "o": [
-        "CDE",
-        "PAN",
-        "SAQ",
-        "PCI SSC"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "SAQ — Self-Assessment Questionnaire.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "CDE — Cardholder data environment.",
         "1": "PAN — Primary account number.",
@@ -7666,13 +7666,13 @@
        "q": "Which term matches this definition?",
        "h": "“Meeting a requirement's objective with own controls”",
        "o": [
-        "Segmentation",
-        "Customized approach",
-        "SAQ",
-        "ROC"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Customized approach — Meeting a requirement's objective with own controls.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Segmentation — Isolating the CDE to reduce scope.",
         "2": "SAQ — Self-Assessment Questionnaire.",
@@ -7683,13 +7683,13 @@
        "t": "mc",
        "q": "What does “Compensating control” mean?",
        "o": [
-        "Self-Assessment Questionnaire",
-        "Alternative control under the defined approach",
-        "Point-to-point encryption for card terminals",
-        "Risk analysis supporting frequency or customized choices"
+        "Anything of value to the organisation",
+        "Risk remaining after controls",
+        "Alternative control used when the primary one is not feasible",
+        "Systems and data are usable when needed"
        ],
-       "a": 1,
-       "w": "Compensating control — Alternative control under the defined approach.",
+       "a": 2,
+       "w": "Compensating control — Alternative control used when the primary one is not feasible.",
        "wn": {
         "0": "That describes SAQ.",
         "2": "That describes P2PE.",
@@ -7701,13 +7701,13 @@
        "q": "Which term matches this definition?",
        "h": "“Risk analysis supporting frequency or customized choices”",
        "o": [
-        "ASV",
-        "Targeted risk analysis",
-        "AOC",
-        "P2PE"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Targeted risk analysis — Risk analysis supporting frequency or customized choices.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "ASV — Approved Scanning Vendor.",
         "2": "AOC — Attestation of Compliance.",
@@ -8033,13 +8033,13 @@
        "q": "Which term matches this definition?",
        "h": "“Assigning sensitivity levels to data”",
        "o": [
-        "Data classification",
-        "Data subject rights",
-        "Secure disposal",
-        "Data owner"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Data classification — Assigning sensitivity levels to data.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Data subject rights — Access, correction, erasure, portability, objection.",
         "2": "Secure disposal — Verified destruction of data or media.",
@@ -8068,13 +8068,13 @@
        "q": "Which term matches this definition?",
        "h": "“Role implementing technical protection”",
        "o": [
-        "Data custodian",
-        "Anonymisation",
-        "Tokenisation",
-        "Pseudonymisation"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Data custodian — Role implementing technical protection.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Anonymisation — Irreversibly unlinkable data.",
         "2": "Tokenisation — Replacing data with a non-sensitive token.",
@@ -8103,13 +8103,13 @@
        "q": "Which term matches this definition?",
        "h": "“Detecting and preventing data leakage”",
        "o": [
-        "DPIA",
-        "DLP",
-        "Data custodian",
-        "DPO"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "DLP — Detecting and preventing data leakage.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "DPIA — Data protection impact assessment.",
         "2": "Data custodian — Role implementing technical protection.",
@@ -8138,13 +8138,13 @@
        "q": "Which term matches this definition?",
        "h": "“Replacing data with a non-sensitive token”",
        "o": [
-        "Tokenisation",
-        "DPO",
-        "Masking",
-        "DLP"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Tokenisation — Replacing data with a non-sensitive token.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "DPO — Data protection officer.",
         "2": "Masking — Hiding part or all of a value.",
@@ -8173,13 +8173,13 @@
        "q": "Which term matches this definition?",
        "h": "“Irreversibly unlinkable data”",
        "o": [
-        "DLP",
-        "Anonymisation",
-        "Pseudonymisation",
-        "Retention schedule"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Anonymisation — Irreversibly unlinkable data.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "DLP — Detecting and preventing data leakage.",
         "2": "Pseudonymisation — Data re-linkable with extra info — still personal.",
@@ -8190,13 +8190,13 @@
        "t": "mc",
        "q": "What does “Data minimisation” mean?",
        "o": [
-        "Data protection officer",
-        "Business role deciding classification and access",
-        "Collect and keep only what's needed",
-        "Assigning sensitivity levels to data"
+        "Professional rules such as honesty, legality and confidentiality",
+        "Reporting flaws privately so they can be fixed",
+        "Identity removed for good / replaced by a reversible token",
+        "Collect and keep only the data you need"
        ],
-       "a": 2,
-       "w": "Data minimisation — Collect and keep only what's needed.",
+       "a": 3,
+       "w": "Data minimisation — Collect and keep only the data you need.",
        "wn": {
         "0": "That describes DPO.",
         "1": "That describes Data owner.",
@@ -8208,13 +8208,13 @@
        "q": "Which term matches this definition?",
        "h": "“How long each data type is kept”",
        "o": [
-        "Data owner",
-        "Data minimisation",
-        "Retention schedule",
-        "Data custodian"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Retention schedule — How long each data type is kept.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Data owner — Business role deciding classification and access.",
         "1": "Data minimisation — Collect and keep only what's needed.",
@@ -8243,13 +8243,13 @@
        "q": "Which term matches this definition?",
        "h": "“Data protection impact assessment”",
        "o": [
-        "Data discovery",
-        "DPIA",
-        "DPO",
-        "Masking"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "DPIA — Data protection impact assessment.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Data discovery — Scanning to find sensitive data locations.",
         "2": "DPO — Data protection officer.",
@@ -8278,13 +8278,13 @@
        "q": "Which term matches this definition?",
        "h": "“Access, correction, erasure, portability, objection”",
        "o": [
-        "Data discovery",
-        "Privacy by design",
-        "Data subject rights",
-        "DPO"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Data subject rights — Access, correction, erasure, portability, objection.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Data discovery — Scanning to find sensitive data locations.",
         "1": "Privacy by design — Privacy built in from the start.",
@@ -8627,13 +8627,13 @@
        "q": "Which term matches this definition?",
        "h": "“Identification, authentication, authorisation, accountability”",
        "o": [
-        "IAAA",
-        "Least privilege",
-        "JML",
-        "SSO"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "IAAA — Identification, authentication, authorisation, accountability.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Least privilege — Minimum access needed for the job.",
         "2": "JML — Joiner, mover, leaver lifecycle.",
@@ -8662,13 +8662,13 @@
        "q": "Which term matches this definition?",
        "h": "“Minimum access needed for the job”",
        "o": [
-        "RBAC",
-        "Least privilege",
-        "Separation of duties",
-        "Break-glass account"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Least privilege — Minimum access needed for the job.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "RBAC — Access based on roles.",
         "2": "Separation of duties — Splitting critical tasks across people.",
@@ -8697,13 +8697,13 @@
        "q": "Which term matches this definition?",
        "h": "“Access based on roles”",
        "o": [
-        "JML",
-        "RBAC",
-        "MAC",
-        "MFA"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "RBAC — Access based on roles.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "JML — Joiner, mover, leaver lifecycle.",
         "2": "MAC — Label/clearance-based access.",
@@ -8714,13 +8714,13 @@
        "t": "mc",
        "q": "What does “ABAC” mean?",
        "o": [
-        "Access based on attributes and context",
-        "Identification, authentication, authorisation, accountability",
-        "Access based on roles",
-        "Trusting identities from another domain (SAML, OIDC)"
+        "Role-by-function table of expected versus observed results",
+        "Role-Based Access Control: permissions are assigned to roles",
+        "Sending a parameter twice so the check and the use read different values",
+        "Attribute-Based Access Control: decisions use user, resource and context attributes"
        ],
-       "a": 0,
-       "w": "ABAC — Access based on attributes and context.",
+       "a": 3,
+       "w": "ABAC — Attribute-Based Access Control: decisions use user, resource and context attributes.",
        "wn": {
         "1": "That describes IAAA.",
         "2": "That describes RBAC.",
@@ -8732,13 +8732,13 @@
        "q": "Which term matches this definition?",
        "h": "“Owner-controlled access”",
        "o": [
-        "Separation of duties",
-        "RBAC",
-        "DAC",
-        "MAC"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "DAC — Owner-controlled access.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Separation of duties — Splitting critical tasks across people.",
         "1": "RBAC — Access based on roles.",
@@ -8767,13 +8767,13 @@
        "q": "Which term matches this definition?",
        "h": "“Joiner, mover, leaver lifecycle”",
        "o": [
-        "Least privilege",
-        "Federation",
-        "JML",
-        "MFA"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "JML — Joiner, mover, leaver lifecycle.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Least privilege — Minimum access needed for the job.",
         "1": "Federation — Trusting identities from another domain (SAML, OIDC).",
@@ -8802,13 +8802,13 @@
        "q": "Which term matches this definition?",
        "h": "“Account with no valid owner”",
        "o": [
-        "JIT access",
-        "Orphan account",
-        "MAC",
-        "DAC"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Orphan account — Account with no valid owner.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "JIT access — Temporary privileges granted on demand.",
         "2": "MAC — Label/clearance-based access.",
@@ -8837,13 +8837,13 @@
        "q": "Which term matches this definition?",
        "h": "“Privileged access management”",
        "o": [
-        "IAAA",
-        "JML",
-        "Privilege creep",
-        "PAM"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "PAM — Privileged access management.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "IAAA — Identification, authentication, authorisation, accountability.",
         "1": "JML — Joiner, mover, leaver lifecycle.",
@@ -8872,13 +8872,13 @@
        "q": "Which term matches this definition?",
        "h": "“Single sign-on across applications”",
        "o": [
-        "IAAA",
-        "SSO",
-        "Least privilege",
-        "Break-glass account"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "SSO — Single sign-on across applications.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "IAAA — Identification, authentication, authorisation, accountability.",
         "2": "Least privilege — Minimum access needed for the job.",
@@ -8889,13 +8889,13 @@
        "t": "mc",
        "q": "What does “Federation” mean?",
        "o": [
-        "Emergency account, sealed and monitored",
-        "Single sign-on across applications",
-        "Account with no valid owner",
-        "Trusting identities from another domain (SAML, OIDC)"
+        "Trust between organisations so one identity works across them",
+        "Delegated authorisation: an app gets an access token, not your password",
+        "Ticket-based Windows authentication: TGT from the KDC, then service tickets",
+        "An identity layer on top of OAuth 2.0 that returns an ID token"
        ],
-       "a": 3,
-       "w": "Federation — Trusting identities from another domain (SAML, OIDC).",
+       "a": 0,
+       "w": "Federation — Trust between organisations so one identity works across them.",
        "wn": {
         "0": "That describes Break-glass account.",
         "1": "That describes SSO.",
@@ -8907,13 +8907,13 @@
        "q": "Which term matches this definition?",
        "h": "“Emergency account, sealed and monitored”",
        "o": [
-        "SSO",
-        "Break-glass account",
-        "Privilege creep",
-        "Separation of duties"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Break-glass account — Emergency account, sealed and monitored.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "SSO — Single sign-on across applications.",
         "2": "Privilege creep — Access accumulating over job changes.",
@@ -9221,13 +9221,13 @@
        "q": "Which term matches this definition?",
        "h": "“Multiple independent layers of controls”",
        "o": [
-        "DMZ",
-        "Defence in depth",
-        "SABSA",
-        "Jump host"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Defence in depth — Multiple independent layers of controls.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "DMZ — Zone for internet-facing services.",
         "2": "SABSA — Business-driven security architecture framework.",
@@ -9238,13 +9238,13 @@
        "t": "mc",
        "q": "What does “Zero trust” mean?",
        "o": [
-        "Periodic check of rules for need and risk",
-        "Verify every request; no implicit trust by location",
-        "Zone for internet-facing services",
-        "Controlled hop into a protected zone"
+        "The sender cannot deny an action later, proven by a digital signature or a log",
+        "Recording who did what, when, and from where: the audit trail",
+        "A DoS that fills the server's half-open connection table with fake SYNs",
+        "Never trust by network location; verify every request with identity and context"
        ],
-       "a": 1,
-       "w": "Zero trust — Verify every request; no implicit trust by location.",
+       "a": 3,
+       "w": "Zero Trust — Never trust by network location; verify every request with identity and context.",
        "wn": {
         "0": "That describes Firewall rule review.",
         "2": "That describes DMZ.",
@@ -9256,13 +9256,13 @@
        "q": "Which term matches this definition?",
        "h": "“Zone for internet-facing services”",
        "o": [
-        "DMZ",
-        "Defence in depth",
-        "Firewall rule review",
-        "Zero trust"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "DMZ — Zone for internet-facing services.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Defence in depth — Multiple independent layers of controls.",
         "2": "Firewall rule review — Periodic check of rules for need and risk.",
@@ -9273,13 +9273,13 @@
        "t": "mc",
        "q": "What does “Segmentation” mean?",
        "o": [
-        "Fine-grained segmentation per workload",
-        "Zero trust network access",
-        "Dividing networks to limit access and spread",
-        "Only necessary services enabled"
+        "Seven attack stages, from reconnaissance to actions on objectives",
+        "Each layer wraps the data in its own header on the way down the stack",
+        "Splitting a network into zones with access rules between them",
+        "Security Information and Event Management: collects, correlates and alerts on logs"
        ],
        "a": 2,
-       "w": "Segmentation — Dividing networks to limit access and spread.",
+       "w": "Segmentation — Splitting a network into zones with access rules between them.",
        "wn": {
         "0": "That describes Micro-segmentation.",
         "1": "That describes ZTNA.",
@@ -9291,13 +9291,13 @@
        "q": "Which term matches this definition?",
        "h": "“Fine-grained segmentation per workload”",
        "o": [
-        "Lateral movement",
-        "Policy enforcement point",
-        "Micro-segmentation",
-        "Segmentation"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Micro-segmentation — Fine-grained segmentation per workload.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Lateral movement — Attacker moving inside the network.",
         "1": "Policy enforcement point — Component that applies the access decision.",
@@ -9308,13 +9308,13 @@
        "t": "mc",
        "q": "What does “Fail secure” mean?",
        "o": [
-        "Deny access when a control fails",
-        "Zero trust network access",
-        "Dividing networks to limit access and spread",
-        "Rule never hit due to an earlier rule"
+        "Risk remaining after controls",
+        "Alternative control used when the primary one is not feasible",
+        "A failed control denies access",
+        "Governance, risk and compliance — the management system around security"
        ],
-       "a": 0,
-       "w": "Fail secure — Deny access when a control fails.",
+       "a": 2,
+       "w": "Fail secure — A failed control denies access.",
        "wn": {
         "1": "That describes ZTNA.",
         "2": "That describes Segmentation.",
@@ -9326,13 +9326,13 @@
        "q": "Which term matches this definition?",
        "h": "“Only necessary services enabled”",
        "o": [
-        "SABSA",
-        "Micro-segmentation",
-        "Least functionality",
-        "Lateral movement"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Least functionality — Only necessary services enabled.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "SABSA — Business-driven security architecture framework.",
         "1": "Micro-segmentation — Fine-grained segmentation per workload.",
@@ -9361,13 +9361,13 @@
        "q": "Which term matches this definition?",
        "h": "“Rule never hit due to an earlier rule”",
        "o": [
-        "Lateral movement",
-        "Shadowed rule",
-        "Defence in depth",
-        "SABSA"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Shadowed rule — Rule never hit due to an earlier rule.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Lateral movement — Attacker moving inside the network.",
         "2": "Defence in depth — Multiple independent layers of controls.",
@@ -9396,13 +9396,13 @@
        "q": "Which term matches this definition?",
        "h": "“Controlled hop into a protected zone”",
        "o": [
-        "Jump host",
-        "Segmentation",
-        "Shadowed rule",
-        "Policy enforcement point"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Jump host — Controlled hop into a protected zone.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Segmentation — Dividing networks to limit access and spread.",
         "2": "Shadowed rule — Rule never hit due to an earlier rule.",
@@ -9431,13 +9431,13 @@
        "q": "Which term matches this definition?",
        "h": "“Component that applies the access decision”",
        "o": [
-        "Jump host",
-        "ZTNA",
-        "DMZ",
-        "Policy enforcement point"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Policy enforcement point — Component that applies the access decision.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Jump host — Controlled hop into a protected zone.",
         "1": "ZTNA — Zero trust network access.",
@@ -9448,13 +9448,13 @@
        "t": "mc",
        "q": "What does “Lateral movement” mean?",
        "o": [
-        "Dividing networks to limit access and spread",
-        "Only necessary services enabled",
-        "Component that applies the access decision",
-        "Attacker moving inside the network"
+        "Catalogue of real attacker tactics and techniques",
+        "Moving from the first host to other systems",
+        "Capture the Flag: legal practice challenges and lab machines",
+        "Written scope, timing and permission before any testing"
        ],
-       "a": 3,
-       "w": "Lateral movement — Attacker moving inside the network.",
+       "a": 1,
+       "w": "Lateral movement — Moving from the first host to other systems.",
        "wn": {
         "0": "That describes Segmentation.",
         "1": "That describes Least functionality.",
@@ -9762,13 +9762,13 @@
        "q": "Which term matches this definition?",
        "h": "“Endpoint detection and response”",
        "o": [
-        "Hardening",
-        "EDR",
-        "MDM",
-        "STRIDE"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "EDR — Endpoint detection and response.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Hardening — Reducing attack surface via secure configuration.",
         "2": "MDM — Mobile/endpoint device management.",
@@ -9797,13 +9797,13 @@
        "q": "Which term matches this definition?",
        "h": "“Reducing attack surface via secure configuration”",
        "o": [
-        "MDM",
-        "DAST",
-        "Secure SDLC",
-        "Hardening"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Hardening — Reducing attack surface via secure configuration.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "MDM — Mobile/endpoint device management.",
         "1": "DAST — Dynamic testing of running apps.",
@@ -9832,13 +9832,13 @@
        "q": "Which term matches this definition?",
        "h": "“Identifying design threats early”",
        "o": [
-        "SAST",
-        "Secure SDLC",
-        "EDR",
-        "Threat modelling"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Threat modelling — Identifying design threats early.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "SAST — Static code analysis.",
         "1": "Secure SDLC — Security integrated into the development lifecycle.",
@@ -9849,13 +9849,13 @@
        "t": "mc",
        "q": "What does “STRIDE” mean?",
        "o": [
-        "Spoofing, tampering, repudiation, info disclosure, DoS, elevation",
-        "Security integrated into the development lifecycle",
-        "Doing security earlier in the lifecycle",
-        "Reducing attack surface via secure configuration"
+        "Finding and listing weaknesses, usually with automated scanners",
+        "Common Vulnerabilities and Exposures: the public ID of a known flaw",
+        "A vulnerability exploited before the vendor has a patch",
+        "Spoofing, Tampering, Repudiation, Information disclosure, DoS, Elevation of privilege"
        ],
-       "a": 0,
-       "w": "STRIDE — Spoofing, tampering, repudiation, info disclosure, DoS, elevation.",
+       "a": 3,
+       "w": "STRIDE — Spoofing, Tampering, Repudiation, Information disclosure, DoS, Elevation of privilege.",
        "wn": {
         "1": "That describes Secure SDLC.",
         "2": "That describes Shift left.",
@@ -9867,13 +9867,13 @@
        "q": "Which term matches this definition?",
        "h": "“Static code analysis”",
        "o": [
-        "MDM",
-        "SAST",
-        "SCA",
-        "Hardening"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "SAST — Static code analysis.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "MDM — Mobile/endpoint device management.",
         "2": "SCA — Software composition analysis of dependencies.",
@@ -9884,13 +9884,13 @@
        "t": "mc",
        "q": "What does “DAST” mean?",
        "o": [
-        "Security integrated into the development lifecycle",
-        "Dynamic testing of running apps",
-        "Reducing attack surface via secure configuration",
-        "Static code analysis"
+        "Secure software development life cycle: security in every phase",
+        "Dynamic testing: tests the running application from outside",
+        "Signing software so users can verify publisher and integrity",
+        "Software composition analysis: finds vulnerable third-party libraries"
        ],
        "a": 1,
-       "w": "DAST — Dynamic testing of running apps.",
+       "w": "DAST — Dynamic testing: tests the running application from outside.",
        "wn": {
         "0": "That describes Secure SDLC.",
         "2": "That describes Hardening.",
@@ -9902,13 +9902,13 @@
        "q": "Which term matches this definition?",
        "h": "“Software composition analysis of dependencies”",
        "o": [
-        "STRIDE",
-        "Security gate",
-        "SBOM",
-        "SCA"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "SCA — Software composition analysis of dependencies.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "STRIDE — Spoofing, tampering, repudiation, info disclosure, DoS, elevation.",
         "1": "Security gate — Pipeline check that blocks risky releases.",
@@ -9919,13 +9919,13 @@
        "t": "mc",
        "q": "What does “SBOM” mean?",
        "o": [
-        "Identifying design threats early",
-        "Reducing attack surface via secure configuration",
-        "Software bill of materials",
-        "Spoofing, tampering, repudiation, info disclosure, DoS, elevation"
+        "Static testing: scans source code without running it",
+        "Software bill of materials: the list of components inside software",
+        "Secure software development life cycle: security in every phase",
+        "Dynamic testing: tests the running application from outside"
        ],
-       "a": 2,
-       "w": "SBOM — Software bill of materials.",
+       "a": 1,
+       "w": "SBOM — Software bill of materials: the list of components inside software.",
        "wn": {
         "0": "That describes Threat modelling.",
         "1": "That describes Hardening.",
@@ -9937,13 +9937,13 @@
        "q": "Which term matches this definition?",
        "h": "“Finding credentials in code”",
        "o": [
-        "Hardening",
-        "CAB",
-        "Emergency change",
-        "Secrets scanning"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Secrets scanning — Finding credentials in code.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Hardening — Reducing attack surface via secure configuration.",
         "1": "CAB — Change advisory board.",
@@ -9972,13 +9972,13 @@
        "q": "Which term matches this definition?",
        "h": "“Change advisory board”",
        "o": [
-        "Threat modelling",
-        "EDR",
-        "MDM",
-        "CAB"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "CAB — Change advisory board.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Threat modelling — Identifying design threats early.",
         "1": "EDR — Endpoint detection and response.",
@@ -10007,13 +10007,13 @@
        "q": "Which term matches this definition?",
        "h": "“Doing security earlier in the lifecycle”",
        "o": [
-        "OWASP Top 10",
-        "Security gate",
-        "Shift left",
-        "Threat modelling"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Shift left — Doing security earlier in the lifecycle.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "OWASP Top 10 — Common web application risk categories.",
         "1": "Security gate — Pipeline check that blocks risky releases.",
@@ -10024,13 +10024,13 @@
        "t": "mc",
        "q": "What does “OWASP Top 10” mean?",
        "o": [
-        "Pipeline check that blocks risky releases",
-        "Common web application risk categories",
-        "Doing security earlier in the lifecycle",
-        "Change advisory board"
+        "The ten most critical web application risk categories",
+        "Random token in a cookie that identifies a logged-in user",
+        "Server headers that relax the Same-Origin Policy for chosen origins",
+        "Where user input enters the application, sent as GET or POST parameters"
        ],
-       "a": 1,
-       "w": "OWASP Top 10 — Common web application risk categories.",
+       "a": 0,
+       "w": "OWASP Top 10 — The ten most critical web application risk categories.",
        "wn": {
         "0": "That describes Security gate.",
         "2": "That describes Shift left.",
@@ -10338,13 +10338,13 @@
        "q": "Which term matches this definition?",
        "h": "“Infrastructure as a service”",
        "o": [
-        "SOC 2 Type II",
-        "IaaS",
-        "PaaS",
-        "CIEM"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "IaaS — Infrastructure as a service.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "SOC 2 Type II — Report on controls operating over a period.",
         "2": "PaaS — Platform as a service.",
@@ -10373,13 +10373,13 @@
        "q": "Which term matches this definition?",
        "h": "“Software as a service”",
        "o": [
-        "SaaS",
-        "Shared responsibility",
-        "CSPM",
-        "SOC 2 Type II"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "SaaS — Software as a service.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Shared responsibility — Split of security duties between provider and customer.",
         "2": "CSPM — Cloud security posture management.",
@@ -10390,13 +10390,13 @@
        "t": "mc",
        "q": "What does “Shared responsibility” mean?",
        "o": [
-        "Cloud security posture management",
-        "Split of security duties between provider and customer",
-        "Infrastructure as a service",
-        "Cloud security controls guidance"
+        "Randomness 0–8; above ~7 suggests packed or encrypted content",
+        "Alerting and Detection Strategy — the document that explains, tests and owns a rule",
+        "Sender IP allowed? / message signed? / policy that ties both to the visible From domain",
+        "Provider secures the cloud; the customer secures what they put in it (IAM, data, config)"
        ],
-       "a": 1,
-       "w": "Shared responsibility — Split of security duties between provider and customer.",
+       "a": 3,
+       "w": "Shared responsibility — Provider secures the cloud; the customer secures what they put in it (IAM, data, config).",
        "wn": {
         "0": "That describes CSPM.",
         "2": "That describes IaaS.",
@@ -10408,13 +10408,13 @@
        "q": "Which term matches this definition?",
        "h": "“Cloud security posture management”",
        "o": [
-        "Landing zone",
-        "CSPM",
-        "ISO/IEC 27018",
-        "SOC 2 Type II"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "CSPM — Cloud security posture management.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Landing zone — Pre-configured secure cloud foundation.",
         "2": "ISO/IEC 27018 — Protection of PII in public cloud.",
@@ -10443,13 +10443,13 @@
        "q": "Which term matches this definition?",
        "h": "“Cloud Controls Matrix”",
        "o": [
-        "CUEC",
-        "Landing zone",
-        "Shadow IT",
-        "CSA CCM"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "CSA CCM — Cloud Controls Matrix.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "CUEC — Complementary user entity controls — customer's part.",
         "1": "Landing zone — Pre-configured secure cloud foundation.",
@@ -10478,13 +10478,13 @@
        "q": "Which term matches this definition?",
        "h": "“Cloud security controls guidance”",
        "o": [
-        "CSA STAR",
-        "Landing zone",
-        "ISO/IEC 27017",
-        "Data residency"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "ISO/IEC 27017 — Cloud security controls guidance.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "CSA STAR — Security trust assurance registry.",
         "1": "Landing zone — Pre-configured secure cloud foundation.",
@@ -10513,13 +10513,13 @@
        "q": "Which term matches this definition?",
        "h": "“Report on controls operating over a period”",
        "o": [
-        "CSA CCM",
-        "Exit strategy",
-        "SOC 2 Type II",
-        "Shared responsibility"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "SOC 2 Type II — Report on controls operating over a period.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "CSA CCM — Cloud Controls Matrix.",
         "1": "Exit strategy — Plan to leave a provider safely.",
@@ -10548,13 +10548,13 @@
        "q": "Which term matches this definition?",
        "h": "“Where data is physically stored”",
        "o": [
-        "Data residency",
-        "Shared responsibility",
-        "ISO/IEC 27018",
-        "CSA CCM"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Data residency — Where data is physically stored.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Shared responsibility — Split of security duties between provider and customer.",
         "2": "ISO/IEC 27018 — Protection of PII in public cloud.",
@@ -10583,13 +10583,13 @@
        "q": "Which term matches this definition?",
        "h": "“Plan to leave a provider safely”",
        "o": [
-        "PaaS",
-        "ISO/IEC 27018",
-        "SaaS",
-        "Exit strategy"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Exit strategy — Plan to leave a provider safely.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "PaaS — Platform as a service.",
         "1": "ISO/IEC 27018 — Protection of PII in public cloud.",
@@ -10600,13 +10600,13 @@
        "t": "mc",
        "q": "What does “Shadow IT” mean?",
        "o": [
-        "Report on controls operating over a period",
-        "Protection of PII in public cloud",
-        "Complementary user entity controls — customer's part",
-        "Services used without IT approval"
+        "Systems and services used without IT's knowledge or approval",
+        "Many infected devices under one controller / the command-and-control channel",
+        "Encrypts (and often steals) data and demands payment",
+        "The path used to attack / every point that can be attacked"
        ],
-       "a": 3,
-       "w": "Shadow IT — Services used without IT approval.",
+       "a": 0,
+       "w": "Shadow IT — Systems and services used without IT's knowledge or approval.",
        "wn": {
         "0": "That describes SOC 2 Type II.",
         "1": "That describes ISO/IEC 27018.",
@@ -10914,13 +10914,13 @@
        "q": "Which term matches this definition?",
        "h": "“Same key encrypts and decrypts”",
        "o": [
-        "Symmetric encryption",
-        "PKI",
-        "Dual control",
-        "HMAC"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Symmetric encryption — Same key encrypts and decrypts.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "PKI — Public key infrastructure.",
         "2": "Dual control — Two people needed for a key operation.",
@@ -10931,13 +10931,13 @@
        "t": "mc",
        "q": "What does “Asymmetric encryption” mean?",
        "o": [
-        "Public/private key pair",
-        "Hardware security module",
-        "Time a key may be used",
-        "Public key infrastructure"
+        "At rest (stored), in transit (on the network), in use (in memory)",
+        "A public/private key pair: slower; used for key exchange and signatures (RSA, ECC)",
+        "A hash encrypted with the sender's private key: proves origin and integrity",
+        "Hashing thousands of times (bcrypt, PBKDF2) to make guessing slow"
        ],
-       "a": 0,
-       "w": "Asymmetric encryption — Public/private key pair.",
+       "a": 1,
+       "w": "Asymmetric encryption — A public/private key pair: slower; used for key exchange and signatures (RSA, ECC).",
        "wn": {
         "1": "That describes HSM.",
         "2": "That describes Crypto-period.",
@@ -10949,13 +10949,13 @@
        "q": "Which term matches this definition?",
        "h": "“One-way fixed-length fingerprint”",
        "o": [
-        "Digital signature",
-        "Hash",
-        "PKI",
-        "Non-repudiation"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Hash — One-way fixed-length fingerprint.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Digital signature — Proves origin and integrity; supports non-repudiation.",
         "2": "PKI — Public key infrastructure.",
@@ -10984,13 +10984,13 @@
        "q": "Which term matches this definition?",
        "h": "“Proves origin and integrity; supports non-repudiation”",
        "o": [
-        "Digital signature",
-        "Hash",
-        "PKI",
-        "PQC"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Digital signature — Proves origin and integrity; supports non-repudiation.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Hash — One-way fixed-length fingerprint.",
         "2": "PKI — Public key infrastructure.",
@@ -11001,13 +11001,13 @@
        "t": "mc",
        "q": "What does “Non-repudiation” mean?",
        "o": [
-        "Signer cannot credibly deny",
-        "Post-quantum cryptography",
-        "Public/private key pair",
-        "Same key encrypts and decrypts"
+        "The sender cannot deny an action later, proven by a digital signature or a log",
+        "Only authorised people can read the data (encryption, access control)",
+        "Data is not changed without detection (hashes, signatures)",
+        "Proving you are who you claim to be"
        ],
        "a": 0,
-       "w": "Non-repudiation — Signer cannot credibly deny.",
+       "w": "Non-repudiation — The sender cannot deny an action later, proven by a digital signature or a log.",
        "wn": {
         "1": "That describes PQC.",
         "2": "That describes Asymmetric encryption.",
@@ -11019,13 +11019,13 @@
        "q": "Which term matches this definition?",
        "h": "“Public key infrastructure”",
        "o": [
-        "HMAC",
-        "PKI",
-        "Crypto agility",
-        "Symmetric encryption"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "PKI — Public key infrastructure.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "HMAC — Keyed hash for integrity and authenticity.",
         "2": "Crypto agility — Ability to change algorithms quickly.",
@@ -11054,13 +11054,13 @@
        "q": "Which term matches this definition?",
        "h": "“Ways to check certificate revocation”",
        "o": [
-        "HSM",
-        "CRL / OCSP",
-        "Digital signature",
-        "Crypto agility"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "CRL / OCSP — Ways to check certificate revocation.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "HSM — Hardware security module.",
         "2": "Digital signature — Proves origin and integrity; supports non-repudiation.",
@@ -11089,13 +11089,13 @@
        "q": "Which term matches this definition?",
        "h": "“Key management service”",
        "o": [
-        "Crypto agility",
-        "KMS",
-        "Symmetric encryption",
-        "PQC"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "KMS — Key management service.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Crypto agility — Ability to change algorithms quickly.",
         "2": "Symmetric encryption — Same key encrypts and decrypts.",
@@ -11124,13 +11124,13 @@
        "q": "Which term matches this definition?",
        "h": "“Two people needed for a key operation”",
        "o": [
-        "Digital signature",
-        "Hash",
-        "Dual control",
-        "PQC"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Dual control — Two people needed for a key operation.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Digital signature — Proves origin and integrity; supports non-repudiation.",
         "1": "Hash — One-way fixed-length fingerprint.",
@@ -11159,13 +11159,13 @@
        "q": "Which term matches this definition?",
        "h": "“Ability to change algorithms quickly”",
        "o": [
-        "HSM",
-        "Crypto agility",
-        "Crypto-period",
-        "Dual control"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Crypto agility — Ability to change algorithms quickly.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "HSM — Hardware security module.",
         "2": "Crypto-period — Time a key may be used.",
@@ -11508,13 +11508,13 @@
        "q": "Which term matches this definition?",
        "h": "“Weakness that could be exploited”",
        "o": [
-        "STIG",
-        "Rules of engagement",
-        "CVSS",
-        "Vulnerability"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Vulnerability — Weakness that could be exploited.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "STIG — DISA security technical implementation guide.",
         "1": "Rules of engagement — Authorised scope and conditions for testing.",
@@ -11543,13 +11543,13 @@
        "q": "Which term matches this definition?",
        "h": "“Severity score 0–10”",
        "o": [
-        "CIS Benchmark",
-        "CISA KEV",
-        "CVSS",
-        "Rules of engagement"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "CVSS — Severity score 0–10.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "CIS Benchmark — Consensus secure configuration guide.",
         "1": "CISA KEV — Catalogue of known exploited vulnerabilities.",
@@ -11560,13 +11560,13 @@
        "t": "mc",
        "q": "What does “EPSS” mean?",
        "o": [
-        "Probability of exploitation soon",
-        "DISA security technical implementation guide",
-        "Verifying a finding is fixed",
-        "Reducing attack surface through secure settings"
+        "NIST's National Vulnerability Database: CVE records with scores",
+        "The share of an asset's value lost in one incident",
+        "Probability that a vulnerability will be exploited in the next 30 days",
+        "CISA list of vulnerabilities known to be exploited in the wild"
        ],
-       "a": 0,
-       "w": "EPSS — Probability of exploitation soon.",
+       "a": 2,
+       "w": "EPSS — Probability that a vulnerability will be exploited in the next 30 days.",
        "wn": {
         "1": "That describes STIG.",
         "2": "That describes Retest.",
@@ -11578,13 +11578,13 @@
        "q": "Which term matches this definition?",
        "h": "“Catalogue of known exploited vulnerabilities”",
        "o": [
-        "CIS Benchmark",
-        "CISA KEV",
-        "Authenticated scan",
-        "EPSS"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "CISA KEV — Catalogue of known exploited vulnerabilities.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "CIS Benchmark — Consensus secure configuration guide.",
         "2": "Authenticated scan — Scan using credentials for deeper checks.",
@@ -11613,13 +11613,13 @@
        "q": "Which term matches this definition?",
        "h": "“Deadline to fix by severity”",
        "o": [
-        "STIG",
-        "EPSS",
-        "Remediation SLA",
-        "CVSS"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Remediation SLA — Deadline to fix by severity.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "STIG — DISA security technical implementation guide.",
         "1": "EPSS — Probability of exploitation soon.",
@@ -11648,13 +11648,13 @@
        "q": "Which term matches this definition?",
        "h": "“Reducing attack surface through secure settings”",
        "o": [
-        "CISA KEV",
-        "Authenticated scan",
-        "CIS Benchmark",
-        "Hardening"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Hardening — Reducing attack surface through secure settings.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "CISA KEV — Catalogue of known exploited vulnerabilities.",
         "1": "Authenticated scan — Scan using credentials for deeper checks.",
@@ -11683,13 +11683,13 @@
        "q": "Which term matches this definition?",
        "h": "“DISA security technical implementation guide”",
        "o": [
-        "Configuration drift",
-        "MTTR",
-        "STIG",
-        "CIS Benchmark"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "STIG — DISA security technical implementation guide.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Configuration drift — Systems moving away from the baseline.",
         "1": "MTTR — Mean time to remediate.",
@@ -11700,13 +11700,13 @@
        "t": "mc",
        "q": "What does “Configuration drift” mean?",
        "o": [
-        "Mitigation (e.g. WAF rule) before a real patch",
-        "Reducing attack surface through secure settings",
-        "Consensus secure configuration guide",
-        "Systems moving away from the baseline"
+        "Systems slowly moving away from the approved baseline",
+        "Deploying to pilot groups first, then everyone",
+        "Obtain, test, prioritise, deploy and verify updates",
+        "A WAF or IPS rule that blocks exploitation while the patch is not possible"
        ],
-       "a": 3,
-       "w": "Configuration drift — Systems moving away from the baseline.",
+       "a": 0,
+       "w": "Configuration drift — Systems slowly moving away from the approved baseline.",
        "wn": {
         "0": "That describes Virtual patch.",
         "1": "That describes Hardening.",
@@ -11718,13 +11718,13 @@
        "q": "Which term matches this definition?",
        "h": "“Unique managed local admin passwords”",
        "o": [
-        "EPSS",
-        "LAPS",
-        "Rules of engagement",
-        "Configuration drift"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "LAPS — Unique managed local admin passwords.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "EPSS — Probability of exploitation soon.",
         "2": "Rules of engagement — Authorised scope and conditions for testing.",
@@ -11735,13 +11735,13 @@
        "t": "mc",
        "q": "What does “Rules of engagement” mean?",
        "o": [
-        "Mitigation (e.g. WAF rule) before a real patch",
-        "Mean time to remediate",
-        "Scan using credentials for deeper checks",
-        "Authorised scope and conditions for testing"
+        "A reported vulnerability that is not actually present",
+        "The continuous cycle of finding, ranking, fixing and verifying flaws",
+        "Finding live hosts and services before scanning",
+        "Scope, timing, methods and contacts agreed before a test"
        ],
        "a": 3,
-       "w": "Rules of engagement — Authorised scope and conditions for testing.",
+       "w": "Rules of engagement — Scope, timing, methods and contacts agreed before a test.",
        "wn": {
         "0": "That describes Virtual patch.",
         "1": "That describes MTTR.",
@@ -11753,13 +11753,13 @@
        "q": "Which term matches this definition?",
        "h": "“Verifying a finding is fixed”",
        "o": [
-        "Configuration drift",
-        "Retest",
-        "Virtual patch",
-        "CIS Benchmark"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Retest — Verifying a finding is fixed.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Configuration drift — Systems moving away from the baseline.",
         "2": "Virtual patch — Mitigation (e.g. WAF rule) before a real patch.",
@@ -11770,13 +11770,13 @@
        "t": "mc",
        "q": "What does “MTTR” mean?",
        "o": [
-        "Severity score 0–10",
-        "Mean time to remediate",
-        "Catalogue of known exploited vulnerabilities",
-        "Weakness that could be exploited"
+        "Mean time to respond, or to recover",
+        "Discussion-based walk-through of a scenario",
+        "Knowledge base of adversary tactics and techniques",
+        "How long the attacker was inside before being detected"
        ],
-       "a": 1,
-       "w": "MTTR — Mean time to remediate.",
+       "a": 0,
+       "w": "MTTR — Mean time to respond, or to recover.",
        "wn": {
         "0": "That describes CVSS.",
         "2": "That describes CISA KEV.",
@@ -12106,13 +12106,13 @@
        "q": "Which term matches this definition?",
        "h": "“Any observable occurrence”",
        "o": [
-        "MSSP",
-        "Security event",
-        "NIST SP 800-61",
-        "Data breach"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Security event — Any observable occurrence.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "MSSP — Managed security service provider.",
         "2": "NIST SP 800-61 — Incident response guide.",
@@ -12141,13 +12141,13 @@
        "q": "Which term matches this definition?",
        "h": "“Confirmed unauthorised access to protected data”",
        "o": [
-        "Incident commander",
-        "Data breach",
-        "NIST SP 800-61",
-        "Security event"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Data breach — Confirmed unauthorised access to protected data.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Incident commander — Person leading the response.",
         "2": "NIST SP 800-61 — Incident response guide.",
@@ -12176,13 +12176,13 @@
        "q": "Which term matches this definition?",
        "h": "“Criteria for ranking incidents”",
        "o": [
-        "Data breach",
-        "Containment",
-        "MTTR",
-        "Severity matrix"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Severity matrix — Criteria for ranking incidents.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Data breach — Confirmed unauthorised access to protected data.",
         "1": "Containment — Stopping the spread.",
@@ -12193,13 +12193,13 @@
        "t": "mc",
        "q": "What does “Playbook” mean?",
        "o": [
-        "Event that threatens CIA or violates policy",
-        "Post-incident review producing improvements",
-        "Any observable occurrence",
-        "Scenario-specific response steps"
+        "Preparation; Detection & Analysis; Containment, Eradication & Recovery; Post-incident",
+        "Rating of impact and urgency that sets the response level",
+        "Any observable occurrence; most events are not incidents",
+        "Step-by-step actions for one incident type, e.g. ransomware"
        ],
        "a": 3,
-       "w": "Playbook — Scenario-specific response steps.",
+       "w": "Playbook — Step-by-step actions for one incident type, e.g. ransomware.",
        "wn": {
         "0": "That describes Security incident.",
         "1": "That describes Lessons learned.",
@@ -12211,13 +12211,13 @@
        "q": "Which term matches this definition?",
        "h": "“Technical procedure for one task”",
        "o": [
-        "Runbook",
-        "Incident commander",
-        "Tabletop exercise",
-        "Containment"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Runbook — Technical procedure for one task.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Incident commander — Person leading the response.",
         "2": "Tabletop exercise — Discussion-based scenario test.",
@@ -12228,13 +12228,13 @@
        "t": "mc",
        "q": "What does “Containment” mean?",
        "o": [
-        "Stopping the spread",
-        "Removing the root cause",
-        "Managed security service provider",
-        "Event that threatens CIA or violates policy"
+        "Outside provider that monitors (MSSP) or also responds (MDR) for you",
+        "Multi-skilled analysts own each case end to end, no tier hand-off",
+        "Data sources a SOC collects and correlates to answer who/what/when/where/how",
+        "Limiting the blast radius: isolate, disable, block, without destroying evidence"
        ],
-       "a": 0,
-       "w": "Containment — Stopping the spread.",
+       "a": 3,
+       "w": "Containment — Limiting the blast radius: isolate, disable, block, without destroying evidence.",
        "wn": {
         "1": "That describes Eradication.",
         "2": "That describes MSSP.",
@@ -12246,13 +12246,13 @@
        "q": "Which term matches this definition?",
        "h": "“Removing the root cause”",
        "o": [
-        "Severity matrix",
-        "MTTD",
-        "Tabletop exercise",
-        "Eradication"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Eradication — Removing the root cause.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Severity matrix — Criteria for ranking incidents.",
         "1": "MTTD — Mean time to detect.",
@@ -12263,13 +12263,13 @@
        "t": "mc",
        "q": "What does “Chain of custody” mean?",
        "o": [
-        "Confirmed unauthorised access to protected data",
-        "Event that threatens CIA or violates policy",
-        "Record of evidence handling",
-        "Mean time to detect"
+        "Knowledge base of adversary tactics and techniques",
+        "Documented record of who handled evidence, when and why",
+        "Mean time to acknowledge an alert",
+        "Proactively searching for threats that did not raise an alert"
        ],
-       "a": 2,
-       "w": "Chain of custody — Record of evidence handling.",
+       "a": 1,
+       "w": "Chain of custody — Documented record of who handled evidence, when and why.",
        "wn": {
         "0": "That describes Data breach.",
         "1": "That describes Security incident.",
@@ -12281,13 +12281,13 @@
        "q": "Which term matches this definition?",
        "h": "“Discussion-based scenario test”",
        "o": [
-        "Tabletop exercise",
-        "Security event",
-        "Incident commander",
-        "ISO/IEC 27035"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Tabletop exercise — Discussion-based scenario test.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Security event — Any observable occurrence.",
         "2": "Incident commander — Person leading the response.",
@@ -12316,13 +12316,13 @@
        "q": "Which term matches this definition?",
        "h": "“Mean time to detect”",
        "o": [
-        "Data breach",
-        "Eradication",
-        "MTTD",
-        "Incident commander"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "MTTD — Mean time to detect.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Data breach — Confirmed unauthorised access to protected data.",
         "1": "Eradication — Removing the root cause.",
@@ -12333,13 +12333,13 @@
        "t": "mc",
        "q": "What does “MTTR” mean?",
        "o": [
-        "Discussion-based scenario test",
-        "Event that threatens CIA or violates policy",
-        "Mean time to respond / recover",
-        "Incident response guide"
+        "Mean time to respond, or to recover",
+        "Discussion-based walk-through of a scenario",
+        "Knowledge base of adversary tactics and techniques",
+        "How long the attacker was inside before being detected"
        ],
-       "a": 2,
-       "w": "MTTR — Mean time to respond / recover.",
+       "a": 0,
+       "w": "MTTR — Mean time to respond, or to recover.",
        "wn": {
         "0": "That describes Tabletop exercise.",
         "1": "That describes Security incident.",
@@ -12351,13 +12351,13 @@
        "q": "Which term matches this definition?",
        "h": "“Managed security service provider”",
        "o": [
-        "MTTD",
-        "ISO/IEC 27035",
-        "MSSP",
-        "MTTR"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "MSSP — Managed security service provider.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "MTTD — Mean time to detect.",
         "1": "ISO/IEC 27035 — Incident management standard.",
@@ -12386,13 +12386,13 @@
        "q": "Which term matches this definition?",
        "h": "“Incident response guide”",
        "o": [
-        "ISO/IEC 27035",
-        "MTTR",
-        "Playbook",
-        "NIST SP 800-61"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "NIST SP 800-61 — Incident response guide.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "ISO/IEC 27035 — Incident management standard.",
         "1": "MTTR — Mean time to respond / recover.",
@@ -12704,13 +12704,13 @@
        "q": "Which term matches this definition?",
        "h": "“Business continuity management”",
        "o": [
-        "BCM",
-        "MTPD",
-        "RTO",
-        "DRP"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "BCM — Business continuity management.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "MTPD — Maximum tolerable period of disruption.",
         "2": "RTO — Recovery time objective.",
@@ -12739,13 +12739,13 @@
        "q": "Which term matches this definition?",
        "h": "“Disaster recovery plan for IT”",
        "o": [
-        "Warm site",
-        "BCP",
-        "WRT",
-        "DRP"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "DRP — Disaster recovery plan for IT.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Warm site — Partially equipped site.",
         "1": "BCP — Business continuity plan.",
@@ -12774,13 +12774,13 @@
        "q": "Which term matches this definition?",
        "h": "“Business impact analysis”",
        "o": [
-        "MBCO",
-        "BCP",
-        "Immutable backup",
-        "BIA"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "BIA — Business impact analysis.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "MBCO — Minimum business continuity objective.",
         "1": "BCP — Business continuity plan.",
@@ -12809,13 +12809,13 @@
        "q": "Which term matches this definition?",
        "h": "“Recovery time objective”",
        "o": [
-        "MTPD",
-        "Immutable backup",
-        "Warm site",
-        "RTO"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "RTO — Recovery time objective.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "MTPD — Maximum tolerable period of disruption.",
         "1": "Immutable backup — Backup that cannot be changed or deleted.",
@@ -12844,13 +12844,13 @@
        "q": "Which term matches this definition?",
        "h": "“Minimum business continuity objective”",
        "o": [
-        "Parallel test",
-        "MBCO",
-        "MTPD",
-        "Hot site"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "MBCO — Minimum business continuity objective.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Parallel test — DR recovery while production keeps running.",
         "2": "MTPD — Maximum tolerable period of disruption.",
@@ -12879,13 +12879,13 @@
        "q": "Which term matches this definition?",
        "h": "“Ready-to-run recovery site”",
        "o": [
-        "WRT",
-        "Hot site",
-        "Crisis management",
-        "BCP"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Hot site — Ready-to-run recovery site.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "WRT — Work recovery time.",
         "2": "Crisis management — Leadership and communication in major disruption.",
@@ -12914,13 +12914,13 @@
        "q": "Which term matches this definition?",
        "h": "“Space and power only”",
        "o": [
-        "BCP",
-        "DRP",
-        "3-2-1-1-0",
-        "Cold site"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Cold site — Space and power only.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "BCP — Business continuity plan.",
         "1": "DRP — Disaster recovery plan for IT.",
@@ -12931,13 +12931,13 @@
        "t": "mc",
        "q": "What does “3-2-1-1-0” mean?",
        "o": [
-        "Backup resilience rule",
-        "Disaster recovery plan for IT",
-        "Leadership and communication in major disruption",
-        "Space and power only"
+        "Recovery point objective: the maximum data loss you accept, in time",
+        "Adds 1 offline or immutable copy and 0 errors after restore testing",
+        "A copy of data kept so it can be restored",
+        "Copying data to another site continuously"
        ],
-       "a": 0,
-       "w": "3-2-1-1-0 — Backup resilience rule.",
+       "a": 1,
+       "w": "3-2-1-1-0 — Adds 1 offline or immutable copy and 0 errors after restore testing.",
        "wn": {
         "1": "That describes DRP.",
         "2": "That describes Crisis management.",
@@ -12949,13 +12949,13 @@
        "q": "Which term matches this definition?",
        "h": "“Backup that cannot be changed or deleted”",
        "o": [
-        "BCP",
-        "BIA",
-        "BCM",
-        "Immutable backup"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Immutable backup — Backup that cannot be changed or deleted.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "BCP — Business continuity plan.",
         "1": "BIA — Business impact analysis.",
@@ -12984,13 +12984,13 @@
        "q": "Which term matches this definition?",
        "h": "“Leadership and communication in major disruption”",
        "o": [
-        "BIA",
-        "Crisis management",
-        "DRP",
-        "WRT"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Crisis management — Leadership and communication in major disruption.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "BIA — Business impact analysis.",
         "2": "DRP — Disaster recovery plan for IT.",
@@ -13298,13 +13298,13 @@
        "q": "Which term matches this definition?",
        "h": "“Third-party risk management”",
        "o": [
-        "TPRM",
-        "CAIQ",
-        "SIG",
-        "Due diligence"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "TPRM — Third-party risk management.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "CAIQ — CSA cloud questionnaire.",
         "2": "SIG — Standardized Information Gathering questionnaire.",
@@ -13333,13 +13333,13 @@
        "q": "Which term matches this definition?",
        "h": "“Classifying suppliers by risk”",
        "o": [
-        "Vendor tiering",
-        "SIG",
-        "Inherent risk",
-        "DPA"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Vendor tiering — Classifying suppliers by risk.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "SIG — Standardized Information Gathering questionnaire.",
         "2": "Inherent risk — Risk before controls.",
@@ -13350,13 +13350,13 @@
        "t": "mc",
        "q": "What does “Inherent risk” mean?",
        "o": [
-        "Risk before controls",
-        "Too much dependency on one provider",
-        "Your vendor's subcontractor",
-        "CSA cloud questionnaire"
+        "Stopping the activity that causes the risk",
+        "Risk before any controls",
+        "Numbered scales multiplied into a score",
+        "Sharing financial impact, e.g. insurance"
        ],
-       "a": 0,
-       "w": "Inherent risk — Risk before controls.",
+       "a": 1,
+       "w": "Inherent risk — Risk before any controls.",
        "wn": {
         "1": "That describes Concentration risk.",
         "2": "That describes Fourth party.",
@@ -13368,13 +13368,13 @@
        "q": "Which term matches this definition?",
        "h": "“Risk after controls”",
        "o": [
-        "Security rating",
-        "Residual risk",
-        "DPA",
-        "Due diligence"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Residual risk — Risk after controls.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Security rating — Outside-in score of a vendor's posture.",
         "2": "DPA — Data processing agreement.",
@@ -13403,13 +13403,13 @@
        "q": "Which term matches this definition?",
        "h": "“Standardized Information Gathering questionnaire”",
        "o": [
-        "Fourth party",
-        "Material outsourcing",
-        "Security rating",
-        "SIG"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "SIG — Standardized Information Gathering questionnaire.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Fourth party — Your vendor's subcontractor.",
         "1": "Material outsourcing — Outsourcing significant enough for regulator rules.",
@@ -13438,13 +13438,13 @@
        "q": "Which term matches this definition?",
        "h": "“Contract right to assess the vendor”",
        "o": [
-        "Right to audit",
-        "Inherent risk",
-        "TPRM",
-        "Vendor tiering"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Right to audit — Contract right to assess the vendor.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Inherent risk — Risk before controls.",
         "2": "TPRM — Third-party risk management.",
@@ -13473,13 +13473,13 @@
        "q": "Which term matches this definition?",
        "h": "“Outside-in score of a vendor's posture”",
        "o": [
-        "Right to audit",
-        "SIG",
-        "Security rating",
-        "TPRM"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Security rating — Outside-in score of a vendor's posture.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Right to audit — Contract right to assess the vendor.",
         "1": "SIG — Standardized Information Gathering questionnaire.",
@@ -13508,13 +13508,13 @@
        "q": "Which term matches this definition?",
        "h": "“Ending a vendor relationship securely”",
        "o": [
-        "Security rating",
-        "Right to audit",
-        "CAIQ",
-        "Offboarding"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Offboarding — Ending a vendor relationship securely.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Security rating — Outside-in score of a vendor's posture.",
         "1": "Right to audit — Contract right to assess the vendor.",
@@ -13543,13 +13543,13 @@
        "q": "Which term matches this definition?",
        "h": "“Outsourcing significant enough for regulator rules”",
        "o": [
-        "Material outsourcing",
-        "Concentration risk",
-        "Inherent risk",
-        "TPRM"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Material outsourcing — Outsourcing significant enough for regulator rules.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Concentration risk — Too much dependency on one provider.",
         "2": "Inherent risk — Risk before controls.",
@@ -13857,13 +13857,13 @@
        "q": "Which term matches this definition?",
        "h": "“Central Bank of Egypt”",
        "o": [
-        "CBE",
-        "CRO",
-        "Device identification",
-        "KIQ"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "CBE — Central Bank of Egypt.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "CRO — Chief risk officer.",
         "2": "Device identification — Binding customer access to known devices.",
@@ -13892,13 +13892,13 @@
        "q": "Which term matches this definition?",
        "h": "“Chief risk officer”",
        "o": [
-        "OLA",
-        "Insider threat",
-        "CRO",
-        "PIR"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "CRO — Chief risk officer.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "OLA — Operational level agreement.",
         "1": "Insider threat — Risk from people with legitimate access.",
@@ -13927,13 +13927,13 @@
        "q": "Which term matches this definition?",
        "h": "“Organisation's own structured compliance review”",
        "o": [
-        "MAO",
-        "CBE",
-        "Self-assessment",
-        "Security vetting"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Self-assessment — Organisation's own structured compliance review.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "MAO — Maximum acceptable outage.",
         "1": "CBE — Central Bank of Egypt.",
@@ -13962,13 +13962,13 @@
        "q": "Which term matches this definition?",
        "h": "“Risk from people with legitimate access”",
        "o": [
-        "Cybersecurity steering committee",
-        "Insider threat",
-        "UBA",
-        "KIQ"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Insider threat — Risk from people with legitimate access.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Cybersecurity steering committee — Executive body aligning security with the business.",
         "2": "UBA — User behaviour analytics.",
@@ -13979,13 +13979,13 @@
        "t": "mc",
        "q": "What does “UBA” mean?",
        "o": [
-        "Central Bank of Egypt",
-        "Organisation's own structured compliance review",
-        "Priority intelligence requirement",
-        "User behaviour analytics"
+        "QRadar User Behavior Analytics: risk score per identity from many small signals",
+        "Shippers → Logstash / ingest → Elasticsearch → Kibana",
+        "Replication factor (copies) and search factor (searchable copies) in an indexer cluster",
+        "QRadar dashboard app for SOC walls"
        ],
-       "a": 3,
-       "w": "UBA — User behaviour analytics.",
+       "a": 0,
+       "w": "UBA — QRadar User Behavior Analytics: risk score per identity from many small signals.",
        "wn": {
         "0": "That describes CBE.",
         "1": "That describes Self-assessment.",
@@ -13997,13 +13997,13 @@
        "q": "Which term matches this definition?",
        "h": "“Priority intelligence requirement”",
        "o": [
-        "PIR",
-        "CBE",
-        "KIQ",
-        "OLA"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "PIR — Priority intelligence requirement.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "CBE — Central Bank of Egypt.",
         "2": "KIQ — Key intelligence question.",
@@ -14032,13 +14032,13 @@
        "q": "Which term matches this definition?",
        "h": "“Operational level agreement”",
        "o": [
-        "UBA",
-        "PIR",
-        "CAO",
-        "OLA"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "OLA — Operational level agreement.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "UBA — User behaviour analytics.",
         "1": "PIR — Priority intelligence requirement.",
@@ -14067,13 +14067,13 @@
        "q": "Which term matches this definition?",
        "h": "“Binding customer access to known devices”",
        "o": [
-        "MAO",
-        "Security vetting",
-        "UBA",
-        "Device identification"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Device identification — Binding customer access to known devices.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "MAO — Maximum acceptable outage.",
         "1": "Security vetting — Screening vendors or staff before access.",
@@ -14398,13 +14398,13 @@
        "q": "Which term matches this definition?",
        "h": "“Summary of mission, services, objectives and in-scope assets”",
        "o": [
-        "Scope brief",
-        "Treatment plan",
-        "Governance calendar",
-        "SoA"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Scope brief — Summary of mission, services, objectives and in-scope assets.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Treatment plan — Actions, owner, date for a risk.",
         "2": "Governance calendar — Schedule of recurring GRC activities.",
@@ -14433,13 +14433,13 @@
        "q": "Which term matches this definition?",
        "h": "“Level of risk leadership accepts”",
        "o": [
-        "Heat map",
-        "FRA",
-        "Risk appetite statement",
-        "Training matrix"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Risk appetite statement — Level of risk leadership accepts.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Heat map — Visual of risks by likelihood and impact.",
         "1": "FRA — Egypt's Financial Regulatory Authority (non-bank finance).",
@@ -14468,13 +14468,13 @@
        "q": "Which term matches this definition?",
        "h": "“Visual of risks by likelihood and impact”",
        "o": [
-        "SoA",
-        "Training matrix",
-        "Heat map",
-        "Treatment plan"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Heat map — Visual of risks by likelihood and impact.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "SoA — Statement of Applicability.",
         "1": "Training matrix — Who receives which training, how often.",
@@ -14503,13 +14503,13 @@
        "q": "Which term matches this definition?",
        "h": "“Statement of Applicability”",
        "o": [
-        "SoA",
-        "Training matrix",
-        "Risk scenario",
-        "Risk appetite statement"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "SoA — Statement of Applicability.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Training matrix — Who receives which training, how often.",
         "2": "Risk scenario — Threat + asset + impact description.",
@@ -14538,13 +14538,13 @@
        "q": "Which term matches this definition?",
        "h": "“Who receives which training, how often”",
        "o": [
-        "Training matrix",
-        "Scope brief",
-        "Treatment plan",
-        "SoA"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Training matrix — Who receives which training, how often.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Scope brief — Summary of mission, services, objectives and in-scope assets.",
         "2": "Treatment plan — Actions, owner, date for a risk.",
@@ -14573,13 +14573,13 @@
        "q": "Which term matches this definition?",
        "h": "“Egypt's Financial Regulatory Authority (non-bank finance)”",
        "o": [
-        "FRA",
-        "Traceability",
-        "Risk scenario",
-        "Governance calendar"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "FRA — Egypt's Financial Regulatory Authority (non-bank finance).",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Traceability — Linking controls to risks and requirements.",
         "2": "Risk scenario — Threat + asset + impact description.",
@@ -14908,13 +14908,13 @@
        "q": "Which term matches this definition?",
        "h": "“Situation, task, action, result answer method”",
        "o": [
-        "Stage 2 audit",
-        "SOC 2 Type I",
-        "STAR",
-        "Major nonconformity"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "STAR — Situation, task, action, result answer method.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Stage 2 audit — Effectiveness assessment.",
         "1": "SOC 2 Type I — Control design at a point in time.",
@@ -14925,13 +14925,13 @@
        "t": "mc",
        "q": "What does “Portfolio” mean?",
        "o": [
-        "Control operation over a period",
-        "Systemic failure or missing requirement",
-        "Govern, identify, protect, detect, respond, recover",
-        "Sample work products shown in interviews"
+        "Public evidence of your skills: repos, write-ups, profiles",
+        "Service-level agreement: the time allowed to acknowledge or resolve",
+        "Changing a rule to cut false positives without losing true ones",
+        "A certification graded on hands-on tasks, not multiple choice"
        ],
-       "a": 3,
-       "w": "Portfolio — Sample work products shown in interviews.",
+       "a": 0,
+       "w": "Portfolio — Public evidence of your skills: repos, write-ups, profiles.",
        "wn": {
         "0": "That describes SOC 2 Type II.",
         "1": "That describes Major nonconformity.",
@@ -14943,13 +14943,13 @@
        "q": "Which term matches this definition?",
        "h": "“What you'll do in your first three months”",
        "o": [
-        "Risk owner",
-        "Stage 2 audit",
-        "Stage 1 audit",
-        "30-60-90 plan"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "30-60-90 plan — What you'll do in your first three months.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Risk owner — Person accountable for a risk and its treatment.",
         "1": "Stage 2 audit — Effectiveness assessment.",
@@ -14960,13 +14960,13 @@
        "t": "mc",
        "q": "What does “Major nonconformity” mean?",
        "o": [
-        "Control design at a point in time",
-        "Systemic failure or missing requirement",
-        "Sample work products shown in interviews",
-        "Control operation over a period"
+        "Action that removes the cause of a nonconformity",
+        "The control is designed to meet the requirement",
+        "Tool linking obligations, controls, risks, evidence and findings",
+        "Systemic or missing requirement; blocks certification"
        ],
-       "a": 1,
-       "w": "Major nonconformity — Systemic failure or missing requirement.",
+       "a": 3,
+       "w": "Major nonconformity — Systemic or missing requirement; blocks certification.",
        "wn": {
         "0": "That describes SOC 2 Type I.",
         "2": "That describes Portfolio.",
@@ -14978,13 +14978,13 @@
        "q": "Which term matches this definition?",
        "h": "“Isolated lapse”",
        "o": [
-        "Risk owner",
-        "Minor nonconformity",
-        "Major nonconformity",
-        "Stage 2 audit"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Minor nonconformity — Isolated lapse.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Risk owner — Person accountable for a risk and its treatment.",
         "2": "Major nonconformity — Systemic failure or missing requirement.",
@@ -14995,13 +14995,13 @@
        "t": "mc",
        "q": "What does “Stage 1 audit” mean?",
        "o": [
-        "Documentation and readiness review",
-        "Govern, identify, protect, detect, respond, recover",
-        "Systemic failure or missing requirement",
-        "What you'll do in your first three months"
+        "Guidance for implementing Annex A controls",
+        "Boundaries of the ISMS, documented (clause 4.3)",
+        "Annex A control not applied, with justification",
+        "Readiness and documentation review"
        ],
-       "a": 0,
-       "w": "Stage 1 audit — Documentation and readiness review.",
+       "a": 3,
+       "w": "Stage 1 audit — Readiness and documentation review.",
        "wn": {
         "1": "That describes NIST CSF 2.0.",
         "2": "That describes Major nonconformity.",
@@ -15013,13 +15013,13 @@
        "q": "Which term matches this definition?",
        "h": "“Effectiveness assessment”",
        "o": [
-        "STAR",
-        "Major nonconformity",
-        "Stage 2 audit",
-        "SOC 2 Type II"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Stage 2 audit — Effectiveness assessment.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "STAR — Situation, task, action, result answer method.",
         "1": "Major nonconformity — Systemic failure or missing requirement.",
@@ -15048,13 +15048,13 @@
        "q": "Which term matches this definition?",
        "h": "“Control operation over a period”",
        "o": [
-        "Minor nonconformity",
-        "Stage 2 audit",
-        "SOC 2 Type II",
-        "30-60-90 plan"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "SOC 2 Type II — Control operation over a period.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Minor nonconformity — Isolated lapse.",
         "1": "Stage 2 audit — Effectiveness assessment.",
@@ -15065,13 +15065,13 @@
        "t": "mc",
        "q": "What does “KRI” mean?",
        "o": [
-        "Key risk indicator",
-        "Isolated lapse",
-        "Person accountable for a risk and its treatment",
-        "Control design at a point in time"
+        "Early-warning indicator that risk is changing",
+        "Evaluate, direct and monitor — setting direction and accountability",
+        "Business manager accountable for information and its risk",
+        "Amount of risk the organisation is willing to accept"
        ],
        "a": 0,
-       "w": "KRI — Key risk indicator.",
+       "w": "KRI — Early-warning indicator that risk is changing.",
        "wn": {
         "1": "That describes Minor nonconformity.",
         "2": "That describes Risk owner.",
@@ -15083,13 +15083,13 @@
        "q": "Which term matches this definition?",
        "h": "“Govern, identify, protect, detect, respond, recover”",
        "o": [
-        "30-60-90 plan",
-        "Portfolio",
-        "NIST CSF 2.0",
-        "SOC 2 Type I"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "NIST CSF 2.0 — Govern, identify, protect, detect, respond, recover.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "30-60-90 plan — What you'll do in your first three months.",
         "1": "Portfolio — Sample work products shown in interviews.",
@@ -15100,13 +15100,13 @@
        "t": "mc",
        "q": "What does “Risk owner” mean?",
        "o": [
-        "Sample work products shown in interviews",
-        "Key risk indicator",
-        "What you'll do in your first three months",
-        "Person accountable for a risk and its treatment"
+        "Risk from vendors and suppliers: assess, contract, monitor",
+        "List of risks with owner, rating, treatment and status",
+        "The person accountable for a risk",
+        "Risk before controls / risk left after controls"
        ],
-       "a": 3,
-       "w": "Risk owner — Person accountable for a risk and its treatment.",
+       "a": 2,
+       "w": "Risk owner — The person accountable for a risk.",
        "wn": {
         "0": "That describes Portfolio.",
         "1": "That describes KRI.",
@@ -15342,13 +15342,13 @@
        "q": "Which term matches this definition?",
        "h": "“Structured report of a case: brief, evidence, analysis, findings, actions”",
        "o": [
-        "Immutable backup",
-        "Notification decision record",
-        "Write-up",
-        "Exception register"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Write-up — Structured report of a case: brief, evidence, analysis, findings, actions.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Immutable backup — Backup that cannot be altered or deleted.",
         "1": "Notification decision record — Documented reasoning on whether to notify.",
@@ -15377,13 +15377,13 @@
        "q": "Which term matches this definition?",
        "h": "“Fixing the specific occurrence”",
        "o": [
-        "Privacy by design",
-        "Immutable backup",
-        "Correction",
-        "Exhibit"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Correction — Fixing the specific occurrence.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Privacy by design — Privacy built into the design.",
         "1": "Immutable backup — Backup that cannot be altered or deleted.",
@@ -15412,13 +15412,13 @@
        "q": "Which term matches this definition?",
        "h": "“Attacker foothold that survives credential removal”",
        "o": [
-        "Correction",
-        "Persistence",
-        "Exhibit",
-        "Immutable backup"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Persistence — Attacker foothold that survives credential removal.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Correction — Fixing the specific occurrence.",
         "2": "Exhibit — Evidence item referenced in findings.",
@@ -15447,13 +15447,13 @@
        "q": "Which term matches this definition?",
        "h": "“Temporary mitigation such as a WAF rule”",
        "o": [
-        "Virtual patch",
-        "Exception register",
-        "Exhibit",
-        "Persistence"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Virtual patch — Temporary mitigation such as a WAF rule.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Exception register — List of approved deviations with expiry.",
         "2": "Exhibit — Evidence item referenced in findings.",
@@ -15482,13 +15482,13 @@
        "q": "Which term matches this definition?",
        "h": "“Privacy built into the design”",
        "o": [
-        "Privacy by design",
-        "Persistence",
-        "Exhibit",
-        "Exception register"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Privacy by design — Privacy built into the design.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Persistence — Attacker foothold that survives credential removal.",
         "2": "Exhibit — Evidence item referenced in findings.",
@@ -15744,13 +15744,13 @@
        "q": "Which term matches this definition?",
        "h": "“Signal suggesting possible fraud, e.g. shared bank details”",
        "o": [
-        "Sanitised data",
-        "Insider-case referral",
-        "Fraud indicator",
-        "Document control"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Fraud indicator — Signal suggesting possible fraud, e.g. shared bank details.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Sanitised data — Data with personal details removed or masked.",
         "1": "Insider-case referral — Factual hand-over to HR/legal/audit.",
@@ -15779,13 +15779,13 @@
        "q": "Which term matches this definition?",
        "h": "“Document prepared for a board meeting”",
        "o": [
-        "Orphan approval",
-        "Board pack",
-        "Fraud indicator",
-        "Scope reduction"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Board pack — Document prepared for a board meeting.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Orphan approval — Approval by someone no longer responsible.",
         "2": "Fraud indicator — Signal suggesting possible fraud, e.g. shared bank details.",
@@ -15814,13 +15814,13 @@
        "q": "Which term matches this definition?",
        "h": "“Risk before controls”",
        "o": [
-        "Sanitised data",
-        "Fraud indicator",
-        "Inherent risk",
-        "Orphan approval"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Inherent risk — Risk before controls.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Sanitised data — Data with personal details removed or masked.",
         "1": "Fraud indicator — Signal suggesting possible fraud, e.g. shared bank details.",
@@ -15849,13 +15849,13 @@
        "q": "Which term matches this definition?",
        "h": "“Removing systems from compliance scope”",
        "o": [
-        "Inherent risk",
-        "Board pack",
-        "Fraud indicator",
-        "Scope reduction"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Scope reduction — Removing systems from compliance scope.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Inherent risk — Risk before controls.",
         "1": "Board pack — Document prepared for a board meeting.",
@@ -15884,13 +15884,13 @@
        "q": "Which term matches this definition?",
        "h": "“Funded plan to close regulatory gaps”",
        "o": [
-        "Scope reduction",
-        "Regulatory roadmap",
-        "Document control",
-        "Orphan approval"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Regulatory roadmap — Funded plan to close regulatory gaps.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Scope reduction — Removing systems from compliance scope.",
         "2": "Document control — Versioning, approval and distribution of documents.",

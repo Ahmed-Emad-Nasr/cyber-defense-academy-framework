@@ -670,13 +670,13 @@
        "q": "Which term matches this definition?",
        "h": "“Security Information and Event Management: collects, normalises, correlates and alerts on logs”",
        "o": [
-        "SIEM",
-        "Schema-on-read",
-        "Universal Forwarder (UF)",
-        "Heavy Forwarder (HF)"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "SIEM — Security Information and Event Management: collects, normalises, correlates and alerts on logs.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“SIEM” means: Security Information and Event Management: collects, normalises, correlates and alerts on logs.",
         "1": "“Schema-on-read” means: Fields are extracted when you search, not when data is stored.",
@@ -707,13 +707,13 @@
        "q": "Which term matches this definition?",
        "h": "“Lightweight agent that collects and sends raw data; does not parse”",
        "o": [
-        "Indexer",
-        "Schema-on-read",
-        "Universal Forwarder (UF)",
-        "Deployment server"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Universal Forwarder (UF) — Lightweight agent that collects and sends raw data; does not parse.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Indexer” means: Parses, stores events in buckets and answers searches as a search peer.",
         "1": "“Schema-on-read” means: Fields are extracted when you search, not when data is stored.",
@@ -744,13 +744,13 @@
        "q": "Which term matches this definition?",
        "h": "“Parses, stores events in buckets and answers searches as a search peer”",
        "o": [
-        "Universal Forwarder (UF)",
-        "Search head",
-        "Indexer",
-        "Schema-on-read"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Indexer — Parses, stores events in buckets and answers searches as a search peer.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Universal Forwarder (UF)” means: Lightweight agent that collects and sends raw data; does not parse.",
         "1": "“Search head” means: The UI: distributes searches to indexers and merges results.",
@@ -781,13 +781,13 @@
        "q": "Which term matches this definition?",
        "h": "“Pushes apps and inputs.conf to groups of forwarders”",
        "o": [
-        "Universal Forwarder (UF)",
-        "Deployment server",
-        "Schema-on-read",
-        "Heavy Forwarder (HF)"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Deployment server — Pushes apps and inputs.conf to groups of forwarders.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Universal Forwarder (UF)” means: Lightweight agent that collects and sends raw data; does not parse.",
         "1": "“Deployment server” means: Pushes apps and inputs.conf to groups of forwarders.",
@@ -818,13 +818,13 @@
        "q": "Which term matches this definition?",
        "h": "“Logical store of events; unit of access control, retention and search speed”",
        "o": [
-        "sourcetype",
-        "Search time",
-        "Bucket",
-        "Index"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Index — Logical store of events; unit of access control, retention and search speed.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“sourcetype” means: The data format; decides how Splunk parses events.",
         "1": "“Search time” means: Knowledge applied at every search: extractions, aliases, EVAL, lookups, tags.",
@@ -854,13 +854,13 @@
        "q": "Which term matches this definition?",
        "h": "“The data format; decides how Splunk parses events”",
        "o": [
-        "source / host",
-        "btool",
-        "sourcetype",
-        "Index"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "sourcetype — The data format; decides how Splunk parses events.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“source / host” means: Where the event came from (file, port) / which machine produced it.",
         "1": "“btool” means: CLI that shows the effective merged configuration and which file each setting came from.",
@@ -891,13 +891,13 @@
        "q": "Which term matches this definition?",
        "h": "“When the event happened / when Splunk indexed it”",
        "o": [
-        "_time / _indextime",
-        "source / host",
-        "Index time",
-        "sourcetype"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "_time / _indextime — When the event happened / when Splunk indexed it.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“_time / _indextime” means: When the event happened / when Splunk indexed it.",
         "1": "“source / host” means: Where the event came from (file, port) / which machine produced it.",
@@ -928,13 +928,13 @@
        "q": "Which term matches this definition?",
        "h": "“Knowledge applied at every search: extractions, aliases, EVAL, lookups, tags”",
        "o": [
-        "sourcetype",
-        "Search time",
-        "_time / _indextime",
-        "Index"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Search time — Knowledge applied at every search: extractions, aliases, EVAL, lookups, tags.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“sourcetype” means: The data format; decides how Splunk parses events.",
         "1": "“Search time” means: Knowledge applied at every search: extractions, aliases, EVAL, lookups, tags.",
@@ -965,13 +965,13 @@
        "q": "Which term matches this definition?",
        "h": "“Search Processing Language: pipe-based query language for search, stats and alerts”",
        "o": [
-        "Transforming command",
-        "scanCount",
-        "SPL",
-        "tstats"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "SPL — Search Processing Language: pipe-based query language for search, stats and alerts.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Transforming command” means: Command that aggregates all results (stats, chart, timechart, top).",
         "1": "“scanCount” means: Events Splunk read from disk; compare with eventCount to judge efficiency.",
@@ -1002,13 +1002,13 @@
        "q": "Which term matches this definition?",
        "h": "“Fast statistics on indexed fields or accelerated data models”",
        "o": [
-        "tstats",
-        "Transforming command",
-        "Brute force vs spraying",
-        "Notable event / finding"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "tstats — Fast statistics on indexed fields or accelerated data models.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“tstats” means: Fast statistics on indexed fields or accelerated data models.",
         "1": "“Transforming command” means: Command that aggregates all results (stats, chart, timechart, top).",
@@ -1039,13 +1039,13 @@
        "q": "Which term matches this definition?",
        "h": "“ES alert that lands in the analyst queue (ES 8: ____)”",
        "o": [
-        "Brute force vs spraying",
-        "Notable event / finding",
-        "tstats",
-        "Risk-based alerting (RBA)"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Notable event / finding — ES alert that lands in the analyst queue (ES 8: finding).",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Brute force vs spraying” means: Many passwords on one account vs one password on many accounts.",
         "1": "“Notable event / finding” means: ES alert that lands in the analyst queue (ES 8: finding).",
@@ -1076,13 +1076,13 @@
        "q": "Which term matches this definition?",
        "h": "“4624/4625 field for how a logon happened: 2 interactive, 3 network, 10 RDP”",
        "o": [
-        "Notable event / finding",
-        "tstats",
-        "Logon Type",
-        "Risk-based alerting (RBA)"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Logon Type — 4624/4625 field for how a logon happened: 2 interactive, 3 network, 10 RDP.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Notable event / finding” means: ES alert that lands in the analyst queue (ES 8: finding).",
         "1": "“tstats” means: Fast statistics on indexed fields or accelerated data models.",
@@ -1113,13 +1113,13 @@
        "q": "Which term matches this definition?",
        "h": "“The Splunk Search Tutorial dataset (web, secure, vendor_sales) used by the hands-on cheat sheet”",
        "o": [
-        "Buttercup Games",
-        "Monitoring Console",
-        "punct",
-        "Missing forwarder"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Buttercup Games — The Splunk Search Tutorial dataset (web, secure, vendor_sales) used by the hands-on cheat sheet.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Buttercup Games” means: The Splunk Search Tutorial dataset (web, secure, vendor_sales) used by the hands-on cheat sheet.",
         "1": "“Monitoring Console” means: Splunk health app: missing forwarders, skipped searches, licence.",
@@ -1149,13 +1149,13 @@
        "q": "Which term matches this definition?",
        "h": "“The ____uation pattern of a raw event; rare values reveal new or injected log formats”",
        "o": [
-        "Replication factor (RF)",
-        "Search mode",
-        "Monitoring Console",
-        "punct"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "punct — The punctuation pattern of a raw event; rare values reveal new or injected log formats.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Replication factor (RF)” means: Number of copies of each bucket an indexer cluster keeps.",
         "1": "“Search mode” means: Fast / Smart / Verbose — decides field discovery and whether events survive a stats.",
@@ -1185,13 +1185,13 @@
        "q": "Which term matches this definition?",
        "h": "“Number of copies of each bucket an indexer cluster keeps”",
        "o": [
-        "Missing forwarder",
-        "Replication factor (RF)",
-        "Search factor (SF)",
-        "date_* fields"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Replication factor (RF) — Number of copies of each bucket an indexer cluster keeps.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Missing forwarder” means: A forwarder not seen within the threshold — a blind spot until explained.",
         "1": "“Replication factor (RF)” means: Number of copies of each bucket an indexer cluster keeps.",
@@ -1221,13 +1221,13 @@
        "q": "Which term matches this definition?",
        "h": "“Splunk's health app: forwarders, indexing, skipped searches, licence”",
        "o": [
-        "Search factor (SF)",
-        "punct",
-        "Missing forwarder",
-        "Monitoring Console"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Monitoring Console — Splunk's health app: forwarders, indexing, skipped searches, licence.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Search factor (SF)” means: Number of those copies that are searchable.",
         "1": "“punct” means: The punctuation pattern of a raw event; rare values reveal new or injected log formats.",
@@ -1258,13 +1258,13 @@
        "q": "Which term matches this definition?",
        "h": "“What a forwarder collects / where it sends it”",
        "o": [
-        "App / add-on (TA)",
-        "inputs.conf / outputs.conf",
-        "Port 8089 / 8000",
-        "Port 9997"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "inputs.conf / outputs.conf — What a forwarder collects / where it sends it.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“App / add-on (TA)” means: User interface and content / data inputs and parsing.",
         "1": "“inputs.conf / outputs.conf” means: What a forwarder collects / where it sends it.",
@@ -1295,13 +1295,13 @@
        "q": "Which term matches this definition?",
        "h": "“Forwarder-to-indexer data”",
        "o": [
-        "Splunk ES",
-        "Time range picker",
-        "Port 9997",
-        "Event / field"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Port 9997 — Forwarder-to-indexer data.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Splunk ES” means: Enterprise Security: the app that turns Splunk into a SIEM.",
         "1": "“Time range picker” means: Sets the search window; always narrow it first.",
@@ -1332,13 +1332,13 @@
        "q": "Which term matches this definition?",
        "h": "“One indexed record / a name=value pair extracted from it”",
        "o": [
-        "Event / field",
-        "Splunk ES",
-        "Role",
-        "Port 8089 / 8000"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Event / field — One indexed record / a name=value pair extracted from it.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Event / field” means: One indexed record / a name=value pair extracted from it.",
         "1": "“Splunk ES” means: Enterprise Security: the app that turns Splunk into a SIEM.",
@@ -1369,13 +1369,13 @@
        "q": "Which term matches this definition?",
        "h": "“Enterprise Security: the app that turns Splunk into a SIEM”",
        "o": [
-        "App / add-on (TA)",
-        "Port 9997",
-        "Time range picker",
-        "Splunk ES"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Splunk ES — Enterprise Security: the app that turns Splunk into a SIEM.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“App / add-on (TA)” means: User interface and content / data inputs and parsing.",
         "1": "“Port 9997” means: Forwarder-to-indexer data.",
@@ -1406,13 +1406,13 @@
        "q": "Which term matches this definition?",
        "h": "“A set of capabilities and index access granted to users”",
        "o": [
-        "Role",
-        "App / add-on (TA)",
-        "props.conf / transforms.conf",
-        "Port 8089 / 8000"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Role — A set of capabilities and index access granted to users.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Role” means: A set of capabilities and index access granted to users.",
         "1": "“App / add-on (TA)” means: User interface and content / data inputs and parsing.",
@@ -1757,6 +1757,129 @@
        "t": "The ticket — Write it so the next shift can act on it"
       }
      ]
+    },
+    {
+     "id": "Module6_Session01_Splunk_Fundamentals_I#f10",
+     "kind": "mcq",
+     "title": "Final Exam — Add-on",
+     "help": "",
+     "img": [],
+     "items": [
+      {
+       "t": "mc",
+       "q": "An indexer cluster has RF=3, SF=2. How many searchable copies of each bucket?",
+       "o": [
+        "1",
+        "2",
+        "3",
+        "5"
+       ],
+       "a": 1,
+       "w": ""
+      },
+      {
+       "t": "mc",
+       "q": "Which search applies rare-first triage to IDS alerts?",
+       "o": [
+        "| stats count BY signature | sort - count",
+        "| top signature",
+        "| stats count BY signature | sort count",
+        "| dedup signature"
+       ],
+       "a": 2,
+       "w": ""
+      },
+      {
+       "t": "mc",
+       "q": "In BOTS v1 the working Joomla password came from a different IP than the brute force. The lesson:",
+       "o": [
+        "IP-only correlation can miss the same actor",
+        "The brute force succeeded from 23.22.63.114",
+        "Suricata missed the attack",
+        "Joomla does not log logins"
+       ],
+       "a": 0,
+       "w": ""
+      },
+      {
+       "t": "mc",
+       "q": "Offense 118 has magnitude 4 but shows C2 and 325 MB of L2R traffic. Correct action?",
+       "o": [
+        "Leave it in the normal queue order behind higher magnitudes",
+        "Close it as low priority",
+        "Work it first — late stage and exfiltration",
+        "Delete the related reference set"
+       ],
+       "a": 2,
+       "w": ""
+      },
+      {
+       "t": "mc",
+       "q": "Which ECS field pair names the brute-force fields in Elastic?",
+       "o": [
+        "user, src_ip",
+        "username, sourceip",
+        "Account, IpAddress",
+        "user.name, source.ip"
+       ],
+       "a": 3,
+       "w": ""
+      },
+      {
+       "t": "mc",
+       "q": "Splunk 98, QRadar offense 99, Elastic 141 for the same brute force. Best first step?",
+       "o": [
+        "Re-run all three with one window, filter and counting unit",
+        "Report 141, since Elastic counted the most failures overall",
+        "Assume QRadar duplicates some events",
+        "Rebuild the Elastic index from scratch"
+       ],
+       "a": 0,
+       "w": ""
+      },
+      {
+       "t": "mc",
+       "q": "Which shipper can send one container's logs to Elastic and QRadar at the same time?",
+       "o": [
+        "Winlogbeat",
+        "Elastic Agent only",
+        "Fluent Bit",
+        "WinCollect"
+       ],
+       "a": 2,
+       "w": ""
+      }
+     ]
+    },
+    {
+     "id": "Module6_Session01_Splunk_Fundamentals_I#f11",
+     "kind": "written",
+     "title": "Investigation Drill · Build the dashboard the SOC lead asked for",
+     "help": "Five panels, one screen, morning check in two minutes.",
+     "img": [
+      {
+       "f": "img/Module6_WrapUp_s010_a.webp",
+       "t": "The alert"
+      },
+      {
+       "f": "img/Module6_WrapUp_s010_b.webp",
+       "t": "The evidence (illustrative sample)"
+      }
+     ],
+     "items": [
+      {
+       "t": "para",
+       "q": "What is your verdict? (true positive, false positive, benign, policy violation…) Justify it in one or two sentences.",
+       "h": "",
+       "m": "Deliverable: five-panel morning dashboard with drill-downs.\n\nMARKING GUIDE (2 pts) — full marks when the answer covers all key points; 1 pt when it covers about half; 0 when it misses them or gives no evidence.\nKey points:\n• Deliverable: five-panel morning dashboard with drill-downs."
+      },
+      {
+       "t": "para",
+       "q": "List your next actions in order, and map the activity to MITRE ATT&CK.",
+       "h": "",
+       "m": "Next actions:\n• Build five panels\n• Add log-health panel\n• Link to searches\n• Review after one week\n\nATT&CK: None (design)\n\nMARKING GUIDE (2 pts) — full marks when the answer covers all key points; 1 pt when it covers about half; 0 when it misses them or gives no evidence.\nKey points:\n• Next actions\n• Build five panels\n• Add log-health panel\n• Link to searches\n• Review after one week\n• ATT&CK: None (design)"
+      }
+     ]
     }
    ],
    "ib": "imgs/m6s1.js",
@@ -1900,18 +2023,13 @@
        "q": "This tstats search returns 0 results, while index=windows EventCode=4625 returns 170 events. What is the most likely reason?",
        "h": "| tstats summariesonly=t count FROM datamodel=Authentication\n    WHERE Authentication.action=failure BY Authentication.user",
        "o": [
-        "tstats counts indexed fields only, so it cannot count failures",
-        "tstats works on Splunk's internal indexes, not on windows",
-        "Inside the data model the user field is called Account_Name",
+        "tstats can only count indexed fields, so it cannot count failures",
+        "tstats only works on Splunk's internal indexes, not on windows",
+        "Inside the data model the user field must be called Account_Name",
         "The 4625 events are not tagged for the model, or not accelerated"
        ],
        "a": 3,
-       "w": "tstats on a data model only sees events tagged for the model (and accelerated if summariesonly).",
-       "wn": {
-        "0": "tstats counts data-model fields too.",
-        "1": "tstats works on any index.",
-        "2": "The model uses its own field names, so Account_Name isn't the issue."
-       }
+       "w": "tstats on a data model only sees events tagged for the model (and accelerated if summariesonly)."
       },
       {
        "t": "mc",
@@ -2283,13 +2401,13 @@
        "q": "Which term matches this definition?",
        "h": "“props.conf setting for automatic search-time key=value extraction (auto, json, xml, none)”",
        "o": [
-        "KV_MODE",
-        "CIM",
-        "Event type / tag / macro",
-        "Calculated field (EVAL-)"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "KV_MODE — props.conf setting for automatic search-time key=value extraction (auto, json, xml, none).",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“KV_MODE” means: props.conf setting for automatic search-time key=value extraction (auto, json, xml, none).",
         "1": "“CIM” means: Common Information Model: shared field names and data models across vendors.",
@@ -2320,13 +2438,13 @@
        "q": "Which term matches this definition?",
        "h": "“Saved inline / transform-based search-time field extractions”",
        "o": [
-        "KV_MODE",
-        "EXTRACT- / REPORT-",
-        "Calculated field (EVAL-)",
-        "Field alias"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "EXTRACT- / REPORT- — Saved inline / transform-based search-time field extractions.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“KV_MODE” means: props.conf setting for automatic search-time key=value extraction (auto, json, xml, none).",
         "1": "“EXTRACT- / REPORT-” means: Saved inline / transform-based search-time field extractions.",
@@ -2357,13 +2475,13 @@
        "q": "Which term matches this definition?",
        "h": "“An eval expression saved as a field for a sourcetype”",
        "o": [
-        "Lookup definition",
-        "Calculated field (EVAL-)",
-        "Event type / tag / macro",
-        "rex"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Calculated field (EVAL-) — An eval expression saved as a field for a sourcetype.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Lookup definition” means: Named object the lookup command uses to read a table file or KV Store.",
         "1": "“Calculated field (EVAL-)” means: An eval expression saved as a field for a sourcetype.",
@@ -2394,13 +2512,13 @@
        "q": "Which term matches this definition?",
        "h": "“Common Information Model: shared field names and data models across vendors”",
        "o": [
-        "Lookup definition",
-        "rex",
-        "EXTRACT- / REPORT-",
-        "CIM"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "CIM — Common Information Model: shared field names and data models across vendors.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Lookup definition” means: Named object the lookup command uses to read a table file or KV Store.",
         "1": "“rex” means: SPL command that extracts fields with a regex for the current search.",
@@ -2431,13 +2549,13 @@
        "q": "Which term matches this definition?",
        "h": "“Current Splunk dashboard framework with a JSON definition”",
        "o": [
-        "Beaconing",
-        "Throttling",
-        "Scheduled alert",
-        "Dashboard Studio"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Dashboard Studio — Current Splunk dashboard framework with a JSON definition.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Beaconing” means: Regular, machine-timed connections from an implant to its C2.",
         "1": "“Throttling” means: Suppressing repeat triggers for a field value for a period.",
@@ -2468,13 +2586,13 @@
        "q": "Which term matches this definition?",
        "h": "“Click action on a panel that sets tokens or opens another search”",
        "o": [
-        "Drilldown",
-        "Dashboard Studio",
-        "Allow-list",
-        "Scheduled alert"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Drilldown — Click action on a panel that sets tokens or opens another search.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Drilldown” means: Click action on a panel that sets tokens or opens another search.",
         "1": "“Dashboard Studio” means: Current Splunk dashboard framework with a JSON definition.",
@@ -2505,13 +2623,13 @@
        "q": "Which term matches this definition?",
        "h": "“Suppressing repeat triggers for a field value for a period”",
        "o": [
-        "Throttling",
-        "Scheduled alert",
-        "Token",
-        "Beaconing"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Throttling — Suppressing repeat triggers for a field value for a period.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Throttling” means: Suppressing repeat triggers for a field value for a period.",
         "1": "“Scheduled alert” means: Saved search run on a schedule with a trigger condition and actions.",
@@ -2542,13 +2660,13 @@
        "q": "Which term matches this definition?",
        "h": "“Splunk's hunting framework: Prepare, Execute, Act with Knowledge”",
        "o": [
-        "Dashboard Studio",
-        "Drilldown",
-        "PEAK",
-        "Scheduled alert"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "PEAK — Splunk's hunting framework: Prepare, Execute, Act with Knowledge.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Dashboard Studio” means: Current Splunk dashboard framework with a JSON definition.",
         "1": "“Drilldown” means: Click action on a panel that sets tokens or opens another search.",
@@ -2560,13 +2678,13 @@
        "t": "mc",
        "q": "What does “Beaconing” mean?",
        "o": [
-        "Regular, machine-timed connections from an implant to its C2",
-        "Current Splunk dashboard framework with a JSON definition",
-        "Variable set by an input or click ($host_tok$) and used in panel searches",
-        "Saved search run on a schedule with a trigger condition and actions"
+        "Data hidden inside DNS query names",
+        "An MD5 fingerprint of a TLS Client Hello",
+        "Regular calls from malware to its controller",
+        "The DNS answer meaning the name does not exist"
        ],
-       "a": 0,
-       "w": "Beaconing — Regular, machine-timed connections from an implant to its C2.",
+       "a": 2,
+       "w": "Beaconing — Regular calls from malware to its controller.",
        "wn": {
         "0": "That definition describes “Beaconing”.",
         "1": "That definition describes “Dashboard Studio”.",
@@ -2579,13 +2697,13 @@
        "q": "Which term matches this definition?",
        "h": "“Four questions: attack stage, exfil/destruction, targeted, unique — decide the order of the queue”",
        "o": [
-        "Triage prioritisation",
-        "Click path",
-        "Triggered Alerts",
-        "Event Actions"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Triage prioritisation — Four questions: attack stage, exfil/destruction, targeted, unique — decide the order of the queue.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Triage prioritisation” means: Stage · exfil/destruction · targeted · unique — the four questions that order a queue.",
         "1": "“Click path” means: The exact menu route to build a knowledge object — part of the runbook.",
@@ -2615,13 +2733,13 @@
        "q": "Which term matches this definition?",
        "h": "“Ask → scope → shape → read → pivot → decide → document”",
        "o": [
-        "Rare-first",
-        "Triage prioritisation",
-        "Analyst's loop",
-        "Triggered Alerts"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Analyst's loop — Ask → scope → shape → read → pivot → decide → document.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Rare-first” means: Lower-count alerts usually carry more information than the loudest ones.",
         "1": "“Triage prioritisation” means: Stage · exfil/destruction · targeted · unique — the four questions that order a queue.",
@@ -2651,13 +2769,13 @@
        "q": "Which term matches this definition?",
        "h": "“Per-event menu: Extract Fields, Show Source, workflow actions”",
        "o": [
-        "Analyst's loop",
-        "Triage prioritisation",
-        "BOTS",
-        "Event Actions"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Event Actions — Per-event menu: Extract Fields, Show Source, workflow actions.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Analyst's loop” means: Ask → scope → shape → read → pivot → decide → document.",
         "1": "“Triage prioritisation” means: Stage · exfil/destruction · targeted · unique — the four questions that order a queue.",
@@ -2687,13 +2805,13 @@
        "q": "Which term matches this definition?",
        "h": "“The exact menu route to build a knowledge object — part of the runbook”",
        "o": [
-        "Rare-first",
-        "Click path",
-        "Triggered Alerts",
-        "Triage prioritisation"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Click path — The exact menu route to build a knowledge object — part of the runbook.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Rare-first” means: Lower-count alerts usually carry more information than the loudest ones.",
         "1": "“Click path” means: The exact menu route to build a knowledge object — part of the runbook.",
@@ -2724,13 +2842,13 @@
        "q": "Which term matches this definition?",
        "h": "“Creates or changes fields with expressions”",
        "o": [
-        "timechart",
-        "eval",
-        "Alert action",
-        "inputlookup / outputlookup"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "eval — Creates or changes fields with expressions.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“timechart” means: Plots a statistic over time.",
         "1": "“eval” means: Creates or changes fields with expressions.",
@@ -2761,13 +2879,13 @@
        "q": "Which term matches this definition?",
        "h": "“Read a lookup table / write results to one”",
        "o": [
-        "Data model",
-        "Saved search",
-        "inputlookup / outputlookup",
-        "Field extractor (IFX)"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "inputlookup / outputlookup — Read a lookup table / write results to one.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Data model” means: Structured, CIM-based dataset that tstats can search quickly.",
         "1": "“Saved search” means: A stored search that reports and alerts are built on.",
@@ -2798,13 +2916,13 @@
        "q": "Which term matches this definition?",
        "h": "“A saved search with a visualisation, optionally scheduled”",
        "o": [
-        "Report",
-        "Field extractor (IFX)",
-        "eval",
-        "Alert action"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Report — A saved search with a visualisation, optionally scheduled.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Report” means: A saved search with a visualisation, optionally scheduled.",
         "1": "“Field extractor (IFX)” means: Splunk's interactive tool that writes the extraction regex for you.",
@@ -2835,13 +2953,13 @@
        "q": "Which term matches this definition?",
        "h": "“A stored search that reports and alerts are built on”",
        "o": [
-        "timechart",
-        "Saved search",
-        "eval",
-        "inputlookup / outputlookup"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Saved search — A stored search that reports and alerts are built on.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“timechart” means: Plots a statistic over time.",
         "1": "“Saved search” means: A stored search that reports and alerts are built on.",
@@ -3689,13 +3807,13 @@
        "q": "Which term matches this definition?",
        "h": "“Receives logs, parses them with DSMs, coalesces duplicates, enforces EPS”",
        "o": [
-        "Coalescing",
-        "Event Collector (EC)",
-        "Event Processor (EP)",
-        "Magistrate"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Event Collector (EC) — Receives logs, parses them with DSMs, coalesces duplicates, enforces EPS.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Coalescing” means: Merging identical events into one record with an Event Count.",
         "1": "“Event Collector (EC)” means: Receives logs, parses them with DSMs, coalesces duplicates, enforces EPS.",
@@ -3726,13 +3844,13 @@
        "q": "Which term matches this definition?",
        "h": "“Console component that creates and manages offenses”",
        "o": [
-        "Event Collector (EC)",
-        "Magistrate",
-        "Coalescing",
-        "Stored / Unknown event"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Magistrate — Console component that creates and manages offenses.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Event Collector (EC)” means: Receives logs, parses them with DSMs, coalesces duplicates, enforces EPS.",
         "1": "“Magistrate” means: Console component that creates and manages offenses.",
@@ -3763,13 +3881,13 @@
        "q": "Which term matches this definition?",
        "h": "“QRadar Identifier: maps an event type to a category and severity”",
        "o": [
-        "QID",
-        "Event Collector (EC)",
-        "Magistrate",
-        "EPS / FPM"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "QID — QRadar Identifier: maps an event type to a category and severity.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“QID” means: QRadar Identifier: maps an event type to a category and severity.",
         "1": "“Event Collector (EC)” means: Receives logs, parses them with DSMs, coalesces duplicates, enforces EPS.",
@@ -3800,13 +3918,13 @@
        "q": "Which term matches this definition?",
        "h": "“Merging identical events into one record with an Event Count”",
        "o": [
-        "Event Processor (EP)",
-        "Coalescing",
-        "DSM",
-        "Stored / Unknown event"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Coalescing — Merging identical events into one record with an Event Count.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Event Processor (EP)” means: Runs the Custom Rules Engine on events and writes them to Ariel.",
         "1": "“Coalescing” means: Merging identical events into one record with an Event Count.",
@@ -3837,13 +3955,13 @@
        "q": "Which term matches this definition?",
        "h": "“Definition of internal networks; decides local vs remote and relevance”",
        "o": [
-        "Magnitude",
-        "Network hierarchy",
-        "AQL",
-        "Custom event property"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Network hierarchy — Definition of internal networks; decides local vs remote and relevance.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Magnitude” means: Offense priority from relevance, severity and credibility.",
         "1": "“Network hierarchy” means: Definition of internal networks; decides local vs remote and relevance.",
@@ -3874,13 +3992,13 @@
        "q": "Which term matches this definition?",
        "h": "“Offense priority from relevance, severity and credibility”",
        "o": [
-        "Network hierarchy",
-        "Reference set",
-        "Magnitude",
-        "AQL"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Magnitude — Offense priority from relevance, severity and credibility.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Network hierarchy” means: Definition of internal networks; decides local vs remote and relevance.",
         "1": "“Reference set” means: Watchlist of values (IPs, users) that rules can test in real time.",
@@ -3911,13 +4029,13 @@
        "q": "Which term matches this definition?",
        "h": "“Rule with tests and no actions, reused by other rules”",
        "o": [
-        "Offense",
-        "Building block (BB)",
-        "Reference set",
-        "Network hierarchy"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Building block (BB) — Rule with tests and no actions, reused by other rules.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Offense” means: Correlated, scored incident indexed on a property such as source IP.",
         "1": "“Building block (BB)” means: Rule with tests and no actions, reused by other rules.",
@@ -3948,13 +4066,13 @@
        "q": "Which term matches this definition?",
        "h": "“Field extracted from the payload; 'parse in advance' to use it in rules”",
        "o": [
-        "Network hierarchy",
-        "Custom event property",
-        "AQL",
-        "Magnitude"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Custom event property — Field extracted from the payload; 'parse in advance' to use it in rules.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Network hierarchy” means: Definition of internal networks; decides local vs remote and relevance.",
         "1": "“Custom event property” means: Field extracted from the payload; 'parse in advance' to use it in rules.",
@@ -3985,13 +4103,13 @@
        "q": "Which term matches this definition?",
        "h": "“User Behavior Analytics app: per-identity risk scores built from sense events and ML models”",
        "o": [
-        "Magnitude floor",
-        "Pulse",
-        "Asset weight",
-        "UBA"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "UBA — User Behavior Analytics app: per-identity risk scores built from sense events and ML models.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Magnitude floor” means: A tuning practice: force a minimum magnitude for rules that must never sit low in the queue.",
         "1": "“Pulse” means: QRadar dashboard app for SOC walls.",
@@ -4021,13 +4139,13 @@
        "q": "Which term matches this definition?",
        "h": "“Accumulated, decaying score per user; crossing the threshold raises an offense”",
        "o": [
-        "Risk score",
-        "Sense event",
-        "Magnitude floor",
-        "Asset weight"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Risk score — Accumulated, decaying score per user; crossing the threshold raises an offense.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Risk score” means: Accumulated, decaying score per user; crossing the threshold raises an offense.",
         "1": "“Sense event” means: An event a UBA rule marks as risky; it adds points to the user's risk score.",
@@ -4057,13 +4175,13 @@
        "q": "Which term matches this definition?",
        "h": "“0–10 importance of a host; feeds the relevance part of magnitude”",
        "o": [
-        "Risk score",
-        "Asset profile",
-        "Asset weight",
-        "Sense event"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Asset weight — 0–10 importance of a host; feeds the relevance part of magnitude.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Risk score” means: Accumulated, decaying score per user; crossing the threshold raises an offense.",
         "1": "“Asset profile” means: What QRadar knows about a host: owner, OS, services, vulnerabilities, users.",
@@ -4093,13 +4211,13 @@
        "q": "Which term matches this definition?",
        "h": "“A tuning practice: force a minimum magnitude for rules that must never sit low in the queue”",
        "o": [
-        "Magnitude floor",
-        "Risk score",
-        "Asset weight",
-        "Pulse"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Magnitude floor — A tuning practice: force a minimum magnitude for rules that must never sit low in the queue.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Magnitude floor” means: A tuning practice: force a minimum magnitude for rules that must never sit low in the queue.",
         "1": "“Risk score” means: Accumulated, decaying score per user; crossing the threshold raises an offense.",
@@ -4130,13 +4248,13 @@
        "q": "Which term matches this definition?",
        "h": "“A configured device or service that sends events”",
        "o": [
-        "Flow (QFlow)",
-        "Log source",
-        "Rule test",
-        "Log / Network Activity"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Log source — A configured device or service that sends events.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Flow (QFlow)” means: Session record built from network traffic.",
         "1": "“Log source” means: A configured device or service that sends events.",
@@ -4167,13 +4285,13 @@
        "q": "Which term matches this definition?",
        "h": "“QRadar's event and flow database, searched with AQL”",
        "o": [
-        "Log Source Management",
-        "Log / Network Activity",
-        "Ariel",
-        "Flow (QFlow)"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Ariel — QRadar's event and flow database, searched with AQL.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Log Source Management” means: The app where log sources and protocols are configured.",
         "1": "“Log / Network Activity” means: Tabs for searching events / flows.",
@@ -4204,13 +4322,13 @@
        "q": "Which term matches this definition?",
        "h": "“Tabs for searching events / flows”",
        "o": [
-        "Flow (QFlow)",
-        "Ariel",
-        "Rule test",
-        "Log / Network Activity"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Log / Network Activity — Tabs for searching events / flows.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Flow (QFlow)” means: Session record built from network traffic.",
         "1": "“Ariel” means: QRadar's event and flow database, searched with AQL.",
@@ -4241,13 +4359,13 @@
        "q": "Which term matches this definition?",
        "h": "“QRadar's two-level event classification”",
        "o": [
-        "Console",
-        "High / low-level category",
-        "Rule test",
-        "Log / Network Activity"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "High / low-level category — QRadar's two-level event classification.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Console” means: The main QRadar appliance that serves the UI and correlation.",
         "1": "“High / low-level category” means: QRadar's two-level event classification.",
@@ -5095,13 +5213,13 @@
        "q": "Which term matches this definition?",
        "h": "“Fields decided at ingest (QRadar DSMs); fast correlation, rigid for new formats”",
        "o": [
-        "Parallel run",
-        "Schema-on-write",
-        "Sigma backend / pipeline",
-        "Streaming correlation"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Schema-on-write — Fields decided at ingest (QRadar DSMs); fast correlation, rigid for new formats.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Parallel run” means: Operating old and new SIEMs together to compare detections before cut-over.",
         "1": "“Schema-on-write” means: Fields decided at ingest (QRadar DSMs); fast correlation, rigid for new formats.",
@@ -5132,13 +5250,13 @@
        "q": "Which term matches this definition?",
        "h": "“Detections run as periodic searches over indexed data (Splunk, Sentinel)”",
        "o": [
-        "Scheduled correlation",
-        "KQL",
-        "Schema-on-write",
-        "Parallel run"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Scheduled correlation — Detections run as periodic searches over indexed data (Splunk, Sentinel).",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Scheduled correlation” means: Detections run as periodic searches over indexed data (Splunk, Sentinel).",
         "1": "“KQL” means: Kusto Query Language — Microsoft Sentinel / Defender XDR.",
@@ -5169,13 +5287,13 @@
        "q": "Which term matches this definition?",
        "h": "“Sentinel / Elastic common schemas — the CIM equivalents”",
        "o": [
-        "Schema-on-write",
-        "Sigma backend / pipeline",
-        "Parallel run",
-        "ASIM / ECS"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "ASIM / ECS — Sentinel / Elastic common schemas — the CIM equivalents.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Schema-on-write” means: Fields decided at ingest (QRadar DSMs); fast correlation, rigid for new formats.",
         "1": "“Sigma backend / pipeline” means: Converter to one query language / mapping of fields and log sources for it.",
@@ -5206,13 +5324,13 @@
        "q": "Which term matches this definition?",
        "h": "“Requirement that logs stay in a given country or environment”",
        "o": [
-        "Data residency",
-        "Parallel run",
-        "Sigma backend / pipeline",
-        "Schema-on-write"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Data residency — Requirement that logs stay in a given country or environment.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Data residency” means: Requirement that logs stay in a given country or environment.",
         "1": "“Parallel run” means: Operating old and new SIEMs together to compare detections before cut-over.",
@@ -5243,13 +5361,13 @@
        "q": "Which term matches this definition?",
        "h": "“Elasticsearch (store + search), Logstash (process), Kibana (UI) — plus Beats and Elastic Agent”",
        "o": [
-        "Fleet Server",
-        "Ingest pipeline",
-        "Fluent Bit",
-        "ELK / Elastic Stack"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "ELK / Elastic Stack — Elasticsearch (store + search), Logstash (process), Kibana (UI) — plus Beats and Elastic Agent.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Fleet Server” means: Control plane that connects Elastic Agents to Fleet policies.",
         "1": "“Ingest pipeline” means: Processors (grok, date, enrich) that run on a node before a document is stored.",
@@ -5261,13 +5379,13 @@
        "t": "mc",
        "q": "What does “Mapping” mean?",
        "o": [
-        "Elasticsearch (store + search), Logstash (process), Kibana (UI) — plus Beats and Elastic Agent",
-        "Multi-output log shipper and parser; can feed several SIEMs at once",
-        "Elasticsearch's schema: the field names and types of an index",
-        "Lightweight Beat that ships Windows event logs from a local YAML config"
+        "Runs ingest pipelines (grok, date, enrich) before a document is indexed",
+        "One Elasticsearch process / the group of nodes sharing one cluster state",
+        "The schema of an index: field names and types",
+        "Original slice of an index / its copy on another node"
        ],
        "a": 2,
-       "w": "Mapping — Elasticsearch's schema: the field names and types of an index.",
+       "w": "Mapping — The schema of an index: field names and types.",
        "wn": {
         "0": "That definition describes “ELK / Elastic Stack”.",
         "1": "That definition describes “Fluent Bit”.",
@@ -5280,13 +5398,13 @@
        "q": "Which term matches this definition?",
        "h": "“Kibana's pointer to one or more indices (formerly index pattern)”",
        "o": [
-        "Data view",
-        "Fleet Server",
-        "Ingest pipeline",
-        "Mapping"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Data view — Kibana's pointer to one or more indices (formerly index pattern).",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Data view” means: Kibana's pointer to one or more indices (formerly index pattern).",
         "1": "“Fleet Server” means: Control plane that connects Elastic Agents to Fleet policies.",
@@ -5317,13 +5435,13 @@
        "q": "Which term matches this definition?",
        "h": "“Control plane that connects Elastic Agents to Fleet policies”",
        "o": [
-        "Fluent Bit",
-        "Data view",
-        "Fleet Server",
-        "Mapping"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Fleet Server — Control plane that connects Elastic Agents to Fleet policies.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Fluent Bit” means: Multi-output log shipper and parser; can feed several SIEMs at once.",
         "1": "“Data view” means: Kibana's pointer to one or more indices (formerly index pattern).",
@@ -5335,13 +5453,13 @@
        "t": "mc",
        "q": "What does “Winlogbeat” mean?",
        "o": [
-        "Elasticsearch's schema: the field names and types of an index",
-        "Lightweight Beat that ships Windows event logs from a local YAML config",
-        "Kibana's pointer to one or more indices (formerly index pattern)",
-        "Control plane that connects Elastic Agents to Fleet policies"
+        "Vendor-neutral shipper: input, parser, filter, buffer, router, output",
+        "Manages cluster state: indices, node membership, shard allocation",
+        "Control plane that gives Elastic Agents their policies and collects status",
+        "Lightweight Beat that ships Windows event logs"
        ],
-       "a": 1,
-       "w": "Winlogbeat — Lightweight Beat that ships Windows event logs from a local YAML config.",
+       "a": 3,
+       "w": "Winlogbeat — Lightweight Beat that ships Windows event logs.",
        "wn": {
         "0": "That definition describes “Mapping”.",
         "1": "That definition describes “Winlogbeat”.",
@@ -5354,13 +5472,13 @@
        "q": "Which term matches this definition?",
        "h": "“Multi-output log shipper and parser; can feed several SIEMs at once”",
        "o": [
-        "Fleet Server",
-        "Fluent Bit",
-        "Mapping",
-        "Winlogbeat"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Fluent Bit — Multi-output log shipper and parser; can feed several SIEMs at once.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Fleet Server” means: Control plane that connects Elastic Agents to Fleet policies.",
         "1": "“Fluent Bit” means: Multi-output log shipper and parser; can feed several SIEMs at once.",
@@ -5390,13 +5508,13 @@
        "q": "Which term matches this definition?",
        "h": "“Cloud-native SIEM in Azure, queried with KQL”",
        "o": [
-        "Microsoft Sentinel",
-        "Detection parity",
-        "EPS-based pricing",
-        "SPL / AQL / KQL"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Microsoft Sentinel — Cloud-native SIEM in Azure, queried with KQL.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Microsoft Sentinel” means: Cloud-native SIEM in Azure, queried with KQL.",
         "1": "“Detection parity” means: Proof that migrated rules fire exactly like the old ones.",
@@ -5427,13 +5545,13 @@
        "q": "Which term matches this definition?",
        "h": "“Licence by data volume per day (GB/day)”",
        "o": [
-        "Ingest-based pricing",
-        "Data tiering",
-        "EPS-based pricing",
-        "Microsoft Sentinel"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Ingest-based pricing — Licence by data volume per day (GB/day).",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Ingest-based pricing” means: Licence by data volume per day (GB/day).",
         "1": "“Data tiering” means: Hot, warm and cold storage at different costs and speeds.",
@@ -5464,13 +5582,13 @@
        "q": "Which term matches this definition?",
        "h": "“Proof that migrated rules fire exactly like the old ones”",
        "o": [
-        "Detection parity",
-        "Data tiering",
-        "SPL / AQL / KQL",
-        "Microsoft Sentinel"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Detection parity — Proof that migrated rules fire exactly like the old ones.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Detection parity” means: Proof that migrated rules fire exactly like the old ones.",
         "1": "“Data tiering” means: Hot, warm and cold storage at different costs and speeds.",
@@ -5501,13 +5619,13 @@
        "q": "Which term matches this definition?",
        "h": "“Hot, warm and cold storage at different costs and speeds”",
        "o": [
-        "Detection parity",
-        "Vendor lock-in",
-        "Data tiering",
-        "SPL / AQL / KQL"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Data tiering — Hot, warm and cold storage at different costs and speeds.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Detection parity” means: Proof that migrated rules fire exactly like the old ones.",
         "1": "“Vendor lock-in” means: Content and skills that only work in one product.",
@@ -6425,18 +6543,13 @@
        "t": "mc",
        "q": "Which statement about asset weight is true?",
        "o": [
-        "It changes the severity score and nothing else",
+        "It changes the severity score only",
         "It feeds relevance, so stale weights lower magnitude",
-        "It is set by the DSM automatically for each source",
-        "It affects scheduled reports but not offenses"
+        "It is set automatically by the DSM for each log source",
+        "It only affects scheduled reports"
        ],
        "a": 1,
-       "w": "Asset weight feeds relevance, so stale weights lower magnitude.",
-       "wn": {
-        "0": "It feeds relevance, not just severity.",
-        "2": "DSMs don't set asset weight.",
-        "3": "It affects live offenses."
-       }
+       "w": "Asset weight feeds relevance, so stale weights lower magnitude."
       },
       {
        "t": "mc",
@@ -6520,13 +6633,13 @@
        "q": "Which term matches this definition?",
        "h": "“Fast / Smart / Verbose — decides field discovery and whether events survive a stats”",
        "o": [
-        "Pulse",
-        "RF / SF",
-        "Search mode",
-        "Monitoring Console"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Search mode — Fast / Smart / Verbose — decides field discovery and whether events survive a stats.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Pulse” means: QRadar dashboard app for SOC walls.",
         "1": "“RF / SF” means: Replication factor (copies) and search factor (searchable copies) in an indexer cluster.",
@@ -6557,13 +6670,13 @@
        "q": "Which term matches this definition?",
        "h": "“Splunk health app: missing forwarders, skipped searches, licence”",
        "o": [
-        "Pulse",
-        "Monitoring Console",
-        "UBA",
-        "Rare-first"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Monitoring Console — Splunk health app: missing forwarders, skipped searches, licence.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Pulse” means: QRadar dashboard app for SOC walls.",
         "1": "“Monitoring Console” means: Splunk health app: missing forwarders, skipped searches, licence.",
@@ -6594,13 +6707,13 @@
        "q": "Which term matches this definition?",
        "h": "“Lower-count alerts usually carry more information than the loudest ones”",
        "o": [
-        "Rare-first",
-        "Search mode",
-        "UBA",
-        "RF / SF"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Rare-first — Lower-count alerts usually carry more information than the loudest ones.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Rare-first” means: Lower-count alerts usually carry more information than the loudest ones.",
         "1": "“Search mode” means: Fast / Smart / Verbose — decides field discovery and whether events survive a stats.",
@@ -6631,13 +6744,13 @@
        "q": "Which term matches this definition?",
        "h": "“QRadar dashboard app for SOC walls”",
        "o": [
-        "Pulse",
-        "UBA",
-        "Reconciliation",
-        "Monitoring Console"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Pulse — QRadar dashboard app for SOC walls.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Pulse” means: QRadar dashboard app for SOC walls.",
         "1": "“UBA” means: QRadar User Behavior Analytics: risk score per identity from many small signals.",
@@ -6668,13 +6781,13 @@
        "q": "Which term matches this definition?",
        "h": "“Making several SIEMs answer the same scoped question before comparing numbers”",
        "o": [
-        "Pulse",
-        "Reconciliation",
-        "RF / SF",
-        "Rare-first"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Reconciliation — Making several SIEMs answer the same scoped question before comparing numbers.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Pulse” means: QRadar dashboard app for SOC walls.",
         "1": "“Reconciliation” means: Making several SIEMs answer the same scoped question before comparing numbers.",

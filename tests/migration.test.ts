@@ -44,8 +44,10 @@ test("Practice: same sessions, set IDs and item counts in all 12 modules", { ski
   for (let n = 1; n <= 12; n++) vm.runInContext(fs.readFileSync(path.join(DIST, "data", `m${n}.js`), "utf8"), d);
   for (const [k, m] of Object.entries(B.practice) as [string, any][]) {
     const mod = d.DQ[k];
-    assert.deepEqual([...mod.sessions.map((s: any) => s.key)], m.sessions, `module ${k} sessions`);
-    assert.deepEqual([...mod.sessions.flatMap((s: any) => s.sets.map((x: any) => x.id))], m.sets, `module ${k} sets`);
-    assert.equal(mod.sessions.reduce((a: number, s: any) => a + s.sets.reduce((b: number, x: any) => b + x.items.length, 0), 0), m.items, `module ${k} items`);
+    /* Dec 15 site⇄forms sync adds questions (and occasionally sets) — every baseline session and set survives in order, items never shrink */
+    const keys: string[] = [...mod.sessions.map((s: any) => s.key)], sets: string[] = [...mod.sessions.flatMap((s: any) => s.sets.map((x: any) => x.id))];
+    assert.deepEqual(keys.filter(x => m.sessions.includes(x)), m.sessions, `module ${k} sessions`);
+    assert.deepEqual(sets.filter(x => m.sets.includes(x)), m.sets, `module ${k} sets`);
+    assert.ok(mod.sessions.reduce((a: number, s: any) => a + s.sets.reduce((b: number, x: any) => b + x.items.length, 0), 0) >= m.items, `module ${k} items`);
   }
 });

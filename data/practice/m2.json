@@ -675,13 +675,13 @@
        "q": "Which term matches this definition?",
        "h": "“The core that manages hardware, memory and processes”",
        "o": [
-        "FHS",
-        "Kernel",
-        "Permission string",
-        "UID 0"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Kernel — The core that manages hardware, memory and processes.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“FHS” means: Filesystem Hierarchy Standard: one tree from / across distros.",
         "1": "“Kernel” means: The core that manages hardware, memory and processes.",
@@ -712,13 +712,13 @@
        "q": "Which term matches this definition?",
        "h": "“Where applications and your terminal run, above the kernel”",
        "o": [
-        "User space",
-        "Sticky bit",
-        "Hard vs symlink",
-        "/var/log"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "User space — Where applications and your terminal run, above the kernel.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“User space” means: Where applications and your terminal run, above the kernel.",
         "1": "“Sticky bit” means: On a dir, only the owner may delete their files (/tmp).",
@@ -749,13 +749,13 @@
        "q": "Which term matches this definition?",
        "h": "“Where system and auth logs live; the primary evidence”",
        "o": [
-        "Shell",
-        ".bash_history",
-        "sudo",
-        "/var/log"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "/var/log — Where system and auth logs live; the primary evidence.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Shell” means: The command interpreter (usually bash) that runs your commands.",
         "1": "“.bash_history” means: Per-user record of commands run; evidence of activity.",
@@ -786,13 +786,13 @@
        "q": "Which term matches this definition?",
        "h": "“RAM-backed, world-writable directory; a common staging spot”",
        "o": [
-        "umask",
-        "Kernel",
-        "Sticky bit",
-        "/dev/shm"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "/dev/shm — RAM-backed, world-writable directory; a common staging spot.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“umask” means: Mask subtracted from defaults for new files (022 -> 644).",
         "1": "“Kernel” means: The core that manages hardware, memory and processes.",
@@ -823,13 +823,13 @@
        "q": "Which term matches this definition?",
        "h": "“Same inode (hard) vs a pointer by name (symbolic)”",
        "o": [
-        "sudo",
-        "Permission string",
-        "Hard vs symlink",
-        "User space"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Hard vs symlink — Same inode (hard) vs a pointer by name (symbolic).",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“sudo” means: Run one command as root, logged to auth.log.",
         "1": "“Permission string” means: 10 chars: type + owner/group/other rwx triads.",
@@ -860,13 +860,13 @@
        "q": "Which term matches this definition?",
        "h": "“r=4, w=2, x=1 per triad (644, 755, 600...)”",
        "o": [
-        "Octal mode",
-        "Kernel",
-        "FHS",
-        "/etc/shadow"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Octal mode — r=4, w=2, x=1 per triad (644, 755, 600...).",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Octal mode” means: r=4, w=2, x=1 per triad (644, 755, 600...).",
         "1": "“Kernel” means: The core that manages hardware, memory and processes.",
@@ -897,13 +897,13 @@
        "q": "Which term matches this definition?",
        "h": "“Run as the file owner / group; 4000 / 2000”",
        "o": [
-        "Salt",
-        "SUID / SGID",
-        "Hash prefix",
-        "Sticky bit"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "SUID / SGID — Run as the file owner / group; 4000 / 2000.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Salt” means: Random per-password value added before hashing so identical passwords differ.",
         "1": "“SUID / SGID” means: Run as the file owner / group; 4000 / 2000.",
@@ -934,13 +934,13 @@
        "q": "Which term matches this definition?",
        "h": "“Run one command as root, logged to auth.log”",
        "o": [
-        "/dev/shm",
-        "/etc/passwd",
-        "Kernel",
-        "sudo"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "sudo — Run one command as root, logged to auth.log.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“/dev/shm” means: RAM-backed, world-writable directory; a common staging spot.",
         "1": "“/etc/passwd” means: Account list: name, UID, GID, home, shell.",
@@ -971,13 +971,13 @@
        "q": "Which term matches this definition?",
        "h": "“Password hashes; readable by root and the ____ group”",
        "o": [
-        ".bash_history",
-        "Inode",
-        "/etc/shadow",
-        "FHS"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "/etc/shadow — Password hashes; readable by root and the shadow group.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“.bash_history” means: Per-user record of commands run; evidence of activity.",
         "1": "“Inode” means: The on-disk record for a file; hard links share one.",
@@ -1008,13 +1008,13 @@
        "q": "Which term matches this definition?",
        "h": "“$1$ MD5, $5$ SHA-256, $6$ SHA-512, $y$ yescrypt”",
        "o": [
-        "/etc/shadow",
-        "FHS",
-        "Hash prefix",
-        "SUID / SGID"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Hash prefix — $1$ MD5, $5$ SHA-256, $6$ SHA-512, $y$ yescrypt.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“/etc/shadow” means: Password hashes; readable by root and the shadow group.",
         "1": "“FHS” means: Filesystem Hierarchy Standard: one tree from / across distros.",
@@ -1044,13 +1044,13 @@
        "q": "Which term matches this definition?",
        "h": "“Per-user record of commands run; evidence of activity”",
        "o": [
-        "umask",
-        ".bash_history",
-        "Hard vs symlink",
-        "/etc/passwd"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": ".bash_history — Per-user record of commands run; evidence of activity.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“umask” means: Mask subtracted from defaults for new files (022 -> 644).",
         "1": "“.bash_history” means: Per-user record of commands run; evidence of activity.",
@@ -1081,13 +1081,13 @@
        "q": "Which term matches this definition?",
        "h": "“Loads the kernel at start-up”",
        "o": [
-        "Bootloader (GRUB)",
-        "chmod",
-        "Redirection (> >> 2>)",
-        "Absolute / relative path"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Bootloader (GRUB) — Loads the kernel at start-up.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Bootloader (GRUB)” means: Loads the kernel at start-up.",
         "1": "“chmod” means: Changes file permissions, symbolically (u+x) or in octal (750).",
@@ -1118,13 +1118,13 @@
        "q": "Which term matches this definition?",
        "h": "“Input (0), normal output (1), error output (2)”",
        "o": [
-        "chmod",
-        "STDIN / STDOUT / STDERR",
-        "root",
-        "PID"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "STDIN / STDOUT / STDERR — Input (0), normal output (1), error output (2).",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“chmod” means: Changes file permissions, symbolically (u+x) or in octal (750).",
         "1": "“STDIN / STDOUT / STDERR” means: Input (0), normal output (1), error output (2).",
@@ -1155,13 +1155,13 @@
        "q": "Which term matches this definition?",
        "h": "“Write output to a file / append / send errors elsewhere”",
        "o": [
-        "sha256sum",
-        "Redirection (> >> 2>)",
-        "chmod",
-        "Distribution"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Redirection (> >> 2>) — Write output to a file / append / send errors elsewhere.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“sha256sum” means: Computes a file's SHA-256 hash to prove integrity.",
         "1": "“Redirection (> >> 2>)” means: Write output to a file / append / send errors elsewhere.",
@@ -1192,13 +1192,13 @@
        "q": "Which term matches this definition?",
        "h": "“Changes file permissions, symbolically (u+x) or in octal (750)”",
        "o": [
-        "sha256sum",
-        "chmod",
-        "Absolute / relative path",
-        "Distribution"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "chmod — Changes file permissions, symbolically (u+x) or in octal (750).",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“sha256sum” means: Computes a file's SHA-256 hash to prove integrity.",
         "1": "“chmod” means: Changes file permissions, symbolically (u+x) or in octal (750).",
@@ -1229,13 +1229,13 @@
        "q": "Which term matches this definition?",
        "h": "“Computes a file's SHA-256 hash to prove integrity”",
        "o": [
-        "PID",
-        "Pipe ( | )",
-        "Bootloader (GRUB)",
-        "sha256sum"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "sha256sum — Computes a file's SHA-256 hash to prove integrity.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“PID” means: Process ID: the number the kernel gives each running process.",
         "1": "“Pipe ( | )” means: Sends one command's output into the next command.",
@@ -2075,6 +2075,19 @@
         "1": "The session is encrypted end to end.",
         "2": "Source ports change every time."
        }
+      },
+      {
+       "t": "mc",
+       "q": "A normal user runs chown root file.txt and gets \"Operation not permitted\". Why?",
+       "o": [
+        "The file has the immutable attribute set",
+        "Only root may give a file to another owner",
+        "The filesystem is mounted read-only",
+        "The file is a symlink to a root-owned path"
+       ],
+       "a": 1,
+       "w": "",
+       "h": "chown: changing ownership ...: Operation not permitted"
       }
      ]
     },
@@ -2090,13 +2103,13 @@
        "q": "Which term matches this definition?",
        "h": "“Change a file's owner / group (owner change needs root)”",
        "o": [
-        "chown / chgrp",
-        "useradd / usermod / userdel",
-        "lsof -i",
-        "Zombie (defunct)"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "chown / chgrp — Change a file's owner / group (owner change needs root).",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“chown / chgrp” means: Change a file's owner / group (owner change needs root).",
         "1": "“useradd / usermod / userdel” means: Create / modify / delete accounts; logged to auth.log.",
@@ -2127,13 +2140,13 @@
        "q": "Which term matches this definition?",
        "h": "“Append a user to a group (-G alone replaces all groups)”",
        "o": [
-        "SIGTERM (15)",
-        "Process STAT",
-        "journalctl",
-        "usermod -aG"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "usermod -aG — Append a user to a group (-G alone replaces all groups).",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“SIGTERM (15)” means: Polite stop; a process may trap or ignore it.",
         "1": "“Process STAT” means: R running, S sleeping, D disk, Z zombie, T stopped.",
@@ -2164,13 +2177,13 @@
        "q": "Which term matches this definition?",
        "h": "“Process list drawn as a parent-child tree”",
        "o": [
-        "last / lastb",
-        "ps --forest",
-        "cron / cron.d",
-        "C2 beaconing"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "ps --forest — Process list drawn as a parent-child tree.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“last / lastb” means: Login history / failed logins from wtmp / btmp.",
         "1": "“ps --forest” means: Process list drawn as a parent-child tree.",
@@ -2201,13 +2214,13 @@
        "q": "Which term matches this definition?",
        "h": "“A process that exited but was not reaped by its parent”",
        "o": [
-        "last / lastb",
-        "Zombie (defunct)",
-        "SIGTERM (15)",
-        "rsyslog"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Zombie (defunct) — A process that exited but was not reaped by its parent.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“last / lastb” means: Login history / failed logins from wtmp / btmp.",
         "1": "“Zombie (defunct)” means: A process that exited but was not reaped by its parent.",
@@ -2238,13 +2251,13 @@
        "q": "Which term matches this definition?",
        "h": "“Forced stop; cannot be caught, blocked or ignored”",
        "o": [
-        "SIGKILL (9)",
-        "C2 beaconing",
-        "last / lastb",
-        "chown / chgrp"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "SIGKILL (9) — Forced stop; cannot be caught, blocked or ignored.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“SIGKILL (9)” means: Forced stop; cannot be caught, blocked or ignored.",
         "1": "“C2 beaconing” means: Steady connections to an unknown external host.",
@@ -2275,13 +2288,13 @@
        "q": "Which term matches this definition?",
        "h": "“Make a service start at every boot”",
        "o": [
-        "systemctl enable",
-        "logrotate",
-        "systemd timer",
-        "ps --forest"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "systemctl enable — Make a service start at every boot.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“systemctl enable” means: Make a service start at every boot.",
         "1": "“logrotate” means: Renames and compresses old logs (name.1, name.2.gz).",
@@ -2311,13 +2324,13 @@
        "q": "Which term matches this definition?",
        "h": "“Daemon that writes text logs (auth.log, syslog) on Ubuntu”",
        "o": [
-        "SIGKILL (9)",
-        "systemctl enable",
-        "systemd unit",
-        "rsyslog"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "rsyslog — Daemon that writes text logs (auth.log, syslog) on Ubuntu.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“SIGKILL (9)” means: Forced stop; cannot be caught, blocked or ignored.",
         "1": "“systemctl enable” means: Make a service start at every boot.",
@@ -2347,13 +2360,13 @@
        "q": "Which term matches this definition?",
        "h": "“Socket stats: listeners (-tlnp) and connections”",
        "o": [
-        "ps --forest",
-        "SIGTERM (15)",
-        "C2 beaconing",
-        "ss"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "ss — Socket stats: listeners (-tlnp) and connections.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“ps --forest” means: Process list drawn as a parent-child tree.",
         "1": "“SIGTERM (15)” means: Polite stop; a process may trap or ignore it.",
@@ -2384,13 +2397,13 @@
        "q": "Which term matches this definition?",
        "h": "“Scheduled jobs; a top persistence location”",
        "o": [
-        "cron / cron.d",
-        "Process STAT",
-        "lsof -i",
-        "Zombie (defunct)"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "cron / cron.d — Scheduled jobs; a top persistence location.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“cron / cron.d” means: Scheduled jobs; a top persistence location.",
         "1": "“Process STAT” means: R running, S sleeping, D disk, Z zombie, T stopped.",
@@ -2420,13 +2433,13 @@
        "q": "Which term matches this definition?",
        "h": "“Per-user SSH keys; an unknown entry is a backdoor”",
        "o": [
-        "last / lastb",
-        "authorized_keys",
-        "logrotate",
-        "Zombie (defunct)"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "authorized_keys — Per-user SSH keys; an unknown entry is a backdoor.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“last / lastb” means: Login history / failed logins from wtmp / btmp.",
         "1": "“authorized_keys” means: Per-user SSH keys; an unknown entry is a backdoor.",
@@ -2457,13 +2470,13 @@
        "q": "Which term matches this definition?",
        "h": "“Steady connections to an unknown external host”",
        "o": [
-        "SIGKILL (9)",
-        "cron / cron.d",
-        "SIGTERM (15)",
-        "C2 beaconing"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "C2 beaconing — Steady connections to an unknown external host.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“SIGKILL (9)” means: Forced stop; cannot be caught, blocked or ignored.",
         "1": "“cron / cron.d” means: Scheduled jobs; a top persistence location.",
@@ -2494,13 +2507,13 @@
        "q": "Which term matches this definition?",
        "h": "“File (edit with visudo) that says who may run what as root”",
        "o": [
-        "/etc/group",
-        "sudoers",
-        "Linux persistence",
-        "SIGSTOP"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "sudoers — File (edit with visudo) that says who may run what as root.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“/etc/group” means: Lists groups and their members.",
         "1": "“sudoers” means: File (edit with visudo) that says who may run what as root.",
@@ -2531,13 +2544,13 @@
        "q": "Which term matches this definition?",
        "h": "“Pauses a process so it can be examined; it cannot be caught”",
        "o": [
-        "SELinux / AVC denial",
-        "SIGSTOP",
-        "~/.ssh",
-        "Linux persistence"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "SIGSTOP — Pauses a process so it can be examined; it cannot be caught.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“SELinux / AVC denial” means: Mandatory access control / the log entry when it blocks an action.",
         "1": "“SIGSTOP” means: Pauses a process so it can be examined; it cannot be caught.",
@@ -2568,13 +2581,13 @@
        "q": "Which term matches this definition?",
        "h": "“Kernel audit framework that records file, command and syscall events”",
        "o": [
-        "Crontab syntax",
-        "SELinux / AVC denial",
-        "auth.log / secure",
-        "auditd"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "auditd — Kernel audit framework that records file, command and syscall events.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Crontab syntax” means: minute hour day-of-month month day-of-week command.",
         "1": "“SELinux / AVC denial” means: Mandatory access control / the log entry when it blocks an action.",
@@ -2605,13 +2618,13 @@
        "q": "Which term matches this definition?",
        "h": "“minute hour day-of-month month day-of-week command”",
        "o": [
-        "SELinux / AVC denial",
-        "~/.ssh",
-        "Crontab syntax",
-        "sudoers"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Crontab syntax — minute hour day-of-month month day-of-week command.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“SELinux / AVC denial” means: Mandatory access control / the log entry when it blocks an action.",
         "1": "“~/.ssh” means: Per-user SSH folder: keys, known_hosts and authorized_keys.",
@@ -2642,13 +2655,13 @@
        "q": "Which term matches this definition?",
        "h": "“Cron jobs, systemd units, SSH keys, shell profiles, new accounts”",
        "o": [
-        "Linux persistence",
-        "SELinux / AVC denial",
-        "~/.ssh",
-        "auditd"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Linux persistence — Cron jobs, systemd units, SSH keys, shell profiles, new accounts.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Linux persistence” means: Cron jobs, systemd units, SSH keys, shell profiles, new accounts.",
         "1": "“SELinux / AVC denial” means: Mandatory access control / the log entry when it blocks an action.",
@@ -3270,17 +3283,12 @@
        "q": "Centralising Windows logs (WEF/SIEM) matters because:",
        "o": [
         "An attacker can clear local logs; off-host copies survive",
-        "Local logs are capped at 20 MB and roll over quickly",
-        "Windows clears the local event logs at each reboot",
-        "Only a SIEM can decode the binary .evtx file format"
+        "Local logs are capped at 20 MB and roll over",
+        "Windows deletes the local event logs at every reboot by default",
+        "Only a SIEM can decode the .evtx file format"
        ],
        "a": 0,
-       "w": "Attackers can clear local logs; copies already forwarded to a collector or SIEM survive.",
-       "wn": {
-        "1": "Log size is configurable.",
-        "2": "Windows keeps logs across reboots.",
-        "3": "Event Viewer reads .evtx files fine."
-       }
+       "w": "Attackers can clear local logs; copies already forwarded to a collector or SIEM survive."
       },
       {
        "t": "mc",
@@ -3501,13 +3509,13 @@
        "q": "Which term matches this definition?",
        "h": "“Unprivileged app space vs privileged core; kernel compromise is total”",
        "o": [
-        "User vs kernel mode",
-        "UAC",
-        "Sysmon",
-        "Registry"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "User vs kernel mode — Unprivileged app space vs privileged core; kernel compromise is total.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“User vs kernel mode” means: Unprivileged app space vs privileged core; kernel compromise is total.",
         "1": "“UAC” means: Runs admins with a standard token until they elevate.",
@@ -3537,13 +3545,13 @@
        "q": "Which term matches this definition?",
        "h": "“A process's SID, groups and privileges, checked on access”",
        "o": [
-        "SAM",
-        "LOLBin / LOTL",
-        "Run keys",
-        "Access token (SAT)"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Access token (SAT) — A process's SID, groups and privileges, checked on access.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“SAM” means: Local account and password database, inside the registry.",
         "1": "“LOLBin / LOTL” means: Abusing signed built-in tools to blend in.",
@@ -3574,13 +3582,13 @@
        "q": "Which term matches this definition?",
        "h": "“An alternate NTFS data stream; hidden, does not change the shown size”",
        "o": [
-        "ADS",
-        "User vs kernel mode",
-        "Registry",
-        "Event 7045 / 4698"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "ADS — An alternate NTFS data stream; hidden, does not change the shown size.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“ADS” means: Alerting and Detection Strategy — the document that explains, tests and owns a rule.",
         "1": "“User vs kernel mode” means: Unprivileged app space vs privileged core; kernel compromise is total.",
@@ -3610,13 +3618,13 @@
        "q": "Which term matches this definition?",
        "h": "“Local account and password database, inside the registry”",
        "o": [
-        "Process / thread",
-        "SAM",
-        "Run keys",
-        "User vs kernel mode"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "SAM — Local account and password database, inside the registry.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Process / thread” means: A running program and its units of execution.",
         "1": "“SAM” means: Local account and password database, inside the registry.",
@@ -3646,13 +3654,13 @@
        "q": "Which term matches this definition?",
        "h": "“Security identifier; -500 is the built-in Administrator”",
        "o": [
-        "Access token (SAT)",
-        "Run keys",
-        "LSASS",
-        "SID"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "SID — Security identifier; -500 is the built-in Administrator.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Access token (SAT)” means: A process's SID, groups and privileges, checked on access.",
         "1": "“Run keys” means: Registry keys that auto-start programs; a persistence spot.",
@@ -3683,13 +3691,13 @@
        "q": "Which term matches this definition?",
        "h": "“Process holding credential material in memory (Mimikatz target)”",
        "o": [
-        "LSASS",
-        "LOLBin / LOTL",
-        "NTFS DACL / ACE",
-        "Script-block logging"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "LSASS — Process holding credential material in memory (Mimikatz target).",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“LSASS” means: The Windows process that holds logon credentials in memory. Dumping it steals them.",
         "1": "“LOLBin / LOTL” means: Abusing signed built-in tools to blend in.",
@@ -3719,13 +3727,13 @@
        "q": "Which term matches this definition?",
        "h": "“Process creation (with command line when enabled)”",
        "o": [
-        "Registry",
-        "NTFS DACL / ACE",
-        "Centralised logging",
-        "Event 4688"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Event 4688 — Process creation (with command line when enabled).",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Registry” means: Central config store; holds the SAM and Run keys.",
         "1": "“NTFS DACL / ACE” means: The access-control list on an object; explicit Deny wins.",
@@ -3755,13 +3763,13 @@
        "q": "Which term matches this definition?",
        "h": "“Adds rich telemetry: EID 1 process, 3 network, 11 file”",
        "o": [
-        "Run keys",
-        "Sysmon",
-        "Access token (SAT)",
-        "Centralised logging"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Sysmon — Adds rich telemetry: EID 1 process, 3 network, 11 file.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Run keys” means: Registry keys that auto-start programs; a persistence spot.",
         "1": "“Sysmon” means: Microsoft Sysinternals service that logs process, network and registry activity.",
@@ -3791,13 +3799,13 @@
        "q": "Which term matches this definition?",
        "h": "“PowerShell event 4104; records executed code”",
        "o": [
-        "ADS",
-        "LSASS",
-        "SAM",
-        "Script-block logging"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Script-block logging — PowerShell event 4104; records executed code.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“ADS” means: Alerting and Detection Strategy — the document that explains, tests and owns a rule.",
         "1": "“LSASS” means: The Windows process that holds logon credentials in memory. Dumping it steals them.",
@@ -3828,13 +3836,13 @@
        "q": "Which term matches this definition?",
        "h": "“Forged TGT (KRBTGT key) / forged service ticket (service hash)”",
        "o": [
-        "Golden / Silver Ticket",
-        "LSASS",
-        "Sysmon",
-        "NTFS DACL / ACE"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Golden / Silver Ticket — Forged TGT (KRBTGT key) / forged service ticket (service hash).",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Golden / Silver Ticket” means: Forged TGT (KRBTGT key) / forged service ticket (service hash).",
         "1": "“LSASS” means: The Windows process that holds logon credentials in memory. Dumping it steals them.",
@@ -3864,13 +3872,13 @@
        "q": "Which term matches this definition?",
        "h": "“WEF/SIEM; off-host copies survive a local log wipe”",
        "o": [
-        "Registry",
-        "LSASS",
-        "UAC",
-        "Centralised logging"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Centralised logging — WEF/SIEM; off-host copies survive a local log wipe.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Registry” means: Central config store; holds the SAM and Run keys.",
         "1": "“LSASS” means: The Windows process that holds logon credentials in memory. Dumping it steals them.",
@@ -3901,13 +3909,13 @@
        "q": "Which term matches this definition?",
        "h": "“Where Windows looks for DLLs / planting a DLL a trusted EXE will load”",
        "o": [
-        "KDC / TGS",
-        "KRBTGT",
-        "DLL search order / side-loading",
-        "AMSI"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "DLL search order / side-loading — Where Windows looks for DLLs / planting a DLL a trusted EXE will load.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“KDC / TGS” means: Kerberos key distribution centre / the ticket-granting service.",
         "1": "“KRBTGT” means: The account whose key signs every Kerberos TGT.",
@@ -3938,13 +3946,13 @@
        "q": "Which term matches this definition?",
        "h": "“Machine-wide settings / settings of the current user”",
        "o": [
-        "DLL",
-        "DLL search order / side-loading",
-        "HKLM / HKCU",
-        "RID"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "HKLM / HKCU — Machine-wide settings / settings of the current user.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“DLL” means: Dynamic-link library: shared code loaded by programs.",
         "1": "“DLL search order / side-loading” means: Where Windows looks for DLLs / planting a DLL a trusted EXE will load.",
@@ -3975,13 +3983,13 @@
        "q": "Which term matches this definition?",
        "h": "“Permissions that flow to child objects and containers”",
        "o": [
-        "DLL",
-        "Registry hive",
-        "Windows service",
-        "Inheritance (OI / CI)"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Inheritance (OI / CI) — Permissions that flow to child objects and containers.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“DLL” means: Dynamic-link library: shared code loaded by programs.",
         "1": "“Registry hive” means: A file that stores part of the registry, e.g. SYSTEM, SOFTWARE, NTUSER.DAT.",
@@ -4011,13 +4019,13 @@
        "q": "Which term matches this definition?",
        "h": "“Antimalware Scan Interface: lets AV inspect scripts after decoding”",
        "o": [
-        "WEF",
-        "KDC / TGS",
-        "Integrity level",
-        "AMSI"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "AMSI — Antimalware Scan Interface: lets AV inspect scripts after decoding.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“WEF” means: Windows Event Forwarding: ships events to a central collector.",
         "1": "“KDC / TGS” means: Kerberos key distribution centre / the ticket-granting service.",
@@ -4047,13 +4055,13 @@
        "q": "Which term matches this definition?",
        "h": "“Kerberos key distribution centre / the ticket-granting service”",
        "o": [
-        "AMSI",
-        "WEF",
-        "HKLM / HKCU",
-        "KDC / TGS"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "KDC / TGS — Kerberos key distribution centre / the ticket-granting service.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“AMSI” means: Antimalware Scan Interface: lets AV inspect scripts after decoding.",
         "1": "“WEF” means: Windows Event Forwarding: ships events to a central collector.",
@@ -4084,13 +4092,13 @@
        "q": "Which term matches this definition?",
        "h": "“Background program started by the Service Control Manager”",
        "o": [
-        "AMSI",
-        "KDC / TGS",
-        "KRBTGT",
-        "Windows service"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Windows service — Background program started by the Service Control Manager.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“AMSI” means: Antimalware Scan Interface: lets AV inspect scripts after decoding.",
         "1": "“KDC / TGS” means: Kerberos key distribution centre / the ticket-granting service.",
@@ -4584,13 +4592,13 @@
        "q": "Which term matches this definition?",
        "h": "“Microsoft's directory of users, computers, groups and policies”",
        "o": [
-        "Forest / tree / domain",
-        "Active Directory",
-        "FSMO roles",
-        "GPO / LSDOU"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Active Directory — Microsoft's directory of users, computers, groups and policies.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Forest / tree / domain” means: Security boundary / domains sharing a namespace / an administrative unit.",
         "1": "“Active Directory” means: Microsoft's directory of users, computers, groups and policies.",
@@ -4621,13 +4629,13 @@
        "q": "Which term matches this definition?",
        "h": "“Security boundary / ____s sharing a namespace / an administrative unit”",
        "o": [
-        "SYSVOL",
-        "Active Directory",
-        "Forest / tree / domain",
-        "FSMO roles"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Forest / tree / domain — Security boundary / domains sharing a namespace / an administrative unit.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“SYSVOL” means: Share on every DC that holds policies and scripts.",
         "1": "“Active Directory” means: Microsoft's directory of users, computers, groups and policies.",
@@ -4658,13 +4666,13 @@
        "q": "Which term matches this definition?",
        "h": "“User, computer or group that can be given permissions; identified by a SID”",
        "o": [
-        "Security principal",
-        "Forest / tree / domain",
-        "FSMO roles",
-        "NTDS.dit"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Security principal — User, computer or group that can be given permissions; identified by a SID.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Security principal” means: User, computer or group that can be given permissions; identified by a SID.",
         "1": "“Forest / tree / domain” means: Security boundary / domains sharing a namespace / an administrative unit.",
@@ -4695,13 +4703,13 @@
        "q": "Which term matches this definition?",
        "h": "“Group Policy Object / processing order: Local, Site, Domain, OU (last wins)”",
        "o": [
-        "SYSVOL",
-        "Entra ID",
-        "GPO / LSDOU",
-        "Security principal"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "GPO / LSDOU — Group Policy Object / processing order: Local, Site, Domain, OU (last wins).",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“SYSVOL” means: Share on every DC that holds policies and scripts.",
         "1": "“Entra ID” means: Microsoft's cloud identity service; not the same thing as on-premises AD.",
@@ -4732,13 +4740,13 @@
        "q": "Which term matches this definition?",
        "h": "“Share on every DC that holds policies and scripts”",
        "o": [
-        "Domain controller (DC)",
-        "SYSVOL",
-        "Active Directory",
-        "Forest / tree / domain"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "SYSVOL — Share on every DC that holds policies and scripts.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Domain controller (DC)” means: Server that runs AD and authenticates users.",
         "1": "“SYSVOL” means: Share on every DC that holds policies and scripts.",
@@ -4769,13 +4777,13 @@
        "q": "Which term matches this definition?",
        "h": "“Challenge–response authentication based on the NT hash”",
        "o": [
-        "TGT / service ticket",
-        "Kerberos / KDC",
-        "NTLM",
-        "Golden ticket"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "NTLM — Challenge–response authentication based on the NT hash.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“TGT / service ticket” means: Ticket proving who you are / ticket to access one service.",
         "1": "“Kerberos / KDC” means: Ticket-based authentication / the DC service that issues tickets.",
@@ -4805,13 +4813,13 @@
        "q": "Which term matches this definition?",
        "h": "“Ticket proving who you are / ticket to access one service”",
        "o": [
-        "TGT / service ticket",
-        "SPN",
-        "Pass-the-hash / pass-the-ticket",
-        "Golden ticket"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "TGT / service ticket — Ticket proving who you are / ticket to access one service.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“TGT / service ticket” means: Ticket proving who you are / ticket to access one service.",
         "1": "“SPN” means: Service principal name: links a service to the account that runs it.",
@@ -4841,13 +4849,13 @@
        "q": "Which term matches this definition?",
        "h": "“A few common passwords tried against many accounts”",
        "o": [
-        "TGT / service ticket",
-        "AS-REP roasting",
-        "Kerberoasting",
-        "Password spraying"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Password spraying — A few common passwords tried against many accounts.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“TGT / service ticket” means: Ticket proving who you are / ticket to access one service.",
         "1": "“AS-REP roasting” means: Cracking hashes of accounts that do not require Kerberos pre-authentication.",
@@ -4877,13 +4885,13 @@
        "q": "Which term matches this definition?",
        "h": "“Requesting service tickets and cracking them offline”",
        "o": [
-        "DCSync",
-        "Kerberoasting",
-        "AS-REP roasting",
-        "SPN"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Kerberoasting — Requesting service tickets and cracking them offline.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“DCSync” means: Abusing replication rights to pull password data as if a domain controller.",
         "1": "“Kerberoasting” means: Requesting service tickets to crack offline.",
@@ -4913,13 +4921,13 @@
        "q": "Which term matches this definition?",
        "h": "“Forged TGT signed with the KRBTGT hash: domain-wide persistence”",
        "o": [
-        "AS-REP roasting",
-        "Golden ticket",
-        "DCSync",
-        "Kerberos / KDC"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Golden ticket — Forged TGT signed with the KRBTGT hash: domain-wide persistence.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“AS-REP roasting” means: Cracking hashes of accounts that do not require Kerberos pre-authentication.",
         "1": "“Golden Ticket” means: A forged Kerberos TGT made from the krbtgt hash — domain-wide access.",
@@ -4949,13 +4957,13 @@
        "q": "Which term matches this definition?",
        "h": "“Tier 0 (identity), Tier 1 (servers), Tier 2 (workstations); no crossing down”",
        "o": [
-        "PAW",
-        "Event 4662",
-        "Tiered admin model",
-        "Credential Guard"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Tiered admin model — Tier 0 (identity), Tier 1 (servers), Tier 2 (workstations); no crossing down.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“PAW” means: Privileged access workstation used only for admin work.",
         "1": "“Event 4662” means: Operation on an AD object; replication rights reveal DCSync.",
@@ -4986,13 +4994,13 @@
        "q": "Which term matches this definition?",
        "h": "“Gives every computer a unique, rotated local admin password”",
        "o": [
-        "LAPS",
-        "Event 4662",
-        "Protected Users",
-        "Event 4625 / 4771"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "LAPS — Gives every computer a unique, rotated local admin password.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“LAPS” means: Gives every machine a unique local-admin password, breaking reuse.",
         "1": "“Event 4662” means: Operation on an AD object; replication rights reveal DCSync.",
@@ -5022,13 +5030,13 @@
        "q": "Which term matches this definition?",
        "h": "“Group managed service account with automatic long passwords”",
        "o": [
-        "gMSA",
-        "Event 4625 / 4771",
-        "Event 4662",
-        "KRBTGT reset"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "gMSA — Group managed service account with automatic long passwords.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“gMSA” means: Group managed service account with automatic long passwords.",
         "1": "“Event 4625 / 4771” means: Failed logon / Kerberos pre-authentication failed.",
@@ -5058,13 +5066,13 @@
        "q": "Which term matches this definition?",
        "h": "“Kerberos TGT requested / service ticket requested”",
        "o": [
-        "Event 4662",
-        "Event 4768 / 4769",
-        "PAW",
-        "LAPS"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Event 4768 / 4769 — Kerberos TGT requested / service ticket requested.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Event 4662” means: Operation on an AD object; replication rights reveal DCSync.",
         "1": "“Event 4768 / 4769” means: Kerberos TGT requested / service ticket requested.",
@@ -5094,13 +5102,13 @@
        "q": "Which term matches this definition?",
        "h": "“Failed logon / Kerberos pre-authentication failed”",
        "o": [
-        "Credential Guard",
-        "Event 4625 / 4771",
-        "PAW",
-        "KRBTGT reset"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Event 4625 / 4771 — Failed logon / Kerberos pre-authentication failed.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Credential Guard” means: A Windows feature that isolates LSASS secrets from theft.",
         "1": "“Event 4625 / 4771” means: Failed logon / Kerberos pre-authentication failed.",
@@ -5841,6 +5849,18 @@
         "1": "4104 is script-block logging.",
         "3": "1102 is a cleared log."
        }
+      },
+      {
+       "t": "mc",
+       "q": "PowerShell script-block logging (Event 4104) records:",
+       "o": [
+        "Only the names of the modules loaded",
+        "The network connections the script made",
+        "The de-obfuscated code that ran",
+        "The hashes of the files it touched"
+       ],
+       "a": 2,
+       "w": ""
       }
      ]
     },
@@ -6487,6 +6507,24 @@
        "h": "Senior question",
        "m": "• Event 5007 for the change; 4688 / management tool logs for the actor\n• Compare with approved changes and vendor lists\n• Scan the excluded paths; alert on user-writable exclusions",
        "f": "Why do attackers add exclusions?"
+      },
+      {
+       "t": "para",
+       "q": "What is an access token and why does SeDebugPrivilege matter?",
+       "h": "Mid question",
+       "m": "• A token holds the user's SID, groups and privileges\n• SeDebugPrivilege allows opening any process — including LSASS\n• Check with whoami /priv; alert on unusual LSASS access\n\nFollow-up: What is token impersonation?\n\nMARKING GUIDE (2 pts) — full marks when the answer covers all key points; 1 pt when it covers about half; 0 when it misses them or gives no evidence.\nKey points:\n• A token holds the user's SID, groups and privileges\n• SeDebugPrivilege allows opening any process — including LSASS\n• Check with whoami /priv\n• alert on unusual LSASS access\n• Follow-up: What is token impersonation?"
+      },
+      {
+       "t": "para",
+       "q": "How do attackers use PowerShell and how do you see it?",
+       "h": "Mid question",
+       "m": "• Encoded commands, download cradles, in-memory execution\n• Script block logging (4104), module logging, transcription\n• AMSI + Constrained Language Mode reduce abuse\n\nFollow-up: How do you decode an -enc command?\n\nMARKING GUIDE (2 pts) — full marks when the answer covers all key points; 1 pt when it covers about half; 0 when it misses them or gives no evidence.\nKey points:\n• Encoded commands, download cradles, in-memory execution\n• Script block logging (4104), module logging, transcription\n• AMSI + Constrained Language Mode reduce abuse\n• Follow-up: How do you decode an -enc command?"
+      },
+      {
+       "t": "para",
+       "q": "A Defender exclusion appeared on many hosts. How do you triage it?",
+       "h": "Senior question",
+       "m": "• Event 5007 for the change; 4688 / management tool logs for the actor\n• Compare with approved changes and vendor lists\n• Scan the excluded paths; alert on user-writable exclusions\n\nFollow-up: Why do attackers add exclusions?\n\nMARKING GUIDE (2 pts) — full marks when the answer covers all key points; 1 pt when it covers about half; 0 when it misses them or gives no evidence.\nKey points:\n• Event 5007 for the change\n• 4688 / management tool logs for the actor\n• Compare with approved changes and vendor lists\n• Scan the excluded paths\n• alert on user-writable exclusions\n• Follow-up: Why do attackers add exclusions?"
       }
      ]
     },
@@ -6694,6 +6732,90 @@
        "t": "card",
        "q": "Reset krbtgt how many times?",
        "m": "Twice"
+      },
+      {
+       "t": "para",
+       "q": "chmod 750 means?",
+       "h": "",
+       "m": "rwx r-x ---\n\nMARKING GUIDE (2 pts) — full marks when the answer covers all key points; 1 pt when it covers about half; 0 when it misses them or gives no evidence.\nKey points:\n• rwx r-x"
+      },
+      {
+       "t": "para",
+       "q": "Which file holds hashes?",
+       "h": "",
+       "m": "/etc/shadow\n\nMARKING GUIDE (2 pts) — full marks when the answer covers all key points; 1 pt when it covers about half; 0 when it misses them or gives no evidence.\nKey points:\n• /etc/shadow"
+      },
+      {
+       "t": "para",
+       "q": "Package integrity check?",
+       "h": "",
+       "m": "debsums / rpm -Va\n\nMARKING GUIDE (2 pts) — full marks when the answer covers all key points; 1 pt when it covers about half; 0 when it misses them or gives no evidence.\nKey points:\n• debsums / rpm -Va"
+      },
+      {
+       "t": "para",
+       "q": "Audit a file?",
+       "h": "",
+       "m": "auditctl -w FILE -p wa\n\nMARKING GUIDE (2 pts) — full marks when the answer covers all key points; 1 pt when it covers about half; 0 when it misses them or gives no evidence.\nKey points:\n• auditctl -w FILE -p wa"
+      },
+      {
+       "t": "para",
+       "q": "Event: service installed?",
+       "h": "",
+       "m": "7045 (System)\n\nMARKING GUIDE (2 pts) — full marks when the answer covers all key points; 1 pt when it covers about half; 0 when it misses them or gives no evidence.\nKey points:\n• 7045 (System)"
+      },
+      {
+       "t": "para",
+       "q": "Event: log cleared?",
+       "h": "",
+       "m": "1102\n\nMARKING GUIDE (2 pts) — full marks when the answer covers all key points; 1 pt when it covers about half; 0 when it misses them or gives no evidence.\nKey points:\n• 1102"
+      },
+      {
+       "t": "para",
+       "q": "Event: TGT requested?",
+       "h": "",
+       "m": "4768\n\nMARKING GUIDE (2 pts) — full marks when the answer covers all key points; 1 pt when it covers about half; 0 when it misses them or gives no evidence.\nKey points:\n• 4768"
+      },
+      {
+       "t": "para",
+       "q": "Event: service ticket?",
+       "h": "",
+       "m": "4769\n\nMARKING GUIDE (2 pts) — full marks when the answer covers all key points; 1 pt when it covers about half; 0 when it misses them or gives no evidence.\nKey points:\n• 4769"
+      },
+      {
+       "t": "para",
+       "q": "Logon type for RDP?",
+       "h": "",
+       "m": "10"
+      },
+      {
+       "t": "para",
+       "q": "Logon type for network/SMB?",
+       "h": "",
+       "m": "3"
+      },
+      {
+       "t": "para",
+       "q": "Parent of lsass.exe?",
+       "h": "",
+       "m": "wininit.exe\n\nMARKING GUIDE (2 pts) — full marks when the answer covers all key points; 1 pt when it covers about half; 0 when it misses them or gives no evidence.\nKey points:\n• wininit.exe"
+      },
+      {
+       "t": "para",
+       "q": "Script block logging event?",
+       "h": "",
+       "m": "4104\n\nMARKING GUIDE (2 pts) — full marks when the answer covers all key points; 1 pt when it covers about half; 0 when it misses them or gives no evidence.\nKey points:\n• 4104"
+      },
+      {
+       "t": "para",
+       "q": "Kerberos skew failure code?",
+       "h": "",
+       "m": "0x25\n\nMARKING GUIDE (2 pts) — full marks when the answer covers all key points; 1 pt when it covers about half; 0 when it misses them or gives no evidence.\nKey points:\n• 0x25"
+      },
+      {
+       "t": "para",
+       "q": "Reset krbtgt how many times?",
+       "h": "",
+       "m": "Twice\n\nMARKING GUIDE (2 pts) — full marks when the answer covers all key points; 1 pt when it covers about half; 0 when it misses them or gives no evidence.\nKey points:\n• Twice"
       }
      ]
     },

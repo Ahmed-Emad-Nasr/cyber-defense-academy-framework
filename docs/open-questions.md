@@ -95,3 +95,8 @@ Revoked or deprecated IDs still used in the content (replacement = MITRE `revoke
 - **Arabic explanations** exist for the new authored questions and for alert-generated questions that carry an Arabic summary; the 11,916 legacy module items are English-only (flagged, not machine-translated).
 - **CaseDesk training labs** (query lab, hunts, DFIR, cards, KB, mock shift) still use the classic CaseDesk look at `?classic=1`; moving them into SentinelDesk's style is the next step if wanted.
 - **TIP, SOC dashboards, ITSM and identity consoles** keep their own pages (linked from SentinelDesk → Advanced consoles) because they hold features SentinelDesk does not duplicate (STIX/MISP export, feed quality, manager/executive dashboards).
+
+## Dec 15 — site ⇄ Google Forms sync
+- 254 multiple-choice questions that came from the Google Forms have no explanation (`why` was empty there). They are tracked by the `missingExplanation` ratchet in `data/quality/qbank-baseline.json`, which stops the number from growing. The instructor should write explanations and then lower the baseline.
+- When the same question had two wordings, the sync kept the one whose correct answer is not the longest option, to remove the "pick the longest" giveaway. Otherwise it kept the site's wording. Model answers always use the site's text.
+- The duplicate-stem baseline went from 852 to 2,906. These are deliberate repeats: the same question appears in a session quiz, the extra-questions set and the exam review, on both the site and the forms.

@@ -993,6 +993,78 @@
         "1": "That is packet loss.",
         "2": "That is utilisation."
        }
+      },
+      {
+       "t": "mc",
+       "q": "The four network building blocks include all EXCEPT:",
+       "o": [
+        "End devices",
+        "CPU registers",
+        "Media",
+        "Protocols"
+       ],
+       "a": 1,
+       "w": ""
+      },
+      {
+       "t": "mc",
+       "q": "The internet is best defined as:",
+       "o": [
+        "A single global LAN",
+        "A network of networks",
+        "A WAN owned by one carrier",
+        "A mesh of private VPNs"
+       ],
+       "a": 1,
+       "w": ""
+      },
+      {
+       "t": "mc",
+       "q": "Redundancy improves reliability by providing:",
+       "o": [
+        "More bandwidth",
+        "Faster convergence",
+        "Duplicate paths",
+        "Smaller broadcast domains"
+       ],
+       "a": 2,
+       "w": ""
+      },
+      {
+       "t": "mc",
+       "q": "In the client-server model, the server's role is to:",
+       "o": [
+        "Respond to requests",
+        "Initiate every session",
+        "Relay traffic for peers",
+        "Assign client addresses"
+       ],
+       "a": 0,
+       "w": ""
+      },
+      {
+       "t": "mc",
+       "q": "Peer-to-peer networks are characterized by:",
+       "o": [
+        "A central server",
+        "Only routed links",
+        "No central server",
+        "A directory for every peer"
+       ],
+       "a": 2,
+       "w": ""
+      },
+      {
+       "t": "mc",
+       "q": "Bandwidth refers to a link's:",
+       "o": [
+        "Delay",
+        "Jitter",
+        "Variation in throughput",
+        "Data capacity"
+       ],
+       "a": 3,
+       "w": ""
       }
      ]
     },
@@ -1376,6 +1448,114 @@
         "2": "Asymmetric routing is a Layer 3 issue.",
         "3": "Duplicate IPs come from addressing mistakes."
        }
+      },
+      {
+       "t": "mc",
+       "q": "To separate IoT devices from finance systems, best use:",
+       "o": [
+        "A larger subnet",
+        "A dedicated VLAN",
+        "MAC filtering on the switch",
+        "Static DHCP reservations"
+       ],
+       "a": 1,
+       "w": ""
+      },
+      {
+       "t": "mc",
+       "q": "A lone core switch with no failover path mainly lacks:",
+       "o": [
+        "Scalability",
+        "QoS shaping",
+        "Redundancy",
+        "Segmentation"
+       ],
+       "a": 2,
+       "w": ""
+      },
+      {
+       "t": "mc",
+       "q": "Adding 500 IoT sensors most increases the:",
+       "o": [
+        "Attack surface",
+        "Broadcast traffic only",
+        "Routing table size",
+        "DHCP lease time"
+       ],
+       "a": 0,
+       "w": ""
+      },
+      {
+       "t": "mc",
+       "q": "Guest Wi-Fi bridged to the corporate LAN mainly risks:",
+       "o": [
+        "Guest bandwidth starvation",
+        "Internal access",
+        "Weaker guest encryption",
+        "DHCP conflicts"
+       ],
+       "a": 1,
+       "w": ""
+      },
+      {
+       "t": "mc",
+       "q": "The best single point to inspect internet-bound traffic is the:",
+       "o": [
+        "Access port",
+        "Core switch",
+        "Endpoint firewall",
+        "Network edge"
+       ],
+       "a": 3,
+       "w": ""
+      },
+      {
+       "t": "mc",
+       "q": "QoS matters most when a network carries:",
+       "o": [
+        "VoIP calls",
+        "Log forwarding",
+        "File transfers",
+        "Database backups"
+       ],
+       "a": 0,
+       "w": ""
+      },
+      {
+       "t": "mc",
+       "q": "A design that grows without a rework demonstrates good:",
+       "o": [
+        "Redundancy",
+        "QoS",
+        "Scalability",
+        "Fault tolerance"
+       ],
+       "a": 2,
+       "w": ""
+      },
+      {
+       "t": "mc",
+       "q": "Versus peer-to-peer, client-server mainly adds:",
+       "o": [
+        "Peer-to-peer file sharing",
+        "Lower latency",
+        "Fewer protocols",
+        "Central control"
+       ],
+       "a": 3,
+       "w": ""
+      },
+      {
+       "t": "mc",
+       "q": "The primary control to contain a compromised host is:",
+       "o": [
+        "Segmentation",
+        "Endpoint antivirus",
+        "Stronger passwords",
+        "More logging"
+       ],
+       "a": 0,
+       "w": ""
       }
      ]
     },
@@ -1854,13 +2034,13 @@
        "q": "Which term matches this definition?",
        "h": "“The path the data travels: copper, fibre or radio”",
        "o": [
-        "Anycast",
-        "Network media",
-        "Unicast / multicast / broadcast",
-        "End device"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Network media — The path the data travels: copper, fibre or radio.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Anycast” means: One address announced from many places; traffic reaches the nearest one (e.g. public DNS).",
         "1": "“Network media” means: The path the data travels: copper, fibre or radio.",
@@ -1891,13 +2071,13 @@
        "q": "Which term matches this definition?",
        "h": "“Local network at one site that you own / links between sites, usually rented from a provider”",
        "o": [
-        "Client-server",
-        "Network media",
         "Peer-to-peer (P2P)",
-        "LAN / WAN"
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "LAN / WAN — Local network at one site that you own / links between sites, usually rented from a provider.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Client-server” means: Clients request and a central server answers: the normal enterprise pattern.",
         "1": "“Network media” means: The path the data travels: copper, fibre or radio.",
@@ -1928,13 +2108,13 @@
        "q": "Which term matches this definition?",
        "h": "“One-to-one / one-to-a-group / one-to-every-host on the segment”",
        "o": [
-        "Unicast / multicast / broadcast",
-        "Protocol",
-        "PAN / MAN",
-        "Network media"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Unicast / multicast / broadcast — One-to-one / one-to-a-group / one-to-every-host on the segment.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Unicast / multicast / broadcast” means: One-to-one / one-to-a-group / one-to-every-host on the segment.",
         "1": "“Protocol” means: An agreed set of rules for how devices format and exchange data.",
@@ -1966,12 +2146,12 @@
        "h": "“Clients request and a central server answers: the normal enterprise pattern”",
        "o": [
         "Peer-to-peer (P2P)",
-        "Client-server",
         "LAN / WAN",
-        "Anycast"
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Client-server — Clients request and a central server answers: the normal enterprise pattern.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Peer-to-peer (P2P)” means: Every host both requests and serves; a workstation accepting connections is a red flag.",
         "1": "“Client-server” means: Clients request and a central server answers: the normal enterprise pattern.",
@@ -2002,13 +2182,13 @@
        "q": "Which term matches this definition?",
        "h": "“The physical or logical layout of a network: bus, star, ring, mesh or hybrid”",
        "o": [
-        "OSI model",
-        "TCP/IP model",
-        "QoS",
-        "Topology"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Topology — The physical or logical layout of a network: bus, star, ring, mesh or hybrid.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“OSI model” means: 7-layer reference for how data moves.",
         "1": "“TCP/IP model” means: The four layers the internet actually uses: Link, Internet, Transport, Application.",
@@ -2038,13 +2218,13 @@
        "q": "Which term matches this definition?",
        "h": "“The maximum capacity of a link, e.g. 1 Gbps”",
        "o": [
-        "CIA triad",
-        "Bandwidth",
-        "Fault tolerance / scalability",
-        "Blast radius"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Bandwidth — The maximum capacity of a link, e.g. 1 Gbps.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“CIA triad” means: Confidentiality, Integrity, Availability: what every security control protects.",
         "1": "“Bandwidth” means: The maximum capacity of a link, e.g. 1 Gbps.",
@@ -2074,13 +2254,13 @@
        "q": "Which term matches this definition?",
        "h": "“The data actually delivered per second; always at or below the bandwidth”",
        "o": [
-        "TCP/IP model",
-        "OSI model",
-        "CIA triad",
-        "Throughput"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Throughput — The data actually delivered per second; always at or below the bandwidth.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“TCP/IP model” means: The four layers the internet actually uses: Link, Internet, Transport, Application.",
         "1": "“OSI model” means: 7-layer reference for how data moves.",
@@ -2110,13 +2290,13 @@
        "q": "Which term matches this definition?",
        "h": "“Quality of Service: prioritising some traffic (voice, video) over the rest”",
        "o": [
-        "OSI model",
-        "QoS",
-        "Throughput",
-        "Blast radius"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "QoS — Quality of Service: prioritising some traffic (voice, video) over the rest.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“OSI model” means: 7-layer reference for how data moves.",
         "1": "“QoS” means: Quality of Service: prioritising some traffic (voice, video) over the rest.",
@@ -2147,13 +2327,13 @@
        "q": "Which term matches this definition?",
        "h": "“Seven-layer reference model, from Physical (1) to Application (7)”",
        "o": [
-        "Latency",
-        "OSI model",
-        "CIA triad",
-        "QoS"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "OSI model — Seven-layer reference model, from Physical (1) to Application (7).",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Latency” means: How long a packet takes to arrive; ping shows it as round-trip time (RTT).",
         "1": "“OSI model” means: 7-layer reference for how data moves.",
@@ -2184,13 +2364,13 @@
        "q": "Which term matches this definition?",
        "h": "“Each layer wraps the data in its own header on the way down the stack”",
        "o": [
-        "Perimeter",
-        "Zero Trust",
-        "Encapsulation",
-        "DMZ"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Encapsulation — Each layer wraps the data in its own header on the way down the stack.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Perimeter” means: The boundary between the trusted network and the internet, guarded by the edge firewall.",
         "1": "“Zero Trust” means: Verify explicitly, least privilege, assume breach.",
@@ -2220,13 +2400,13 @@
        "q": "Which term matches this definition?",
        "h": "“The person or group behind an attack, described by motive and skill”",
        "o": [
-        "Threat actor",
-        "SIEM",
-        "Perimeter",
-        "Attack surface"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Threat actor — The person or group behind an attack, described by motive and skill.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Threat actor” means: The person or group behind an attack.",
         "1": "“SIEM” means: Security Information and Event Management: collects, normalises, correlates and alerts on logs.",
@@ -2256,13 +2436,13 @@
        "q": "Which term matches this definition?",
        "h": "“A buffer zone for internet-facing servers, separated from the internal LAN”",
        "o": [
-        "DMZ",
-        "Threat actor",
-        "Attack surface",
-        "Segmentation"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "DMZ — A buffer zone for internet-facing servers, separated from the internal LAN.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“DMZ” means: Zone for public servers, separated from the LAN.",
         "1": "“Threat actor” means: The person or group behind an attack.",
@@ -2292,13 +2472,13 @@
        "q": "Which term matches this definition?",
        "h": "“Never trust by location: verify identity, device and context on every request”",
        "o": [
-        "Encapsulation",
-        "Zero Trust",
-        "Attack surface",
-        "SPAN port / sensor"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Zero Trust — Never trust by location: verify identity, device and context on every request.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Encapsulation” means: Each layer adding its header going down the stack.",
         "1": "“Zero Trust” means: Verify explicitly, least privilege, assume breach.",
@@ -2328,13 +2508,13 @@
        "q": "Which term matches this definition?",
        "h": "“Security Information and Event Management: collects, correlates and alerts on logs”",
        "o": [
-        "Perimeter",
-        "Cyber kill chain",
-        "SIEM",
-        "Encapsulation"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "SIEM — Security Information and Event Management: collects, correlates and alerts on logs.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Perimeter” means: The boundary between the trusted network and the internet, guarded by the edge firewall.",
         "1": "“Cyber kill chain” means: Recon, weaponisation, delivery, exploitation, installation, C2, actions on objectives.",
@@ -2762,6 +2942,18 @@
         "2": "A packet is Layer 3.",
         "3": "Bits are Layer 1."
        }
+      },
+      {
+       "t": "mc",
+       "q": "How many layers does the OSI model define?",
+       "o": [
+        "Four",
+        "Five",
+        "Eight",
+        "Seven"
+       ],
+       "a": 3,
+       "w": ""
       }
      ]
     },
@@ -3206,13 +3398,13 @@
        "q": "Which term matches this definition?",
        "h": "“Seven-layer reference model: Physical to Application”",
        "o": [
-        "UDP",
-        "OSI model",
-        "MSS",
-        "Sequence / ACK"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "OSI model — Seven-layer reference model: Physical to Application.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“UDP” means: Connectionless transport; no handshake, source IP easily spoofed.",
         "1": "“OSI model” means: 7-layer reference for how data moves.",
@@ -3242,13 +3434,13 @@
        "q": "Which term matches this definition?",
        "h": "“Each layer adding its header going down the stack”",
        "o": [
-        "Port",
-        "Xmas scan",
-        "Encapsulation",
-        "Ephemeral port"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Encapsulation — Each layer adding its header going down the stack.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Port” means: A numbered service endpoint (80/443/22).",
         "1": "“Xmas scan” means: FIN+PSH+URG set together; no real app sends this.",
@@ -3279,13 +3471,13 @@
        "q": "Which term matches this definition?",
        "h": "“Protocol data unit: data, segment, packet, frame, bits”",
        "o": [
-        "De-encapsulation",
-        "PDU",
-        "Xmas scan",
-        "Fragmentation"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "PDU — Protocol data unit: data, segment, packet, frame, bits.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“De-encapsulation” means: The receiver stripping headers going up the stack.",
         "1": "“PDU” means: Protocol data unit: data, segment, packet, frame, bits.",
@@ -3315,13 +3507,13 @@
        "q": "Which term matches this definition?",
        "h": "“Largest TCP payload per segment, derived from the MTU”",
        "o": [
-        "MSS",
-        "Xmas scan",
-        "UDP",
-        "Receive window"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "MSS — Largest TCP payload per segment, derived from the MTU.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“MSS” means: Largest TCP payload per segment, derived from the MTU.",
         "1": "“Xmas scan” means: FIN+PSH+URG set together; no real app sends this.",
@@ -3351,13 +3543,13 @@
        "q": "Which term matches this definition?",
        "h": "“Connection-oriented, reliable, ordered transport”",
        "o": [
-        "Xmas scan",
-        "TCP",
-        "PDU",
-        "TCP flags"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "TCP — Connection-oriented, reliable, ordered transport.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Xmas scan” means: FIN+PSH+URG set together; no real app sends this.",
         "1": "“TCP” means: Connection-oriented, reliable, ordered transport.",
@@ -3388,13 +3580,13 @@
        "q": "Which term matches this definition?",
        "h": "“SYN, SYN-ACK, ACK to open a TCP connection”",
        "o": [
-        "Three-way handshake",
-        "5-tuple",
-        "Fragmentation",
-        "PDU"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Three-way handshake — SYN, SYN-ACK, ACK to open a TCP connection.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Three-way handshake” means: SYN, SYN-ACK, ACK to open a TCP connection.",
         "1": "“5-tuple” means: src IP, src port, dst IP, dst port, protocol; the flow identity.",
@@ -3425,13 +3617,13 @@
        "q": "Which term matches this definition?",
        "h": "“FIN+PSH+URG set together; no real app sends this”",
        "o": [
-        "De-encapsulation",
-        "TCP/IP model",
-        "TCP",
-        "Xmas scan"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Xmas scan — FIN+PSH+URG set together; no real app sends this.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“De-encapsulation” means: The receiver stripping headers going up the stack.",
         "1": "“TCP/IP model” means: The four layers the internet actually uses: Link, Internet, Transport, Application.",
@@ -3461,13 +3653,13 @@
        "q": "Which term matches this definition?",
        "h": "“High source port the client picks per connection; marks the client”",
        "o": [
-        "Xmas scan",
-        "Three-way handshake",
-        "De-encapsulation",
-        "Ephemeral port"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Ephemeral port — High source port the client picks per connection; marks the client.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Xmas scan” means: FIN+PSH+URG set together; no real app sends this.",
         "1": "“Three-way handshake” means: SYN, SYN-ACK, ACK to open a TCP connection.",
@@ -3498,13 +3690,13 @@
        "q": "Which term matches this definition?",
        "h": "“Numbers that order bytes and confirm receipt”",
        "o": [
-        "TCP",
-        "MTU",
-        "Sequence / ACK",
-        "Fragmentation"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Sequence / ACK — Numbers that order bytes and confirm receipt.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“TCP” means: Connection-oriented, reliable, ordered transport.",
         "1": "“MTU” means: Largest payload a link carries in one frame (typically 1500 bytes).",
@@ -3535,13 +3727,13 @@
        "q": "Which term matches this definition?",
        "h": "“Free buffer space a receiver advertises; the flow-control limit”",
        "o": [
-        "Receive window",
-        "Three-way handshake",
-        "Zero window",
-        "TCP flags"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Receive window — Free buffer space a receiver advertises; the flow-control limit.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Receive window” means: Free buffer space a receiver advertises; the flow-control limit.",
         "1": "“Three-way handshake” means: SYN, SYN-ACK, ACK to open a TCP connection.",
@@ -3572,13 +3764,13 @@
        "q": "Which term matches this definition?",
        "h": "“Handshake option multiplying the 16-bit window past 65535”",
        "o": [
-        "TCP/IP model",
-        "TCP",
-        "Xmas scan",
-        "Window scaling"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Window scaling — Handshake option multiplying the 16-bit window past 65535.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“TCP/IP model” means: The four layers the internet actually uses: Link, Internet, Transport, Application.",
         "1": "“TCP” means: Connection-oriented, reliable, ordered transport.",
@@ -3609,13 +3801,13 @@
        "q": "Which term matches this definition?",
        "h": "“Control data a layer adds in front of / after the payload”",
        "o": [
-        "TIME_WAIT",
-        "Frame / packet / segment",
-        "Socket",
-        "Header / trailer"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Header / trailer — Control data a layer adds in front of / after the payload.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“TIME_WAIT” means: State kept by the side that closed first, to catch late packets.",
         "1": "“Frame / packet / segment” means: The data unit at layer 2 / layer 3 / layer 4.",
@@ -3646,13 +3838,13 @@
        "q": "Which term matches this definition?",
        "h": "“SYN sent and answered, but the final ACK never arrives”",
        "o": [
-        "Socket",
-        "Half-open connection",
-        "DF flag / Path MTU discovery",
-        "Congestion control"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Half-open connection — SYN sent and answered, but the final ACK never arrives.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Socket” means: IP address plus port: one end of a connection.",
         "1": "“Half-open connection” means: SYN sent and answered, but the final ACK never arrives.",
@@ -3683,13 +3875,13 @@
        "q": "Which term matches this definition?",
        "h": "“0–1023 for standard services / 1024–49151 for applications”",
        "o": [
-        "DF flag / Path MTU discovery",
-        "Frame / packet / segment",
-        "Well-known / registered ports",
-        "FIN / RST"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Well-known / registered ports — 0–1023 for standard services / 1024–49151 for applications.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“DF flag / Path MTU discovery” means: Don't-fragment bit / finding the largest packet a path can carry.",
         "1": "“Frame / packet / segment” means: The data unit at layer 2 / layer 3 / layer 4.",
@@ -3720,13 +3912,13 @@
        "q": "Which term matches this definition?",
        "h": "“Don't-fragment bit / finding the largest packet a path can carry”",
        "o": [
-        "DF flag / Path MTU discovery",
-        "NULL / FIN scan",
-        "Header / trailer",
-        "Congestion control"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "DF flag / Path MTU discovery — Don't-fragment bit / finding the largest packet a path can carry.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“DF flag / Path MTU discovery” means: Don't-fragment bit / finding the largest packet a path can carry.",
         "1": "“NULL / FIN scan” means: Probes with no flags or only FIN, used to fingerprint and evade.",
@@ -3757,13 +3949,13 @@
        "q": "Which term matches this definition?",
        "h": "“Probes with no flags or only FIN, used to fingerprint and evade”",
        "o": [
-        "NULL / FIN scan",
-        "Header / trailer",
-        "Half-open connection",
-        "Frame / packet / segment"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "NULL / FIN scan — Probes with no flags or only FIN, used to fingerprint and evade.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“NULL / FIN scan” means: Probes with no flags or only FIN, used to fingerprint and evade.",
         "1": "“Header / trailer” means: Control data a layer adds in front of / after the payload.",
@@ -4601,6 +4793,18 @@
         "2": "It still learns MACs.",
         "3": "It works at Layer 2."
        }
+      },
+      {
+       "t": "mc",
+       "q": "At 14:02 users get certificate warnings on every HTTPS site; one laptop shows gateway 10.0.0.1 at a MAC that belongs to another workstation. What is happening?",
+       "o": [
+        "The gateway failed over to a standby router",
+        "ARP poisoning: a workstation posing as the gateway",
+        "DHCP issued the gateway IP to a workstation",
+        "Approved TLS inspection by the proxy"
+       ],
+       "a": 1,
+       "w": ""
       }
      ]
     },
@@ -4616,13 +4820,13 @@
        "q": "Which term matches this definition?",
        "h": "“48-bit Layer-2 hardware address, twelve hex digits”",
        "o": [
-        "MAC address",
-        "APIPA",
-        "MAC table / CAM",
-        "Hexadecimal"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "MAC address — 48-bit Layer-2 hardware address, twelve hex digits.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“MAC address” means: A device's hardware network address.",
         "1": "“APIPA” means: 169.254.0.0/16 self-assigned when DHCP fails.",
@@ -4652,13 +4856,13 @@
        "q": "Which term matches this definition?",
        "h": "“Base-16 notation (0-9, A-F) used for MACs and IPv6”",
        "o": [
-        "CSMA/CD",
-        "Hexadecimal",
-        "ICMP",
-        "MAC table / CAM"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Hexadecimal — Base-16 notation (0-9, A-F) used for MACs and IPv6.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“CSMA/CD” means: Collision handling on half-duplex Ethernet; obsolete on switched links.",
         "1": "“Hexadecimal” means: Base-16 notation; one digit is four bits (a nibble).",
@@ -4688,13 +4892,13 @@
        "q": "Which term matches this definition?",
        "h": "“Collision handling on half-duplex Ethernet; obsolete on switched links”",
        "o": [
-        "ICMP",
-        "Half / full duplex",
-        "DORA",
-        "CSMA/CD"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "CSMA/CD — Collision handling on half-duplex Ethernet; obsolete on switched links.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“ICMP” means: Error and diagnostic messages: ping (echo) and traceroute (time exceeded).",
         "1": "“Half / full duplex” means: One-at-a-time vs simultaneous send on a link.",
@@ -4724,13 +4928,13 @@
        "q": "Which term matches this definition?",
        "h": "“Switch buffers and FCS-checks a frame before forwarding”",
        "o": [
-        "Store-and-forward",
-        "APIPA",
-        "ICMP",
-        "Late collision"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Store-and-forward — Switch buffers and FCS-checks a frame before forwarding.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Store-and-forward” means: Switch buffers and FCS-checks a frame before forwarding.",
         "1": "“APIPA” means: 169.254.0.0/16 self-assigned when DHCP fails.",
@@ -4760,13 +4964,13 @@
        "q": "Which term matches this definition?",
        "h": "“Forged ARP replies redirecting traffic (on-path, T1557.002)”",
        "o": [
-        "ARP spoofing",
-        "DAI",
-        "CSMA/CD",
-        "Hexadecimal"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "ARP spoofing — Forged ARP replies redirecting traffic (on-path, T1557.002).",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“ARP Spoofing” means: Forged ARP replies that bind the attacker's MAC to another host's IP.",
         "1": "“DAI” means: Dynamic ARP Inspection: drops forged ARP replies.",
@@ -4796,13 +5000,13 @@
        "q": "Which term matches this definition?",
        "h": "“Dynamic ARP Inspection; validates ARP against the DHCP snooping table”",
        "o": [
-        "Rogue RA",
-        "DORA",
-        "DAI",
-        "Hexadecimal"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "DAI — Dynamic ARP Inspection; validates ARP against the DHCP snooping table.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Rogue RA” means: A Router Advertisement from a non-router; an on-path attempt.",
         "1": "“DORA” means: DHCP exchange: Discover, Offer, Request, Acknowledge.",
@@ -4832,13 +5036,13 @@
        "q": "Which term matches this definition?",
        "h": "“Private ranges 10/8, 172.16/12, 192.168/16”",
        "o": [
-        "NAT / PAT",
-        "DHCP starvation",
-        "ICMP",
-        "RFC 1918"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "RFC 1918 — Private ranges 10/8, 172.16/12, 192.168/16.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“NAT / PAT” means: Static one-to-one translation vs many hosts sharing one IP by port.",
         "1": "“DHCP starvation” means: Exhausting the lease pool, often before a rogue server.",
@@ -4868,13 +5072,13 @@
        "q": "Which term matches this definition?",
        "h": "“DHCP: Discover, Offer, Request, Acknowledge”",
        "o": [
-        "RFC 1918",
-        "Hexadecimal",
-        "DORA",
-        "DAI"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "DORA — DHCP: Discover, Offer, Request, Acknowledge.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“RFC 1918” means: Private ranges 10/8, 172.16/12, 192.168/16; not routed on the internet.",
         "1": "“Hexadecimal” means: Base-16 notation; one digit is four bits (a nibble).",
@@ -4904,13 +5108,13 @@
        "q": "Which term matches this definition?",
        "h": "“Error and diagnostic protocol; carries ping and traceroute”",
        "o": [
-        "ICMP",
-        "Half / full duplex",
-        "Rogue RA",
-        "ARP"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "ICMP — Error and diagnostic protocol; carries ping and traceroute.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“ICMP” means: Error and diagnostic messages: ping (echo) and traceroute (time exceeded).",
         "1": "“Half / full duplex” means: One-at-a-time vs simultaneous send on a link.",
@@ -4940,13 +5144,13 @@
        "q": "Which term matches this definition?",
        "h": "“Neighbour discovery; RA/NA replace ARP in IPv6”",
        "o": [
-        "IPv6 ND",
-        "Store-and-forward",
-        "MAC address",
-        "Half / full duplex"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "IPv6 ND — Neighbour discovery; RA/NA replace ARP in IPv6.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“IPv6 ND” means: Neighbour discovery; RA/NA replace ARP in IPv6.",
         "1": "“Store-and-forward” means: Switch buffers and FCS-checks a frame before forwarding.",
@@ -4976,13 +5180,13 @@
        "q": "Which term matches this definition?",
        "h": "“Public IP:port + time -> NAT log -> private IP -> DHCP lease -> host”",
        "o": [
-        "Attribution chain",
-        "ARP spoofing",
-        "MAC address",
-        "ICMP"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Attribution chain — Public IP:port + time -> NAT log -> private IP -> DHCP lease -> host.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Attribution chain” means: Public IP:port + time -> NAT log -> private IP -> DHCP lease -> host.",
         "1": "“ARP Spoofing” means: Forged ARP replies that bind the attacker's MAC to another host's IP.",
@@ -5013,13 +5217,13 @@
        "q": "Which term matches this definition?",
        "h": "“First 3 bytes of a MAC address: identifies the vendor”",
        "o": [
-        "OUI",
-        "Protocol field",
-        "Link-local (IPv6)",
-        "Broadcast MAC"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "OUI — First 3 bytes of a MAC address: identifies the vendor.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“OUI” means: First 3 bytes of a MAC address; identifies the vendor.",
         "1": "“Protocol field” means: IPv4 header field naming the payload: 1 ICMP, 6 TCP, 17 UDP.",
@@ -5050,13 +5254,13 @@
        "q": "Which term matches this definition?",
        "h": "“Frame check sequence: a checksum that detects damaged frames”",
        "o": [
-        "FCS",
-        "Ethernet II frame",
-        "Protocol field",
-        "EtherType"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "FCS — Frame check sequence: a checksum that detects damaged frames.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“FCS” means: Frame check sequence: a checksum that detects damaged frames.",
         "1": "“Ethernet II frame” means: Destination MAC, source MAC, EtherType, payload, FCS.",
@@ -5087,13 +5291,13 @@
        "q": "Which term matches this definition?",
        "h": "“Filling the switch's MAC table so it floods traffic like a hub”",
        "o": [
-        "Duplex mismatch",
-        "Protocol field",
-        "MAC flooding",
-        "ping / traceroute"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "MAC flooding — Filling the switch's MAC table so it floods traffic like a hub.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Duplex mismatch” means: One side full, the other half duplex: errors and late collisions.",
         "1": "“Protocol field” means: IPv4 header field naming the payload: 1 ICMP, 6 TCP, 17 UDP.",
@@ -5123,13 +5327,13 @@
        "q": "Which term matches this definition?",
        "h": "“IPv4 header field naming the payload: 1 ICMP, 6 TCP, 17 UDP”",
        "o": [
-        "ping / traceroute",
-        "Protocol field",
-        "EtherType",
-        "Broadcast MAC"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Protocol field — IPv4 header field naming the payload: 1 ICMP, 6 TCP, 17 UDP.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“ping / traceroute” means: ICMP echo to test reachability / TTL-limited probes that map the path.",
         "1": "“Protocol field” means: IPv4 header field naming the payload: 1 ICMP, 6 TCP, 17 UDP.",
@@ -5160,13 +5364,13 @@
        "q": "Which term matches this definition?",
        "h": "“fe80::/10 address every ____ interface creates for its own link”",
        "o": [
-        "Link-local (IPv6)",
-        "Protocol field",
-        "EtherType",
-        "FCS"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Link-local (IPv6) — fe80::/10 address every IPv6 interface creates for its own link.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Link-local (IPv6)” means: fe80::/10 address every IPv6 interface creates for its own link.",
         "1": "“Protocol field” means: IPv4 header field naming the payload: 1 ICMP, 6 TCP, 17 UDP.",
@@ -5942,13 +6146,13 @@
        "q": "Which term matches this definition?",
        "h": "“Repeats every frame to all ports; any host can sniff”",
        "o": [
-        "NGFW",
-        "Hub",
-        "Network TAP",
-        "Honeypot"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Hub — Repeats every frame to all ports; any host can sniff.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“NGFW” means: Next-generation firewall: application awareness, user identity, IPS and TLS inspection.",
         "1": "“Hub” means: Repeats every frame to all ports; any host can sniff.",
@@ -5978,13 +6182,13 @@
        "q": "Which term matches this definition?",
        "h": "“Forwards by IP at Layer 3; joins networks”",
        "o": [
-        "WAF",
-        "Signature detection",
-        "Fail-open / fail-closed",
-        "Router"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Router — Forwards by IP at Layer 3; joins networks.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“WAF” means: Layer-7 filter in front of a web app; negative or positive security model.",
         "1": "“Signature detection” means: Matches known patterns; blind to novel attacks.",
@@ -6014,13 +6218,13 @@
        "q": "Which term matches this definition?",
        "h": "“Adds app awareness, IPS and user identity over a firewall”",
        "o": [
-        "NGFW",
-        "Hub",
-        "Switch",
-        "Health check"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "NGFW — Adds app awareness, IPS and user identity over a firewall.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“NGFW” means: Next-generation firewall: application awareness, user identity, IPS and TLS inspection.",
         "1": "“Hub” means: Repeats every frame to all ports; any host can sniff.",
@@ -6050,13 +6254,13 @@
        "q": "Which term matches this definition?",
        "h": "“Mediates and logs clients' outbound web traffic”",
        "o": [
-        "Forward proxy",
-        "Anomaly detection",
-        "Reverse proxy",
-        "Network TAP"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Forward proxy — Mediates and logs clients' outbound web traffic.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Forward proxy” means: Mediates and logs clients' outbound web traffic.",
         "1": "“Anomaly detection” means: Flags deviations from a baseline; more false positives.",
@@ -6086,13 +6290,13 @@
        "q": "Which term matches this definition?",
        "h": "“Out-of-band sensor (SPAN/TAP) that alerts but cannot block”",
        "o": [
-        "IDS",
-        "Forward proxy",
-        "Hub",
-        "Bastion host"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "IDS — Out-of-band sensor (SPAN/TAP) that alerts but cannot block.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“IDS” means: Out-of-band sensor (SPAN/TAP) that alerts but cannot block.",
         "1": "“Forward proxy” means: Mediates and logs clients' outbound web traffic.",
@@ -6122,13 +6326,13 @@
        "q": "Which term matches this definition?",
        "h": "“A switch port that copies traffic to a sensor”",
        "o": [
-        "Stateful firewall",
-        "SPAN port",
-        "IDS",
-        "Fail-open / fail-closed"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "SPAN port — A switch port that copies traffic to a sensor.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Stateful firewall” means: Tracks connection state and allows return traffic automatically.",
         "1": "“SPAN port” means: A switch feature that mirrors traffic and can drop frames.",
@@ -6159,13 +6363,13 @@
        "q": "Which term matches this definition?",
        "h": "“On failure, pass traffic (uptime) or block it (security)”",
        "o": [
-        "Health check",
-        "Switch",
-        "IDS",
-        "Fail-open / fail-closed"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Fail-open / fail-closed — On failure, pass traffic (uptime) or block it (security).",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Health check” means: Probe that decides if a node stays in the pool (TCP vs HTTP).",
         "1": "“Switch” means: Forwards by MAC at Layer 2; learns MAC-to-port.",
@@ -6195,13 +6399,13 @@
        "q": "Which term matches this definition?",
        "h": "“Flags deviations from a baseline; more false positives”",
        "o": [
-        "Fail-open / fail-closed",
-        "Collision / broadcast domain",
-        "Signature detection",
-        "Anomaly detection"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Anomaly detection — Flags deviations from a baseline; more false positives.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Fail-open / fail-closed” means: On failure, pass traffic (uptime) or block it (security).",
         "1": "“Collision / broadcast domain” means: Scope of collisions (per switch port) vs broadcasts (per VLAN).",
@@ -6231,13 +6435,13 @@
        "q": "Which term matches this definition?",
        "h": "“A single hardened, recorded chokepoint for admin access”",
        "o": [
-        "Bastion host",
-        "Switch",
-        "IDS",
-        "Network TAP"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Bastion host — A single hardened, recorded chokepoint for admin access.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Bastion host” means: A single hardened, recorded chokepoint for admin access.",
         "1": "“Switch” means: Forwards by MAC at Layer 2; learns MAC-to-port.",
@@ -6268,13 +6472,13 @@
        "q": "Which term matches this definition?",
        "h": "“Probe that decides if a node stays in the pool (TCP vs HTTP)”",
        "o": [
-        "Reverse proxy",
-        "Stateful firewall",
-        "Switch",
-        "Health check"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Health check — Probe that decides if a node stays in the pool (TCP vs HTTP).",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Reverse proxy” means: Fronts servers; terminates TLS, hides the backend.",
         "1": "“Stateful firewall” means: Tracks connection state and allows return traffic automatically.",
@@ -6304,13 +6508,13 @@
        "q": "Which term matches this definition?",
        "h": "“Scope of ____s (per switch port) vs broadcasts (per VLAN)”",
        "o": [
-        "Collision / broadcast domain",
-        "Load balancer",
-        "Stateful firewall",
-        "IDS"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Collision / broadcast domain — Scope of collisions (per switch port) vs broadcasts (per VLAN).",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Collision / broadcast domain” means: Scope of collisions (per switch port) vs broadcasts (per VLAN).",
         "1": "“Load balancer” means: Spreads requests across healthy servers for availability.",
@@ -6341,13 +6545,13 @@
        "q": "Which term matches this definition?",
        "h": "“Endpoint detection and response: records behaviour and can isolate hosts”",
        "o": [
-        "NDR",
-        "EDR",
-        "NAC",
-        "DPI"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "EDR — Endpoint detection and response: records behaviour and can isolate hosts.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“NDR” means: Network detection and response: analyses traffic for threats.",
         "1": "“EDR” means: Endpoint detection & response.",
@@ -6377,13 +6581,13 @@
        "q": "Which term matches this definition?",
        "h": "“Network detection and response: analyses traffic for threats”",
        "o": [
-        "NDR",
-        "DPI",
-        "DLP",
-        "UTM"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "NDR — Network detection and response: analyses traffic for threats.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“NDR” means: Network detection and response: analyses traffic for threats.",
         "1": "“DPI” means: Deep packet inspection: looks at payload, not only headers.",
@@ -6413,13 +6617,13 @@
        "q": "Which term matches this definition?",
        "h": "“Unified threat management: firewall, IPS, AV and filtering in one box”",
        "o": [
-        "UTM",
-        "SOAR",
-        "NAC",
-        "NDR"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "UTM — Unified threat management: firewall, IPS, AV and filtering in one box.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“UTM” means: Unified threat management: firewall, IPS, AV and filtering in one box.",
         "1": "“SOAR” means: Automates response playbooks.",
@@ -6450,13 +6654,13 @@
        "q": "Which term matches this definition?",
        "h": "“Data loss prevention: detects and blocks sensitive data leaving”",
        "o": [
-        "DLP",
-        "Sandbox",
-        "NAC",
-        "AV / EPP"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "DLP — Data loss prevention: detects and blocks sensitive data leaving.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“DLP” means: Data loss prevention: detects and blocks sensitive data leaving.",
         "1": "“Sandbox” means: An isolated environment where a sample is run and observed.",
@@ -6486,13 +6690,13 @@
        "q": "Which term matches this definition?",
        "h": "“Filters mail for spam, malware, spoofing and malicious links”",
        "o": [
-        "DLP",
-        "Email security gateway",
-        "SOAR",
-        "AV / EPP"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Email security gateway — Filters mail for spam, malware, spoofing and malicious links.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“DLP” means: Data loss prevention: detects and blocks sensitive data leaving.",
         "1": "“Email security gateway” means: Filters mail for spam, malware, spoofing and malicious links.",
@@ -6522,13 +6726,13 @@
        "q": "Which term matches this definition?",
        "h": "“Security orchestration, automation and response: playbooks that act on alerts”",
        "o": [
-        "NAC",
-        "AV / EPP",
-        "SOAR",
-        "XDR"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "SOAR — Security orchestration, automation and response: playbooks that act on alerts.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“NAC” means: Network access control: checks a device before letting it on the network.",
         "1": "“AV / EPP” means: Antivirus / endpoint protection platform that blocks known threats.",
@@ -7309,13 +7513,13 @@
        "q": "Which term matches this definition?",
        "h": "“Classless notation: an address plus /n, the number of network bits”",
        "o": [
-        "RFC 1918",
-        "Broadcast address",
-        "DHCPv6",
-        "CIDR"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "CIDR — Classless notation: an address plus /n, the number of network bits.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“RFC 1918” means: Private ranges 10/8, 172.16/12, 192.168/16; not routed on the internet.",
         "1": "“Broadcast address” means: Host bits all 1; reaches every host on the subnet.",
@@ -7346,13 +7550,13 @@
        "q": "Which term matches this definition?",
        "h": "“32-bit value with 1s for network bits, 0s for host bits”",
        "o": [
-        "Subnet mask",
-        "Block size",
-        "EUI-64",
-        "Hexadecimal"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Subnet mask — 32-bit value with 1s for network bits, 0s for host bits.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Subnet mask” means: 32-bit value with 1s for network bits, 0s for host bits.",
         "1": "“Block size” means: Addresses per subnet: 256 minus the interesting mask octet.",
@@ -7383,13 +7587,13 @@
        "q": "Which term matches this definition?",
        "h": "“Host bits all 1; reaches every host on the subnet”",
        "o": [
-        "Broadcast address",
-        "EUI-64",
-        "SLAAC",
-        "OUI"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Broadcast address — Host bits all 1; reaches every host on the subnet.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Broadcast address” means: Host bits all 1; reaches every host on the subnet.",
         "1": "“EUI-64” means: Interface ID made from a MAC: FF:FE inserted, U/L bit flipped.",
@@ -7419,13 +7623,13 @@
        "q": "Which term matches this definition?",
        "h": "“Using different mask lengths inside one address block”",
        "o": [
-        "Subnet mask",
-        "CIDR",
-        "VLSM",
-        "DORA"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "VLSM — Using different mask lengths inside one address block.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Subnet mask” means: 32-bit value with 1s for network bits, 0s for host bits.",
         "1": "“CIDR” means: Classless notation: an address plus /n, the number of network bits.",
@@ -7456,13 +7660,13 @@
        "q": "Which term matches this definition?",
        "h": "“Base-16 notation; one digit is four bits (a nibble)”",
        "o": [
-        "DORA",
-        "Hexadecimal",
-        "DHCP snooping",
-        "VLSM"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Hexadecimal — Base-16 notation; one digit is four bits (a nibble).",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“DORA” means: DHCP exchange: Discover, Offer, Request, Acknowledge.",
         "1": "“Hexadecimal” means: Base-16 notation; one digit is four bits (a nibble).",
@@ -7493,13 +7697,13 @@
        "q": "Which term matches this definition?",
        "h": "“Private ranges 10/8, 172.16/12, 192.168/16; not routed on the internet”",
        "o": [
-        "VLSM",
-        "APIPA",
-        "RFC 1918",
-        "Subnet mask"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "RFC 1918 — Private ranges 10/8, 172.16/12, 192.168/16; not routed on the internet.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“VLSM” means: Variable-length subnet masks: right-size each subnet.",
         "1": "“APIPA” means: 169.254.0.0/16 self-assigned when DHCP fails.",
@@ -7529,13 +7733,13 @@
        "q": "Which term matches this definition?",
        "h": "“169.254.0.0/16 self-assigned address when DHCP fails”",
        "o": [
-        "APIPA",
-        "Network address",
-        "SLAAC",
-        "CGNAT space"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "APIPA — 169.254.0.0/16 self-assigned address when DHCP fails.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“APIPA” means: 169.254.0.0/16 self-assigned when DHCP fails.",
         "1": "“Network address” means: Host bits all 0; names the subnet, not assignable.",
@@ -7566,13 +7770,13 @@
        "q": "Which term matches this definition?",
        "h": "“Many inside hosts share one public IP, told apart by port”",
        "o": [
-        "Block size",
-        "PAT",
-        "OUI",
-        "AND operation"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "PAT — Many inside hosts share one public IP, told apart by port.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Block size” means: Addresses per subnet: 256 minus the interesting mask octet.",
         "1": "“PAT” means: Many inside hosts share one public IP, told apart by port.",
@@ -7603,13 +7807,13 @@
        "q": "Which term matches this definition?",
        "h": "“Switch feature that drops DHCP server replies on untrusted ports”",
        "o": [
-        "OUI",
-        "CIDR",
-        "AND operation",
-        "DHCP snooping"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "DHCP snooping — Switch feature that drops DHCP server replies on untrusted ports.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“OUI” means: First 3 bytes of a MAC address; identifies the vendor.",
         "1": "“CIDR” means: Classless notation: an address plus /n, the number of network bits.",
@@ -7640,13 +7844,13 @@
        "q": "Which term matches this definition?",
        "h": "“Interface ID made from a MAC: FF:FE inserted, U/L bit flipped”",
        "o": [
-        "Subnet mask",
-        "EUI-64",
-        "CGNAT space",
-        "CIDR"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "EUI-64 — Interface ID made from a MAC: FF:FE inserted, U/L bit flipped.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Subnet mask” means: 32-bit value with 1s for network bits, 0s for host bits.",
         "1": "“EUI-64” means: Interface ID made from a MAC: FF:FE inserted, U/L bit flipped.",
@@ -7676,13 +7880,13 @@
        "q": "Which term matches this definition?",
        "h": "“8 bits; an IPv4 address has four”",
        "o": [
-        "169.254.169.254",
-        "Classful addressing",
-        "Octet",
-        "IPAM"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Octet — 8 bits; an IPv4 address has four.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“169.254.169.254” means: Metadata address that returns instance credentials.",
         "1": "“Classful addressing” means: Old A/B/C classes decided by the first bits; replaced by CIDR.",
@@ -7713,13 +7917,13 @@
        "q": "Which term matches this definition?",
        "h": "“2^host bits − 2 (network and broadcast are reserved)”",
        "o": [
-        "/64 (IPv6)",
-        "IPAM",
-        "Multicast range",
-        "Usable hosts"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Usable hosts — 2^host bits − 2 (network and broadcast are reserved).",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“/64 (IPv6)” means: The standard IPv6 subnet size used by SLAAC.",
         "1": "“IPAM” means: IP address management: the record of which subnet is used for what.",
@@ -7750,13 +7954,13 @@
        "q": "Which term matches this definition?",
        "h": "“127.0.0.0/8 (::1 in IPv6): the host talking to itself”",
        "o": [
-        "Classful addressing",
-        "Default gateway",
-        "/64 (IPv6)",
-        "Loopback"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Loopback — 127.0.0.0/8 (::1 in IPv6): the host talking to itself.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Classful addressing” means: Old A/B/C classes decided by the first bits; replaced by CIDR.",
         "1": "“Default gateway” means: The router a host sends traffic to when the destination is remote.",
@@ -7786,13 +7990,13 @@
        "q": "Which term matches this definition?",
        "h": "“IP address management: the record of which subnet is used for what”",
        "o": [
-        "Default gateway",
-        "Multicast range",
-        "Usable hosts",
-        "IPAM"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "IPAM — IP address management: the record of which subnet is used for what.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Default gateway” means: The router a host sends traffic to when the destination is remote.",
         "1": "“Multicast range” means: 224.0.0.0/4: one-to-group traffic.",
@@ -7822,13 +8026,13 @@
        "q": "Which term matches this definition?",
        "h": "“Cloud metadata address; requests to it from a server can mean SSRF”",
        "o": [
-        "/64 (IPv6)",
-        "Octet",
-        "Loopback",
-        "169.254.169.254"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "169.254.169.254 — Cloud metadata address; requests to it from a server can mean SSRF.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“/64 (IPv6)” means: The standard IPv6 subnet size used by SLAAC.",
         "1": "“Octet” means: 8 bits; an IPv4 address has four.",
@@ -8622,13 +8826,13 @@
        "q": "Which term matches this definition?",
        "h": "“The switch's map of MAC address to port, built by flood-and-learn”",
        "o": [
-        "Administrative distance",
-        "Access port",
-        "Root bridge",
-        "MAC/CAM table"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "MAC/CAM table — The switch's map of MAC address to port, built by flood-and-learn.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Administrative distance” means: Trust ranking between routing sources; lower wins.",
         "1": "“Access port” means: Carries one VLAN, untagged, to an end device.",
@@ -8659,13 +8863,13 @@
        "q": "Which term matches this definition?",
        "h": "“A segment where frames can collide; one per switch port”",
        "o": [
-        "MAC/CAM table",
-        "Root bridge",
-        "VLAN",
-        "Collision domain"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Collision domain — A segment where frames can collide; one per switch port.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“MAC/CAM table” means: The switch's map of MAC address to port, built by flood-and-learn.",
         "1": "“Root bridge” means: The switch with the lowest Bridge ID; centre of the spanning tree.",
@@ -8695,13 +8899,13 @@
        "q": "Which term matches this definition?",
        "h": "“A logical Layer-2 segment on a switch (802.1Q ID 1-4094)”",
        "o": [
-        "Collision domain",
-        "Trunk port",
-        "Inter-VLAN routing",
-        "VLAN"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "VLAN — A logical Layer-2 segment on a switch (802.1Q ID 1-4094).",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Collision domain” means: A segment where frames can collide; one per switch port.",
         "1": "“Trunk port” means: Carries many VLANs between switches, 802.1Q tagged.",
@@ -8732,13 +8936,13 @@
        "q": "Which term matches this definition?",
        "h": "“Carries many VLANs between switches, 802.1Q tagged”",
        "o": [
-        "BPDU Guard",
-        "Native VLAN",
-        "Trunk port",
-        "Inter-VLAN routing"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Trunk port — Carries many VLANs between switches, 802.1Q tagged.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“BPDU Guard” means: Err-disables an access port that receives a BPDU.",
         "1": "“Native VLAN” means: The one VLAN sent untagged on a trunk.",
@@ -8769,13 +8973,13 @@
        "q": "Which term matches this definition?",
        "h": "“Cisco protocol that auto-negotiates trunks; disable on user ports”",
        "o": [
-        "DTP",
-        "Broadcast domain",
-        "Port security",
-        "Inter-VLAN routing"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "DTP — Cisco protocol that auto-negotiates trunks; disable on user ports.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“DTP” means: Cisco protocol that auto-negotiates trunks; disable on user ports.",
         "1": "“Broadcast domain” means: The reach of a broadcast; one per VLAN.",
@@ -8805,13 +9009,13 @@
        "q": "Which term matches this definition?",
        "h": "“The switch with the lowest Bridge ID; centre of the spanning tree”",
        "o": [
-        "Root bridge",
-        "Collision domain",
-        "VLAN",
-        "Port security"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Root bridge — The switch with the lowest Bridge ID; centre of the spanning tree.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Root bridge” means: The switch with the lowest Bridge ID; centre of the spanning tree.",
         "1": "“Collision domain” means: A segment where frames can collide; one per switch port.",
@@ -8842,13 +9046,13 @@
        "q": "Which term matches this definition?",
        "h": "“Err-disables an access port that receives a BPDU”",
        "o": [
-        "Broadcast domain",
-        "BPDU Guard",
-        "Default route",
-        "Administrative distance"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "BPDU Guard — Err-disables an access port that receives a BPDU.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Broadcast domain” means: The reach of a broadcast; one per VLAN.",
         "1": "“BPDU Guard” means: Err-disables an access port that receives a BPDU.",
@@ -8878,13 +9082,13 @@
        "q": "Which term matches this definition?",
        "h": "“A router prefers the most specific matching route”",
        "o": [
-        "BPDU Guard",
-        "Longest-prefix match",
-        "Access port",
-        "Inter-VLAN routing"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Longest-prefix match — A router prefers the most specific matching route.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“BPDU Guard” means: Err-disables an access port that receives a BPDU.",
         "1": "“Longest-prefix match” means: A router prefers the most specific matching route.",
@@ -8915,13 +9119,13 @@
        "q": "Which term matches this definition?",
        "h": "“Link-state interior routing protocol, inside one AS”",
        "o": [
-        "Inter-VLAN routing",
-        "BPDU",
-        "OSPF",
-        "BGP"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "OSPF — Link-state interior routing protocol, inside one AS.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Inter-VLAN routing” means: Layer-3 forwarding between VLANs (router-on-a-stick or SVI).",
         "1": "“BPDU” means: Spanning-tree message switches exchange to build the tree.",
@@ -8952,13 +9156,13 @@
        "q": "Which term matches this definition?",
        "h": "“Signed record of which AS may originate a prefix; defends against hijacks”",
        "o": [
-        "Root bridge",
-        "Inter-VLAN routing",
-        "RPKI / ROA",
-        "OSPF"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "RPKI / ROA — Signed record of which AS may originate a prefix; defends against hijacks.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Root bridge” means: The switch with the lowest Bridge ID; centre of the spanning tree.",
         "1": "“Inter-VLAN routing” means: Layer-3 forwarding between VLANs (router-on-a-stick or SVI).",
@@ -8989,13 +9193,13 @@
        "q": "Which term matches this definition?",
        "h": "“Limits MAC addresses per port; stops MAC flooding”",
        "o": [
-        "Native VLAN",
-        "DTP",
-        "Port security",
-        "MAC/CAM table"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Port security — Limits MAC addresses per port; stops MAC flooding.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Native VLAN” means: The one VLAN sent untagged on a trunk.",
         "1": "“DTP” means: Cisco protocol that auto-negotiates trunks; disable on user ports.",
@@ -9026,13 +9230,13 @@
        "q": "Which term matches this definition?",
        "h": "“Reaching another VLAN by switch spoofing or double tagging”",
        "o": [
-        "Metric",
-        "VLAN hopping",
-        "Root Guard",
-        "Autonomous system (AS)"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "VLAN hopping — Reaching another VLAN by switch spoofing or double tagging.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Metric” means: The cost a routing protocol uses to choose between paths.",
         "1": "“VLAN hopping” means: Reaching another VLAN through switch spoofing or double tagging.",
@@ -9063,13 +9267,13 @@
        "q": "Which term matches this definition?",
        "h": "“Switch virtual interface: a VLAN's gateway on a layer-3 switch”",
        "o": [
-        "Router-on-a-stick",
-        "BGP hijack / route leak",
-        "SVI",
-        "Static route"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "SVI — Switch virtual interface: a VLAN's gateway on a layer-3 switch.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Router-on-a-stick” means: One router port with a sub-interface per VLAN over a trunk.",
         "1": "“BGP hijack / route leak” means: Announcing someone else's prefix / passing on routes you should not.",
@@ -9100,13 +9304,13 @@
        "q": "Which term matches this definition?",
        "h": "“A route an administrator entered by hand”",
        "o": [
-        "Metric",
-        "Autonomous system (AS)",
-        "BGP hijack / route leak",
-        "Static route"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Static route — A route an administrator entered by hand.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Metric” means: The cost a routing protocol uses to choose between paths.",
         "1": "“Autonomous system (AS)” means: A network under one routing policy, identified by an ASN.",
@@ -9137,13 +9341,13 @@
        "q": "Which term matches this definition?",
        "h": "“A network under one routing policy, identified by an ASN”",
        "o": [
-        "802.1Q tag",
-        "Router-on-a-stick",
-        "Autonomous system (AS)",
-        "Double tagging"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Autonomous system (AS) — A network under one routing policy, identified by an ASN.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“802.1Q tag” means: 4-byte VLAN tag inserted into frames on a trunk.",
         "1": "“Router-on-a-stick” means: One router port with a sub-interface per VLAN over a trunk.",
@@ -9174,13 +9378,13 @@
        "q": "Which term matches this definition?",
        "h": "“Stops a port from becoming the path to a new STP root bridge”",
        "o": [
-        "Double tagging",
-        "Root Guard",
-        "Router-on-a-stick",
-        "Static route"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Root Guard — Stops a port from becoming the path to a new STP root bridge.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Double tagging” means: Two 802.1Q tags; the first switch strips one and forwards by the other.",
         "1": "“Root Guard” means: Stops a port from becoming the path to a new STP root bridge.",
@@ -10255,6 +10459,114 @@
         "2": "Alerts can be lost, but the outage is the risk.",
         "3": "Updates aren't the issue."
        }
+      },
+      {
+       "t": "mc",
+       "q": "An A record maps a hostname to an:",
+       "o": [
+        "IPv6 address",
+        "Mail server",
+        "IPv4 address",
+        "Text string"
+       ],
+       "a": 2,
+       "w": ""
+      },
+      {
+       "t": "mc",
+       "q": "TLS provides confidentiality, integrity and:",
+       "o": [
+        "Availability",
+        "Raw speed",
+        "Free routing",
+        "Authentication"
+       ],
+       "a": 3,
+       "w": ""
+      },
+      {
+       "t": "mc",
+       "q": "SSL/TLS inspection at a gateway works by:",
+       "o": [
+        "Blocking all TLS traffic",
+        "Ignoring the traffic",
+        "Decrypt, then re-encrypt",
+        "Only reading the HTTP"
+       ],
+       "a": 2,
+       "w": ""
+      },
+      {
+       "t": "mc",
+       "q": "A surge of POST requests to /login usually signals:",
+       "o": [
+        "Credential stuffing",
+        "A load balancer failing",
+        "Normal browsing",
+        "DNS tunneling"
+       ],
+       "a": 0,
+       "w": ""
+      },
+      {
+       "t": "mc",
+       "q": "SSH is used chiefly for:",
+       "o": [
+        "General web browsing",
+        "Sending the mail",
+        "DNS lookups",
+        "Secure remote shell"
+       ],
+       "a": 3,
+       "w": ""
+      },
+      {
+       "t": "mc",
+       "q": "Email spoofing is mitigated by deploying:",
+       "o": [
+        "SSH key pairs",
+        "ICMP filters",
+        "SPF/DKIM/DMARC",
+        "FTP over TLS"
+       ],
+       "a": 2,
+       "w": ""
+      },
+      {
+       "t": "mc",
+       "q": "HTTP status 404 indicates the resource was:",
+       "o": [
+        "A server error",
+        "Not found",
+        "A redirect",
+        "Successfully served"
+       ],
+       "a": 1,
+       "w": ""
+      },
+      {
+       "t": "mc",
+       "q": "ICMP tunneling is suspicious because ICMP was designed for:",
+       "o": [
+        "Encrypting data",
+        "Sending email",
+        "Web transfers",
+        "Diagnostics only"
+       ],
+       "a": 3,
+       "w": ""
+      },
+      {
+       "t": "mc",
+       "q": "To actively block an attack inline, you place an:",
+       "o": [
+        "IPS device",
+        "IDS sensor",
+        "Proxy only",
+        "LB pair"
+       ],
+       "a": 0,
+       "w": ""
       }
      ]
     },
@@ -10638,6 +10950,42 @@
         "1": "Subnet size doesn't limit logins.",
         "3": "RAM doesn't limit logins."
        }
+      },
+      {
+       "t": "mc",
+       "q": "The best layered defense for a login page against stuffing is:",
+       "o": [
+        "A single proxy only",
+        "MFA + rate limits",
+        "FTP plus ICMP filters",
+        "Only an IDS sensor"
+       ],
+       "a": 1,
+       "w": ""
+      },
+      {
+       "t": "mc",
+       "q": "A stateful firewall alone can't stop an attack inside HTTPS because it:",
+       "o": [
+        "Simply runs too fast",
+        "Has no rules loaded",
+        "Uses only UDP ports",
+        "Can't see payload"
+       ],
+       "a": 3,
+       "w": ""
+      },
+      {
+       "t": "mc",
+       "q": "Which pairing of service to port is correct?",
+       "o": [
+        "SSH = 21",
+        "FTP = 21",
+        "DNS = 25",
+        "HTTP = 443"
+       ],
+       "a": 1,
+       "w": ""
       }
      ]
     },
@@ -10703,18 +11051,13 @@
        "t": "mc",
        "q": "SSH on port 22 is seen tunneling RDP. The security concern is:",
        "o": [
-        "SSH is suspicious on a corporate network whatever port it uses",
-        "Port-forwarding can bypass firewall rules by wrapping protocols",
-        "RDP cannot be tunnelled over SSH, so the log must be wrong",
-        "It is DNS traffic that happens to be using TCP port 22"
+        "SSH is always malicious on a corporate network, whatever the port it uses",
+        "Port-forwarding can bypass firewall controls by wrapping other protocols",
+        "RDP cannot be tunnelled, so the log is wrong",
+        "It is just DNS traffic using port 22"
        ],
        "a": 1,
-       "w": "SSH tunnels can smuggle blocked protocols past perimeter rules.",
-       "wn": {
-        "0": "SSH is normal admin traffic.",
-        "2": "RDP can be tunnelled.",
-        "3": "It is SSH, not DNS."
-       }
+       "w": "SSH tunnels can smuggle blocked protocols past perimeter rules."
       },
       {
        "t": "mc",
@@ -10851,6 +11194,30 @@
         "2": "It can carry data.",
         "3": "Same mistake as the first option."
        }
+      },
+      {
+       "t": "mc",
+       "q": "A capture shows repeated TXT-record DNS queries with long random subdomains to one domain. This suggests:",
+       "o": [
+        "Normal browsing by the user's web browser",
+        "DNS tunneling / exfiltration",
+        "A DHCP lease renewal for the host",
+        "An ARP scan of the local subnet"
+       ],
+       "a": 1,
+       "w": "Encoded data in DNS queries is a classic covert channel."
+      },
+      {
+       "t": "mc",
+       "q": "TLS provides confidentiality and integrity; the certificate additionally provides:",
+       "o": [
+        "Faster connection speed for clients",
+        "Server authentication (identity)",
+        "A new public IP address for the server",
+        "Port forwarding through the firewall"
+       ],
+       "a": 1,
+       "w": ""
       }
      ]
     },
@@ -10866,13 +11233,13 @@
        "q": "Which term matches this definition?",
        "h": "“Domain Name System: turns names into IP addresses (UDP/TCP 53)”",
        "o": [
-        "Authoritative server / TLD",
-        "DNS",
-        "HTTP status codes",
-        "SPF / DKIM / DMARC"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "DNS — Domain Name System: turns names into IP addresses (UDP/TCP 53).",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Authoritative server / TLD” means: Holds the real records for a domain / the top-level zone such as .com or .eg.",
         "1": "“DNS” means: Resolves names to addresses; A, AAAA, CNAME, MX and TXT records.",
@@ -10902,13 +11269,13 @@
        "q": "Which term matches this definition?",
        "h": "“Holds the real records for a domain / the top-level zone such as .com or .eg”",
        "o": [
-        "SPF / DKIM / DMARC",
-        "Authoritative server / TLD",
-        "SMTP / POP3 / IMAP",
-        "HTTP status codes"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Authoritative server / TLD — Holds the real records for a domain / the top-level zone such as .com or .eg.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“SPF / DKIM / DMARC” means: Sender IP allowed? / message signed? / policy that ties both to the visible From domain.",
         "1": "“Authoritative server / TLD” means: Holds the real records for a domain / the top-level zone such as .com or .eg.",
@@ -10938,13 +11305,13 @@
        "q": "Which term matches this definition?",
        "h": "“Hiding data inside DNS queries and answers to slip it past controls”",
        "o": [
-        "HTTP status codes",
-        "Recursive resolver",
-        "DNS tunnelling",
-        "HTTP methods"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "DNS tunnelling — Hiding data inside DNS queries and answers to slip it past controls.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“HTTP status codes” means: 2xx success, 3xx redirect, 4xx client error (401, 403, 404), 5xx server error.",
         "1": "“Recursive resolver” means: The server that walks root, TLD and authoritative servers on the client's behalf.",
@@ -10974,13 +11341,13 @@
        "q": "Which term matches this definition?",
        "h": "“2xx success, 3xx redirect, 4xx client error (401, 403, 404), 5xx server error”",
        "o": [
-        "HTTP status codes",
-        "DNS",
-        "HTTP methods",
-        "Authoritative server / TLD"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "HTTP status codes — 2xx success, 3xx redirect, 4xx client error (401, 403, 404), 5xx server error.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“HTTP status codes” means: 2xx success, 3xx redirect, 4xx client error (401, 403, 404), 5xx server error.",
         "1": "“DNS” means: Resolves names to addresses; A, AAAA, CNAME, MX and TXT records.",
@@ -11010,13 +11377,13 @@
        "q": "Which term matches this definition?",
        "h": "“Sends mail between servers (25, 587) / downloads mail / syncs mail on the server”",
        "o": [
-        "SPF / DKIM / DMARC",
-        "A, AAAA, CNAME, MX, TXT",
-        "HTTP methods",
-        "SMTP / POP3 / IMAP"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "SMTP / POP3 / IMAP — Sends mail between servers (25, 587) / downloads mail / syncs mail on the server.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“SPF / DKIM / DMARC” means: Sender IP allowed? / message signed? / policy that ties both to the visible From domain.",
         "1": "“A, AAAA, CNAME, MX, TXT” means: IPv4 address, IPv6 address, alias, mail server, free text (SPF, verification).",
@@ -11046,13 +11413,13 @@
        "q": "Which term matches this definition?",
        "h": "“Encrypted remote shell on TCP 22; replaces Telnet (23), which sends everything in clear”",
        "o": [
-        "SSH tunnelling (-L / -R / -D)",
-        "FTP / TFTP / SFTP",
-        "SSH",
-        "ICMP"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "SSH — Encrypted remote shell on TCP 22; replaces Telnet (23), which sends everything in clear.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“SSH tunnelling (-L / -R / -D)” means: Carries other traffic inside SSH: local, remote or dynamic (SOCKS) forwarding.",
         "1": "“FTP / TFTP / SFTP” means: Clear-text file transfer (21) / no-auth UDP transfer (69) / file transfer over SSH.",
@@ -11083,13 +11450,13 @@
        "q": "Which term matches this definition?",
        "h": "“Clear-text file transfer (21) / no-auth UDP transfer (69) / file transfer over SSH”",
        "o": [
-        "ICMP",
-        "DHCP",
-        "NTP",
-        "FTP / TFTP / SFTP"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "FTP / TFTP / SFTP — Clear-text file transfer (21) / no-auth UDP transfer (69) / file transfer over SSH.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“ICMP” means: Error and diagnostic messages: ping (echo) and traceroute (time exceeded).",
         "1": "“DHCP” means: Hands out IP config automatically.",
@@ -11119,13 +11486,13 @@
        "q": "Which term matches this definition?",
        "h": "“Remote Desktop Protocol on TCP 3389; a favourite target for brute force”",
        "o": [
-        "NTP",
-        "Syslog",
-        "RDP",
-        "SMB"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "RDP — Remote Desktop Protocol on TCP 3389; a favourite target for brute force.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“NTP” means: Network Time Protocol (UDP 123): keeps clocks in sync so log timelines line up.",
         "1": "“Syslog” means: The standard transport for logs (UDP/TCP 514, TLS 6514).",
@@ -11155,13 +11522,13 @@
        "q": "Which term matches this definition?",
        "h": "“Monitors network devices (UDP 161); v1/v2c community strings travel in clear”",
        "o": [
-        "FTP / TFTP / SFTP",
-        "SSH",
-        "SNMP",
-        "Syslog"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "SNMP — Monitors network devices (UDP 161); v1/v2c community strings travel in clear.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“FTP / TFTP / SFTP” means: Clear-text file transfer (21) / no-auth UDP transfer (69) / file transfer over SSH.",
         "1": "“SSH” means: Encrypted remote shell on TCP 22; replaces Telnet (23), which sends everything in clear.",
@@ -11192,13 +11559,13 @@
        "q": "Which term matches this definition?",
        "h": "“The standard way devices send logs (UDP/TCP 514, TLS 6514)”",
        "o": [
-        "FTP / TFTP / SFTP",
-        "ICMP",
-        "Syslog",
-        "SSH"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Syslog — The standard way devices send logs (UDP/TCP 514, TLS 6514).",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“FTP / TFTP / SFTP” means: Clear-text file transfer (21) / no-auth UDP transfer (69) / file transfer over SSH.",
         "1": "“ICMP” means: Error and diagnostic messages: ping (echo) and traceroute (time exceeded).",
@@ -11228,13 +11595,13 @@
        "q": "Which term matches this definition?",
        "h": "“Directory queries (389, ____S 636) / ticket-based Windows authentication (88)”",
        "o": [
-        "WPA2 / WPA3",
-        "DoH / DoT",
-        "RADIUS / TACACS+",
-        "LDAP / Kerberos"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "LDAP / Kerberos — Directory queries (389, LDAPS 636) / ticket-based Windows authentication (88).",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“WPA2 / WPA3” means: Wi-Fi security: PSK four-way handshake / SAE that resists offline guessing.",
         "1": "“DoH / DoT” means: DNS over HTTPS (443) / DNS over TLS (853): private, but hidden from DNS logs.",
@@ -11265,13 +11632,13 @@
        "q": "Which term matches this definition?",
        "h": "“Central AAA for network access (UDP 1812) / for device admin (TCP 49)”",
        "o": [
-        "IDS / IPS",
-        "LLMNR / NBT-NS / mDNS",
-        "IPsec / IKE / ESP",
-        "RADIUS / TACACS+"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "RADIUS / TACACS+ — Central AAA for network access (UDP 1812) / for device admin (TCP 49).",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“IDS / IPS” means: Passive copy that alerts / inline device that can drop traffic.",
         "1": "“LLMNR / NBT-NS / mDNS” means: Local name fallbacks that trust any reply; abused to capture NTLM hashes.",
@@ -11301,13 +11668,13 @@
        "q": "Which term matches this definition?",
        "h": "“DNS over HTTPS (443) / DNS over TLS (853): private, but hidden from DNS logs”",
        "o": [
-        "IPsec / IKE / ESP",
-        "LDAP / Kerberos",
-        "DoH / DoT",
-        "WPA2 / WPA3"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "DoH / DoT — DNS over HTTPS (443) / DNS over TLS (853): private, but hidden from DNS logs.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“IPsec / IKE / ESP” means: Network-layer VPN / key exchange (UDP 500, 4500) / the encrypted payload.",
         "1": "“LDAP / Kerberos” means: Directory queries (389, LDAPS 636) / ticket-based Windows authentication (88).",
@@ -11338,13 +11705,13 @@
        "q": "Which term matches this definition?",
        "h": "“Wi-Fi security: PSK four-way handshake / SAE that resists offline guessing”",
        "o": [
-        "WPA2 / WPA3",
-        "BGP / OSPF",
-        "DoH / DoT",
-        "Proxy / load balancer"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "WPA2 / WPA3 — Wi-Fi security: PSK four-way handshake / SAE that resists offline guessing.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“WPA2 / WPA3” means: Wi-Fi security: PSK four-way handshake / SAE that resists offline guessing.",
         "1": "“BGP / OSPF” means: Routing between organisations (TCP 179) / routing inside one organisation.",
@@ -11375,13 +11742,13 @@
        "q": "Which term matches this definition?",
        "h": "“Watches a copy and alerts / sits inline and can drop traffic”",
        "o": [
-        "WPA2 / WPA3",
-        "Proxy / load balancer",
-        "IDS / IPS",
-        "Stateful firewall / NGFW"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "IDS / IPS — Watches a copy and alerts / sits inline and can drop traffic.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“WPA2 / WPA3” means: Wi-Fi security: PSK four-way handshake / SAE that resists offline guessing.",
         "1": "“Proxy / load balancer” means: Forwards requests for clients or servers / spreads traffic across servers.",
@@ -12177,13 +12544,13 @@
        "q": "Which term matches this definition?",
        "h": "“The wireless network name an AP advertises”",
        "o": [
-        "802.1X",
-        "SSID",
-        "CCMP / GCMP-256",
-        "Evil twin"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "SSID — The wireless network name an AP advertises.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“802.1X” means: Port-based access control: supplicant, authenticator, RADIUS.",
         "1": "“SSID” means: The wireless network name an AP advertises.",
@@ -12214,13 +12581,13 @@
        "q": "Which term matches this definition?",
        "h": "“The frame an AP broadcasts to announce itself”",
        "o": [
-        "Deauth attack",
-        "HSTS",
-        "BSSID",
-        "Beacon"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Beacon — The frame an AP broadcasts to announce itself.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Deauth attack” means: Forged deauthentication frames that disconnect clients.",
         "1": "“HSTS” means: Header forcing HTTPS; preload protects the first visit.",
@@ -12251,13 +12618,13 @@
        "q": "Which term matches this definition?",
        "h": "“Auth and key-management method: 1 802.1X, 2 PSK, 8 SAE, 18 OWE”",
        "o": [
-        "AKM suite",
-        "RSN IE",
-        "4-way handshake",
-        "HSTS"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "AKM suite — Auth and key-management method: 1 802.1X, 2 PSK, 8 SAE, 18 OWE.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“AKM suite” means: Auth and key-management method: 1 802.1X, 2 PSK, 8 SAE, 18 OWE.",
         "1": "“RSN IE” means: Element in a beacon that names the cipher and auth (AKM) suite.",
@@ -12288,13 +12655,13 @@
        "q": "Which term matches this definition?",
        "h": "“Protected Management Frames; stops spoofed deauths”",
        "o": [
-        "CCMP / GCMP-256",
-        "AKM suite",
-        "WEP / WPA / WPA2 / WPA3",
-        "PMF (802.11w)"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "PMF (802.11w) — Protected Management Frames; stops spoofed deauths.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“CCMP / GCMP-256” means: AES modes: CCMP-128 (WPA2/WPA3-Personal), GCMP-256 (WPA3-Ent 192-bit).",
         "1": "“AKM suite” means: Auth and key-management method: 1 802.1X, 2 PSK, 8 SAE, 18 OWE.",
@@ -12325,13 +12692,13 @@
        "q": "Which term matches this definition?",
        "h": "“AES modes: ____-128 (WPA2/WPA3-Personal), ____ (WPA3-Ent 192-bit)”",
        "o": [
-        "IKE / IKEv2",
-        "CCMP / GCMP-256",
-        "SSID",
-        "AKM suite"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "CCMP / GCMP-256 — AES modes: CCMP-128 (WPA2/WPA3-Personal), GCMP-256 (WPA3-Ent 192-bit).",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“IKE / IKEv2” means: IPsec key exchange on UDP 500.",
         "1": "“CCMP / GCMP-256” means: AES modes: CCMP-128 (WPA2/WPA3-Personal), GCMP-256 (WPA3-Ent 192-bit).",
@@ -12362,13 +12729,13 @@
        "q": "Which term matches this definition?",
        "h": "“Opportunistic Wireless Encryption: encryption without authentication”",
        "o": [
-        "OWE",
-        "WEP / WPA / WPA2 / WPA3",
-        "BSSID",
-        "PMF (802.11w)"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "OWE — Opportunistic Wireless Encryption: encryption without authentication.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“OWE” means: Opportunistic Wireless Encryption: encryption without authentication.",
         "1": "“WEP / WPA / WPA2 / WPA3” means: The wireless encryption generations, oldest to current.",
@@ -12399,13 +12766,13 @@
        "q": "Which term matches this definition?",
        "h": "“Certificate-based EAP method; nothing to phish”",
        "o": [
-        "NAT-T",
-        "EAP-TLS",
-        "Deauth attack",
-        "OWE"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "EAP-TLS — Certificate-based EAP method; nothing to phish.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“NAT-T” means: Wraps ESP in UDP 4500 to cross NAT.",
         "1": "“EAP-TLS” means: Certificate-based EAP method; nothing to phish.",
@@ -12436,13 +12803,13 @@
        "q": "Which term matches this definition?",
        "h": "“Forged deauthentication frames that disconnect clients”",
        "o": [
-        "Deauth attack",
-        "KRACK",
-        "Beacon",
-        "SSID"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Deauth attack — Forged deauthentication frames that disconnect clients.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Deauth attack” means: Forged deauthentication frames that disconnect clients.",
         "1": "“KRACK” means: Key-reinstallation attack against the WPA2 handshake (2017).",
@@ -12473,13 +12840,13 @@
        "q": "Which term matches this definition?",
        "h": "“IPsec key exchange on UDP 500”",
        "o": [
-        "EAP-TLS",
-        "Evil twin",
-        "IKE / IKEv2",
-        "Beacon"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "IKE / IKEv2 — IPsec key exchange on UDP 500.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“EAP-TLS” means: Certificate-based EAP method; nothing to phish.",
         "1": "“Evil twin” means: A rogue AP copying a trusted SSID (ATT&CK T1557.004).",
@@ -12510,13 +12877,13 @@
        "q": "Which term matches this definition?",
        "h": "“Wraps ESP in UDP 4500 to cross NAT”",
        "o": [
-        "Beacon",
-        "EAP-TLS",
-        "ESP / AH",
-        "NAT-T"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "NAT-T — Wraps ESP in UDP 4500 to cross NAT.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Beacon” means: The frame an AP broadcasts to announce itself.",
         "1": "“EAP-TLS” means: Certificate-based EAP method; nothing to phish.",
@@ -12547,13 +12914,13 @@
        "q": "Which term matches this definition?",
        "h": "“Header forcing HTTPS; preload protects the first visit”",
        "o": [
-        "CCMP / GCMP-256",
-        "NAT-T",
-        "HSTS",
-        "RSN IE"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "HSTS — Header forcing HTTPS; preload protects the first visit.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“CCMP / GCMP-256” means: AES modes: CCMP-128 (WPA2/WPA3-Personal), GCMP-256 (WPA3-Ent 192-bit).",
         "1": "“NAT-T” means: Wraps ESP in UDP 4500 to cross NAT.",
@@ -12583,13 +12950,13 @@
        "q": "Which term matches this definition?",
        "h": "“Wi-Fi Protected Setup: PIN-based pairing that can be brute-forced”",
        "o": [
-        "RADIUS server",
-        "Rogue AP",
-        "WPS",
-        "SSL stripping"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "WPS — Wi-Fi Protected Setup: PIN-based pairing that can be brute-forced.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“RADIUS server” means: Authentication server that accepts or rejects 802.1X requests.",
         "1": "“Rogue AP” means: An access point connected without approval.",
@@ -12620,13 +12987,13 @@
        "q": "Which term matches this definition?",
        "h": "“Message integrity code that proves a handshake message is genuine”",
        "o": [
-        "MIC",
-        "WireGuard",
-        "RADIUS server",
-        "WIDS / WIPS"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "MIC — Message integrity code that proves a handshake message is genuine.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“MIC” means: Message integrity code that proves a handshake message is genuine.",
         "1": "“WireGuard” means: Modern, lightweight VPN protocol over UDP.",
@@ -12657,13 +13024,13 @@
        "q": "Which term matches this definition?",
        "h": "“Authentication server that accepts or rejects 802.1X requests”",
        "o": [
-        "Tunnel / transport mode",
-        "RADIUS server",
-        "EAPOL",
-        "Site-to-site / remote-access VPN"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "RADIUS server — Authentication server that accepts or rejects 802.1X requests.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Tunnel / transport mode” means: Wraps the whole packet / protects only the payload (IPsec).",
         "1": "“RADIUS server” means: Authentication server that accepts or rejects 802.1X requests.",
@@ -12694,13 +13061,13 @@
        "q": "Which term matches this definition?",
        "h": "“Wireless intrusion detection / prevention”",
        "o": [
-        "RADIUS server",
-        "WIDS / WIPS",
-        "Tunnel / transport mode",
-        "Supplicant / authenticator"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "WIDS / WIPS — Wireless intrusion detection / prevention.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“RADIUS server” means: Authentication server that accepts or rejects 802.1X requests.",
         "1": "“WIDS / WIPS” means: Wireless intrusion detection / prevention.",
@@ -12731,13 +13098,13 @@
        "q": "Which term matches this definition?",
        "h": "“Downgrading a victim from HTTPS to HTTP on the path”",
        "o": [
-        "SSL stripping",
-        "WPS",
-        "WireGuard",
-        "WIDS / WIPS"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "SSL stripping — Downgrading a victim from HTTPS to HTTP on the path.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“SSL stripping” means: Downgrading a victim from HTTPS to HTTP on the path.",
         "1": "“WPS” means: Wi-Fi Protected Setup: PIN-based pairing that can be brute-forced.",
@@ -12768,13 +13135,13 @@
        "q": "Which term matches this definition?",
        "h": "“Joins two networks / connects one user to the network”",
        "o": [
-        "EAPOL",
-        "Site-to-site / remote-access VPN",
-        "SSL stripping",
-        "WireGuard"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Site-to-site / remote-access VPN — Joins two networks / connects one user to the network.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“EAPOL” means: EAP over LAN: carries the 4-way handshake and 802.1X messages.",
         "1": "“Site-to-site / remote-access VPN” means: Connects two networks / connects one user to the network.",
@@ -13457,6 +13824,78 @@
         "2": "135 hops is impossible.",
         "3": "TTL drops each hop."
        }
+      },
+      {
+       "t": "mc",
+       "q": "The TCP three-way handshake is:",
+       "o": [
+        "SYN, ACK, SYN-ACK",
+        "SYN-ACK, SYN, ACK",
+        "SYN, SYN-ACK, ACK",
+        "SYN, SYN-ACK, RST"
+       ],
+       "a": 2,
+       "w": ""
+      },
+      {
+       "t": "mc",
+       "q": "A /24 subnet provides how many usable host addresses?",
+       "o": [
+        "512",
+        "256",
+        "254",
+        "255"
+       ],
+       "a": 2,
+       "w": ""
+      },
+      {
+       "t": "mc",
+       "q": "DNS most commonly runs over which transport and port?",
+       "o": [
+        "UDP 53",
+        "TCP 853",
+        "UDP 67",
+        "UDP 123"
+       ],
+       "a": 0,
+       "w": ""
+      },
+      {
+       "t": "mc",
+       "q": "WPA3 improves on WPA2 mainly by adding:",
+       "o": [
+        "PMF for WPA2",
+        "Longer PSKs",
+        "SAE handshake",
+        "TKIP ciphers"
+       ],
+       "a": 2,
+       "w": ""
+      },
+      {
+       "t": "mc",
+       "q": "Which is a valid RFC 1918 private range?",
+       "o": [
+        "192.168.0.0/16",
+        "172.32.0.0/12",
+        "169.254.0.0/16",
+        "100.64.0.0/10"
+       ],
+       "a": 0,
+       "w": ""
+      },
+      {
+       "t": "mc",
+       "q": "TTL in the IP header exists mainly to:",
+       "o": [
+        "Prevent packets looping forever",
+        "Measure the round-trip time of each packet",
+        "Limit how long fragments wait for reassembly",
+        "Expire stale ARP entries on the routers"
+       ],
+       "a": 0,
+       "w": ""
       }
      ]
     },
@@ -13762,13 +14201,13 @@
        "q": "Which term matches this definition?",
        "h": "“7-layer reference for how data moves”",
        "o": [
-        "Port",
-        "Firewall",
-        "OSI model",
-        "VLAN"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "OSI model — 7-layer reference for how data moves.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Port” means: A numbered service endpoint (80/443/22).",
         "1": "“Firewall” means: Filters traffic by rules.",
@@ -13799,13 +14238,13 @@
        "q": "Which term matches this definition?",
        "h": "“Splitting an IP range; /24 = 256 addrs”",
        "o": [
-        "Subnet / CIDR",
-        "Port",
-        "VLAN",
-        "NAT"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Subnet / CIDR — Splitting an IP range; /24 = 256 addrs.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Subnet / CIDR” means: Splitting an IP range; /24 = 256 addrs.",
         "1": "“Port” means: A numbered service endpoint (80/443/22).",
@@ -13835,13 +14274,13 @@
        "q": "Which term matches this definition?",
        "h": "“Maps private IPs to a public one”",
        "o": [
-        "NAT",
-        "ARP",
-        "Firewall",
-        "DNS"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "NAT — Maps private IPs to a public one.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“NAT” means: Maps private IPs to a public one.",
         "1": "“ARP” means: Maps an IP to a MAC on the LAN.",
@@ -13853,13 +14292,13 @@
        "t": "mc",
        "q": "What does “ARP” mean?",
        "o": [
-        "Maps an IP to a MAC on the LAN",
-        "Splitting an IP range; /24 = 256 addrs",
-        "Detects / blocks malicious traffic",
-        "Hands out IP config automatically"
+        "Switch map of MAC address to port, learned from sources",
+        "Resolves an IP to a MAC on the local segment; no authentication",
+        "Public IP:port + time -> NAT log -> private IP -> DHCP lease -> host",
+        "Neighbour discovery; RA/NA replace ARP in IPv6"
        ],
-       "a": 0,
-       "w": "ARP — Maps an IP to a MAC on the LAN.",
+       "a": 1,
+       "w": "ARP — Resolves an IP to a MAC on the local segment; no authentication.",
        "wn": {
         "0": "That definition describes “ARP”.",
         "1": "That definition describes “Subnet / CIDR”.",
@@ -13871,13 +14310,13 @@
        "q": "Which term matches this definition?",
        "h": "“Resolves names to IP addresses”",
        "o": [
-        "DNS",
-        "DHCP",
-        "VLAN",
-        "IDS / IPS"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "DNS — Resolves names to IP addresses.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“DNS” means: Resolves names to addresses; A, AAAA, CNAME, MX and TXT records.",
         "1": "“DHCP” means: Hands out IP config automatically.",
@@ -13889,13 +14328,13 @@
        "t": "mc",
        "q": "What does “DHCP” mean?",
        "o": [
-        "SYN, SYN-ACK, ACK to open TCP",
-        "Filters traffic by rules",
-        "Maps an IP to a MAC on the LAN",
-        "Hands out IP config automatically"
+        "Remote Desktop Protocol on TCP 3389; a favourite target for brute force",
+        "Hands out IP, gateway and DNS settings (UDP 67/68) in four steps: DORA",
+        "The standard way devices send logs (UDP/TCP 514, TLS 6514)",
+        "Clear-text file transfer (21) / no-auth UDP transfer (69) / file transfer over SSH"
        ],
-       "a": 3,
-       "w": "DHCP — Hands out IP config automatically.",
+       "a": 1,
+       "w": "DHCP — Hands out IP, gateway and DNS settings (UDP 67/68) in four steps: DORA.",
        "wn": {
         "0": "That definition describes “3-way handshake”.",
         "1": "That definition describes “Firewall”.",
@@ -13908,13 +14347,13 @@
        "q": "Which term matches this definition?",
        "h": "“A numbered service endpoint (80/443/22)”",
        "o": [
-        "OSI model",
-        "VLAN",
-        "Port",
-        "3-way handshake"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Port — A numbered service endpoint (80/443/22).",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“OSI model” means: 7-layer reference for how data moves.",
         "1": "“VLAN” means: A logical segment on a switch that separates broadcast domains.",
@@ -13944,13 +14383,13 @@
        "q": "Which term matches this definition?",
        "h": "“Detects / blocks malicious traffic”",
        "o": [
-        "IDS / IPS",
-        "DHCP",
-        "DNS",
-        "NAT"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "IDS / IPS — Detects / blocks malicious traffic.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“IDS / IPS” means: Passive copy that alerts / inline device that can drop traffic.",
         "1": "“DHCP” means: Hands out IP config automatically.",
@@ -13980,13 +14419,13 @@
        "q": "Which term matches this definition?",
        "h": "“Variable-length subnet masks: right-size each subnet”",
        "o": [
-        "PAT / NAT overload",
-        "Kill chain",
-        "SNI",
-        "VLSM"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "VLSM — Variable-length subnet masks: right-size each subnet.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“PAT / NAT overload” means: Many private hosts share one public IP by port.",
         "1": "“Kill chain” means: The stages of an intrusion.",
@@ -14017,13 +14456,13 @@
        "q": "Which term matches this definition?",
        "h": "“Spanning Tree Protocol: prevents switching loops”",
        "o": [
-        "Admin distance",
-        "APIPA",
-        "DMZ",
-        "STP"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "STP — Spanning Tree Protocol: prevents switching loops.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Admin distance” means: How far a router trusts a route source.",
         "1": "“APIPA” means: 169.254.0.0/16 self-assigned when DHCP fails.",
@@ -14053,13 +14492,13 @@
        "q": "Which term matches this definition?",
        "h": "“How far a router trusts a route source”",
        "o": [
-        "Admin distance",
-        "VLSM",
-        "IPsec (IKE/ESP)",
-        "APIPA"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Admin distance — How far a router trusts a route source.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Admin distance” means: How far a router trusts a route source.",
         "1": "“VLSM” means: Variable-length subnet masks: right-size each subnet.",
@@ -14090,13 +14529,13 @@
        "q": "Which term matches this definition?",
        "h": "“169.254.0.0/16 self-assigned when DHCP fails”",
        "o": [
-        "APIPA",
-        "OSPF / BGP",
-        "IPsec (IKE/ESP)",
-        "DAI"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "APIPA — 169.254.0.0/16 self-assigned when DHCP fails.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“APIPA” means: 169.254.0.0/16 self-assigned when DHCP fails.",
         "1": "“OSPF / BGP” means: Interior (link-state) and internet (path-vector) routing.",
@@ -14127,13 +14566,13 @@
        "q": "Which term matches this definition?",
        "h": "“Hostname sent in cleartext in the TLS ClientHello”",
        "o": [
-        "SNI",
-        "SIEM",
-        "WPA3 / SAE",
-        "IPsec (IKE/ESP)"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "SNI — Hostname sent in cleartext in the TLS ClientHello.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“SNI” means: The server name sent in the Client Hello.",
         "1": "“SIEM” means: Security Information and Event Management: collects, normalises, correlates and alerts on logs.",
@@ -14163,13 +14602,13 @@
        "q": "Which term matches this definition?",
        "h": "“Zone for public servers, separated from the LAN”",
        "o": [
-        "IPsec (IKE/ESP)",
-        "STP",
-        "DMZ",
-        "VLSM"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "DMZ — Zone for public servers, separated from the LAN.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“IPsec (IKE/ESP)” means: VPN: IKE negotiates keys, ESP carries ciphertext.",
         "1": "“STP” means: Spanning Tree Protocol: prevents switching loops.",
@@ -14200,13 +14639,13 @@
        "q": "Which term matches this definition?",
        "h": "“VPN: IKE negotiates keys, ESP carries ciphertext”",
        "o": [
-        "DAI",
-        "PAT / NAT overload",
-        "IPsec (IKE/ESP)",
-        "Kill chain"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "IPsec (IKE/ESP) — VPN: IKE negotiates keys, ESP carries ciphertext.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“DAI” means: Dynamic ARP Inspection: drops forged ARP replies.",
         "1": "“PAT / NAT overload” means: Many private hosts share one public IP by port.",
@@ -14218,13 +14657,13 @@
        "t": "mc",
        "q": "What does “SIEM” mean?",
        "o": [
-        "Many private hosts share one public IP by port",
-        "How far a router trusts a route source",
-        "Collects and correlates logs into alerts",
-        "Variable-length subnet masks: right-size each subnet"
+        "A decoy with no legitimate users; almost any touch is signal",
+        "A switch port that copies traffic to a sensor",
+        "Flags deviations from a baseline; more false positives",
+        "Collects and correlates logs into enriched alerts"
        ],
-       "a": 2,
-       "w": "SIEM — Collects and correlates logs into alerts.",
+       "a": 3,
+       "w": "SIEM — Collects and correlates logs into enriched alerts.",
        "wn": {
         "0": "That definition describes “PAT / NAT overload”.",
         "1": "That definition describes “Admin distance”.",
@@ -14361,6 +14800,18 @@
        "t": "para",
        "q": "List your next actions in order, and map the activity to MITRE ATT&CK.",
        "m": "Next actions:\n• Shut Gi1/0/44, block 203.0.113.9\n• Seize the device as evidence\n• Ask facilities about HVAC-03\n• Disable all spare ports\n\nATT&CK: T1200 Hardware Additions · T1572 Protocol Tunneling"
+      },
+      {
+       "t": "para",
+       "q": "What is your verdict? (true positive, false positive, benign, policy violation…) Justify it in one or two sentences.",
+       "h": "",
+       "m": "True positive: physical implant with reverse tunnel in the server room.\n\nMARKING GUIDE (2 pts) — full marks when the answer covers all key points; 1 pt when it covers about half; 0 when it misses them or gives no evidence.\nKey points:\n• True positive: physical implant with reverse tunnel in the server room."
+      },
+      {
+       "t": "para",
+       "q": "List your next actions in order, and map the activity to MITRE ATT&CK.",
+       "h": "",
+       "m": "Next actions:\n• Shut Gi1/0/44, block 203.0.113.9\n• Seize the device as evidence\n• Ask facilities about HVAC-03\n• Disable all spare ports\n\nATT&CK: T1200 Hardware Additions · T1572 Protocol Tunneling\n\nMARKING GUIDE (2 pts) — full marks when the answer covers all key points; 1 pt when it covers about half; 0 when it misses them or gives no evidence.\nKey points:\n• Next actions\n• Shut Gi1/0/44, block 203.0.113.9\n• Seize the device as evidence\n• Ask facilities about HVAC-03\n• Disable all spare ports\n• ATT&CK: T1200 Hardware Additions\n• T1572 Protocol Tunneling"
       }
      ],
      "wt": [
@@ -14927,6 +15378,24 @@
        "h": "Senior question",
        "m": "• A /22 has 1,024 addresses, 1,022 usable — the whole range was swept\n• Automated discovery: worm, scanner or attacker recon\n• Next: who is the source, did any connection complete, what followed?",
        "f": "Which Zeek conn_state values would you expect?"
+      },
+      {
+       "t": "para",
+       "q": "How do you use subnet knowledge during an investigation?",
+       "h": "Mid question",
+       "m": "• Label sources by subnet → VLAN → site/owner\n• Spot addresses that don't belong (unknown subnet = finding)\n• Check allow-lists precisely — 'close to the partner range' isn't inside it\n\nFollow-up: How would you automate this in a SIEM?\n\nMARKING GUIDE (2 pts) — full marks when the answer covers all key points; 1 pt when it covers about half; 0 when it misses them or gives no evidence.\nKey points:\n• Label sources by subnet\n• VLAN\n• site/owner\n• Spot addresses that don't belong (unknown subnet = finding)\n• Check allow-lists precisely — 'close to the partner range' isn't inside it\n• Follow-up: How would you automate this in a SIEM?"
+      },
+      {
+       "t": "para",
+       "q": "Explain VLSM and why networks use it.",
+       "h": "Mid question",
+       "m": "• Different prefix sizes for different needs\n• Allocate the largest segment first to avoid overlap\n• Saves addresses and keeps zones tight\n\nFollow-up: What problems do overlapping subnets cause?\n\nMARKING GUIDE (2 pts) — full marks when the answer covers all key points; 1 pt when it covers about half; 0 when it misses them or gives no evidence.\nKey points:\n• Different prefix sizes for different needs\n• Allocate the largest segment first to avoid overlap\n• Saves addresses and keeps zones tight\n• Follow-up: What problems do overlapping subnets cause?"
+      },
+      {
+       "t": "para",
+       "q": "A /22 scan hit 1,022 hosts. What does that tell you?",
+       "h": "Senior question",
+       "m": "• A /22 has 1,024 addresses, 1,022 usable — the whole range was swept\n• Automated discovery: worm, scanner or attacker recon\n• Next: who is the source, did any connection complete, what followed?\n\nFollow-up: Which Zeek conn_state values would you expect?\n\nMARKING GUIDE (2 pts) — full marks when the answer covers all key points; 1 pt when it covers about half; 0 when it misses them or gives no evidence.\nKey points:\n• A /22 has 1,024 addresses, 1,022 usable — the whole range was swept\n• Automated discovery: worm, scanner or attacker recon\n• Next: who is the source, did any connection complete, what followed?\n• Follow-up: Which Zeek conn_state values would you expect?"
       }
      ]
     },
@@ -15137,6 +15606,12 @@
        "q": "A STRONG ANSWER WALKS THROUGH",
        "h": "VPN at 3 AM · session 08",
        "m": "1. Revoke sessions, reset password now\n2. Check MFA logs: fatigue? new method?\n3. Device and IP: managed? anonymiser?\n4. What was accessed — data breach assessment\n5. Fix: number matching, alerts on push floods"
+      },
+      {
+       "t": "para",
+       "q": "A STRONG ANSWER WALKS THROUGH",
+       "h": "DNS to a server we don't own · session 07",
+       "m": "1. How did clients learn that server? (rogue DHCP)\n2. Find the device by MAC/port\n3. What answers did it give? (phishing redirect?)\n4. Remove device, enable DHCP snooping\n5. Check those 47 users for credential entry\n\nMARKING GUIDE (2 pts) — full marks when the answer covers all key points; 1 pt when it covers about half; 0 when it misses them or gives no evidence.\nKey points:\n• How did clients learn that server?\n• (rogue DHCP)\n• Find the device by MAC/port\n• What answers did it give?\n• (phishing redirect?)\n• Remove device, enable DHCP snooping\n• Check those 47 users for credential entry"
       }
      ]
     },

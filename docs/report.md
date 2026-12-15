@@ -407,3 +407,10 @@ A full-screen analyst workstation, one page, offline on file:// and on phones:
 - **Docs:** `docs/migration.md` (this release), `docs/coverage.md`, README rows for SentinelDesk and the question bank, open questions updated.
 - **Verification:** `check:data` (67 files), detections CI 36/36, typecheck, unit tests 86/86, build 4,731 pages, Playwright smoke on desktop and mobile (file://, http + base path, offline) — see the final run below.
 - Final run: smoke **198/198** (desktop + mobile), unit 86/86, check:data 67 files, detections 36/36, build 4,731 pages.
+
+## Dec 15 report — site ⇄ Google Forms parity
+- Every question on the site is now in the Google Forms, and the other way round. A strict compare on stem plus options or model answer gives **0 site-only and 0 forms-only** (11,528 unique questions on each side).
+- 561 forms-only questions were copied into the site sessions, and 152 site-only questions into the forms. Differing variants were unified. Session images were merged: 451 went into the forms as PNG and 5 into the site as WebP.
+- Module 13 in the forms carries the question bank: SEC504-style, gap-fill, CaseDesk study and alert triage at four levels (1,022 questions).
+- Revoked ATT&CK IDs that came from the forms were remapped: T1562 → T1685, T1574.002 → T1574.001.
+- Forms: 616 forms and 13,580 questions, none with more than 30 questions. The migration test now checks that every baseline session and set survives in order and that items never shrink.

@@ -1654,13 +1654,13 @@
        "t": "mc",
        "q": "Hashing differs from encryption because hashing is:",
        "o": [
-        "One-way and not reversible",
         "Reversible with the right key",
-        "Used for network traffic only",
-        "Faster than encryption, always"
+        "One-way: no key recovers the input",
+        "The same length as the input",
+        "Used mainly for storing passwords"
        ],
-       "a": 0,
-       "w": "Hashes protect integrity and password storage; encryption is reversible.",
+       "a": 1,
+       "w": "A hash cannot be reversed to the original.",
        "wn": {
         "0": "Correct: a hash is a one-way fingerprint that cannot be turned back into the input.",
         "1": "Wrong: reversible with a key describes encryption.",
@@ -19848,6 +19848,18 @@
         "2": "Collection TA0009 is: T1005 — Data from Local System T1056 — Keylogging T1074 — Data Staged T1115 — Clipboard Data",
         "3": "Execution TA0002 is: T1059.001 — PowerShell T1059.003 — cmd.exe T1047 — WMI T1053 — Scheduled Task T1204 — User Execution"
        }
+      },
+      {
+       "t": "mc",
+       "q": "MITRE ATT&CK — Top Techniques per Tactic: which Tactic fits this (top techniques): “T1070 — Indicator Removal (log clearing) T1027 — Obfuscated Files T1218 — LOLBins (regsvr32, mshta, certutil) T1685 — Impair Defenses”?",
+       "o": [
+        "Command & Control TA0011",
+        "Defense Evasion TA0005",
+        "Lateral Movement TA0008",
+        "Initial Access TA0001"
+       ],
+       "a": 1,
+       "w": "Defense Evasion TA0005 — T1070 — Indicator Removal (log clearing) T1027 — Obfuscated Files T1218 — LOLBins (regsvr32, mshta, certutil) T1685 — Impair Defenses (Event 1102/4719 (log clear), Sysmon 1 for LOLBins, AV/EDR disable alerts)"
       }
      ]
     }
@@ -28919,13 +28931,13 @@
        "t": "mc",
        "q": "auditd Key Event Types (type field): which Event Type fits this (triggered by): “File ____ syscall”?",
        "o": [
-        "USER_CMD",
-        "WRITE",
-        "AVC (SELinux)",
-        "SYSCALL"
+        "OPEN / OPENAT",
+        "PATH",
+        "ADD_USER / DEL_USER",
+        "EXECVE"
        ],
-       "a": 1,
-       "w": "WRITE — File write syscall (Content written to file. Combine with PATH to see: which file was modified, who modified it, at what time.)",
+       "a": 0,
+       "w": "OPEN / OPENAT — File open syscall (File opened for read/write. Critical when monitoring: /etc/passwd, /etc/shadow, /root/.ssh/authorized_keys, crontabs.)",
        "wn": {
         "0": "USER_CMD is: sudo command executed",
         "2": "AVC (SELinux) is: SELinux access vector cache denial",

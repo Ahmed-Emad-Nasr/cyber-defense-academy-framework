@@ -611,13 +611,13 @@
        "q": "Which term matches this definition?",
        "h": "“Filter applied after capture to show matching packets, e.g. http.request”",
        "o": [
-        "Expert info",
-        "Display filter",
-        "Statistics › Conversations",
-        "pcapng"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Display filter — Filter applied after capture to show matching packets, e.g. http.request.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Expert info — Wireshark's list of warnings such as retransmissions and malformed packets.",
         "2": "Statistics › Conversations — Table of endpoints pairs with bytes and packets exchanged.",
@@ -629,11 +629,11 @@
        "q": "What does “Capture filter” mean?",
        "o": [
         "Default capture file format with comments and multiple interfaces",
-        "BPF filter applied while capturing, e.g. port 53",
+        "Reassembles one conversation's payload in order",
         "Wireshark's list of warnings such as retransmissions and malformed packets",
-        "Table of endpoints pairs with bytes and packets exchanged"
+        "BPF filter applied while capturing, e.g. port 53"
        ],
-       "a": 1,
+       "a": 3,
        "w": "Capture filter — BPF filter applied while capturing, e.g. port 53.",
        "wn": {
         "0": "That describes pcapng.",
@@ -646,13 +646,13 @@
        "q": "Which term matches this definition?",
        "h": "“Reassembles one conversation's payload in order”",
        "o": [
-        "Capture filter",
-        "Coloring rules",
-        "Follow TCP stream",
-        "Expert info"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Follow TCP stream — Reassembles one conversation's payload in order.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Capture filter — BPF filter applied while capturing, e.g. port 53.",
         "1": "Coloring rules — Rules that colour packets by protocol or condition.",
@@ -663,12 +663,12 @@
        "t": "mc",
        "q": "What does “Expert info” mean?",
        "o": [
-        "Wireshark's list of warnings such as retransmissions and malformed packets",
-        "Table of endpoints pairs with bytes and packets exchanged",
+        "BPF filter applied while capturing, e.g. port 53",
         "Rules that colour packets by protocol or condition",
-        "BPF filter applied while capturing, e.g. port 53"
+        "Wireshark's list of warnings such as retransmissions and malformed packets",
+        "Table of endpoints pairs with bytes and packets exchanged"
        ],
-       "a": 0,
+       "a": 2,
        "w": "Expert info — Wireshark's list of warnings such as retransmissions and malformed packets.",
        "wn": {
         "1": "That describes Statistics › Conversations.",
@@ -681,13 +681,13 @@
        "q": "Which term matches this definition?",
        "h": "“Table of endpoints pairs with bytes and packets exchanged”",
        "o": [
-        "Expert info",
-        "Statistics › Conversations",
-        "Follow TCP stream",
-        "Export objects"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Statistics › Conversations — Table of endpoints pairs with bytes and packets exchanged.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Expert info — Wireshark's list of warnings such as retransmissions and malformed packets.",
         "2": "Follow TCP stream — Reassembles one conversation's payload in order.",
@@ -698,10 +698,10 @@
        "t": "mc",
        "q": "What does “Export objects” mean?",
        "o": [
-        "Table of endpoints pairs with bytes and packets exchanged",
+        "BPF filter applied while capturing, e.g. port 53",
         "Extracts files carried over HTTP, SMB and other protocols",
-        "Filter applied after capture to show matching packets, e.g. http.request",
-        "Wireshark's list of warnings such as retransmissions and malformed packets"
+        "Table of endpoints pairs with bytes and packets exchanged",
+        "Filter applied after capture to show matching packets, e.g. http.request"
        ],
        "a": 1,
        "w": "Export objects — Extracts files carried over HTTP, SMB and other protocols.",
@@ -716,13 +716,13 @@
        "q": "Which term matches this definition?",
        "h": "“Default capture file format with comments and multiple interfaces”",
        "o": [
-        "pcapng",
-        "Expert info",
-        "Follow TCP stream",
-        "Capture filter"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "pcapng — Default capture file format with comments and multiple interfaces.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Expert info — Wireshark's list of warnings such as retransmissions and malformed packets.",
         "2": "Follow TCP stream — Reassembles one conversation's payload in order.",
@@ -733,12 +733,12 @@
        "t": "mc",
        "q": "What does “Coloring rules” mean?",
        "o": [
-        "BPF filter applied while capturing, e.g. port 53",
         "Rules that colour packets by protocol or condition",
-        "Filter applied after capture to show matching packets, e.g. http.request",
-        "Reassembles one conversation's payload in order"
+        "Default capture file format with comments and multiple interfaces",
+        "Reassembles one conversation's payload in order",
+        "Extracts files carried over HTTP, SMB and other protocols"
        ],
-       "a": 1,
+       "a": 0,
        "w": "Coloring rules — Rules that colour packets by protocol or condition.",
        "wn": {
         "0": "That describes Capture filter.",
@@ -990,13 +990,13 @@
        "q": "Which term matches this definition?",
        "h": "“Writes raw packets to a pcap file”",
        "o": [
-        "tcpdump -nn",
-        "tshark -z",
-        "tcpdump -w",
-        "tshark -T fields -e"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "tcpdump -w — Writes raw packets to a pcap file.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "tcpdump -nn — Disables name and port resolution.",
         "1": "tshark -z — Runs statistics such as conversations or http,tree.",
@@ -1025,13 +1025,13 @@
        "q": "Which term matches this definition?",
        "h": "“Disables name and port resolution”",
        "o": [
-        "tcpdump -w",
-        "Ring buffer",
-        "-s 0 / snaplen",
-        "tcpdump -nn"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "tcpdump -nn — Disables name and port resolution.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "tcpdump -w — Writes raw packets to a pcap file.",
         "1": "Ring buffer — Rotating capture files to limit disk use.",
@@ -1060,13 +1060,13 @@
        "q": "Which term matches this definition?",
        "h": "“Prints only selected fields, good for scripting”",
        "o": [
-        "tshark -z",
-        "tshark -T fields -e",
-        "tshark -Y",
-        "-s 0 / snaplen"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "tshark -T fields -e — Prints only selected fields, good for scripting.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "tshark -z — Runs statistics such as conversations or http,tree.",
         "2": "tshark -Y — Applies a Wireshark display filter on the command line.",
@@ -1095,13 +1095,13 @@
        "q": "Which term matches this definition?",
        "h": "“How many bytes of each packet are captured”",
        "o": [
-        "tshark -Y",
-        "BPF",
-        "tcpdump -w",
-        "-s 0 / snaplen"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "-s 0 / snaplen — How many bytes of each packet are captured.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "tshark -Y — Applies a Wireshark display filter on the command line.",
         "1": "BPF — Berkeley Packet Filter syntax used for capture filters.",
@@ -1497,13 +1497,13 @@
        "q": "Which term matches this definition?",
        "h": "“One line per connection: IPs, ports, duration, bytes, state”",
        "o": [
-        "conn.log",
-        "uid",
-        "Zeek script",
-        "http.log"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "conn.log — One line per connection: IPs, ports, duration, bytes, state.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "uid — Connection ID that links entries across Zeek logs.",
         "2": "Zeek script — Event-driven code that adds detection or logging.",
@@ -1514,12 +1514,12 @@
        "t": "mc",
        "q": "What does “dns.log” mean?",
        "o": [
-        "One line per connection: IPs, ports, duration, bytes, state",
-        "HTTP requests with host, URI, user agent",
+        "DNS queries and answers",
+        "TLS handshakes with server name and certificate details",
         "Event-driven code that adds detection or logging",
-        "DNS queries and answers"
+        "Alerts raised by Zeek scripts"
        ],
-       "a": 3,
+       "a": 0,
        "w": "dns.log — DNS queries and answers.",
        "wn": {
         "0": "That describes conn.log.",
@@ -1532,13 +1532,13 @@
        "q": "Which term matches this definition?",
        "h": "“HTTP requests with host, URI, user agent”",
        "o": [
-        "dns.log",
-        "http.log",
-        "ssl.log",
-        "Zeek script"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "http.log — HTTP requests with host, URI, user agent.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "dns.log — DNS queries and answers.",
         "2": "ssl.log — TLS handshakes with server name and certificate details.",
@@ -1549,12 +1549,12 @@
        "t": "mc",
        "q": "What does “ssl.log” mean?",
        "o": [
-        "Alerts raised by Zeek scripts",
         "TLS handshakes with server name and certificate details",
-        "Event-driven code that adds detection or logging",
-        "Connection ID that links entries across Zeek logs"
+        "Connection ID that links entries across Zeek logs",
+        "Files seen on the wire with hashes and MIME types",
+        "Alerts raised by Zeek scripts"
        ],
-       "a": 1,
+       "a": 0,
        "w": "ssl.log — TLS handshakes with server name and certificate details.",
        "wn": {
         "0": "That describes notice.log.",
@@ -1567,13 +1567,13 @@
        "q": "Which term matches this definition?",
        "h": "“Connection ID that links entries across Zeek logs”",
        "o": [
-        "ssl.log",
-        "dns.log",
-        "http.log",
-        "uid"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "uid — Connection ID that links entries across Zeek logs.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "ssl.log — TLS handshakes with server name and certificate details.",
         "1": "dns.log — DNS queries and answers.",
@@ -1584,10 +1584,10 @@
        "t": "mc",
        "q": "What does “Zeek script” mean?",
        "o": [
+        "One line per connection: IPs, ports, duration, bytes, state",
         "Connection ID that links entries across Zeek logs",
-        "Alerts raised by Zeek scripts",
         "Event-driven code that adds detection or logging",
-        "One line per connection: IPs, ports, duration, bytes, state"
+        "DNS queries and answers"
        ],
        "a": 2,
        "w": "Zeek script — Event-driven code that adds detection or logging.",
@@ -1602,13 +1602,13 @@
        "q": "Which term matches this definition?",
        "h": "“Alerts raised by Zeek scripts”",
        "o": [
-        "notice.log",
-        "dns.log",
-        "conn.log",
-        "ssl.log"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "notice.log — Alerts raised by Zeek scripts.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "dns.log — DNS queries and answers.",
         "2": "conn.log — One line per connection: IPs, ports, duration, bytes, state.",
@@ -1619,12 +1619,12 @@
        "t": "mc",
        "q": "What does “files.log” mean?",
        "o": [
-        "Files seen on the wire with hashes and MIME types",
-        "HTTP requests with host, URI, user agent",
         "Connection ID that links entries across Zeek logs",
-        "One line per connection: IPs, ports, duration, bytes, state"
+        "Files seen on the wire with hashes and MIME types",
+        "Event-driven code that adds detection or logging",
+        "DNS queries and answers"
        ],
-       "a": 0,
+       "a": 1,
        "w": "files.log — Files seen on the wire with hashes and MIME types.",
        "wn": {
         "1": "That describes http.log.",
@@ -1993,13 +1993,13 @@
        "q": "Which term matches this definition?",
        "h": "“Rule that matches traffic content and metadata”",
        "o": [
-        "flowbits",
-        "suricata-update",
-        "sid",
-        "Signature"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Signature — Rule that matches traffic content and metadata.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "flowbits — Rule state shared across packets of a flow.",
         "1": "suricata-update — Tool that downloads and manages rule sets.",
@@ -2010,12 +2010,12 @@
        "t": "mc",
        "q": "What does “eve.json” mean?",
        "o": [
-        "Unique ID of a rule",
-        "Suricata's JSON event output for alerts and protocol logs",
-        "Rule state shared across packets of a flow",
-        "TLS client fingerprints Suricata can log and match"
+        "Tool that downloads and manages rule sets",
+        "Inline mode that can drop traffic",
+        "TLS client fingerprints Suricata can log and match",
+        "Suricata's JSON event output for alerts and protocol logs"
        ],
-       "a": 1,
+       "a": 3,
        "w": "eve.json — Suricata's JSON event output for alerts and protocol logs.",
        "wn": {
         "0": "That describes sid.",
@@ -2028,13 +2028,13 @@
        "q": "Which term matches this definition?",
        "h": "“Unique ID of a rule”",
        "o": [
-        "IPS mode",
-        "sid",
-        "JA3 / JA4",
-        "flowbits"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "sid — Unique ID of a rule.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "IPS mode — Inline mode that can drop traffic.",
         "2": "JA3 / JA4 — TLS client fingerprints Suricata can log and match.",
@@ -2045,12 +2045,12 @@
        "t": "mc",
        "q": "What does “flowbits” mean?",
        "o": [
-        "Inline mode that can drop traffic",
         "Rule state shared across packets of a flow",
-        "Free Emerging Threats rule set",
-        "Unique ID of a rule"
+        "Rule that matches traffic content and metadata",
+        "Inline mode that can drop traffic",
+        "Tool that downloads and manages rule sets"
        ],
-       "a": 1,
+       "a": 0,
        "w": "flowbits — Rule state shared across packets of a flow.",
        "wn": {
         "0": "That describes IPS mode.",
@@ -2063,13 +2063,13 @@
        "q": "Which term matches this definition?",
        "h": "“Inline mode that can drop traffic”",
        "o": [
-        "Signature",
-        "IPS mode",
-        "JA3 / JA4",
-        "eve.json"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "IPS mode — Inline mode that can drop traffic.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Signature — Rule that matches traffic content and metadata.",
         "2": "JA3 / JA4 — TLS client fingerprints Suricata can log and match.",
@@ -2080,12 +2080,12 @@
        "t": "mc",
        "q": "What does “ET Open” mean?",
        "o": [
-        "Rule that matches traffic content and metadata",
         "Rule state shared across packets of a flow",
-        "Free Emerging Threats rule set",
-        "Tool that downloads and manages rule sets"
+        "Inline mode that can drop traffic",
+        "Suricata's JSON event output for alerts and protocol logs",
+        "Free Emerging Threats rule set"
        ],
-       "a": 2,
+       "a": 3,
        "w": "ET Open — Free Emerging Threats rule set.",
        "wn": {
         "0": "That describes Signature.",
@@ -2098,13 +2098,13 @@
        "q": "Which term matches this definition?",
        "h": "“TLS client fingerprints Suricata can log and match”",
        "o": [
-        "JA3 / JA4",
-        "sid",
-        "Signature",
-        "IPS mode"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "JA3 / JA4 — TLS client fingerprints Suricata can log and match.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "sid — Unique ID of a rule.",
         "2": "Signature — Rule that matches traffic content and metadata.",
@@ -2115,12 +2115,12 @@
        "t": "mc",
        "q": "What does “suricata-update” mean?",
        "o": [
+        "Rule state shared across packets of a flow",
+        "Suricata's JSON event output for alerts and protocol logs",
         "Tool that downloads and manages rule sets",
-        "Unique ID of a rule",
-        "Inline mode that can drop traffic",
-        "Rule state shared across packets of a flow"
+        "Inline mode that can drop traffic"
        ],
-       "a": 0,
+       "a": 2,
        "w": "suricata-update — Tool that downloads and manages rule sets.",
        "wn": {
         "1": "That describes sid.",
@@ -2382,13 +2382,13 @@
        "q": "Which term matches this definition?",
        "h": "“Action, protocol, addresses, ports and direction”",
        "o": [
-        "content",
-        "Snort rule header",
-        "Community rules",
-        "Snort 3"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Snort rule header — Action, protocol, addresses, ports and direction.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "content — Byte or string pattern a rule looks for.",
         "2": "Community rules — Free rule set from the Snort community.",
@@ -2417,13 +2417,13 @@
        "q": "Which term matches this definition?",
        "h": "“Normalises traffic before rules run”",
        "o": [
-        "content",
-        "PCRE",
-        "Community rules",
-        "Preprocessor / inspector"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Preprocessor / inspector — Normalises traffic before rules run.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "content — Byte or string pattern a rule looks for.",
         "1": "PCRE — Regular expression option in rules.",
@@ -2452,13 +2452,13 @@
        "q": "Which term matches this definition?",
        "h": "“Byte or string pattern a rule looks for”",
        "o": [
-        "Alert vs drop",
-        "content",
-        "PCRE",
-        "Snort 3"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "content — Byte or string pattern a rule looks for.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Alert vs drop — Logging only vs blocking in inline mode.",
         "2": "PCRE — Regular expression option in rules.",
@@ -2487,13 +2487,13 @@
        "q": "Which term matches this definition?",
        "h": "“Free rule set from the Snort community”",
        "o": [
-        "Alert vs drop",
-        "Community rules",
-        "Preprocessor / inspector",
-        "Rule options"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Community rules — Free rule set from the Snort community.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Alert vs drop — Logging only vs blocking in inline mode.",
         "2": "Preprocessor / inspector — Normalises traffic before rules run.",
@@ -2846,13 +2846,13 @@
        "q": "Which term matches this definition?",
        "h": "“Flow records summarising connections without payload”",
        "o": [
-        "Beaconing in flows",
-        "rwfilter",
-        "NetFlow / IPFIX",
-        "rwstats"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "NetFlow / IPFIX — Flow records summarising connections without payload.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Beaconing in flows — Regular small connections at fixed intervals.",
         "1": "rwfilter — SiLK command that selects flow records.",
@@ -2881,13 +2881,13 @@
        "q": "Which term matches this definition?",
        "h": "“SiLK command for top-N statistics”",
        "o": [
-        "Flow record",
-        "rwstats",
-        "sFlow",
-        "NetFlow / IPFIX"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "rwstats — SiLK command for top-N statistics.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Flow record — Summary: IPs, ports, protocol, bytes, packets, times.",
         "2": "sFlow — Sampled flow export protocol.",
@@ -2916,13 +2916,13 @@
        "q": "Which term matches this definition?",
        "h": "“Summary: IPs, ports, protocol, bytes, packets, times”",
        "o": [
-        "Flow record",
-        "rwcut",
-        "sFlow",
-        "Beaconing in flows"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Flow record — Summary: IPs, ports, protocol, bytes, packets, times.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "rwcut — Prints selected flow fields as text.",
         "2": "sFlow — Sampled flow export protocol.",
@@ -2951,13 +2951,13 @@
        "q": "Which term matches this definition?",
        "h": "“Sampled flow export protocol”",
        "o": [
-        "rwstats",
-        "Flow record",
-        "Beaconing in flows",
-        "sFlow"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "sFlow — Sampled flow export protocol.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "rwstats — SiLK command for top-N statistics.",
         "1": "Flow record — Summary: IPs, ports, protocol, bytes, packets, times.",
@@ -3319,13 +3319,13 @@
        "q": "Which term matches this definition?",
        "h": "“TCP SYN (half-open) scan”",
        "o": [
-        "-O",
-        "-sV",
-        "-sS",
-        "-oA"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "-sS — TCP SYN (half-open) scan.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "-O — Operating system detection.",
         "1": "-sV — Service and version detection.",
@@ -3336,12 +3336,12 @@
        "t": "mc",
        "q": "What does “-sV” mean?",
        "o": [
-        "open, closed, filtered and related states",
-        "Nmap Scripting Engine for extra checks",
-        "TCP SYN (half-open) scan",
-        "Service and version detection"
+        "Save output in all formats",
+        "Service and version detection",
+        "Operating system detection",
+        "Faster timing template"
        ],
-       "a": 3,
+       "a": 1,
        "w": "-sV — Service and version detection.",
        "wn": {
         "0": "That describes Port states.",
@@ -3354,13 +3354,13 @@
        "q": "Which term matches this definition?",
        "h": "“Operating system detection”",
        "o": [
-        "-Pn",
-        "-sV",
-        "-O",
-        "Port states"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "-O — Operating system detection.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "-Pn — Skip host discovery and treat hosts as up.",
         "1": "-sV — Service and version detection.",
@@ -3371,12 +3371,12 @@
        "t": "mc",
        "q": "What does “-Pn” mean?",
        "o": [
-        "Faster timing template",
-        "Nmap Scripting Engine for extra checks",
+        "Service and version detection",
         "Skip host discovery and treat hosts as up",
-        "open, closed, filtered and related states"
+        "TCP SYN (half-open) scan",
+        "Save output in all formats"
        ],
-       "a": 2,
+       "a": 1,
        "w": "-Pn — Skip host discovery and treat hosts as up.",
        "wn": {
         "0": "That describes -T4.",
@@ -3389,13 +3389,13 @@
        "q": "Which term matches this definition?",
        "h": "“Nmap Scripting Engine for extra checks”",
        "o": [
-        "-sV",
-        "NSE",
-        "-T4",
-        "-Pn"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "NSE — Nmap Scripting Engine for extra checks.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "-sV — Service and version detection.",
         "2": "-T4 — Faster timing template.",
@@ -3406,12 +3406,12 @@
        "t": "mc",
        "q": "What does “-oA” mean?",
        "o": [
-        "Service and version detection",
-        "Save output in all formats",
-        "Faster timing template",
-        "TCP SYN (half-open) scan"
+        "TCP SYN (half-open) scan",
+        "open, closed, filtered and related states",
+        "Nmap Scripting Engine for extra checks",
+        "Save output in all formats"
        ],
-       "a": 1,
+       "a": 3,
        "w": "-oA — Save output in all formats.",
        "wn": {
         "0": "That describes -sV.",
@@ -3424,13 +3424,13 @@
        "q": "Which term matches this definition?",
        "h": "“open, closed, filtered and related states”",
        "o": [
-        "NSE",
-        "-O",
-        "Port states",
-        "-sS"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Port states — open, closed, filtered and related states.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "NSE — Nmap Scripting Engine for extra checks.",
         "1": "-O — Operating system detection.",
@@ -3441,12 +3441,12 @@
        "t": "mc",
        "q": "What does “-T4” mean?",
        "o": [
-        "Nmap Scripting Engine for extra checks",
         "Faster timing template",
-        "Service and version detection",
-        "Operating system detection"
+        "Skip host discovery and treat hosts as up",
+        "open, closed, filtered and related states",
+        "Save output in all formats"
        ],
-       "a": 1,
+       "a": 0,
        "w": "-T4 — Faster timing template.",
        "wn": {
         "0": "That describes NSE.",
@@ -3756,13 +3756,13 @@
        "q": "Which term matches this definition?",
        "h": "“Web interface for alerts, hunting and cases”",
        "o": [
-        "PCAP retrieval",
-        "Hunt",
-        "so-status",
-        "Security Onion Console (SOC)"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Security Onion Console (SOC) — Web interface for alerts, hunting and cases.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "PCAP retrieval — Pulling full packets for an event.",
         "1": "Hunt — Interface to query and pivot across events.",
@@ -3773,12 +3773,12 @@
        "t": "mc",
        "q": "What does “Grid” mean?",
        "o": [
-        "Module to manage Suricata, Sigma and YARA rules",
-        "Command showing health of services",
-        "Pulling full packets for an event",
-        "Distributed deployment of manager and sensor nodes"
+        "Node that captures traffic and runs Zeek/Suricata",
+        "Distributed deployment of manager and sensor nodes",
+        "Endpoint data collection in newer versions",
+        "Pulling full packets for an event"
        ],
-       "a": 3,
+       "a": 1,
        "w": "Grid — Distributed deployment of manager and sensor nodes.",
        "wn": {
         "0": "That describes Detections.",
@@ -3791,13 +3791,13 @@
        "q": "Which term matches this definition?",
        "h": "“Node that captures traffic and runs Zeek/Suricata”",
        "o": [
-        "Elastic Agent",
-        "Hunt",
-        "Security Onion Console (SOC)",
-        "Sensor node"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Sensor node — Node that captures traffic and runs Zeek/Suricata.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Elastic Agent — Endpoint data collection in newer versions.",
         "1": "Hunt — Interface to query and pivot across events.",
@@ -3808,12 +3808,12 @@
        "t": "mc",
        "q": "What does “Hunt” mean?",
        "o": [
+        "Command showing health of services",
+        "Endpoint data collection in newer versions",
         "Node that captures traffic and runs Zeek/Suricata",
-        "Interface to query and pivot across events",
-        "Pulling full packets for an event",
-        "Module to manage Suricata, Sigma and YARA rules"
+        "Interface to query and pivot across events"
        ],
-       "a": 1,
+       "a": 3,
        "w": "Hunt — Interface to query and pivot across events.",
        "wn": {
         "0": "That describes Sensor node.",
@@ -3826,13 +3826,13 @@
        "q": "Which term matches this definition?",
        "h": "“Pulling full packets for an event”",
        "o": [
-        "Hunt",
-        "PCAP retrieval",
-        "Security Onion Console (SOC)",
-        "so-status"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "PCAP retrieval — Pulling full packets for an event.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Hunt — Interface to query and pivot across events.",
         "2": "Security Onion Console (SOC) — Web interface for alerts, hunting and cases.",
@@ -3843,12 +3843,12 @@
        "t": "mc",
        "q": "What does “Elastic Agent” mean?",
        "o": [
+        "Command showing health of services",
+        "Node that captures traffic and runs Zeek/Suricata",
         "Endpoint data collection in newer versions",
-        "Pulling full packets for an event",
-        "Module to manage Suricata, Sigma and YARA rules",
         "Distributed deployment of manager and sensor nodes"
        ],
-       "a": 0,
+       "a": 2,
        "w": "Elastic Agent — Endpoint data collection in newer versions.",
        "wn": {
         "1": "That describes PCAP retrieval.",
@@ -3861,13 +3861,13 @@
        "q": "Which term matches this definition?",
        "h": "“Module to manage Suricata, Sigma and YARA rules”",
        "o": [
-        "Detections",
-        "PCAP retrieval",
-        "Security Onion Console (SOC)",
-        "Sensor node"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Detections — Module to manage Suricata, Sigma and YARA rules.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "PCAP retrieval — Pulling full packets for an event.",
         "2": "Security Onion Console (SOC) — Web interface for alerts, hunting and cases.",
@@ -3878,12 +3878,12 @@
        "t": "mc",
        "q": "What does “so-status” mean?",
        "o": [
+        "Module to manage Suricata, Sigma and YARA rules",
+        "Endpoint data collection in newer versions",
         "Command showing health of services",
-        "Pulling full packets for an event",
-        "Distributed deployment of manager and sensor nodes",
-        "Node that captures traffic and runs Zeek/Suricata"
+        "Web interface for alerts, hunting and cases"
        ],
-       "a": 0,
+       "a": 2,
        "w": "so-status — Command showing health of services.",
        "wn": {
         "1": "That describes PCAP retrieval.",
@@ -4239,13 +4239,13 @@
        "q": "Which term matches this definition?",
        "h": "“Search Processing Language”",
        "o": [
-        "SPL",
-        "stats",
-        "Notable event",
-        "Universal Forwarder"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "SPL — Search Processing Language.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "stats — Command that aggregates results, e.g. count by.",
         "2": "Notable event — Alert in Splunk Enterprise Security.",
@@ -4256,13 +4256,13 @@
        "t": "mc",
        "q": "What does “Index” mean?",
        "o": [
-        "Format label that tells Splunk how to parse data",
-        "Lightweight agent that sends data to Splunk",
-        "Repository where Splunk stores events",
-        "Command that aggregates results, e.g. count by"
+        "A virtual network that only lab VMs can reach",
+        "A saved VM state you can return to in one click",
+        "A set of searches/rules, each tested against known activity",
+        "Where Splunk stores a category of events (e.g. sysmon)"
        ],
-       "a": 2,
-       "w": "Index — Repository where Splunk stores events.",
+       "a": 3,
+       "w": "Index — Where Splunk stores a category of events (e.g. sysmon).",
        "wn": {
         "0": "That describes Sourcetype.",
         "1": "That describes Universal Forwarder.",
@@ -4274,13 +4274,13 @@
        "q": "Which term matches this definition?",
        "h": "“Format label that tells Splunk how to parse data”",
        "o": [
-        "Notable event",
-        "Sourcetype",
-        "SPL",
-        "Universal Forwarder"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Sourcetype — Format label that tells Splunk how to parse data.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Notable event — Alert in Splunk Enterprise Security.",
         "2": "SPL — Search Processing Language.",
@@ -4291,12 +4291,12 @@
        "t": "mc",
        "q": "What does “Universal Forwarder” mean?",
        "o": [
-        "Search Processing Language",
-        "Lightweight agent that sends data to Splunk",
+        "Fast search over indexed fields and data models",
         "Alert in Splunk Enterprise Security",
-        "Format label that tells Splunk how to parse data"
+        "Format label that tells Splunk how to parse data",
+        "Lightweight agent that sends data to Splunk"
        ],
-       "a": 1,
+       "a": 3,
        "w": "Universal Forwarder — Lightweight agent that sends data to Splunk.",
        "wn": {
         "0": "That describes SPL.",
@@ -4309,13 +4309,13 @@
        "q": "Which term matches this definition?",
        "h": "“Command that aggregates results, e.g. count by”",
        "o": [
-        "stats",
-        "Notable event",
-        "Index",
-        "SPL"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "stats — Command that aggregates results, e.g. count by.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Notable event — Alert in Splunk Enterprise Security.",
         "2": "Index — Repository where Splunk stores events.",
@@ -4326,12 +4326,12 @@
        "t": "mc",
        "q": "What does “tstats” mean?",
        "o": [
-        "Lightweight agent that sends data to Splunk",
+        "Fast search over indexed fields and data models",
         "Alert in Splunk Enterprise Security",
         "Repository where Splunk stores events",
-        "Fast search over indexed fields and data models"
+        "Search Processing Language"
        ],
-       "a": 3,
+       "a": 0,
        "w": "tstats — Fast search over indexed fields and data models.",
        "wn": {
         "0": "That describes Universal Forwarder.",
@@ -4344,13 +4344,13 @@
        "q": "Which term matches this definition?",
        "h": "“Normalised schema used by apps and accelerations”",
        "o": [
-        "Universal Forwarder",
-        "Sourcetype",
-        "SPL",
-        "Data model"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Data model — Normalised schema used by apps and accelerations.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Universal Forwarder — Lightweight agent that sends data to Splunk.",
         "1": "Sourcetype — Format label that tells Splunk how to parse data.",
@@ -4361,12 +4361,12 @@
        "t": "mc",
        "q": "What does “Notable event” mean?",
        "o": [
+        "Alert in Splunk Enterprise Security",
         "Repository where Splunk stores events",
-        "Search Processing Language",
-        "Command that aggregates results, e.g. count by",
-        "Alert in Splunk Enterprise Security"
+        "Normalised schema used by apps and accelerations",
+        "Fast search over indexed fields and data models"
        ],
-       "a": 3,
+       "a": 0,
        "w": "Notable event — Alert in Splunk Enterprise Security.",
        "wn": {
         "0": "That describes Index.",
@@ -4688,13 +4688,13 @@
        "q": "Which term matches this definition?",
        "h": "“Search and storage engine of the stack”",
        "o": [
-        "Fleet",
-        "Elasticsearch",
-        "ECS",
-        "Shard"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Elasticsearch — Search and storage engine of the stack.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Fleet — Central management of Elastic Agents.",
         "2": "ECS — Elastic Common Schema for field names.",
@@ -4706,11 +4706,11 @@
        "q": "What does “Kibana” mean?",
        "o": [
         "Elastic Common Schema for field names",
-        "Partition of an index spread across nodes",
-        "Definition of which indices Kibana queries",
-        "Web interface for search, dashboards and security"
+        "Event Query Language for sequences",
+        "Web interface for search, dashboards and security",
+        "Definition of which indices Kibana queries"
        ],
-       "a": 3,
+       "a": 2,
        "w": "Kibana — Web interface for search, dashboards and security.",
        "wn": {
         "0": "That describes ECS.",
@@ -4723,13 +4723,13 @@
        "q": "Which term matches this definition?",
        "h": "“Definition of which indices Kibana queries”",
        "o": [
-        "Index pattern / data view",
-        "ECS",
-        "Fleet",
-        "Elasticsearch"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Index pattern / data view — Definition of which indices Kibana queries.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "ECS — Elastic Common Schema for field names.",
         "2": "Fleet — Central management of Elastic Agents.",
@@ -4740,13 +4740,13 @@
        "t": "mc",
        "q": "What does “KQL” mean?",
        "o": [
-        "Elastic Common Schema for field names",
-        "Definition of which indices Kibana queries",
-        "Kibana Query Language",
-        "Central management of Elastic Agents"
+        "Detections run as periodic searches over indexed data (Splunk, Sentinel)",
+        "Kusto Query Language — Microsoft Sentinel / Defender XDR",
+        "Requirement that logs stay in a given country or environment",
+        "Rules evaluated as events arrive (QRadar CRE)"
        ],
-       "a": 2,
-       "w": "KQL — Kibana Query Language.",
+       "a": 1,
+       "w": "KQL — Kusto Query Language — Microsoft Sentinel / Defender XDR.",
        "wn": {
         "0": "That describes ECS.",
         "1": "That describes Index pattern / data view.",
@@ -4758,13 +4758,13 @@
        "q": "Which term matches this definition?",
        "h": "“Event Query Language for sequences”",
        "o": [
-        "Elasticsearch",
-        "KQL",
-        "EQL",
-        "Fleet"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "EQL — Event Query Language for sequences.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Elasticsearch — Search and storage engine of the stack.",
         "1": "KQL — Kibana Query Language.",
@@ -4776,11 +4776,11 @@
        "q": "What does “ECS” mean?",
        "o": [
         "Web interface for search, dashboards and security",
+        "Elastic Common Schema for field names",
         "Definition of which indices Kibana queries",
-        "Kibana Query Language",
-        "Elastic Common Schema for field names"
+        "Event Query Language for sequences"
        ],
-       "a": 3,
+       "a": 1,
        "w": "ECS — Elastic Common Schema for field names.",
        "wn": {
         "0": "That describes Kibana.",
@@ -4793,13 +4793,13 @@
        "q": "Which term matches this definition?",
        "h": "“Central management of Elastic Agents”",
        "o": [
-        "Fleet",
-        "Elasticsearch",
-        "Index pattern / data view",
-        "EQL"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Fleet — Central management of Elastic Agents.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Elasticsearch — Search and storage engine of the stack.",
         "2": "Index pattern / data view — Definition of which indices Kibana queries.",
@@ -4810,12 +4810,12 @@
        "t": "mc",
        "q": "What does “Shard” mean?",
        "o": [
-        "Event Query Language for sequences",
+        "Web interface for search, dashboards and security",
+        "Central management of Elastic Agents",
         "Partition of an index spread across nodes",
-        "Search and storage engine of the stack",
-        "Web interface for search, dashboards and security"
+        "Definition of which indices Kibana queries"
        ],
-       "a": 1,
+       "a": 2,
        "w": "Shard — Partition of an index spread across nodes.",
        "wn": {
         "0": "That describes EQL.",
@@ -5125,13 +5125,13 @@
        "q": "Which term matches this definition?",
        "h": "“Correlated incident made from related events”",
        "o": [
-        "Log source",
-        "Building block",
-        "EPS",
-        "Offense"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Offense — Correlated incident made from related events.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Log source — Configured device sending events.",
         "1": "Building block — Reusable rule test used inside other rules.",
@@ -5142,12 +5142,12 @@
        "t": "mc",
        "q": "What does “Magnitude” mean?",
        "o": [
-        "Offense score from relevance, severity and credibility",
-        "Configured device sending events",
-        "Device Support Module that parses a log source",
-        "Correlated incident made from related events"
+        "List of values such as bad IPs used by rules",
+        "Events per second — licensing and capacity metric",
+        "Ariel Query Language for searches",
+        "Offense score from relevance, severity and credibility"
        ],
-       "a": 0,
+       "a": 3,
        "w": "Magnitude — Offense score from relevance, severity and credibility.",
        "wn": {
         "1": "That describes Log source.",
@@ -5160,13 +5160,13 @@
        "q": "Which term matches this definition?",
        "h": "“Configured device sending events”",
        "o": [
-        "Log source",
-        "EPS",
-        "Offense",
-        "AQL"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Log source — Configured device sending events.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "EPS — Events per second — licensing and capacity metric.",
         "2": "Offense — Correlated incident made from related events.",
@@ -5177,13 +5177,13 @@
        "t": "mc",
        "q": "What does “DSM” mean?",
        "o": [
-        "Events per second — licensing and capacity metric",
-        "List of values such as bad IPs used by rules",
-        "Device Support Module that parses a log source",
-        "Ariel Query Language for searches"
+        "Merging identical events into one record with an Event Count",
+        "QRadar Identifier: maps an event type to a category and severity",
+        "Device Support Module: QRadar's parser for one log source type",
+        "Console component that creates and manages offenses"
        ],
        "a": 2,
-       "w": "DSM — Device Support Module that parses a log source.",
+       "w": "DSM — Device Support Module: QRadar's parser for one log source type.",
        "wn": {
         "0": "That describes EPS.",
         "1": "That describes Reference set.",
@@ -5195,13 +5195,13 @@
        "q": "Which term matches this definition?",
        "h": "“Ariel Query Language for searches”",
        "o": [
-        "Offense",
-        "Log source",
-        "AQL",
-        "Reference set"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "AQL — Ariel Query Language for searches.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Offense — Correlated incident made from related events.",
         "1": "Log source — Configured device sending events.",
@@ -5213,11 +5213,11 @@
        "q": "What does “Building block” mean?",
        "o": [
         "Device Support Module that parses a log source",
-        "Reusable rule test used inside other rules",
-        "List of values such as bad IPs used by rules",
-        "Ariel Query Language for searches"
+        "Correlated incident made from related events",
+        "Events per second — licensing and capacity metric",
+        "Reusable rule test used inside other rules"
        ],
-       "a": 1,
+       "a": 3,
        "w": "Building block — Reusable rule test used inside other rules.",
        "wn": {
         "0": "That describes DSM.",
@@ -5230,13 +5230,13 @@
        "q": "Which term matches this definition?",
        "h": "“Events per second — licensing and capacity metric”",
        "o": [
-        "Magnitude",
-        "AQL",
-        "EPS",
-        "Offense"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "EPS — Events per second — licensing and capacity metric.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Magnitude — Offense score from relevance, severity and credibility.",
         "1": "AQL — Ariel Query Language for searches.",
@@ -5247,13 +5247,13 @@
        "t": "mc",
        "q": "What does “Reference set” mean?",
        "o": [
-        "List of values such as bad IPs used by rules",
-        "Device Support Module that parses a log source",
-        "Reusable rule test used inside other rules",
-        "Ariel Query Language for searches"
+        "Offense priority from relevance, severity and credibility",
+        "Watchlist of values (IPs, users) that rules can test in real time",
+        "Correlated, scored incident indexed on a property such as source IP",
+        "Custom Rules Engine: tests events and flows as they arrive"
        ],
-       "a": 0,
-       "w": "Reference set — List of values such as bad IPs used by rules.",
+       "a": 1,
+       "w": "Reference set — Watchlist of values (IPs, users) that rules can test in real time.",
        "wn": {
         "1": "That describes DSM.",
         "2": "That describes Building block.",
@@ -5587,13 +5587,13 @@
        "q": "Which term matches this definition?",
        "h": "“Kusto Query Language used for searches and rules”",
        "o": [
-        "Analytics rule",
-        "KQL",
-        "Playbook",
-        "Data connector"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "KQL — Kusto Query Language used for searches and rules.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Analytics rule — Scheduled or near-real-time detection rule.",
         "2": "Playbook — Logic Apps automation run on incidents.",
@@ -5604,12 +5604,12 @@
        "t": "mc",
        "q": "What does “Analytics rule” mean?",
        "o": [
-        "Logic Apps automation run on incidents",
         "Scheduled or near-real-time detection rule",
-        "Group of alerts for investigation",
-        "Storage behind Sentinel"
+        "Logic Apps automation run on incidents",
+        "Dashboard of queries and visuals",
+        "Integration that brings logs into the workspace"
        ],
-       "a": 1,
+       "a": 0,
        "w": "Analytics rule — Scheduled or near-real-time detection rule.",
        "wn": {
         "0": "That describes Playbook.",
@@ -5622,13 +5622,13 @@
        "q": "Which term matches this definition?",
        "h": "“Integration that brings logs into the workspace”",
        "o": [
-        "Data connector",
-        "Playbook",
-        "Log Analytics workspace",
-        "Workbook"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Data connector — Integration that brings logs into the workspace.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Playbook — Logic Apps automation run on incidents.",
         "2": "Log Analytics workspace — Storage behind Sentinel.",
@@ -5640,9 +5640,9 @@
        "q": "What does “Log Analytics workspace” mean?",
        "o": [
         "Storage behind Sentinel",
-        "Scheduled or near-real-time detection rule",
         "Dashboard of queries and visuals",
-        "Kusto Query Language used for searches and rules"
+        "Logic Apps automation run on incidents",
+        "Group of alerts for investigation"
        ],
        "a": 0,
        "w": "Log Analytics workspace — Storage behind Sentinel.",
@@ -5657,13 +5657,13 @@
        "q": "Which term matches this definition?",
        "h": "“Group of alerts for investigation”",
        "o": [
-        "Incident",
-        "Data connector",
-        "Workbook",
-        "Log Analytics workspace"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Incident — Group of alerts for investigation.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Data connector — Integration that brings logs into the workspace.",
         "2": "Workbook — Dashboard of queries and visuals.",
@@ -5674,13 +5674,13 @@
        "t": "mc",
        "q": "What does “Playbook” mean?",
        "o": [
-        "Imported list used in queries and rules",
-        "Logic Apps automation run on incidents",
-        "Scheduled or near-real-time detection rule",
-        "Storage behind Sentinel"
+        "Preparation; Detection & Analysis; Containment, Eradication & Recovery; Post-incident",
+        "Rating of impact and urgency that sets the response level",
+        "Any observable occurrence; most events are not incidents",
+        "Step-by-step actions for one incident type, e.g. ransomware"
        ],
-       "a": 1,
-       "w": "Playbook — Logic Apps automation run on incidents.",
+       "a": 3,
+       "w": "Playbook — Step-by-step actions for one incident type, e.g. ransomware.",
        "wn": {
         "0": "That describes Watchlist.",
         "2": "That describes Analytics rule.",
@@ -5692,13 +5692,13 @@
        "q": "Which term matches this definition?",
        "h": "“Dashboard of queries and visuals”",
        "o": [
-        "Log Analytics workspace",
-        "Workbook",
-        "Playbook",
-        "Analytics rule"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Workbook — Dashboard of queries and visuals.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Log Analytics workspace — Storage behind Sentinel.",
         "2": "Playbook — Logic Apps automation run on incidents.",
@@ -5709,12 +5709,12 @@
        "t": "mc",
        "q": "What does “Watchlist” mean?",
        "o": [
-        "Storage behind Sentinel",
         "Dashboard of queries and visuals",
+        "Imported list used in queries and rules",
         "Integration that brings logs into the workspace",
-        "Imported list used in queries and rules"
+        "Group of alerts for investigation"
        ],
-       "a": 3,
+       "a": 1,
        "w": "Watchlist — Imported list used in queries and rules.",
        "wn": {
         "0": "That describes Log Analytics workspace.",
@@ -6024,13 +6024,13 @@
        "q": "Which term matches this definition?",
        "h": "“Endpoint agent collecting logs and running checks”",
        "o": [
-        "SCA",
-        "Active response",
-        "Wazuh agent",
-        "Vulnerability detection"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Wazuh agent — Endpoint agent collecting logs and running checks.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "SCA — Security configuration assessment against benchmarks.",
         "1": "Active response — Automatic action such as blocking an IP.",
@@ -6041,10 +6041,10 @@
        "t": "mc",
        "q": "What does “Wazuh manager” mean?",
        "o": [
-        "Matches installed packages against CVE feeds",
+        "Parses raw logs into fields",
         "Server that analyses agent data",
-        "Security configuration assessment against benchmarks",
-        "File integrity monitoring"
+        "File integrity monitoring",
+        "Severity from 0 to 15 assigned by a rule"
        ],
        "a": 1,
        "w": "Wazuh manager — Server that analyses agent data.",
@@ -6059,13 +6059,13 @@
        "q": "Which term matches this definition?",
        "h": "“Parses raw logs into fields”",
        "o": [
-        "Wazuh manager",
-        "Vulnerability detection",
-        "Rule level",
-        "Decoder"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Decoder — Parses raw logs into fields.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Wazuh manager — Server that analyses agent data.",
         "1": "Vulnerability detection — Matches installed packages against CVE feeds.",
@@ -6077,9 +6077,9 @@
        "q": "What does “Rule level” mean?",
        "o": [
         "Server that analyses agent data",
-        "Parses raw logs into fields",
+        "Matches installed packages against CVE feeds",
         "Severity from 0 to 15 assigned by a rule",
-        "Matches installed packages against CVE feeds"
+        "File integrity monitoring"
        ],
        "a": 2,
        "w": "Rule level — Severity from 0 to 15 assigned by a rule.",
@@ -6094,13 +6094,13 @@
        "q": "Which term matches this definition?",
        "h": "“File integrity monitoring”",
        "o": [
-        "Active response",
-        "Decoder",
-        "Wazuh agent",
-        "FIM / syscheck"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "FIM / syscheck — File integrity monitoring.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Active response — Automatic action such as blocking an IP.",
         "1": "Decoder — Parses raw logs into fields.",
@@ -6111,12 +6111,12 @@
        "t": "mc",
        "q": "What does “SCA” mean?",
        "o": [
-        "Automatic action such as blocking an IP",
-        "Security configuration assessment against benchmarks",
         "File integrity monitoring",
-        "Server that analyses agent data"
+        "Parses raw logs into fields",
+        "Security configuration assessment against benchmarks",
+        "Automatic action such as blocking an IP"
        ],
-       "a": 1,
+       "a": 2,
        "w": "SCA — Security configuration assessment against benchmarks.",
        "wn": {
         "0": "That describes Active response.",
@@ -6129,13 +6129,13 @@
        "q": "Which term matches this definition?",
        "h": "“Automatic action such as blocking an IP”",
        "o": [
-        "Decoder",
-        "Active response",
-        "SCA",
-        "Rule level"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Active response — Automatic action such as blocking an IP.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Decoder — Parses raw logs into fields.",
         "2": "SCA — Security configuration assessment against benchmarks.",
@@ -6146,12 +6146,12 @@
        "t": "mc",
        "q": "What does “Vulnerability detection” mean?",
        "o": [
-        "File integrity monitoring",
         "Matches installed packages against CVE feeds",
-        "Endpoint agent collecting logs and running checks",
-        "Severity from 0 to 15 assigned by a rule"
+        "Automatic action such as blocking an IP",
+        "Server that analyses agent data",
+        "Security configuration assessment against benchmarks"
        ],
-       "a": 1,
+       "a": 0,
        "w": "Vulnerability detection — Matches installed packages against CVE feeds.",
        "wn": {
         "0": "That describes FIM / syscheck.",
@@ -6517,13 +6517,13 @@
        "q": "Which term matches this definition?",
        "h": "“Process creation with command line and hashes”",
        "o": [
-        "Sysmon Event ID 1",
-        "Sysmon config",
-        "Logon type",
-        "Event 1102"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Sysmon Event ID 1 — Process creation with command line and hashes.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Sysmon config — XML that decides what Sysmon logs, e.g. SwiftOnSecurity.",
         "2": "Logon type — How a logon happened, e.g. 2 interactive, 3 network, 10 RDP.",
@@ -6534,12 +6534,12 @@
        "t": "mc",
        "q": "What does “Sysmon Event ID 3” mean?",
        "o": [
-        "Network connection",
         "XML that decides what Sysmon logs, e.g. SwiftOnSecurity",
-        "Successful / failed logon",
+        "Network connection",
+        "How a logon happened, e.g. 2 interactive, 3 network, 10 RDP",
         "Security log cleared"
        ],
-       "a": 0,
+       "a": 1,
        "w": "Sysmon Event ID 3 — Network connection.",
        "wn": {
         "1": "That describes Sysmon config.",
@@ -6552,13 +6552,13 @@
        "q": "Which term matches this definition?",
        "h": "“File created”",
        "o": [
-        "Sysmon config",
-        "Sysmon Event ID 11",
-        "Event 1102",
-        "Event 4624 / 4625"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Sysmon Event ID 11 — File created.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Sysmon config — XML that decides what Sysmon logs, e.g. SwiftOnSecurity.",
         "2": "Event 1102 — Security log cleared.",
@@ -6569,13 +6569,13 @@
        "t": "mc",
        "q": "What does “Event 4624 / 4625” mean?",
        "o": [
-        "File created",
-        "XML that decides what Sysmon logs, e.g. SwiftOnSecurity",
-        "Successful / failed logon",
-        "Security log cleared"
+        "Crack service tickets offline via the service account hash",
+        "Security identifier; -500 is the built-in Administrator",
+        "Successful / failed logon in the Security log",
+        "New service installed / scheduled task created"
        ],
        "a": 2,
-       "w": "Event 4624 / 4625 — Successful / failed logon.",
+       "w": "Event 4624 / 4625 — Successful / failed logon in the Security log.",
        "wn": {
         "0": "That describes Sysmon Event ID 11.",
         "1": "That describes Sysmon config.",
@@ -6587,13 +6587,13 @@
        "q": "Which term matches this definition?",
        "h": "“Process creation in the Security log”",
        "o": [
-        "Sysmon Event ID 11",
-        "Sysmon config",
-        "Logon type",
-        "Event 4688"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Event 4688 — Process creation in the Security log.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Sysmon Event ID 11 — File created.",
         "1": "Sysmon config — XML that decides what Sysmon logs, e.g. SwiftOnSecurity.",
@@ -6604,12 +6604,12 @@
        "t": "mc",
        "q": "What does “Event 1102” mean?",
        "o": [
-        "Process creation in the Security log",
-        "How a logon happened, e.g. 2 interactive, 3 network, 10 RDP",
+        "Network connection",
         "Security log cleared",
-        "Network connection"
+        "File created",
+        "Successful / failed logon"
        ],
-       "a": 2,
+       "a": 1,
        "w": "Event 1102 — Security log cleared.",
        "wn": {
         "0": "That describes Event 4688.",
@@ -6622,13 +6622,13 @@
        "q": "Which term matches this definition?",
        "h": "“XML that decides what Sysmon logs, e.g. SwiftOnSecurity”",
        "o": [
-        "Event 4624 / 4625",
-        "Event 1102",
-        "Sysmon config",
-        "Sysmon Event ID 11"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Sysmon config — XML that decides what Sysmon logs, e.g. SwiftOnSecurity.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Event 4624 / 4625 — Successful / failed logon.",
         "1": "Event 1102 — Security log cleared.",
@@ -6639,13 +6639,13 @@
        "t": "mc",
        "q": "What does “Logon type” mean?",
        "o": [
-        "File created",
-        "Network connection",
-        "How a logon happened, e.g. 2 interactive, 3 network, 10 RDP",
-        "Security log cleared"
+        "The file format Windows uses to store each event log channel",
+        "A field in 4624 and 4625 that says how the user logged on: 2, 3, 10 and so on",
+        "A number that names what happened, like 4624 for a successful logon",
+        "The setting that decides which events Windows writes. Off means no evidence"
        ],
-       "a": 2,
-       "w": "Logon type — How a logon happened, e.g. 2 interactive, 3 network, 10 RDP.",
+       "a": 1,
+       "w": "Logon Type — A field in 4624 and 4625 that says how the user logged on: 2, 3, 10 and so on.",
        "wn": {
         "0": "That describes Sysmon Event ID 11.",
         "1": "That describes Sysmon Event ID 3.",
@@ -6978,13 +6978,13 @@
        "q": "Which term matches this definition?",
        "h": "“Chronological events of one device”",
        "o": [
-        "Automated investigation",
-        "Device timeline",
-        "DeviceProcessEvents",
-        "Live response"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Device timeline — Chronological events of one device.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Automated investigation — Built-in AIR that analyses and remediates.",
         "2": "DeviceProcessEvents — Hunting table of process events.",
@@ -6995,12 +6995,12 @@
        "t": "mc",
        "q": "What does “Advanced hunting” mean?",
        "o": [
-        "Cuts network access except to Defender",
         "KQL queries over endpoint tables",
         "Chronological events of one device",
-        "Hunting table of process events"
+        "Attack surface reduction rules blocking risky behaviours",
+        "Cuts network access except to Defender"
        ],
-       "a": 1,
+       "a": 0,
        "w": "Advanced hunting — KQL queries over endpoint tables.",
        "wn": {
         "0": "That describes Isolate device.",
@@ -7013,13 +7013,13 @@
        "q": "Which term matches this definition?",
        "h": "“Hunting table of process events”",
        "o": [
-        "Device timeline",
-        "DeviceProcessEvents",
-        "Advanced hunting",
-        "Automated investigation"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "DeviceProcessEvents — Hunting table of process events.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Device timeline — Chronological events of one device.",
         "2": "Advanced hunting — KQL queries over endpoint tables.",
@@ -7032,10 +7032,10 @@
        "o": [
         "Remote shell to collect files and run scripts",
         "Custom allow/block for hashes, IPs, URLs",
-        "KQL queries over endpoint tables",
-        "Cuts network access except to Defender"
+        "Cuts network access except to Defender",
+        "Attack surface reduction rules blocking risky behaviours"
        ],
-       "a": 3,
+       "a": 2,
        "w": "Isolate device — Cuts network access except to Defender.",
        "wn": {
         "0": "That describes Live response.",
@@ -7048,13 +7048,13 @@
        "q": "Which term matches this definition?",
        "h": "“Remote shell to collect files and run scripts”",
        "o": [
-        "Advanced hunting",
-        "Indicator",
-        "DeviceProcessEvents",
-        "Live response"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Live response — Remote shell to collect files and run scripts.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Advanced hunting — KQL queries over endpoint tables.",
         "1": "Indicator — Custom allow/block for hashes, IPs, URLs.",
@@ -7065,12 +7065,12 @@
        "t": "mc",
        "q": "What does “ASR rules” mean?",
        "o": [
-        "Chronological events of one device",
-        "Attack surface reduction rules blocking risky behaviours",
         "KQL queries over endpoint tables",
-        "Remote shell to collect files and run scripts"
+        "Custom allow/block for hashes, IPs, URLs",
+        "Hunting table of process events",
+        "Attack surface reduction rules blocking risky behaviours"
        ],
-       "a": 1,
+       "a": 3,
        "w": "ASR rules — Attack surface reduction rules blocking risky behaviours.",
        "wn": {
         "0": "That describes Device timeline.",
@@ -7083,13 +7083,13 @@
        "q": "Which term matches this definition?",
        "h": "“Built-in AIR that analyses and remediates”",
        "o": [
-        "ASR rules",
-        "Isolate device",
-        "Automated investigation",
-        "Device timeline"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Automated investigation — Built-in AIR that analyses and remediates.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "ASR rules — Attack surface reduction rules blocking risky behaviours.",
         "1": "Isolate device — Cuts network access except to Defender.",
@@ -7101,9 +7101,9 @@
        "q": "What does “Indicator” mean?",
        "o": [
         "Custom allow/block for hashes, IPs, URLs",
-        "Built-in AIR that analyses and remediates",
-        "KQL queries over endpoint tables",
-        "Attack surface reduction rules blocking risky behaviours"
+        "Chronological events of one device",
+        "Attack surface reduction rules blocking risky behaviours",
+        "Remote shell to collect files and run scripts"
        ],
        "a": 0,
        "w": "Indicator — Custom allow/block for hashes, IPs, URLs.",
@@ -7415,13 +7415,13 @@
        "q": "Which term matches this definition?",
        "h": "“Investigation container in TheHive”",
        "o": [
-        "Analyzer",
-        "Case template",
-        "Case",
-        "Responder"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Case — Investigation container in TheHive.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Analyzer — Cortex job that enriches an observable.",
         "1": "Case template — Predefined tasks for a case type.",
@@ -7432,12 +7432,12 @@
        "t": "mc",
        "q": "What does “Observable” mean?",
        "o": [
-        "Cortex action such as blocking or notifying",
-        "Artefact such as IP, hash or domain",
-        "Predefined tasks for a case type",
-        "Investigation container in TheHive"
+        "Incoming event that can be promoted to a case",
+        "Sharing and action limits on information",
+        "Work item inside a case",
+        "Artefact such as IP, hash or domain"
        ],
-       "a": 1,
+       "a": 3,
        "w": "Observable — Artefact such as IP, hash or domain.",
        "wn": {
         "0": "That describes Responder.",
@@ -7450,13 +7450,13 @@
        "q": "Which term matches this definition?",
        "h": "“Work item inside a case”",
        "o": [
-        "Task",
-        "Observable",
-        "Alert",
-        "TLP / PAP"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Task — Work item inside a case.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Observable — Artefact such as IP, hash or domain.",
         "2": "Alert — Incoming event that can be promoted to a case.",
@@ -7469,8 +7469,8 @@
        "o": [
         "Artefact such as IP, hash or domain",
         "Cortex job that enriches an observable",
-        "Predefined tasks for a case type",
-        "Work item inside a case"
+        "Work item inside a case",
+        "Investigation container in TheHive"
        ],
        "a": 1,
        "w": "Analyzer — Cortex job that enriches an observable.",
@@ -7485,13 +7485,13 @@
        "q": "Which term matches this definition?",
        "h": "“Cortex action such as blocking or notifying”",
        "o": [
-        "Responder",
-        "Alert",
-        "Task",
-        "TLP / PAP"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Responder — Cortex action such as blocking or notifying.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Alert — Incoming event that can be promoted to a case.",
         "2": "Task — Work item inside a case.",
@@ -7502,12 +7502,12 @@
        "t": "mc",
        "q": "What does “Case template” mean?",
        "o": [
+        "Work item inside a case",
         "Predefined tasks for a case type",
-        "Cortex job that enriches an observable",
-        "Cortex action such as blocking or notifying",
-        "Investigation container in TheHive"
+        "Sharing and action limits on information",
+        "Cortex action such as blocking or notifying"
        ],
-       "a": 0,
+       "a": 1,
        "w": "Case template — Predefined tasks for a case type.",
        "wn": {
         "1": "That describes Analyzer.",
@@ -7520,13 +7520,13 @@
        "q": "Which term matches this definition?",
        "h": "“Incoming event that can be promoted to a case”",
        "o": [
-        "Analyzer",
-        "Alert",
-        "Task",
-        "TLP / PAP"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Alert — Incoming event that can be promoted to a case.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Analyzer — Cortex job that enriches an observable.",
         "2": "Task — Work item inside a case.",
@@ -7537,12 +7537,12 @@
        "t": "mc",
        "q": "What does “TLP / PAP” mean?",
        "o": [
-        "Artefact such as IP, hash or domain",
         "Incoming event that can be promoted to a case",
+        "Sharing and action limits on information",
         "Work item inside a case",
-        "Sharing and action limits on information"
+        "Predefined tasks for a case type"
        ],
-       "a": 3,
+       "a": 1,
        "w": "TLP / PAP — Sharing and action limits on information.",
        "wn": {
         "0": "That describes Observable.",
@@ -7876,13 +7876,13 @@
        "q": "Which term matches this definition?",
        "h": "“Velociraptor Query Language”",
        "o": [
-        "VQL",
-        "Flow",
-        "Artifact",
-        "Client"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "VQL — Velociraptor Query Language.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Flow — One collection run on a client.",
         "2": "Artifact — Packaged VQL collection, e.g. Windows.System.Pslist.",
@@ -7893,10 +7893,10 @@
        "t": "mc",
        "q": "What does “Artifact” mean?",
        "o": [
-        "Standalone binary that collects artifacts without a server",
+        "Continuous client-side queries",
         "Packaged VQL collection, e.g. Windows.System.Pslist",
-        "Space to analyse collected results",
-        "Agent running on an endpoint"
+        "Artifact collection across many endpoints",
+        "Velociraptor Query Language"
        ],
        "a": 1,
        "w": "Artifact — Packaged VQL collection, e.g. Windows.System.Pslist.",
@@ -7911,13 +7911,13 @@
        "q": "Which term matches this definition?",
        "h": "“Artifact collection across many endpoints”",
        "o": [
-        "Event monitoring",
-        "Notebook",
-        "Artifact",
-        "Hunt"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Hunt — Artifact collection across many endpoints.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Event monitoring — Continuous client-side queries.",
         "1": "Notebook — Space to analyse collected results.",
@@ -7928,12 +7928,12 @@
        "t": "mc",
        "q": "What does “Client” mean?",
        "o": [
+        "One collection run on a client",
+        "Standalone binary that collects artifacts without a server",
         "Agent running on an endpoint",
-        "Packaged VQL collection, e.g. Windows.System.Pslist",
-        "Continuous client-side queries",
-        "Velociraptor Query Language"
+        "Space to analyse collected results"
        ],
-       "a": 0,
+       "a": 2,
        "w": "Client — Agent running on an endpoint.",
        "wn": {
         "1": "That describes Artifact.",
@@ -7946,13 +7946,13 @@
        "q": "Which term matches this definition?",
        "h": "“Space to analyse collected results”",
        "o": [
-        "Event monitoring",
-        "Hunt",
-        "Notebook",
-        "Offline collector"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Notebook — Space to analyse collected results.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Event monitoring — Continuous client-side queries.",
         "1": "Hunt — Artifact collection across many endpoints.",
@@ -7963,12 +7963,12 @@
        "t": "mc",
        "q": "What does “Offline collector” mean?",
        "o": [
-        "Velociraptor Query Language",
         "Packaged VQL collection, e.g. Windows.System.Pslist",
-        "Agent running on an endpoint",
-        "Standalone binary that collects artifacts without a server"
+        "Standalone binary that collects artifacts without a server",
+        "One collection run on a client",
+        "Space to analyse collected results"
        ],
-       "a": 3,
+       "a": 1,
        "w": "Offline collector — Standalone binary that collects artifacts without a server.",
        "wn": {
         "0": "That describes VQL.",
@@ -7981,13 +7981,13 @@
        "q": "Which term matches this definition?",
        "h": "“Continuous client-side queries”",
        "o": [
-        "Offline collector",
-        "Notebook",
-        "Event monitoring",
-        "VQL"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Event monitoring — Continuous client-side queries.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Offline collector — Standalone binary that collects artifacts without a server.",
         "1": "Notebook — Space to analyse collected results.",
@@ -7998,10 +7998,10 @@
        "t": "mc",
        "q": "What does “Flow” mean?",
        "o": [
-        "Space to analyse collected results",
-        "Artifact collection across many endpoints",
+        "Packaged VQL collection, e.g. Windows.System.Pslist",
+        "Velociraptor Query Language",
         "One collection run on a client",
-        "Velociraptor Query Language"
+        "Agent running on an endpoint"
        ],
        "a": 2,
        "w": "Flow — One collection run on a client.",
@@ -8278,13 +8278,13 @@
        "q": "Which term matches this definition?",
        "h": "“Agent installed on endpoints”",
        "o": [
-        "Approval",
-        "GRR client",
-        "Fleetspeak",
-        "Artifact"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "GRR client — Agent installed on endpoints.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Approval — Two-person rule before accessing a client.",
         "2": "Fleetspeak — Communication layer used by GRR.",
@@ -8295,13 +8295,13 @@
        "t": "mc",
        "q": "What does “Flow” mean?",
        "o": [
-        "Collects file system metadata",
-        "Agent installed on endpoints",
-        "Collection action run on one client",
-        "Communication layer used by GRR"
+        "Packaged VQL collection, e.g. Windows.System.Pslist",
+        "Velociraptor Query Language",
+        "One collection run on a client",
+        "Agent running on an endpoint"
        ],
        "a": 2,
-       "w": "Flow — Collection action run on one client.",
+       "w": "Flow — One collection run on a client.",
        "wn": {
         "0": "That describes Timeline flow.",
         "1": "That describes GRR client.",
@@ -8313,13 +8313,13 @@
        "q": "Which term matches this definition?",
        "h": "“Flow run across many clients”",
        "o": [
-        "Timeline flow",
-        "Fleetspeak",
-        "Hunt",
-        "Artifact"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Hunt — Flow run across many clients.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Timeline flow — Collects file system metadata.",
         "1": "Fleetspeak — Communication layer used by GRR.",
@@ -8330,13 +8330,13 @@
        "t": "mc",
        "q": "What does “Artifact” mean?",
        "o": [
-        "Definition of forensic data to collect",
-        "Two-person rule before accessing a client",
-        "Agent installed on endpoints",
-        "Web interface to run flows and view results"
+        "Continuous client-side queries",
+        "Packaged VQL collection, e.g. Windows.System.Pslist",
+        "Artifact collection across many endpoints",
+        "Velociraptor Query Language"
        ],
-       "a": 0,
-       "w": "Artifact — Definition of forensic data to collect.",
+       "a": 1,
+       "w": "Artifact — Packaged VQL collection, e.g. Windows.System.Pslist.",
        "wn": {
         "1": "That describes Approval.",
         "2": "That describes GRR client.",
@@ -8348,13 +8348,13 @@
        "q": "Which term matches this definition?",
        "h": "“Two-person rule before accessing a client”",
        "o": [
-        "Hunt",
-        "Approval",
-        "GRR client",
-        "Flow"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Approval — Two-person rule before accessing a client.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Hunt — Flow run across many clients.",
         "2": "GRR client — Agent installed on endpoints.",
@@ -8383,13 +8383,13 @@
        "q": "Which term matches this definition?",
        "h": "“Communication layer used by GRR”",
        "o": [
-        "Fleetspeak",
-        "Flow",
-        "Admin UI",
-        "Artifact"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Fleetspeak — Communication layer used by GRR.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Flow — Collection action run on one client.",
         "2": "Admin UI — Web interface to run flows and view results.",
@@ -8695,13 +8695,13 @@
        "q": "Which term matches this definition?",
        "h": "“Exposes the OS as SQL tables”",
        "o": [
-        "Autoruns VirusTotal check",
-        "osquery",
-        "Autoruns",
-        "Scheduled query pack"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "osquery — Exposes the OS as SQL tables.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Autoruns VirusTotal check — Hash lookup of entries.",
         "2": "Autoruns — Sysinternals tool listing every auto-start location.",
@@ -8730,13 +8730,13 @@
        "q": "Which term matches this definition?",
        "h": "“osquery table of running processes”",
        "o": [
-        "Autoruns",
-        "processes table",
-        "Persistence locations",
-        "osqueryi"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "processes table — osquery table of running processes.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Autoruns — Sysinternals tool listing every auto-start location.",
         "2": "Persistence locations — Run keys, services, tasks, WMI, startup folders.",
@@ -8765,13 +8765,13 @@
        "q": "Which term matches this definition?",
        "h": "“Hash lookup of entries”",
        "o": [
-        "processes table",
-        "Autoruns VirusTotal check",
-        "Persistence locations",
-        "Scheduled query pack"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Autoruns VirusTotal check — Hash lookup of entries.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "processes table — osquery table of running processes.",
         "2": "Persistence locations — Run keys, services, tasks, WMI, startup folders.",
@@ -8800,13 +8800,13 @@
        "q": "Which term matches this definition?",
        "h": "“Run keys, services, tasks, WMI, startup folders”",
        "o": [
-        "Autoruns VirusTotal check",
-        "osqueryi",
-        "Persistence locations",
-        "Autoruns"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Persistence locations — Run keys, services, tasks, WMI, startup folders.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Autoruns VirusTotal check — Hash lookup of entries.",
         "1": "osqueryi — Interactive osquery shell.",
@@ -9156,13 +9156,13 @@
        "q": "Which term matches this definition?",
        "h": "“Capture of RAM for analysis”",
        "o": [
-        "windows.pslist",
-        "Memory image",
-        "windows.netscan",
-        "Symbol tables"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Memory image — Capture of RAM for analysis.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "windows.pslist — Lists processes from the process list.",
         "2": "windows.netscan — Network connections and sockets.",
@@ -9173,12 +9173,12 @@
        "t": "mc",
        "q": "What does “windows.pslist” mean?",
        "o": [
-        "Network connections and sockets",
-        "Process command lines",
+        "Capture of RAM for analysis",
         "Lists processes from the process list",
+        "OS structure definitions Volatility 3 needs",
         "DLLs loaded by processes"
        ],
-       "a": 2,
+       "a": 1,
        "w": "windows.pslist — Lists processes from the process list.",
        "wn": {
         "0": "That describes windows.netscan.",
@@ -9191,13 +9191,13 @@
        "q": "Which term matches this definition?",
        "h": "“Finds process structures by scanning, incl. hidden ones”",
        "o": [
-        "Memory image",
-        "Symbol tables",
-        "windows.psscan",
-        "windows.pslist"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "windows.psscan — Finds process structures by scanning, incl. hidden ones.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Memory image — Capture of RAM for analysis.",
         "1": "Symbol tables — OS structure definitions Volatility 3 needs.",
@@ -9209,9 +9209,9 @@
        "q": "What does “windows.netscan” mean?",
        "o": [
         "Network connections and sockets",
-        "Finds injected code regions",
-        "Process command lines",
-        "DLLs loaded by processes"
+        "DLLs loaded by processes",
+        "Lists processes from the process list",
+        "Capture of RAM for analysis"
        ],
        "a": 0,
        "w": "windows.netscan — Network connections and sockets.",
@@ -9226,13 +9226,13 @@
        "q": "Which term matches this definition?",
        "h": "“Finds injected code regions”",
        "o": [
-        "windows.psscan",
-        "windows.malfind",
-        "Symbol tables",
-        "windows.pslist"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "windows.malfind — Finds injected code regions.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "windows.psscan — Finds process structures by scanning, incl. hidden ones.",
         "2": "Symbol tables — OS structure definitions Volatility 3 needs.",
@@ -9243,12 +9243,12 @@
        "t": "mc",
        "q": "What does “windows.cmdline” mean?",
        "o": [
+        "DLLs loaded by processes",
         "Process command lines",
-        "Finds process structures by scanning, incl. hidden ones",
-        "Capture of RAM for analysis",
-        "Finds injected code regions"
+        "Lists processes from the process list",
+        "Network connections and sockets"
        ],
-       "a": 0,
+       "a": 1,
        "w": "windows.cmdline — Process command lines.",
        "wn": {
         "1": "That describes windows.psscan.",
@@ -9261,13 +9261,13 @@
        "q": "Which term matches this definition?",
        "h": "“OS structure definitions Volatility 3 needs”",
        "o": [
-        "Memory image",
-        "windows.pslist",
-        "windows.malfind",
-        "Symbol tables"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Symbol tables — OS structure definitions Volatility 3 needs.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Memory image — Capture of RAM for analysis.",
         "1": "windows.pslist — Lists processes from the process list.",
@@ -9278,12 +9278,12 @@
        "t": "mc",
        "q": "What does “windows.dlllist” mean?",
        "o": [
-        "DLLs loaded by processes",
-        "Network connections and sockets",
         "OS structure definitions Volatility 3 needs",
-        "Process command lines"
+        "DLLs loaded by processes",
+        "Capture of RAM for analysis",
+        "Finds injected code regions"
        ],
-       "a": 0,
+       "a": 1,
        "w": "windows.dlllist — DLLs loaded by processes.",
        "wn": {
         "1": "That describes windows.netscan.",
@@ -9569,13 +9569,13 @@
        "q": "Which term matches this definition?",
        "h": "“Definition of files to collect, e.g. $MFT, event logs”",
        "o": [
-        "KAPE target",
-        "VSS",
-        "Triage collection",
-        "Timeline Explorer"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "KAPE target — Definition of files to collect, e.g. $MFT, event logs.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "VSS — Volume shadow copies that KAPE can include.",
         "2": "Triage collection — Fast collection of key artefacts.",
@@ -9586,12 +9586,12 @@
        "t": "mc",
        "q": "What does “KAPE module” mean?",
        "o": [
+        "Fast collection of key artefacts",
         "Viewer for CSV output with filtering and grouping",
-        "Parses $MFT into CSV",
-        "Tool run on collected data, e.g. EvtxECmd",
-        "Volume shadow copies that KAPE can include"
+        "Parses event logs into CSV",
+        "Tool run on collected data, e.g. EvtxECmd"
        ],
-       "a": 2,
+       "a": 3,
        "w": "KAPE module — Tool run on collected data, e.g. EvtxECmd.",
        "wn": {
         "0": "That describes Timeline Explorer.",
@@ -9604,13 +9604,13 @@
        "q": "Which term matches this definition?",
        "h": "“Fast collection of key artefacts”",
        "o": [
-        "EvtxECmd",
-        "Triage collection",
-        "Timeline Explorer",
-        "VSS"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Triage collection — Fast collection of key artefacts.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "EvtxECmd — Parses event logs into CSV.",
         "2": "Timeline Explorer — Viewer for CSV output with filtering and grouping.",
@@ -9622,11 +9622,11 @@
        "q": "What does “Timeline Explorer” mean?",
        "o": [
         "Parses $MFT into CSV",
-        "Definition of files to collect, e.g. $MFT, event logs",
         "Viewer for CSV output with filtering and grouping",
-        "Tool run on collected data, e.g. EvtxECmd"
+        "Parses event logs into CSV",
+        "Merged timeline from many artefacts"
        ],
-       "a": 2,
+       "a": 1,
        "w": "Timeline Explorer — Viewer for CSV output with filtering and grouping.",
        "wn": {
         "0": "That describes MFTECmd.",
@@ -9639,13 +9639,13 @@
        "q": "Which term matches this definition?",
        "h": "“Parses $MFT into CSV”",
        "o": [
-        "Timeline Explorer",
-        "KAPE module",
-        "MFTECmd",
-        "EvtxECmd"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "MFTECmd — Parses $MFT into CSV.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Timeline Explorer — Viewer for CSV output with filtering and grouping.",
         "1": "KAPE module — Tool run on collected data, e.g. EvtxECmd.",
@@ -9656,12 +9656,12 @@
        "t": "mc",
        "q": "What does “EvtxECmd” mean?",
        "o": [
-        "Definition of files to collect, e.g. $MFT, event logs",
-        "Viewer for CSV output with filtering and grouping",
-        "Parses $MFT into CSV",
-        "Parses event logs into CSV"
+        "Fast collection of key artefacts",
+        "Parses event logs into CSV",
+        "Volume shadow copies that KAPE can include",
+        "Definition of files to collect, e.g. $MFT, event logs"
        ],
-       "a": 3,
+       "a": 1,
        "w": "EvtxECmd — Parses event logs into CSV.",
        "wn": {
         "0": "That describes KAPE target.",
@@ -9674,13 +9674,13 @@
        "q": "Which term matches this definition?",
        "h": "“Merged timeline from many artefacts”",
        "o": [
-        "EvtxECmd",
-        "Super timeline",
-        "KAPE target",
-        "VSS"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Super timeline — Merged timeline from many artefacts.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "EvtxECmd — Parses event logs into CSV.",
         "2": "KAPE target — Definition of files to collect, e.g. $MFT, event logs.",
@@ -9691,12 +9691,12 @@
        "t": "mc",
        "q": "What does “VSS” mean?",
        "o": [
+        "Definition of files to collect, e.g. $MFT, event logs",
+        "Fast collection of key artefacts",
         "Volume shadow copies that KAPE can include",
-        "Parses $MFT into CSV",
-        "Tool run on collected data, e.g. EvtxECmd",
-        "Parses event logs into CSV"
+        "Viewer for CSV output with filtering and grouping"
        ],
-       "a": 0,
+       "a": 2,
        "w": "VSS — Volume shadow copies that KAPE can include.",
        "wn": {
         "1": "That describes MFTECmd.",
@@ -9992,13 +9992,13 @@
        "q": "Which term matches this definition?",
        "h": "“Named pattern with strings and a condition”",
        "o": [
-        "nocase / wide",
-        "Rule",
-        "Wildcards in hex",
-        "condition"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Rule — Named pattern with strings and a condition.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "nocase / wide — String modifiers for case and UTF-16.",
         "2": "Wildcards in hex — ?? or jumps inside hex strings.",
@@ -10009,12 +10009,12 @@
        "t": "mc",
        "q": "What does “strings section” mean?",
        "o": [
+        "?? or jumps inside hex strings",
         "Text, hex or regex patterns to find",
         "Clean file matched by a rule",
-        "Logic deciding when the rule matches",
-        "String modifiers for case and UTF-16"
+        "Extensions like pe or math for file properties"
        ],
-       "a": 0,
+       "a": 1,
        "w": "strings section — Text, hex or regex patterns to find.",
        "wn": {
         "1": "That describes False positive.",
@@ -10027,13 +10027,13 @@
        "q": "Which term matches this definition?",
        "h": "“Logic deciding when the rule matches”",
        "o": [
-        "Rule",
-        "Modules",
-        "Wildcards in hex",
-        "condition"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "condition — Logic deciding when the rule matches.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Rule — Named pattern with strings and a condition.",
         "1": "Modules — Extensions like pe or math for file properties.",
@@ -10044,9 +10044,9 @@
        "t": "mc",
        "q": "What does “Modules” mean?",
        "o": [
-        "Text, hex or regex patterns to find",
         "String modifiers for case and UTF-16",
-        "Clean file matched by a rule",
+        "Logic deciding when the rule matches",
+        "Text, hex or regex patterns to find",
         "Extensions like pe or math for file properties"
        ],
        "a": 3,
@@ -10062,13 +10062,13 @@
        "q": "Which term matches this definition?",
        "h": "“?? or jumps inside hex strings”",
        "o": [
-        "Rule",
-        "yara -r",
-        "Wildcards in hex",
-        "condition"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Wildcards in hex — ?? or jumps inside hex strings.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Rule — Named pattern with strings and a condition.",
         "1": "yara -r — Scan a folder recursively.",
@@ -10079,12 +10079,12 @@
        "t": "mc",
        "q": "What does “nocase / wide” mean?",
        "o": [
-        "Scan a folder recursively",
         "Text, hex or regex patterns to find",
-        "Extensions like pe or math for file properties",
-        "String modifiers for case and UTF-16"
+        "String modifiers for case and UTF-16",
+        "Scan a folder recursively",
+        "Logic deciding when the rule matches"
        ],
-       "a": 3,
+       "a": 1,
        "w": "nocase / wide — String modifiers for case and UTF-16.",
        "wn": {
         "0": "That describes yara -r.",
@@ -10097,13 +10097,13 @@
        "q": "Which term matches this definition?",
        "h": "“Clean file matched by a rule”",
        "o": [
-        "Wildcards in hex",
-        "nocase / wide",
-        "condition",
-        "False positive"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "False positive — Clean file matched by a rule.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Wildcards in hex — ?? or jumps inside hex strings.",
         "1": "nocase / wide — String modifiers for case and UTF-16.",
@@ -10114,12 +10114,12 @@
        "t": "mc",
        "q": "What does “yara -r” mean?",
        "o": [
-        "?? or jumps inside hex strings",
+        "Extensions like pe or math for file properties",
+        "Text, hex or regex patterns to find",
         "Scan a folder recursively",
-        "Named pattern with strings and a condition",
-        "Logic deciding when the rule matches"
+        "?? or jumps inside hex strings"
        ],
-       "a": 1,
+       "a": 2,
        "w": "yara -r — Scan a folder recursively.",
        "wn": {
         "0": "That describes Wildcards in hex.",
@@ -10429,13 +10429,13 @@
        "q": "Which term matches this definition?",
        "h": "“Generic YAML detection rule for logs”",
        "o": [
-        "Backend / pipeline",
-        "logsource",
-        "level",
-        "Sigma rule"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Sigma rule — Generic YAML detection rule for logs.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Backend / pipeline — Converter to a SIEM query language.",
         "1": "logsource — Product, category and service the rule applies to.",
@@ -10446,13 +10446,13 @@
        "t": "mc",
        "q": "What does “logsource” mean?",
        "o": [
-        "Tool that converts rules",
-        "Known benign cases listed in the rule",
-        "Product, category and service the rule applies to",
-        "Converter to a SIEM query language"
+        "Making each remaining alert more meaningful by narrowing, enriching or retiring a rule",
+        "Alerts on a sequence of events, for example failures then success then a new task",
+        "The Sigma block that says which data the rule applies to",
+        "A SIEM-agnostic YAML format for detections. A converter turns it into a SIEM query"
        ],
        "a": 2,
-       "w": "logsource — Product, category and service the rule applies to.",
+       "w": "Logsource — The Sigma block that says which data the rule applies to.",
        "wn": {
         "0": "That describes sigma-cli.",
         "1": "That describes falsepositives.",
@@ -10464,13 +10464,13 @@
        "q": "Which term matches this definition?",
        "h": "“Selections and condition of the rule”",
        "o": [
-        "level",
-        "sigma-cli",
-        "detection",
-        "condition"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "detection — Selections and condition of the rule.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "level — Severity: informational to critical.",
         "1": "sigma-cli — Tool that converts rules.",
@@ -10481,12 +10481,12 @@
        "t": "mc",
        "q": "What does “condition” mean?",
        "o": [
-        "Tool that converts rules",
-        "Generic YAML detection rule for logs",
+        "Converter to a SIEM query language",
+        "Boolean logic over selections",
         "Severity: informational to critical",
-        "Boolean logic over selections"
+        "Product, category and service the rule applies to"
        ],
-       "a": 3,
+       "a": 1,
        "w": "condition — Boolean logic over selections.",
        "wn": {
         "0": "That describes sigma-cli.",
@@ -10499,13 +10499,13 @@
        "q": "Which term matches this definition?",
        "h": "“Converter to a SIEM query language”",
        "o": [
-        "Sigma rule",
-        "level",
-        "detection",
-        "Backend / pipeline"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Backend / pipeline — Converter to a SIEM query language.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Sigma rule — Generic YAML detection rule for logs.",
         "1": "level — Severity: informational to critical.",
@@ -10516,8 +10516,8 @@
        "t": "mc",
        "q": "What does “sigma-cli” mean?",
        "o": [
+        "Known benign cases listed in the rule",
         "Converter to a SIEM query language",
-        "Selections and condition of the rule",
         "Product, category and service the rule applies to",
         "Tool that converts rules"
        ],
@@ -10534,13 +10534,13 @@
        "q": "Which term matches this definition?",
        "h": "“Severity: informational to critical”",
        "o": [
-        "level",
-        "Backend / pipeline",
-        "falsepositives",
-        "condition"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "level — Severity: informational to critical.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Backend / pipeline — Converter to a SIEM query language.",
         "2": "falsepositives — Known benign cases listed in the rule.",
@@ -10551,9 +10551,9 @@
        "t": "mc",
        "q": "What does “falsepositives” mean?",
        "o": [
+        "Tool that converts rules",
+        "Selections and condition of the rule",
         "Severity: informational to critical",
-        "Generic YAML detection rule for logs",
-        "Converter to a SIEM query language",
         "Known benign cases listed in the rule"
        ],
        "a": 3,
@@ -10854,13 +10854,13 @@
        "q": "Which term matches this definition?",
        "h": "“Ordered list of operations”",
        "o": [
-        "Recipe",
-        "Defang",
-        "Extract URLs / IPs",
-        "Decode text (UTF-16LE)"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Recipe — Ordered list of operations.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Defang — Makes URLs/IPs non-clickable for sharing.",
         "2": "Extract URLs / IPs — Pulls indicators from text.",
@@ -10871,12 +10871,12 @@
        "t": "mc",
        "q": "What does “From Base64” mean?",
        "o": [
-        "Operation that guesses encodings",
-        "Decodes Base64 text",
+        "Applies a key to decode simple obfuscation",
         "Pulls indicators from text",
-        "Makes URLs/IPs non-clickable for sharing"
+        "Decompresses data",
+        "Decodes Base64 text"
        ],
-       "a": 1,
+       "a": 3,
        "w": "From Base64 — Decodes Base64 text.",
        "wn": {
         "0": "That describes Magic.",
@@ -10889,13 +10889,13 @@
        "q": "Which term matches this definition?",
        "h": "“Operation that guesses encodings”",
        "o": [
-        "Gunzip / Raw inflate",
-        "Magic",
-        "Extract URLs / IPs",
-        "From Base64"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Magic — Operation that guesses encodings.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Gunzip / Raw inflate — Decompresses data.",
         "2": "Extract URLs / IPs — Pulls indicators from text.",
@@ -10906,12 +10906,12 @@
        "t": "mc",
        "q": "What does “Decode text (UTF-16LE)” mean?",
        "o": [
-        "Decompresses data",
+        "Needed for PowerShell -enc payloads",
+        "Decodes Base64 text",
         "Applies a key to decode simple obfuscation",
-        "Operation that guesses encodings",
-        "Needed for PowerShell -enc payloads"
+        "Ordered list of operations"
        ],
-       "a": 3,
+       "a": 0,
        "w": "Decode text (UTF-16LE) — Needed for PowerShell -enc payloads.",
        "wn": {
         "0": "That describes Gunzip / Raw inflate.",
@@ -10924,13 +10924,13 @@
        "q": "Which term matches this definition?",
        "h": "“Decompresses data”",
        "o": [
-        "Recipe",
-        "Magic",
-        "From Base64",
-        "Gunzip / Raw inflate"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Gunzip / Raw inflate — Decompresses data.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Recipe — Ordered list of operations.",
         "1": "Magic — Operation that guesses encodings.",
@@ -10941,12 +10941,12 @@
        "t": "mc",
        "q": "What does “Extract URLs / IPs” mean?",
        "o": [
-        "Applies a key to decode simple obfuscation",
-        "Needed for PowerShell -enc payloads",
         "Pulls indicators from text",
+        "Ordered list of operations",
+        "Operation that guesses encodings",
         "Decompresses data"
        ],
-       "a": 2,
+       "a": 0,
        "w": "Extract URLs / IPs — Pulls indicators from text.",
        "wn": {
         "0": "That describes XOR.",
@@ -10959,13 +10959,13 @@
        "q": "Which term matches this definition?",
        "h": "“Applies a key to decode simple obfuscation”",
        "o": [
-        "From Base64",
-        "Gunzip / Raw inflate",
-        "Extract URLs / IPs",
-        "XOR"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "XOR — Applies a key to decode simple obfuscation.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "From Base64 — Decodes Base64 text.",
         "1": "Gunzip / Raw inflate — Decompresses data.",
@@ -10976,13 +10976,13 @@
        "t": "mc",
        "q": "What does “Defang” mean?",
        "o": [
-        "Decompresses data",
-        "Needed for PowerShell -enc payloads",
-        "Makes URLs/IPs non-clickable for sharing",
-        "Ordered list of operations"
+        "Counting similar events and reading the rare ones",
+        "Disabling a link or IP so it cannot be opened",
+        "Moving from one indicator to related data",
+        "Reviewing closed cases without blame"
        ],
-       "a": 2,
-       "w": "Defang — Makes URLs/IPs non-clickable for sharing.",
+       "a": 1,
+       "w": "Defang — Disabling a link or IP so it cannot be opened.",
        "wn": {
         "0": "That describes Gunzip / Raw inflate.",
         "1": "That describes Decode text (UTF-16LE).",
@@ -11303,13 +11303,13 @@
        "q": "Which term matches this definition?",
        "h": "“Engines flagging a file out of total”",
        "o": [
-        "Detection ratio",
-        "Relations",
-        "Hash lookup",
-        "Interactive sandbox"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Detection ratio — Engines flagging a file out of total.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Relations — Linked domains, IPs, files.",
         "2": "Hash lookup — Checking a file by hash without uploading it.",
@@ -11320,12 +11320,12 @@
        "t": "mc",
        "q": "What does “Behavior tab” mean?",
        "o": [
-        "Malware detecting sandboxes and staying quiet",
-        "Sharing a private file makes it visible to others",
         "Sandbox actions: processes, files, network",
-        "Sandbox you can click through, e.g. ANY.RUN"
+        "Sharing a private file makes it visible to others",
+        "Engines flagging a file out of total",
+        "Malware detecting sandboxes and staying quiet"
        ],
-       "a": 2,
+       "a": 0,
        "w": "Behavior tab — Sandbox actions: processes, files, network.",
        "wn": {
         "0": "That describes Evasion.",
@@ -11338,13 +11338,13 @@
        "q": "Which term matches this definition?",
        "h": "“Linked domains, IPs, files”",
        "o": [
-        "First submission",
-        "Uploading risk",
-        "Relations",
-        "Interactive sandbox"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Relations — Linked domains, IPs, files.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "First submission — When VirusTotal first saw the file.",
         "1": "Uploading risk — Sharing a private file makes it visible to others.",
@@ -11355,12 +11355,12 @@
        "t": "mc",
        "q": "What does “First submission” mean?",
        "o": [
-        "Sandbox actions: processes, files, network",
         "Sharing a private file makes it visible to others",
-        "When VirusTotal first saw the file",
-        "Malware detecting sandboxes and staying quiet"
+        "Malware detecting sandboxes and staying quiet",
+        "Sandbox actions: processes, files, network",
+        "When VirusTotal first saw the file"
        ],
-       "a": 2,
+       "a": 3,
        "w": "First submission — When VirusTotal first saw the file.",
        "wn": {
         "0": "That describes Behavior tab.",
@@ -11373,13 +11373,13 @@
        "q": "Which term matches this definition?",
        "h": "“Sharing a private file makes it visible to others”",
        "o": [
-        "Relations",
-        "Behavior tab",
-        "Hash lookup",
-        "Uploading risk"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Uploading risk — Sharing a private file makes it visible to others.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Relations — Linked domains, IPs, files.",
         "1": "Behavior tab — Sandbox actions: processes, files, network.",
@@ -11390,12 +11390,12 @@
        "t": "mc",
        "q": "What does “Interactive sandbox” mean?",
        "o": [
-        "Sandbox actions: processes, files, network",
+        "Engines flagging a file out of total",
+        "Sharing a private file makes it visible to others",
         "Sandbox you can click through, e.g. ANY.RUN",
-        "When VirusTotal first saw the file",
-        "Engines flagging a file out of total"
+        "Malware detecting sandboxes and staying quiet"
        ],
-       "a": 1,
+       "a": 2,
        "w": "Interactive sandbox — Sandbox you can click through, e.g. ANY.RUN.",
        "wn": {
         "0": "That describes Behavior tab.",
@@ -11408,13 +11408,13 @@
        "q": "Which term matches this definition?",
        "h": "“Malware detecting sandboxes and staying quiet”",
        "o": [
-        "Evasion",
-        "Hash lookup",
-        "Relations",
-        "Detection ratio"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Evasion — Malware detecting sandboxes and staying quiet.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "1": "Hash lookup — Checking a file by hash without uploading it.",
         "2": "Relations — Linked domains, IPs, files.",
@@ -11425,9 +11425,9 @@
        "t": "mc",
        "q": "What does “Hash lookup” mean?",
        "o": [
-        "Sharing a private file makes it visible to others",
         "Engines flagging a file out of total",
-        "Sandbox actions: processes, files, network",
+        "When VirusTotal first saw the file",
+        "Sharing a private file makes it visible to others",
         "Checking a file by hash without uploading it"
        ],
        "a": 3,
@@ -11740,13 +11740,13 @@
        "q": "Which term matches this definition?",
        "h": "“Container of related threat information”",
        "o": [
-        "Attribute",
-        "Event",
-        "Decay model",
-        "Taxonomy / tag"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Event — Container of related threat information.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Attribute — Single indicator inside an event.",
         "2": "Decay model — Score that lowers indicator confidence with age.",
@@ -11757,10 +11757,10 @@
        "t": "mc",
        "q": "What does “Attribute” mean?",
        "o": [
-        "Score that lowers indicator confidence with age",
+        "Grouped attributes describing one thing",
         "Single indicator inside an event",
         "External source of indicators",
-        "Labels such as TLP or kill-chain phase"
+        "Score that lowers indicator confidence with age"
        ],
        "a": 1,
        "w": "Attribute — Single indicator inside an event.",
@@ -11775,13 +11775,13 @@
        "q": "Which term matches this definition?",
        "h": "“Grouped attributes describing one thing”",
        "o": [
-        "Taxonomy / tag",
-        "Feed",
-        "Object",
-        "Attribute"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Object — Grouped attributes describing one thing.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Taxonomy / tag — Labels such as TLP or kill-chain phase.",
         "1": "Feed — External source of indicators.",
@@ -11792,12 +11792,12 @@
        "t": "mc",
        "q": "What does “Taxonomy / tag” mean?",
        "o": [
-        "Report that an indicator was seen",
         "Labels such as TLP or kill-chain phase",
         "Score that lowers indicator confidence with age",
-        "Cluster of threat actors, tools or ATT&CK"
+        "Report that an indicator was seen",
+        "External source of indicators"
        ],
-       "a": 1,
+       "a": 0,
        "w": "Taxonomy / tag — Labels such as TLP or kill-chain phase.",
        "wn": {
         "0": "That describes Sighting.",
@@ -11810,13 +11810,13 @@
        "q": "Which term matches this definition?",
        "h": "“Cluster of threat actors, tools or ATT&CK”",
        "o": [
-        "Attribute",
-        "Object",
-        "Sighting",
-        "Galaxy"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Galaxy — Cluster of threat actors, tools or ATT&CK.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Attribute — Single indicator inside an event.",
         "1": "Object — Grouped attributes describing one thing.",
@@ -11827,10 +11827,10 @@
        "t": "mc",
        "q": "What does “Feed” mean?",
        "o": [
-        "Container of related threat information",
+        "Cluster of threat actors, tools or ATT&CK",
         "External source of indicators",
         "Score that lowers indicator confidence with age",
-        "Grouped attributes describing one thing"
+        "Labels such as TLP or kill-chain phase"
        ],
        "a": 1,
        "w": "Feed — External source of indicators.",
@@ -11845,13 +11845,13 @@
        "q": "Which term matches this definition?",
        "h": "“Report that an indicator was seen”",
        "o": [
-        "Attribute",
-        "Event",
-        "Sighting",
-        "Galaxy"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Sighting — Report that an indicator was seen.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "Attribute — Single indicator inside an event.",
         "1": "Event — Container of related threat information.",
@@ -11862,9 +11862,9 @@
        "t": "mc",
        "q": "What does “Decay model” mean?",
        "o": [
-        "Report that an indicator was seen",
+        "Container of related threat information",
+        "Grouped attributes describing one thing",
         "Cluster of threat actors, tools or ATT&CK",
-        "External source of indicators",
         "Score that lowers indicator confidence with age"
        ],
        "a": 3,

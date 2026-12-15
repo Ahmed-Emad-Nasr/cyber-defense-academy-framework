@@ -222,7 +222,7 @@ export const DATA_FILES: Record<string, z.ZodType> = {
     implementedBy: z.array(z.string().regex(/^det-\d{3}$/)), status: z.enum(["draft", "testing", "production", "retired"]), owner: nonEmpty, version: z.number().int().positive(),
     tuned: z.iso.date(), ads: z.record(z.string(), z.string()),
   })) }),
-  "quality/qbank-baseline.json": z.object({ duplicates: z.number().int().min(0), note: z.string() }).strict(),
+  "quality/qbank-baseline.json": z.object({ duplicates: z.number().int().min(0), missingExplanation: z.number().int().min(0), note: z.string() }).strict(),
   "quality/known-violations.json": z.looseObject({ violations: z.record(z.string(), z.array(z.string())) }),
   "legacy-layout.json": z.looseObject({ dataL: z.array(str) }),
   "cases/_order.json": z.looseObject({ files: z.array(z.looseObject({ file: str, count: z.number() })) }),

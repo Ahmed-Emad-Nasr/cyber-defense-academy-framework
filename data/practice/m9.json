@@ -396,13 +396,13 @@
        "q": "Which term matches this definition?",
        "h": "“A human-led, proactive search through an organisation's data for attackers that existing controls did not detect.”",
        "o": [
-        "Time box",
-        "Stack counting",
-        "Threat hunting",
-        "Hunt backlog"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Threat hunting — A human-led, proactive search through an organisation's data for attackers that existing controls did not detect.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Time box” means: A fixed amount of time agreed for a hunt before it is reviewed or closed.",
         "1": "“Stack counting” means: Counting values across many hosts and reviewing the least common ones first.",
@@ -415,13 +415,13 @@
        "q": "Which term matches this definition?",
        "h": "“Work that starts before any alert, chosen by the defender (hunting, vulnerability management).”",
        "o": [
-        "Hunt backlog",
-        "Side finding",
-        "Proactive security",
-        "Hand-off"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Proactive security — Work that starts before any alert, chosen by the defender (hunting, vulnerability management).",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Hunt backlog” means: A ranked list of planned hunts, ordered by risk and data availability.",
         "1": "“Side finding” means: A security problem found during a hunt that is not the hunted threat (gap, misconfiguration, risky access).",
@@ -434,13 +434,13 @@
        "q": "Which term matches this definition?",
        "h": "“Work that starts from an alert or an incident (monitoring, incident response).”",
        "o": [
-        "Time box",
-        "Assume breach",
-        "Threat hunting",
-        "Reactive security"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Reactive security — Work that starts from an alert or an incident (monitoring, incident response).",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Time box” means: A fixed amount of time agreed for a hunt before it is reviewed or closed.",
         "1": "“Assume breach” means: Working assumption that an attacker is already inside; used to form testable hypotheses.",
@@ -453,13 +453,13 @@
        "q": "Which term matches this definition?",
        "h": "“Working assumption that an attacker is already inside; used to form testable hypotheses.”",
        "o": [
-        "Assume breach",
-        "Reactive security",
-        "Threat hunting",
-        "Side finding"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Assume breach — Working assumption that an attacker is already inside; used to form testable hypotheses.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Assume breach” means: Working assumption that an attacker is already inside; used to form testable hypotheses.",
         "1": "“Reactive security” means: Work that starts from an alert or an incident (monitoring, incident response).",
@@ -472,13 +472,13 @@
        "q": "Which term matches this definition?",
        "h": "“A testable statement: if this attack happened, we would see this evidence in this data source.”",
        "o": [
-        "Hypothesis",
-        "Assume breach",
-        "Hand-off",
-        "Hunt trigger"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Hypothesis — A testable statement: if this attack happened, we would see this evidence in this data source.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Hypothesis” means: A testable statement: if this attack happened, we would see this evidence in this data source.",
         "1": "“Assume breach” means: Working assumption that an attacker is already inside; used to form testable hypotheses.",
@@ -491,13 +491,13 @@
        "q": "Which term matches this definition?",
        "h": "“Time an attacker keeps access in an environment without being detected.”",
        "o": [
-        "Hand-off",
-        "Hunt backlog",
-        "Hunt trigger",
-        "Dwell time"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Dwell time — Time an attacker keeps access in an environment without being detected.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Hand-off” means: Passing a confirmed finding from the hunt team to incident response with evidence and a timeline.",
         "1": "“Hunt backlog” means: A ranked list of planned hunts, ordered by risk and data availability.",
@@ -510,13 +510,13 @@
        "q": "Which term matches this definition?",
        "h": "“Counting values across many hosts and reviewing the least common ones first.”",
        "o": [
-        "Hand-off",
-        "Stack counting",
-        "Dwell time",
-        "Side finding"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Stack counting — Counting values across many hosts and reviewing the least common ones first.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Hand-off” means: Passing a confirmed finding from the hunt team to incident response with evidence and a timeline.",
         "1": "“Stack counting” means: Counting values across many hosts and reviewing the least common ones first.",
@@ -529,13 +529,13 @@
        "q": "Which term matches this definition?",
        "h": "“A security problem found during a hunt that is not the hunted threat (gap, misconfiguration, risky access).”",
        "o": [
-        "Side finding",
-        "Stack counting",
-        "Proactive security",
-        "Reactive security"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Side finding — A security problem found during a hunt that is not the hunted threat (gap, misconfiguration, risky access).",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Side finding” means: A security problem found during a hunt that is not the hunted threat (gap, misconfiguration, risky access).",
         "1": "“Stack counting” means: Counting values across many hosts and reviewing the least common ones first.",
@@ -548,13 +548,13 @@
        "q": "Which term matches this definition?",
        "h": "“The reason a hunt starts: schedule, new intelligence, SOC/IR report, previous hunt, risk assessment.”",
        "o": [
-        "Side finding",
-        "Hypothesis",
-        "Hand-off",
-        "Hunt trigger"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Hunt trigger — The reason a hunt starts: schedule, new intelligence, SOC/IR report, previous hunt, risk assessment.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Side finding” means: A security problem found during a hunt that is not the hunted threat (gap, misconfiguration, risky access).",
         "1": "“Hypothesis” means: A testable statement: if this attack happened, we would see this evidence in this data source.",
@@ -567,13 +567,13 @@
        "q": "Which term matches this definition?",
        "h": "“A ranked list of planned hunts, ordered by risk and data availability.”",
        "o": [
-        "Hunt backlog",
-        "Assume breach",
-        "Time box",
-        "Hypothesis"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Hunt backlog — A ranked list of planned hunts, ordered by risk and data availability.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Hunt backlog” means: A ranked list of planned hunts, ordered by risk and data availability.",
         "1": "“Assume breach” means: Working assumption that an attacker is already inside; used to form testable hypotheses.",
@@ -586,13 +586,13 @@
        "q": "Which term matches this definition?",
        "h": "“A fixed amount of time agreed for a hunt before it is reviewed or closed.”",
        "o": [
-        "Hunt trigger",
-        "Reactive security",
-        "Hand-off",
-        "Time box"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Time box — A fixed amount of time agreed for a hunt before it is reviewed or closed.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Hunt trigger” means: The reason a hunt starts: schedule, new intelligence, SOC/IR report, previous hunt, risk assessment.",
         "1": "“Reactive security” means: Work that starts from an alert or an incident (monitoring, incident response).",
@@ -605,13 +605,13 @@
        "q": "Which term matches this definition?",
        "h": "“Passing a confirmed finding from the hunt team to incident response with evidence and a timeline.”",
        "o": [
-        "Hand-off",
-        "Stack counting",
-        "Side finding",
-        "Assume breach"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Hand-off — Passing a confirmed finding from the hunt team to incident response with evidence and a timeline.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Hand-off” means: Passing a confirmed finding from the hunt team to incident response with evidence and a timeline.",
         "1": "“Stack counting” means: Counting values across many hosts and reviewing the least common ones first.",
@@ -1156,13 +1156,13 @@
        "q": "Which term matches this definition?",
        "h": "“The reason a hunt starts, written as a hypothesis.”",
        "o": [
-        "Trigger (hunt)",
-        "Investigation",
-        "Unstructured hunt",
-        "Asset"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Trigger (hunt) — The reason a hunt starts, written as a hypothesis.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Trigger (hunt)” means: The reason a hunt starts, written as a hypothesis.",
         "1": "“Investigation” means: The phase where data is searched for evidence that supports or rejects the hypothesis.",
@@ -1175,13 +1175,13 @@
        "q": "Which term matches this definition?",
        "h": "“The phase where data is searched for evidence that supports or rejects the hypothesis.”",
        "o": [
-        "Investigation",
-        "Situational hunt",
-        "TTPs",
-        "Threat"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Investigation — The phase where data is searched for evidence that supports or rejects the hypothesis.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Investigation” means: The phase where data is searched for evidence that supports or rejects the hypothesis.",
         "1": "“Situational hunt” means: A hunt focused on a specific asset or group, often chosen by a risk assessment.",
@@ -1194,13 +1194,13 @@
        "q": "Which term matches this definition?",
        "h": "“The evidence-based decision at the end of a hunt: confirmed, rejected, inconclusive, or pivot.”",
        "o": [
-        "Outcome",
-        "Trigger (hunt)",
-        "IOC",
-        "Asset"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Outcome — The evidence-based decision at the end of a hunt: confirmed, rejected, inconclusive, or pivot.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Outcome” means: The evidence-based decision at the end of a hunt: confirmed, rejected, inconclusive, or pivot.",
         "1": "“Trigger (hunt)” means: The reason a hunt starts, written as a hypothesis.",
@@ -1213,13 +1213,13 @@
        "q": "Which term matches this definition?",
        "h": "“A hunt that starts from an attacker technique (TTP) and looks for its symptoms.”",
        "o": [
-        "Structured hunt",
-        "Threat",
-        "Threat actor",
-        "Outcome"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Structured hunt — A hunt that starts from an attacker technique (TTP) and looks for its symptoms.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Structured hunt” means: A hunt that starts from an attacker technique (TTP) and looks for its symptoms.",
         "1": "“Threat” means: Any potential harm to an asset.",
@@ -1232,13 +1232,13 @@
        "q": "Which term matches this definition?",
        "h": "“A hunt that starts from indicators of compromise and searches logs for them.”",
        "o": [
-        "Unstructured hunt",
-        "Threat",
-        "Investigation",
-        "Structured hunt"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Unstructured hunt — A hunt that starts from indicators of compromise and searches logs for them.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Unstructured hunt” means: A hunt that starts from indicators of compromise and searches logs for them.",
         "1": "“Threat” means: Any potential harm to an asset.",
@@ -1251,13 +1251,13 @@
        "q": "Which term matches this definition?",
        "h": "“A hunt focused on a specific asset or group, often chosen by a risk assessment.”",
        "o": [
-        "Structured hunt",
-        "Trigger (hunt)",
-        "APT",
-        "Situational hunt"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Situational hunt — A hunt focused on a specific asset or group, often chosen by a risk assessment.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Structured hunt” means: A hunt that starts from an attacker technique (TTP) and looks for its symptoms.",
         "1": "“Trigger (hunt)” means: The reason a hunt starts, written as a hypothesis.",
@@ -1270,13 +1270,13 @@
        "q": "Which term matches this definition?",
        "h": "“Any potential harm to an asset.”",
        "o": [
-        "TTPs",
-        "Investigation",
-        "Asset",
-        "Threat"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Threat — Any potential harm to an asset.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“TTPs” means: Tactics (goals), techniques (methods) and procedures (exact steps) used by threat actors.",
         "1": "“Investigation” means: The phase where data is searched for evidence that supports or rejects the hypothesis.",
@@ -1289,13 +1289,13 @@
        "q": "Which term matches this definition?",
        "h": "“Anything of value owned by a person or organisation.”",
        "o": [
-        "Asset",
-        "Threat",
-        "Situational hunt",
-        "Outcome"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Asset — Anything of value owned by a person or organisation.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Asset” means: Anything of value owned by a person or organisation.",
         "1": "“Threat” means: Any potential harm to an asset.",
@@ -1308,13 +1308,13 @@
        "q": "Which term matches this definition?",
        "h": "“The person or group that exploits a weakness or risk.”",
        "o": [
-        "Unstructured hunt",
-        "Attack vector",
-        "Threat actor",
-        "Threat"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Threat actor — The person or group that exploits a weakness or risk.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Unstructured hunt” means: A hunt that starts from indicators of compromise and searches logs for them.",
         "1": "“Attack vector” means: The path used to carry out an attack.",
@@ -1327,13 +1327,13 @@
        "q": "Which term matches this definition?",
        "h": "“The path used to carry out an attack.”",
        "o": [
-        "Situational hunt",
-        "APT",
-        "Attack vector",
-        "Structured hunt"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Attack vector — The path used to carry out an attack.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Situational hunt” means: A hunt focused on a specific asset or group, often chosen by a risk assessment.",
         "1": "“APT” means: Advanced Persistent Threat: a well-resourced group that stays hidden for long periods using multi-stage operations.",
@@ -1346,13 +1346,13 @@
        "q": "Which term matches this definition?",
        "h": "“Advanced Persistent Threat: a well-resourced group that stays hidden for long periods using multi-stage operations.”",
        "o": [
-        "Investigation",
-        "TTPs",
-        "APT",
-        "Situational hunt"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "APT — Advanced Persistent Threat: a well-resourced group that stays hidden for long periods using multi-stage operations.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Investigation” means: The phase where data is searched for evidence that supports or rejects the hypothesis.",
         "1": "“TTPs” means: Tactics (goals), techniques (methods) and procedures (exact steps) used by threat actors.",
@@ -1365,13 +1365,13 @@
        "q": "Which term matches this definition?",
        "h": "“Tactics (goals), techniques (methods) and procedures (exact steps) used by threat actors.”",
        "o": [
-        "TTPs",
-        "Unstructured hunt",
-        "IOC",
-        "Situational hunt"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "TTPs — Tactics (goals), techniques (methods) and procedures (exact steps) used by threat actors.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“TTPs” means: Tactics (goals), techniques (methods) and procedures (exact steps) used by threat actors.",
         "1": "“Unstructured hunt” means: A hunt that starts from indicators of compromise and searches logs for them.",
@@ -1384,13 +1384,13 @@
        "q": "Which term matches this definition?",
        "h": "“An artefact that may indicate malicious activity: hash, IP, domain, file name, string, or behaviour.”",
        "o": [
-        "Threat",
-        "IOC",
-        "TTPs",
-        "Situational hunt"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "IOC — An artefact that may indicate malicious activity: hash, IP, domain, file name, string, or behaviour.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Threat” means: Any potential harm to an asset.",
         "1": "“IOC” means: An artefact that may indicate malicious activity: hash, IP, domain, file name, string, or behaviour.",
@@ -1403,13 +1403,13 @@
        "q": "Which term matches this definition?",
        "h": "“A fixed-length fingerprint of a file produced by an algorithm such as MD5 or SHA-256; any change gives a new value.”",
        "o": [
-        "Asset",
-        "Trigger (hunt)",
-        "Investigation",
-        "Hash"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Hash — A fixed-length fingerprint of a file produced by an algorithm such as MD5 or SHA-256; any change gives a new value.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Asset” means: Anything of value owned by a person or organisation.",
         "1": "“Trigger (hunt)” means: The reason a hunt starts, written as a hypothesis.",
@@ -1888,13 +1888,13 @@
        "q": "Which term matches this definition?",
        "h": "“David Bianco's model ranking indicators by the cost to the attacker when defenders use them: hashes, IPs, domains, artefacts, tools, TTPs.”",
        "o": [
-        "Coverage map",
-        "Pyramid of Pain",
-        "Command and Control (C2)",
-        "Weaponization"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Pyramid of Pain — David Bianco's model ranking indicators by the cost to the attacker when defenders use them: hashes, IPs, domains, artefacts, tools, TTPs.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Coverage map” means: An ATT&CK layer showing which techniques have data, rules or hunts.",
         "1": "“Pyramid of Pain” means: David Bianco's model ranking indicators by the cost to the attacker when defenders use them: hashes, IPs, domains, artefacts, tools, TTPs.",
@@ -1907,13 +1907,13 @@
        "q": "Which term matches this definition?",
        "h": "“Observable trace of how an attack works, such as a user-agent, URI, mutex, file path or registry key.”",
        "o": [
-        "Data-driven hunting",
-        "Attack-based hunting",
-        "Network/host artefact",
-        "Actions on Objectives"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Network/host artefact — Observable trace of how an attack works, such as a user-agent, URI, mutex, file path or registry key.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Data-driven hunting” means: Hunting that starts from internal data such as low-priority alerts and statistics.",
         "1": "“Attack-based hunting” means: Asking whether one specific attack event happened.",
@@ -1926,13 +1926,13 @@
        "q": "Which term matches this definition?",
        "h": "“Lockheed Martin's seven-stage model of an intrusion, from reconnaissance to actions on objectives.”",
        "o": [
-        "Cyber Kill Chain",
-        "Coverage map",
-        "Command and Control (C2)",
-        "MITRE ATT&CK"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Cyber Kill Chain — Lockheed Martin's seven-stage model of an intrusion, from reconnaissance to actions on objectives.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Cyber Kill Chain” means: Lockheed Martin's seven-stage model of an intrusion, from reconnaissance to actions on objectives.",
         "1": "“Coverage map” means: An ATT&CK layer showing which techniques have data, rules or hunts.",
@@ -1945,13 +1945,13 @@
        "q": "Which term matches this definition?",
        "h": "“Kill Chain stage where the attacker builds the payload; normally invisible to defenders.”",
        "o": [
-        "Data-driven hunting",
-        "Analytics-based hunting",
-        "Attack-based hunting",
-        "Weaponization"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Weaponization — Kill Chain stage where the attacker builds the payload; normally invisible to defenders.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Data-driven hunting” means: Hunting that starts from internal data such as low-priority alerts and statistics.",
         "1": "“Analytics-based hunting” means: Asking whether anything in a data set looks suspicious, using statistics and outliers.",
@@ -1964,13 +1964,13 @@
        "q": "Which term matches this definition?",
        "h": "“Channel between a compromised host and attacker infrastructure used to send commands.”",
        "o": [
-        "Command and Control (C2)",
-        "MITRE ATT&CK",
-        "Sub-technique",
-        "Coverage map"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Command and Control (C2) — Channel between a compromised host and attacker infrastructure used to send commands.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Command and Control (C2)” means: Channel between a compromised host and attacker infrastructure used to send commands.",
         "1": "“MITRE ATT&CK” means: Knowledge base of adversary tactics and techniques based on real-world observations.",
@@ -1983,13 +1983,13 @@
        "q": "Which term matches this definition?",
        "h": "“Final Kill Chain stage: theft, encryption, destruction, disruption or long-term access.”",
        "o": [
-        "Intelligence-based hunting",
-        "Network/host artefact",
-        "Actions on Objectives",
-        "Attack-based hunting"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Actions on Objectives — Final Kill Chain stage: theft, encryption, destruction, disruption or long-term access.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Intelligence-based hunting” means: Hunting that starts from threat intelligence: actors, IOCs, TTPs.",
         "1": "“Network/host artefact” means: Observable trace of how an attack works, such as a user-agent, URI, mutex, file path or registry key.",
@@ -2002,13 +2002,13 @@
        "q": "Which term matches this definition?",
        "h": "“Knowledge base of adversary tactics and techniques based on real-world observations.”",
        "o": [
-        "MITRE ATT&CK",
-        "Coverage map",
-        "Attack-based hunting",
-        "Knowledge-based hunting"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "MITRE ATT&CK — Knowledge base of adversary tactics and techniques based on real-world observations.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“MITRE ATT&CK” means: Knowledge base of adversary tactics and techniques based on real-world observations.",
         "1": "“Coverage map” means: An ATT&CK layer showing which techniques have data, rules or hunts.",
@@ -2021,13 +2021,13 @@
        "q": "Which term matches this definition?",
        "h": "“A more specific variant of an ATT&CK technique, written as T1053.005.”",
        "o": [
-        "Sub-technique",
-        "Command and Control (C2)",
-        "Cyber Kill Chain",
-        "Intelligence-based hunting"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Sub-technique — A more specific variant of an ATT&CK technique, written as T1053.005.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Sub-technique” means: A more specific variant of an ATT&CK technique, written as T1053.005.",
         "1": "“Command and Control (C2)” means: Channel between a compromised host and attacker infrastructure used to send commands.",
@@ -2040,13 +2040,13 @@
        "q": "Which term matches this definition?",
        "h": "“An ATT&CK layer showing which techniques have data, rules or hunts.”",
        "o": [
-        "Analytics-based hunting",
-        "Attack-based hunting",
-        "Coverage map",
-        "MITRE ATT&CK"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Coverage map — An ATT&CK layer showing which techniques have data, rules or hunts.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Analytics-based hunting” means: Asking whether anything in a data set looks suspicious, using statistics and outliers.",
         "1": "“Attack-based hunting” means: Asking whether one specific attack event happened.",
@@ -2059,13 +2059,13 @@
        "q": "Which term matches this definition?",
        "h": "“Hunting that starts from threat intelligence: actors, IOCs, TTPs.”",
        "o": [
-        "Network/host artefact",
-        "Attack-based hunting",
-        "Intelligence-based hunting",
-        "Analytics-based hunting"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Intelligence-based hunting — Hunting that starts from threat intelligence: actors, IOCs, TTPs.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Network/host artefact” means: Observable trace of how an attack works, such as a user-agent, URI, mutex, file path or registry key.",
         "1": "“Attack-based hunting” means: Asking whether one specific attack event happened.",
@@ -2078,13 +2078,13 @@
        "q": "Which term matches this definition?",
        "h": "“Hunting that starts from internal data such as low-priority alerts and statistics.”",
        "o": [
-        "Actions on Objectives",
-        "Attack-based hunting",
-        "Cyber Kill Chain",
-        "Data-driven hunting"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Data-driven hunting — Hunting that starts from internal data such as low-priority alerts and statistics.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Actions on Objectives” means: Final Kill Chain stage: theft, encryption, destruction, disruption or long-term access.",
         "1": "“Attack-based hunting” means: Asking whether one specific attack event happened.",
@@ -2097,13 +2097,13 @@
        "q": "Which term matches this definition?",
        "h": "“Hunting driven by the hunter's knowledge of logs, architecture and adversary TTPs.”",
        "o": [
-        "Knowledge-based hunting",
-        "Command and Control (C2)",
-        "Intelligence-based hunting",
-        "Coverage map"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Knowledge-based hunting — Hunting driven by the hunter's knowledge of logs, architecture and adversary TTPs.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Knowledge-based hunting” means: Hunting driven by the hunter's knowledge of logs, architecture and adversary TTPs.",
         "1": "“Command and Control (C2)” means: Channel between a compromised host and attacker infrastructure used to send commands.",
@@ -2116,13 +2116,13 @@
        "q": "Which term matches this definition?",
        "h": "“Asking whether one specific attack event happened.”",
        "o": [
-        "Data-driven hunting",
-        "Attack-based hunting",
-        "Command and Control (C2)",
-        "Network/host artefact"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Attack-based hunting — Asking whether one specific attack event happened.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Data-driven hunting” means: Hunting that starts from internal data such as low-priority alerts and statistics.",
         "1": "“Attack-based hunting” means: Asking whether one specific attack event happened.",
@@ -2135,13 +2135,13 @@
        "q": "Which term matches this definition?",
        "h": "“Asking whether anything in a data set looks suspicious, using statistics and outliers.”",
        "o": [
-        "Pyramid of Pain",
-        "Analytics-based hunting",
-        "Network/host artefact",
-        "Weaponization"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Analytics-based hunting — Asking whether anything in a data set looks suspicious, using statistics and outliers.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Pyramid of Pain” means: David Bianco's model ranking indicators by the cost to the attacker when defenders use them: hashes, IPs, domains, artefacts, tools, TTPs.",
         "1": "“Analytics-based hunting” means: Asking whether anything in a data set looks suspicious, using statistics and outliers.",
@@ -2620,13 +2620,13 @@
        "q": "Which term matches this definition?",
        "h": "“People, data collection, aggregation & analysis tools, appropriate access, threat intelligence.”",
        "o": [
-        "Readiness pillars",
-        "Public-facing interface",
-        "Hot / cold storage",
-        "Ad-hoc hunter"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Readiness pillars — People, data collection, aggregation & analysis tools, appropriate access, threat intelligence.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Readiness pillars” means: People, data collection, aggregation & analysis tools, appropriate access, threat intelligence.",
         "1": "“Public-facing interface” means: Any system reachable from the internet: web servers, VPN, email portals, APIs.",
@@ -2639,13 +2639,13 @@
        "q": "Which term matches this definition?",
        "h": "“A person with several IT/security roles who hunts when tasks require it.”",
        "o": [
-        "Hot / cold storage",
-        "Ad-hoc hunter",
-        "Readiness pillars",
-        "Analyst + hunter"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Ad-hoc hunter — A person with several IT/security roles who hunts when tasks require it.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Hot / cold storage” means: Fast searchable storage vs cheaper, slower archive storage.",
         "1": "“Ad-hoc hunter” means: A person with several IT/security roles who hunts when tasks require it.",
@@ -2658,13 +2658,13 @@
        "q": "Which term matches this definition?",
        "h": "“A SOC analyst who also performs hunts; common in medium organisations.”",
        "o": [
-        "Hot / cold storage",
-        "Dedicated hunt team",
-        "Analyst + hunter",
-        "Baseline"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Analyst + hunter — A SOC analyst who also performs hunts; common in medium organisations.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Hot / cold storage” means: Fast searchable storage vs cheaper, slower archive storage.",
         "1": "“Dedicated hunt team” means: Several people whose only job is threat hunting.",
@@ -2677,13 +2677,13 @@
        "q": "Which term matches this definition?",
        "h": "“Several people whose only job is threat hunting.”",
        "o": [
-        "Log retention",
-        "Dedicated hunt team",
-        "Known-good configuration",
-        "Hunting Maturity Model (HMM)"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Dedicated hunt team — Several people whose only job is threat hunting.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Log retention” means: How long logs are kept; limits how far back a hunt can look.",
         "1": "“Dedicated hunt team” means: Several people whose only job is threat hunting.",
@@ -2696,13 +2696,13 @@
        "q": "Which term matches this definition?",
        "h": "“How long logs are kept; limits how far back a hunt can look.”",
        "o": [
-        "Analyst + hunter",
-        "Log retention",
-        "Baseline",
-        "Known-good configuration"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Log retention — How long logs are kept; limits how far back a hunt can look.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Analyst + hunter” means: A SOC analyst who also performs hunts; common in medium organisations.",
         "1": "“Log retention” means: How long logs are kept; limits how far back a hunt can look.",
@@ -2715,13 +2715,13 @@
        "q": "Which term matches this definition?",
        "h": "“Fast searchable storage vs cheaper, slower archive storage.”",
        "o": [
-        "Log retention",
-        "Readiness pillars",
-        "Hunting Maturity Model (HMM)",
-        "Hot / cold storage"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Hot / cold storage — Fast searchable storage vs cheaper, slower archive storage.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Log retention” means: How long logs are kept; limits how far back a hunt can look.",
         "1": "“Readiness pillars” means: People, data collection, aggregation & analysis tools, appropriate access, threat intelligence.",
@@ -2734,13 +2734,13 @@
        "q": "Which term matches this definition?",
        "h": "“Sysinternals service and driver that logs detailed Windows activity to the event log.”",
        "o": [
-        "Sysmon",
-        "Baseline",
-        "Known-good configuration",
-        "Ad-hoc hunter"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Sysmon — Sysinternals service and driver that logs detailed Windows activity to the event log.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Sysmon” means: Sysinternals service and driver that logs detailed Windows activity to the event log.",
         "1": "“Baseline” means: A recorded picture of normal state (hashes, ports, accounts, permissions) used for comparison.",
@@ -2753,13 +2753,13 @@
        "q": "Which term matches this definition?",
        "h": "“A recorded picture of normal state (hashes, ports, accounts, permissions) used for comparison.”",
        "o": [
-        "Hunting Maturity Model (HMM)",
-        "Baseline",
-        "Known-good configuration",
-        "Ad-hoc hunter"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Baseline — A recorded picture of normal state (hashes, ports, accounts, permissions) used for comparison.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Hunting Maturity Model (HMM)” means: Five levels (0 Initial to 4 Leading) describing hunting capability.",
         "1": "“Baseline” means: A recorded picture of normal state (hashes, ports, accounts, permissions) used for comparison.",
@@ -2772,13 +2772,13 @@
        "q": "Which term matches this definition?",
        "h": "“A baseline taken from a clean build or after an approved change.”",
        "o": [
-        "Known-good configuration",
-        "Readiness pillars",
-        "Log retention",
-        "Public-facing interface"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Known-good configuration — A baseline taken from a clean build or after an approved change.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Known-good configuration” means: A baseline taken from a clean build or after an approved change.",
         "1": "“Readiness pillars” means: People, data collection, aggregation & analysis tools, appropriate access, threat intelligence.",
@@ -2791,13 +2791,13 @@
        "q": "Which term matches this definition?",
        "h": "“Five levels (0 Initial to 4 Leading) describing hunting capability.”",
        "o": [
-        "Public-facing interface",
-        "Hunting Maturity Model (HMM)",
-        "Baseline",
-        "Ad-hoc hunter"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Hunting Maturity Model (HMM) — Five levels (0 Initial to 4 Leading) describing hunting capability.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Public-facing interface” means: Any system reachable from the internet: web servers, VPN, email portals, APIs.",
         "1": "“Hunting Maturity Model (HMM)” means: Five levels (0 Initial to 4 Leading) describing hunting capability.",
@@ -2810,13 +2810,13 @@
        "q": "Which term matches this definition?",
        "h": "“Any system reachable from the internet: web servers, VPN, email portals, APIs.”",
        "o": [
-        "Hunting Maturity Model (HMM)",
-        "Log retention",
-        "Hot / cold storage",
-        "Public-facing interface"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Public-facing interface — Any system reachable from the internet: web servers, VPN, email portals, APIs.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Hunting Maturity Model (HMM)” means: Five levels (0 Initial to 4 Leading) describing hunting capability.",
         "1": "“Log retention” means: How long logs are kept; limits how far back a hunt can look.",
@@ -3295,13 +3295,13 @@
        "q": "Which term matches this definition?",
        "h": "“Analysed, contextual information about threats that supports decisions.”",
        "o": [
-        "Force multiplier",
-        "Operationalise",
-        "Cyber threat intelligence (CTI)",
-        "Strategic intelligence"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Cyber threat intelligence (CTI) — Analysed, contextual information about threats that supports decisions.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Force multiplier” means: Something that makes every other security function more effective.",
         "1": "“Operationalise” means: Turn intelligence into actions: rules, hunts, blocks, decisions.",
@@ -3314,13 +3314,13 @@
        "q": "Which term matches this definition?",
        "h": "“Assessment of who is likely behind an activity, with motives and targets.”",
        "o": [
-        "CISA KEV",
-        "Attribution",
-        "ISAC",
-        "Operational intelligence"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Attribution — Assessment of who is likely behind an activity, with motives and targets.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“CISA KEV” means: Government catalogue of vulnerabilities known to be exploited in the wild.",
         "1": "“Attribution” means: Assessment of who is likely behind an activity, with motives and targets.",
@@ -3333,13 +3333,13 @@
        "q": "Which term matches this definition?",
        "h": "“Turn intelligence into actions: rules, hunts, blocks, decisions.”",
        "o": [
-        "CISA KEV",
-        "Operationalise",
-        "ISAC",
-        "Operational intelligence"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Operationalise — Turn intelligence into actions: rules, hunts, blocks, decisions.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“CISA KEV” means: Government catalogue of vulnerabilities known to be exploited in the wild.",
         "1": "“Operationalise” means: Turn intelligence into actions: rules, hunts, blocks, decisions.",
@@ -3352,13 +3352,13 @@
        "q": "Which term matches this definition?",
        "h": "“Something that makes every other security function more effective.”",
        "o": [
-        "Force multiplier",
-        "Tactical intelligence",
-        "TIP",
-        "NVD"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Force multiplier — Something that makes every other security function more effective.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Force multiplier” means: Something that makes every other security function more effective.",
         "1": "“Tactical intelligence” means: How adversaries operate (TTPs); used for hunts, rules and playbooks.",
@@ -3371,13 +3371,13 @@
        "q": "Which term matches this definition?",
        "h": "“Threat Intelligence Platform: collects, de-duplicates, scores, expires and distributes intel.”",
        "o": [
-        "TIP",
-        "CISA KEV",
-        "Operational intelligence",
-        "NVD"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "TIP — Threat Intelligence Platform: collects, de-duplicates, scores, expires and distributes intel.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“TIP” means: Threat Intelligence Platform: collects, de-duplicates, scores, expires and distributes intel.",
         "1": "“CISA KEV” means: Government catalogue of vulnerabilities known to be exploited in the wild.",
@@ -3390,13 +3390,13 @@
        "q": "Which term matches this definition?",
        "h": "“Government catalogue of vulnerabilities known to be exploited in the wild.”",
        "o": [
-        "Operational intelligence",
-        "CISA KEV",
-        "NVD",
-        "Strategic intelligence"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "CISA KEV — Government catalogue of vulnerabilities known to be exploited in the wild.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Operational intelligence” means: Campaign-level context: which campaign, when, against whom.",
         "1": "“CISA KEV” means: Government catalogue of vulnerabilities known to be exploited in the wild.",
@@ -3409,13 +3409,13 @@
        "q": "Which term matches this definition?",
        "h": "“National Vulnerability Database: public CVE details and scores.”",
        "o": [
-        "Strategic intelligence",
-        "ISAC",
-        "Attribution",
-        "NVD"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "NVD — National Vulnerability Database: public CVE details and scores.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Strategic intelligence” means: Long-term who/why/where view for executives.",
         "1": "“ISAC” means: Information Sharing and Analysis Center: member-driven sector group that shares threat information.",
@@ -3428,13 +3428,13 @@
        "q": "Which term matches this definition?",
        "h": "“Information Sharing and Analysis Center: member-driven sector group that shares threat information.”",
        "o": [
-        "Cyber threat intelligence (CTI)",
-        "Operational intelligence",
-        "Operationalise",
-        "ISAC"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "ISAC — Information Sharing and Analysis Center: member-driven sector group that shares threat information.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Cyber threat intelligence (CTI)” means: Analysed, contextual information about threats that supports decisions.",
         "1": "“Operational intelligence” means: Campaign-level context: which campaign, when, against whom.",
@@ -3447,13 +3447,13 @@
        "q": "Which term matches this definition?",
        "h": "“Long-term who/why/where view for executives.”",
        "o": [
-        "Tactical intelligence",
-        "CISA KEV",
-        "Strategic intelligence",
-        "TIP"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Strategic intelligence — Long-term who/why/where view for executives.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Tactical intelligence” means: How adversaries operate (TTPs); used for hunts, rules and playbooks.",
         "1": "“CISA KEV” means: Government catalogue of vulnerabilities known to be exploited in the wild.",
@@ -3466,13 +3466,13 @@
        "q": "Which term matches this definition?",
        "h": "“Campaign-level context: which campaign, when, against whom.”",
        "o": [
-        "Operational intelligence",
-        "Cyber threat intelligence (CTI)",
-        "NVD",
-        "Technical intelligence"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Operational intelligence — Campaign-level context: which campaign, when, against whom.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Operational intelligence” means: Campaign-level context: which campaign, when, against whom.",
         "1": "“Cyber threat intelligence (CTI)” means: Analysed, contextual information about threats that supports decisions.",
@@ -3485,13 +3485,13 @@
        "q": "Which term matches this definition?",
        "h": "“How adversaries operate (TTPs); used for hunts, rules and playbooks.”",
        "o": [
-        "Technical intelligence",
-        "CISA KEV",
-        "Operationalise",
-        "Tactical intelligence"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Tactical intelligence — How adversaries operate (TTPs); used for hunts, rules and playbooks.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Technical intelligence” means: Specific indicators (IPs, hashes, domains) for tools to match or block.",
         "1": "“CISA KEV” means: Government catalogue of vulnerabilities known to be exploited in the wild.",
@@ -3504,13 +3504,13 @@
        "q": "Which term matches this definition?",
        "h": "“Specific indicators (IPs, hashes, domains) for tools to match or block.”",
        "o": [
-        "Strategic intelligence",
-        "Attribution",
-        "Tactical intelligence",
-        "Technical intelligence"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Technical intelligence — Specific indicators (IPs, hashes, domains) for tools to match or block.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Strategic intelligence” means: Long-term who/why/where view for executives.",
         "1": "“Attribution” means: Assessment of who is likely behind an activity, with motives and targets.",
@@ -3989,13 +3989,13 @@
        "q": "Which term matches this definition?",
        "h": "“Planning & direction, collection, processing & exploitation, analysis & production, dissemination, feedback.”",
        "o": [
-        "CTI lifecycle",
-        "Processing & exploitation",
-        "Priority matrix",
-        "Dissemination"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "CTI lifecycle — Planning & direction, collection, processing & exploitation, analysis & production, dissemination, feedback.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“CTI lifecycle” means: Planning & direction, collection, processing & exploitation, analysis & production, dissemination, feedback.",
         "1": "“Processing & exploitation” means: Normalising, de-duplicating, filtering and enriching raw data.",
@@ -4008,13 +4008,13 @@
        "q": "Which term matches this definition?",
        "h": "“Priority Intelligence Requirement: a key question the organisation needs intelligence to answer.”",
        "o": [
-        "Risk-based scoring",
-        "Priority matrix",
-        "PIR",
-        "Actionability"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "PIR — Priority Intelligence Requirement: a key question the organisation needs intelligence to answer.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Risk-based scoring” means: Scoring intel as likelihood × impact × exposure.",
         "1": "“Priority matrix” means: 2×2 of relevance and actionability: ignore, watch, investigate, prioritise.",
@@ -4027,13 +4027,13 @@
        "q": "Which term matches this definition?",
        "h": "“Normalising, de-duplicating, filtering and enriching raw data.”",
        "o": [
-        "Admiralty code",
-        "CTI lifecycle",
-        "Priority matrix",
-        "Processing & exploitation"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Processing & exploitation — Normalising, de-duplicating, filtering and enriching raw data.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Admiralty code” means: NATO rating: source reliability A–F and information credibility 1–6.",
         "1": "“CTI lifecycle” means: Planning & direction, collection, processing & exploitation, analysis & production, dissemination, feedback.",
@@ -4046,13 +4046,13 @@
        "q": "Which term matches this definition?",
        "h": "“Delivering intelligence in the right format to the right audience.”",
        "o": [
-        "Processing & exploitation",
-        "Risk-based scoring",
-        "Dissemination",
-        "Relevance"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Dissemination — Delivering intelligence in the right format to the right audience.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Processing & exploitation” means: Normalising, de-duplicating, filtering and enriching raw data.",
         "1": "“Risk-based scoring” means: Scoring intel as likelihood × impact × exposure.",
@@ -4065,13 +4065,13 @@
        "q": "Which term matches this definition?",
        "h": "“How well intel matches the organisation's sector, assets, technology and region.”",
        "o": [
-        "Diamond Model",
-        "CTI lifecycle",
-        "Relevance",
-        "Processing & exploitation"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Relevance — How well intel matches the organisation's sector, assets, technology and region.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Diamond Model” means: Model linking adversary, infrastructure, capability and victim in each intrusion event.",
         "1": "“CTI lifecycle” means: Planning & direction, collection, processing & exploitation, analysis & production, dissemination, feedback.",
@@ -4084,13 +4084,13 @@
        "q": "Which term matches this definition?",
        "h": "“Whether intel can be used to detect, block or investigate.”",
        "o": [
-        "Actionability",
-        "Dissemination",
-        "Priority matrix",
-        "Diamond Model"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Actionability — Whether intel can be used to detect, block or investigate.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Actionability” means: Whether intel can be used to detect, block or investigate.",
         "1": "“Dissemination” means: Delivering intelligence in the right format to the right audience.",
@@ -4103,13 +4103,13 @@
        "q": "Which term matches this definition?",
        "h": "“The impact if the threat is real and left unmitigated.”",
        "o": [
-        "Criticality",
-        "Priority matrix",
-        "Processing & exploitation",
-        "Dissemination"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Criticality — The impact if the threat is real and left unmitigated.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Criticality” means: The impact if the threat is real and left unmitigated.",
         "1": "“Priority matrix” means: 2×2 of relevance and actionability: ignore, watch, investigate, prioritise.",
@@ -4122,13 +4122,13 @@
        "q": "Which term matches this definition?",
        "h": "“NATO rating: source reliability A–F and information credibility 1–6.”",
        "o": [
-        "PIR",
-        "Admiralty code",
-        "Criticality",
-        "Diamond Model"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Admiralty code — NATO rating: source reliability A–F and information credibility 1–6.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“PIR” means: Priority Intelligence Requirement: a key question the organisation needs intelligence to answer.",
         "1": "“Admiralty code” means: NATO rating: source reliability A–F and information credibility 1–6.",
@@ -4141,13 +4141,13 @@
        "q": "Which term matches this definition?",
        "h": "“Model linking adversary, infrastructure, capability and victim in each intrusion event.”",
        "o": [
-        "Priority matrix",
-        "Criticality",
-        "Risk-based scoring",
-        "Diamond Model"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Diamond Model — Model linking adversary, infrastructure, capability and victim in each intrusion event.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Priority matrix” means: 2×2 of relevance and actionability: ignore, watch, investigate, prioritise.",
         "1": "“Criticality” means: The impact if the threat is real and left unmitigated.",
@@ -4160,13 +4160,13 @@
        "q": "Which term matches this definition?",
        "h": "“Scoring intel as likelihood × impact × exposure.”",
        "o": [
-        "Risk-based scoring",
-        "PIR",
-        "Processing & exploitation",
-        "Criticality"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Risk-based scoring — Scoring intel as likelihood × impact × exposure.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Risk-based scoring” means: Scoring intel as likelihood × impact × exposure.",
         "1": "“PIR” means: Priority Intelligence Requirement: a key question the organisation needs intelligence to answer.",
@@ -4179,13 +4179,13 @@
        "q": "Which term matches this definition?",
        "h": "“2×2 of relevance and actionability: ignore, watch, investigate, prioritise.”",
        "o": [
-        "Priority matrix",
-        "Risk-based scoring",
-        "CTI lifecycle",
-        "Criticality"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Priority matrix — 2×2 of relevance and actionability: ignore, watch, investigate, prioritise.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Priority matrix” means: 2×2 of relevance and actionability: ignore, watch, investigate, prioritise.",
         "1": "“Risk-based scoring” means: Scoring intel as likelihood × impact × exposure.",
@@ -4698,13 +4698,13 @@
        "q": "Which term matches this definition?",
        "h": "“Linking indicators, events and behaviours to reveal a pattern.”",
        "o": [
-        "MTTD",
-        "Time-based correlation",
-        "Contextualisation",
-        "Correlation"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Correlation — Linking indicators, events and behaviours to reveal a pattern.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“MTTD” means: Mean time to detect.",
         "1": "“Time-based correlation” means: Ordering events across sources to build a timeline.",
@@ -4717,13 +4717,13 @@
        "q": "Which term matches this definition?",
        "h": "“Moving from one IOC to related ones through shared IPs, domains, certificates or ASNs.”",
        "o": [
-        "Indicator expiry",
-        "Passive DNS",
-        "Infrastructure pivoting",
-        "Data source (ATT&CK)"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Infrastructure pivoting — Moving from one IOC to related ones through shared IPs, domains, certificates or ASNs.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Indicator expiry” means: Retiring indicators after a set age to avoid stale matches.",
         "1": "“Passive DNS” means: Historic record of which domains resolved to which IPs.",
@@ -4736,13 +4736,13 @@
        "q": "Which term matches this definition?",
        "h": "“Finding similar values: look-alike domains, ssdeep/TLSH file similarity.”",
        "o": [
-        "Fuzzy matching",
-        "Indicator expiry",
-        "TTP linking",
-        "Enrichment"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Fuzzy matching — Finding similar values: look-alike domains, ssdeep/TLSH file similarity.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Fuzzy matching” means: Finding similar values: look-alike domains, ssdeep/TLSH file similarity.",
         "1": "“Indicator expiry” means: Retiring indicators after a set age to avoid stale matches.",
@@ -4755,13 +4755,13 @@
        "q": "Which term matches this definition?",
        "h": "“Ordering events across sources to build a timeline.”",
        "o": [
-        "Correlation",
-        "Enrichment",
-        "Time-based correlation",
-        "Infrastructure pivoting"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Time-based correlation — Ordering events across sources to build a timeline.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Correlation” means: Linking indicators, events and behaviours to reveal a pattern.",
         "1": "“Enrichment” means: Adding facts about an IoC: WHOIS, GeoIP/ASN, reputation, passive DNS, related samples.",
@@ -4774,13 +4774,13 @@
        "q": "Which term matches this definition?",
        "h": "“Matching observed behaviour to known actor techniques and campaigns.”",
        "o": [
-        "MTTD",
-        "TTP linking",
-        "Passive DNS",
-        "Fuzzy matching"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "TTP linking — Matching observed behaviour to known actor techniques and campaigns.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“MTTD” means: Mean time to detect.",
         "1": "“TTP linking” means: Matching observed behaviour to known actor techniques and campaigns.",
@@ -4793,13 +4793,13 @@
        "q": "Which term matches this definition?",
        "h": "“Adding facts about an IoC: WHOIS, GeoIP/ASN, reputation, passive DNS, related samples.”",
        "o": [
-        "Indicator expiry",
-        "Enrichment",
-        "Passive DNS",
-        "Fuzzy matching"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Enrichment — Adding facts about an IoC: WHOIS, GeoIP/ASN, reputation, passive DNS, related samples.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Indicator expiry” means: Retiring indicators after a set age to avoid stale matches.",
         "1": "“Enrichment” means: Adding facts about an IoC: WHOIS, GeoIP/ASN, reputation, passive DNS, related samples.",
@@ -4812,13 +4812,13 @@
        "q": "Which term matches this definition?",
        "h": "“Explaining what enriched facts mean for this organisation.”",
        "o": [
-        "Enrichment",
-        "TTP linking",
-        "Contextualisation",
-        "Fuzzy matching"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Contextualisation — Explaining what enriched facts mean for this organisation.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Enrichment” means: Adding facts about an IoC: WHOIS, GeoIP/ASN, reputation, passive DNS, related samples.",
         "1": "“TTP linking” means: Matching observed behaviour to known actor techniques and campaigns.",
@@ -4831,13 +4831,13 @@
        "q": "Which term matches this definition?",
        "h": "“Historic record of which domains resolved to which IPs.”",
        "o": [
-        "Correlation",
-        "MTTD",
-        "Passive DNS",
-        "Time-based correlation"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Passive DNS — Historic record of which domains resolved to which IPs.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Correlation” means: Linking indicators, events and behaviours to reveal a pattern.",
         "1": "“MTTD” means: Mean time to detect.",
@@ -4850,13 +4850,13 @@
        "q": "Which term matches this definition?",
        "h": "“Mean time to detect.”",
        "o": [
-        "Enrichment",
-        "Correlation",
-        "Passive DNS",
-        "MTTD"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "MTTD — Mean time to detect.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Enrichment” means: Adding facts about an IoC: WHOIS, GeoIP/ASN, reputation, passive DNS, related samples.",
         "1": "“Correlation” means: Linking indicators, events and behaviours to reveal a pattern.",
@@ -4869,13 +4869,13 @@
        "q": "Which term matches this definition?",
        "h": "“Retiring indicators after a set age to avoid stale matches.”",
        "o": [
-        "Correlation",
-        "MTTD",
-        "Indicator expiry",
-        "Time-based correlation"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Indicator expiry — Retiring indicators after a set age to avoid stale matches.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Correlation” means: Linking indicators, events and behaviours to reveal a pattern.",
         "1": "“MTTD” means: Mean time to detect.",
@@ -4888,13 +4888,13 @@
        "q": "Which term matches this definition?",
        "h": "“Telemetry that can detect a technique, e.g. process creation.”",
        "o": [
-        "Data source (ATT&CK)",
-        "TTP linking",
-        "Passive DNS",
-        "Fuzzy matching"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Data source (ATT&CK) — Telemetry that can detect a technique, e.g. process creation.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Data source (ATT&CK)” means: Telemetry that can detect a technique, e.g. process creation.",
         "1": "“TTP linking” means: Matching observed behaviour to known actor techniques and campaigns.",
@@ -5485,13 +5485,13 @@
        "q": "Which term matches this definition?",
        "h": "“Hunting that starts from a relevant, actionable intel item.”",
        "o": [
-        "Intelligence-driven hunting",
-        "T1204",
-        "SUNBURST",
-        "ACH"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Intelligence-driven hunting — Hunting that starts from a relevant, actionable intel item.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Intelligence-driven hunting” means: Hunting that starts from a relevant, actionable intel item.",
         "1": "“T1204” means: User Execution — the user opens a malicious link or file.",
@@ -5504,13 +5504,13 @@
        "q": "Which term matches this definition?",
        "h": "“User Execution — the user opens a malicious link or file.”",
        "o": [
-        "TLP",
-        "ACH",
-        "T1204",
-        "STIX"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "T1204 — User Execution — the user opens a malicious link or file.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“TLP” means: Traffic Light Protocol: RED, AMBER (+STRICT), GREEN, CLEAR.",
         "1": "“ACH” means: Analysis of Competing Hypotheses.",
@@ -5523,13 +5523,13 @@
        "q": "Which term matches this definition?",
        "h": "“Open-source intelligence from public sources.”",
        "o": [
-        "OSINT",
-        "Satisficing",
-        "Build / buy / borrow",
-        "SUNBURST"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "OSINT — Open-source intelligence from public sources.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“OSINT” means: Open-source intelligence from public sources.",
         "1": "“Satisficing” means: Accepting the first answer that seems good enough.",
@@ -5542,13 +5542,13 @@
        "q": "Which term matches this definition?",
        "h": "“Intel from trusted, membership-based groups such as ISACs.”",
        "o": [
-        "ACH",
-        "ISAC",
-        "Closed source",
-        "T1204"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Closed source — Intel from trusted, membership-based groups such as ISACs.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“ACH” means: Analysis of Competing Hypotheses.",
         "1": "“ISAC” means: Information Sharing and Analysis Center for a sector.",
@@ -5561,13 +5561,13 @@
        "q": "Which term matches this definition?",
        "h": "“Ways to obtain CTI capability: in-house, purchased, or community.”",
        "o": [
-        "SUNBURST",
-        "Intelligence-driven hunting",
-        "Build / buy / borrow",
-        "STIX"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Build / buy / borrow — Ways to obtain CTI capability: in-house, purchased, or community.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“SUNBURST” means: Backdoor delivered via trojanised SolarWinds Orion updates (2020).",
         "1": "“Intelligence-driven hunting” means: Hunting that starts from a relevant, actionable intel item.",
@@ -5580,13 +5580,13 @@
        "q": "Which term matches this definition?",
        "h": "“Structured Threat Information Expression — objects and relationships.”",
        "o": [
-        "ACH",
-        "Intelligence-driven hunting",
-        "STIX",
-        "OSINT"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "STIX — Structured Threat Information Expression — objects and relationships.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“ACH” means: Analysis of Competing Hypotheses.",
         "1": "“Intelligence-driven hunting” means: Hunting that starts from a relevant, actionable intel item.",
@@ -5599,13 +5599,13 @@
        "q": "Which term matches this definition?",
        "h": "“Trusted Automated Exchange of Intelligence Information — transport over HTTPS.”",
        "o": [
-        "Intelligence-driven hunting",
-        "TAXII",
-        "Build / buy / borrow",
-        "ISAC"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "TAXII — Trusted Automated Exchange of Intelligence Information — transport over HTTPS.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Intelligence-driven hunting” means: Hunting that starts from a relevant, actionable intel item.",
         "1": "“TAXII” means: Trusted Automated Exchange of Intelligence Information — transport over HTTPS.",
@@ -5618,13 +5618,13 @@
        "q": "Which term matches this definition?",
        "h": "“Traffic Light Protocol: RED, AMBER (+STRICT), GREEN, CLEAR.”",
        "o": [
-        "Intelligence-driven hunting",
-        "ACH",
-        "T1204",
-        "TLP"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "TLP — Traffic Light Protocol: RED, AMBER (+STRICT), GREEN, CLEAR.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Intelligence-driven hunting” means: Hunting that starts from a relevant, actionable intel item.",
         "1": "“ACH” means: Analysis of Competing Hypotheses.",
@@ -5637,13 +5637,13 @@
        "q": "Which term matches this definition?",
        "h": "“Analysis of Competing Hypotheses.”",
        "o": [
-        "STIX",
-        "SUNBURST",
-        "ACH",
-        "Build / buy / borrow"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "ACH — Analysis of Competing Hypotheses.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“STIX” means: Structured Threat Information Expression — objects and relationships.",
         "1": "“SUNBURST” means: Backdoor delivered via trojanised SolarWinds Orion updates (2020).",
@@ -5656,13 +5656,13 @@
        "q": "Which term matches this definition?",
        "h": "“Accepting the first answer that seems good enough.”",
        "o": [
-        "ACH",
-        "Closed source",
-        "TAXII",
-        "Satisficing"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Satisficing — Accepting the first answer that seems good enough.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“ACH” means: Analysis of Competing Hypotheses.",
         "1": "“Closed source” means: Intel from trusted, membership-based groups such as ISACs.",
@@ -5675,13 +5675,13 @@
        "q": "Which term matches this definition?",
        "h": "“Information Sharing and Analysis Center for a sector.”",
        "o": [
-        "T1204",
-        "TAXII",
-        "SUNBURST",
-        "ISAC"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "ISAC — Information Sharing and Analysis Center for a sector.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“T1204” means: User Execution — the user opens a malicious link or file.",
         "1": "“TAXII” means: Trusted Automated Exchange of Intelligence Information — transport over HTTPS.",
@@ -5694,13 +5694,13 @@
        "q": "Which term matches this definition?",
        "h": "“Backdoor delivered via trojanised SolarWinds Orion updates (2020).”",
        "o": [
-        "SUNBURST",
-        "T1204",
-        "ISAC",
-        "Intelligence-driven hunting"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "SUNBURST — Backdoor delivered via trojanised SolarWinds Orion updates (2020).",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“SUNBURST” means: Backdoor delivered via trojanised SolarWinds Orion updates (2020).",
         "1": "“T1204” means: User Execution — the user opens a malicious link or file.",
@@ -5780,6 +5780,12 @@
        "q": "Three needs, three decisions. Choose a source type and the TLP you would put on your output.\n\nNeeds · this month:\n1) Early warning about attacks on freight firms in our region\n2) Deep reporting on a ransomware group's tooling\n3) Public awareness post for customers about invoice fraud\n\nTask: Source type (OSINT / commercial / closed) and TLP for the output of each.\n\nFinal: sum up the case in one sentence.",
        "h": "One sentence.",
        "m": "Closed for relevance, commercial for depth, OSINT and own data for public outputs."
+      },
+      {
+       "t": "para",
+       "q": "Three needs, three decisions. Choose a source type and the TLP you would put on your output.\n\nNeeds · this month:\n1) Early warning about attacks on freight firms in our region\n2) Deep reporting on a ransomware group's tooling\n3) Public awareness post for customers about invoice fraud\n\nTask: Source type (OSINT / commercial / closed) and TLP for the output of each.\n\nFinal: sum up the case in one sentence.",
+       "h": "One sentence.",
+       "m": "Closed for relevance, commercial for depth, OSINT and own data for public outputs.\n\nMARKING GUIDE (2 pts) — full marks when the answer covers all key points; 1 pt when it covers about half; 0 when it misses them or gives no evidence.\nKey points:\n• Closed for relevance, commercial for depth, OSINT and own data for public outputs."
       }
      ]
     },
@@ -5814,6 +5820,30 @@
        "q": "Tier 2, 09:10. Logistics-ISAC (B2, TLP:AMBER) warns that a freight tool is being abused for DLL side-loading. You run the tool on 85 hosts.\n\nHUNT: HUNT-2027-019  DLL side-loading via CargoTrack\nTIME: 2027-07-12 09:00:00 UTC\nTRIGGER: Logistics-ISAC advisory · Admiralty B2\nHYPOTHESIS: CargoTrack.exe loaded an unsigned DLL from its own folder in the last 30 days\nTECHNIQUE: T1574.001\nDATA: Sysmon 7 (60 hosts) + EDR image loads (85)\nRESULT: 1 host: OPS-LT-019 loads unsigned cargolib.dll\nNETWORK: CargoTrack.exe → 198.51.100.71:443\nGAP: 25 hosts lack Sysmon 7\n\nObservables:\nFILE cargolib.dll — Unsigned, 3 days old\nHOST OPS-LT-019 — Operations laptop\nIP 198.51.100.71 — VPS, cert self-signed\nAPP CargoTrack 5.2 — Signed vendor EXE\nSOURCE ISAC B2 — TLP:AMBER\nGAP 25 hosts — No image-load logs\n\nFinal: give your verdict (true positive, false positive, benign, gap) and the next actions.",
        "h": "Verdict + 2–3 actions.",
        "m": "True positive: Side-loaded unsigned cargolib.dll on OPS-LT-019.\n\n1. SCORE: Relevant + actionable = prioritise.\n2. HUNT: Unsigned loads by CargoTrack.exe, 30 days.\n3. FIND: OPS-LT-019, cargolib.dll unsigned.\n4. CONTAIN: Isolate host, block 198.51.100.71.\n5. SCOPE: Same hash and IP estate-wide.\n6. GAP: Record 25 hosts without Sysmon 7; use EDR.\n7. DETECT: Rule: CargoTrack loading unsigned DLL.\n8. SHARE: TLP:AMBER sighting back to the ISAC.\n\nATT&CK: T1574.001 DLL (side-loading), T1071.001 Web protocols\nLesson: Intel earns a hunt when it is about you and you can act on it. Record the data gaps you hit, not just the findings."
+      },
+      {
+       "t": "para",
+       "q": "Tier 2, 09:10. Logistics-ISAC (B2, TLP:AMBER) warns that a freight tool is being abused for DLL side-loading. You run the tool on 85 hosts.\n\nHUNT: HUNT-2027-019  DLL side-loading via CargoTrack\nTIME: 2027-07-12 09:00:00 UTC\nTRIGGER: Logistics-ISAC advisory · Admiralty B2\nHYPOTHESIS: CargoTrack.exe loaded an unsigned DLL from its own folder in the last 30 days\nTECHNIQUE: T1574.001\nDATA: Sysmon 7 (60 hosts) + EDR image loads (85)\nRESULT: 1 host: OPS-LT-019 loads unsigned cargolib.dll\nNETWORK: CargoTrack.exe → 198.51.100.71:443\nGAP: 25 hosts lack Sysmon 7\n\nObservables:\nFILE cargolib.dll — Unsigned, 3 days old\nHOST OPS-LT-019 — Operations laptop\nIP 198.51.100.71 — VPS, cert self-signed\nAPP CargoTrack 5.2 — Signed vendor EXE\nSOURCE ISAC B2 — TLP:AMBER\nGAP 25 hosts — No image-load logs\n\nTask 1: Is this advisory worth a hunt for us?",
+       "h": "Answer in 1–3 sentences and name the evidence you used.",
+       "m": "The advisory was relevant (our sector, our software) and actionable (DLL name, signer, ATT&CK ID). The hunt found what no alert had: the vendor-signed EXE loading an unsigned copy of its own library.\n\nMARKING GUIDE (2 pts) — full marks when the answer covers all key points; 1 pt when it covers about half; 0 when it misses them or gives no evidence.\nKey points:\n• The advisory was relevant (our sector, our software) and actionable (DLL name, signer, ATT&CK ID).\n• The hunt found what no alert had: the vendor-signed EXE loading an unsigned copy of its own library."
+      },
+      {
+       "t": "para",
+       "q": "Tier 2, 09:10. Logistics-ISAC (B2, TLP:AMBER) warns that a freight tool is being abused for DLL side-loading. You run the tool on 85 hosts.\n\nHUNT: HUNT-2027-019  DLL side-loading via CargoTrack\nTIME: 2027-07-12 09:00:00 UTC\nTRIGGER: Logistics-ISAC advisory · Admiralty B2\nHYPOTHESIS: CargoTrack.exe loaded an unsigned DLL from its own folder in the last 30 days\nTECHNIQUE: T1574.001\nDATA: Sysmon 7 (60 hosts) + EDR image loads (85)\nRESULT: 1 host: OPS-LT-019 loads unsigned cargolib.dll\nNETWORK: CargoTrack.exe → 198.51.100.71:443\nGAP: 25 hosts lack Sysmon 7\n\nObservables:\nFILE cargolib.dll — Unsigned, 3 days old\nHOST OPS-LT-019 — Operations laptop\nIP 198.51.100.71 — VPS, cert self-signed\nAPP CargoTrack 5.2 — Signed vendor EXE\nSOURCE ISAC B2 — TLP:AMBER\nGAP 25 hosts — No image-load logs\n\nTask 2: What proves side-loading on OPS-LT-019?",
+       "h": "Answer in 1–3 sentences and name the evidence you used.",
+       "m": "Only OPS-LT-019 loads an unsigned cargolib.dll; every other host loads the vendor-signed one. The DLL talks to a 6-day-old VPS linked to the advisory. 25 hosts cannot be checked with Sysmon, so the hunt used EDR there and records the gap.\n\nMARKING GUIDE (2 pts) — full marks when the answer covers all key points; 1 pt when it covers about half; 0 when it misses them or gives no evidence.\nKey points:\n• Only OPS-LT-019 loads an unsigned cargolib.dll\n• every other host loads the vendor-signed one.\n• The DLL talks to a 6-day-old VPS linked to the advisory.\n• 25 hosts cannot be checked with Sysmon, so the hunt used EDR there and records the gap."
+      },
+      {
+       "t": "para",
+       "q": "Tier 2, 09:10. Logistics-ISAC (B2, TLP:AMBER) warns that a freight tool is being abused for DLL side-loading. You run the tool on 85 hosts.\n\nHUNT: HUNT-2027-019  DLL side-loading via CargoTrack\nTIME: 2027-07-12 09:00:00 UTC\nTRIGGER: Logistics-ISAC advisory · Admiralty B2\nHYPOTHESIS: CargoTrack.exe loaded an unsigned DLL from its own folder in the last 30 days\nTECHNIQUE: T1574.001\nDATA: Sysmon 7 (60 hosts) + EDR image loads (85)\nRESULT: 1 host: OPS-LT-019 loads unsigned cargolib.dll\nNETWORK: CargoTrack.exe → 198.51.100.71:443\nGAP: 25 hosts lack Sysmon 7\n\nObservables:\nFILE cargolib.dll — Unsigned, 3 days old\nHOST OPS-LT-019 — Operations laptop\nIP 198.51.100.71 — VPS, cert self-signed\nAPP CargoTrack 5.2 — Signed vendor EXE\nSOURCE ISAC B2 — TLP:AMBER\nGAP 25 hosts — No image-load logs\n\nTask 3: What do you do about the 25 hosts without Sysmon 7?",
+       "h": "Answer in 1–3 sentences and name the evidence you used.",
+       "m": "1. SCORE: Relevant + actionable = prioritise.\n2. HUNT: Unsigned loads by CargoTrack.exe, 30 days.\n3. FIND: OPS-LT-019, cargolib.dll unsigned.\n4. CONTAIN: Isolate host, block 198.51.100.71.\n5. SCOPE: Same hash and IP estate-wide.\n6. GAP: Record 25 hosts without Sysmon 7; use EDR.\n7. DETECT: Rule: CargoTrack loading unsigned DLL.\n8. SHARE: TLP:AMBER sighting back to the ISAC.\n\nMARKING GUIDE (2 pts) — full marks when the answer covers all key points; 1 pt when it covers about half; 0 when it misses them or gives no evidence.\nKey points:\n• SCORE: Relevant + actionable = prioritise.\n• HUNT: Unsigned loads by CargoTrack.exe, 30 days.\n• FIND: OPS-LT-019, cargolib.dll unsigned.\n• CONTAIN: Isolate host, block 198.51.100.71.\n• SCOPE: Same hash and IP estate-wide.\n• GAP: Record 25 hosts without Sysmon 7\n• use EDR.\n• DETECT: Rule: CargoTrack loading unsigned DLL.\n• SHARE: TLP:AMBER sighting back to the ISAC."
+      },
+      {
+       "t": "para",
+       "q": "Tier 2, 09:10. Logistics-ISAC (B2, TLP:AMBER) warns that a freight tool is being abused for DLL side-loading. You run the tool on 85 hosts.\n\nHUNT: HUNT-2027-019  DLL side-loading via CargoTrack\nTIME: 2027-07-12 09:00:00 UTC\nTRIGGER: Logistics-ISAC advisory · Admiralty B2\nHYPOTHESIS: CargoTrack.exe loaded an unsigned DLL from its own folder in the last 30 days\nTECHNIQUE: T1574.001\nDATA: Sysmon 7 (60 hosts) + EDR image loads (85)\nRESULT: 1 host: OPS-LT-019 loads unsigned cargolib.dll\nNETWORK: CargoTrack.exe → 198.51.100.71:443\nGAP: 25 hosts lack Sysmon 7\n\nObservables:\nFILE cargolib.dll — Unsigned, 3 days old\nHOST OPS-LT-019 — Operations laptop\nIP 198.51.100.71 — VPS, cert self-signed\nAPP CargoTrack 5.2 — Signed vendor EXE\nSOURCE ISAC B2 — TLP:AMBER\nGAP 25 hosts — No image-load logs\n\nFinal: give your verdict (true positive, false positive, benign, gap) and the next actions.",
+       "h": "Verdict + 2–3 actions.",
+       "m": "True positive: Side-loaded unsigned cargolib.dll on OPS-LT-019.\n\n1. SCORE: Relevant + actionable = prioritise.\n2. HUNT: Unsigned loads by CargoTrack.exe, 30 days.\n3. FIND: OPS-LT-019, cargolib.dll unsigned.\n4. CONTAIN: Isolate host, block 198.51.100.71.\n5. SCOPE: Same hash and IP estate-wide.\n6. GAP: Record 25 hosts without Sysmon 7; use EDR.\n7. DETECT: Rule: CargoTrack loading unsigned DLL.\n8. SHARE: TLP:AMBER sighting back to the ISAC.\n\nATT&CK: T1574.001 DLL side-loading, T1071.001 Web protocols\nLesson: Intel earns a hunt when it is about you and you can act on it. Record the data gaps you hit, not just the findings.\n\nMARKING GUIDE (2 pts) — full marks when the answer covers all key points; 1 pt when it covers about half; 0 when it misses them or gives no evidence.\nKey points:\n• True positive: Side-loaded unsigned cargolib.dll on OPS-LT-019.\n• SCORE: Relevant + actionable = prioritise.\n• HUNT: Unsigned loads by CargoTrack.exe, 30 days.\n• FIND: OPS-LT-019, cargolib.dll unsigned.\n• CONTAIN: Isolate host, block 198.51.100.71.\n• SCOPE: Same hash and IP estate-wide.\n• GAP: Record 25 hosts without Sysmon 7\n• use EDR.\n• DETECT: Rule: CargoTrack loading unsigned DLL.\n• SHARE: TLP:AMBER sighting back to the ISAC.\n• ATT&CK: T1574.001 DLL side-loading, T1071.001 Web protocols\n• Lesson: Intel earns a hunt when it is about you and you can act on it.\n• Record the data gaps you hit, not just the findings."
       }
      ]
     },
@@ -6421,13 +6451,13 @@
        "q": "Which term matches this definition?",
        "h": "“A testable statement about traffic, e.g. 'a host beacons to C2 at fixed intervals'.”",
        "o": [
-        "IPv6",
-        "Look-alike domain",
-        "Flow",
-        "Network hypothesis"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Network hypothesis — A testable statement about traffic, e.g. 'a host beacons to C2 at fixed intervals'.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“IPv6” means: 128-bit addressing; compressed forms need normalising before matching.",
         "1": "“Look-alike domain” means: A domain imitating a real one with swapped or added characters.",
@@ -6440,13 +6470,13 @@
        "q": "Which term matches this definition?",
        "h": "“Notation for IP ranges, e.g. /25 = 128 addresses.”",
        "o": [
-        "CIDR",
-        "BPF",
-        "IPv6",
-        "Display filter"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "CIDR — Notation for IP ranges, e.g. /25 = 128 addresses.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“CIDR” means: Notation for IP ranges, e.g. /25 = 128 addresses.",
         "1": "“BPF” means: Berkeley Packet Filter — kernel-level capture filter.",
@@ -6459,13 +6489,13 @@
        "q": "Which term matches this definition?",
        "h": "“128-bit addressing; compressed forms need normalising before matching.”",
        "o": [
-        "Npcap",
-        "BPF",
-        "IPv6",
-        "Display filter"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "IPv6 — 128-bit addressing; compressed forms need normalising before matching.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Npcap” means: Windows capture library; successor of WinPcap.",
         "1": "“BPF” means: Berkeley Packet Filter — kernel-level capture filter.",
@@ -6478,13 +6508,13 @@
        "q": "Which term matches this definition?",
        "h": "“A domain imitating a real one with swapped or added characters.”",
        "o": [
-        "IPv6",
-        "CIDR",
-        "Beaconing",
-        "Look-alike domain"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Look-alike domain — A domain imitating a real one with swapped or added characters.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“IPv6” means: 128-bit addressing; compressed forms need normalising before matching.",
         "1": "“CIDR” means: Notation for IP ranges, e.g. /25 = 128 addresses.",
@@ -6497,13 +6527,13 @@
        "q": "Which term matches this definition?",
        "h": "“A protocol running on a port not normally used for it.”",
        "o": [
-        "Non-standard port",
-        "Display filter",
-        "Npcap",
-        "TAP"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Non-standard port — A protocol running on a port not normally used for it.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Non-standard port” means: A protocol running on a port not normally used for it.",
         "1": "“Display filter” means: Wireshark filter on captured packets, e.g. ip.addr==x.",
@@ -6516,13 +6546,13 @@
        "q": "Which term matches this definition?",
        "h": "“Regular, repeated callbacks from malware to C2.”",
        "o": [
-        "Flow",
-        "Beaconing",
-        "Non-standard port",
-        "Network hypothesis"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Beaconing — Regular, repeated callbacks from malware to C2.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Flow” means: Metadata of conversations: who, when, how much — no payload.",
         "1": "“Beaconing” means: Regular, repeated callbacks from malware to C2.",
@@ -6535,13 +6565,13 @@
        "q": "Which term matches this definition?",
        "h": "“Metadata of conversations: who, when, how much — no payload.”",
        "o": [
-        "TAP",
-        "Flow",
-        "Look-alike domain",
-        "SPAN"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Flow — Metadata of conversations: who, when, how much — no payload.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“TAP” means: Hardware device copying all traffic on a link.",
         "1": "“Flow” means: Metadata of conversations: who, when, how much — no payload.",
@@ -6554,13 +6584,13 @@
        "q": "Which term matches this definition?",
        "h": "“Hardware device copying all traffic on a link.”",
        "o": [
-        "Flow",
-        "TAP",
-        "BPF",
-        "SPAN"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "TAP — Hardware device copying all traffic on a link.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Flow” means: Metadata of conversations: who, when, how much — no payload.",
         "1": "“TAP” means: Hardware device copying all traffic on a link.",
@@ -6573,13 +6603,13 @@
        "q": "Which term matches this definition?",
        "h": "“Switch port mirroring traffic to a sensor; best effort.”",
        "o": [
-        "SPAN",
-        "IPv6",
-        "Beaconing",
-        "Non-standard port"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "SPAN — Switch port mirroring traffic to a sensor; best effort.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“SPAN” means: Switch port mirroring traffic to a sensor; best effort.",
         "1": "“IPv6” means: 128-bit addressing; compressed forms need normalising before matching.",
@@ -6592,13 +6622,13 @@
        "q": "Which term matches this definition?",
        "h": "“Windows capture library; successor of WinPcap.”",
        "o": [
-        "Display filter",
-        "Npcap",
-        "Look-alike domain",
-        "IPv6"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Npcap — Windows capture library; successor of WinPcap.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Display filter” means: Wireshark filter on captured packets, e.g. ip.addr==x.",
         "1": "“Npcap” means: Windows capture library; successor of WinPcap.",
@@ -6611,13 +6641,13 @@
        "q": "Which term matches this definition?",
        "h": "“Berkeley Packet Filter — kernel-level capture filter.”",
        "o": [
-        "BPF",
-        "Beaconing",
-        "CIDR",
-        "Look-alike domain"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "BPF — Berkeley Packet Filter — kernel-level capture filter.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“BPF” means: Berkeley Packet Filter — kernel-level capture filter.",
         "1": "“Beaconing” means: Regular, repeated callbacks from malware to C2.",
@@ -6630,13 +6660,13 @@
        "q": "Which term matches this definition?",
        "h": "“Wireshark filter on captured packets, e.g. ip.addr==x.”",
        "o": [
-        "Network hypothesis",
-        "Non-standard port",
-        "BPF",
-        "Display filter"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Display filter — Wireshark filter on captured packets, e.g. ip.addr==x.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Network hypothesis” means: A testable statement about traffic, e.g. 'a host beacons to C2 at fixed intervals'.",
         "1": "“Non-standard port” means: A protocol running on a port not normally used for it.",
@@ -7217,13 +7247,13 @@
        "q": "Which term matches this definition?",
        "h": "“Wireshark statistic showing the protocol mix by packets and bytes.”",
        "o": [
-        "Expert Information",
-        "Protocol Hierarchy",
-        "Gratuitous ARP",
-        "ARP spoofing"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Protocol Hierarchy — Wireshark statistic showing the protocol mix by packets and bytes.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Expert Information” means: Wireshark's list of protocol warnings and notes.",
         "1": "“Protocol Hierarchy” means: Wireshark statistic showing the protocol mix by packets and bytes.",
@@ -7236,13 +7266,13 @@
        "q": "Which term matches this definition?",
        "h": "“Endpoint pairs with traffic totals and duration.”",
        "o": [
-        "DNS tunnelling",
-        "Protocol Hierarchy",
-        "AXFR",
-        "Conversations"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Conversations — Endpoint pairs with traffic totals and duration.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“DNS tunnelling” means: Hiding data or C2 in DNS names and answers.",
         "1": "“Protocol Hierarchy” means: Wireshark statistic showing the protocol mix by packets and bytes.",
@@ -7255,13 +7285,13 @@
        "q": "Which term matches this definition?",
        "h": "“Wireshark's list of protocol warnings and notes.”",
        "o": [
-        "Conversations",
-        "Expert Information",
-        "Rogue DHCP",
-        "ICMP exfiltration"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Expert Information — Wireshark's list of protocol warnings and notes.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Conversations” means: Endpoint pairs with traffic totals and duration.",
         "1": "“Expert Information” means: Wireshark's list of protocol warnings and notes.",
@@ -7274,13 +7304,13 @@
        "q": "Which term matches this definition?",
        "h": "“Half-open scan sending SYNs and resetting instead of completing.”",
        "o": [
-        "DNS tunnelling",
-        "ICMP exfiltration",
-        "DORA",
-        "SYN scan"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "SYN scan — Half-open scan sending SYNs and resetting instead of completing.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“DNS tunnelling” means: Hiding data or C2 in DNS names and answers.",
         "1": "“ICMP exfiltration” means: Smuggling data in ICMP payloads.",
@@ -7293,13 +7323,13 @@
        "q": "Which term matches this definition?",
        "h": "“Unsolicited ARP announcement; legitimate in failover, abused in spoofing.”",
        "o": [
-        "SYN scan",
-        "Gratuitous ARP",
-        "AXFR",
-        "DORA"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Gratuitous ARP — Unsolicited ARP announcement; legitimate in failover, abused in spoofing.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“SYN scan” means: Half-open scan sending SYNs and resetting instead of completing.",
         "1": "“Gratuitous ARP” means: Unsolicited ARP announcement; legitimate in failover, abused in spoofing.",
@@ -7312,13 +7342,13 @@
        "q": "Which term matches this definition?",
        "h": "“Claiming another host's IP (often the gateway) to intercept traffic.”",
        "o": [
-        "DNS tunnelling",
-        "SYN scan",
-        "ICMP exfiltration",
-        "ARP spoofing"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "ARP spoofing — Claiming another host's IP (often the gateway) to intercept traffic.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“DNS tunnelling” means: Hiding data or C2 in DNS names and answers.",
         "1": "“SYN scan” means: Half-open scan sending SYNs and resetting instead of completing.",
@@ -7331,13 +7361,13 @@
        "q": "Which term matches this definition?",
        "h": "“DHCP Discover, Offer, Request, Ack.”",
        "o": [
-        "AXFR",
-        "Protocol Hierarchy",
-        "DORA",
-        "Expert Information"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "DORA — DHCP Discover, Offer, Request, Ack.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“AXFR” means: Full DNS zone transfer (query type 252), normally between DNS servers on TCP 53.",
         "1": "“Protocol Hierarchy” means: Wireshark statistic showing the protocol mix by packets and bytes.",
@@ -7350,13 +7380,13 @@
        "q": "Which term matches this definition?",
        "h": "“Unauthorised server handing out network settings.”",
        "o": [
-        "Protocol Hierarchy",
-        "SNI",
-        "ICMP exfiltration",
-        "Rogue DHCP"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Rogue DHCP — Unauthorised server handing out network settings.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Protocol Hierarchy” means: Wireshark statistic showing the protocol mix by packets and bytes.",
         "1": "“SNI” means: Server Name Indication — the hostname visible in a TLS Client Hello.",
@@ -7369,13 +7399,13 @@
        "q": "Which term matches this definition?",
        "h": "“Full DNS zone transfer (query type 252), normally between DNS servers on TCP 53.”",
        "o": [
-        "ARP spoofing",
-        "SYN scan",
-        "AXFR",
-        "DORA"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "AXFR — Full DNS zone transfer (query type 252), normally between DNS servers on TCP 53.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“ARP spoofing” means: Claiming another host's IP (often the gateway) to intercept traffic.",
         "1": "“SYN scan” means: Half-open scan sending SYNs and resetting instead of completing.",
@@ -7388,13 +7418,13 @@
        "q": "Which term matches this definition?",
        "h": "“Hiding data or C2 in DNS names and answers.”",
        "o": [
-        "DNS tunnelling",
-        "AXFR",
-        "Protocol Hierarchy",
-        "Expert Information"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "DNS tunnelling — Hiding data or C2 in DNS names and answers.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“DNS tunnelling” means: Hiding data or C2 in DNS names and answers.",
         "1": "“AXFR” means: Full DNS zone transfer (query type 252), normally between DNS servers on TCP 53.",
@@ -7407,13 +7437,13 @@
        "q": "Which term matches this definition?",
        "h": "“Server Name Indication — the hostname visible in a TLS Client Hello.”",
        "o": [
-        "DORA",
-        "Gratuitous ARP",
-        "SNI",
-        "ICMP exfiltration"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "SNI — Server Name Indication — the hostname visible in a TLS Client Hello.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“DORA” means: DHCP Discover, Offer, Request, Ack.",
         "1": "“Gratuitous ARP” means: Unsolicited ARP announcement; legitimate in failover, abused in spoofing.",
@@ -7426,13 +7456,13 @@
        "q": "Which term matches this definition?",
        "h": "“Smuggling data in ICMP payloads.”",
        "o": [
-        "ICMP exfiltration",
-        "Protocol Hierarchy",
-        "AXFR",
-        "Conversations"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "ICMP exfiltration — Smuggling data in ICMP payloads.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“ICMP exfiltration” means: Smuggling data in ICMP payloads.",
         "1": "“Protocol Hierarchy” means: Wireshark statistic showing the protocol mix by packets and bytes.",
@@ -8047,13 +8077,13 @@
        "q": "Which term matches this definition?",
        "h": "“Module (4103) and script block (4104) logging in PowerShell/Operational.”",
        "o": [
-        "Recovery action",
-        "PowerShell logging",
-        "1102",
-        "4104"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "PowerShell logging — Module (4103) and script block (4104) logging in PowerShell/Operational.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Recovery action” means: Service setting that runs a program when the service fails.",
         "1": "“PowerShell logging” means: Module (4103) and script block (4104) logging in PowerShell/Operational.",
@@ -8066,13 +8096,13 @@
        "q": "Which term matches this definition?",
        "h": "“Script block logging event with the script text.”",
        "o": [
-        "Recovery action",
-        "4104",
-        "7045 / 4697",
-        "4720"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "4104 — Script block logging event with the script text.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Recovery action” means: Service setting that runs a program when the service fails.",
         "1": "“4104” means: Script block logging event with the script text.",
@@ -8085,13 +8115,13 @@
        "q": "Which term matches this definition?",
        "h": "“Scheduled task created / updated.”",
        "o": [
-        "4698 / 4702",
-        "7045 / 4697",
-        "schtasks",
-        "1102"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "4698 / 4702 — Scheduled task created / updated.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“4698 / 4702” means: Scheduled task created / updated.",
         "1": "“7045 / 4697” means: Service installed (System / Security).",
@@ -8104,13 +8134,13 @@
        "q": "Which term matches this definition?",
        "h": "“Service installed (System / Security).”",
        "o": [
-        "4720",
-        "7045 / 4697",
-        "Sysmon",
-        "4104"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "7045 / 4697 — Service installed (System / Security).",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“4720” means: User account created.",
         "1": "“7045 / 4697” means: Service installed (System / Security).",
@@ -8123,13 +8153,13 @@
        "q": "Which term matches this definition?",
        "h": "“Registry value modified (needs SACL).”",
        "o": [
-        "1102",
-        "4657",
-        "7045 / 4697",
-        "4720"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "4657 — Registry value modified (needs SACL).",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“1102” means: Security audit log cleared.",
         "1": "“4657” means: Registry value modified (needs SACL).",
@@ -8142,13 +8172,13 @@
        "q": "Which term matches this definition?",
        "h": "“User account created.”",
        "o": [
-        "Recovery action",
-        "Run key",
-        "4720",
-        "taskhostw.exe"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "4720 — User account created.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Recovery action” means: Service setting that runs a program when the service fails.",
         "1": "“Run key” means: Registry location that starts programs at logon.",
@@ -8161,13 +8191,13 @@
        "q": "Which term matches this definition?",
        "h": "“Security audit log cleared.”",
        "o": [
-        "4698 / 4702",
-        "1102",
-        "PowerShell logging",
-        "7045 / 4697"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "1102 — Security audit log cleared.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“4698 / 4702” means: Scheduled task created / updated.",
         "1": "“1102” means: Security audit log cleared.",
@@ -8180,13 +8210,13 @@
        "q": "Which term matches this definition?",
        "h": "“Registry location that starts programs at logon.”",
        "o": [
-        "7045 / 4697",
-        "4657",
-        "Run key",
-        "taskhostw.exe"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Run key — Registry location that starts programs at logon.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“7045 / 4697” means: Service installed (System / Security).",
         "1": "“4657” means: Registry value modified (needs SACL).",
@@ -8199,13 +8229,13 @@
        "q": "Which term matches this definition?",
        "h": "“Command-line tool to create and manage scheduled tasks.”",
        "o": [
-        "schtasks",
-        "7045 / 4697",
-        "Run key",
-        "4104"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "schtasks — Command-line tool to create and manage scheduled tasks.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“schtasks” means: Command-line tool to create and manage scheduled tasks.",
         "1": "“7045 / 4697” means: Service installed (System / Security).",
@@ -8218,13 +8248,13 @@
        "q": "Which term matches this definition?",
        "h": "“Service setting that runs a program when the service fails.”",
        "o": [
-        "PowerShell logging",
-        "Recovery action",
-        "Run key",
-        "taskhostw.exe"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Recovery action — Service setting that runs a program when the service fails.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“PowerShell logging” means: Module (4103) and script block (4104) logging in PowerShell/Operational.",
         "1": "“Recovery action” means: Service setting that runs a program when the service fails.",
@@ -8237,13 +8267,13 @@
        "q": "Which term matches this definition?",
        "h": "“Host process for scheduled-task DLLs.”",
        "o": [
-        "Run key",
-        "4657",
-        "taskhostw.exe",
-        "PowerShell logging"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "taskhostw.exe — Host process for scheduled-task DLLs.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Run key” means: Registry location that starts programs at logon.",
         "1": "“4657” means: Registry value modified (needs SACL).",
@@ -8256,13 +8286,13 @@
        "q": "Which term matches this definition?",
        "h": "“Sysinternals System Monitor — detailed Windows event logging.”",
        "o": [
-        "4698 / 4702",
-        "Recovery action",
-        "taskhostw.exe",
-        "Sysmon"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Sysmon — Sysinternals System Monitor — detailed Windows event logging.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“4698 / 4702” means: Scheduled task created / updated.",
         "1": "“Recovery action” means: Service setting that runs a program when the service fails.",
@@ -8917,13 +8947,13 @@
        "q": "Which term matches this definition?",
        "h": "“Lightweight Splunk agent that sends data to indexers.”",
        "o": [
-        "Wildcard",
-        "Universal forwarder",
-        "sourcetype",
-        "SAM hive"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Universal forwarder — Lightweight Splunk agent that sends data to indexers.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Wildcard” means: * in searches; leading wildcards are slow.",
         "1": "“Universal forwarder” means: Lightweight Splunk agent that sends data to indexers.",
@@ -8936,13 +8966,13 @@
        "q": "Which term matches this definition?",
        "h": "“Splunk role that parses, indexes and stores events.”",
        "o": [
-        "Pass-the-hash",
-        "Search head",
-        "Indexer",
-        "EQL"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
        "a": 2,
-       "w": "Indexer — Splunk role that parses, indexes and stores events.",
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Pass-the-hash” means: Authenticating with an NTLM hash instead of a password (T1550.002).",
         "1": "“Search head” means: Splunk role that runs searches and dashboards.",
@@ -8955,13 +8985,13 @@
        "q": "Which term matches this definition?",
        "h": "“Splunk role that runs searches and dashboards.”",
        "o": [
-        "KQL",
-        "Search head",
-        "eval / where",
-        "EQL"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Search head — Splunk role that runs searches and dashboards.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“KQL” means: Kibana Query Language for filtering documents.",
         "1": "“Search head” means: Splunk role that runs searches and dashboards.",
@@ -8974,13 +9004,13 @@
        "q": "Which term matches this definition?",
        "h": "“Splunk label describing the format of a data source.”",
        "o": [
-        "Indexer",
-        "sourcetype",
-        "Search head",
-        "EQL"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "sourcetype — Splunk label describing the format of a data source.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Indexer” means: Splunk role that parses, indexes and stores events.",
         "1": "“sourcetype” means: Splunk label describing the format of a data source.",
@@ -8993,13 +9023,13 @@
        "q": "Which term matches this definition?",
        "h": "“SPL commands to create fields and filter on them.”",
        "o": [
-        "eval / where",
-        "KQL",
-        "Wildcard",
-        "SAM hive"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "eval / where — SPL commands to create fields and filter on them.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“eval / where” means: SPL commands to create fields and filter on them.",
         "1": "“KQL” means: Kibana Query Language for filtering documents.",
@@ -9012,13 +9042,13 @@
        "q": "Which term matches this definition?",
        "h": "“* in searches; leading wildcards are slow.”",
        "o": [
-        "Logstash",
-        "Pass-the-hash",
-        "EQL",
-        "Wildcard"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "Wildcard — * in searches; leading wildcards are slow.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Logstash” means: Elastic pipeline to parse and enrich data.",
         "1": "“Pass-the-hash” means: Authenticating with an NTLM hash instead of a password (T1550.002).",
@@ -9031,13 +9061,13 @@
        "q": "Which term matches this definition?",
        "h": "“Elastic data shippers: Winlogbeat, Filebeat, Packetbeat.”",
        "o": [
-        "Beats",
-        "SAM hive",
-        "eval / where",
-        "sourcetype"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Beats — Elastic data shippers: Winlogbeat, Filebeat, Packetbeat.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Beats” means: Elastic data shippers: Winlogbeat, Filebeat, Packetbeat.",
         "1": "“SAM hive” means: Registry hive with local account hashes; needs SYSTEM to decrypt.",
@@ -9050,13 +9080,13 @@
        "q": "Which term matches this definition?",
        "h": "“Elastic pipeline to parse and enrich data.”",
        "o": [
-        "Logstash",
-        "eval / where",
-        "Universal forwarder",
-        "EQL"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "Logstash — Elastic pipeline to parse and enrich data.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Logstash” means: Elastic pipeline to parse and enrich data.",
         "1": "“eval / where” means: SPL commands to create fields and filter on them.",
@@ -9069,13 +9099,13 @@
        "q": "Which term matches this definition?",
        "h": "“Kibana Query Language for filtering documents.”",
        "o": [
-        "EQL",
-        "Search head",
-        "SAM hive",
-        "KQL"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 3,
-       "w": "KQL — Kibana Query Language for filtering documents.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“EQL” means: Event Query Language for event types and sequences.",
         "1": "“Search head” means: Splunk role that runs searches and dashboards.",
@@ -9088,13 +9118,13 @@
        "q": "Which term matches this definition?",
        "h": "“Event Query Language for event types and sequences.”",
        "o": [
-        "EQL",
-        "KQL",
-        "Indexer",
-        "Wildcard"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 0,
-       "w": "EQL — Event Query Language for event types and sequences.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“EQL” means: Event Query Language for event types and sequences.",
         "1": "“KQL” means: Kibana Query Language for filtering documents.",
@@ -9107,13 +9137,13 @@
        "q": "Which term matches this definition?",
        "h": "“Registry hive with local account hashes; needs SYSTEM to decrypt.”",
        "o": [
-        "Pass-the-hash",
-        "SAM hive",
-        "eval / where",
-        "Beats"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "SAM hive — Registry hive with local account hashes; needs SYSTEM to decrypt.",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“Pass-the-hash” means: Authenticating with an NTLM hash instead of a password (T1550.002).",
         "1": "“SAM hive” means: Registry hive with local account hashes; needs SYSTEM to decrypt.",
@@ -9126,13 +9156,13 @@
        "q": "Which term matches this definition?",
        "h": "“Authenticating with an NTLM hash instead of a password (T1550.002).”",
        "o": [
-        "KQL",
-        "Pass-the-hash",
-        "Indexer",
-        "Beats"
+        "Peer-to-peer (P2P)",
+        "LAN / WAN",
+        "End device",
+        "Intermediary device"
        ],
-       "a": 1,
-       "w": "Pass-the-hash — Authenticating with an NTLM hash instead of a password (T1550.002).",
+       "a": 2,
+       "w": "End device — A host that creates or consumes data: laptop, server, phone, camera.",
        "wn": {
         "0": "“KQL” means: Kibana Query Language for filtering documents.",
         "1": "“Pass-the-hash” means: Authenticating with an NTLM hash instead of a password (T1550.002).",

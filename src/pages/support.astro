@@ -1,0 +1,42 @@
+---
+/** Support page: the ways to donate. Copy buttons work from file:// too. */
+import Base from "../layouts/Base.astro";
+const methods = [
+  { label: "InstaPay", value: "ahmedemadmousanasr@instapay", href: "https://ipn.eg/S/ahmedemadmousanasr/instapay/2oYw1R" },
+  { label: "Vodafone Cash", value: "01013972690" },
+  { label: "PayPal", value: "EngAhmedNasr", href: "https://paypal.me/EngAhmedNasr" },
+  { label: "Ko-fi", value: "ko-fi.com/ahmedemadnasr", href: "https://ko-fi.com/ahmedemadnasr" },
+];
+---
+<Base title="Support the work" root="" description="Ways to support the Cyber Defense Academy Framework: InstaPay, Vodafone Cash, PayPal and Ko-fi.">
+  <h1>Support the work</h1>
+  <p>If my work helped you and you would like to support it, you can do it here. It is entirely optional.</p>
+  <div class="don">
+    {methods.map(m => <section class="don-card">
+      <h2>{m.label}</h2>
+      <code>{m.value}</code>
+      <div class="don-act">
+        <button type="button" data-copy={m.value} aria-label={`Copy ${m.label}`}>Copy</button>
+        {m.href && <a href={m.href} target="_blank" rel="noopener noreferrer" aria-label={`Open ${m.label}`}>Open ↗</a>}
+      </div>
+    </section>)}
+  </div>
+  <p>Thank you. A kind message means just as much.</p>
+  <p class="sr-only" role="status" id="don-status"></p>
+  <style>
+    .don{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin:24px 0}
+    .don-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+    .don-card h2{margin:0 0 8px;font-size:18px}
+    .don-act{display:flex;gap:8px;margin-top:14px}
+    .don-act button,.don-act a{font:inherit;font-size:14px;min-height:44px;padding:8px 18px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--text);text-decoration:none;cursor:pointer;display:inline-flex;align-items:center}
+    .don-act button:hover,.don-act a:hover{border-color:var(--act)}
+  </style>
+  <script is:inline>
+    document.querySelectorAll("button[data-copy]").forEach(function(b){b.addEventListener("click",function(){
+      var v=b.getAttribute("data-copy"),s=document.getElementById("don-status");
+      function done(ok){b.textContent=ok?"Copied ✓":"Copy manually";s.textContent=ok?"Copied":"Could not copy";setTimeout(function(){b.textContent="Copy"},2000)}
+      function old(){var t=document.createElement("textarea");t.value=v;document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}t.remove();done(ok)}
+      if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(function(){done(true)},old);else old();
+    })});
+  </script>
+</Base>

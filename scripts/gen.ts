@@ -174,7 +174,7 @@ export function generateLegacyData(data: Record<string, any>) {
     ["Training files (pcaps and logs)", "labs.html", "Labs"], ["Question bank", "qbank.html", "Study"], ["Study Center", "study.html", "Study"], ["Workbench", "workbench.html", "Labs"],
     ["Specialist tracks", "specialist.html", "Study"], ["GRC workspace", "grc.html", "GRC"], ["GRC Lab", "grc_lab.html", "GRC"], ["Company", "company.html", "Company"], ["CMDB", "cmdb.html", "Company"],
     ["Detection library", "detections.html", "Detections"], ["Threat intelligence platform", "tip.html", "Threat intel"], ["SOC consoles", "soc.html", "SOC"], ["Windows analyst VM", "vm/windows.html", "Labs"],
-    ["Linux analyst VM", "vm/linux.html", "Labs"], ["Entities", "entities.html", "Company"], ["All pages (site map)", "routes.html", "Site"],
+    ["Linux analyst VM", "vm/linux.html", "Labs"], ["Entities", "entities.html", "Company"], ["Support the work — donations", "support.html", "Site"], ["All pages (site map)", "routes.html", "Site"],
     ...mods.map((m: any, i: number) => [`Module ${i + 1} · ${m.title}`, `module${i + 1}.html`, "Modules"] as [string, string, string]),
   ];
   const site = [...MAIN.map(([t, h, g]) => ({ t, h, g })), ...buildRoutes().filter(r => !/^Module \d+$|^Practice modules$/.test(r.group)).map(r => ({ t: r.title, h: `${r.path}.html`, g: r.group }))];

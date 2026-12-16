@@ -214,6 +214,7 @@ export function PracticeApp({ P, soc }: { P: any; soc: any }) {
           </label>
           {scen && !scen.queue && <ShiftClock scen={scen} st={st} save={save} simNow={simNow} />}
           <span class="px-grow" />
+          <a class="coffee-btn" href={(w.CDA_ROOT ?? "") + "support.html"} style="display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 14px;border-radius:999px;background:#FFDD00;color:#000;font:700 13px system-ui,sans-serif;text-decoration:none;white-space:nowrap;flex:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 11h1a3 3 0 0 1 0 6h-1M8 3v3M12 3v3"/></svg>Buy me a coffee</a>
           <span class="px-pts" title="Points collected">★ {points} pts</span>
           <button class="px-lang" onClick={() => save(s => ({ ...s, lang: s.lang === "ar" ? "en" : "ar" }))} aria-pressed={st.lang === "ar"} title="Show Arabic explanations next to the English">{st.lang === "ar" ? "EN + عربي ✓" : "عربي"}</button>
           <span class="px-user" title="Analyst">{me()}</span>

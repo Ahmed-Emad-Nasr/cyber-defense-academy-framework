@@ -1,10 +1,10 @@
 ---
 /** Shared shell for Astro pages. All URLs are relative (`root`) so pages work on file:// and under any base path. */
-interface Props { title: string; root: string; description?: string; noindex?: boolean; wide?: boolean }
-const { title, root, wide = false, description = "Cyber Defense Academy Framework — offline SOC, IR, threat hunting, detection engineering and GRC training.", noindex = false } = Astro.props;
+interface Props { skin?: string; title: string; root: string; description?: string; noindex?: boolean; wide?: boolean }
+const { skin, title, root, wide = false, description = "Cyber Defense Academy Framework — offline SOC, IR, threat hunting, detection engineering and GRC training.", noindex = false } = Astro.props;
 ---
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-skin={skin}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -41,7 +41,7 @@ h1,h2,h3{line-height:1.25;overflow-wrap:anywhere}
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><b>Cyber Defense Academy Framework</b>
 <nav aria-label="Main"><a href={`${root}index.html`}>Practice</a><a href={`${root}practice.html`}><b>SentinelDesk</b></a><a href={`${root}labs.html`}>Training files</a><a href={`${root}qbank.html`}>Question bank</a><a href={`${root}study.html`}>Study</a>
-<details class="nav-more"><summary>More</summary><div class="nav-more-p"><a href={`${root}detections.html`}>Detections</a><a href={`${root}workbench.html`}>Workbench</a><a href={`${root}grc.html`}>GRC</a><a href={`${root}company.html`}>Company</a><a href={`${root}cmdb.html`}>CMDB</a><a href={`${root}vm/windows.html`}>VMs &amp; labs</a><a href={`${root}entities.html`}>Entities</a><a href={`${root}routes.html`}>All pages</a></div></details></nav><a class="coffee-btn" href={`${root}support.html`} style="display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 14px;border-radius:999px;background:#FFDD00;color:#000;font:700 13px system-ui,sans-serif;text-decoration:none;white-space:nowrap;flex:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 11h1a3 3 0 0 1 0 6h-1M8 3v3M12 3v3"/></svg>Buy me a coffee</a></header>
+<details class="nav-more"><summary>More</summary><div class="nav-more-p"><a href={`${root}detections.html`}>Detections</a><a href={`${root}workbench.html`}>Workbench</a><a href={`${root}grc.html`}>GRC</a><a href={`${root}company.html`}>Company</a><a href={`${root}cmdb.html`}>CMDB</a><a href={`${root}vm/windows.html`}>VMs &amp; labs</a><a href={`${root}entities.html`}>Entities</a><a href={`${root}routes.html`}>All pages</a></div></details></nav><a class="offline-btn" href={`${root}offline.html`} style="padding:6px 12px;min-height:36px;display:inline-flex;align-items:center;border:1px solid currentColor;text-decoration:none;white-space:nowrap;font:700 13px system-ui;flex:none">⬇ Offline</a><a class="coffee-btn" href={`${root}support.html`} style="display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 14px;border-radius:999px;background:#FFDD00;color:#000;font:700 13px system-ui,sans-serif;text-decoration:none;white-space:nowrap;flex:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 11h1a3 3 0 0 1 0 6h-1M8 3v3M12 3v3"/></svg>Buy me a coffee</a></header>
 <script is:inline>(function(){var p=location.pathname.split("/").pop()||"index.html";document.querySelectorAll("header.top nav a").forEach(function(a){if((a.getAttribute("href")||"").split("/").pop().split("#")[0]===p)a.setAttribute("aria-current","page")})})()</script>
 <script is:inline>document.addEventListener("click",function(e){document.querySelectorAll("details.nav-more[open]").forEach(function(d){if(!d.contains(e.target))d.removeAttribute("open")})});document.addEventListener("keydown",function(e){if(e.key==="Escape")document.querySelectorAll("details.nav-more[open]").forEach(function(d){d.removeAttribute("open");d.querySelector("summary").focus()})});</script>
 <main id="main" class={wide ? "wrap wide" : "wrap"}><slot /></main>

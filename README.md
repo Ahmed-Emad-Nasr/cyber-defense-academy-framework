@@ -16,6 +16,7 @@ There is no backend, no database and no account. The site is static (GitHub Page
 
 ## Contents
 
+- [Use it offline](#use-it-offline)
 - [Highlights](#highlights)
 - [SentinelDesk — the SOC platform](#sentineldesk--the-soc-platform)
 - [Learning content](#learning-content)
@@ -138,7 +139,7 @@ Storage is tied to the browser and the address, so moving between `file://` and 
 ## Run it
 
 - **Online:** https://ahmed-emad-nasr.github.io/cyber-defense-academy-framework/
-- **Offline, no install:** download the **cyber-defense-academy-offline** artifact from the latest GitHub Actions run, unzip it and open `dist/index.html`. Or run `start-offline.cmd` for a local server on `127.0.0.1` with the service worker.
+- **Offline:** see [Use it offline](#use-it-offline) below.
 - **From source** (Node.js ≥ 22.23):
 
 ```bash
@@ -149,11 +150,31 @@ npm run build       # generates data, builds the static site into dist/
 npm run preview     # or open dist/index.html directly
 ```
 
+## Use it offline
+
+### Phone (Android, iPhone, iPad)
+1. Once, with internet, open https://ahmed-emad-nasr.github.io/cyber-defense-academy-framework/offline.html (available after this version is deployed).
+2. Choose **Without images** (about 116 MB) or **Everything** (about 234 MB), press **Download for offline** and wait for **Done**.
+3. Add it to the home screen. Android (Chrome): menu, then *Install app* / *Add to Home screen*. iPhone or iPad (Safari): *Share*, then *Add to Home Screen*.
+4. Turn on airplane mode and open it to check.
+
+Press Download again after a new version is published. The browser may delete saved files if the device is low on space.
+
+### Windows
+- **Easiest:** double-click `start-offline.cmd`. The first run builds the site (needs internet and Node.js ≥ 22.23.4); later runs start at once. Keep the server window open while you use the site.
+- **Already built:** open `dist/index.html` directly.
+- After changing the source, run `npm run build` again; the script does not rebuild an existing build.
+- **Without the source:** open the live site in Chrome or Edge and use `offline.html` as on a phone.
+
+### بالعربي
+- **الموبايل:** افتح صفحة `offline.html` من الموقع مرة والنت شغال، دوس **Download for offline** واستنى **Done**، وبعدين أضف الموقع للشاشة الرئيسية.
+- **ويندوز:** دبل كليك على `start-offline.cmd`. أول مرة محتاجة نت وNode.js، وبعدها يشتغل على طول.
+
 ## Deploy to GitHub Pages
 
 ### Look and feel
 
-A cyberpunk layer (`assets/cyber.css`, added last to every page at build time) gives the whole site one visual language: neon cyan and magenta on a near-black grid, glowing focus and hover states, monospace labels and offline SVG icons on the navigation. It only overrides colour tokens and adds decoration, so every page keeps its layout; text stays at WCAG AA contrast (checked with axe-core), and `prefers-reduced-motion` turns transitions off.
+A cyberpunk layer (`assets/cyber.css`, added to the pages at build time; the classic CaseDesk keeps its own look) sets a near-black background, cyan accents, red HUD corners, glowing titles and a faint repeated word (`assets/bg-words.svg`). `assets/adhkar.js` shows a small remembrance card now and then, which the visitor can turn off. `support.html` holds the donation options and a contact form (Web3Forms, the one external request; it falls back to the mail app offline).
 
 ### Offline coach
 

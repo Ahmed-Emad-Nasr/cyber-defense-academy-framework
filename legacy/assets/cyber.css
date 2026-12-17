@@ -119,3 +119,21 @@ header.top nav a[href$="investigations.html"]::before, .topnav a.ext[href$="inve
 /* SentinelDesk accents that were hard-coded teal */
 .px-tabs a.on,.px-steps li.on button{background:linear-gradient(90deg,#0e7490,#86198f)!important;border-color:#0e7490!important;color:#fff!important}
 .px-toast{background:#0a1020!important;border:1px solid var(--cy-cyan);box-shadow:0 0 22px rgba(34,230,255,.3),0 10px 30px #0008!important}
+
+/* ─── Portfolio skin on every themed page, dark theme ─── */
+html:root:not([data-theme=light]){
+  --cy-bg:#080808;--cy-panel:#101010;--cy-panel2:#171717;--cy-line:#262626;--cy-line2:#363636;--cy-ink:#fff;--cy-mut:#bdbdbd;--cy-dim:#a3a3a3;--cy-cyan:#00f0ff;--pf-red:#bc002d}
+html:root:not([data-theme=light]) body{background-image:none}
+html:root:not([data-theme=light]) body::after{display:none}
+html:root :is(header.top){border-top:2px solid #bc002d!important;border-image:none!important;border-bottom-color:#262626!important;background:#080808}
+html:root:not([data-theme=light]) main :is(h1,h2){text-transform:uppercase;font-weight:900;letter-spacing:-.02em;text-shadow:0 0 18px color-mix(in srgb,currentColor 35%,transparent)}
+html:root main :is(.box,.card,.tile,.mod,.panel,.don-card,.kpi,.stat,.hero,.today,.btn,input,textarea,.chip span,.jump a,.open,button){border-radius:0!important}
+/* HUD corners: red marks at the top-left and bottom-right of the main cards */
+html:root:not([data-theme=light]) main :is(.box,.card,.tile,.mod,.panel,.today,.hero:not(header)){
+  background-image:linear-gradient(var(--pf-red),var(--pf-red)),linear-gradient(var(--pf-red),var(--pf-red)),linear-gradient(var(--pf-red),var(--pf-red)),linear-gradient(var(--pf-red),var(--pf-red))!important;
+  background-size:18px 2px,2px 18px,18px 2px,2px 18px!important;background-position:0 0,0 0,100% 100%,100% 100%!important;background-repeat:no-repeat!important}
+html:root .panel{border-top-width:1px}
+
+/* Faint repeated word behind every page (the word itself is in bg-words.svg) */
+html:root body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("bg-words.svg") repeat}
+@media print{html:root body::before{display:none}}

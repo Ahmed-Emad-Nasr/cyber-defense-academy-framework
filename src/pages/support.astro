@@ -1,6 +1,9 @@
 ---
 /** Support page: the ways to donate. Copy buttons work from file:// too. */
 import Base from "../layouts/Base.astro";
+const EMAIL = "ahmed.em.nasr@gmail.com";
+const KEY = "29bfdb9a-0535-4ef6-a609-5f11926b0a20"; // same Web3Forms inbox as the portfolio
+const reasons = ["Question about the academy", "Report a mistake", "Job opportunity", "Training / course", "Collaboration", "Other"];
 const methods = [
   { label: "InstaPay", value: "ahmedemadmousanasr@instapay", href: "https://ipn.eg/S/ahmedemadmousanasr/instapay/2oYw1R" },
   { label: "Vodafone Cash", value: "01013972690" },
@@ -8,28 +11,78 @@ const methods = [
   { label: "Ko-fi", value: "ko-fi.com/ahmedemadnasr", href: "https://ko-fi.com/ahmedemadnasr" },
 ];
 ---
-<Base title="Support the work" root="" description="Ways to support the Cyber Defense Academy Framework: InstaPay, Vodafone Cash, PayPal and Ko-fi.">
-  <h1>Support the work</h1>
-  <p>If my work helped you and you would like to support it, you can do it here. It is entirely optional.</p>
-  <div class="don">
-    {methods.map(m => <section class="don-card">
-      <h2>{m.label}</h2>
-      <code>{m.value}</code>
-      <div class="don-act">
-        <button type="button" data-copy={m.value} aria-label={`Copy ${m.label}`}>Copy</button>
-        {m.href && <a href={m.href} target="_blank" rel="noopener noreferrer" aria-label={`Open ${m.label}`}>Open ↗</a>}
+<Base skin="portfolio" title="Support the work" root="" description="Ways to support the Cyber Defense Academy Framework: InstaPay, Vodafone Cash, PayPal and Ko-fi.">
+  <header class="hero">
+    <p class="kicker">// support · contact</p>
+    <h1>Support the work</h1>
+    <p>If this academy helped you, you can support it here. It is entirely optional.</p>
+    <p class="jump"><a href="#donate">Donate</a><a href="#contact">Write to me</a></p>
+  </header>
+
+  <section class="panel" id="donate" aria-labelledby="h-don">
+    <p class="kicker">01 · donations</p>
+    <h2 id="h-don">Buy me a coffee ☕</h2>
+    <div class="don">
+      {methods.map(m => <div class="don-card">
+        <h3>{m.label}</h3>
+        <label class="row">
+          <input type="text" readonly value={m.value} aria-label={`${m.label} details`} />
+          <button type="button" data-copy={m.value} aria-label={`Copy ${m.label}`}>Copy</button>
+        </label>
+        {m.href && <a class="open" href={m.href} target="_blank" rel="noopener noreferrer">Open {m.label} ↗</a>}
+      </div>)}
+    </div>
+  </section>
+
+  <section class="panel" id="contact" aria-labelledby="h-con">
+    <p class="kicker">02 · contact</p>
+    <h2 id="h-con">Write to me</h2>
+    <p>Or email <a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
+    <form id="cform" data-key={KEY} data-email={EMAIL}>
+      <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" hidden />
+      <div class="two">
+        <label>Name or company<input type="text" name="name" required autocomplete="name" placeholder="Your name or company" /></label>
+        <label>Email<input type="email" name="email" required autocomplete="email" placeholder="you@example.com" /></label>
       </div>
-    </section>)}
-  </div>
-  <p>Thank you. A kind message means just as much.</p>
+      <fieldset><legend>Reason</legend>
+        {reasons.map((r, i) => <label class="chip"><input type="radio" name="reason" value={r} checked={i === 0} /><span>{r}</span></label>)}
+      </fieldset>
+      <label>Details<textarea name="message" rows="5" required placeholder="What do you need? Add any links."></textarea></label>
+      <button type="submit" class="send">Send message</button>
+      <p id="cstatus" role="status"></p>
+      <small>Sends through Web3Forms. Offline, it opens your email app instead.</small>
+    </form>
+  </section>
   <p class="sr-only" role="status" id="don-status"></p>
   <style>
-    .don{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin:24px 0}
-    .don-card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
-    .don-card h2{margin:0 0 8px;font-size:18px}
-    .don-act{display:flex;gap:8px;margin-top:14px}
-    .don-act button,.don-act a{font:inherit;font-size:14px;min-height:44px;padding:8px 18px;border:1px solid var(--line);border-radius:8px;background:none;color:var(--text);text-decoration:none;cursor:pointer;display:inline-flex;align-items:center}
-    .don-act button:hover,.don-act a:hover{border-color:var(--act)}
+    .hero{text-align:center;padding:12px 0 8px}
+    .kicker{font:700 12px ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase;color:var(--act);margin:0 0 6px}
+    .jump{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+    .jump a,.open{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 20px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--text)}
+    .panel{background:var(--panel);border:1px solid var(--line);border-top:2px solid var(--act);border-radius:14px;padding:clamp(16px,4vw,30px);margin:22px auto;max-width:860px;scroll-margin-top:90px}
+    .panel h2{margin:0 0 14px}
+    .don{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+    .don-card{border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:10px}
+    .don-card h3{margin:0;font-size:17px}
+    .row{display:flex;gap:8px}
+    .row input{flex:1;min-width:0}
+    form{display:flex;flex-direction:column;gap:16px}
+    form label:not(.chip){display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
+    .two{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+    input[type=text],input[type=email],textarea{font:inherit;font-size:16px;color:var(--text);background:transparent;border:1px solid var(--line);border-radius:8px;padding:11px 12px;min-height:44px}
+    input:focus,textarea:focus{outline:2px solid var(--act);outline-offset:1px}
+    textarea{resize:vertical}
+    fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+    legend{font-weight:600;font-size:14px;margin-bottom:8px}
+    .chip{position:relative;cursor:pointer}
+    .chip input{position:absolute;opacity:0}
+    .chip span{display:inline-block;padding:9px 14px;border:1px solid var(--line);border-radius:999px;font-size:13px}
+    .chip input:checked+span{border-color:var(--act);color:var(--act);box-shadow:0 0 10px var(--act)}
+    .chip input:focus-visible+span{outline:2px solid var(--act);outline-offset:2px}
+    button[data-copy],.send{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border-radius:8px;cursor:pointer;border:1px solid var(--line);background:none;color:var(--text)}
+    .send{background:#FFDD00;border-color:#FFDD00;color:#000}
+    .send:disabled{opacity:.6;cursor:wait}
+    small{opacity:.75}
   </style>
   <script is:inline>
     document.querySelectorAll("button[data-copy]").forEach(function(b){b.addEventListener("click",function(){
@@ -38,5 +91,40 @@ const methods = [
       function old(){var t=document.createElement("textarea");t.value=v;document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}t.remove();done(ok)}
       if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(function(){done(true)},old);else old();
     })});
+  </script>
+  <script is:inline>
+    (function(){
+      var f=document.getElementById("cform"),out=document.getElementById("cstatus"),btn=f.querySelector(".send");
+      f.addEventListener("submit",function(e){
+        e.preventDefault();
+        var d=new FormData(f); if(d.get("botcheck"))return;
+        var subject="["+d.get("reason")+"] Inquiry from "+d.get("name");
+        var body="Sender: "+d.get("name")+" ("+d.get("email")+")\n\n"+d.get("message");
+        /* No internet, or the send failed: open the visitor's mail app with the message
+           ready. The link and Copy stay, for browsers where nothing opens by itself. */
+        function fallback(){
+          var url="mailto:"+f.dataset.email+"?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+          out.textContent=(navigator.onLine?"Could not send from here.":"You are offline.")+" Opening your email app… ";
+          var a=document.createElement("a");a.textContent="Open it again";a.href=url;
+          var c=document.createElement("button");c.type="button";c.textContent="Copy message";c.style.marginInlineStart="10px";
+          c.onclick=function(){
+            var text="To: "+f.dataset.email+"\nSubject: "+subject+"\n\n"+body;
+            function old(){var t=document.createElement("textarea");t.value=text;document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}t.remove();c.textContent=ok?"Copied ✓":"Copy failed"}
+            if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(function(){c.textContent="Copied ✓"},old);else old();
+          };
+          out.appendChild(a);out.appendChild(c);
+          window.location.href=url;
+        }
+        if(!navigator.onLine){fallback();return}
+        var stop=new AbortController(),timer=setTimeout(function(){stop.abort()},10000);
+        btn.disabled=true;out.textContent="Sending…";
+        fetch("https://api.web3forms.com/submit",{method:"POST",signal:stop.signal,headers:{"Content-Type":"application/json",Accept:"application/json"},
+          body:JSON.stringify({access_key:f.dataset.key,subject:subject,from_name:"Cyber Defense Academy — contact form",name:d.get("name"),email:d.get("email"),reason:d.get("reason"),message:d.get("message")})})
+          .then(function(r){return r.json().then(function(j){if(!r.ok||!j.success)throw 0})})
+          .then(function(){f.reset();out.textContent="Sent. Thank you!"})
+          .catch(fallback)
+          .then(function(){clearTimeout(timer);btn.disabled=false});
+      });
+    })();
   </script>
 </Base>

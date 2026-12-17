@@ -1,0 +1,63 @@
+---
+/** Download the whole site into the browser for offline use (PWA cache). */
+import Base from "../layouts/Base.astro";
+---
+<Base title="Download for offline" root="" description="Save the academy on this device and use it without internet.">
+  <h1>Use it offline</h1>
+  <p>Save the site on this device once, over internet. After that it opens without a connection.</p>
+  <section class="panel off">
+    <label><input type="radio" name="what" value="pages" checked /> <span id="s-pages">Without images</span></label>
+    <label><input type="radio" name="what" value="all" /> <span id="s-all">Everything, with images</span></label>
+    <button type="button" id="dl" class="off-main">⬇ Download for offline</button>
+    <progress id="bar" max="1" value="0" hidden></progress>
+    <p id="msg" role="status"></p>
+    <button type="button" id="inst" hidden>Install as an app</button>
+    <p><small>iPhone / iPad: open in Safari, tap Share, then “Add to Home Screen”. The browser can delete saved files if the device runs low on space.</small></p>
+  </section>
+  <style>
+    .off{display:flex;flex-direction:column;gap:14px;max-width:560px;padding:22px;border:1px solid var(--line);background:var(--panel)}
+    .off label{display:flex;gap:10px;align-items:center;min-height:36px}
+    .off button{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border:1px solid var(--line);background:none;color:var(--text);cursor:pointer}
+    .off .off-main{background:#FFDD00;border-color:#FFDD00;color:#000}
+    .off button:disabled{opacity:.6;cursor:wait}
+    .off progress{width:100%;height:14px}
+  </style>
+  <script is:inline>
+  (function(){
+    var $=function(i){return document.getElementById(i)},msg=$("msg"),dl=$("dl"),bar=$("bar"),list=null,prompt=null;
+    var link=document.createElement("link");link.rel="manifest";link.href="manifest.webmanifest";document.head.appendChild(link);
+    addEventListener("beforeinstallprompt",function(e){e.preventDefault();prompt=e;$("inst").hidden=false});
+    $("inst").onclick=function(){if(prompt){prompt.prompt();prompt=null;$("inst").hidden=true}};
+    function mb(n){return Math.round(n/1048576)+" MB"}
+    if(location.protocol==="file:"){dl.disabled=true;msg.textContent="You opened the files directly, so this copy already works without internet.";return}
+    if(!("serviceWorker" in navigator)||!window.caches){dl.disabled=true;msg.textContent="This browser cannot save the site. Open it over https in a current browser.";return}
+    navigator.serviceWorker.register("service-worker.js");
+    fetch("assets/offline-files.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(j){
+      list=j;var a=0,p=0;j.files.forEach(function(f){a+=f[1];if(f[0].indexOf("imgs/")!==0)p+=f[1]});
+      $("s-pages").textContent="Without images — about "+mb(p);$("s-all").textContent="Everything, with images — about "+mb(a);
+    }).catch(function(){msg.textContent="Could not read the file list. Check the connection and reload."});
+    dl.onclick=function(){
+      if(!list)return;
+      var all=document.querySelector("[name=what]:checked").value==="all";
+      var files=list.files.map(function(f){return f[0]}).filter(function(f){return all||f.indexOf("imgs/")!==0});
+      files.push("./");
+      dl.disabled=true;bar.hidden=false;bar.max=files.length;bar.value=0;
+      if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+      caches.open("cda-offline-full").then(function(c){
+        var i=0,failed=0,full=false;
+        function next(){
+          if(full||i>=files.length)return Promise.resolve();
+          var u=files[i++];
+          return fetch(u,{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return c.put(u,r)})
+            .catch(function(e){failed++;if(e&&e.name==="QuotaExceededError")full=true})
+            .then(function(){bar.value++;msg.textContent="Saving "+bar.value+" / "+files.length;return next()});
+        }
+        var w=[];for(var k=0;k<6;k++)w.push(next());
+        return Promise.all(w).then(function(){
+          msg.textContent=full?"Not enough space on this device.":failed?failed+" files failed. Press Download again.":"Done. The site now works offline on this device.";
+        });
+      }).catch(function(){msg.textContent="Saving failed."}).then(function(){dl.disabled=false});
+    };
+  })();
+  </script>
+</Base>

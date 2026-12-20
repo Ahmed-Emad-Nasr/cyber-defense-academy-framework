@@ -1,6 +1,6 @@
 # Cyber Defense Academy Framework
 
-[![Validate and deploy](https://github.com/Ahmed-Emad-Nasr/cyber-defense-academy-framework/actions/workflows/pages.yml/badge.svg)](https://github.com/Ahmed-Emad-Nasr/cyber-defense-academy-framework/actions/workflows/pages.yml)
+[![Build and deploy](https://github.com/Ahmed-Emad-Nasr/cyber-defense-academy-framework/actions/workflows/pages.yml/badge.svg)](https://github.com/Ahmed-Emad-Nasr/cyber-defense-academy-framework/actions/workflows/pages.yml)
 
 **A free, offline-first cybersecurity training platform that puts a whole company's Security Operations Center in the browser.**
 
@@ -190,13 +190,13 @@ Every page has a **Coach** (button bottom-right, or press `?`). Everything runs 
 
 Every page also has **Find a page (Ctrl K or /)** — a search over the main destinations and all 900 routes.
 
-`.github/workflows/pages.yml` runs on every push and pull request: install → typecheck → data checks → build → unit tests → browser smoke tests (desktop and mobile, `file://` and offline) → deploy `dist/` on the default branch, and publish the offline artifact.
+`.github/workflows/pages.yml` runs on every push and pull request: install → build → deploy `dist/` on the default branch, and publish the offline artifact. It does not run the tests or the data checks any more: run `npm test`, `npm run check:data`, `npm run test:detections` and `npm run test:smoke` yourself before you push (the commands are listed below).
 
 1. Push the repository to GitHub.
 2. **Settings → Pages → Build and deployment → Source: GitHub Actions.**
 3. Push to the default branch and follow the run in **Actions**.
 
-Dependabot (`.github/dependabot.yml`) opens weekly grouped updates for npm packages and GitHub Actions. Every update runs the full pipeline, including the offline guard that fails the build if any page loads a remote resource.
+Dependabot (`.github/dependabot.yml`) opens weekly grouped updates for npm packages and GitHub Actions. Since the workflow no longer runs the tests, check an update locally (`npm test` includes the offline guard that fails if any page loads a remote resource) before you merge it.
 
 ## Architecture
 

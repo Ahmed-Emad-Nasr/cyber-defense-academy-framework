@@ -1,9 +1,9 @@
 * text=auto
 
 # Keep training file sizes and SHA-256 checksums stable across checkouts.
-labs/*.csv text eol=lf
-labs/*.jsonl text eol=lf
-labs/*.log text eol=lf
+**/labs/*.csv text eol=lf
+**/labs/*.jsonl text eol=lf
+**/labs/*.log text eol=lf
 
 *.pcap binary
 *.pcapng binary

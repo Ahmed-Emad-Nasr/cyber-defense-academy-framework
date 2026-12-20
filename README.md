@@ -154,11 +154,11 @@ npm run preview     # or open dist/index.html directly
 
 ### Phone (Android, iPhone, iPad)
 1. Once, with internet, open https://ahmed-emad-nasr.github.io/cyber-defense-academy-framework/offline.html (available after this version is deployed).
-2. Choose **Without images** (about 116 MB) or **Everything** (about 234 MB), press **Download for offline** and wait for **Done**.
+2. Choose **Essentials** (about 59 MB: the questions, SentinelDesk and the labs, without the 3,758 company pages and the images), **Without images** (about 116 MB) or **Everything** (about 234 MB), press **Download for offline** and wait for **Done**.
 3. Add it to the home screen. Android (Chrome): menu, then *Install app* / *Add to Home screen*. iPhone or iPad (Safari): *Share*, then *Add to Home Screen*.
 4. Turn on airplane mode and open it to check.
 
-Press Download again after a new version is published. The browser may delete saved files if the device is low on space.
+When a new version is published the site tells you (a bar at the bottom of the page); press Download again then. The browser may delete saved files if the device is low on space.
 
 ### Windows
 - **Easiest:** double-click `start-offline.cmd`. The first run builds the site (needs internet and Node.js ≥ 22.23.4); later runs start at once. Keep the server window open while you use the site.
@@ -174,7 +174,7 @@ Press Download again after a new version is published. The browser may delete sa
 
 ### Look and feel
 
-A cyberpunk layer (`assets/cyber.css`, added to the pages at build time; the classic CaseDesk keeps its own look) sets a near-black background, cyan accents, red HUD corners, glowing titles and a faint repeated word (`assets/bg-words.svg`). `assets/adhkar.js` shows a small remembrance card now and then, which the visitor can turn off. `support.html` holds the donation options and a contact form (Web3Forms, the one external request; it falls back to the mail app offline).
+A cyberpunk layer (`assets/cyber.css`, added to the pages at build time; the classic CaseDesk keeps its own look) sets a near-black background, cyan accents, red HUD corners, glowing titles and a faint repeated word (`assets/bg-words.svg`). `assets/adhkar.js` shows a small remembrance card now and then, which the visitor can turn off. `support.html` holds the donation options and a contact form (Web3Forms, the one external request; it falls back to the mail app offline). To use its own Web3Forms key, set `PUBLIC_WEB3FORMS_KEY` when building (without it the form shares the portfolio's key and its monthly limit).
 
 ### Offline coach
 

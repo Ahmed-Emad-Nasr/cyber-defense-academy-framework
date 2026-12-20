@@ -4,13 +4,17 @@ import Base from "../layouts/Base.astro";
 ---
 <Base title="Download for offline" root="" description="Save the academy on this device and use it without internet.">
   <h1>Use it offline</h1>
-  <p>Save the site on this device once, over internet. After that it opens without a connection.</p>
+  <p>Save the site on this device once, over internet. After that it opens without a connection. <b>Essentials</b> keeps the questions, SentinelDesk and the labs, and leaves out the 3,758 company pages and the images, so it is the small one for a phone.</p>
   <section class="panel off">
-    <label><input type="radio" name="what" value="pages" checked /> <span id="s-pages">Without images</span></label>
+    <label><input type="radio" name="what" value="core" checked /> <span id="s-core">Essentials</span></label>
+    <label><input type="radio" name="what" value="pages" /> <span id="s-pages">Without images</span></label>
     <label><input type="radio" name="what" value="all" /> <span id="s-all">Everything, with images</span></label>
     <button type="button" id="dl" class="off-main">⬇ Download for offline</button>
+    <p id="space"><small></small></p>
     <progress id="bar" max="1" value="0" hidden></progress>
     <p id="msg" role="status"></p>
+    <p id="state" role="status"></p>
+    <button type="button" id="rm" hidden>Remove the saved copy</button>
     <button type="button" id="inst" hidden>Install as an app</button>
     <p><small>iPhone / iPad: open in Safari, tap Share, then “Add to Home Screen”. The browser can delete saved files if the device runs low on space.</small></p>
   </section>
@@ -25,22 +29,41 @@ import Base from "../layouts/Base.astro";
   <script is:inline>
   (function(){
     var $=function(i){return document.getElementById(i)},msg=$("msg"),dl=$("dl"),bar=$("bar"),list=null,prompt=null;
+    var NAMES={core:"Essentials",pages:"Without images",all:"Everything"};
     var link=document.createElement("link");link.rel="manifest";link.href="manifest.webmanifest";document.head.appendChild(link);
     addEventListener("beforeinstallprompt",function(e){e.preventDefault();prompt=e;$("inst").hidden=false});
     $("inst").onclick=function(){if(prompt){prompt.prompt();prompt=null;$("inst").hidden=true}};
     function mb(n){return Math.round(n/1048576)+" MB"}
+    function saved(){try{var v=localStorage.getItem("cda:offline");if(!v)return null;try{var o=JSON.parse(v);return o&&typeof o==="object"?o:{id:String(v)}}catch(e){return {id:String(v)}}}catch(e){return null}}
+    function showState(){
+      var o=saved();
+      $("state").textContent=o?("Saved on this device"+(o.at?" on "+new Date(o.at).toLocaleDateString():"")+(o.mode&&NAMES[o.mode]?" · "+NAMES[o.mode]:"")+(o.bytes?" · "+mb(o.bytes):"")):"";
+      $("rm").hidden=!o;
+    }
+    showState();
+    /* How much room the browser says is left (an estimate; some browsers round it) */
+    var free=null;
+    if(navigator.storage&&navigator.storage.estimate)navigator.storage.estimate().then(function(e){
+      if(e&&e.quota){free=e.quota-(e.usage||0);$("space").firstChild.textContent="Free on this device, as the browser reports it: about "+mb(free)+"."}
+    }).catch(function(){});
     if(location.protocol==="file:"){dl.disabled=true;msg.textContent="You opened the files directly, so this copy already works without internet.";return}
     if(!("serviceWorker" in navigator)||!window.caches){dl.disabled=true;msg.textContent="This browser cannot save the site. Open it over https in a current browser.";return}
     navigator.serviceWorker.register("service-worker.js");
+    var sizes={core:0,pages:0,all:0};
     fetch("assets/offline-files.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(j){
-      list=j;var a=0,p=0;j.files.forEach(function(f){a+=f[1];if(f[0].indexOf("imgs/")!==0)p+=f[1]});
-      $("s-pages").textContent="Without images — about "+mb(p);$("s-all").textContent="Everything, with images — about "+mb(a);
+      list=j;j.files.forEach(function(f){sizes.all+=f[1];if(f[0].indexOf("imgs/")!==0){sizes.pages+=f[1];if(f[0].indexOf("entity/")!==0)sizes.core+=f[1]}});
+      $("s-core").textContent="Essentials — about "+mb(sizes.core);$("s-pages").textContent="Without images — about "+mb(sizes.pages);$("s-all").textContent="Everything, with images — about "+mb(sizes.all);
     }).catch(function(){msg.textContent="Could not read the file list. Check the connection and reload."});
+    $("rm").onclick=function(){
+      if(!confirm("Remove the offline copy from this device? Pages you opened may stay in the browser cache until it clears them."))return;
+      caches.delete("cda-offline-full").then(function(){try{localStorage.removeItem("cda:offline")}catch(e){}showState();msg.textContent="The saved copy was removed."});
+    };
     dl.onclick=function(){
       if(!list)return;
-      var all=document.querySelector("[name=what]:checked").value==="all";
-      var files=list.files.map(function(f){return f[0]}).filter(function(f){return all||f.indexOf("imgs/")!==0});
+      var mode=document.querySelector("[name=what]:checked").value;
+      var files=list.files.map(function(f){return f[0]}).filter(function(f){return mode==="all"||(f.indexOf("imgs/")!==0&&(mode==="pages"||f.indexOf("entity/")!==0))});
       files.push("./");
+      if(free!==null&&sizes[mode]>free*0.95&&!confirm("This needs about "+mb(sizes[mode])+" and the browser reports about "+mb(free)+" free. Try anyway?"))return;
       dl.disabled=true;bar.hidden=false;bar.max=files.length;bar.value=0;
       if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
       caches.open("cda-offline-full").then(function(c){
@@ -55,6 +78,7 @@ import Base from "../layouts/Base.astro";
         var w=[];for(var k=0;k<6;k++)w.push(next());
         return Promise.all(w).then(function(){
           msg.textContent=full?"Not enough space on this device.":failed?failed+" files failed. Press Download again.":"Done. The site now works offline on this device.";
+          if(!full&&!failed)fetch("service-worker.js",{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/soc-practice-shell-[a-f0-9]+/);try{localStorage.setItem("cda:offline",JSON.stringify({id:m?m[0]:"1",mode:mode,at:Date.now(),bytes:sizes[mode]}))}catch(e){}showState()}).catch(function(){});
         });
       }).catch(function(){msg.textContent="Saving failed."}).then(function(){dl.disabled=false});
     };

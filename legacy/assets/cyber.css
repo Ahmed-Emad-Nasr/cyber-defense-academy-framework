@@ -137,3 +137,15 @@ html:root .panel{border-top-width:1px}
 /* Faint repeated word behind every page (the word itself is in bg-words.svg) */
 html:root body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("bg-words.svg") repeat}
 @media print{html:root body::before{display:none}}
+
+/* Narrow desktops: a long module title is cut short and the menu scrolls instead of being clipped */
+@media (max-width:1280px){
+  header.top .offline-btn{font-size:0!important;min-width:36px;justify-content:center}
+  header.top .offline-btn::before{content:"\2B07";font:700 15px system-ui}
+  header.top .crumb{max-width:11ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  header.top .topnav{min-width:0;overflow-x:auto;scrollbar-width:none}
+  header.top .topnav::-webkit-scrollbar{display:none}
+}
+
+/* Touch targets: the footer links and the support-page email link were about 15-20px tall */
+.foot a{display:inline-block;padding:10px 2px}

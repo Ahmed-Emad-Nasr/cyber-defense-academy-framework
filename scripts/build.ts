@@ -60,7 +60,7 @@ for (const f of walk(DIST)) {
   const html = fs.readFileSync(f, "utf8"); if (html.includes("assets/adhkar.js") || /http-equiv="refresh"/i.test(html.slice(0, 2000))) continue;
   const prefix = "../".repeat(path.relative(DIST, f).split(path.sep).length - 1);
   const i = html.search(/<\/head>/i); if (i < 0) continue;
-  fs.writeFileSync(f, html.slice(0, i) + `<script defer src="${prefix}assets/adhkar.js"></script>` + html.slice(i));
+  fs.writeFileSync(f, html.slice(0, i) + `<script defer src="${prefix}assets/adhkar.js"></script><script defer src="${prefix}assets/update-notice.js"></script>` + html.slice(i));
 }
 /* "Find a page" (Ctrl+K) on every page except SentinelDesk and the classic CaseDesk, which have their own */
 let findable = 0;
@@ -79,6 +79,18 @@ const urls = walk(DIST).filter(f => f.endsWith(".html") && !/(^|[\\/])(404|_[^\\
   .map(f => path.relative(DIST, f).split(path.sep).join("/")).sort((a, b) => (a === "index.html" ? -1 : b === "index.html" ? 1 : a.split("/").length - b.split("/").length || a.localeCompare(b)));
 const esc = (u: string) => u.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 fs.writeFileSync(path.join(DIST, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `  <url><loc>${esc(SITE + (u === "index.html" ? "" : encodeURI(u)))}</loc><lastmod>${today}</lastmod>${u.includes("/") ? "" : "<priority>0.8</priority>"}</url>`).join("\n")}\n</urlset>\n`);
+/* Link-preview tags (Open Graph / Twitter card) on the main pages, so a link sent in a chat or on LinkedIn shows a card.
+   Needs the real address of the site, so it uses SITE (SITE_URL when deployed). */
+for (const u of urls.filter(x => !x.includes("/"))) {
+  const f = path.join(DIST, u); let html = fs.readFileSync(f, "utf8");
+  if (html.includes('property="og:image"')) continue;
+  const title = (html.match(/<title>([^<]*)<\/title>/i)?.[1] ?? "Cyber Defense Academy Framework").trim();
+  const desc = html.match(/<meta name="description" content="([^"]*)"/i)?.[1] ?? "Offline SOC, IR, threat hunting, detection engineering and GRC training, with a practice platform. No account, no tracking.";
+  const url = SITE + (u === "index.html" ? "" : encodeURI(u));
+  const tags = `<meta property="og:type" content="website"><meta property="og:site_name" content="Cyber Defense Academy Framework"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:url" content="${url}"><meta property="og:image" content="${SITE}imgs/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">`;
+  const k = html.search(/<\/head>/i); if (k < 0) continue;
+  fs.writeFileSync(f, html.slice(0, k) + tags + html.slice(k));
+}
 const sw = writeServiceWorker(DIST); // re-run on the final file list (adds routes.html)
 /* file list (with sizes) for the "Download for offline" page */
 const offline = walk(DIST).map(f => [path.relative(DIST, f).split(path.sep).join("/"), fs.statSync(f).size] as [string, number])

@@ -2,10 +2,16 @@
 /** Support page: the ways to donate. Copy buttons work from file:// too. */
 import Base from "../layouts/Base.astro";
 const EMAIL = "ahmed.em.nasr@gmail.com";
-const KEY = "29bfdb9a-0535-4ef6-a609-5f11926b0a20"; // same Web3Forms inbox as the portfolio
+/* Web3Forms access key. Set PUBLIC_WEB3FORMS_KEY at build time to use this site's own key;
+   until then it shares the portfolio's (and its monthly limit). */
+const KEY = import.meta.env.PUBLIC_WEB3FORMS_KEY || "29bfdb9a-0535-4ef6-a609-5f11926b0a20";
+/* Share links: LinkedIn and WhatsApp open their own "share this" screen */
+const SITE = (import.meta.env.SITE || "https://ahmed-emad-nasr.github.io/cyber-defense-academy-framework/").replace(/\/?$/, "/");
+const shareLinkedin = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(SITE)}`;
+const shareWhatsapp = `https://wa.me/?text=${encodeURIComponent(`Cyber Defense Academy Framework: free offline SOC, IR and GRC practice. ${SITE}`)}`;
 const ways = [
   { title: "Star the project", text: "A star on GitHub helps other people find the academy.", href: "https://github.com/Ahmed-Emad-Nasr/cyber-defense-academy-framework", cta: "Open GitHub ↗", ext: true },
-  { title: "Share it", text: "Send the academy to a colleague or a student who would use it.", href: "https://www.linkedin.com/in/ahmed-emad-nasr/", cta: "Open LinkedIn ↗", ext: true },
+  { title: "Share it", text: "Send the academy to a colleague or a student who would use it.", href: shareLinkedin, cta: "Share on LinkedIn ↗", ext: true, extra: { href: shareWhatsapp, cta: "Share on WhatsApp ↗" } },
   { title: "Subscribe on YouTube", text: "The walkthroughs are there. A subscribe and a like help them reach more people.", href: "https://www.youtube.com/@AhmedEmadNasr-0x3omda", cta: "Open the channel ↗", ext: true },
   { title: "Write a note", text: "A kind message means just as much as a donation.", href: "#contact", cta: "Open the form →" },
   { title: "Report a mistake", text: "A wrong answer, a typo or a broken link? Tell me and I will fix it.", href: "#contact", cta: "Tell me what is wrong →" },
@@ -14,11 +20,13 @@ const ways = [
   { title: "A short dua", text: "A dua for me and for everyone who worked on this means a lot.", href: "https://ahmed-emad-nasr.github.io/ahmed.dev/sadaqa", cta: "Open Sadaqa Jariya ↗", ext: true },
 ];
 const reasons = ["Question about the academy", "Report a mistake", "Job opportunity", "Training / course", "Collaboration", "Other"];
+/* The same four methods are in the portfolio (data/donations.ts, a separate project):
+   change one here and it has to be changed there by hand. */
 const methods = [
-  { label: "InstaPay", value: "ahmedemadmousanasr@instapay", href: "https://ipn.eg/S/ahmedemadmousanasr/instapay/2oYw1R" },
+  { label: "InstaPay", value: "ahmedemadmousanasr@instapay", href: "https://ipn.eg/S/ahmedemadmousanasr/instapay/2oYw1R", qr: "instapay" },
   { label: "Vodafone Cash", value: "01013972690" },
-  { label: "PayPal", value: "EngAhmedNasr", href: "https://paypal.me/EngAhmedNasr" },
-  { label: "Ko-fi", value: "ko-fi.com/ahmedemadnasr", href: "https://ko-fi.com/ahmedemadnasr" },
+  { label: "PayPal", value: "EngAhmedNasr", href: "https://paypal.me/EngAhmedNasr", qr: "paypal" },
+  { label: "Ko-fi", value: "ko-fi.com/ahmedemadnasr", href: "https://ko-fi.com/ahmedemadnasr", qr: "kofi" },
 ];
 ---
 <Base skin="portfolio" title="Support the work" root="" description="Ways to support the Cyber Defense Academy Framework: InstaPay, Vodafone Cash, PayPal and Ko-fi.">
@@ -40,6 +48,7 @@ const methods = [
           <button type="button" data-copy={m.value} aria-label={`Copy ${m.label}`}>Copy</button>
         </label>
         {m.href && <a class="open" href={m.href} target="_blank" rel="noopener noreferrer">Open {m.label} ↗</a>}
+        {m.qr && <details class="qr"><summary>Show QR code</summary><img src={`assets/qr-${m.qr}.svg`} width="180" height="180" alt={`QR code for ${m.label}`} loading="lazy" /></details>}
       </div>)}
     </div>
   </section>
@@ -52,6 +61,7 @@ const methods = [
         <h3>{w.title}</h3>
         <p>{w.text}</p>
         <a href={w.href} {...(w.ext ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{w.cta}</a>
+        {w.extra && <a class="more" href={w.extra.href} target="_blank" rel="noopener noreferrer">{w.extra.cta}</a>}
       </li>)}
     </ul>
   </section>
@@ -86,12 +96,16 @@ const methods = [
     .don{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
     .don-card{border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:10px}
     .don-card h3{margin:0;font-size:17px}
+    .qr summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--act);font-weight:700}
+    .qr img{display:block;margin:8px auto 0;width:180px;height:180px;max-width:100%}
     .row{display:flex;gap:8px}
     .row input{flex:1;min-width:0}
     .ways{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
     .way{border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:8px}
     .way h3{margin:0;font-size:17px}
     .way p{margin:0;font-size:14px;opacity:.85}
+    .way .more{margin-top:0}
+    #contact > p a{display:inline-block;padding:10px 0}
     .way a{margin-top:auto;display:inline-flex;align-items:center;min-height:44px;color:var(--act);font-weight:700}
     form{display:flex;flex-direction:column;gap:16px}
     form label:not(.chip){display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px}
@@ -121,6 +135,10 @@ const methods = [
   </script>
   <script is:inline>
     (function(){
+      /* opened from "Send to the author" in the app: reason and text arrive in the address */
+      try{var q=new URLSearchParams(location.search),m=q.get("msg"),r=q.get("reason");
+        if(m)document.querySelector("#cform [name=message]").value=m;
+        if(r){var o=document.querySelector('#cform [name=reason][value="'+r.replace(/"/g,"")+'"]');if(o)o.checked=true}}catch(e){}
       var f=document.getElementById("cform"),out=document.getElementById("cstatus"),btn=f.querySelector(".send");
       f.addEventListener("submit",function(e){
         e.preventDefault();

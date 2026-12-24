@@ -1,0 +1,29 @@
+id: det-041
+title: Directory Services Restore Mode password changed
+status: production
+owner: per-soc-de
+version: 1
+severity: high
+attack: [T1098]
+datasources: [ls-winsec]
+tuned: 2027-12-29
+changelog:
+  - { version: 1, date: 2027-12-29, by: per-soc-de, note: "Created after the Active Directory track (S55 to S60)." }
+logsource: { product: windows, service: security }
+detection:
+  dsrm:
+    EventID: 4794
+  condition: dsrm
+spl: 'index=wineventlog EventID=4794'
+covers: ["Rescue password of a domain controller changed and opened for the network"]
+thresholds: { precision: 0.9, recall: 1.0 }
+ads:
+  goal: "Detect a change of the local rescue administrator of a domain controller, which survives a reset of the whole domain."
+  strategy: "Every 4794 is reviewed against the change calendar."
+  technical: "4794 is written on the DC. Combine it with the registry value DsrmAdminLogonBehavior (Sysmon 13)."
+  blindspots: "A password that was known before the logging started."
+  falsepositives: "Planned yearly rotation."
+  validation: "Rotate the password of a lab DC; expect one alert."
+  priority: "High; critical when DsrmAdminLogonBehavior is 2."
+  response: "Set the password again on every DC, delete the registry value, disable the actor."
+  resources: "Playbook: Credential theft and lateral movement. eCIR Active Directory track."

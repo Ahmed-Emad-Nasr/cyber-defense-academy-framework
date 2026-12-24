@@ -37,12 +37,15 @@ There is no backend, no database and no account. The site is static (GitHub Page
 
 | | |
 |---|---|
-| **843 alerts** | 359 alerts in 54 timed shifts (Fresher → L3) plus 484 investigation cases, each with a playbook, an answer key, MITRE ATT&CK mapping and an Arabic explanation |
+| **944 alerts** | 417 alerts in 60 timed shifts (Fresher → L3) plus 527 investigation cases, each with a playbook, an answer key, MITRE ATT&CK mapping and an Arabic explanation |
+| **9 full cases** | One page per intrusion, from the first alert to the report: evidence, questions, worked analysis, timeline and a report you can download. Five of them are Active Directory attacks, up to the recovery of the domain |
+| **Learning path** | Every session of the diploma in order, with its goals, questions, words, commands and challenge, and your progress |
+| **Reference** | 959 words in simple English with flashcards, 285 commands (Linux, CMD, PowerShell, Sysinternals) with output and how to read it, 93 "What is wrong here?" screens |
 | **Consequences** | Missed or late real attacks spawn follow-on alerts; containment stops them; containment without evidence costs points |
-| **13,499 questions** | Question bank with domains, levels, adaptive practice, exam simulator and flashcards; the same questions as the course's Google Forms |
+| **14,757 questions** | Question bank with domains, levels, adaptive practice, exam simulator and flashcards; the same questions as the course's Google Forms |
 | **234 training files** | Packet captures and logs across four levels, each with steps, answers and a detection idea; answers verified against the files by tests |
-| **827 detection strategies** | Alerting & Detection Strategy (ADS) for every rule that fires, plus 36 executable Sigma/SPL rules with test logs |
-| **One company** | A fictional company with 349 CMDB assets, 258 people, a 30-risk register, policies, changes and an 8-framework control library |
+| **926 detection strategies** | Alerting & Detection Strategy (ADS) for every rule that fires, plus 44 executable Sigma/SPL rules with test logs |
+| **One company** | A fictional company with 365 CMDB assets, 266 people, a 30-risk register, policies, changes and an 8-framework control library |
 | **Offline** | Static site, service worker, local fonts, no external requests (enforced by a test) |
 
 ## SentinelDesk — the SOC platform
@@ -73,10 +76,10 @@ There is no backend, no database and no account. The site is static (GitHub Page
 **Training labs** (ported from the classic CaseDesk and wired into the same workstation)
 - **Start here** — a guided first week: first alert, the 20 event IDs, first queries, ten alerts at 70%+, a hunt, an escalation call, a memory image, a live shift.
 - **Query Lab** — 33 SPL / KQL / Sigma challenges against three days of company logs (9,700+ events, 9 sources). The local engine checks the result exactly (missing or extra events), with hints, common mistakes, lessons and reference answers.
-- **Threat Hunts** — 13 hypothesis-driven hunts: query the estate, submit findings, then see how a senior hunter proved it.
+- **Threat Hunts** — 24 hypothesis-driven hunts (disk traces, Zeek, domain controller logs, IIS): query the estate, submit findings, then see how a senior hunter proved it.
 - **DFIR Lab** — 6 simulated terminals (Volatility 3, KAPE + Eric Zimmerman tools, Velociraptor, a Linux shell, Zeek logs, REMnux) from one intrusion, with command history and graded questions.
 - **Flashcards** — spaced repetition (Leitner boxes) over event IDs, the SOC glossary, SPL ↔ KQL syntax, interview questions and ATT&CK techniques; keyboard driven.
-- **Knowledge base and Study plan** — 121 model answers by level, and exam domains (BTL1, CCD L1, CDSA) mapped to the alerts, queries, hunts, labs and cards that train them, with "do next".
+- **Knowledge base and Study plan** — 121 model answers by level, and exam domains (BTL1, CCD L1, CDSA, eCIR, eCTHP) mapped to the alerts, queries, hunts, labs and cards that train them, with "do next".
 
 **Case-desk tools**
 - **Close with impact and a deciding observable**, then generate an **incident report** (copy, Markdown download, print) scored by a seven-point report rubric.
@@ -86,6 +89,7 @@ There is no backend, no database and no account. The site is static (GitHub Page
 
 **Learning**
 - **My Progress** — accuracy, score trend, missed attacks vs over-escalations, weakest family, most-missed playbook questions, a mistakes deck, badges, readiness level, and a timed **capstone exam** with a printable certificate.
+- **eCIR focus queue** — every Active Directory alert in one queue, plus the AD track: six shifts (S55 to S60) from password attacks to one full domain intrusion.
 - **Realistic SOC day** — a queue mode where 75% of alerts are benign, as in a real SOC.
 - **Bilingual help** — an Arabic toggle explains every playbook step next to the English.
 
@@ -111,9 +115,9 @@ There is no backend, no database and no account. The site is static (GitHub Page
 
 ## The company behind the alerts
 
-Every alert, log line, email, host and ticket belongs to **Dark Souls** (`corp.example`), a fictional company with sites in Cairo and Alexandria, 258 people and their accounts, 15 business services, 349 assets in the CMDB, policies, changes, an alert SLA policy and SOC shifts. Entity pages (`company.html`, `entities.html`) link every record to the people, hosts and services behind it.
+Every alert, log line, email, host and ticket belongs to **Dark Souls** (`corp.example`), a fictional company with sites in Cairo and Alexandria, 266 people and their accounts, 15 business services, 365 assets in the CMDB, policies, changes, an alert SLA policy and SOC shifts. Entity pages (`company.html`, `entities.html`) link every record to the people, hosts and services behind it.
 
-All 484 investigation cases sit on the company's own calendar, so alert times, log lines and narratives agree with the 54 shifts.
+All 527 investigation cases sit on the company's own calendar, so alert times, log lines and narratives agree with the 60 shifts.
 
 ## Instructor mode
 
@@ -152,23 +156,24 @@ npm run preview     # or open dist/index.html directly
 
 ## Use it offline
 
-### Phone (Android, iPhone, iPad)
-1. Once, with internet, open https://ahmed-emad-nasr.github.io/cyber-defense-academy-framework/offline.html (available after this version is deployed).
-2. Choose **Essentials** (about 59 MB: the questions, SentinelDesk and the labs, without the 3,758 company pages and the images), **Without images** (about 116 MB) or **Everything** (about 234 MB), press **Download for offline** and wait for **Done**.
-3. Add it to the home screen. Android (Chrome): menu, then *Install app* / *Add to Home screen*. iPhone or iPad (Safari): *Share*, then *Add to Home Screen*.
-4. Turn on airplane mode and open it to check.
+The first visit saves a small shell (about 1.3 MB). On Wi-Fi the rest of the app files follow in the background; on a metered, slow or data-saving connection they do not. A new version downloads only the files that changed.
 
-When a new version is published the site tells you (a bar at the bottom of the page); press Download again then. The browser may delete saved files if the device is low on space.
+### Phone or browser
+1. Once, with internet, open https://ahmed-emad-nasr.github.io/cyber-defense-academy-framework/offline.html.
+2. Choose **Essentials** (about 67 MB), **Essentials and pictures** (about 155 MB) or **Everything** (about 207 MB) and press **Save for offline use**. If it stops, press it again: it continues where it stopped.
+3. Add it to the home screen. Android (Chrome): *Install app*. iPhone or iPad (Safari): *Share*, then *Add to Home Screen*.
+4. **Check the saved copy** on the same page tells you if a file is missing or old.
 
-### Windows
-- **Easiest:** double-click `start-offline.cmd`. The first run builds the site (needs internet and Node.js ≥ 22.23.4); later runs start at once. Keep the server window open while you use the site.
-- **Already built:** open `dist/index.html` directly.
-- After changing the source, run `npm run build` again; the script does not rebuild an existing build.
-- **Without the source:** open the live site in Chrome or Edge and use `offline.html` as on a phone.
+### Computer, classroom or USB stick
+Download `cyber-defense-academy-offline.zip` from the [latest release](https://github.com/Ahmed-Emad-Nasr/cyber-defense-academy-framework/releases/latest), extract it completely and open `START-HERE.html`. Nothing to install.
+
+- `start-offline.cmd` (Windows) or `sh start-offline.sh` (Linux, macOS) starts a small local server instead. It uses Node.js or Python if one of them is there, and opens the files directly if not.
+- `node offline-server.cjs --check` compares every file with the list made at build time.
+- From the source: the first run of `start-offline.cmd` builds the site (Node.js ≥ 22.23.4 and internet, once).
 
 ### بالعربي
-- **الموبايل:** افتح صفحة `offline.html` من الموقع مرة والنت شغال، دوس **Download for offline** واستنى **Done**، وبعدين أضف الموقع للشاشة الرئيسية.
-- **ويندوز:** دبل كليك على `start-offline.cmd`. أول مرة محتاجة نت وNode.js، وبعدها يشتغل على طول.
+- **الموبايل:** افتح صفحة `offline.html` مرة والنت شغال، اختار الحجم ودوس **Save for offline use** واستنى **Done**، وبعدين أضف الموقع للشاشة الرئيسية.
+- **الكمبيوتر:** نزّل `cyber-defense-academy-offline.zip` من صفحة Releases، فك الضغط بالكامل، وافتح `START-HERE.html`. من غير نت ومن غير تسطيب.
 
 ## Deploy to GitHub Pages
 
@@ -188,9 +193,9 @@ Every page has a **Coach** (button bottom-right, or press `?`). Everything runs 
 
 **Start over.** SentinelDesk → My Data & Backup → *Start over — delete all my data* removes everything the site saved in this browser (type `DELETE` to confirm; download a backup first if needed).
 
-Every page also has **Find a page (Ctrl K or /)** — a search over the main destinations and all 900 routes.
+Every page also has **Find a page (Ctrl K or /)** — a search over pages, cases, commands and words.
 
-`.github/workflows/pages.yml` runs on every push and pull request: install → build → deploy `dist/` on the default branch, and publish the offline artifact. It does not run the tests or the data checks any more: run `npm test`, `npm run check:data`, `npm run test:detections` and `npm run test:smoke` yourself before you push (the commands are listed below).
+`.github/workflows/pages.yml` runs on every push and pull request: install → build → deploy `dist/` on the default branch, and attach the ready offline package to the release `offline-latest`. It does not run the tests or the data checks any more: run `npm test`, `npm run check:data`, `npm run test:detections` and `npm run test:smoke` yourself before you push (the commands are listed below).
 
 1. Push the repository to GitHub.
 2. **Settings → Pages → Build and deployment → Source: GitHub Actions.**
@@ -214,9 +219,9 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for the full picture.
 
 ```bash
 npm run check:data        # schemas, integrity, ATT&CK v20.1 validity, ratchets
-npm run test:detections   # 36 detection rules against their test logs
-npm test                  # 138 unit tests (including every training-file answer)
-npm run test:smoke        # 208 Playwright runs: desktop + mobile, file:// + offline
+npm run test:detections   # 44 detection rules against their test logs
+npm test                  # 145 unit tests (including every training-file answer)
+npm run test:smoke        # 232 Playwright runs: desktop + mobile, file:// + offline
 ```
 
 The unit tests also check that every training-file answer matches the file, that every log filter returns the same events as its SPL translation, and that the built site makes no remote requests.
@@ -237,6 +242,16 @@ The unit tests also check that every training-file answer matches the file, that
 - [docs/coverage.md](docs/coverage.md) — question-bank coverage by domain and level
 - [docs/open-questions.md](docs/open-questions.md) — items that need a human decision
 - [ARCHITECTURE.md](ARCHITECTURE.md) and [PROJECT_BLUEPRINT.md](PROJECT_BLUEPRINT.md)
+
+## Ownership
+
+This platform, its questions, scenarios and data belong to Ahmed Emad Eldeen Nasr. No permission is given to copy, re-host, translate, resell, teach from it, or use it to train AI models. See [LICENSE](LICENSE).
+
+- Every page carries the author, the copyright and a no-AI-training tag, and `assets/owner.js`: a long copied text gets the source line, a printed page gets the copyright line, and a copy on another host shows a notice with the official address.
+- `AUTHORSHIP.sha256` lists the SHA-256 of every content file with a date. Run `npm run authorship` before a release and commit it: together with the Git history it shows who had the content first.
+- [docs/takedown.md](docs/takedown.md) has a ready letter for GitHub, Google, Telegram and hosting providers.
+
+A public website cannot make copying impossible. These steps make a copy visible, provable and removable.
 
 ## License
 

@@ -2,6 +2,171 @@
  "note": "Every log source of the Dark Souls SOC (Phase 3). `reporter` says which inventory asset produced a row: a column holding the host name, a fixed asset, a value map, or the firewall rule's device.",
  "sources": [
   {
+   "id": "ls-prefetch",
+   "table": "Prefetch",
+   "name": "Windows Prefetch (disk trace)",
+   "parser": "triage collection → index=disk",
+   "transport": "endpoint collection",
+   "collector": "host-siem-01",
+   "reporter": {
+    "column": "Computer"
+   },
+   "index": "disk",
+   "sourcetype": "disk:prefetch",
+   "product": "generic profile",
+   "retentionDays": 365
+  },
+  {
+   "id": "ls-amcache",
+   "table": "Amcache",
+   "name": "Amcache inventory (disk trace)",
+   "parser": "triage collection → index=disk",
+   "transport": "endpoint collection",
+   "collector": "host-siem-01",
+   "reporter": {
+    "column": "Computer"
+   },
+   "index": "disk",
+   "sourcetype": "disk:amcache",
+   "product": "generic profile",
+   "retentionDays": 365
+  },
+  {
+   "id": "ls-mft",
+   "table": "MFT",
+   "name": "NTFS master file table (disk trace)",
+   "parser": "triage collection → index=disk",
+   "transport": "endpoint collection",
+   "collector": "host-siem-01",
+   "reporter": {
+    "column": "Computer"
+   },
+   "index": "disk",
+   "sourcetype": "disk:mft",
+   "product": "generic profile",
+   "retentionDays": 365
+  },
+  {
+   "id": "ls-usn",
+   "table": "UsnJournal",
+   "name": "NTFS change journal (disk trace)",
+   "parser": "triage collection → index=disk",
+   "transport": "endpoint collection",
+   "collector": "host-siem-01",
+   "reporter": {
+    "column": "Computer"
+   },
+   "index": "disk",
+   "sourcetype": "disk:usnjrnl",
+   "product": "generic profile",
+   "retentionDays": 365
+  },
+  {
+   "id": "ls-srum",
+   "table": "SRUM",
+   "name": "System resource usage monitor (disk trace)",
+   "parser": "triage collection → index=disk",
+   "transport": "endpoint collection",
+   "collector": "host-siem-01",
+   "reporter": {
+    "column": "Computer"
+   },
+   "index": "disk",
+   "sourcetype": "disk:srum",
+   "product": "generic profile",
+   "retentionDays": 365
+  },
+  {
+   "id": "ls-autoruns",
+   "table": "Autoruns",
+   "name": "Autoruns collection",
+   "parser": "triage collection → index=disk",
+   "transport": "endpoint collection",
+   "collector": "host-siem-01",
+   "reporter": {
+    "column": "Computer"
+   },
+   "index": "disk",
+   "sourcetype": "disk:autoruns",
+   "product": "generic profile",
+   "retentionDays": 365
+  },
+  {
+   "id": "ls-zeek-conn",
+   "table": "ZeekConn",
+   "name": "Zeek conn.log",
+   "parser": "Zeek TSV → index=zeek",
+   "transport": "syslog",
+   "collector": "host-syslog-01",
+   "reporter": {
+    "fixed": "host-srv-mon-01"
+   },
+   "index": "zeek",
+   "sourcetype": "zeek:conn",
+   "product": "generic profile",
+   "retentionDays": 365
+  },
+  {
+   "id": "ls-zeek-dns",
+   "table": "ZeekDns",
+   "name": "Zeek dns.log",
+   "parser": "Zeek TSV → index=zeek",
+   "transport": "syslog",
+   "collector": "host-syslog-01",
+   "reporter": {
+    "fixed": "host-srv-mon-01"
+   },
+   "index": "zeek",
+   "sourcetype": "zeek:dns",
+   "product": "generic profile",
+   "retentionDays": 365
+  },
+  {
+   "id": "ls-zeek-ssl",
+   "table": "ZeekSsl",
+   "name": "Zeek ssl.log",
+   "parser": "Zeek TSV → index=zeek",
+   "transport": "syslog",
+   "collector": "host-syslog-01",
+   "reporter": {
+    "fixed": "host-srv-mon-01"
+   },
+   "index": "zeek",
+   "sourcetype": "zeek:ssl",
+   "product": "generic profile",
+   "retentionDays": 365
+  },
+  {
+   "id": "ls-dcsec",
+   "table": "DcSecurity",
+   "name": "Domain controller security log (hunting copy)",
+   "parser": "WinEventLog XML",
+   "transport": "Windows Event Forwarding",
+   "collector": "host-srv-wec-01",
+   "reporter": {
+    "column": "Computer"
+   },
+   "index": "dc",
+   "sourcetype": "WinEventLog:Security:DC",
+   "product": "generic profile",
+   "retentionDays": 365
+  },
+  {
+   "id": "ls-iis",
+   "table": "IIS",
+   "name": "IIS web server log",
+   "parser": "W3C → CIM Web",
+   "transport": "rsyslog TLS",
+   "collector": "host-syslog-01",
+   "reporter": {
+    "column": "Computer"
+   },
+   "index": "iis",
+   "sourcetype": "iis:w3c",
+   "product": "generic profile",
+   "retentionDays": 365
+  },
+  {
    "id": "ls-winsec",
    "table": "SecurityEvent",
    "name": "Windows Security event log",

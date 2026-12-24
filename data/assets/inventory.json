@@ -1050,7 +1050,8 @@
     "ls-winsec",
     "ls-sysmon",
     "ls-av",
-    "ls-dns"
+    "ls-dns",
+    "ls-dcsec"
    ]
   },
   {
@@ -1105,7 +1106,8 @@
     "ls-winsec",
     "ls-sysmon",
     "ls-av",
-    "ls-dns"
+    "ls-dns",
+    "ls-dcsec"
    ]
   },
   {
@@ -1385,6 +1387,117 @@
     "ls-sysmon",
     "ls-av",
     "ls-dns"
+   ]
+  },
+  {
+   "id": "host-dc03",
+   "name": "DC03",
+   "type": "domain-controller",
+   "role": "Active Directory domain controller",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.46",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "critical",
+   "src": "assigned",
+   "class": "server",
+   "sub": "domain-controller",
+   "owner": "per-a-helmy",
+   "service": "svc-identity",
+   "classification": "Restricted",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "net-10-10-1-0-24",
+   "exposure": "internal",
+   "tags": [
+    "server",
+    "domain-controller"
+   ],
+   "edr": {
+    "status": "healthy",
+    "agent": "sw-edr-agent-generic-profile-7-4-2"
+   },
+   "patch": {
+    "status": "current",
+    "level": "2027-03",
+    "missing": 0,
+    "ring": "monthly patch window (calendar cal-patch)"
+   },
+   "encryption": "BitLocker (data volumes)",
+   "lastSeen": "2027-04-11T13:58:34Z",
+   "software": [
+    "sw-windows-server-2022",
+    "sw-edr-agent-generic-profile-7-4-2",
+    "sw-sysmon-15-15"
+   ],
+   "backup": {
+    "covered": true,
+    "policy": "daily + immutable copy (30d)",
+    "lastSuccess": "2027-04-12"
+   },
+   "logs": [
+    "ls-winsec",
+    "ls-sysmon",
+    "ls-av",
+    "ls-dns"
+   ]
+  },
+  {
+   "id": "host-desktop-9k2",
+   "name": "DESKTOP-9K2",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.5.104",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned",
+   "class": "endpoint",
+   "sub": "workstation",
+   "owner": "per-a-helmy",
+   "service": "svc-workplace",
+   "classification": "Internal",
+   "environment": "corporate",
+   "lifecycle": "in-service",
+   "zone": "net-10-10-5-0-24",
+   "exposure": "internal",
+   "tags": [
+    "endpoint",
+    "workstation"
+   ],
+   "edr": {
+    "status": "healthy",
+    "agent": "sw-edr-agent-generic-profile-7-4-2"
+   },
+   "patch": {
+    "status": "critical-behind",
+    "level": "2026-12",
+    "missing": 9,
+    "ring": "ring 2 (broad)"
+   },
+   "encryption": "none",
+   "lastSeen": "2027-04-10T23:54:00Z",
+   "software": [
+    "sw-windows-11-enterprise",
+    "sw-microsoft-365-apps-2402-current-channel",
+    "sw-google-chrome-131",
+    "sw-adobe-acrobat-reader-24-001",
+    "sw-microsoft-teams-24",
+    "sw-winrar-7-01",
+    "sw-microsoft-support-diagnostic-tool-unpatched-pre-june-2022",
+    "sw-edr-agent-generic-profile-7-4-2",
+    "sw-sysmon-15-15"
+   ],
+   "logs": [
+    "ls-winsec",
+    "ls-sysmon",
+    "ls-av",
+    "ls-dlp"
    ]
   },
   {
@@ -2756,6 +2869,49 @@
    },
    "encryption": "n/a",
    "lastSeen": "2027-04-10T19:04:29Z",
+   "software": [
+    "sw-firewall-os"
+   ],
+   "logs": [
+    "ls-firewall"
+   ]
+  },
+  {
+   "id": "host-fw-branch-04",
+   "name": "FW-BRANCH-04",
+   "type": "network",
+   "role": "Firewall",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.0.80",
+   "leases": [],
+   "os": "Firewall OS",
+   "primaryUser": null,
+   "criticality": "critical",
+   "src": "assigned",
+   "class": "network",
+   "sub": "firewall",
+   "owner": "per-d-lotfy",
+   "service": "svc-network",
+   "classification": "Internal",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "net-10-10-0-0-24",
+   "exposure": "internal",
+   "tags": [
+    "network",
+    "firewall"
+   ],
+   "edr": {
+    "status": "not-supported"
+   },
+   "patch": {
+    "status": "current",
+    "level": "latest vendor release",
+    "ring": "manual (change window)"
+   },
+   "encryption": "n/a",
+   "lastSeen": "2027-04-11T09:05:02Z",
    "software": [
     "sw-firewall-os"
    ],
@@ -4415,6 +4571,67 @@
    ]
   },
   {
+   "id": "host-lt-dev-08",
+   "name": "LT-DEV-08",
+   "type": "laptop",
+   "role": "Laptop",
+   "dept": "dept-eng",
+   "site": "site-hq-cairo",
+   "ip": "10.10.6.91",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-y-zaki",
+   "criticality": "medium",
+   "src": "assigned",
+   "class": "endpoint",
+   "sub": "laptop",
+   "owner": "per-y-zaki",
+   "service": "svc-workplace",
+   "classification": "Internal",
+   "environment": "corporate",
+   "lifecycle": "in-service",
+   "zone": "net-10-10-6-0-24",
+   "exposure": "internal",
+   "tags": [
+    "endpoint",
+    "laptop",
+    "eng"
+   ],
+   "edr": {
+    "status": "healthy",
+    "agent": "sw-edr-agent-generic-profile-7-4-2"
+   },
+   "patch": {
+    "status": "critical-behind",
+    "level": "2026-12",
+    "missing": 9,
+    "ring": "ring 2 (broad)"
+   },
+   "encryption": "BitLocker (TPM+PIN)",
+   "lastSeen": "2027-04-11T01:57:26Z",
+   "software": [
+    "sw-windows-11-enterprise",
+    "sw-microsoft-365-apps-2402-current-channel",
+    "sw-google-chrome-131",
+    "sw-adobe-acrobat-reader-24-001",
+    "sw-microsoft-teams-24",
+    "sw-7-zip-24-08",
+    "sw-visual-studio-code-1-95",
+    "sw-git-2-47",
+    "sw-python-3-11",
+    "sw-docker-engine-27-3",
+    "sw-microsoft-support-diagnostic-tool-unpatched-pre-june-2022",
+    "sw-edr-agent-generic-profile-7-4-2",
+    "sw-sysmon-15-15"
+   ],
+   "logs": [
+    "ls-winsec",
+    "ls-sysmon",
+    "ls-av",
+    "ls-dlp"
+   ]
+  },
+  {
    "id": "host-lt-dev-31",
    "name": "LT-DEV-31",
    "type": "laptop",
@@ -5593,6 +5810,135 @@
    ]
   },
   {
+   "id": "host-ops-041",
+   "name": "OPS-041",
+   "type": "other",
+   "role": "Device",
+   "dept": "dept-ops",
+   "site": "site-hq-cairo",
+   "ip": "10.10.8.209",
+   "leases": [],
+   "os": "unknown",
+   "primaryUser": null,
+   "criticality": "low",
+   "src": "assigned",
+   "class": "endpoint",
+   "sub": "other-device",
+   "owner": "per-v-amin",
+   "service": "svc-workplace",
+   "classification": "Internal",
+   "environment": "corporate",
+   "lifecycle": "in-service",
+   "zone": "net-10-10-8-0-24",
+   "exposure": "internal",
+   "tags": [
+    "endpoint",
+    "other-device",
+    "ops"
+   ],
+   "edr": {
+    "status": "not-supported"
+   },
+   "patch": {
+    "status": "current",
+    "level": "2027-03",
+    "missing": 0,
+    "ring": "ring 2 (broad)"
+   },
+   "encryption": "n/a",
+   "lastSeen": "2027-04-11T06:20:48Z",
+   "software": [
+    "sw-unknown"
+   ],
+   "logs": []
+  },
+  {
+   "id": "host-ops-052",
+   "name": "OPS-052",
+   "type": "other",
+   "role": "Device",
+   "dept": "dept-ops",
+   "site": "site-hq-cairo",
+   "ip": "10.10.8.37",
+   "leases": [],
+   "os": "unknown",
+   "primaryUser": null,
+   "criticality": "low",
+   "src": "assigned",
+   "class": "endpoint",
+   "sub": "other-device",
+   "owner": "per-v-amin",
+   "service": "svc-workplace",
+   "classification": "Internal",
+   "environment": "corporate",
+   "lifecycle": "in-service",
+   "zone": "net-10-10-8-0-24",
+   "exposure": "internal",
+   "tags": [
+    "endpoint",
+    "other-device",
+    "ops"
+   ],
+   "edr": {
+    "status": "not-supported"
+   },
+   "patch": {
+    "status": "critical-behind",
+    "level": "2026-12",
+    "missing": 9,
+    "ring": "ring 2 (broad)"
+   },
+   "encryption": "n/a",
+   "lastSeen": "2027-04-11T05:22:09Z",
+   "software": [
+    "sw-unknown"
+   ],
+   "logs": []
+  },
+  {
+   "id": "host-ops-061",
+   "name": "OPS-061",
+   "type": "other",
+   "role": "Device",
+   "dept": "dept-ops",
+   "site": "site-hq-cairo",
+   "ip": "10.10.8.159",
+   "leases": [],
+   "os": "unknown",
+   "primaryUser": null,
+   "criticality": "low",
+   "src": "assigned",
+   "class": "endpoint",
+   "sub": "other-device",
+   "owner": "per-v-amin",
+   "service": "svc-workplace",
+   "classification": "Internal",
+   "environment": "corporate",
+   "lifecycle": "in-service",
+   "zone": "net-10-10-8-0-24",
+   "exposure": "internal",
+   "tags": [
+    "endpoint",
+    "other-device",
+    "ops"
+   ],
+   "edr": {
+    "status": "not-supported"
+   },
+   "patch": {
+    "status": "behind",
+    "level": "2027-02",
+    "missing": 3,
+    "ring": "ring 2 (broad)"
+   },
+   "encryption": "n/a",
+   "lastSeen": "2027-04-12T02:28:04Z",
+   "software": [
+    "sw-unknown"
+   ],
+   "logs": []
+  },
+  {
    "id": "host-ops-lt-019",
    "name": "OPS-LT-019",
    "type": "laptop",
@@ -5938,7 +6284,7 @@
    "os": "Windows 11 Enterprise",
    "primaryUser": null,
    "criticality": "critical",
-   "src": "assigned",
+   "src": "observed",
    "class": "endpoint",
    "sub": "paw",
    "owner": "per-a-helmy",
@@ -5993,7 +6339,7 @@
    "os": "Windows 11 Enterprise",
    "primaryUser": null,
    "criticality": "critical",
-   "src": "assigned",
+   "src": "observed",
    "class": "endpoint",
    "sub": "paw",
    "owner": "per-a-helmy",
@@ -6167,6 +6513,49 @@
    ]
   },
   {
+   "id": "host-prn-old-01",
+   "name": "PRN-OLD-01",
+   "type": "printer",
+   "role": "Printer",
+   "dept": null,
+   "site": "site-cloud-aws",
+   "ip": "10.40.5.9",
+   "leases": [],
+   "os": "Printer firmware",
+   "primaryUser": null,
+   "criticality": "low",
+   "src": "observed",
+   "class": "endpoint",
+   "sub": "printer",
+   "owner": "per-a-helmy",
+   "service": "svc-workplace",
+   "classification": "Internal",
+   "environment": "corporate",
+   "lifecycle": "retiring",
+   "zone": "net-10-40-0-0-16",
+   "exposure": "internal",
+   "tags": [
+    "endpoint",
+    "printer"
+   ],
+   "edr": {
+    "status": "not-supported"
+   },
+   "patch": {
+    "status": "current",
+    "level": "latest vendor release",
+    "ring": "manual (change window)"
+   },
+   "encryption": "n/a",
+   "lastSeen": "2027-04-11T06:07:18Z",
+   "software": [
+    "sw-printer-firmware"
+   ],
+   "logs": [
+    "ls-syslog-net"
+   ]
+  },
+  {
    "id": "host-sql-01",
    "name": "SQL-01",
    "type": "server",
@@ -6229,7 +6618,7 @@
    "role": "Database server",
    "dept": null,
    "site": "site-hq-cairo",
-   "ip": "10.10.1.46",
+   "ip": "10.10.1.47",
    "leases": [
     {
      "ip": "10.10.6.13",
@@ -6303,7 +6692,7 @@
    "os": "Windows Server 2022",
    "primaryUser": null,
    "criticality": "medium",
-   "src": "assigned",
+   "src": "observed",
    "class": "server",
    "sub": "server",
    "owner": "per-a-helmy",
@@ -6914,7 +7303,7 @@
    "os": "Windows Server 2022",
    "primaryUser": null,
    "criticality": "medium",
-   "src": "assigned",
+   "src": "observed",
    "class": "server",
    "sub": "reporting-server",
    "owner": "per-a-nabil",
@@ -7194,8 +7583,7 @@
    "os": "Windows Server 2022",
    "primaryUser": null,
    "criticality": "medium",
-   "src": "assigned",
-   "notes": "moved from 10.10.1.20 in Phase 3: the simulator documentation states that address is the proxy",
+   "src": "observed",
    "class": "server",
    "sub": "server",
    "owner": "per-a-helmy",
@@ -7284,6 +7672,116 @@
    "backup": {
     "covered": false,
     "reason": "not in any backup job"
+   },
+   "logs": [
+    "ls-winsec",
+    "ls-sysmon",
+    "ls-av"
+   ]
+  },
+  {
+   "id": "host-srv-fare-01",
+   "name": "SRV-FARE-01",
+   "type": "server",
+   "role": "Server",
+   "dept": null,
+   "site": "site-dmz",
+   "ip": "10.30.9.14",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "observed",
+   "class": "server",
+   "sub": "server",
+   "owner": "per-a-helmy",
+   "service": "svc-internal-apps",
+   "classification": "Confidential",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "net-10-30-0-0-16",
+   "exposure": "internet",
+   "tags": [
+    "server",
+    "server",
+    "internet-facing"
+   ],
+   "edr": {
+    "status": "healthy",
+    "agent": "sw-edr-agent-generic-profile-7-4-2"
+   },
+   "patch": {
+    "status": "current",
+    "level": "2027-03",
+    "missing": 0,
+    "ring": "monthly patch window (calendar cal-patch)"
+   },
+   "encryption": "BitLocker (data volumes)",
+   "lastSeen": "2027-04-12T00:33:53Z",
+   "software": [
+    "sw-windows-server-2022",
+    "sw-edr-agent-generic-profile-7-4-2",
+    "sw-sysmon-15-15"
+   ],
+   "backup": {
+    "covered": true,
+    "policy": "weekly (90d)",
+    "lastSuccess": "2027-04-11"
+   },
+   "logs": [
+    "ls-winsec",
+    "ls-sysmon",
+    "ls-av"
+   ]
+  },
+  {
+   "id": "host-srv-fare-02",
+   "name": "SRV-FARE-02",
+   "type": "server",
+   "role": "Server",
+   "dept": null,
+   "site": "site-dmz",
+   "ip": "10.30.9.15",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "observed",
+   "class": "server",
+   "sub": "server",
+   "owner": "per-a-helmy",
+   "service": "svc-internal-apps",
+   "classification": "Confidential",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "net-10-30-0-0-16",
+   "exposure": "internet",
+   "tags": [
+    "server",
+    "server",
+    "internet-facing"
+   ],
+   "edr": {
+    "status": "healthy",
+    "agent": "sw-edr-agent-generic-profile-7-4-2"
+   },
+   "patch": {
+    "status": "current",
+    "level": "2027-03",
+    "missing": 0,
+    "ring": "monthly patch window (calendar cal-patch)"
+   },
+   "encryption": "BitLocker (data volumes)",
+   "lastSeen": "2027-04-12T05:07:20Z",
+   "software": [
+    "sw-windows-server-2022",
+    "sw-edr-agent-generic-profile-7-4-2",
+    "sw-sysmon-15-15"
+   ],
+   "backup": {
+    "covered": true,
+    "policy": "weekly (90d)",
+    "lastSuccess": "2027-04-11"
    },
    "logs": [
     "ls-winsec",
@@ -7767,6 +8265,60 @@
    ]
   },
   {
+   "id": "host-srv-label-01",
+   "name": "SRV-LABEL-01",
+   "type": "server",
+   "role": "Server",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.1.96",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned",
+   "class": "server",
+   "sub": "server",
+   "owner": "per-a-helmy",
+   "service": "svc-internal-apps",
+   "classification": "Confidential",
+   "environment": "lab",
+   "lifecycle": "in-service",
+   "zone": "net-10-10-1-0-24",
+   "exposure": "internal",
+   "tags": [
+    "server",
+    "server"
+   ],
+   "edr": {
+    "status": "healthy",
+    "agent": "sw-edr-agent-generic-profile-7-4-2"
+   },
+   "patch": {
+    "status": "current",
+    "level": "2027-03",
+    "missing": 0,
+    "ring": "monthly patch window (calendar cal-patch)"
+   },
+   "encryption": "BitLocker (data volumes)",
+   "lastSeen": "2027-04-11T22:26:02Z",
+   "software": [
+    "sw-windows-server-2022",
+    "sw-edr-agent-generic-profile-7-4-2",
+    "sw-sysmon-15-15"
+   ],
+   "backup": {
+    "covered": true,
+    "policy": "weekly (90d)",
+    "lastSuccess": "2027-04-11"
+   },
+   "logs": [
+    "ls-winsec",
+    "ls-sysmon",
+    "ls-av"
+   ]
+  },
+  {
    "id": "host-srv-legal-01",
    "name": "SRV-LEGAL-01",
    "type": "server",
@@ -7939,7 +8491,7 @@
    "os": "Windows Server 2022",
    "primaryUser": null,
    "criticality": "medium",
-   "src": "assigned",
+   "src": "observed",
    "class": "server",
    "sub": "server",
    "owner": "per-a-helmy",
@@ -8031,7 +8583,10 @@
    "logs": [
     "ls-winsec",
     "ls-sysmon",
-    "ls-av"
+    "ls-av",
+    "ls-zeek-conn",
+    "ls-zeek-dns",
+    "ls-zeek-ssl"
    ]
   },
   {
@@ -8158,7 +8713,14 @@
    "dept": null,
    "site": "site-hq-cairo",
    "ip": "10.10.1.71",
-   "leases": [],
+   "leases": [
+    {
+     "ip": "10.10.7.59",
+     "seenIn": [
+      "scenario-s56"
+     ]
+    }
+   ],
    "os": "Windows Server 2022",
    "primaryUser": null,
    "criticality": "critical",
@@ -8660,6 +9222,60 @@
    ]
   },
   {
+   "id": "host-srv-sync-01",
+   "name": "SRV-SYNC-01",
+   "type": "server",
+   "role": "Server",
+   "dept": null,
+   "site": "site-cloud-aws",
+   "ip": "10.40.1.30",
+   "leases": [],
+   "os": "Windows Server 2022",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "observed",
+   "class": "server",
+   "sub": "server",
+   "owner": "per-a-helmy",
+   "service": "svc-internal-apps",
+   "classification": "Confidential",
+   "environment": "production",
+   "lifecycle": "in-service",
+   "zone": "net-10-40-0-0-16",
+   "exposure": "internal",
+   "tags": [
+    "server",
+    "server"
+   ],
+   "edr": {
+    "status": "healthy",
+    "agent": "sw-edr-agent-generic-profile-7-4-2"
+   },
+   "patch": {
+    "status": "current",
+    "level": "2027-03",
+    "missing": 0,
+    "ring": "monthly patch window (calendar cal-patch)"
+   },
+   "encryption": "BitLocker (data volumes)",
+   "lastSeen": "2027-04-11T20:50:02Z",
+   "software": [
+    "sw-windows-server-2022",
+    "sw-edr-agent-generic-profile-7-4-2",
+    "sw-sysmon-15-15"
+   ],
+   "backup": {
+    "covered": true,
+    "policy": "weekly (90d)",
+    "lastSuccess": "2027-04-11"
+   },
+   "logs": [
+    "ls-winsec",
+    "ls-sysmon",
+    "ls-av"
+   ]
+  },
+  {
    "id": "host-srv-vuln-01",
    "name": "SRV-VULN-01",
    "type": "server",
@@ -8822,7 +9438,8 @@
    "logs": [
     "ls-winsec",
     "ls-sysmon",
-    "ls-av"
+    "ls-av",
+    "ls-iis"
    ]
   },
   {
@@ -8832,12 +9449,18 @@
    "role": "Web server",
    "dept": null,
    "site": "site-dmz",
-   "ip": "10.30.1.20",
+   "ip": "10.30.1.21",
    "leases": [
     {
      "ip": "10.10.2.13",
      "seenIn": [
       "case-hu06"
+     ]
+    },
+    {
+     "ip": "10.30.1.20",
+     "seenIn": [
+      "scenario-s57"
      ]
     }
    ],
@@ -9962,7 +10585,13 @@
     "ls-winsec",
     "ls-sysmon",
     "ls-av",
-    "ls-dlp"
+    "ls-dlp",
+    "ls-prefetch",
+    "ls-amcache",
+    "ls-srum",
+    "ls-autoruns",
+    "ls-mft",
+    "ls-usn"
    ]
   },
   {
@@ -10186,7 +10815,13 @@
     "ls-winsec",
     "ls-sysmon",
     "ls-av",
-    "ls-dlp"
+    "ls-dlp",
+    "ls-prefetch",
+    "ls-amcache",
+    "ls-srum",
+    "ls-autoruns",
+    "ls-mft",
+    "ls-usn"
    ]
   },
   {
@@ -10260,7 +10895,13 @@
     "ls-winsec",
     "ls-sysmon",
     "ls-av",
-    "ls-dlp"
+    "ls-dlp",
+    "ls-prefetch",
+    "ls-amcache",
+    "ls-srum",
+    "ls-autoruns",
+    "ls-mft",
+    "ls-usn"
    ]
   },
   {
@@ -10330,7 +10971,13 @@
     "ls-winsec",
     "ls-sysmon",
     "ls-av",
-    "ls-dlp"
+    "ls-dlp",
+    "ls-prefetch",
+    "ls-amcache",
+    "ls-srum",
+    "ls-autoruns",
+    "ls-mft",
+    "ls-usn"
    ]
   },
   {
@@ -11119,7 +11766,13 @@
     "ls-winsec",
     "ls-sysmon",
     "ls-av",
-    "ls-dlp"
+    "ls-dlp",
+    "ls-prefetch",
+    "ls-amcache",
+    "ls-srum",
+    "ls-autoruns",
+    "ls-mft",
+    "ls-usn"
    ]
   },
   {
@@ -11184,7 +11837,13 @@
     "ls-winsec",
     "ls-sysmon",
     "ls-av",
-    "ls-dlp"
+    "ls-dlp",
+    "ls-prefetch",
+    "ls-amcache",
+    "ls-srum",
+    "ls-autoruns",
+    "ls-mft",
+    "ls-usn"
    ]
   },
   {
@@ -11256,7 +11915,13 @@
     "ls-winsec",
     "ls-sysmon",
     "ls-av",
-    "ls-dlp"
+    "ls-dlp",
+    "ls-prefetch",
+    "ls-amcache",
+    "ls-srum",
+    "ls-autoruns",
+    "ls-mft",
+    "ls-usn"
    ]
   },
   {
@@ -11324,7 +11989,13 @@
     "ls-winsec",
     "ls-sysmon",
     "ls-av",
-    "ls-dlp"
+    "ls-dlp",
+    "ls-prefetch",
+    "ls-amcache",
+    "ls-srum",
+    "ls-autoruns",
+    "ls-mft",
+    "ls-usn"
    ]
   },
   {
@@ -11398,7 +12069,13 @@
     "ls-winsec",
     "ls-sysmon",
     "ls-av",
-    "ls-dlp"
+    "ls-dlp",
+    "ls-prefetch",
+    "ls-amcache",
+    "ls-srum",
+    "ls-autoruns",
+    "ls-mft",
+    "ls-usn"
    ]
   },
   {
@@ -11821,7 +12498,7 @@
    "os": "Windows 11 Enterprise",
    "primaryUser": "per-m-anwar",
    "criticality": "medium",
-   "src": "observed+reassigned",
+   "src": "observed",
    "class": "endpoint",
    "sub": "workstation",
    "owner": "per-m-anwar",
@@ -11933,7 +12610,7 @@
    "os": "Windows 11 Enterprise",
    "primaryUser": null,
    "criticality": "medium",
-   "src": "assigned",
+   "src": "observed",
    "class": "endpoint",
    "sub": "workstation",
    "owner": "per-a-helmy",
@@ -12098,7 +12775,13 @@
     "ls-winsec",
     "ls-sysmon",
     "ls-av",
-    "ls-dlp"
+    "ls-dlp",
+    "ls-prefetch",
+    "ls-amcache",
+    "ls-srum",
+    "ls-autoruns",
+    "ls-mft",
+    "ls-usn"
    ]
   },
   {
@@ -12164,7 +12847,13 @@
     "ls-winsec",
     "ls-sysmon",
     "ls-av",
-    "ls-dlp"
+    "ls-dlp",
+    "ls-prefetch",
+    "ls-amcache",
+    "ls-srum",
+    "ls-autoruns",
+    "ls-mft",
+    "ls-usn"
    ]
   },
   {
@@ -12232,7 +12921,13 @@
     "ls-winsec",
     "ls-sysmon",
     "ls-av",
-    "ls-dlp"
+    "ls-dlp",
+    "ls-prefetch",
+    "ls-amcache",
+    "ls-srum",
+    "ls-autoruns",
+    "ls-mft",
+    "ls-usn"
    ]
   },
   {
@@ -12309,7 +13004,13 @@
     "ls-winsec",
     "ls-sysmon",
     "ls-av",
-    "ls-dlp"
+    "ls-dlp",
+    "ls-prefetch",
+    "ls-amcache",
+    "ls-srum",
+    "ls-autoruns",
+    "ls-mft",
+    "ls-usn"
    ]
   },
   {
@@ -13361,7 +14062,13 @@
     "ls-winsec",
     "ls-sysmon",
     "ls-av",
-    "ls-dlp"
+    "ls-dlp",
+    "ls-prefetch",
+    "ls-amcache",
+    "ls-srum",
+    "ls-autoruns",
+    "ls-mft",
+    "ls-usn"
    ]
   },
   {
@@ -13428,7 +14135,13 @@
     "ls-winsec",
     "ls-sysmon",
     "ls-av",
-    "ls-dlp"
+    "ls-dlp",
+    "ls-prefetch",
+    "ls-amcache",
+    "ls-srum",
+    "ls-autoruns",
+    "ls-mft",
+    "ls-usn"
    ]
   },
   {
@@ -13825,6 +14538,62 @@
    ]
   },
   {
+   "id": "host-ws-log-14",
+   "name": "WS-LOG-14",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": "dept-ops",
+   "site": "site-cloud-aws",
+   "ip": "10.40.8.44",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "observed",
+   "class": "endpoint",
+   "sub": "workstation",
+   "owner": "per-v-amin",
+   "service": "svc-workplace",
+   "classification": "Internal",
+   "environment": "corporate",
+   "lifecycle": "in-service",
+   "zone": "net-10-40-0-0-16",
+   "exposure": "internal",
+   "tags": [
+    "endpoint",
+    "workstation",
+    "ops"
+   ],
+   "edr": {
+    "status": "healthy",
+    "agent": "sw-edr-agent-generic-profile-7-4-2"
+   },
+   "patch": {
+    "status": "current",
+    "level": "2027-03",
+    "missing": 0,
+    "ring": "ring 1 (pilot)"
+   },
+   "encryption": "BitLocker (TPM)",
+   "lastSeen": "2027-04-11T10:31:27Z",
+   "software": [
+    "sw-windows-11-enterprise",
+    "sw-microsoft-365-apps-2402-current-channel",
+    "sw-google-chrome-131",
+    "sw-adobe-acrobat-reader-24-001",
+    "sw-microsoft-teams-24",
+    "sw-7-zip-24-08",
+    "sw-edr-agent-generic-profile-7-4-2",
+    "sw-sysmon-15-15"
+   ],
+   "logs": [
+    "ls-winsec",
+    "ls-sysmon",
+    "ls-av",
+    "ls-dlp"
+   ]
+  },
+  {
    "id": "host-ws-mkt-01",
    "name": "WS-MKT-01",
    "type": "workstation",
@@ -13887,7 +14656,13 @@
     "ls-winsec",
     "ls-sysmon",
     "ls-av",
-    "ls-dlp"
+    "ls-dlp",
+    "ls-prefetch",
+    "ls-amcache",
+    "ls-srum",
+    "ls-autoruns",
+    "ls-mft",
+    "ls-usn"
    ]
   },
   {
@@ -13952,7 +14727,13 @@
     "ls-winsec",
     "ls-sysmon",
     "ls-av",
-    "ls-dlp"
+    "ls-dlp",
+    "ls-prefetch",
+    "ls-amcache",
+    "ls-srum",
+    "ls-autoruns",
+    "ls-mft",
+    "ls-usn"
    ]
   },
   {
@@ -14158,7 +14939,13 @@
     "ls-winsec",
     "ls-sysmon",
     "ls-av",
-    "ls-dlp"
+    "ls-dlp",
+    "ls-prefetch",
+    "ls-amcache",
+    "ls-srum",
+    "ls-autoruns",
+    "ls-mft",
+    "ls-usn"
    ]
   },
   {
@@ -14337,6 +15124,61 @@
    ]
   },
   {
+   "id": "host-ws-night-03",
+   "name": "WS-NIGHT-03",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": null,
+   "site": "site-hq-cairo",
+   "ip": "10.10.5.86",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "assigned",
+   "class": "endpoint",
+   "sub": "workstation",
+   "owner": "per-a-helmy",
+   "service": "svc-workplace",
+   "classification": "Internal",
+   "environment": "corporate",
+   "lifecycle": "in-service",
+   "zone": "net-10-10-5-0-24",
+   "exposure": "internal",
+   "tags": [
+    "endpoint",
+    "workstation"
+   ],
+   "edr": {
+    "status": "healthy",
+    "agent": "sw-edr-agent-generic-profile-7-4-2"
+   },
+   "patch": {
+    "status": "current",
+    "level": "2027-03",
+    "missing": 0,
+    "ring": "ring 2 (broad)"
+   },
+   "encryption": "BitLocker (TPM)",
+   "lastSeen": "2027-04-11T18:22:46Z",
+   "software": [
+    "sw-windows-11-enterprise",
+    "sw-microsoft-365-apps-2402-current-channel",
+    "sw-google-chrome-131",
+    "sw-adobe-acrobat-reader-24-001",
+    "sw-microsoft-teams-24",
+    "sw-winrar-7-01",
+    "sw-edr-agent-generic-profile-7-4-2",
+    "sw-sysmon-15-15"
+   ],
+   "logs": [
+    "ls-winsec",
+    "ls-sysmon",
+    "ls-av",
+    "ls-dlp"
+   ]
+  },
+  {
    "id": "host-ws-ops-01",
    "name": "WS-OPS-01",
    "type": "workstation",
@@ -14472,7 +15314,13 @@
     "ls-winsec",
     "ls-sysmon",
     "ls-av",
-    "ls-dlp"
+    "ls-dlp",
+    "ls-prefetch",
+    "ls-amcache",
+    "ls-srum",
+    "ls-autoruns",
+    "ls-mft",
+    "ls-usn"
    ]
   },
   {
@@ -14540,7 +15388,13 @@
     "ls-winsec",
     "ls-sysmon",
     "ls-av",
-    "ls-dlp"
+    "ls-dlp",
+    "ls-prefetch",
+    "ls-amcache",
+    "ls-srum",
+    "ls-autoruns",
+    "ls-mft",
+    "ls-usn"
    ]
   },
   {
@@ -15548,7 +16402,13 @@
     "ls-winsec",
     "ls-sysmon",
     "ls-av",
-    "ls-dlp"
+    "ls-dlp",
+    "ls-prefetch",
+    "ls-amcache",
+    "ls-srum",
+    "ls-autoruns",
+    "ls-mft",
+    "ls-usn"
    ]
   },
   {
@@ -15616,7 +16476,13 @@
     "ls-winsec",
     "ls-sysmon",
     "ls-av",
-    "ls-dlp"
+    "ls-dlp",
+    "ls-prefetch",
+    "ls-amcache",
+    "ls-srum",
+    "ls-autoruns",
+    "ls-mft",
+    "ls-usn"
    ]
   },
   {
@@ -15684,7 +16550,13 @@
     "ls-winsec",
     "ls-sysmon",
     "ls-av",
-    "ls-dlp"
+    "ls-dlp",
+    "ls-prefetch",
+    "ls-amcache",
+    "ls-srum",
+    "ls-autoruns",
+    "ls-mft",
+    "ls-usn"
    ]
   },
   {
@@ -15704,6 +16576,12 @@
       "scenario-s23",
       "scenario-s4",
       "scenario-s5"
+     ]
+    },
+    {
+     "ip": "10.10.7.59",
+     "seenIn": [
+      "scenario-s56"
      ]
     }
    ],
@@ -15751,7 +16629,13 @@
     "ls-winsec",
     "ls-sysmon",
     "ls-av",
-    "ls-dlp"
+    "ls-dlp",
+    "ls-prefetch",
+    "ls-amcache",
+    "ls-srum",
+    "ls-autoruns",
+    "ls-mft",
+    "ls-usn"
    ]
   },
   {
@@ -16047,7 +16931,7 @@
    "os": "Windows 11 Enterprise",
    "primaryUser": null,
    "criticality": "medium",
-   "src": "assigned",
+   "src": "observed",
    "class": "endpoint",
    "sub": "workstation",
    "owner": "per-k-nabil",
@@ -16472,6 +17356,119 @@
     "sw-adobe-acrobat-reader-24-001",
     "sw-microsoft-teams-24",
     "sw-winrar-6-22",
+    "sw-edr-agent-generic-profile-7-4-2",
+    "sw-sysmon-15-15"
+   ],
+   "logs": [
+    "ls-winsec",
+    "ls-sysmon",
+    "ls-av",
+    "ls-dlp"
+   ]
+  },
+  {
+   "id": "host-ws-trv-07",
+   "name": "WS-TRV-07",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": null,
+   "site": "site-dmz",
+   "ip": "10.30.4.27",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": "per-e-shokry",
+   "criticality": "medium",
+   "src": "observed",
+   "class": "endpoint",
+   "sub": "workstation",
+   "owner": "per-e-shokry",
+   "service": "svc-workplace",
+   "classification": "Internal",
+   "environment": "corporate",
+   "lifecycle": "in-service",
+   "zone": "net-10-30-0-0-16",
+   "exposure": "internet",
+   "tags": [
+    "endpoint",
+    "workstation",
+    "internet-facing"
+   ],
+   "edr": {
+    "status": "degraded",
+    "agent": "sw-edr-agent-generic-profile-6-9-0",
+    "reason": "agent outdated (6.9)"
+   },
+   "patch": {
+    "status": "behind",
+    "level": "2027-02",
+    "missing": 3,
+    "ring": "ring 1 (pilot)"
+   },
+   "encryption": "BitLocker (TPM)",
+   "lastSeen": "2027-04-09T12:28:23Z",
+   "software": [
+    "sw-windows-11-enterprise",
+    "sw-microsoft-365-apps-2402-current-channel",
+    "sw-google-chrome-131",
+    "sw-adobe-acrobat-reader-24-001",
+    "sw-microsoft-teams-24",
+    "sw-7-zip-24-08",
+    "sw-edr-agent-generic-profile-6-9-0",
+    "sw-sysmon-15-15"
+   ],
+   "logs": [
+    "ls-winsec",
+    "ls-sysmon",
+    "ls-av",
+    "ls-dlp"
+   ]
+  },
+  {
+   "id": "host-ws-trv-11",
+   "name": "WS-TRV-11",
+   "type": "workstation",
+   "role": "Workstation",
+   "dept": null,
+   "site": "site-dmz",
+   "ip": "10.30.4.31",
+   "leases": [],
+   "os": "Windows 11 Enterprise",
+   "primaryUser": null,
+   "criticality": "medium",
+   "src": "observed",
+   "class": "endpoint",
+   "sub": "workstation",
+   "owner": "per-a-helmy",
+   "service": "svc-workplace",
+   "classification": "Internal",
+   "environment": "corporate",
+   "lifecycle": "in-service",
+   "zone": "net-10-30-0-0-16",
+   "exposure": "internet",
+   "tags": [
+    "endpoint",
+    "workstation",
+    "internet-facing"
+   ],
+   "edr": {
+    "status": "healthy",
+    "agent": "sw-edr-agent-generic-profile-7-4-2"
+   },
+   "patch": {
+    "status": "behind",
+    "level": "2027-02",
+    "missing": 3,
+    "ring": "ring 1 (pilot)"
+   },
+   "encryption": "BitLocker (TPM)",
+   "lastSeen": "2027-04-10T20:46:53Z",
+   "software": [
+    "sw-windows-11-enterprise",
+    "sw-microsoft-365-apps-2402-current-channel",
+    "sw-google-chrome-131",
+    "sw-adobe-acrobat-reader-24-001",
+    "sw-microsoft-teams-24",
+    "sw-7-zip-24-08",
     "sw-edr-agent-generic-profile-7-4-2",
     "sw-sysmon-15-15"
    ],
@@ -19935,6 +20932,14 @@
    "src": "observed"
   },
   {
+   "id": "ip-10-10-0-80",
+   "address": "10.10.0.80",
+   "subnet": "net-10-10-0-0-24",
+   "host": "host-fw-branch-04",
+   "kind": "network",
+   "src": "observed"
+  },
+  {
    "id": "ip-10-10-0-86",
    "address": "10.10.0.86",
    "subnet": "net-10-10-0-0-24",
@@ -20592,7 +21597,7 @@
    "id": "ip-10-10-1-46",
    "address": "10.10.1.46",
    "subnet": "net-10-10-1-0-24",
-   "host": "host-sql-03",
+   "host": "host-dc03",
    "kind": "servers",
    "src": "observed"
   },
@@ -20600,14 +21605,9 @@
    "id": "ip-10-10-1-47",
    "address": "10.10.1.47",
    "subnet": "net-10-10-1-0-24",
-   "host": null,
+   "host": "host-sql-03",
    "kind": "servers",
-   "src": "observed-in-logs",
-   "seenIn": [
-    "scenario-s14",
-    "scenario-s21"
-   ],
-   "status": "no registered host (CMDB gap or unused address)"
+   "src": "observed"
   },
   {
    "id": "ip-10-10-1-48",
@@ -20805,7 +21805,7 @@
    "subnet": "net-10-10-1-0-24",
    "host": "host-srv-dc-bkp-01",
    "kind": "servers",
-   "src": "cmdb"
+   "src": "observed"
   },
   {
    "id": "ip-10-10-1-76",
@@ -20860,6 +21860,14 @@
    "address": "10.10.1.95",
    "subnet": "net-10-10-1-0-24",
    "host": "host-srv-fs-02",
+   "kind": "servers",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-1-96",
+   "address": "10.10.1.96",
+   "subnet": "net-10-10-1-0-24",
+   "host": "host-srv-label-01",
    "kind": "servers",
    "src": "observed"
   },
@@ -22300,10 +23308,26 @@
    "src": "observed"
   },
   {
+   "id": "ip-10-10-5-86",
+   "address": "10.10.5.86",
+   "subnet": "net-10-10-5-0-24",
+   "host": "host-ws-night-03",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
    "id": "ip-10-10-5-100",
    "address": "10.10.5.100",
    "subnet": "net-10-10-5-0-24",
    "host": "host-prn-3f-02",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-5-104",
+   "address": "10.10.5.104",
+   "subnet": "net-10-10-5-0-24",
+   "host": "host-desktop-9k2",
    "kind": "users",
    "src": "observed"
   },
@@ -22536,6 +23560,14 @@
    "address": "10.10.6.90",
    "subnet": "net-10-10-6-0-24",
    "host": "host-mbp-dev-14",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-6-91",
+   "address": "10.10.6.91",
+   "subnet": "net-10-10-6-0-24",
+   "host": "host-lt-dev-08",
    "kind": "users",
    "src": "observed"
   },
@@ -22824,6 +23856,14 @@
    "src": "observed"
   },
   {
+   "id": "ip-10-10-8-37",
+   "address": "10.10.8.37",
+   "subnet": "net-10-10-8-0-24",
+   "host": "host-ops-052",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
    "id": "ip-10-10-8-59",
    "address": "10.10.8.59",
    "subnet": "net-10-10-8-0-24",
@@ -22864,10 +23904,26 @@
    "src": "observed"
   },
   {
+   "id": "ip-10-10-8-159",
+   "address": "10.10.8.159",
+   "subnet": "net-10-10-8-0-24",
+   "host": "host-ops-061",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
    "id": "ip-10-10-8-174",
    "address": "10.10.8.174",
    "subnet": "net-10-10-8-0-24",
    "host": "host-ws-log-07",
+   "kind": "users",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-10-8-209",
+   "address": "10.10.8.209",
+   "subnet": "net-10-10-8-0-24",
+   "host": "host-ops-041",
    "kind": "users",
    "src": "observed"
   },
@@ -23912,6 +24968,14 @@
    "src": "observed"
   },
   {
+   "id": "ip-10-30-1-21",
+   "address": "10.30.1.21",
+   "subnet": "net-10-30-0-0-16",
+   "host": "host-srv-web-03",
+   "kind": "dmz",
+   "src": "observed"
+  },
+  {
    "id": "ip-10-30-1-38",
    "address": "10.30.1.38",
    "subnet": "net-10-30-0-0-16",
@@ -23976,6 +25040,22 @@
    "src": "observed"
   },
   {
+   "id": "ip-10-30-4-27",
+   "address": "10.30.4.27",
+   "subnet": "net-10-30-0-0-16",
+   "host": "host-ws-trv-07",
+   "kind": "dmz",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-30-4-31",
+   "address": "10.30.4.31",
+   "subnet": "net-10-30-0-0-16",
+   "host": "host-ws-trv-11",
+   "kind": "dmz",
+   "src": "observed"
+  },
+  {
    "id": "ip-10-30-5-20",
    "address": "10.30.5.20",
    "subnet": "net-10-30-0-0-16",
@@ -23988,6 +25068,22 @@
    "address": "10.30.6.14",
    "subnet": "net-10-30-0-0-16",
    "host": null,
+   "kind": "dmz",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-30-9-14",
+   "address": "10.30.9.14",
+   "subnet": "net-10-30-0-0-16",
+   "host": "host-srv-fare-01",
+   "kind": "dmz",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-30-9-15",
+   "address": "10.30.9.15",
+   "subnet": "net-10-30-0-0-16",
+   "host": "host-srv-fare-02",
    "kind": "dmz",
    "src": "observed"
   },
@@ -24016,6 +25112,30 @@
    "src": "observed"
   },
   {
+   "id": "ip-10-40-1-12",
+   "address": "10.40.1.12",
+   "subnet": "net-10-40-0-0-16",
+   "host": null,
+   "kind": "cloud",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-40-1-20",
+   "address": "10.40.1.20",
+   "subnet": "net-10-40-0-0-16",
+   "host": null,
+   "kind": "cloud",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-40-1-30",
+   "address": "10.40.1.30",
+   "subnet": "net-10-40-0-0-16",
+   "host": "host-srv-sync-01",
+   "kind": "cloud",
+   "src": "observed"
+  },
+  {
    "id": "ip-10-40-2-31",
    "address": "10.40.2.31",
    "subnet": "net-10-40-0-0-16",
@@ -24026,6 +25146,14 @@
   {
    "id": "ip-10-40-2-35",
    "address": "10.40.2.35",
+   "subnet": "net-10-40-0-0-16",
+   "host": null,
+   "kind": "cloud",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-40-2-50",
+   "address": "10.40.2.50",
    "subnet": "net-10-40-0-0-16",
    "host": null,
    "kind": "cloud",
@@ -24068,6 +25196,14 @@
    "address": "10.40.3.88",
    "subnet": "net-10-40-0-0-16",
    "host": "host-fin-ws-09",
+   "kind": "cloud",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-40-5-9",
+   "address": "10.40.5.9",
+   "subnet": "net-10-40-0-0-16",
+   "host": "host-prn-old-01",
    "kind": "cloud",
    "src": "observed"
   },
@@ -24128,6 +25264,14 @@
    "src": "observed"
   },
   {
+   "id": "ip-10-40-8-44",
+   "address": "10.40.8.44",
+   "subnet": "net-10-40-0-0-16",
+   "host": "host-ws-log-14",
+   "kind": "cloud",
+   "src": "observed"
+  },
+  {
    "id": "ip-10-40-9-5",
    "address": "10.40.9.5",
    "subnet": "net-10-40-0-0-16",
@@ -24138,6 +25282,14 @@
   {
    "id": "ip-10-40-10-4",
    "address": "10.40.10.4",
+   "subnet": "net-10-40-0-0-16",
+   "host": null,
+   "kind": "cloud",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-40-12-90",
+   "address": "10.40.12.90",
    "subnet": "net-10-40-0-0-16",
    "host": null,
    "kind": "cloud",
@@ -24157,6 +25309,14 @@
    "subnet": "net-10-50-0-0-16",
    "host": null,
    "kind": "cloud",
+   "src": "observed"
+  },
+  {
+   "id": "ip-10-60-0-21",
+   "address": "10.60.0.21",
+   "subnet": "net-10-60-0-0-16",
+   "host": null,
+   "kind": "site",
    "src": "observed"
   },
   {

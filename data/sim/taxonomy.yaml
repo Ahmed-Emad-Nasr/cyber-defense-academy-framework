@@ -40,6 +40,32 @@ archetypes:
     alertTypes: []
     where:
       - case PA068
+  - archetype: a buyer read the access rights of forty directory objects
+    uses: 1
+    attack:
+      - T1069.002
+      - T1087.002
+    datasources:
+      - wineventlog
+    levels:
+      - Senior
+    alertTypes:
+      - Discovery
+    where:
+      - S60#106002
+  - archetype: a buyer reset the password of a service account
+    uses: 1
+    attack:
+      - T1078.002
+      - T1098
+    datasources:
+      - wineventlog
+    levels:
+      - Senior
+    alertTypes:
+      - Privilege escalation
+    where:
+      - S60#106004
   - archetype: a calendar invite with an unexpected link
     uses: 1
     attack: []
@@ -192,6 +218,18 @@ archetypes:
     alertTypes: []
     where:
       - case PA005
+  - archetype: a normal user created the dns record wpad
+    uses: 1
+    attack:
+      - T1557
+    datasources:
+      - wineventlog
+    levels:
+      - L3
+    alertTypes:
+      - Credential access
+    where:
+      - S56#105608
   - archetype: a onenote attachment hides a script
     uses: 1
     attack: []
@@ -224,6 +262,18 @@ archetypes:
     alertTypes: []
     where:
       - case PA038
+  - archetype: a pc was a domain controller for twenty seconds
+    uses: 1
+    attack:
+      - T1207
+    datasources:
+      - wineventlog
+    levels:
+      - L3
+    alertTypes:
+      - Defense evasion
+    where:
+      - S59#105903
   - archetype: a phishing page hosted on a trusted cloud
     uses: 1
     attack: []
@@ -256,6 +306,18 @@ archetypes:
     alertTypes: []
     where:
       - case PA035
+  - archetype: a sales user asked for nine unrelated service accounts with strong encryption
+    uses: 1
+    attack:
+      - T1558.003
+    datasources:
+      - wineventlog
+    levels:
+      - L2
+    alertTypes:
+      - Credential access
+    where:
+      - S55#105508
   - archetype: a sharepoint share from an unknown external tenant
     uses: 1
     attack: []
@@ -385,6 +447,17 @@ archetypes:
       - Privilege escalation
     where:
       - S31#103106
+  - archetype: account locked after four wrong kerberos passwords
+    uses: 1
+    attack: []
+    datasources:
+      - wineventlog
+    levels:
+      - L2
+    alertTypes:
+      - Account change
+    where:
+      - S55#105505
   - archetype: account logged on to many servers
     uses: 1
     attack: []
@@ -423,6 +496,19 @@ archetypes:
     alertTypes: []
     where:
       - case X04
+  - archetype: admin account walked over four servers with ntlm only
+    uses: 1
+    attack:
+      - T1021.002
+      - T1550.002
+    datasources:
+      - wineventlog
+    levels:
+      - L3
+    alertTypes:
+      - Lateral movement
+    where:
+      - S57#105702
   - archetype: admin endpoint by non admin user
     uses: 1
     attack: []
@@ -727,6 +813,14 @@ archetypes:
     alertTypes: []
     where:
       - case HU04
+  - archetype: attack text found in web traffic
+    uses: 1
+    attack: []
+    datasources: []
+    levels: []
+    alertTypes: []
+    where:
+      - case NQ08
   - archetype: atypical travel
     uses: 2
     attack: []
@@ -1067,6 +1161,17 @@ archetypes:
       - Exfiltration
     where:
       - S8#8806
+  - archetype: bulk read of user objects in the directory
+    uses: 1
+    attack: []
+    datasources:
+      - wineventlog
+    levels:
+      - L2
+    alertTypes:
+      - Discovery
+    where:
+      - S58#105802
   - archetype: bulk seo services spam
     uses: 1
     attack: []
@@ -1086,6 +1191,20 @@ archetypes:
       - Certificate services
     where:
       - S49#104904
+  - archetype: buyer was domain admin for six minutes and then the log was cleared
+    uses: 1
+    attack:
+      - T1021.001
+      - T1098
+      - T1685.005
+    datasources:
+      - wineventlog
+    levels:
+      - Senior
+    alertTypes:
+      - Privilege escalation
+    where:
+      - S60#106009
   - archetype: 'c # amcache hash match'
     uses: 1
     attack: []
@@ -1238,6 +1357,31 @@ archetypes:
     alertTypes: []
     where:
       - case NX02
+  - archetype: certificate logon of a computer account from a wrong address
+    uses: 1
+    attack: []
+    datasources: []
+    levels: []
+    alertTypes: []
+    where:
+      - case PK03
+  - archetype: certificate request over http by a computer account
+    uses: 2
+    attack: []
+    datasources: []
+    levels: []
+    alertTypes: []
+    where:
+      - case PK02
+      - case PK05
+  - archetype: certificate template changed
+    uses: 1
+    attack: []
+    datasources: []
+    levels: []
+    alertTypes: []
+    where:
+      - case PK04
   - archetype: certutil downloading over http
     uses: 1
     attack: []
@@ -1371,6 +1515,22 @@ archetypes:
       - Phishing
     where:
       - S53#105301
+  - archetype: closure review
+    uses: 1
+    attack: []
+    datasources: []
+    levels: []
+    alertTypes: []
+    where:
+      - case SP06
+  - archetype: cloud cost far above the normal day
+    uses: 1
+    attack: []
+    datasources: []
+    levels: []
+    alertTypes: []
+    where:
+      - case NQ07
   - archetype: cloud session reused from a new location
     uses: 1
     attack: []
@@ -1420,6 +1580,19 @@ archetypes:
       - Defense evasion
     where:
       - S42#104205
+  - archetype: command window started by the wmi provider with its output in admin
+    uses: 1
+    attack:
+      - T1021.002
+      - T1047
+    datasources:
+      - sysmon
+    levels:
+      - L2
+    alertTypes:
+      - Execution
+    where:
+      - S58#105805
   - archetype: commands after client disconnect
     uses: 1
     attack: []
@@ -1436,6 +1609,37 @@ archetypes:
     alertTypes: []
     where:
       - case D04
+  - archetype: computer account created from a buyer pc
+    uses: 1
+    attack:
+      - T1136.002
+    datasources:
+      - wineventlog
+    levels:
+      - Senior
+    alertTypes:
+      - Persistence
+    where:
+      - S60#106005
+  - archetype: computer account of the print server opened a file share
+    uses: 1
+    attack: []
+    datasources:
+      - wineventlog
+    levels:
+      - L3
+    alertTypes:
+      - Lateral movement
+    where:
+      - S56#105603
+  - archetype: computer account renamed to the name of a domain controller
+    uses: 1
+    attack: []
+    datasources: []
+    levels: []
+    alertTypes: []
+    where:
+      - case LG02
   - archetype: conditional access exclusion added for an account
     uses: 1
     attack: []
@@ -1657,6 +1861,18 @@ archetypes:
     alertTypes: []
     where:
       - case HN04
+  - archetype: copy of the active directory database written to perflogs
+    uses: 1
+    attack:
+      - T1003.003
+    datasources:
+      - sysmon
+    levels:
+      - L3
+    alertTypes:
+      - Credential access
+    where:
+      - S59#105905
   - archetype: corporate creds in infostealer log
     uses: 1
     attack: []
@@ -1733,6 +1949,14 @@ archetypes:
       - Persistence
     where:
       - S7#8706
+  - archetype: 'credentials read on a tier # server'
+    uses: 1
+    attack: []
+    datasources: []
+    levels: []
+    alertTypes: []
+    where:
+      - case TF02
   - archetype: critical cve on public file transfer app
     uses: 1
     attack: []
@@ -1824,6 +2048,14 @@ archetypes:
     alertTypes: []
     where:
       - case PA092
+  - archetype: decision about the certificate authority
+    uses: 1
+    attack: []
+    datasources: []
+    levels: []
+    alertTypes: []
+    where:
+      - case PK06
   - archetype: decoy aws key used
     uses: 1
     attack: []
@@ -1926,6 +2158,14 @@ archetypes:
     alertTypes: []
     where:
       - case NW07
+  - archetype: directory replication by the sync account
+    uses: 1
+    attack: []
+    datasources: []
+    levels: []
+    alertTypes: []
+    where:
+      - case TF03
   - archetype: directory replication requested by a non dc
     uses: 1
     attack: []
@@ -1937,6 +2177,14 @@ archetypes:
       - Credential access
     where:
       - S5#8507
+  - archetype: directory replication requested by a service account
+    uses: 1
+    attack: []
+    datasources: []
+    levels: []
+    alertTypes: []
+    where:
+      - case CG06
   - archetype: discovery apis from new ip for key
     uses: 1
     attack: []
@@ -2047,6 +2295,50 @@ archetypes:
       - Credential access
     where:
       - S49#104903
+  - archetype: domain controller changed its own machine password
+    uses: 1
+    attack: []
+    datasources:
+      - wineventlog
+    levels:
+      - L3
+    alertTypes:
+      - Account change
+    where:
+      - S56#105606
+  - archetype: domain controller logged on to a server that keeps tickets unconstrained delegation
+    uses: 1
+    attack:
+      - T1187
+      - T1558
+    datasources:
+      - wineventlog
+    levels:
+      - L3
+    alertTypes:
+      - Credential access
+    where:
+      - S57#105709
+  - archetype: domain controller logged on to a server with unconstrained delegation
+    uses: 1
+    attack: []
+    datasources: []
+    levels: []
+    alertTypes: []
+    where:
+      - case SP02
+  - archetype: domain controller opened a web connection to a workstation from lsass
+    uses: 1
+    attack:
+      - T1187
+    datasources:
+      - sysmon
+    levels:
+      - L3
+    alertTypes:
+      - Credential access
+    where:
+      - S56#105605
   - archetype: domain logon after vpn session closed
     uses: 1
     attack: []
@@ -2126,6 +2418,18 @@ archetypes:
       - Malware
     where:
       - S3#8304
+  - archetype: emergency account used on a tuesday
+    uses: 1
+    attack:
+      - T1078.002
+    datasources:
+      - wineventlog
+    levels:
+      - L3
+    alertTypes:
+      - Valid accounts
+    where:
+      - S59#105910
   - archetype: encoded powershell command
     uses: 1
     attack: []
@@ -2172,6 +2476,22 @@ archetypes:
     alertTypes: []
     where:
       - case NW01
+  - archetype: events with a time that cannot be right
+    uses: 1
+    attack: []
+    datasources: []
+    levels: []
+    alertTypes: []
+    where:
+      - case NQ11
+  - archetype: eviction checklist
+    uses: 1
+    attack: []
+    datasources: []
+    levels: []
+    alertTypes: []
+    where:
+      - case LG06
   - archetype: evidence continuity and recovery validation
     uses: 1
     attack: []
@@ -2343,6 +2663,14 @@ archetypes:
       - Credential access
     where:
       - S20#10005
+  - archetype: federation setting of a domain changed
+    uses: 1
+    attack: []
+    datasources: []
+    levels: []
+    alertTypes: []
+    where:
+      - case TF05
   - archetype: file hash on threat feed
     uses: 1
     attack: []
@@ -2351,6 +2679,19 @@ archetypes:
     alertTypes: []
     where:
       - case PX02
+  - archetype: file server now trusts the new computer to act for other users
+    uses: 1
+    attack:
+      - T1098
+      - T1550.003
+    datasources:
+      - wineventlog
+    levels:
+      - Senior
+    alertTypes:
+      - Privilege escalation
+    where:
+      - S60#106006
   - archetype: file server scan by the backup agent
     uses: 1
     attack: []
@@ -2362,6 +2703,18 @@ archetypes:
       - Discovery
     where:
       - S38#103805
+  - archetype: file share connection to a desktop after a name was not found
+    uses: 1
+    attack:
+      - T1557.001
+    datasources:
+      - sysmon
+    levels:
+      - L3
+    alertTypes:
+      - Credential access
+    where:
+      - S56#105601
   - archetype: firewall rule added
     uses: 1
     attack: []
@@ -2408,6 +2761,19 @@ archetypes:
     alertTypes: []
     where:
       - case PA080
+  - archetype: full control for a marketing user on the template of all admin accounts
+    uses: 1
+    attack:
+      - T1098
+      - T1222.001
+    datasources:
+      - wineventlog
+    levels:
+      - L3
+    alertTypes:
+      - Persistence
+    where:
+      - S59#105906
   - archetype: 'fw adm # new local admin config download on vpn appliance'
     uses: 1
     attack: []
@@ -2494,6 +2860,25 @@ archetypes:
       - Discovery
     where:
       - S31#103104
+  - archetype: group policy for printers got a new version
+    uses: 1
+    attack: []
+    datasources:
+      - wineventlog
+    levels:
+      - Senior
+    alertTypes:
+      - Group policy
+    where:
+      - S60#106007
+  - archetype: group policy linked to the domain root outside a change window
+    uses: 1
+    attack: []
+    datasources: []
+    levels: []
+    alertTypes: []
+    where:
+      - case LG04
   - archetype: group policy object modified
     uses: 1
     attack: []
@@ -2505,6 +2890,17 @@ archetypes:
       - Group policy
     where:
       - S49#104905
+  - archetype: guest and service logons on eight servers from one host
+    uses: 1
+    attack: []
+    datasources:
+      - wineventlog
+    levels:
+      - L2
+    alertTypes:
+      - Reconnaissance
+    where:
+      - S55#105507
   - archetype: guest vlan internal subnet
     uses: 1
     attack: []
@@ -2684,6 +3080,14 @@ archetypes:
     alertTypes: []
     where:
       - case F07
+  - archetype: host answers name requests for names it does not own
+    uses: 1
+    attack: []
+    datasources: []
+    levels: []
+    alertTypes: []
+    where:
+      - case PK01
   - archetype: 'hr req # export chats of e salah'
     uses: 1
     attack: []
@@ -3290,6 +3694,18 @@ archetypes:
     alertTypes: []
     where:
       - case U08
+  - archetype: kerberos logon on a database server that no domain controller can confirm
+    uses: 1
+    attack:
+      - T1558.002
+    datasources:
+      - wineventlog
+    levels:
+      - L3
+    alertTypes:
+      - Credential access
+    where:
+      - S57#105707
   - archetype: 'kerberos logon without dc #'
     uses: 1
     attack: []
@@ -3314,6 +3730,18 @@ archetypes:
     alertTypes: []
     where:
       - case IH03
+  - archetype: kerberos ticket of an admin used from a second computer
+    uses: 1
+    attack:
+      - T1550.003
+    datasources:
+      - wineventlog
+    levels:
+      - L3
+    alertTypes:
+      - Lateral movement
+    where:
+      - S57#105705
   - archetype: kernel driver service installed from a user temp folder
     uses: 1
     attack:
@@ -3420,6 +3848,14 @@ archetypes:
       - Collection
     where:
       - S42#104206
+  - archetype: large copy from the finance share by an external account
+    uses: 1
+    attack: []
+    datasources: []
+    levels: []
+    alertTypes: []
+    where:
+      - case NQ04
   - archetype: large copy of the engineering share to a usb drive
     uses: 1
     attack: []
@@ -3625,6 +4061,14 @@ archetypes:
       - Persistence
     where:
       - S9#8905
+  - archetype: local administrator logon outside working hours
+    uses: 1
+    attack: []
+    datasources: []
+    levels: []
+    alertTypes: []
+    where:
+      - case SP01
   - archetype: local administrator logons over the network
     uses: 1
     attack: []
@@ -3655,6 +4099,14 @@ archetypes:
     alertTypes: []
     where:
       - case QN05
+  - archetype: log source silent
+    uses: 1
+    attack: []
+    datasources: []
+    levels: []
+    alertTypes: []
+    where:
+      - case NQ02
   - archetype: 'log source silent # min'
     uses: 1
     attack: []
@@ -3663,6 +4115,25 @@ archetypes:
     alertTypes: []
     where:
       - case F08
+  - archetype: logon through a trust with extra identities
+    uses: 1
+    attack: []
+    datasources: []
+    levels: []
+    alertTypes: []
+    where:
+      - case TF01
+  - archetype: 'logon type # with other credentials on an it workstation'
+    uses: 1
+    attack: []
+    datasources:
+      - wineventlog
+    levels:
+      - L3
+    alertTypes:
+      - Credential access
+    where:
+      - S57#105703
   - archetype: look alike domain with a swapped letter
     uses: 1
     attack: []
@@ -3750,6 +4221,18 @@ archetypes:
     alertTypes: []
     where:
       - case P07
+  - archetype: machine password of a domain controller changed by anonymous logon
+    uses: 1
+    attack:
+      - T1210
+    datasources:
+      - wineventlog
+    levels:
+      - L3
+    alertTypes:
+      - Privilege escalation
+    where:
+      - S56#105607
   - archetype: macro enabled attachment from unknown sender
     uses: 1
     attack: []
@@ -3829,6 +4312,35 @@ archetypes:
       - Malware
     where:
       - S17#9703
+  - archetype: management console without a window started powershell
+    uses: 1
+    attack:
+      - T1021.003
+      - T1059.001
+    datasources:
+      - sysmon
+    levels:
+      - L2
+    alertTypes:
+      - Lateral movement
+    where:
+      - S58#105807
+  - archetype: many files changed shadow copies deleted
+    uses: 1
+    attack: []
+    datasources: []
+    levels: []
+    alertTypes: []
+    where:
+      - case LG05
+  - archetype: many reads of local administrator passwords
+    uses: 1
+    attack: []
+    datasources: []
+    levels: []
+    alertTypes: []
+    where:
+      - case LG03
   - archetype: 'many rules # alerts in # minutes'
     uses: 1
     attack: []
@@ -3848,6 +4360,14 @@ archetypes:
       - Credential access
     where:
       - S31#103101
+  - archetype: many service tickets with rc for one user
+    uses: 1
+    attack: []
+    datasources: []
+    levels: []
+    alertTypes: []
+    where:
+      - case CG03
   - archetype: many tgs requests with rc x
     uses: 1
     attack: []
@@ -4255,6 +4775,15 @@ archetypes:
       - Initial access
     where:
       - S42#104201
+  - archetype: new domain controller object in the configuration
+    uses: 2
+    attack: []
+    datasources: []
+    levels: []
+    alertTypes: []
+    where:
+      - case SP03
+      - case SP05
   - archetype: 'new file etc sudoers d # ops'
     uses: 1
     attack: []
@@ -4374,6 +4903,17 @@ archetypes:
       - Persistence
     where:
       - S45#104503
+  - archetype: new service through the admin share of a finance pc
+    uses: 1
+    attack: []
+    datasources:
+      - wineventlog
+    levels:
+      - L2
+    alertTypes:
+      - Lateral movement
+    where:
+      - S58#105804
   - archetype: new signer executes from user temp
     uses: 1
     attack: []
@@ -4460,6 +5000,31 @@ archetypes:
     alertTypes: []
     where:
       - case NX07
+  - archetype: ntlm guessing on a domain admin from a computer name that is not ours
+    uses: 1
+    attack:
+      - T1110.001
+    datasources:
+      - wineventlog
+    levels:
+      - L2
+    alertTypes:
+      - Credential access
+    where:
+      - S55#105506
+  - archetype: ntlm logon where the computer name and the address do not match
+    uses: 1
+    attack:
+      - T1021.002
+      - T1557.001
+    datasources:
+      - wineventlog
+    levels:
+      - L3
+    alertTypes:
+      - Credential access
+    where:
+      - S56#105602
   - archetype: ntlm network logon by admin from a workstation
     uses: 1
     attack: []
@@ -4471,6 +5036,17 @@ archetypes:
       - Lateral movement
     where:
       - S5#8503
+  - archetype: 'ntlm version # used on a file server'
+    uses: 1
+    attack: []
+    datasources:
+      - wineventlog
+    levels:
+      - L3
+    alertTypes:
+      - Credential access
+    where:
+      - S56#105610
   - archetype: nxdomain burst from one host
     uses: 1
     attack: []
@@ -4522,6 +5098,14 @@ archetypes:
     alertTypes: []
     where:
       - case EB05
+  - archetype: office application started a script interpreter
+    uses: 1
+    attack: []
+    datasources: []
+    levels: []
+    alertTypes: []
+    where:
+      - case CG01
   - archetype: office spawns script interpreter
     uses: 1
     attack: []
@@ -4541,6 +5125,19 @@ archetypes:
       - Lateral movement
     where:
       - S24#24008
+  - archetype: 'one bad password for each of # users then a success'
+    uses: 1
+    attack:
+      - T1078.002
+      - T1110.003
+    datasources:
+      - wineventlog
+    levels:
+      - L2
+    alertTypes:
+      - Credential access
+    where:
+      - S55#105504
   - archetype: 'one phishing mail # recipients nine clicks'
     uses: 1
     attack: []
@@ -4560,6 +5157,32 @@ archetypes:
       - Collection
     where:
       - S41#104101
+  - archetype: one user asked for rc tickets of twelve service accounts in three seconds
+    uses: 1
+    attack:
+      - T1558.003
+    datasources:
+      - wineventlog
+    levels:
+      - L2
+    alertTypes:
+      - Credential access
+    where:
+      - S55#105501
+  - archetype: one user asked twelve computers for their local administrators and sessions
+    uses: 1
+    attack:
+      - T1069.002
+      - T1087.002
+      - T1482
+    datasources:
+      - wineventlog
+    levels:
+      - L2
+    alertTypes:
+      - Discovery
+    where:
+      - S58#105801
   - archetype: onenote document launched a script
     uses: 1
     attack: []
@@ -4754,6 +5377,14 @@ archetypes:
       - Collection
     where:
       - S27#102704
+  - archetype: password policy and lockout settings read by an external account
+    uses: 1
+    attack: []
+    datasources: []
+    levels: []
+    alertTypes: []
+    where:
+      - case LG01
   - archetype: password protected archive created
     uses: 1
     attack: []
@@ -4776,6 +5407,17 @@ archetypes:
       - Phishing
     where:
       - S26#102605
+  - archetype: password reset by the helpdesk
+    uses: 1
+    attack: []
+    datasources:
+      - wineventlog
+    levels:
+      - Senior
+    alertTypes:
+      - Account change
+    where:
+      - S60#106003
   - archetype: password spray detected
     uses: 1
     attack: []
@@ -4915,6 +5557,22 @@ archetypes:
       - Privilege escalation
     where:
       - S32#103203
+  - archetype: permission change on the domain root
+    uses: 1
+    attack: []
+    datasources: []
+    levels: []
+    alertTypes: []
+    where:
+      - case CG05
+  - archetype: personal data sent to a large list
+    uses: 1
+    attack: []
+    datasources: []
+    levels: []
+    alertTypes: []
+    where:
+      - case NQ09
   - archetype: phishing campaign storage full
     uses: 1
     attack: []
@@ -5059,6 +5717,14 @@ archetypes:
       - Reconnaissance
     where:
       - S38#103802
+  - archetype: port scan inside the server network
+    uses: 1
+    attack: []
+    datasources: []
+    levels: []
+    alertTypes: []
+    where:
+      - case NQ10
   - archetype: port sweep of the server vlan
     uses: 1
     attack: []
@@ -5154,6 +5820,17 @@ archetypes:
       - Execution
     where:
       - S18#9804
+  - archetype: powershell remoting session opened on an application server
+    uses: 1
+    attack: []
+    datasources:
+      - sysmon
+    levels:
+      - L2
+    alertTypes:
+      - Lateral movement
+    where:
+      - S58#105806
   - archetype: powershell with long command line
     uses: 1
     attack: []
@@ -5162,6 +5839,31 @@ archetypes:
     alertTypes: []
     where:
       - case EB06
+  - archetype: print administrator asked a domain controller for all password data
+    uses: 1
+    attack:
+      - T1003.006
+    datasources:
+      - wineventlog
+    levels:
+      - L3
+    alertTypes:
+      - Credential access
+    where:
+      - S59#105901
+  - archetype: print spooler of a server connected back to a desktop
+    uses: 1
+    attack:
+      - T1187
+      - T1557.001
+    datasources:
+      - sysmon
+    levels:
+      - L3
+    alertTypes:
+      - Credential access
+    where:
+      - S56#105604
   - archetype: print volume anomaly sensitive names
     uses: 1
     attack: []
@@ -5386,6 +6088,17 @@ archetypes:
     alertTypes: []
     where:
       - case DE02
+  - archetype: rc service ticket requested by an application server
+    uses: 1
+    attack: []
+    datasources:
+      - wineventlog
+    levels:
+      - L2
+    alertTypes:
+      - Credential access
+    where:
+      - S55#105502
   - archetype: rdp chain to backup infrastructure
     uses: 1
     attack: []
@@ -5429,6 +6142,22 @@ archetypes:
     alertTypes: []
     where:
       - case C08
+  - archetype: recovery order for hybrid identity
+    uses: 1
+    attack: []
+    datasources: []
+    levels: []
+    alertTypes: []
+    where:
+      - case TF06
+  - archetype: recovery plan needs approval
+    uses: 1
+    attack: []
+    datasources: []
+    levels: []
+    alertTypes: []
+    where:
+      - case CG07
   - archetype: recruitment lure with an assessment link from a free mail sender
     uses: 1
     attack:
@@ -5552,6 +6281,31 @@ archetypes:
       - Persistence
     where:
       - S23#10305
+  - archetype: remote desktop session of another admin taken over without a password
+    uses: 1
+    attack:
+      - T1563.002
+    datasources:
+      - sysmon
+    levels:
+      - L2
+    alertTypes:
+      - Lateral movement
+    where:
+      - S58#105809
+  - archetype: remote execution service installed on the erp server from an engineering pc
+    uses: 1
+    attack:
+      - T1021.002
+      - T1569.002
+    datasources:
+      - wineventlog
+    levels:
+      - L2
+    alertTypes:
+      - Lateral movement
+    where:
+      - S58#105803
   - archetype: remote scheduled task creation
     uses: 1
     attack: []
@@ -5599,6 +6353,17 @@ archetypes:
       - Credential access
     where:
       - S16#9606
+  - archetype: repeated multicast name question for a printer that is gone
+    uses: 1
+    attack: []
+    datasources:
+      - sysmon
+    levels:
+      - L3
+    alertTypes:
+      - Discovery
+    where:
+      - S56#105609
   - archetype: replication from non dc
     uses: 2
     attack: []
@@ -5608,6 +6373,17 @@ archetypes:
     where:
       - case IH05
       - case OD05
+  - archetype: replication right used by the cloud synchronisation server
+    uses: 1
+    attack: []
+    datasources:
+      - wineventlog
+    levels:
+      - L3
+    alertTypes:
+      - Credential access
+    where:
+      - S59#105902
   - archetype: reply to address differs from sender
     uses: 1
     attack: []
@@ -5659,6 +6435,19 @@ archetypes:
     alertTypes: []
     where:
       - case O08
+  - archetype: rescue password of a domain controller changed and opened for the network
+    uses: 1
+    attack:
+      - T1098
+      - T1112
+    datasources:
+      - sysmon
+    levels:
+      - L3
+    alertTypes:
+      - Persistence
+    where:
+      - S59#105909
   - archetype: reset then new mfa device new geo
     uses: 1
     attack: []
@@ -5823,6 +6612,14 @@ archetypes:
     alertTypes: []
     where:
       - case PH04
+  - archetype: same file detected on many computers
+    uses: 1
+    attack: []
+    datasources: []
+    levels: []
+    alertTypes: []
+    where:
+      - case NQ06
   - archetype: same new file in many folders
     uses: 1
     attack: []
@@ -5904,6 +6701,18 @@ archetypes:
       - Persistence
     where:
       - S44#104404
+  - archetype: scheduled task lived for ten seconds on the payroll server
+    uses: 1
+    attack:
+      - T1053.005
+    datasources:
+      - wineventlog
+    levels:
+      - L2
+    alertTypes:
+      - Lateral movement
+    where:
+      - S58#105808
   - archetype: scheduled task pushed through the default domain policy
     uses: 1
     attack:
@@ -5988,6 +6797,19 @@ archetypes:
       - Credential access
     where:
       - S50#105003
+  - archetype: secrets hive saved then a forgotten service account appeared
+    uses: 1
+    attack:
+      - T1003.004
+      - T1078.002
+    datasources:
+      - sysmon
+    levels:
+      - Senior
+    alertTypes:
+      - Credential access
+    where:
+      - S60#106008
   - archetype: secrets used in fork triggered workflow
     uses: 1
     attack: []
@@ -6151,6 +6973,31 @@ archetypes:
       - Lateral movement
     where:
       - S31#103103
+  - archetype: service account opened a remote desktop session
+    uses: 1
+    attack:
+      - T1021.001
+      - T1078.002
+    datasources:
+      - wineventlog
+    levels:
+      - L2
+    alertTypes:
+      - Valid accounts
+    where:
+      - S55#105509
+  - archetype: service account signed in at the console of another server
+    uses: 1
+    attack:
+      - T1078.002
+    datasources:
+      - wineventlog
+    levels:
+      - L2
+    alertTypes:
+      - Valid accounts
+    where:
+      - S55#105510
   - archetype: service account token used from outside the cluster
     uses: 1
     attack: []
@@ -6162,6 +7009,14 @@ archetypes:
       - Credential access
     where:
       - S35#103505
+  - archetype: service account used interactively from a new computer
+    uses: 1
+    attack: []
+    datasources: []
+    levels: []
+    alertTypes: []
+    where:
+      - case CG04
   - archetype: service binpath changed by non admin
     uses: 2
     attack: []
@@ -6223,6 +7078,29 @@ archetypes:
       - Credential access
     where:
       - S31#103105
+  - archetype: service ticket requested on behalf of another user
+    uses: 1
+    attack: []
+    datasources:
+      - wineventlog
+    levels:
+      - L3
+    alertTypes:
+      - Credential access
+    where:
+      - S57#105708
+  - archetype: service tickets for an account that never received a tgt and does not exist
+    uses: 1
+    attack:
+      - T1558.001
+    datasources:
+      - wineventlog
+    levels:
+      - L3
+    alertTypes:
+      - Credential access
+    where:
+      - S57#105706
   - archetype: session id reused from new asn
     uses: 1
     attack: []
@@ -6231,6 +7109,14 @@ archetypes:
     alertTypes: []
     where:
       - case M03
+  - archetype: several open tickets for one host
+    uses: 1
+    attack: []
+    datasources: []
+    levels: []
+    alertTypes: []
+    where:
+      - case NQ03
   - archetype: shadow copies deleted
     uses: 2
     attack: []
@@ -6251,6 +7137,18 @@ archetypes:
     alertTypes: []
     where:
       - case X01
+  - archetype: shadow copy of the system disk on a domain controller
+    uses: 1
+    attack:
+      - T1003.003
+    datasources:
+      - wineventlog
+    levels:
+      - L3
+    alertTypes:
+      - Credential access
+    where:
+      - S59#105904
   - archetype: shared file link from a known colleague
     uses: 1
     attack: []
@@ -6292,6 +7190,21 @@ archetypes:
       - Execution
     where:
       - S26#102602
+  - archetype: shortcut from a tender zip loaded a library and calls home every four minutes
+    uses: 1
+    attack:
+      - T1071.001
+      - T1204.002
+      - T1218.011
+      - T1566.002
+    datasources:
+      - sysmon
+    levels:
+      - Senior
+    alertTypes:
+      - Initial access
+    where:
+      - S60#106001
   - archetype: 'shortcut in an archive starts hidden powershell zdi can #'
     uses: 1
     attack:
@@ -6316,6 +7229,37 @@ archetypes:
     alertTypes: []
     where:
       - case AD05
+  - archetype: sid history gives a normal user the identity of enterprise admins
+    uses: 1
+    attack:
+      - T1134.005
+    datasources:
+      - wineventlog
+    levels:
+      - L3
+    alertTypes:
+      - Persistence
+    where:
+      - S59#105908
+  - archetype: sid history set without a migration
+    uses: 1
+    attack: []
+    datasources: []
+    levels: []
+    alertTypes: []
+    where:
+      - case SP04
+  - archetype: sid history written during a migration
+    uses: 1
+    attack: []
+    datasources:
+      - wineventlog
+    levels:
+      - L3
+    alertTypes:
+      - Persistence
+    where:
+      - S59#105907
   - archetype: 'sig # sig # sig # sig #'
     uses: 1
     attack: []
@@ -6446,6 +7390,14 @@ archetypes:
       - Credential access
     where:
       - S47#104701
+  - archetype: sign ins from two countries at the same time
+    uses: 1
+    attack: []
+    datasources: []
+    levels: []
+    alertTypes: []
+    where:
+      - case NQ01
   - archetype: signed binary loads dll from user writable path
     uses: 1
     attack: []
@@ -6689,6 +7641,18 @@ archetypes:
     alertTypes: []
     where:
       - case CN03
+  - archetype: storage administrator signed in on a normal pc
+    uses: 1
+    attack:
+      - T1078.002
+    datasources:
+      - wineventlog
+    levels:
+      - L3
+    alertTypes:
+      - Policy
+    where:
+      - S57#105710
   - archetype: storage container set to public access
     uses: 2
     attack: []
@@ -6806,6 +7770,14 @@ archetypes:
       - Policy
     where:
       - S29#102902
+  - archetype: sync account used from an unknown address
+    uses: 1
+    attack: []
+    datasources: []
+    levels: []
+    alertTypes: []
+    where:
+      - case TF04
   - archetype: 'sysmon silent # min host alive'
     uses: 1
     attack: []
@@ -6876,6 +7848,14 @@ archetypes:
     alertTypes: []
     where:
       - case IN03
+  - archetype: test alert closed as false positive without a look
+    uses: 1
+    attack: []
+    datasources: []
+    levels: []
+    alertTypes: []
+    where:
+      - case NQ12
   - archetype: tgs without prior tgs tgt
     uses: 1
     attack: []
@@ -6884,6 +7864,31 @@ archetypes:
     alertTypes: []
     where:
       - case I07
+  - archetype: tgt issued without pre authentication for three accounts from one desktop
+    uses: 1
+    attack:
+      - T1558.004
+    datasources:
+      - wineventlog
+    levels:
+      - L2
+    alertTypes:
+      - Credential access
+    where:
+      - S55#105503
+  - archetype: tgt with rc for an erp admin from an operations pc
+    uses: 1
+    attack:
+      - T1003.001
+      - T1550.002
+    datasources:
+      - wineventlog
+    levels:
+      - L3
+    alertTypes:
+      - Credential access
+    where:
+      - S57#105704
   - archetype: the cfo s mailbox was accessed for three weeks
     uses: 1
     attack: []
@@ -7104,6 +8109,18 @@ archetypes:
     alertTypes: []
     where:
       - case U05
+  - archetype: unsigned program read the memory where windows keeps logons
+    uses: 1
+    attack:
+      - T1003.001
+    datasources:
+      - sysmon
+    levels:
+      - L3
+    alertTypes:
+      - Credential access
+    where:
+      - S57#105701
   - archetype: unsigned tool executed from downloads
     uses: 1
     attack:
@@ -7143,6 +8160,14 @@ archetypes:
     alertTypes: []
     where:
       - case ADV01
+  - archetype: unusual volume of ldap searches from a workstation
+    uses: 1
+    attack: []
+    datasources: []
+    levels: []
+    alertTypes: []
+    where:
+      - case CG02
   - archetype: 'upload # gb to file sharing'
     uses: 1
     attack: []
@@ -7151,6 +8176,14 @@ archetypes:
     alertTypes: []
     where:
       - case BN06
+  - archetype: upload to a file conversion website
+    uses: 1
+    attack: []
+    datasources: []
+    levels: []
+    alertTypes: []
+    where:
+      - case NQ05
   - archetype: upload to file sharing site blocked
     uses: 1
     attack: []

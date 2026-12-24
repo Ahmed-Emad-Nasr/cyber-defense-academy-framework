@@ -332,3 +332,6 @@ kbd{font:11px var(--px-mono);border:1px solid #2a3654;border-bottom-width:2px;bo
 .lb-ct{display:block;font-size:18px;margin:6px 0}.lb-big{display:block}
 .px-danger{border-color:#7f1d1d}.px-danger h2{color:#fca5a5}
 .px-btn.px-btn-danger{background:#b91c1c;border-color:#b91c1c;color:#fff}.px-btn.px-btn-danger:disabled{opacity:.45;cursor:not-allowed}
+
+/* phones: the top bar in two short rows instead of four */
+@media (max-width:700px){.px-top{gap:6px 8px;padding:8px 12px}.px-top .px-mode{flex:1 1 100%;display:flex;align-items:center;gap:6px;min-width:0}.px-top .px-mode select{flex:1;min-width:0;max-width:none;min-height:40px}.px-top .px-grow,.px-top .px-user{display:none}.px-top .coffee-btn{padding:6px 11px!important;font-size:12.5px!important}}

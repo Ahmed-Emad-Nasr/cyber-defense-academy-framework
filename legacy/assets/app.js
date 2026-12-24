@@ -82,9 +82,7 @@ function loadMod(id) {
   }).then(ready));
 }
 const loadAll = () => Promise.all(META.mods.map(m => loadMod(m.id)));
-const IMGQ = {};
-function needImg(se, k) { const u = se[k]; if (!u || IMGQ[u]) return; IMGQ[u] = 1; const sc = document.createElement("script"); sc.src = u; sc.onload = () => document.querySelectorAll("img[data-f]").forEach(im => { const x = (window.__IMG || {})[im.dataset.f]; if (x) im.src = x }); document.head.appendChild(sc) }
-const imgSrc = f => (window.__IMG || {})[f] || "data:image/gif;base64,R0lGODlhAQABAAAAACw=";
+const imgSrc = f => /^imgs\//.test(f) ? f : "imgs/q/" + f.replace(/^img\//, "").replace(/,/g, "-");
 
 const auto = it => it.t === "mc" || it.t === "dd" || it.t === "cb";
 const kid = (st, i) => st.id + "|" + i;
@@ -155,7 +153,7 @@ function feedback(it, a, P, right, multi) {
 }
 function slideBody(it, a, st) {
   let h = "";
-  if (it.g) { const X = SETS[st.id]; if (X) needImg(X.se, "ib"); h += `<button class="slimg" data-zoomf="${esc(it.g)}" aria-label="Open the slide image"><img src="${imgSrc(it.g)}" data-f="${esc(it.g)}" alt="${esc(it.q)}"></button>` }
+  if (it.g) { h += `<button class="slimg" data-zoomf="${esc(it.g)}" aria-label="Open the slide image"><img src="${imgSrc(it.g)}" alt="${esc(it.q)}"></button>` }
   if (it.h) h += `<p class="slead">${esc(it.h)}</p>`;
   if (it.p && it.p.length) h += `<ol class="spts">${it.p.map(x => `<li>${esc(x)}</li>`).join("")}</ol>`;
   if (it.m) h += `<div class="model"><b class="h">Key idea</b>${esc(it.m)}</div>`;
@@ -177,12 +175,12 @@ function openBody(it, a) {
 }
 function brief(st, se) {
   if (!st.help && !st.img.length && !(st.wt && st.wt.length)) return "";
-  if (st.img.length) needImg(se, "ib");
+  
   let h = "";
-  if (st.help || st.img.length) h += `<section class="brief"><h2>${st.kind === "case" ? "Case brief" : "Before you start"}</h2>${st.help ? `<div class="tx">${esc(st.help)}</div>` : ""}${st.img.length ? `<div class="ev">${st.img.map((g, j) => `<button data-zoom="img:${j}" aria-label="Open ${esc(g.t)}"><img src="${imgSrc(g.f)}" data-f="${esc(g.f)}" alt="${esc(g.t)}"><span>${esc(g.t)}</span></button>`).join("")}</div>` : ""}</section>`;
+  if (st.help || st.img.length) h += `<section class="brief"><h2>${st.kind === "case" ? "Case brief" : "Before you start"}</h2>${st.help ? `<div class="tx">${esc(st.help)}</div>` : ""}${st.img.length ? `<div class="ev">${st.img.map((g, j) => `<button data-zoom="img:${j}" aria-label="Open ${esc(g.t)}"><img loading="lazy" src="${imgSrc(g.f)}" alt="${esc(g.t)}"><span>${esc(g.t)}</span></button>`).join("")}</div>` : ""}</section>`;
   if (st.wt && st.wt.length) {
-    const op = !!S.wt[st.id]; if (op) needImg(se, "wb");
-    h += `<section class="brief"><div class="hdrow"><h2 style="margin:0;flex:1">Analyst walkthrough</h2><button class="btn sm${op ? "" : " pri"}" data-act="wt">${op ? "Hide" : "Show the walkthrough"}</button></div>${op ? `<div class="ev">${st.wt.map((g, j) => `<button data-zoom="wt:${j}" aria-label="Open ${esc(g.t)}"><img src="${imgSrc(g.f)}" data-f="${esc(g.f)}" alt="${esc(g.t)}"><span>${esc(g.t)}</span></button>`).join("")}</div>` : `<p class="mut" style="margin:6px 0 0;font-size:14.5px">Answer the questions first, then open the ${st.kind === "case" ? "timeline, the analyst's solution and the ticket" : "step-by-step answer"} and compare.</p>`}</section>`;
+    const op = !!S.wt[st.id]; 
+    h += `<section class="brief"><div class="hdrow"><h2 style="margin:0;flex:1">Analyst walkthrough</h2><button class="btn sm${op ? "" : " pri"}" data-act="wt">${op ? "Hide" : "Show the walkthrough"}</button></div>${op ? `<div class="ev">${st.wt.map((g, j) => `<button data-zoom="wt:${j}" aria-label="Open ${esc(g.t)}"><img loading="lazy" src="${imgSrc(g.f)}" alt="${esc(g.t)}"><span>${esc(g.t)}</span></button>`).join("")}</div>` : `<p class="mut" style="margin:6px 0 0;font-size:14.5px">Answer the questions first, then open the ${st.kind === "case" ? "timeline, the analyst's solution and the ticket" : "step-by-step answer"} and compare.</p>`}</section>`;
   }
   return h;
 }
@@ -194,10 +192,8 @@ const APP = () => $("#app");
 let VIEW = "", tick = null;
 function nav(cur) {
   const items = [["#/", "Home", IC.home, "home"], ["#/start", "Start here", IC.book, "start"], ["#/exam", "Exam", IC.exam, "exam"], ["#/search", "Search", IC.search, "search"]];
-  $("#topnav").innerHTML = items.map(([h, t, , v]) => `<a href="${h}"${cur === v ? ' aria-current="page"' : ""}>${t}</a>`).join("") + `<a class="ext" href="practice.html"><b>SentinelDesk</b></a><a class="ext" href="labs.html">Training files</a><details class="nav-more"><summary>More</summary><div class="nav-more-p"><a href="#/review"${cur === "review" ? ' aria-current="page"' : ""}>My mistakes</a><a href="study.html">Study Center</a><a href="foundations.html">Foundations</a><a href="workbench.html">Workbench</a><a href="specialist.html">Specialist tracks</a><a href="grc_lab.html">GRC Lab</a><a href="study.html#/knowledge">Notes &amp; bookmarks</a>${META.inv ? `<a href="${META.inv}?classic=1">Classic CaseDesk</a>` : ""}<a href="routes.html">All pages</a></div></details>`;
-  $("#mnav").classList.add("site-mnav");
-  $("#mnav").innerHTML = items.map(([h, t, i, v]) => `<a href="${h}"${cur === v ? ' aria-current="page"' : ""}>${i}${t}</a>`).join("") + (META.inv ? `<a href="${META.inv}">${IC.shield}CaseDesk</a>` : "") + `<a href="workbench.html">${IC.shield}Workbench</a><a href="specialist.html">${IC.shield}Specialist tracks</a><a href="grc_lab.html">${IC.shield}GRC Lab</a><a href="study.html">${IC.book}Study Center</a><a href="study.html#/knowledge">${IC.book}Notes &amp; bookmarks</a><a href="foundations.html">${IC.book}Foundations</a><a href="labs.html">${IC.book}Training files</a>`;
-  if (typeof window.refreshSiteMobileNav === "function") window.refreshSiteMobileNav();
+  items.splice(3, 0, ["#/review", "My mistakes", IC.list, "review"]);
+  $("#topnav").innerHTML = items.map(([h, t, , v]) => `<a href="${h}"${cur === v ? ' aria-current="page"' : ""}>${t}</a>`).join("");
 }
 function route() {
   clearInterval(tick); CUR = null; window.onbeforeunload = null;
@@ -224,11 +220,16 @@ function homeView() {
    <div class="r1"><span class="mut" style="font-size:14px">${T.done.toLocaleString()} done · ${T.an ? pct(T.ok, T.an) + "% accuracy" : "no graded answers yet"}</span></div></div></section>
   ${d && META.inv ? `<section class="today"><span class="sevp ${esc(d.sev)}">${esc(d.sev)}</span><div class="tx"><small>Today's alert · a new one every day</small><b>${esc(d.t)}</b></div><a class="btn pri" href="${META.inv}#a-${esc(d.id)}">Investigate it</a></section>` : ""}
   <div class="tiles">
+   <a class="tile" href="path.html" style="--tc:var(--cyan)"><span class="ic">${IC.book}</span><div><b>Learning path</b><span>Every session in order, with its words, quiz and labs</span></div></a>
+   <a class="tile" href="cases.html" style="--tc:var(--red)"><span class="ic">${IC.case}</span><div><b>Case library</b><span>Full intrusions and Active Directory attacks, from alert to report</span></div></a>
+   <a class="tile" href="practice.html" style="--tc:var(--cyan)"><span class="ic">${IC.shield}</span><div><b>SentinelDesk</b><span>Work alerts in a SOC console: SIEM, EDR, mail, intel</span></div></a>
+   <a class="tile" href="challenges.html" style="--tc:var(--amber)"><span class="ic">${IC.q}</span><div><b>What is wrong here?</b><span>One screen, three questions, three minutes</span></div></a>
+   <a class="tile" href="commands.html" style="--tc:var(--green)"><span class="ic">${IC.list}</span><div><b>Command library</b><span>Linux, CMD, PowerShell and Sysinternals with output</span></div></a>
+   <a class="tile" href="glossary.html" style="--tc:var(--blue)"><span class="ic">${IC.book}</span><div><b>Glossary</b><span>Every new word in simple English, with flashcards</span></div></a>
    <a class="tile" href="#/exam" style="--tc:var(--amber)"><span class="ic">${IC.exam}</span><div><b>Exam mode</b><span>Random graded questions, optional timer, results at the end</span></div></a>
    <a class="tile" href="#/review" style="--tc:var(--red)"><span class="ic">${IC.list}</span><div><b>My mistakes</b><span>${(() => { const dn = (S.sr ? Object.values(S.sr).filter(r => r.d <= Date.now()).length : 0); return dn ? dn + " due for review today" : T.wrong ? T.wrong + " to fix" : "Nothing to fix yet" })()}${T.fl ? ` · ${T.fl} flagged` : ""}</span></div></a>
    <a class="tile" href="#/search" style="--tc:var(--blue)"><span class="ic">${IC.search}</span><div><b>Search</b><span>Find any question by word or tool</span></div></a>
    <a class="tile" href="specialist.html" style="--tc:var(--cyan)"><span class="ic">${IC.shield}</span><div><b>Specialist tracks</b><span>Cloud, IAM, AppSec, vulnerability management, forensics, OT, privacy and AI</span></div></a>
-   ${META.inv ? `<a class="tile" href="${META.inv}" style="--tc:var(--cyan)"><span class="ic">${IC.shield}</span><div><b>Investigations</b><span>Work real-looking alerts in a SOC console</span></div></a>` : ""}
   </div>
   <h2 class="sec">Modules</h2><div class="mods">${mods.map(({ m, n, ok, an }) => `<a class="mod" href="#/m/${m.id}" style="--mc:${m.c}"><span class="no">${esc(m.name)}</span><h2>${esc(m.title)}</h2><div class="cn"><span>${m.sessions} sessions</span>${m.upd ? `<span>updated ${esc(m.upd)}</span>` : ""}<span>${m.auto.toLocaleString()} graded</span><span>${(m.total - m.auto).toLocaleString()} written &amp; interview</span></div><div class="tr" aria-hidden="true"><i style="width:${Math.max(pct(n, m.total), n ? 1 : 0)}%"></i></div><span class="mut" style="font-size:13.5px">${n ? `${n} of ${m.total} done${an ? " · " + pct(ok, an) + "% accuracy" : ""}` : "Not started"}</span></a>`).join("")}</div>
   <h2 class="sec">Your progress file</h2>
@@ -573,12 +574,6 @@ loadAdvanced().then(() => { applyAdvancedStats(); route() }).catch(error => {
   console.error("Could not load local advanced course data.", error);
   APP().innerHTML = `<div class="empty2">Course data could not be loaded. Open the complete local platform folder and reload this page.</div>`;
 });
-})();
-
-(function(){
-const script=document.createElement("script");
-script.src="assets/site-nav.js";
-document.body.appendChild(script);
 })();
 
 /* ---------- hover help ---------- */

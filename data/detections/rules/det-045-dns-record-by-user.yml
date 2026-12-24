@@ -1,0 +1,32 @@
+id: det-045
+title: DNS record created in Active Directory by a normal account
+status: production
+owner: per-soc-de
+version: 1
+severity: medium
+attack: [T1557]
+datasources: [ls-winsec]
+tuned: 2027-12-29
+changelog:
+  - { version: 1, date: 2027-12-29, by: per-soc-de, note: "Created after the Active Directory track (S55 to S60)." }
+logsource: { product: windows, service: security }
+detection:
+  dnsnode:
+    EventID: 5137
+    Properties|contains: 'dnsNode'
+  filter_machine:
+    Account|endswith: '$'
+  condition: dnsnode and not filter_machine
+spl: 'index=wineventlog EventID=5137 Properties="*dnsNode*" NOT Account="*$"'
+covers: ["A normal user created the DNS record wpad"]
+thresholds: { precision: 0.9, recall: 1.0 }
+ads:
+  goal: "Detect a user who adds names such as wpad to the company DNS to redirect other computers."
+  strategy: "Event 5137 with the class dnsNode where the actor is not a computer account."
+  technical: "Computers register their own names with their machine account, which the filter removes."
+  blindspots: "Records created by a stolen machine account."
+  falsepositives: "DNS administrators; add their admin accounts with a change ticket."
+  validation: "Create a test record as a normal lab user; expect one alert."
+  priority: "Medium; high for wpad, isatap and wildcard names."
+  response: "Delete the record, disable the account, restrict who may create records in the zone."
+  resources: "Playbook: Credential theft and lateral movement. eCIR Active Directory track."

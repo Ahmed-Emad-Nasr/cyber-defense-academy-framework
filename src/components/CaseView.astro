@@ -1,0 +1,21 @@
+---
+/** One evidence view of a case (table, SIEM result, timeline, process tree, raw records, ticket …) as plain HTML. */
+const { v } = Astro.props as { v: any };
+const cell = (x: any) => Array.isArray(x) ? x[0] : x;
+const cls = (n: any) => (n === 2 || n === "bad" || n === "tgt" ? "bad" : n === 1 || n === "warn" ? "warn" : "");
+const rows: any[][] | null = v.rows && v.cols ? v.rows : null, hot = new Set([].concat(v.hl ?? []).map(Number));
+const pairs: any[][] | null = v.fields && Array.isArray(v.fields[0]) ? v.fields : v.facts ?? v.hdr ?? v.basic ?? null;
+---
+<figure class="cv">
+  <figcaption><b>{v.t}</b>{v.win && <span>{v.win}</span>}</figcaption>
+  {(v.q || v.spl) && <p class="cv-q"><code>{Array.isArray(v.spl) ? v.spl.join(" ") : v.q ?? v.spl}</code>{(v.hits || v.meta) && <span>{v.hits ?? (typeof v.meta === "string" ? v.meta : "")}</span>}</p>}
+  {rows && <div class="tbl-wrap" tabindex="0" role="region" aria-label={v.t}><table><thead><tr>{v.cols.map((c: string) => <th scope="col">{c}</th>)}</tr></thead><tbody>{rows.map((r, i) => <tr class={hot.has(i) ? "hot" : ""}>{r.map(c => <td class={Array.isArray(c) ? cls(c[1]) : ""}>{String(cell(c) ?? "")}</td>)}</tr>)}</tbody></table></div>}
+  {v.ev && <ol class="cv-tl">{v.ev.map((e: any[]) => <li class={cls(e[3])}><time>{e[0]}</time><b>{e[1]}</b><span>{e[2]}</span></li>)}</ol>}
+  {v.tree && <ol class="cv-tree">{v.tree.map((p: any[], i: number) => <li class={cls(p[2])} style={`--d:${i}`}><code>{p[0]}</code><span>{p[1]}</span></li>)}{(v.kids ?? []).map((p: any[]) => <li class={cls(p[1])} style={`--d:${(v.kidof ?? v.tree.length - 1) + 1}`}><code>{p[0]}</code></li>)}</ol>}
+  {pairs && <dl class="cv-f">{pairs.map((p: any[]) => <div><dt>{p[0]}</dt><dd class={cls(p[2] === 1 ? 2 : p[2])}>{String(cell(p[1]) ?? "")}</dd></div>)}</dl>}
+  {v.body && <p class="cv-b">{[].concat(v.body).map(cell).join("\n")}</p>}
+  {v.lines && <div class="term" tabindex="0" role="region" aria-label={v.t}>{v.lines.map((l: any) => <div>{String(cell(l)) || " "}</div>)}</div>}
+  {v.k === "ims" && <div class="cv-b"><b>{v.id} {v.name}</b> · {v.meta}{"\n"}{v.desc}{(v.log ?? []).map((l: any[]) => `\n${l[0]}  ${l[1]}`).join("")}</div>}
+  {v.steps && <ol class="cv-s">{v.steps.map((s: any) => <li>{Array.isArray(s) ? s.filter((x: any) => typeof x === "string").join(": ") : String(s)}</li>)}</ol>}
+  {v.nodes && <p class="cv-b">{v.nodes.map((n: any) => Array.isArray(n) ? n.filter((x: any) => typeof x === "string").join(", ") : n).join("  →  ")}{v.note ? "\n" + v.note : ""}</p>}
+</figure>

@@ -22,7 +22,8 @@ function trackErrors(page: Page) {
 }
 
 const PAGES = ["index.html", "index.html#/m/10/18/1/3", "index.html#/m/10/20", "investigations.html", "investigations.html#tip/mitre", "investigations.html#kb-tools",
-  "investigations.html#c-PA027", "investigations.html#sim", "workbench.html", "grc_lab.html", "study.html", "specialist.html", "foundations.html", "labs.html", "routes.html"];
+  "investigations.html#c-PA027", "investigations.html#sim", "workbench.html", "grc_lab.html", "study.html", "specialist.html", "foundations.html", "labs.html", "routes.html",
+  "path.html", "glossary.html", "commands.html#c-lin-ps", "challenges.html#w1-s09", "offline.html", "cases.html", "casefile/copper-gate.html"];
 
 test.describe("file:// (computer, no server)", () => {
   for (const p of PAGES) {
@@ -31,8 +32,8 @@ test.describe("file:// (computer, no server)", () => {
       await page.goto(FILE + p);
       await page.waitForTimeout(1200);
       expect(errors).toEqual([]);
-      const w = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
-      expect(w[0], "no horizontal scroll").toBeLessThanOrEqual(w[1] + 1);
+      const w = await page.evaluate(() => document.documentElement.scrollWidth);
+      expect(w, "no horizontal scroll").toBeLessThanOrEqual(page.viewportSize()!.width + 1);
     });
   }
 
@@ -94,12 +95,13 @@ test.describe("http + base path + offline (GitHub Pages / phone)", () => {
     const errors = trackErrors(page);
     await page.goto(origin + BASE + "index.html");
     await page.evaluate(async () => { await navigator.serviceWorker.ready; });
-    await page.waitForFunction(async () => { const ks = await caches.keys(); if (!ks.length) return false; const c = await caches.open(ks[0]); return (await c.keys()).length > 100; }, null, { timeout: 60_000 });
+    /* the first visit saves a small shell; the rest of the site follows in the background */
+    await expect.poll(() => page.evaluate(async () => { const k = (await caches.keys()).find(x => x.startsWith("soc-practice-shell-")); if (!k) return -1; const c = await caches.open(k), m = await c.match("__files.json"); if (!m) return -1; const have = new Set((await c.keys()).map(r => r.url)); return Object.keys(await m.json()).filter(f => !have.has(new URL(f, location.href).href)).length; }), { timeout: 60_000 }).toBe(0);
     await page.goto(origin + BASE + "routes.html"); // visit once online (runtime-cached like any page)
     await page.goto(origin + BASE + "casedesk/tip/mitre"); // extension-less URL, as GitHub Pages serves it
     await page.waitForURL(/practice\.html#ti$/);
     await context.setOffline(true);
-    for (const p of ["index.html", "index.html#/m/10/18", "practice.html", "qbank.html", "investigations.html?classic=1#lab", "workbench.html", "grc_lab.html", "study.html", "routes.html", "cmdb.html", "cmdb/inventory.html", "cmdb/coverage.html"]) {
+    for (const p of ["index.html", "index.html#/m/10/18", "practice.html", "qbank.html", "investigations.html?classic=1#lab", "workbench.html", "grc_lab.html", "study.html", "routes.html", "cmdb.html", "cmdb/inventory.html", "cmdb/coverage.html", "path.html", "glossary.html", "commands.html", "challenges.html#w1-s09"]) {
       const res = await page.goto(origin + BASE + p);
       expect(res?.ok() ?? true, `offline ${p}`).toBeTruthy();
       await page.waitForTimeout(600);
@@ -744,4 +746,51 @@ test("offline coach: staged case hints, Ask, Explain, Arabic; and 'delete all my
   await page.waitForURL(/practice\.html$/); await expect(page.locator("h1", { hasText: "Start here" })).toBeVisible();
   expect(await page.evaluate(() => Object.keys(localStorage).filter(k => /^soc-(practice|learn|coach)$/.test(k) && localStorage.getItem(k) !== null && localStorage.getItem(k) !== "{}").length)).toBeLessThanOrEqual(1);
   expect(errs).toEqual([]);
+});
+
+test.describe("learning pages and the site bar (file://)", () => {
+  test("site bar: menus open, Escape closes, Find opens a command; phones get the menu sheet", async ({ page, isMobile }) => {
+    const errors = trackErrors(page);
+    await page.goto(FILE + "study.html");
+    if (isMobile) {
+      await page.locator(".cda-tmenu").tap();
+      await expect(page.locator(".cda-groups a", { hasText: "Command library" })).toBeVisible();
+      await page.keyboard.press("Escape"); await expect(page.locator(".cda-groups")).toBeHidden();
+      await page.locator(".cda-tfind").tap();
+    } else {
+      await page.locator(".cda-groups summary", { hasText: "Reference" }).click();
+      await expect(page.locator(".cda-menu a", { hasText: "Glossary" })).toBeVisible();
+      await page.keyboard.press("Escape"); await expect(page.locator(".cda-menu a", { hasText: "Glossary" })).toBeHidden();
+      await page.locator(".cda-findbtn").click();
+    }
+    await page.locator(".cda-find input").fill("netstat");
+    await expect(page.locator(".cda-find li").first()).toContainText("netstat"); await page.keyboard.press("Enter");
+    await page.waitForURL(/commands\.html#c-/); await expect(page.locator("details:target")).toHaveAttribute("open", "");
+    expect(errors).toEqual([]);
+  });
+  test("glossary search and flashcards; known words are kept", async ({ page }) => {
+    await page.goto(FILE + "glossary.html"); await page.locator("#q").fill("proxy");
+    await expect(page.locator("#n")).toHaveText(/^\d{1,2} words?$/); const n = await page.locator("#list article:visible").count(); expect(n).toBeGreaterThan(0); expect(n).toBeLessThan(60);
+    await page.locator("#fc").click(); await page.locator("#cf").click(); await page.locator("#yes").click(); await page.locator("#cx").click();
+    await page.reload(); await expect(page.locator("#kn")).toHaveText("1 you know");
+  });
+  test("challenge: answer is closed, opens, and the result shows on the list; path shows progress", async ({ page }) => {
+    await page.goto(FILE + "challenges.html#w1-s09"); const a = page.locator("#w1-s09");
+    await expect(a.locator(".ch-ans")).toBeHidden(); await a.locator("summary").click(); await expect(a.locator(".ch-ans")).toBeVisible();
+    await a.locator('[data-r="2"]').click(); await a.locator(".ch-top a").click(); await expect(page.locator('#list a[data-id="w1-s09"]')).toHaveAttribute("data-r", "2");
+    await page.goto(FILE + "path.html"); await page.locator("#s-1-1 .tick input").check(); await page.reload(); await expect(page.locator("#s-1-1 .tick input")).toBeChecked(); await expect(page.locator("#next a").first()).toContainText("Session 02");
+  });
+  test("full case: open the analysis, the step is marked, the answer is kept, the library counts it", async ({ page }) => {
+    const errors = trackErrors(page);
+    await page.goto(FILE + "casefile/paper-key.html"); const s = page.locator("#step-1");
+    await expect(s.locator(".cf-v")).toBeHidden(); await s.locator("textarea").first().fill("DNS had no answer"); await s.locator(".cf-a summary").click(); await expect(s.locator(".cf-v")).toContainText("Name poisoning");
+    await page.waitForTimeout(600); await page.reload(); await expect(page.locator(".cf-nav li a").first()).toHaveClass(/done/); await expect(page.locator("#step-1 textarea").first()).toHaveValue("DNS had no answer");
+    await page.goto(FILE + "cases.html"); await expect(page.locator('a[data-slug="paper-key"]')).toHaveAttribute("data-x", "1 done");
+    await page.locator("#q").fill("golden ticket"); await expect(page.locator("#n")).toHaveText(/^\d{1,2} cases?$/); expect(errors).toEqual([]);
+  });
+  test("practice: pictures of the sessions load as files", async ({ page }) => {
+    await page.goto(FILE + "index.html#/m/1/9/4/1"); const i = page.locator(".brief .ev img").first(); await expect(i).toBeVisible();
+    await expect.poll(() => i.evaluate((x: HTMLImageElement) => x.naturalWidth)).toBeGreaterThan(400);
+    await page.goto(FILE + "index.html#/m/1/1/9/1"); const j = page.locator(".brief .ev img").first(); await expect.poll(() => j.evaluate((x: HTMLImageElement) => x.naturalWidth)).toBeGreaterThan(400);
+  });
 });

@@ -46,8 +46,8 @@ test("offline service worker registers on HTTPS and local HTTP only", () => {
 test("GitHub Pages workflow validates before deploying the static site", () => {
   const workflow = fs.readFileSync(path.join(__dirname, "..", "..", ".github", "workflows", "pages.yml"), "utf8") /* repo file, not part of the built site */;
   const manifest = JSON.parse(fs.readFileSync(path.join(root, "manifest.webmanifest"), "utf8"));
-  assert.match(workflow, /run: npm test/);
-  assert.match(workflow, /needs: validate/);
+  /* the workflow builds and deploys only; run npm test yourself before a push (README, Deploy to GitHub Pages) */
+  assert.match(workflow, /needs: build/);
   assert.match(workflow, /actions\/configure-pages@v5/);
   assert.match(workflow, /actions\/upload-pages-artifact@v3/);
   assert.match(workflow, /actions\/deploy-pages@v5/);

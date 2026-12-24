@@ -1,0 +1,47 @@
+---
+/** One full case: brief, every step with evidence, questions, analysis and actions, then the whole timeline and the report. */
+import Base from "../../layouts/Base.astro";
+import CaseView from "../../components/CaseView.astro";
+import { caseData, VERDICT, levelOf, deskLink, stepTitle } from "../../lib/nav/casefiles.ts";
+export function getStaticPaths() { const F = caseData().files; return F.map((f, i) => ({ params: { op: f.slug }, props: { f, next: F[(i + 1) % F.length] } })); }
+const { f, next } = Astro.props as any; const R = "../";
+const time = (c: any) => c.alert.find((a: any[]) => a[0].toUpperCase() === "TIME")?.[1] ?? "";
+const rest = (c: any) => c.alert.map((a: any[], i: number) => [a[0], a[1], c.hl?.includes(i)]).filter((a: any[]) => !/^(ALERT|SEVERITY|TIME)$/i.test(a[0]));
+const iocs = [...new Map(f.steps.flatMap((s: any) => (s.obs ?? []).filter((o: any[]) => /^(IP|DOMAIN|URL|HASH|FILE|CERT|HOST|ACCOUNT|USER)$/i.test(o[0])).map((o: any[]) => [String(o[0]) + o[1], o])).values()).values()] as any[][];
+---
+<Base title={`Operation ${f.name}`} root={R} wide description={f.brief}>
+  <link rel="stylesheet" href={`${R}assets/learn.css`}>
+  <div class="cf" data-case={f.slug}>
+  <aside class="cf-nav"><p><a href={`${R}cases.html`}>All cases</a></p>
+    <nav aria-label="Steps"><ol>{f.steps.map((s: any, i: number) => <li><a href={`#step-${i + 1}`}><i>{i + 1}</i>{stepTitle(s.title)}</a></li>)}<li><a href="#report"><i>R</i>Timeline and report</a></li></ol></nav>
+    <div class="pt-bar"><i id="cf-bar"></i></div></aside>
+  <div class="cf-main">
+  <header class="cf-h"><p class="k">{f.ad ? "Active Directory case" : "Full case"} · {f.level} · {f.steps.length} steps</p><h1>Operation {f.name}</h1><p class="ln-lead">{f.brief}</p>
+    <p class="cf-how">In each step: read the alert, look at the evidence, answer the questions, then open the analysis. All companies, people and addresses are fictional.</p></header>
+  {f.steps.map((s: any, i: number) => { const V = VERDICT[s.verdict[0]] ?? [s.verdict[0], "warn"]; return <section class="cf-step" id={`step-${i + 1}`} aria-labelledby={`h-${i + 1}`}>
+    <p class="cf-meta"><span class={`sev ${s.sev.toLowerCase()}`}>{s.sev[0] + s.sev.slice(1).toLowerCase()}</span><span>{levelOf(s)}</span><time>{time(s)}</time></p>
+    <h2 id={`h-${i + 1}`}>{i + 1}. {stepTitle(s.title)}</h2><p class="cf-lead">{s.lead}</p>
+    <div class="cf-alert"><h3>{s.rule}</h3><dl>{rest(s).map((a: any[]) => <div class={a[2] ? "hot" : ""}><dt>{a[0].length > 3 ? a[0][0] + a[0].slice(1).toLowerCase() : a[0]}</dt><dd>{a[1]}</dd></div>)}</dl></div>
+    <CaseView v={s.view} />{s.view2 && <CaseView v={s.view2} />}
+    <div class="cf-q"><h3>Your turn</h3><ol>{s.tasks.map((q: string, k: number) => <li><label for={`a-${i}-${k}`}>{q}</label><textarea id={`a-${i}-${k}`} rows="2" data-a={`${s.id}-${k}`}></textarea></li>)}</ol></div>
+    <details class="cf-a" data-step={s.id}><summary>Open the analysis</summary><div>
+      <p class={`cf-v ${V[1]}`}><b>{V[0]}</b> {s.verdict[1]}</p><p>{s.why}</p>{s.notice && <p class="cf-n"><b>Did you see it?</b> {s.notice}</p>}
+      <h3>What to do</h3><ol class="cf-p">{s.path.map((p: string[]) => <li><b>{p[0].length > 3 && p[0] === p[0].toUpperCase() ? p[0][0] + p[0].slice(1).toLowerCase() : p[0]}</b><span>{p[1]}</span></li>)}</ol>
+      {s.mitre?.length > 0 && <p class="cf-t">{s.mitre.map((m: string) => <span>{m}</span>)}</p>}
+      <p class="cf-l"><b>Remember</b> {s.lesson}</p><p class="ar" lang="ar" dir="rtl">{s.ar}</p>
+      <p class="in"><a href={R + deskLink(s.id)}>Work this alert in SentinelDesk</a></p></div></details>
+  </section>; })}
+  <section class="cf-step" id="report" aria-labelledby="h-r"><h2 id="h-r">Timeline and report</h2><p class="cf-lead">Write your own report first. Five parts, one page. Then compare it.</p>
+    <div class="cf-q"><ol>{["Summary for management: what happened, in five sentences", "Scope: which accounts, computers and data", "Root causes: why was it possible?", "What was done, by whom, when", "What changes now, with owner and date"].map((q, k) => <li><label for={`r-${k}`}>{q}</label><textarea id={`r-${k}`} rows="3" data-a={`report-${k}`}></textarea></li>)}</ol>
+      <p class="cf-btn"><button type="button" class="cp" id="cf-save" hidden>Download my report</button><button type="button" class="cp" id="cf-print" hidden>Print</button></p></div>
+    <details class="cf-a"><summary>Open the model report</summary><div>
+      <h3>What happened</h3><ol class="cv-tl day">{f.steps.map((s: any) => <li class={["FP", "BTP"].includes(s.verdict[0]) ? "" : "bad"}><time>{time(s).replace(/:\d\d UTC$/, "")}</time><b>{levelOf(s)}</b><span>{s.verdict[1]}</span></li>)}</ol>
+      <h3>Seen in this case</h3><div class="tbl-wrap" tabindex="0" role="region" aria-label="Observables"><table><thead><tr><th scope="col">Kind</th><th scope="col">Value</th><th scope="col">Note</th></tr></thead><tbody>{iocs.slice(0, 40).map(o => <tr><td>{o[0]}</td><td><code>{o[1]}</code></td><td>{o[2]}</td></tr>)}</tbody></table></div>
+      <h3>Lessons</h3><ul>{f.steps.map((s: any) => <li>{s.lesson}</li>)}</ul>
+      {f.techniques.length > 0 && <Fragment><h3>ATT&amp;CK techniques</h3><p class="cf-t">{f.techniques.map((t: string[]) => <span>{t[0]} {t[1]}</span>)}</p></Fragment>}
+    </div></details>
+    <p class="ch-nav"><a href={`${R}cases.html`}>All cases</a><a href={`${next.slug}.html`}>Next: Operation {next.name}</a></p></section>
+  </div></div>
+  <script is:inline src={`${R}assets/learn.js`}></script>
+  <script is:inline>CDA_LEARN_PAGE("casefile")</script>
+</Base>

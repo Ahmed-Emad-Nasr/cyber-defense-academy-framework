@@ -1,0 +1,43 @@
+---
+/** Learning path: every session in teaching order with its goals and everything on the site that belongs to it. */
+import Base from "../layouts/Base.astro";
+import { modules, goals, words, commands, challenges } from "../lib/nav/learn.ts";
+const M = modules(), G = goals(), W = words(), C = commands(), H = challenges();
+const NEXT: Record<number, [string, string][]> = {
+  1: [["Open a packet capture", "labs.html"], ["Network sensor", "practice.html#network"]], 2: [["Linux analyst VM", "vm/linux.html"], ["Windows analyst VM", "vm/windows.html"]],
+  3: [["Security+ objectives", "study.html#/secplus"], ["Exam mode", "index.html#/exam"]], 4: [["Detection library", "detections.html"], ["Workbench simulations", "workbench.html#/sims"]],
+  5: [["Alert queue", "practice.html#monitoring"], ["Threat hunts", "practice.html#hunt"]], 6: [["Query Lab: SPL, KQL, Sigma", "practice.html#lab"], ["Log search", "practice.html#logs"]],
+  7: [["Rule editor", "detections/editor.html"], ["Training files", "labs.html"]], 8: [["Exam mode", "index.html#/exam"], ["Flashcards", "practice.html#cards"]],
+  9: [["Threat hunts", "practice.html#hunt"], ["Threat intelligence", "tip.html"]], 10: [["DFIR Lab", "practice.html#dfir"], ["Alert queue", "practice.html#monitoring"]],
+  11: [["Analyst VMs", "vm/windows.html"], ["Workbench", "workbench.html"]], 12: [["GRC Lab", "grc_lab.html"], ["GRC workspace", "grc.html"]],
+};
+const PARTS: [string, string, number[]][] = [["The diploma", "Seven modules in teaching order.", [1, 2, 3, 4, 5, 6, 7]], ["After the diploma", "Pick the track of the job or the exam you want.", [9, 10, 11, 12, 8]]];
+const count = (s: any, k: string[]) => s.sets.filter((x: any) => k.includes(x.kind) && !x.id.includes("#dash")).reduce((a: number, x: any) => a + x.n, 0);
+const setIdx = (s: any, f: (x: any) => boolean) => s.sets.findIndex(f) + 1;
+const SHELL: Record<string, string> = { Linux: "sh-linux", CMD: "sh-cmd", PowerShell: "sh-powershell", Sysinternals: "sh-sysinternals" };
+const sets = Object.fromEntries(M.flatMap(m => m.sessions.flatMap((s: any) => s.sets.map((x: any) => [x.id, [m.id, s.i, x.n]]))));
+---
+<Base title="Learning path" root="" wide description="The whole SOC & Cybersecurity Diploma in order: what each session teaches, with its quiz, words, commands, challenge and labs.">
+  <link rel="stylesheet" href="assets/learn.css">
+  <h1>Learning path</h1>
+  <p class="ln-lead">Go from top to bottom. Read a session, answer its questions, then tick it. The bars fill from your answers in this browser.</p>
+  <p class="pt-next" id="next"><a class="ln-go" href="index.html#/m/1/1">Start with Module 1, Session 01</a><a href="foundations.html">I am completely new</a></p>
+  {PARTS.map(([t, d, L]) => <section class="pt-part"><h2>{t}</h2><p>{d}</p>
+    {L.map(id => { const m = M[id - 1]; return <details class="pt-mod" id={`m${id}`} open={id === 1}><summary><span class="k">{m.name}</span><b>{m.title}</b><span class="c">{m.sessions.length} sessions</span><span class="pt-bar" data-m={id}><i></i></span></summary>
+      <ol>{m.sessions.map((s: any) => { const g = G[s.key], w = W.filter(x => x.in.includes(s.key)).length, c = C.filter(x => x.s === s.key), h = H.filter(x => x.s === s.key); return <li id={`s-${id}-${s.i}`} data-s={`${id}/${s.i}`}>
+        <label class="tick"><input type="checkbox" data-k={s.key}><span class="sr-only">I finished {s.short}, {s.name}</span></label>
+        <div><h3><span>{s.short}</span>{s.name}</h3>
+          {g?.y && <p class="y">{g.y}</p>}
+          {g?.l?.length > 0 && <details class="goal"><summary>What you learn</summary><ul>{g.l.map(x => <li>{x}</li>)}</ul>{g.a.length > 0 && <Fragment><p>After it you can:</p><ul>{g.a.map(x => <li>{x}</li>)}</ul></Fragment>}</details>}
+          <p class="lk"><a class="q" href={`index.html#/m/${id}/${s.i}`}>Questions <i>{count(s, ["mcq", "terms", "written", "case", "iv", "lab", "lesson"])}</i></a>
+            {w > 0 && <a href={`glossary.html#s=${id}/${s.i}`}>Words <i>{w}</i></a>}
+            {c.length > 0 && <a href={`commands.html#${SHELL[c[0].sh]}`}>Commands <i>{c.length}</i></a>}
+            {h.map(x => <a href={`challenges.html#${x.id}`}>What is wrong here?</a>)}
+            {s.sets.some((x: any) => x.kind === "case") && <a href={`index.html#/m/${id}/${s.i}/${setIdx(s, x => x.kind === "case")}`}>Full simulation</a>}</p></div>
+        <span class="pt-bar" data-s={`${id}/${s.i}`}><i></i></span></li>; })}</ol>
+      <p class="pt-do"><b>Now use it:</b> {NEXT[id].map(([t2, u]) => <a href={u}>{t2}</a>)}</p></details>; })}
+  </section>)}
+  <script is:inline type="application/json" id="sets" set:html={JSON.stringify(sets)}></script>
+  <script is:inline src="assets/learn.js"></script>
+  <script is:inline>CDA_LEARN_PAGE("path")</script>
+</Base>

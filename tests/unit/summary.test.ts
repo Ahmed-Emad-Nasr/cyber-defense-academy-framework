@@ -10,8 +10,8 @@ import { scoreSummary } from "../../src/lib/summary/score.ts";
 const data: Record<string, any> = loadData();
 const S = buildSummaries(data, buildRegistry(data));
 
-test("a complete summary for all 484 cases and every simulator alert", () => {
-  assert.equal(Object.keys(S.cases).length, 484);
+test("a complete summary for all 527 cases and every simulator alert", () => {
+  assert.equal(Object.keys(S.cases).length, 527);
   assert.equal(Object.keys(S.sims).length, data["sim/scenarios.json"].reduce((n: number, s: any) => n + s.alerts.length, 0)); assert.ok(Object.keys(S.sims).length >= 296);
   for (const [k, s] of [...Object.entries(S.cases), ...Object.entries(S.sims)]) {
     assert.deepEqual(summaryProblems(s), [], k);

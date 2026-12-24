@@ -1,0 +1,8217 @@
+[
+ {
+  "id": "CG01",
+  "title": "Copper Gate 1/7: one macro in the travel office",
+  "lead": "Tier 1, Tuesday 09:12. EDR stopped nothing, it only wrote a line: Word started a script host.",
+  "src": "EDR",
+  "alert": [
+   [
+    "ALERT",
+    "EDR-1511 Office application started a script interpreter"
+   ],
+   [
+    "SEVERITY",
+    "MEDIUM"
+   ],
+   [
+    "TIME",
+    "2026-11-10 09:12:40 UTC"
+   ],
+   [
+    "HOST",
+    "WS-TRV-07 (10.30.4.27)"
+   ],
+   [
+    "USER",
+    "CORP\\e.shokry (Travel)"
+   ],
+   [
+    "PARENT",
+    "WINWORD.EXE"
+   ],
+   [
+    "PROCESS",
+    "wscript.exe itinerary.js"
+   ],
+   [
+    "NETWORK",
+    "TCP 443 -> 203.0.113.61 (fares-update.example)"
+   ],
+   [
+    "RESULT",
+    "Allowed (detect only)"
+   ]
+  ],
+  "hl": [
+   5,
+   6
+  ],
+  "obs": [
+   [
+    "FILE",
+    "Itinerary_Nov.docm",
+    "opened from the Outlook temp folder"
+   ],
+   [
+    "DOMAIN",
+    "fares-update.example",
+    "registered 5 days ago"
+   ],
+   [
+    "IP",
+    "203.0.113.61",
+    "first contact from our network"
+   ],
+   [
+    "USER",
+    "e.shokry",
+    "no admin rights"
+   ]
+  ],
+  "tasks": [
+   "Which line proves that code really ran?",
+   "Who else must be checked, and why?",
+   "What do you hand over to Tier 2?"
+  ],
+  "view": {
+   "k": "timeline",
+   "t": "What happened, in order",
+   "l": "Events of this step from all sources.",
+   "win": "Case timeline · IR-0511",
+   "ev": [
+    [
+     "09:11:58",
+     "MAIL-GW",
+     "Itinerary_Nov.docm delivered to e.shokry and two colleagues",
+     1
+    ],
+    [
+     "09:12:31",
+     "EDR",
+     "WINWORD.EXE opened the attachment, content enabled",
+     1
+    ],
+    [
+     "09:12:40",
+     "EDR",
+     "WINWORD.EXE started wscript.exe",
+     2
+    ],
+    [
+     "09:12:44",
+     "PROXY",
+     "First connection to fares-update.example, 41 KB in",
+     2
+    ],
+    [
+     "09:14:10",
+     "EDR",
+     "A scheduled task \"TravelSync\" was registered",
+     2
+    ]
+   ]
+  },
+  "notice": "The alert says \"allowed\". Nobody stopped it, so the question is no longer \"is it bad\" but \"what did it do since 09:12\".",
+  "verdict": [
+   "TP",
+   "Malicious document ran code and stayed on the PC"
+  ],
+  "why": "Word has no reason to start a script host. The script talked to a five-day-old domain and made a task to survive a restart. This is the first step of an intrusion, not a blocked e-mail.",
+  "path": [
+   [
+    "SCOPE",
+    "Find the other two receivers. Did anybody else open the file?"
+   ],
+   [
+    "CONTAIN",
+    "Isolate WS-TRV-07 in EDR and block the domain and the address"
+   ],
+   [
+    "PRESERVE",
+    "Collect the document, the script, the task XML and memory before the clean-up"
+   ],
+   [
+    "CREDENTIALS",
+    "Reset e.shokry and end the sessions"
+   ],
+   [
+    "ESCALATE",
+    "Hand over to Tier 2 with one question: did the account ask the domain anything after 09:12?"
+   ]
+  ],
+  "mitre": [
+   "T1566.001 Spearphishing Attachment",
+   "T1204.002 Malicious File",
+   "T1059.007 JavaScript",
+   "T1053.005 Scheduled Task"
+  ],
+  "lesson": "\"Detected, not blocked\" is a running incident. Start the clock at the first process, not at the alert.",
+  "ar": "الحكم TP: ملف Word شغّل script وكلم دومين عمره 5 أيام وعمل scheduled task. مكتوب Allowed يعني محدش وقفه، فالسؤال: عمل إيه من 9:12 لحد دلوقتي؟",
+  "ed": "a",
+  "cat": "Operation Copper Gate (AD: roasting to golden ticket)",
+  "tier": 1,
+  "n": 332,
+  "rawsrc": "EDR",
+  "raw": [
+   "Sysmon 1 ParentImage=WINWORD.EXE Image=wscript.exe CommandLine=\"wscript.exe C:\\Users\\e.shokry\\AppData\\Local\\Temp\\itinerary.js\" User=CORP\\e.shokry",
+   "Sysmon 3 Image=wscript.exe DestinationIp=203.0.113.61 DestinationPort=443",
+   "Security 4698 TaskName=\\TravelSync Command=wscript.exe Author=CORP\\e.shokry"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "The raw records",
+   "l": "Fictional training records, shortened.",
+   "win": "EDR · raw",
+   "lines": [
+    "Sysmon 1 ParentImage=WINWORD.EXE Image=wscript.exe CommandLine=\"wscript.exe C:\\Users\\e.shokry\\AppData\\Local\\Temp\\itinerary.js\" User=CORP\\e.shokry",
+    "Sysmon 3 Image=wscript.exe DestinationIp=203.0.113.61 DestinationPort=443",
+    "Security 4698 TaskName=\\TravelSync Command=wscript.exe Author=CORP\\e.shokry"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "MEDIUM",
+  "rule": "EDR-1511 Office application started a script interpreter",
+  "rel": [
+   [
+    "CG02",
+    "INCIDENT IR-0511"
+   ]
+  ],
+  "ttp": [
+   [
+    "T1566.001",
+    "Initial Access",
+    "Spearphishing Attachment",
+    1
+   ],
+   [
+    "T1204.002",
+    "Execution",
+    "Malicious File",
+    1
+   ],
+   [
+    "T1059.007",
+    "Execution",
+    "JavaScript",
+    1
+   ],
+   [
+    "T1053.005",
+    "Execution",
+    "Scheduled Task",
+    1
+   ]
+  ],
+  "grp": "Multi-alert Operations",
+  "tags": [
+   "L1",
+   "EDR",
+   "Active Directory",
+   "Initial Access",
+   "Execution"
+  ],
+  "refs": [
+   "host-ws-trv-07",
+   "ioc-dom-fares-update-example",
+   "ioc-ip-203-0-113-61",
+   "ip-10-30-4-27",
+   "usr-e-shokry"
+  ],
+  "ir": "IR-0511"
+ },
+ {
+  "id": "CG02",
+  "title": "Copper Gate 2/7: the travel PC reads the whole directory",
+  "lead": "Tier 2, Tuesday 10:05. The same user, the same PC. The domain controllers are busy with questions.",
+  "src": "Security log · DCs",
+  "alert": [
+   [
+    "ALERT",
+    "AD-1204 Unusual volume of LDAP searches from a workstation"
+   ],
+   [
+    "SEVERITY",
+    "MEDIUM"
+   ],
+   [
+    "TIME",
+    "2026-11-10 09:41:00 UTC"
+   ],
+   [
+    "SOURCE",
+    "WS-TRV-07 (10.30.4.27)"
+   ],
+   [
+    "ACCOUNT",
+    "CORP\\e.shokry"
+   ],
+   [
+    "VOLUME",
+    "3,412 LDAP searches in 6 minutes (normal for this PC: 20 a day)"
+   ],
+   [
+    "FILTERS",
+    "accounts with an SPN, adminCount=1, trusts, group policies"
+   ],
+   [
+    "TARGET",
+    "DC01, DC02"
+   ]
+  ],
+  "hl": [
+   5,
+   6
+  ],
+  "obs": [
+   [
+    "HOST",
+    "WS-TRV-07",
+    "already known from EDR-1511"
+   ],
+   [
+    "QUERY",
+    "servicePrincipalName=*",
+    "list of service accounts"
+   ],
+   [
+    "QUERY",
+    "adminCount=1",
+    "list of protected accounts"
+   ],
+   [
+    "GROUP",
+    "Domain Admins",
+    "read once, from a travel PC"
+   ]
+  ],
+  "tasks": [
+   "Why is no single line an attack?",
+   "What will the intruder do with the 38 names?",
+   "Which monitoring do you switch on now?"
+  ],
+  "view": {
+   "k": "timeline",
+   "t": "What happened, in order",
+   "l": "Events of this step from all sources.",
+   "win": "Case timeline · IR-0511",
+   "ev": [
+    [
+     "09:41",
+     "DC01",
+     "LDAP search: every user with a service name",
+     2
+    ],
+    [
+     "09:42",
+     "DC01",
+     "LDAP search: adminCount=1",
+     2
+    ],
+    [
+     "09:44",
+     "DC02",
+     "Read of all group policies and trusts",
+     1
+    ],
+    [
+     "09:46",
+     "FW",
+     "SMB from WS-TRV-07 to 61 PCs: who is logged on where?",
+     2
+    ],
+    [
+     "09:47",
+     "DC01",
+     "Searches stop",
+     0
+    ]
+   ]
+  },
+  "notice": "Every domain user may read the directory, so no single search is forbidden. The volume, the four typical questions and the travel PC make it reconnaissance.",
+  "verdict": [
+   "TP",
+   "Active Directory mapping from an infected workstation"
+  ],
+  "why": "Three thousand searches in six minutes, for service accounts, admins, policies and trusts, followed by \"who is logged on\" on 61 PCs. A travel agent does not do this. The intruder is choosing the next account.",
+  "path": [
+   [
+    "CONFIRM",
+    "Is WS-TRV-07 isolated? If not, do it now"
+   ],
+   [
+    "READ",
+    "Take the list of the 38 service accounts that came back: they are the next targets"
+   ],
+   [
+    "WATCH",
+    "Alert on every 4769 for these 38 accounts"
+   ],
+   [
+    "TRAP",
+    "Is there a decoy account with an SPN? One ticket request for it is proof"
+   ],
+   [
+    "SCOPE",
+    "Search the same filters from other sources in the last 30 days"
+   ]
+  ],
+  "mitre": [
+   "T1087.002 Domain Account",
+   "T1069.002 Domain Groups",
+   "T1482 Domain Trust Discovery",
+   "T1615 Group Policy Discovery",
+   "T1033 System Owner/User Discovery"
+  ],
+  "lesson": "Reading the directory is allowed. That is why you need a baseline: normal PCs ask little and always the same.",
+  "ar": "الحكم TP: القراءة من الـ AD مسموحة لأي يوزر، بس 3400 بحث في 6 دقايق من جهاز في السفريات عن service accounts وadmins ده recon. جهّز مراقبة على الـ 38 حساب.",
+  "ed": "a",
+  "cat": "Operation Copper Gate (AD: roasting to golden ticket)",
+  "tier": 2,
+  "n": 333,
+  "rawsrc": "Security log · DCs",
+  "raw": [
+   "Directory-Service 1644 Client=10.30.4.27 Filter=\"(&(objectCategory=person)(servicePrincipalName=*))\" Visited=9120 Returned=38",
+   "Directory-Service 1644 Client=10.30.4.27 Filter=\"(adminCount=1)\" Returned=27",
+   "Security 5145 ShareName=\\\\*\\IPC$ RelativeTargetName=srvsvc SubjectUserName=e.shokry IpAddress=10.30.4.27"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "The raw records",
+   "l": "Fictional training records, shortened.",
+   "win": "Security log · DCs · raw",
+   "lines": [
+    "Directory-Service 1644 Client=10.30.4.27 Filter=\"(&(objectCategory=person)(servicePrincipalName=*))\" Visited=9120 Returned=38",
+    "Directory-Service 1644 Client=10.30.4.27 Filter=\"(adminCount=1)\" Returned=27",
+    "Security 5145 ShareName=\\\\*\\IPC$ RelativeTargetName=srvsvc SubjectUserName=e.shokry IpAddress=10.30.4.27"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "MEDIUM",
+  "rule": "AD-1204 Unusual volume of LDAP searches from a workstation",
+  "rel": [
+   [
+    "CG01",
+    "INCIDENT IR-0511"
+   ],
+   [
+    "CG03",
+    "INCIDENT IR-0511"
+   ]
+  ],
+  "ttp": [
+   [
+    "T1087.002",
+    "Discovery",
+    "Domain Account",
+    1
+   ],
+   [
+    "T1069.002",
+    "Discovery",
+    "Domain Groups",
+    1
+   ],
+   [
+    "T1482",
+    "Discovery",
+    "Domain Trust Discovery",
+    1
+   ],
+   [
+    "T1615",
+    "Discovery",
+    "Group Policy Discovery",
+    1
+   ],
+   [
+    "T1033",
+    "Discovery",
+    "System Owner/User Discovery",
+    1
+   ]
+  ],
+  "grp": "Multi-alert Operations",
+  "tags": [
+   "L2",
+   "Security log",
+   "Active Directory",
+   "Discovery"
+  ],
+  "refs": [
+   "host-dc01",
+   "host-dc02",
+   "host-ws-trv-07",
+   "ip-10-30-4-27",
+   "usr-e-shokry"
+  ],
+  "ir": "IR-0511"
+ },
+ {
+  "id": "CG03",
+  "title": "Copper Gate 3/7: 38 tickets, all in the old cipher",
+  "lead": "Tier 2, Tuesday 10:20. One user asks for a ticket for every service in the company.",
+  "src": "Security log · DCs",
+  "alert": [
+   [
+    "ALERT",
+    "AD-1108 Many service tickets with RC4 for one user"
+   ],
+   [
+    "SEVERITY",
+    "HIGH"
+   ],
+   [
+    "TIME",
+    "2026-11-10 09:49:12 UTC"
+   ],
+   [
+    "ACCOUNT",
+    "CORP\\e.shokry"
+   ],
+   [
+    "SOURCE",
+    "10.30.4.27"
+   ],
+   [
+    "COUNT",
+    "38 service tickets in 11 seconds"
+   ],
+   [
+    "CIPHER",
+    "0x17 (RC4), domain standard is AES"
+   ],
+   [
+    "INCLUDES",
+    "svc_fares (password last set 2019), svc_backup, svc_print"
+   ]
+  ],
+  "hl": [
+   5,
+   6
+  ],
+  "obs": [
+   [
+    "ACCOUNT",
+    "svc_fares",
+    "password from 2019, local admin on two servers"
+   ],
+   [
+    "ACCOUNT",
+    "svc_backup",
+    "random 64 characters, changed in June"
+   ],
+   [
+    "EVENT",
+    "4769",
+    "38 times, Failure code 0x0"
+   ]
+  ],
+  "tasks": [
+   "Which two facts make this roasting and not a busy user?",
+   "Which account do you reset first, and why?",
+   "Why will you not see the guessing?"
+  ],
+  "view": {
+   "k": "timeline",
+   "t": "What happened, in order",
+   "l": "Events of this step from all sources.",
+   "win": "Case timeline · IR-0511",
+   "ev": [
+    [
+     "09:49:12",
+     "DC01",
+     "4769 svc_fares, encryption 0x17",
+     2
+    ],
+    [
+     "09:49:12",
+     "DC01",
+     "4769 svc_print, encryption 0x17",
+     2
+    ],
+    [
+     "09:49:14",
+     "DC01",
+     "4769 svc_backup, encryption 0x17",
+     1
+    ],
+    [
+     "09:49:23",
+     "DC01",
+     "Ticket number 38, then silence",
+     2
+    ]
+   ]
+  },
+  "notice": "Nobody uses 38 services in 11 seconds. The tickets are taken home: their passwords are guessed offline, and no log will show the guessing.",
+  "verdict": [
+   "TP",
+   "Kerberoasting of 38 service accounts"
+  ],
+  "why": "One user, all service names, seconds apart, all with the weak cipher. The part you can still win is time: change the weak passwords before the guessing is finished. svc_fares is the weakest, with a password from 2019 and admin rights.",
+  "path": [
+   [
+    "RANK",
+    "Sort the 38 accounts by password age and rights. svc_fares first"
+   ],
+   [
+    "RESET",
+    "Long random passwords today, svc_fares within the hour"
+   ],
+   [
+    "MOVE",
+    "Replace service users by gMSA where the product allows it"
+   ],
+   [
+    "CIPHER",
+    "Turn RC4 off for these accounts (AES only)"
+   ],
+   [
+    "WATCH",
+    "Any logon of the 38 accounts from a new computer is an incident"
+   ]
+  ],
+  "mitre": [
+   "T1558.003 Kerberoasting"
+  ],
+  "lesson": "After roasting you race against a password guesser you cannot see. The oldest password loses first.",
+  "ar": "الحكم TP: Kerberoasting. 38 تذكرة RC4 في 11 ثانية. التخمين بيحصل عند المهاجم ومش هتشوفه في أي log، فغيّر باسورد svc_fares فورا لأنه من 2019.",
+  "ed": "a",
+  "cat": "Operation Copper Gate (AD: roasting to golden ticket)",
+  "tier": 2,
+  "n": 334,
+  "rawsrc": "Security log · DCs",
+  "raw": [
+   "Security 4769 TargetUserName=e.shokry@CORP.EXAMPLE ServiceName=svc_fares TicketEncryptionType=0x17 IpAddress=::ffff:10.30.4.27 Status=0x0",
+   "Security 4769 TargetUserName=e.shokry@CORP.EXAMPLE ServiceName=svc_backup TicketEncryptionType=0x17 IpAddress=::ffff:10.30.4.27 Status=0x0"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "The raw records",
+   "l": "Fictional training records, shortened.",
+   "win": "Security log · DCs · raw",
+   "lines": [
+    "Security 4769 TargetUserName=e.shokry@CORP.EXAMPLE ServiceName=svc_fares TicketEncryptionType=0x17 IpAddress=::ffff:10.30.4.27 Status=0x0",
+    "Security 4769 TargetUserName=e.shokry@CORP.EXAMPLE ServiceName=svc_backup TicketEncryptionType=0x17 IpAddress=::ffff:10.30.4.27 Status=0x0"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "HIGH",
+  "rule": "AD-1108 Many service tickets with RC4 for one user",
+  "rel": [
+   [
+    "CG02",
+    "INCIDENT IR-0511"
+   ],
+   [
+    "CG04",
+    "INCIDENT IR-0511"
+   ]
+  ],
+  "ttp": [
+   [
+    "T1558.003",
+    "Credential Access",
+    "Kerberoasting",
+    1
+   ]
+  ],
+  "grp": "Multi-alert Operations",
+  "tags": [
+   "L2",
+   "Security log",
+   "Active Directory",
+   "Credential Access"
+  ],
+  "refs": [
+   "ip-10-30-4-27",
+   "usr-e-shokry",
+   "usr-svc-backup",
+   "usr-svc-fares",
+   "usr-svc-print"
+  ],
+  "ir": "IR-0511"
+ },
+ {
+  "id": "CG04",
+  "title": "Copper Gate 4/7: svc_fares logs on by hand",
+  "lead": "Tier 2, Tuesday 16:32. The reset of svc_fares was planned \"for tonight, after the backup\".",
+  "src": "Security log",
+  "alert": [
+   [
+    "ALERT",
+    "AD-1119 Service account used interactively from a new computer"
+   ],
+   [
+    "SEVERITY",
+    "HIGH"
+   ],
+   [
+    "TIME",
+    "2026-11-10 16:32:05 UTC"
+   ],
+   [
+    "ACCOUNT",
+    "CORP\\svc_fares"
+   ],
+   [
+    "LOGON TYPE",
+    "10 (remote desktop)"
+   ],
+   [
+    "FROM",
+    "WS-TRV-11 (10.30.4.31)"
+   ],
+   [
+    "TO",
+    "SRV-FARE-01 (10.30.9.14)"
+   ],
+   [
+    "NORMAL",
+    "type 5 on SRV-FARE-01 only"
+   ],
+   [
+    "PLANNED RESET",
+    "today 22:00"
+   ]
+  ],
+  "hl": [
+   4,
+   5
+  ],
+  "obs": [
+   [
+    "HOST",
+    "WS-TRV-11",
+    "second receiver of the mail, never isolated"
+   ],
+   [
+    "HOST",
+    "SRV-FARE-01",
+    "an administrator session is open there"
+   ],
+   [
+    "ACCOUNT",
+    "svc_fares",
+    "local administrator on SRV-FARE-01 and SRV-FARE-02"
+   ]
+  ],
+  "tasks": [
+   "What happened between 09:49 and 16:31?",
+   "Which mistake from step 1 comes back here?",
+   "Which accounts are lost now?"
+  ],
+  "view": {
+   "k": "timeline",
+   "t": "What happened, in order",
+   "l": "Events of this step from all sources.",
+   "win": "Case timeline · IR-0511",
+   "ev": [
+    [
+     "16:31:40",
+     "DC02",
+     "4768 for svc_fares from WS-TRV-11",
+     2
+    ],
+    [
+     "16:32:05",
+     "SRV-FARE-01",
+     "4624 type 10, svc_fares",
+     2
+    ],
+    [
+     "16:36:18",
+     "SRV-FARE-01",
+     "A process reads the memory of lsass.exe",
+     2
+    ],
+    [
+     "16:41:02",
+     "SRV-FARE-01",
+     "4634, session closed",
+     0
+    ],
+    [
+     "16:44:50",
+     "DC02",
+     "4768 for adm_nader from WS-TRV-11",
+     2
+    ]
+   ]
+  },
+  "notice": "Seven hours between the roasting and this logon: that was the guessing. The second PC from step 1 was never checked.",
+  "verdict": [
+   "TP",
+   "Guessed service password used, then an administrator's credentials stolen"
+  ],
+  "why": "A service account never uses remote desktop. It came from the second mail receiver, opened the server, read LSASS, and four minutes later adm_nader appears on the same PC. The intruder climbed from user to server admin to domain operator.",
+  "path": [
+   [
+    "ISOLATE",
+    "WS-TRV-11 and SRV-FARE-01 now"
+   ],
+   [
+    "DISABLE",
+    "svc_fares and adm_nader, do not wait for 22:00"
+   ],
+   [
+    "MEMORY",
+    "Save the memory of SRV-FARE-01, list every account that had a session"
+   ],
+   [
+    "SCOPE",
+    "Where did adm_nader log on since 16:44?"
+   ],
+   [
+    "LEARN",
+    "A reset that waits for the evening is a gift. Write it into the report"
+   ]
+  ],
+  "mitre": [
+   "T1078.002 Domain Accounts",
+   "T1021.001 Remote Desktop Protocol",
+   "T1003.001 LSASS Memory"
+  ],
+  "lesson": "A service account that opens a desktop is one of the cleanest alarms you can own. It costs one rule.",
+  "ar": "الحكم TP: الـ service account دخل RDP من جهاز جديد، يعني الباسورد اتخمن في 7 ساعات. وبعدها اتقرا LSASS وظهر adm_nader. الجهاز التاني اللي استلم الإيميل محدش بص عليه.",
+  "ed": "a",
+  "cat": "Operation Copper Gate (AD: roasting to golden ticket)",
+  "tier": 2,
+  "n": 335,
+  "rawsrc": "Security log",
+  "raw": [
+   "Security 4624 LogonType=10 TargetUserName=svc_fares WorkstationName=WS-TRV-11 IpAddress=10.30.4.31 Computer=SRV-FARE-01",
+   "Sysmon 10 SourceImage=C:\\ProgramData\\fsync.exe TargetImage=C:\\Windows\\System32\\lsass.exe GrantedAccess=0x1010 Computer=SRV-FARE-01",
+   "Security 4768 TargetUserName=adm_nader IpAddress=::ffff:10.30.4.31 Status=0x0"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "The raw records",
+   "l": "Fictional training records, shortened.",
+   "win": "Security log · raw",
+   "lines": [
+    "Security 4624 LogonType=10 TargetUserName=svc_fares WorkstationName=WS-TRV-11 IpAddress=10.30.4.31 Computer=SRV-FARE-01",
+    "Sysmon 10 SourceImage=C:\\ProgramData\\fsync.exe TargetImage=C:\\Windows\\System32\\lsass.exe GrantedAccess=0x1010 Computer=SRV-FARE-01",
+    "Security 4768 TargetUserName=adm_nader IpAddress=::ffff:10.30.4.31 Status=0x0"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "HIGH",
+  "rule": "AD-1119 Service account used interactively from a new computer",
+  "rel": [
+   [
+    "CG03",
+    "INCIDENT IR-0511"
+   ],
+   [
+    "CG05",
+    "INCIDENT IR-0511"
+   ]
+  ],
+  "ttp": [
+   [
+    "T1078.002",
+    "Stealth",
+    "Domain Accounts",
+    1
+   ],
+   [
+    "T1021.001",
+    "Lateral Movement",
+    "Remote Desktop Protocol",
+    1
+   ],
+   [
+    "T1003.001",
+    "Credential Access",
+    "LSASS Memory",
+    1
+   ]
+  ],
+  "grp": "Multi-alert Operations",
+  "tags": [
+   "L2",
+   "Security log",
+   "Active Directory",
+   "Stealth",
+   "Lateral Movement"
+  ],
+  "refs": [
+   "host-srv-fare-01",
+   "host-ws-trv-11",
+   "ip-10-30-4-31",
+   "ip-10-30-9-14",
+   "usr-svc-fares"
+  ],
+  "ir": "IR-0511"
+ },
+ {
+  "id": "CG05",
+  "title": "Copper Gate 5/7: three small changes on the top of the domain",
+  "lead": "Tier 3, Tuesday 17:10. Nobody joined Domain Admins. That is what makes it clever.",
+  "src": "Security log · DCs",
+  "alert": [
+   [
+    "ALERT",
+    "AD-1302 Permission change on the domain root"
+   ],
+   [
+    "SEVERITY",
+    "CRITICAL"
+   ],
+   [
+    "TIME",
+    "2026-11-10 17:02:33 UTC"
+   ],
+   [
+    "ACTOR",
+    "CORP\\adm_nader (helpdesk lead)"
+   ],
+   [
+    "OBJECT",
+    "DC=corp,DC=example (the domain root)"
+   ],
+   [
+    "CHANGE",
+    "two new rights for the account svc_print"
+   ],
+   [
+    "RIGHTS",
+    "Replicating Directory Changes and Replicating Directory Changes All"
+   ],
+   [
+    "GROUPS",
+    "no change in Domain Admins"
+   ]
+  ],
+  "hl": [
+   4,
+   5
+  ],
+  "obs": [
+   [
+    "ACCOUNT",
+    "svc_print",
+    "normal service account, one of the 38"
+   ],
+   [
+    "ACCOUNT",
+    "adm_nader",
+    "may edit permissions because of a forgotten delegation from 2021"
+   ],
+   [
+    "ATTRIBUTE",
+    "nTSecurityDescriptor",
+    "changed on the domain root"
+   ]
+  ],
+  "tasks": [
+   "Why did the Domain Admins rule stay silent?",
+   "What can svc_print do now?",
+   "Who should have these rights in a healthy domain?"
+  ],
+  "view": {
+   "k": "timeline",
+   "t": "What happened, in order",
+   "l": "Events of this step from all sources.",
+   "win": "Case timeline · IR-0511",
+   "ev": [
+    [
+     "17:02:33",
+     "DC01",
+     "5136: nTSecurityDescriptor of the domain root changed by adm_nader",
+     2
+    ],
+    [
+     "17:02:41",
+     "DC01",
+     "The new entry: svc_print may replicate",
+     2
+    ],
+    [
+     "17:03:10",
+     "DC01",
+     "4738: svc_print, password never expires",
+     1
+    ],
+    [
+     "17:05:00",
+     "SIEM",
+     "No alert from the \"Domain Admins changed\" rule",
+     0
+    ]
+   ]
+  },
+  "notice": "Rights in Active Directory are not only groups. A single entry in the permission list of the domain root gives a printer account the power to read every password.",
+  "verdict": [
+   "TP",
+   "Hidden path to the crown: replication rights for a service account"
+  ],
+  "why": "With these two rights an account may ask a DC for all password data, like another DC. The group monitor stays green, because no group changed. The root cause is an old delegation that nobody reviewed.",
+  "path": [
+   [
+    "REMOVE",
+    "Take the two entries away and note who added them and when"
+   ],
+   [
+    "DISABLE",
+    "svc_print and adm_nader"
+   ],
+   [
+    "CHECK",
+    "Was replication already used? Look for 4662 from an address that is not a DC"
+   ],
+   [
+    "REVIEW",
+    "List who holds replication rights today: only DCs, and Entra Connect if you use it"
+   ],
+   [
+    "DETECT",
+    "Alert on every change of nTSecurityDescriptor on the root, on AdminSDHolder and on privileged OUs"
+   ]
+  ],
+  "mitre": [
+   "T1098 Account Manipulation",
+   "T1222.001 Windows Permissions",
+   "T1078.002 Domain Accounts"
+  ],
+  "lesson": "Watch the permissions of the root, not only the members of the groups.",
+  "ar": "الحكم TP: محدش اتضاف لـ Domain Admins، بس svc_print أخد صلاحية Replication على جذر الدومين، يعني يقدر يطلب كل الباسوردات. راقب تغيير nTSecurityDescriptor مش الجروبات بس.",
+  "ed": "a",
+  "cat": "Operation Copper Gate (AD: roasting to golden ticket)",
+  "tier": 3,
+  "n": 336,
+  "rawsrc": "Security log · DCs",
+  "raw": [
+   "Security 5136 ObjectDN=\"DC=corp,DC=example\" AttributeLDAPDisplayName=nTSecurityDescriptor OperationType=%%14674 SubjectUserName=adm_nader",
+   "Security 4738 TargetUserName=svc_print SubjectUserName=adm_nader UserAccountControl=\"'Don't Expire Password' - Enabled\""
+  ],
+  "view2": {
+   "k": "code",
+   "t": "The raw records",
+   "l": "Fictional training records, shortened.",
+   "win": "Security log · DCs · raw",
+   "lines": [
+    "Security 5136 ObjectDN=\"DC=corp,DC=example\" AttributeLDAPDisplayName=nTSecurityDescriptor OperationType=%%14674 SubjectUserName=adm_nader",
+    "Security 4738 TargetUserName=svc_print SubjectUserName=adm_nader UserAccountControl=\"'Don't Expire Password' - Enabled\""
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "CRITICAL",
+  "rule": "AD-1302 Permission change on the domain root",
+  "rel": [
+   [
+    "CG04",
+    "INCIDENT IR-0511"
+   ],
+   [
+    "CG06",
+    "INCIDENT IR-0511"
+   ]
+  ],
+  "ttp": [
+   [
+    "T1098",
+    "Persistence",
+    "Account Manipulation",
+    1
+   ],
+   [
+    "T1222.001",
+    "Defense Impairment",
+    "Windows Permissions",
+    1
+   ],
+   [
+    "T1078.002",
+    "Stealth",
+    "Domain Accounts",
+    1
+   ]
+  ],
+  "grp": "Multi-alert Operations",
+  "tags": [
+   "L3",
+   "Security log",
+   "Active Directory",
+   "Persistence",
+   "Defense Impairment"
+  ],
+  "refs": [
+   "usr-adm-nader",
+   "usr-svc-print"
+  ],
+  "ir": "IR-0511"
+ },
+ {
+  "id": "CG06",
+  "title": "Copper Gate 6/7: a printer account asks for every password",
+  "lead": "Tier 3, Tuesday 17:21. The change of step 5 is used 13 minutes later.",
+  "src": "Security log · DCs",
+  "alert": [
+   [
+    "ALERT",
+    "AD-1310 Directory replication requested by a service account"
+   ],
+   [
+    "SEVERITY",
+    "CRITICAL"
+   ],
+   [
+    "TIME",
+    "2026-11-10 17:15:48 UTC"
+   ],
+   [
+    "ACCOUNT",
+    "CORP\\svc_print"
+   ],
+   [
+    "SOURCE",
+    "SRV-FARE-02 (10.30.9.15), not a domain controller"
+   ],
+   [
+    "REQUEST",
+    "DS-Replication-Get-Changes-All"
+   ],
+   [
+    "OBJECTS",
+    "krbtgt first, then all users"
+   ],
+   [
+    "TRAFFIC",
+    "DRSUAPI, 14 MB from DC01"
+   ]
+  ],
+  "hl": [
+   4,
+   5
+  ],
+  "obs": [
+   [
+    "ACCOUNT",
+    "krbtgt",
+    "its secret signs every ticket"
+   ],
+   [
+    "HOST",
+    "SRV-FARE-02",
+    "svc_fares was local admin here"
+   ],
+   [
+    "TRAFFIC",
+    "14 MB",
+    "enough for all 2,100 accounts"
+   ]
+  ],
+  "tasks": [
+   "Which field shows that this is replication?",
+   "What does \"4769 without 4768\" mean?",
+   "Why is krbtgt the first object?"
+  ],
+  "view": {
+   "k": "timeline",
+   "t": "What happened, in order",
+   "l": "Events of this step from all sources.",
+   "win": "Case timeline · IR-0511",
+   "ev": [
+    [
+     "17:15:48",
+     "DC01",
+     "4662 replication request by svc_print, object krbtgt",
+     2
+    ],
+    [
+     "17:16:02",
+     "DC01",
+     "4662 for the rest of the domain",
+     2
+    ],
+    [
+     "17:16:55",
+     "NDR",
+     "DRSUAPI GetNCChanges, 10.30.9.15 to DC01, 14 MB",
+     2
+    ],
+    [
+     "17:24:30",
+     "DC02",
+     "4769 for a file server, but no 4768 before it",
+     2
+    ]
+   ]
+  },
+  "notice": "Look at the last line: a service ticket without a first ticket. The DC never issued it. The forged tickets are already in use.",
+  "verdict": [
+   "TP",
+   "DCSync, followed by the first forged ticket"
+  ],
+  "why": "A server that is not a DC copied the secrets of the whole domain. Eight minutes later there is a ticket that no DC made. From now on every password and every ticket is suspect, also of accounts that you never saw in this case.",
+  "path": [
+   [
+    "DECLARE",
+    "Full domain compromise. Call the incident lead and management"
+   ],
+   [
+    "CUT",
+    "Isolate SRV-FARE-01, SRV-FARE-02, WS-TRV-07 and WS-TRV-11"
+   ],
+   [
+    "HUNT",
+    "4769 without 4768, strange ticket life times, user names in the wrong case"
+   ],
+   [
+    "PREPARE",
+    "Plan the recovery in one window: krbtgt two times, all privileged and service accounts"
+   ],
+   [
+    "EVIDENCE",
+    "Export the DC logs now, before they roll over"
+   ]
+  ],
+  "mitre": [
+   "T1003.006 DCSync",
+   "T1558.001 Golden Ticket",
+   "T1550.003 Pass the Ticket"
+  ],
+  "lesson": "Replication between a DC and \"not a DC\" has no innocent version, except the server of Entra Connect.",
+  "ar": "الحكم TP: DCSync من سيرفر مش DC، وبعدها تذكرة محدش من الـ DCs طلعها يعني golden ticket. اعتبر كل باسوردات الدومين مكشوفة.",
+  "ed": "a",
+  "cat": "Operation Copper Gate (AD: roasting to golden ticket)",
+  "tier": 3,
+  "n": 337,
+  "rawsrc": "Security log · DCs",
+  "raw": [
+   "Security 4662 SubjectUserName=svc_print Properties=\"{1131f6ad-9c07-11d1-f79f-00c04fc2dcd2}\" ObjectType=domainDNS",
+   "zeek dce_rpc.log id.orig_h=10.30.9.15 id.resp_h=10.30.1.10 endpoint=drsuapi operation=DRSGetNCChanges",
+   "Security 4769 TargetUserName=Administrator@corp.example ServiceName=FS01$ TicketEncryptionType=0x17 IpAddress=::ffff:10.30.4.31"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "The raw records",
+   "l": "Fictional training records, shortened.",
+   "win": "Security log · DCs · raw",
+   "lines": [
+    "Security 4662 SubjectUserName=svc_print Properties=\"{1131f6ad-9c07-11d1-f79f-00c04fc2dcd2}\" ObjectType=domainDNS",
+    "zeek dce_rpc.log id.orig_h=10.30.9.15 id.resp_h=10.30.1.10 endpoint=drsuapi operation=DRSGetNCChanges",
+    "Security 4769 TargetUserName=Administrator@corp.example ServiceName=FS01$ TicketEncryptionType=0x17 IpAddress=::ffff:10.30.4.31"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "CRITICAL",
+  "rule": "AD-1310 Directory replication requested by a service account",
+  "rel": [
+   [
+    "CG05",
+    "INCIDENT IR-0511"
+   ],
+   [
+    "CG07",
+    "INCIDENT IR-0511"
+   ]
+  ],
+  "ttp": [
+   [
+    "T1003.006",
+    "Credential Access",
+    "DCSync",
+    1
+   ],
+   [
+    "T1558.001",
+    "Credential Access",
+    "Golden Ticket",
+    1
+   ],
+   [
+    "T1550.003",
+    "Lateral Movement",
+    "Pass the Ticket",
+    1
+   ]
+  ],
+  "grp": "Multi-alert Operations",
+  "tags": [
+   "L3",
+   "Security log",
+   "Active Directory",
+   "Credential Access",
+   "Lateral Movement"
+  ],
+  "refs": [
+   "host-dc01",
+   "host-srv-fare-02",
+   "ip-10-30-9-15",
+   "usr-svc-print"
+  ],
+  "ir": "IR-0511"
+ },
+ {
+  "id": "CG07",
+  "title": "Copper Gate 7/7: throw him out, and prove that he is gone",
+  "lead": "Tier 3, Wednesday 08:00. The plan for the recovery is on the table. Two steps are in the wrong order.",
+  "src": "IMS",
+  "alert": [
+   [
+    "ALERT",
+    "IR-0511 Recovery plan needs approval"
+   ],
+   [
+    "SEVERITY",
+    "CRITICAL"
+   ],
+   [
+    "TIME",
+    "2026-11-11 08:00:00 UTC"
+   ],
+   [
+    "STATE",
+    "Four hosts isolated, five accounts disabled"
+   ],
+   [
+    "DRAFT 1",
+    "Reset krbtgt two times within 5 minutes"
+   ],
+   [
+    "DRAFT 2",
+    "Remove the permission entries next week"
+   ],
+   [
+    "BUSINESS",
+    "1,900 users, shop system must stay up"
+   ],
+   [
+    "WINDOW",
+    "Saturday 22:00 to Sunday 06:00"
+   ]
+  ],
+  "hl": [
+   4,
+   5
+  ],
+  "obs": [
+   [
+    "ACCOUNT",
+    "krbtgt",
+    "two resets, the wait is longer than the ticket life time (10 h)"
+   ],
+   [
+    "ACCOUNT",
+    "svc_print",
+    "replication rights still on the root"
+   ],
+   [
+    "HOST",
+    "4 hosts",
+    "rebuild, do not clean"
+   ],
+   [
+    "TICKET",
+    "forged",
+    "valid until the second reset"
+   ]
+  ],
+  "tasks": [
+   "What is wrong in draft 1 and in draft 2?",
+   "How do you prove that he is gone?",
+   "Name three root causes for the report."
+  ],
+  "view": {
+   "k": "timeline",
+   "t": "What happened, in order",
+   "l": "Events of this step from all sources.",
+   "win": "Case timeline · IR-0511",
+   "ev": [
+    [
+     "Wed 08:20",
+     "AD",
+     "Replication rights of svc_print removed, root compared with the backup of October",
+     1
+    ],
+    [
+     "Wed 09:00",
+     "IR",
+     "38 service accounts, 27 privileged accounts reset",
+     1
+    ],
+    [
+     "Wed 09:30",
+     "AD",
+     "krbtgt reset number 1, replication checked",
+     1
+    ],
+    [
+     "Wed 21:00",
+     "AD",
+     "krbtgt reset number 2",
+     1
+    ],
+    [
+     "Thu 21:00",
+     "SOC",
+     "24 hours without a ticket that has no 4768",
+     0
+    ]
+   ]
+  },
+  "notice": "One krbtgt reset is not enough, because the DC also accepts the password before the last one. Two resets in five minutes break the replication and real users.",
+  "verdict": [
+   "TPC",
+   "Contained: rights removed, secrets renewed, watch running"
+  ],
+  "why": "The order is: close the door (rights, accounts, hosts), change all secrets, reset krbtgt two times with a wait of more than ten hours, then watch. If the back door in the permissions stays until next week, the intruder reads the new passwords too.",
+  "path": [
+   [
+    "DOOR",
+    "Remove rights, tasks and local admins first"
+   ],
+   [
+    "SECRETS",
+    "Service and privileged accounts, then the users in groups"
+   ],
+   [
+    "KRBTGT",
+    "Reset, wait more than 10 hours, check the replication, reset again"
+   ],
+   [
+    "REBUILD",
+    "New installation for the four hosts"
+   ],
+   [
+    "WATCH",
+    "30 days of hunting for forged tickets and new rights"
+   ],
+   [
+    "REPORT",
+    "Root causes: password from 2019, delegation from 2021, second receiver not checked, reset postponed"
+   ]
+  ],
+  "mitre": [
+   "T1558.001 Golden Ticket",
+   "T1098 Account Manipulation"
+  ],
+  "lesson": "Recovery has an order: first the doors, then the keys, then the master key two times, then watch.",
+  "ar": "الترتيب الصح: اقفل الأبواب (صلاحيات، حسابات، أجهزة)، غيّر الباسوردات، وبعدها krbtgt مرتين وبينهم أكتر من 10 ساعات، وراقب 30 يوم.",
+  "ed": "a",
+  "cat": "Operation Copper Gate (AD: roasting to golden ticket)",
+  "tier": 3,
+  "n": 338,
+  "rawsrc": "IMS",
+  "raw": [
+   "Security 4724 TargetUserName=krbtgt SubjectUserName=adm_ir01 (2026-11-11 09:30)",
+   "Security 4724 TargetUserName=krbtgt SubjectUserName=adm_ir01 (2026-11-11 21:00)",
+   "hunt result: count(4769 without 4768 in 10h) = 0 since 2026-11-11 21:05"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "The raw records",
+   "l": "Fictional training records, shortened.",
+   "win": "IMS · raw",
+   "lines": [
+    "Security 4724 TargetUserName=krbtgt SubjectUserName=adm_ir01 (2026-11-11 09:30)",
+    "Security 4724 TargetUserName=krbtgt SubjectUserName=adm_ir01 (2026-11-11 21:00)",
+    "hunt result: count(4769 without 4768 in 10h) = 0 since 2026-11-11 21:05"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "CRITICAL",
+  "rule": "IR-0511 Recovery plan needs approval",
+  "rel": [
+   [
+    "CG06",
+    "INCIDENT IR-0511"
+   ]
+  ],
+  "ttp": [
+   [
+    "T1558.001",
+    "Credential Access",
+    "Golden Ticket",
+    1
+   ],
+   [
+    "T1098",
+    "Persistence",
+    "Account Manipulation",
+    1
+   ]
+  ],
+  "grp": "Multi-alert Operations",
+  "tags": [
+   "L3",
+   "IMS",
+   "Active Directory",
+   "Credential Access",
+   "Persistence"
+  ],
+  "refs": [],
+  "ir": "IR-0511"
+ },
+ {
+  "id": "PK01",
+  "title": "Paper Key 1/6: a meeting-room PC that answers for everybody",
+  "lead": "Tier 1, Thursday 08:44. A small PC in a meeting room answers questions that were not for it.",
+  "src": "NDR",
+  "alert": [
+   [
+    "ALERT",
+    "NET-0710 Host answers name requests for names it does not own"
+   ],
+   [
+    "SEVERITY",
+    "LOW"
+   ],
+   [
+    "TIME",
+    "2026-11-19 08:44:09 UTC"
+   ],
+   [
+    "HOST",
+    "ROOM-3-PC (10.40.12.90)"
+   ],
+   [
+    "ANSWERS",
+    "LLMNR and NBT-NS answers for 14 different names"
+   ],
+   [
+    "NAMES",
+    "filesrv1, prnt, wpad, intrnaet"
+   ],
+   [
+    "VICTIMS",
+    "9 PCs of the second floor"
+   ],
+   [
+    "SEVERITY NOTE",
+    "rule is set to LOW"
+   ]
+  ],
+  "hl": [
+   4
+  ],
+  "obs": [
+   [
+    "HOST",
+    "ROOM-3-PC",
+    "shared PC, local account \"room\" without password"
+   ],
+   [
+    "NAME",
+    "wpad",
+    "PCs ask for it to find a proxy"
+   ],
+   [
+    "NAME",
+    "intrnaet",
+    "typing mistakes are asked by broadcast"
+   ]
+  ],
+  "tasks": [
+   "Why does the PC send a login to a stranger?",
+   "What two things can the intruder do with it?",
+   "Would you keep the severity LOW?"
+  ],
+  "view": {
+   "k": "timeline",
+   "t": "What happened, in order",
+   "l": "Events of this step from all sources.",
+   "win": "Case timeline · IR-0527",
+   "ev": [
+    [
+     "08:44:09",
+     "NDR",
+     "LLMNR question for \"filesrv1\" by broadcast",
+     1
+    ],
+    [
+     "08:44:09",
+     "NDR",
+     "ROOM-3-PC answers: \"that is me\"",
+     2
+    ],
+    [
+     "08:44:10",
+     "WS-2F-05",
+     "NTLM login is sent to ROOM-3-PC",
+     2
+    ],
+    [
+     "08:51",
+     "NDR",
+     "14 names answered, 9 PCs",
+     2
+    ]
+   ]
+  },
+  "notice": "One PC cannot own fourteen names. And \"LOW\" is only the opinion of the rule, not of the evidence.",
+  "verdict": [
+   "TP",
+   "Name poisoning: a PC pretends to be every server"
+  ],
+  "why": "When DNS has no answer, Windows asks the whole network. ROOM-3-PC answers each question and gets the login attempts of nine people. These logins can be guessed offline or passed on at once.",
+  "path": [
+   [
+    "ISOLATE",
+    "Unplug the room PC, keep it switched on for evidence"
+   ],
+   [
+    "LIST",
+    "The nine users sent a login: reset them, admins first"
+   ],
+   [
+    "SEARCH",
+    "Was a login passed on in the same second to another server?"
+   ],
+   [
+    "FIX",
+    "Switch off LLMNR and NBT-NS by group policy"
+   ],
+   [
+    "RAISE",
+    "Set this rule to HIGH. Tell the detection team"
+   ]
+  ],
+  "mitre": [
+   "T1557.001 Name Resolution Poisoning and SMB Relay"
+  ],
+  "lesson": "Severity in a rule is a guess of yesterday. Read the evidence and set it again.",
+  "ar": "الحكم TP: جهاز واحد بيرد على 14 اسم مش بتوعه (LLMNR poisoning) و9 يوزرز بعتوله login. اقفل LLMNR وNBT-NS بـ GPO، ومتصدقش كلمة LOW.",
+  "ed": "a",
+  "cat": "Operation Paper Key (AD: relay to certificate services)",
+  "tier": 1,
+  "n": 339,
+  "rawsrc": "NDR",
+  "raw": [
+   "suricata alert \"LLMNR response from non-DNS host\" 10.40.12.90 -> 10.40.12.33",
+   "zeek ntlm.log id.orig_h=10.40.12.33 id.resp_h=10.40.12.90 username=h.lotfy domainname=CORP success=F"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "The raw records",
+   "l": "Fictional training records, shortened.",
+   "win": "NDR · raw",
+   "lines": [
+    "suricata alert \"LLMNR response from non-DNS host\" 10.40.12.90 -> 10.40.12.33",
+    "zeek ntlm.log id.orig_h=10.40.12.33 id.resp_h=10.40.12.90 username=h.lotfy domainname=CORP success=F"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "LOW",
+  "rule": "NET-0710 Host answers name requests for names it does not own",
+  "rel": [
+   [
+    "PK02",
+    "INCIDENT IR-0527"
+   ]
+  ],
+  "ttp": [
+   [
+    "T1557.001",
+    "Credential Access",
+    "Name Resolution Poisoning and SMB Relay",
+    1
+   ]
+  ],
+  "grp": "Multi-alert Operations",
+  "tags": [
+   "L1",
+   "NDR",
+   "Active Directory",
+   "Credential Access"
+  ],
+  "refs": [
+   "ip-10-40-12-90"
+  ],
+  "ir": "IR-0527"
+ },
+ {
+  "id": "PK02",
+  "title": "Paper Key 2/6: a domain controller asks for a certificate from a meeting room",
+  "lead": "Tier 2, Thursday 09:30. The certificate server works perfectly. That is the problem.",
+  "src": "IIS log · CA01",
+  "alert": [
+   [
+    "ALERT",
+    "PKI-0208 Certificate request over HTTP by a computer account"
+   ],
+   [
+    "SEVERITY",
+    "HIGH"
+   ],
+   [
+    "TIME",
+    "2026-11-19 09:18:27 UTC"
+   ],
+   [
+    "SERVER",
+    "CA01 (10.40.1.20), web enrolment"
+   ],
+   [
+    "REQUESTER",
+    "CORP\\DC02$"
+   ],
+   [
+    "CLIENT ADDRESS",
+    "10.40.12.90 (ROOM-3-PC)"
+   ],
+   [
+    "REAL ADDRESS OF DC02",
+    "10.10.1.12"
+   ],
+   [
+    "TEMPLATE",
+    "DomainController"
+   ],
+   [
+    "RESULT",
+    "issued, request 48812"
+   ]
+  ],
+  "hl": [
+   4,
+   5
+  ],
+  "obs": [
+   [
+    "HOST",
+    "CA01",
+    "web enrolment over plain HTTP, NTLM allowed"
+   ],
+   [
+    "CERT",
+    "48812",
+    "valid for one year, name DC02"
+   ],
+   [
+    "IP",
+    "10.40.12.90",
+    "the room PC of step 1"
+   ]
+  ],
+  "tasks": [
+   "Which two fields do not fit together?",
+   "Why does a new password for DC02 not help?",
+   "What closes this door for ever?"
+  ],
+  "view": {
+   "k": "timeline",
+   "t": "What happened, in order",
+   "l": "Events of this step from all sources.",
+   "win": "Case timeline · IR-0527",
+   "ev": [
+    [
+     "09:18:21",
+     "DC02",
+     "Outgoing connection to 10.40.12.90, caused by a remote call",
+     2
+    ],
+    [
+     "09:18:26",
+     "CA01",
+     "HTTP login as DC02$ from 10.40.12.90",
+     2
+    ],
+    [
+     "09:18:27",
+     "CA01",
+     "4886: request received, 4887: certificate issued",
+     2
+    ],
+    [
+     "09:20",
+     "SOC",
+     "Nobody asked for a new DC certificate",
+     0
+    ]
+   ]
+  },
+  "notice": "The account is DC02, but the address is the meeting room. Compare these two fields and the case is solved.",
+  "verdict": [
+   "TP",
+   "Relayed login of a DC used to get a certificate"
+  ],
+  "why": "The intruder made DC02 call the room PC and passed the login on to the web page of the CA. The CA saw a correct login and gave out a certificate in the name of a domain controller. With it he can log on as DC02 for one year, also after a password change.",
+  "path": [
+   [
+    "REVOKE",
+    "Certificate 48812 now, publish a new revocation list"
+   ],
+   [
+    "CLOSE",
+    "Web enrolment: HTTPS only and Extended Protection, or remove the role"
+   ],
+   [
+    "SIGN",
+    "Require SMB and LDAP signing, limit NTLM"
+   ],
+   [
+    "HUNT",
+    "All certificates since Monday: requester address against the real address"
+   ],
+   [
+    "ISOLATE",
+    "The room PC, if it is still online"
+   ]
+  ],
+  "mitre": [
+   "T1557.001 Name Resolution Poisoning and SMB Relay",
+   "T1187 Forced Authentication",
+   "T1649 Steal or Forge Authentication Certificates"
+  ],
+  "lesson": "For every certificate ask two questions: who is the name on it, and which address asked for it?",
+  "ar": "الحكم TP: الحساب DC02$ بس الـ IP بتاع جهاز الاجتماعات. ده NTLM relay على صفحة الـ CA وطلع شهادة باسم الـ DC صالحة سنة. لازم Revoke مش تغيير باسورد.",
+  "ed": "a",
+  "cat": "Operation Paper Key (AD: relay to certificate services)",
+  "tier": 2,
+  "n": 340,
+  "rawsrc": "IIS log · CA01",
+  "raw": [
+   "IIS 2026-11-19 09:18:26 POST /certsrv/certfnsh.asp 80 CORP\\DC02$ 10.40.12.90 200",
+   "Security 4887 RequestId=48812 Requester=CORP\\DC02$ Attributes=\"CertificateTemplate:DomainController\" Computer=CA01"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "The raw records",
+   "l": "Fictional training records, shortened.",
+   "win": "IIS log · CA01 · raw",
+   "lines": [
+    "IIS 2026-11-19 09:18:26 POST /certsrv/certfnsh.asp 80 CORP\\DC02$ 10.40.12.90 200",
+    "Security 4887 RequestId=48812 Requester=CORP\\DC02$ Attributes=\"CertificateTemplate:DomainController\" Computer=CA01"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "HIGH",
+  "rule": "PKI-0208 Certificate request over HTTP by a computer account",
+  "rel": [
+   [
+    "PK01",
+    "INCIDENT IR-0527"
+   ],
+   [
+    "PK03",
+    "INCIDENT IR-0527"
+   ]
+  ],
+  "ttp": [
+   [
+    "T1557.001",
+    "Credential Access",
+    "Name Resolution Poisoning and SMB Relay",
+    1
+   ],
+   [
+    "T1187",
+    "Credential Access",
+    "Forced Authentication",
+    1
+   ],
+   [
+    "T1649",
+    "Credential Access",
+    "Steal or Forge Authentication Certificates",
+    1
+   ]
+  ],
+  "grp": "Multi-alert Operations",
+  "tags": [
+   "L2",
+   "IIS log",
+   "Active Directory",
+   "Credential Access"
+  ],
+  "refs": [
+   "ip-10-10-1-12",
+   "ip-10-40-1-20",
+   "ip-10-40-12-90"
+  ],
+  "ir": "IR-0527"
+ },
+ {
+  "id": "PK03",
+  "title": "Paper Key 3/6: DC02 logs on from the second floor",
+  "lead": "Tier 3, Thursday 09:41. The certificate from step 2 is used.",
+  "src": "Security log · DCs",
+  "alert": [
+   [
+    "ALERT",
+    "AD-1411 Certificate logon of a computer account from a wrong address"
+   ],
+   [
+    "SEVERITY",
+    "CRITICAL"
+   ],
+   [
+    "TIME",
+    "2026-11-19 09:36:15 UTC"
+   ],
+   [
+    "ACCOUNT",
+    "DC02$"
+   ],
+   [
+    "PRE-AUTHENTICATION",
+    "16 (certificate)"
+   ],
+   [
+    "FROM",
+    "10.40.12.90"
+   ],
+   [
+    "THEN",
+    "replication request for 9 accounts"
+   ],
+   [
+    "CERTIFICATE",
+    "serial of request 48812"
+   ]
+  ],
+  "hl": [
+   4,
+   5
+  ],
+  "obs": [
+   [
+    "ACCOUNT",
+    "DC02$",
+    "may replicate, it is a real DC account"
+   ],
+   [
+    "CERT",
+    "48812",
+    "not yet revoked at 09:36"
+   ],
+   [
+    "OBJECTS",
+    "krbtgt, 4 admins, 4 service accounts",
+    "read"
+   ]
+  ],
+  "tasks": [
+   "Why was the DCSync rule silent?",
+   "How do you improve the rule in one line?",
+   "Which secrets are lost?"
+  ],
+  "view": {
+   "k": "timeline",
+   "t": "What happened, in order",
+   "l": "Events of this step from all sources.",
+   "win": "Case timeline · IR-0527",
+   "ev": [
+    [
+     "09:36:15",
+     "DC01",
+     "4768 DC02$, certificate logon, from 10.40.12.90",
+     2
+    ],
+    [
+     "09:37:02",
+     "DC01",
+     "4662 replication for krbtgt",
+     2
+    ],
+    [
+     "09:37:20",
+     "DC01",
+     "8 more accounts read",
+     2
+    ],
+    [
+     "09:39",
+     "SOC",
+     "The normal DCSync rule is silent: the account is a DC",
+     1
+    ]
+   ]
+  },
+  "notice": "The DCSync rule excludes accounts of domain controllers. The intruder uses exactly such an account.",
+  "verdict": [
+   "TP",
+   "DCSync hidden behind the name of a real DC"
+  ],
+  "why": "The name is right, the address is wrong. Nine secrets left, also krbtgt. A rule that trusts a name and does not look at the address is blind here.",
+  "path": [
+   [
+    "REVOKE",
+    "The certificate, and reset the password of DC02$ two times"
+   ],
+   [
+    "RULE",
+    "Compare the source address with the list of DCs, never only the name"
+   ],
+   [
+    "RECOVER",
+    "krbtgt two times, the eight other accounts now"
+   ],
+   [
+    "CHECK",
+    "Is DC02 itself clean? Build the evidence before you trust it"
+   ],
+   [
+    "HUNT",
+    "Every 4768 with type 16 and an address outside the server network"
+   ]
+  ],
+  "mitre": [
+   "T1649 Steal or Forge Authentication Certificates",
+   "T1550.003 Pass the Ticket",
+   "T1003.006 DCSync"
+  ],
+  "lesson": "Write exceptions with two conditions: the right name AND the right address.",
+  "ar": "الحكم TP: الـ rule بتستثني حسابات الـ DCs، والمهاجم داخل باسم DC02$ بالشهادة بس من IP غلط. اكتب الاستثناء بشرطين: الاسم والعنوان.",
+  "ed": "a",
+  "cat": "Operation Paper Key (AD: relay to certificate services)",
+  "tier": 3,
+  "n": 341,
+  "rawsrc": "Security log · DCs",
+  "raw": [
+   "Security 4768 TargetUserName=DC02$ PreAuthType=16 CertIssuerName=CORP-CA01 CertSerialNumber=61000BEA7C IpAddress=::ffff:10.40.12.90",
+   "Security 4662 SubjectUserName=DC02$ Properties=\"{1131f6ad-9c07-11d1-f79f-00c04fc2dcd2}\" Computer=DC01"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "The raw records",
+   "l": "Fictional training records, shortened.",
+   "win": "Security log · DCs · raw",
+   "lines": [
+    "Security 4768 TargetUserName=DC02$ PreAuthType=16 CertIssuerName=CORP-CA01 CertSerialNumber=61000BEA7C IpAddress=::ffff:10.40.12.90",
+    "Security 4662 SubjectUserName=DC02$ Properties=\"{1131f6ad-9c07-11d1-f79f-00c04fc2dcd2}\" Computer=DC01"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "CRITICAL",
+  "rule": "AD-1411 Certificate logon of a computer account from a wrong address",
+  "rel": [
+   [
+    "PK02",
+    "INCIDENT IR-0527"
+   ],
+   [
+    "PK04",
+    "INCIDENT IR-0527"
+   ]
+  ],
+  "ttp": [
+   [
+    "T1649",
+    "Credential Access",
+    "Steal or Forge Authentication Certificates",
+    1
+   ],
+   [
+    "T1550.003",
+    "Lateral Movement",
+    "Pass the Ticket",
+    1
+   ],
+   [
+    "T1003.006",
+    "Credential Access",
+    "DCSync",
+    1
+   ]
+  ],
+  "grp": "Multi-alert Operations",
+  "tags": [
+   "L3",
+   "Security log",
+   "Active Directory",
+   "Credential Access",
+   "Lateral Movement"
+  ],
+  "refs": [
+   "host-dc02",
+   "ip-10-40-12-90"
+  ],
+  "ir": "IR-0527"
+ },
+ {
+  "id": "PK04",
+  "title": "Paper Key 4/6: the template that changed for eleven minutes",
+  "lead": "Tier 2, Thursday 11:15. A certificate template was wide open, but only for eleven minutes.",
+  "src": "Security log · CA01",
+  "alert": [
+   [
+    "ALERT",
+    "PKI-0215 Certificate template changed"
+   ],
+   [
+    "SEVERITY",
+    "HIGH"
+   ],
+   [
+    "TIME",
+    "2026-11-19 10:52:00 UTC"
+   ],
+   [
+    "OBJECT",
+    "Template \"UserOffice\""
+   ],
+   [
+    "CHANGE 1",
+    "requester may choose the name on the certificate (10:52)"
+   ],
+   [
+    "CHANGE 2",
+    "set back (11:03)"
+   ],
+   [
+    "ACTOR",
+    "CORP\\adm_wael, one of the nine accounts"
+   ],
+   [
+    "ISSUED BETWEEN",
+    "3 certificates"
+   ]
+  ],
+  "hl": [
+   4,
+   5
+  ],
+  "obs": [
+   [
+    "TEMPLATE",
+    "UserOffice",
+    "every user may enrol"
+   ],
+   [
+    "CERT",
+    "48830",
+    "requested by h.lotfy, name on it: Administrator"
+   ],
+   [
+    "ACCOUNT",
+    "adm_wael",
+    "secret was read in step 3"
+   ]
+  ],
+  "tasks": [
+   "Why does an audit of today find nothing?",
+   "Which certificate is dangerous, and how do you see it?",
+   "What survives a password reset?"
+  ],
+  "view": {
+   "k": "timeline",
+   "t": "What happened, in order",
+   "l": "Events of this step from all sources.",
+   "win": "Case timeline · IR-0527",
+   "ev": [
+    [
+     "10:52",
+     "DC01",
+     "5136: msPKI-Certificate-Name-Flag changed by adm_wael",
+     2
+    ],
+    [
+     "10:55",
+     "CA01",
+     "4887: request 48830, requester h.lotfy, name Administrator",
+     2
+    ],
+    [
+     "11:03",
+     "DC01",
+     "The flag is set back",
+     2
+    ],
+    [
+     "11:05",
+     "CA01",
+     "Two normal requests of other users",
+     0
+    ]
+   ]
+  },
+  "notice": "If you look at the template now, it is clean. Only the log of changes shows the eleven minutes.",
+  "verdict": [
+   "TP",
+   "Certificate made for the domain administrator, as a second key"
+  ],
+  "why": "He opened the template, took a certificate with the name Administrator, and closed it again. It stays valid after all password resets. This is his insurance for the day when you throw him out.",
+  "path": [
+   [
+    "REVOKE",
+    "48830, and check the two others with their users"
+   ],
+   [
+    "DISABLE",
+    "adm_wael and h.lotfy"
+   ],
+   [
+    "LIST",
+    "All certificates where the requester and the name are different, one year back"
+   ],
+   [
+    "PROTECT",
+    "Only the PKI team may edit templates"
+   ],
+   [
+    "DETECT",
+    "Alert on 5136 under \"Certificate Templates\""
+   ]
+  ],
+  "mitre": [
+   "T1649 Steal or Forge Authentication Certificates",
+   "T1098 Account Manipulation"
+  ],
+  "lesson": "The present state can be clean while the damage is done. Read the changes, not only the settings.",
+  "ar": "الحكم TP: الـ template اتفتح 11 دقيقة واتقفل، وفي النص طلع شهادة باسم Administrator. الشهادة بتعيش بعد تغيير الباسورد، فلازم Revoke.",
+  "ed": "a",
+  "cat": "Operation Paper Key (AD: relay to certificate services)",
+  "tier": 2,
+  "n": 342,
+  "rawsrc": "Security log · CA01",
+  "raw": [
+   "Security 5136 ObjectDN=\"CN=UserOffice,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=corp,DC=example\" AttributeLDAPDisplayName=msPKI-Certificate-Name-Flag AttributeValue=1 SubjectUserName=adm_wael",
+   "Security 4887 RequestId=48830 Requester=CORP\\h.lotfy SubjectAlternativeName=\"upn=administrator@corp.example\""
+  ],
+  "view2": {
+   "k": "code",
+   "t": "The raw records",
+   "l": "Fictional training records, shortened.",
+   "win": "Security log · CA01 · raw",
+   "lines": [
+    "Security 5136 ObjectDN=\"CN=UserOffice,CN=Certificate Templates,CN=Public Key Services,CN=Services,CN=Configuration,DC=corp,DC=example\" AttributeLDAPDisplayName=msPKI-Certificate-Name-Flag AttributeValue=1 SubjectUserName=adm_wael",
+    "Security 4887 RequestId=48830 Requester=CORP\\h.lotfy SubjectAlternativeName=\"upn=administrator@corp.example\""
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "HIGH",
+  "rule": "PKI-0215 Certificate template changed",
+  "rel": [
+   [
+    "PK03",
+    "INCIDENT IR-0527"
+   ],
+   [
+    "PK05",
+    "INCIDENT IR-0527"
+   ]
+  ],
+  "ttp": [
+   [
+    "T1649",
+    "Credential Access",
+    "Steal or Forge Authentication Certificates",
+    1
+   ],
+   [
+    "T1098",
+    "Persistence",
+    "Account Manipulation",
+    1
+   ]
+  ],
+  "grp": "Multi-alert Operations",
+  "tags": [
+   "L2",
+   "Security log",
+   "Active Directory",
+   "Credential Access",
+   "Persistence"
+  ],
+  "refs": [
+   "usr-adm-wael"
+  ],
+  "ir": "IR-0527"
+ },
+ {
+  "id": "PK05",
+  "title": "Paper Key 5/6: the second relay alarm, one hour later",
+  "lead": "Tier 1, Thursday 12:20. The same rule fires again. Everybody is nervous.",
+  "src": "Vulnerability scanner",
+  "alert": [
+   [
+    "ALERT",
+    "PKI-0208 Certificate request over HTTP by a computer account"
+   ],
+   [
+    "SEVERITY",
+    "MEDIUM"
+   ],
+   [
+    "TIME",
+    "2026-11-19 12:11:50 UTC"
+   ],
+   [
+    "SERVER",
+    "CA01"
+   ],
+   [
+    "REQUESTER",
+    "CORP\\SRV-MDM-01$"
+   ],
+   [
+    "CLIENT ADDRESS",
+    "10.40.2.31"
+   ],
+   [
+    "REAL ADDRESS OF SRV-MDM-01",
+    "10.40.2.31"
+   ],
+   [
+    "TEMPLATE",
+    "MDM-Device"
+   ],
+   [
+    "HISTORY",
+    "every Thursday at 12:10 since March"
+   ]
+  ],
+  "hl": [
+   5,
+   6
+  ],
+  "obs": [
+   [
+    "HOST",
+    "SRV-MDM-01",
+    "the server for company phones"
+   ],
+   [
+    "IP",
+    "10.40.2.31",
+    "fits the DNS entry"
+   ],
+   [
+    "TICKET",
+    "CHG-2291",
+    "renewal job, approved in March"
+   ]
+  ],
+  "tasks": [
+   "What is the one check that separates step 2 from step 5?",
+   "How do you tune the rule without going blind?",
+   "Whom do you inform, and why?"
+  ],
+  "view": {
+   "k": "timeline",
+   "t": "What happened, in order",
+   "l": "Events of this step from all sources.",
+   "win": "Case timeline · IR-0527",
+   "ev": [
+    [
+     "12:10:00",
+     "SRV-MDM-01",
+     "The weekly job starts",
+     0
+    ],
+    [
+     "12:11:50",
+     "CA01",
+     "4887: certificate issued",
+     0
+    ],
+    [
+     "12:12",
+     "SIEM",
+     "PKI-0208 fires",
+     1
+    ]
+   ]
+  },
+  "notice": "Do the same check as in step 2: name against address. This time they fit.",
+  "verdict": [
+   "FP",
+   "False positive: the weekly renewal of the phone server"
+  ],
+  "why": "The account and the address belong together, the template is right, the time is the same every Thursday, and there is a change ticket. The rule is still good, it only needs the comparison of name and address.",
+  "path": [
+   [
+    "COMPARE",
+    "Requester address with the DNS entry of the computer"
+   ],
+   [
+    "CONFIRM",
+    "Change ticket and history"
+   ],
+   [
+    "CLOSE",
+    "False positive, with the reason"
+   ],
+   [
+    "TUNE",
+    "Fire only when name and address do not fit"
+   ],
+   [
+    "PLAN",
+    "The job uses the page that will be closed: tell the phone team about the new way"
+   ]
+  ],
+  "mitre": [],
+  "lesson": "In the middle of an incident, a false alarm still needs the same three checks. Fear is not evidence.",
+  "ar": "الحكم FP: نفس الـ rule، بس هنا الاسم والـ IP بتوع نفس السيرفر وفيه change ticket ونفس الميعاد كل خميس. ظبط الـ rule تقارن الاسم بالعنوان.",
+  "ed": "a",
+  "cat": "Operation Paper Key (AD: relay to certificate services)",
+  "tier": 1,
+  "n": 343,
+  "rawsrc": "Vulnerability scanner",
+  "raw": [
+   "IIS 2026-11-19 12:11:50 POST /certsrv/certfnsh.asp 80 CORP\\SRV-MDM-01$ 10.40.2.31 200",
+   "Security 4887 RequestId=48841 Requester=CORP\\SRV-MDM-01$ Attributes=\"CertificateTemplate:MDM-Device\""
+  ],
+  "view2": {
+   "k": "code",
+   "t": "The raw records",
+   "l": "Fictional training records, shortened.",
+   "win": "Vulnerability scanner · raw",
+   "lines": [
+    "IIS 2026-11-19 12:11:50 POST /certsrv/certfnsh.asp 80 CORP\\SRV-MDM-01$ 10.40.2.31 200",
+    "Security 4887 RequestId=48841 Requester=CORP\\SRV-MDM-01$ Attributes=\"CertificateTemplate:MDM-Device\""
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "MEDIUM",
+  "rule": "PKI-0208 Certificate request over HTTP by a computer account",
+  "rel": [
+   [
+    "PK04",
+    "INCIDENT IR-0527"
+   ],
+   [
+    "PK06",
+    "INCIDENT IR-0527"
+   ]
+  ],
+  "ttp": [],
+  "grp": "Multi-alert Operations",
+  "tags": [
+   "L1",
+   "Vulnerability scanner",
+   "Active Directory"
+  ],
+  "refs": [
+   "ip-10-40-2-31"
+  ],
+  "ir": "IR-0527"
+ },
+ {
+  "id": "PK06",
+  "title": "Paper Key 6/6: is the certificate authority still ours?",
+  "lead": "Tier 3, Thursday 15:00. Management asks one question: can we still trust our own certificates?",
+  "src": "IMS",
+  "alert": [
+   [
+    "ALERT",
+    "IR-0527 Decision about the certificate authority"
+   ],
+   [
+    "SEVERITY",
+    "CRITICAL"
+   ],
+   [
+    "TIME",
+    "2026-11-19 15:00:00 UTC"
+   ],
+   [
+    "KNOWN",
+    "2 bad certificates, both revoked"
+   ],
+   [
+    "OPEN",
+    "Was the private key of the CA copied?"
+   ],
+   [
+    "LOGONS ON CA01",
+    "adm_wael at 10:49, for 3 minutes"
+   ],
+   [
+    "KEY STORE",
+    "software, not a hardware module"
+   ],
+   [
+    "OPTIONS",
+    "keep, renew, or build new"
+   ]
+  ],
+  "hl": [
+   4
+  ],
+  "obs": [
+   [
+    "HOST",
+    "CA01",
+    "no EDR agent"
+   ],
+   [
+    "LOG",
+    "5059 / 5058",
+    "key file operation events, need audit \"Other System Events\""
+   ],
+   [
+    "ACCOUNT",
+    "adm_wael",
+    "was local administrator on CA01"
+   ]
+  ],
+  "tasks": [
+   "What does event 4876 change in this case?",
+   "Why is revoking not enough?",
+   "Which servers belong to tier 0 in your company?"
+  ],
+  "view": {
+   "k": "timeline",
+   "t": "What happened, in order",
+   "l": "Events of this step from all sources.",
+   "win": "Case timeline · IR-0527",
+   "ev": [
+    [
+     "10:49",
+     "CA01",
+     "4624 type 3, adm_wael",
+     2
+    ],
+    [
+     "10:50",
+     "CA01",
+     "4876: backup of the CA started",
+     2
+    ],
+    [
+     "10:51",
+     "CA01",
+     "4877: backup finished",
+     2
+    ],
+    [
+     "15:40",
+     "IR",
+     "Decision: treat the CA key as stolen",
+     1
+    ]
+   ]
+  },
+  "notice": "Event 4876 is a backup of the CA. A backup can contain the private key. Nobody planned a backup at 10:50.",
+  "verdict": [
+   "TPC",
+   "CA key must be seen as stolen: new CA, old one removed from trust"
+  ],
+  "why": "Who has the key of the CA can write any certificate by himself, and no log of the CA will show it. Revoking single certificates does not help against that. The only safe answer is a new CA, and to take the old one out of the NTAuth store.",
+  "path": [
+   [
+    "DECIDE",
+    "New CA with the key in hardware, old CA out of the trust"
+   ],
+   [
+    "ORDER",
+    "First new certificates for DCs and VPN, then remove the old CA"
+   ],
+   [
+    "RECOVER",
+    "krbtgt two times, nine accounts, DC02$"
+   ],
+   [
+    "TIER",
+    "CA servers belong to tier 0: own admins, EDR, no web page"
+   ],
+   [
+    "REPORT",
+    "Root causes: name broadcast on, web enrolment on HTTP, NTLM allowed, CA without EDR"
+   ]
+  ],
+  "mitre": [
+   "T1649 Steal or Forge Authentication Certificates",
+   "T1552.004 Private Keys"
+  ],
+  "lesson": "A certificate authority is a domain controller with another name. Protect it the same way.",
+  "ar": "حدث 4876 معناه backup للـ CA وممكن يكون فيه الـ private key. اعتبره مسروق: CA جديدة، والقديمة تطلع من الـ trust. الـ CA زيها زي الـ DC بالظبط.",
+  "ed": "a",
+  "cat": "Operation Paper Key (AD: relay to certificate services)",
+  "tier": 3,
+  "n": 344,
+  "rawsrc": "IMS",
+  "raw": [
+   "Security 4624 LogonType=3 TargetUserName=adm_wael IpAddress=10.40.12.90 Computer=CA01",
+   "Security 4876 BackupType=1 Computer=CA01 SubjectUserName=adm_wael",
+   "Security 4877 Computer=CA01"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "The raw records",
+   "l": "Fictional training records, shortened.",
+   "win": "IMS · raw",
+   "lines": [
+    "Security 4624 LogonType=3 TargetUserName=adm_wael IpAddress=10.40.12.90 Computer=CA01",
+    "Security 4876 BackupType=1 Computer=CA01 SubjectUserName=adm_wael",
+    "Security 4877 Computer=CA01"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "CRITICAL",
+  "rule": "IR-0527 Decision about the certificate authority",
+  "rel": [
+   [
+    "PK05",
+    "INCIDENT IR-0527"
+   ]
+  ],
+  "ttp": [
+   [
+    "T1649",
+    "Credential Access",
+    "Steal or Forge Authentication Certificates",
+    1
+   ],
+   [
+    "T1552.004",
+    "Credential Access",
+    "Private Keys",
+    1
+   ]
+  ],
+  "grp": "Multi-alert Operations",
+  "tags": [
+   "L3",
+   "IMS",
+   "Active Directory",
+   "Credential Access"
+  ],
+  "refs": [
+   "usr-adm-wael"
+  ],
+  "ir": "IR-0527"
+ },
+ {
+  "id": "SP01",
+  "title": "Silent Print 1/6: the old print server has a new guest",
+  "lead": "Tier 1, Monday 07:58. An old server that everybody forgot gets an administrator from the night.",
+  "src": "Security log",
+  "alert": [
+   [
+    "ALERT",
+    "WIN-0612 Local administrator logon outside working hours"
+   ],
+   [
+    "SEVERITY",
+    "MEDIUM"
+   ],
+   [
+    "TIME",
+    "2026-11-30 03:12:00 UTC"
+   ],
+   [
+    "HOST",
+    "PRN-OLD-01 (10.40.5.9), Windows Server 2012 R2"
+   ],
+   [
+    "USER",
+    "PRN-OLD-01\\helpdesk (local account)"
+   ],
+   [
+    "FROM",
+    "WS-LOG-14 (10.40.8.44)"
+   ],
+   [
+    "TIME OF LOGON",
+    "03:12"
+   ],
+   [
+    "EDR AGENT",
+    "not installed"
+   ]
+  ],
+  "hl": [
+   4,
+   5
+  ],
+  "obs": [
+   [
+    "ACCOUNT",
+    "helpdesk",
+    "same password on 140 PCs, no LAPS"
+   ],
+   [
+    "HOST",
+    "WS-LOG-14",
+    "a warehouse PC that is on all night"
+   ],
+   [
+    "HOST",
+    "PRN-OLD-01",
+    "no updates since 2023"
+   ]
+  ],
+  "tasks": [
+   "What is dangerous about the account \"helpdesk\"?",
+   "Why must you save the logs before anything else?",
+   "What do you check next in Active Directory?"
+  ],
+  "view": {
+   "k": "timeline",
+   "t": "What happened, in order",
+   "l": "Events of this step from all sources.",
+   "win": "Case timeline · IR-0602",
+   "ev": [
+    [
+     "03:10",
+     "WS-LOG-14",
+     "4 failed logons on other servers, account helpdesk",
+     1
+    ],
+    [
+     "03:12",
+     "PRN-OLD-01",
+     "4624 type 3, helpdesk, elevated token",
+     2
+    ],
+    [
+     "03:13",
+     "PRN-OLD-01",
+     "7045: new service with a random name",
+     2
+    ],
+    [
+     "07:58",
+     "SOC",
+     "First person looks at the alert",
+     1
+    ]
+   ]
+  },
+  "notice": "A local account that works on many computers is one key for many doors. And nobody was looking for almost five hours.",
+  "verdict": [
+   "TP",
+   "Intruder on a forgotten server with a shared local password"
+  ],
+  "why": "A warehouse PC used the shared local administrator at 03:12 and installed a service with a random name. The server has no EDR, so the event log is the only witness.",
+  "path": [
+   [
+    "ISOLATE",
+    "PRN-OLD-01 and WS-LOG-14 on the switch"
+   ],
+   [
+    "EVIDENCE",
+    "Export the logs of the old server first, it keeps only two days"
+   ],
+   [
+    "SCOPE",
+    "Where else did \"helpdesk\" log on by NTLM since Friday?"
+   ],
+   [
+    "FIX",
+    "LAPS for all PCs: one password for each computer"
+   ],
+   [
+    "ASK",
+    "Is this server special in the directory? Look at its account"
+   ]
+  ],
+  "mitre": [
+   "T1078.003 Local Accounts",
+   "T1569.002 Service Execution",
+   "T1021.002 SMB/Windows Admin Shares"
+  ],
+  "lesson": "The computer nobody owns is the computer the intruder wants.",
+  "ar": "الحكم TP: حساب local اسمه helpdesk بنفس الباسورد على 140 جهاز، دخل السيرفر القديم 3 الفجر وعمل service باسم عشوائي. الحل الدايم LAPS.",
+  "ed": "a",
+  "cat": "Operation Silent Print (AD: delegation and a false domain controller)",
+  "tier": 1,
+  "n": 345,
+  "rawsrc": "Security log",
+  "raw": [
+   "Security 4624 LogonType=3 TargetUserName=helpdesk TargetDomainName=PRN-OLD-01 IpAddress=10.40.8.44 AuthenticationPackageName=NTLM",
+   "System 7045 ServiceName=kQzLrV ImagePath=%SystemRoot%\\kQzLrV.exe AccountName=LocalSystem"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "The raw records",
+   "l": "Fictional training records, shortened.",
+   "win": "Security log · raw",
+   "lines": [
+    "Security 4624 LogonType=3 TargetUserName=helpdesk TargetDomainName=PRN-OLD-01 IpAddress=10.40.8.44 AuthenticationPackageName=NTLM",
+    "System 7045 ServiceName=kQzLrV ImagePath=%SystemRoot%\\kQzLrV.exe AccountName=LocalSystem"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "MEDIUM",
+  "rule": "WIN-0612 Local administrator logon outside working hours",
+  "rel": [
+   [
+    "SP02",
+    "INCIDENT IR-0602"
+   ]
+  ],
+  "ttp": [
+   [
+    "T1078.003",
+    "Stealth",
+    "Local Accounts",
+    1
+   ],
+   [
+    "T1569.002",
+    "Execution",
+    "Service Execution",
+    1
+   ],
+   [
+    "T1021.002",
+    "Lateral Movement",
+    "SMB/Windows Admin Shares",
+    1
+   ]
+  ],
+  "grp": "Multi-alert Operations",
+  "tags": [
+   "L1",
+   "Security log",
+   "Active Directory",
+   "Stealth",
+   "Execution"
+  ],
+  "refs": [
+   "host-prn-old-01",
+   "host-ws-log-14",
+   "ip-10-40-5-9",
+   "ip-10-40-8-44"
+  ],
+  "ir": "IR-0602"
+ },
+ {
+  "id": "SP02",
+  "title": "Silent Print 2/6: why this server is worth more than it looks",
+  "lead": "Tier 2, Monday 09:05. You open the computer account of the old print server and read one setting.",
+  "src": "Security log · DCs",
+  "alert": [
+   [
+    "ALERT",
+    "AD-1320 Domain controller logged on to a server with unconstrained delegation"
+   ],
+   [
+    "SEVERITY",
+    "CRITICAL"
+   ],
+   [
+    "TIME",
+    "2026-11-30 03:26:41 UTC"
+   ],
+   [
+    "SERVER",
+    "PRN-OLD-01"
+   ],
+   [
+    "SETTING",
+    "Trusted for delegation to any service (since 2014)"
+   ],
+   [
+    "VISITOR",
+    "DC01$, logon type 3 at 03:26"
+   ],
+   [
+    "NORMAL",
+    "a DC never connects to a print server"
+   ],
+   [
+    "SPOOLER ON DC01",
+    "running"
+   ]
+  ],
+  "hl": [
+   4,
+   5
+  ],
+  "obs": [
+   [
+    "ACCOUNT",
+    "PRN-OLD-01$",
+    "UserAccountControl contains 0x80000"
+   ],
+   [
+    "ACCOUNT",
+    "DC01$",
+    "its ticket stays in the memory of the server"
+   ],
+   [
+    "SERVICE",
+    "Print Spooler on DC01",
+    "can be asked to call back"
+   ]
+  ],
+  "tasks": [
+   "What does the flag 0x80000 mean?",
+   "Why does a DC visit a print server?",
+   "Which two settings remove this risk?"
+  ],
+  "view": {
+   "k": "timeline",
+   "t": "What happened, in order",
+   "l": "Events of this step from all sources.",
+   "win": "Case timeline · IR-0602",
+   "ev": [
+    [
+     "03:26:38",
+     "DC01",
+     "A remote call to the print service, from 10.40.5.9",
+     2
+    ],
+    [
+     "03:26:41",
+     "PRN-OLD-01",
+     "4624 type 3, DC01$",
+     2
+    ],
+    [
+     "03:26:41",
+     "DC01",
+     "4769 for PRN-OLD-01$, ticket may be forwarded",
+     2
+    ],
+    [
+     "03:27",
+     "PRN-OLD-01",
+     "Access to the ticket memory of the system",
+     2
+    ]
+   ]
+  },
+  "notice": "\"Trusted for delegation\" means: everybody who logs on here leaves his full ticket. The intruder only has to make a domain controller visit.",
+  "verdict": [
+   "TP",
+   "Ticket of a domain controller caught on a server with unconstrained delegation"
+  ],
+  "why": "The setting from 2014 keeps the tickets of all visitors. The old print server called DC01, DC01 answered with its own login, and its ticket stayed in memory. Who has it can act as DC01.",
+  "path": [
+   [
+    "STOP",
+    "Isolate the server, take the setting away from its account"
+   ],
+   [
+    "RENEW",
+    "Reset DC01$ two times, tickets live for ten hours"
+   ],
+   [
+    "SPOOLER",
+    "Switch the print service off on all DCs today"
+   ],
+   [
+    "LIST",
+    "All computers and users with unconstrained delegation: only DCs may have it"
+   ],
+   [
+    "PROTECT",
+    "Admins into \"Protected Users\" and \"cannot be delegated\""
+   ],
+   [
+    "HUNT",
+    "Replication with the name of DC01 but from a wrong address"
+   ]
+  ],
+  "mitre": [
+   "T1187 Forced Authentication",
+   "T1558 Steal or Forge Kerberos Tickets",
+   "T1550.003 Pass the Ticket"
+  ],
+  "lesson": "Unconstrained delegation turns any server into a trap for tickets. The list of such servers must contain only DCs.",
+  "ar": "الحكم TP: السيرفر عليه unconstrained delegation من 2014، يعني أي حد يدخله بيسيب تذكرته كاملة. المهاجم خلّى الـ DC يكلمه وأخد تذكرته. اقفل الـ Spooler على الـ DCs.",
+  "ed": "a",
+  "cat": "Operation Silent Print (AD: delegation and a false domain controller)",
+  "tier": 2,
+  "n": 346,
+  "rawsrc": "Security log · DCs",
+  "raw": [
+   "Security 4624 LogonType=3 TargetUserName=DC01$ TargetDomainName=CORP IpAddress=10.10.1.207 Computer=PRN-OLD-01",
+   "Security 5145 ShareName=\\\\*\\IPC$ RelativeTargetName=spoolss IpAddress=10.40.5.9 Computer=DC01",
+   "AD attribute userAccountControl=0x81020 sAMAccountName=PRN-OLD-01$"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "The raw records",
+   "l": "Fictional training records, shortened.",
+   "win": "Security log · DCs · raw",
+   "lines": [
+    "Security 4624 LogonType=3 TargetUserName=DC01$ TargetDomainName=CORP IpAddress=10.10.1.207 Computer=PRN-OLD-01",
+    "Security 5145 ShareName=\\\\*\\IPC$ RelativeTargetName=spoolss IpAddress=10.40.5.9 Computer=DC01",
+    "AD attribute userAccountControl=0x81020 sAMAccountName=PRN-OLD-01$"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "CRITICAL",
+  "rule": "AD-1320 Domain controller logged on to a server with unconstrained delegation",
+  "rel": [
+   [
+    "SP01",
+    "INCIDENT IR-0602"
+   ],
+   [
+    "SP03",
+    "INCIDENT IR-0602"
+   ]
+  ],
+  "ttp": [
+   [
+    "T1187",
+    "Credential Access",
+    "Forced Authentication",
+    1
+   ],
+   [
+    "T1558",
+    "Credential Access",
+    "Steal or Forge Kerberos Tickets",
+    1
+   ],
+   [
+    "T1550.003",
+    "Lateral Movement",
+    "Pass the Ticket",
+    1
+   ]
+  ],
+  "grp": "Multi-alert Operations",
+  "tags": [
+   "L2",
+   "Security log",
+   "Active Directory",
+   "Credential Access",
+   "Lateral Movement"
+  ],
+  "refs": [
+   "host-dc01",
+   "host-prn-old-01"
+  ],
+  "ir": "IR-0602"
+ },
+ {
+  "id": "SP03",
+  "title": "Silent Print 3/6: a domain controller that lived for 90 seconds",
+  "lead": "Tier 3, Monday 10:20. The list of domain controllers is normal: DC01 and DC02. But at 03:51 there were three.",
+  "src": "NDR + Security log",
+  "alert": [
+   [
+    "ALERT",
+    "AD-1330 New domain controller object in the configuration"
+   ],
+   [
+    "SEVERITY",
+    "CRITICAL"
+   ],
+   [
+    "TIME",
+    "2026-11-30 03:51:07 UTC"
+   ],
+   [
+    "NEW OBJECT",
+    "CN=WS-LOG-14 under Sites\\HQ\\Servers"
+   ],
+   [
+    "LIFE TIME",
+    "90 seconds"
+   ],
+   [
+    "ACTOR",
+    "DC01$ (stolen ticket)"
+   ],
+   [
+    "CHANGE PUSHED",
+    "2 attributes on 1 user"
+   ],
+   [
+    "LOG OF CHANGES",
+    "no 5136 for this user"
+   ]
+  ],
+  "hl": [
+   3,
+   4
+  ],
+  "obs": [
+   [
+    "HOST",
+    "WS-LOG-14",
+    "a warehouse PC, not a server"
+   ],
+   [
+    "SPN",
+    "GC/WS-LOG-14",
+    "service name that only a DC has"
+   ],
+   [
+    "USER",
+    "m.sabry",
+    "the user that was changed"
+   ]
+  ],
+  "tasks": [
+   "Why does he need to be a DC?",
+   "Which three events are the only trace?",
+   "Where do you see what was changed?"
+  ],
+  "view": {
+   "k": "timeline",
+   "t": "What happened, in order",
+   "l": "Events of this step from all sources.",
+   "win": "Case timeline · IR-0602",
+   "ev": [
+    [
+     "03:51:07",
+     "DC02",
+     "5137: server object WS-LOG-14 created in the site HQ",
+     2
+    ],
+    [
+     "03:51:20",
+     "DC02",
+     "4742: WS-LOG-14$ gets the service name of a DC",
+     2
+    ],
+    [
+     "03:51:55",
+     "DC01",
+     "4929 / 4928: replication partner added and removed",
+     2
+    ],
+    [
+     "03:52:37",
+     "DC02",
+     "5141: server object deleted",
+     2
+    ]
+   ]
+  },
+  "notice": "Changes that come by replication are not written as \"changed by\". That is why he became a DC for 90 seconds: to write without a trace.",
+  "verdict": [
+   "TP",
+   "Rogue domain controller pushed a silent change"
+  ],
+  "why": "A warehouse PC registered itself as a domain controller, sent changes by replication and removed itself. The normal change log is empty. Only the three signs of the registration are left.",
+  "path": [
+   [
+    "COMPARE",
+    "Read the replication metadata of m.sabry: which attributes changed at 03:51?"
+   ],
+   [
+    "UNDO",
+    "Set them back from the backup"
+   ],
+   [
+    "HUNT",
+    "Every 5137 and 5141 under CN=Sites in the last 90 days"
+   ],
+   [
+    "DETECT",
+    "Alert: SPN \"GC/\" or the replication GUID on a computer that is not a DC"
+   ],
+   [
+    "RECOVER",
+    "Domain recovery with krbtgt two times"
+   ]
+  ],
+  "mitre": [
+   "T1207 Rogue Domain Controller",
+   "T1078.002 Domain Accounts"
+  ],
+  "lesson": "No change log does not mean no change. The replication metadata remembers.",
+  "ar": "الحكم TP: DCShadow. جهاز في المخزن سجّل نفسه DC لمدة 90 ثانية وكتب تعديل عن طريق الـ replication عشان ميظهرش في 5136. دور في الـ replication metadata.",
+  "ed": "a",
+  "cat": "Operation Silent Print (AD: delegation and a false domain controller)",
+  "tier": 3,
+  "n": 347,
+  "rawsrc": "NDR + Security log",
+  "raw": [
+   "Security 5137 ObjectDN=\"CN=WS-LOG-14,CN=Servers,CN=HQ,CN=Sites,CN=Configuration,DC=corp,DC=example\" SubjectUserName=DC01$",
+   "Security 4742 TargetUserName=WS-LOG-14$ ServicePrincipalNames=\"GC/WS-LOG-14.corp.example/corp.example\"",
+   "Security 4928 SourceAddr=10.40.8.44 DestinationDRA=\"CN=NTDS Settings,CN=DC01\""
+  ],
+  "view2": {
+   "k": "code",
+   "t": "The raw records",
+   "l": "Fictional training records, shortened.",
+   "win": "NDR + Security log · raw",
+   "lines": [
+    "Security 5137 ObjectDN=\"CN=WS-LOG-14,CN=Servers,CN=HQ,CN=Sites,CN=Configuration,DC=corp,DC=example\" SubjectUserName=DC01$",
+    "Security 4742 TargetUserName=WS-LOG-14$ ServicePrincipalNames=\"GC/WS-LOG-14.corp.example/corp.example\"",
+    "Security 4928 SourceAddr=10.40.8.44 DestinationDRA=\"CN=NTDS Settings,CN=DC01\""
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "CRITICAL",
+  "rule": "AD-1330 New domain controller object in the configuration",
+  "rel": [
+   [
+    "SP02",
+    "INCIDENT IR-0602"
+   ],
+   [
+    "SP04",
+    "INCIDENT IR-0602"
+   ]
+  ],
+  "ttp": [
+   [
+    "T1207",
+    "Defense Impairment",
+    "Rogue Domain Controller",
+    1
+   ],
+   [
+    "T1078.002",
+    "Stealth",
+    "Domain Accounts",
+    1
+   ]
+  ],
+  "grp": "Multi-alert Operations",
+  "tags": [
+   "L3",
+   "NDR",
+   "Active Directory",
+   "Defense Impairment",
+   "Stealth"
+  ],
+  "refs": [
+   "host-dc01",
+   "host-ws-log-14"
+  ],
+  "ir": "IR-0602"
+ },
+ {
+  "id": "SP04",
+  "title": "Silent Print 4/6: a normal user with a strange past",
+  "lead": "Tier 3, Monday 11:30. You compare m.sabry of today with m.sabry of last week.",
+  "src": "AD metadata",
+  "alert": [
+   [
+    "ALERT",
+    "AD-1342 SID history set without a migration"
+   ],
+   [
+    "SEVERITY",
+    "HIGH"
+   ],
+   [
+    "TIME",
+    "2026-11-30 03:51:55 UTC"
+   ],
+   [
+    "USER",
+    "CORP\\m.sabry (warehouse)"
+   ],
+   [
+    "sIDHistory",
+    "S-1-5-21-…-519 (Enterprise Admins of our own domain)"
+   ],
+   [
+    "primaryGroupID",
+    "unchanged, 513"
+   ],
+   [
+    "GROUPS",
+    "Domain Users only"
+   ],
+   [
+    "EVENT 4765",
+    "none"
+   ]
+  ],
+  "hl": [
+   4,
+   5
+  ],
+  "obs": [
+   [
+    "USER",
+    "m.sabry",
+    "last real logon in September, he is on long leave"
+   ],
+   [
+    "SID",
+    "…-519",
+    "has all rights in the forest"
+   ],
+   [
+    "SOURCE",
+    "change came from WS-LOG-14 by replication",
+    ""
+   ]
+  ],
+  "tasks": [
+   "Why can this value never be legal?",
+   "Why did 4765 not appear?",
+   "What should happen to accounts during a long leave?"
+  ],
+  "view": {
+   "k": "timeline",
+   "t": "What happened, in order",
+   "l": "Events of this step from all sources.",
+   "win": "Case timeline · IR-0602",
+   "ev": [
+    [
+     "Sep 14",
+     "HR",
+     "m.sabry starts his leave",
+     0
+    ],
+    [
+     "03:51:55",
+     "DC01",
+     "sIDHistory changed, origin WS-LOG-14",
+     2
+    ],
+    [
+     "04:06",
+     "FS01",
+     "m.sabry opens \\\\FS01\\C$",
+     2
+    ],
+    [
+     "04:20",
+     "DC02",
+     "m.sabry reads all backups of policies",
+     2
+    ]
+   ]
+  },
+  "notice": "The member list of the groups is clean. The second identity sits in an attribute that nobody looks at.",
+  "verdict": [
+   "TP",
+   "Hidden enterprise admin through SID history"
+  ],
+  "why": "SID history exists for company mergers. A value from our own domain can never be right. The user is on leave, is in no admin group, and opens admin shares at 04:06.",
+  "path": [
+   [
+    "DISABLE",
+    "m.sabry, close his sessions"
+   ],
+   [
+    "CLEAN",
+    "Remove the SID history value"
+   ],
+   [
+    "SEARCH",
+    "All accounts with sIDHistory. A value with our own domain number is always an attack"
+   ],
+   [
+    "CONTROL",
+    "Access of 04:06 to 07:00: what was read or copied?"
+   ],
+   [
+    "ASK HR",
+    "Accounts of people on long leave should be disabled"
+   ]
+  ],
+  "mitre": [
+   "T1134.005 SID-History Injection",
+   "T1078.002 Domain Accounts"
+  ],
+  "lesson": "Check three places for power: groups, permissions, and SID history.",
+  "ar": "الحكم TP: m.sabry في إجازة طويلة ومش في أي جروب admin، بس الـ sIDHistory بتاعه فيه Enterprise Admins من نفس الدومين، ودي مستحيل تكون شرعية.",
+  "ed": "a",
+  "cat": "Operation Silent Print (AD: delegation and a false domain controller)",
+  "tier": 3,
+  "n": 348,
+  "rawsrc": "AD metadata",
+  "raw": [
+   "repadmin /showobjmeta DC01 \"CN=m.sabry,OU=Warehouse,DC=corp,DC=example\" -> sIDHistory Org.Time 2026-11-30 03:51:55 Originating DSA: (deleted)",
+   "Security 4672 SubjectUserName=m.sabry PrivilegeList=\"SeTakeOwnershipPrivilege SeBackupPrivilege\" Computer=FS01"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "The raw records",
+   "l": "Fictional training records, shortened.",
+   "win": "AD metadata · raw",
+   "lines": [
+    "repadmin /showobjmeta DC01 \"CN=m.sabry,OU=Warehouse,DC=corp,DC=example\" -> sIDHistory Org.Time 2026-11-30 03:51:55 Originating DSA: (deleted)",
+    "Security 4672 SubjectUserName=m.sabry PrivilegeList=\"SeTakeOwnershipPrivilege SeBackupPrivilege\" Computer=FS01"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "HIGH",
+  "rule": "AD-1342 SID history set without a migration",
+  "rel": [
+   [
+    "SP03",
+    "INCIDENT IR-0602"
+   ],
+   [
+    "SP05",
+    "INCIDENT IR-0602"
+   ]
+  ],
+  "ttp": [
+   [
+    "T1134.005",
+    "Stealth",
+    "SID-History Injection",
+    1
+   ],
+   [
+    "T1078.002",
+    "Stealth",
+    "Domain Accounts",
+    1
+   ]
+  ],
+  "grp": "Multi-alert Operations",
+  "tags": [
+   "L3",
+   "AD metadata",
+   "Active Directory",
+   "Stealth"
+  ],
+  "refs": [
+   "usr-m-sabry"
+  ],
+  "ir": "IR-0602"
+ },
+ {
+  "id": "SP05",
+  "title": "Silent Print 5/6: a third domain controller, this time by invitation",
+  "lead": "Tier 2, Monday 13:40. After this morning, the alarm \"new domain controller\" stops every heart.",
+  "src": "Ticket + Security log",
+  "alert": [
+   [
+    "ALERT",
+    "AD-1330 New domain controller object in the configuration"
+   ],
+   [
+    "SEVERITY",
+    "LOW"
+   ],
+   [
+    "TIME",
+    "2026-11-30 13:31:00 UTC"
+   ],
+   [
+    "NEW OBJECT",
+    "CN=DC03 under Sites\\HQ\\Servers"
+   ],
+   [
+    "ACTOR",
+    "CORP\\adm_ir01"
+   ],
+   [
+    "ADDRESS",
+    "10.40.1.12, server network"
+   ],
+   [
+    "STAYS",
+    "yes, object is still there"
+   ],
+   [
+    "TICKET",
+    "CHG-2310, \"extra DC for the recovery\""
+   ]
+  ],
+  "hl": [
+   4,
+   6
+  ],
+  "obs": [
+   [
+    "HOST",
+    "DC03",
+    "new virtual machine, EDR installed at 13:10"
+   ],
+   [
+    "ACCOUNT",
+    "adm_ir01",
+    "incident team, logged on from the admin station"
+   ],
+   [
+    "TICKET",
+    "CHG-2310",
+    "approved by the IR lead at 12:50"
+   ]
+  ],
+  "tasks": [
+   "Name three differences to step 3.",
+   "Why do you call and not write a mail?",
+   "Would you change the rule?"
+  ],
+  "view": {
+   "k": "timeline",
+   "t": "What happened, in order",
+   "l": "Events of this step from all sources.",
+   "win": "Case timeline · IR-0602",
+   "ev": [
+    [
+     "12:50",
+     "IMS",
+     "Change approved",
+     0
+    ],
+    [
+     "13:10",
+     "EDR",
+     "New host DC03 reports",
+     0
+    ],
+    [
+     "13:31",
+     "DC01",
+     "5137: server object DC03 created",
+     1
+    ],
+    [
+     "13:36",
+     "DC01",
+     "Normal replication with DC03",
+     0
+    ]
+   ]
+  },
+  "notice": "Three questions: who, from where, and does it stay? This time every answer is good.",
+  "verdict": [
+   "BTP",
+   "Real event, but authorised: a planned DC for the recovery"
+  ],
+  "why": "The object was made by the incident team from the admin network, for an approved change, and it stays and replicates in both directions. The false DC of the morning lived 90 seconds on a warehouse PC.",
+  "path": [
+   [
+    "CHECK",
+    "Actor, address, life time, change ticket"
+   ],
+   [
+    "CALL",
+    "Ask the IR lead by phone, not by mail: the mail may be read"
+   ],
+   [
+    "CLOSE",
+    "Benign, authorised. Add the ticket number"
+   ],
+   [
+    "NOTE",
+    "The rule is good: keep it, do not tune it away"
+   ],
+   [
+    "TELL",
+    "Next time inform the SOC before the change"
+   ]
+  ],
+  "mitre": [],
+  "lesson": "In an incident, confirm by a second channel. The intruder may read the first one.",
+  "ar": "الحكم BTP: DC جديد حقيقي ومعاه change ومن شبكة الـ admins ولسه موجود. وأكد بالتليفون مش بالإيميل لأن المهاجم ممكن يكون بيقراه.",
+  "ed": "a",
+  "cat": "Operation Silent Print (AD: delegation and a false domain controller)",
+  "tier": 2,
+  "n": 349,
+  "rawsrc": "Ticket + Security log",
+  "raw": [
+   "Security 5137 ObjectDN=\"CN=DC03,CN=Servers,CN=HQ,CN=Sites,CN=Configuration,DC=corp,DC=example\" SubjectUserName=adm_ir01",
+   "Directory-Service 1394 \"All problems preventing updates to the AD DS database have been cleared\""
+  ],
+  "view2": {
+   "k": "code",
+   "t": "The raw records",
+   "l": "Fictional training records, shortened.",
+   "win": "Ticket + Security log · raw",
+   "lines": [
+    "Security 5137 ObjectDN=\"CN=DC03,CN=Servers,CN=HQ,CN=Sites,CN=Configuration,DC=corp,DC=example\" SubjectUserName=adm_ir01",
+    "Directory-Service 1394 \"All problems preventing updates to the AD DS database have been cleared\""
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "LOW",
+  "rule": "AD-1330 New domain controller object in the configuration",
+  "rel": [
+   [
+    "SP04",
+    "INCIDENT IR-0602"
+   ],
+   [
+    "SP06",
+    "INCIDENT IR-0602"
+   ]
+  ],
+  "ttp": [],
+  "grp": "Multi-alert Operations",
+  "tags": [
+   "L2",
+   "Ticket",
+   "Active Directory"
+  ],
+  "refs": [
+   "host-dc03",
+   "ip-10-40-1-12",
+   "usr-adm-ir01"
+  ],
+  "ir": "IR-0602"
+ },
+ {
+  "id": "SP06",
+  "title": "Silent Print 6/6: the report that management will really read",
+  "lead": "Tier 3, Tuesday 10:00. Everything is closed. Now one page must explain five years of small mistakes.",
+  "src": "IMS",
+  "alert": [
+   [
+    "ALERT",
+    "IR-0602 Closure review"
+   ],
+   [
+    "SEVERITY",
+    "CRITICAL"
+   ],
+   [
+    "TIME",
+    "2026-12-01 10:00:00 UTC"
+   ],
+   [
+    "ENTRY",
+    "shared local password"
+   ],
+   [
+    "PATH",
+    "old server → delegation → DC ticket → false DC → SID history"
+   ],
+   [
+    "DAMAGE",
+    "policy backups read, no data left (checked in flows)"
+   ],
+   [
+    "RECOVERY",
+    "krbtgt two times, DC01$, m.sabry, 140 local passwords"
+   ],
+   [
+    "TIME TO DETECT",
+    "4 h 46 min"
+   ]
+  ],
+  "hl": [
+   4,
+   6
+  ],
+  "obs": [
+   [
+    "FIX",
+    "LAPS",
+    "done on 131 of 140 PCs"
+   ],
+   [
+    "FIX",
+    "delegation",
+    "11 servers found, 11 cleaned"
+   ],
+   [
+    "FIX",
+    "night watch",
+    "nobody reads alerts from 00 to 07"
+   ]
+  ],
+  "tasks": [
+   "Write the five sentences for management.",
+   "Which root cause would you repair first?",
+   "How do you prove in January that it is repaired?"
+  ],
+  "view": {
+   "k": "timeline",
+   "t": "What happened, in order",
+   "l": "Events of this step from all sources.",
+   "win": "Case timeline · IR-0602",
+   "ev": [
+    [
+     "2014",
+     "IT",
+     "Delegation switched on \"for a test\"",
+     1
+    ],
+    [
+     "2023",
+     "IT",
+     "Last update of PRN-OLD-01",
+     1
+    ],
+    [
+     "Mon 03:12",
+     "SIEM",
+     "First alert, MEDIUM",
+     1
+    ],
+    [
+     "Mon 07:58",
+     "SOC",
+     "First person looks",
+     2
+    ],
+    [
+     "Tue 10:00",
+     "IR",
+     "Closed, 6 actions with owner and date",
+     0
+    ]
+   ]
+  },
+  "notice": "The technical path is not the lesson. The lesson is: an old test, a shared password and an empty chair at night.",
+  "verdict": [
+   "TPC",
+   "Closed with root causes, owners and dates"
+  ],
+  "why": "The report says what happened, what it cost, why it was possible and who repairs what until when. Without owner and date an action is only a wish.",
+  "path": [
+   [
+    "SUMMARY",
+    "Five sentences without a technical word"
+   ],
+   [
+    "TIMELINE",
+    "First sign, first look, contained, recovered"
+   ],
+   [
+    "ROOT CAUSE",
+    "Delegation of 2014, shared local password, no watch at night, server without EDR"
+   ],
+   [
+    "ACTIONS",
+    "Each with owner and date"
+   ],
+   [
+    "METRICS",
+    "Time to detect 4 h 46 min, time to contain 1 h 10 min"
+   ],
+   [
+    "TEST",
+    "Repeat the attack path as an exercise in January"
+   ]
+  ],
+  "mitre": [
+   "T1078.003 Local Accounts",
+   "T1207 Rogue Domain Controller"
+  ],
+  "lesson": "A good report has names and dates. A bad report has only event numbers.",
+  "ar": "التقرير الكويس: خمس جمل من غير كلام تقني، وtimeline، وأسباب حقيقية، وكل action ليها صاحب وتاريخ. من غيرهم تبقى أمنية.",
+  "ed": "a",
+  "cat": "Operation Silent Print (AD: delegation and a false domain controller)",
+  "tier": 3,
+  "n": 350,
+  "rawsrc": "IMS",
+  "raw": [
+   "action 1: remove unconstrained delegation, owner AD team, done",
+   "action 2: LAPS on the last 9 PCs, owner desktop team, 4 December",
+   "action 3: alert at night by phone for CRITICAL and for tier 0, owner SOC lead, 7 December"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "The raw records",
+   "l": "Fictional training records, shortened.",
+   "win": "IMS · raw",
+   "lines": [
+    "action 1: remove unconstrained delegation, owner AD team, done",
+    "action 2: LAPS on the last 9 PCs, owner desktop team, 4 December",
+    "action 3: alert at night by phone for CRITICAL and for tier 0, owner SOC lead, 7 December"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "CRITICAL",
+  "rule": "IR-0602 Closure review",
+  "rel": [
+   [
+    "SP05",
+    "INCIDENT IR-0602"
+   ]
+  ],
+  "ttp": [
+   [
+    "T1078.003",
+    "Stealth",
+    "Local Accounts",
+    1
+   ],
+   [
+    "T1207",
+    "Defense Impairment",
+    "Rogue Domain Controller",
+    1
+   ]
+  ],
+  "grp": "Multi-alert Operations",
+  "tags": [
+   "L3",
+   "IMS",
+   "Active Directory",
+   "Stealth",
+   "Defense Impairment"
+  ],
+  "refs": [
+   "host-dc01",
+   "usr-m-sabry"
+  ],
+  "ir": "IR-0602"
+ },
+ {
+  "id": "TF01",
+  "title": "Two Forests 1/6: a visitor from the company we bought",
+  "lead": "Tier 2, Wednesday 14:10. In May the company bought a small shop chain. The two networks trust each other.",
+  "src": "Security log · DCs",
+  "alert": [
+   [
+    "ALERT",
+    "AD-1405 Logon through a trust with extra identities"
+   ],
+   [
+    "SEVERITY",
+    "HIGH"
+   ],
+   [
+    "TIME",
+    "2026-12-09 13:58:20 UTC"
+   ],
+   [
+    "USER",
+    "SHOPS\\backup_op (partner domain)"
+   ],
+   [
+    "TARGET",
+    "FS02 in our domain"
+   ],
+   [
+    "EXTRA IDENTITIES IN THE TICKET",
+    "S-1-5-21-<our domain>-1131 (our group \"Server Operators EU\")"
+   ],
+   [
+    "SID FILTERING",
+    "switched off on the trust \"for the migration\""
+   ],
+   [
+    "MIGRATION",
+    "finished in August"
+   ]
+  ],
+  "hl": [
+   5,
+   6
+  ],
+  "obs": [
+   [
+    "TRUST",
+    "SHOPS → CORP",
+    "both directions, filtering off"
+   ],
+   [
+    "USER",
+    "backup_op",
+    "password in a script since 2020"
+   ],
+   [
+    "GROUP",
+    "-1131",
+    "may log on to 16 servers"
+   ]
+  ],
+  "tasks": [
+   "Who wrote our group number into the ticket?",
+   "Which setting would have stopped it?",
+   "What do you tell the other company?"
+  ],
+  "view": {
+   "k": "timeline",
+   "t": "What happened, in order",
+   "l": "Events of this step from all sources.",
+   "win": "Case timeline · IR-0618",
+   "ev": [
+    [
+     "13:57",
+     "DC01",
+     "4769 for FS02, asked by the DC of SHOPS",
+     1
+    ],
+    [
+     "13:58",
+     "FS02",
+     "4624: SHOPS\\backup_op, member of our group",
+     2
+    ],
+    [
+     "13:59",
+     "FS02",
+     "4672: special rights",
+     2
+    ],
+    [
+     "14:05",
+     "SHOPS",
+     "Their admin does not know about this",
+     1
+    ]
+   ]
+  },
+  "notice": "The other domain writes the ticket. If we do not filter, it may write our own groups into it.",
+  "verdict": [
+   "TP",
+   "Identity of our domain smuggled through an unfiltered trust"
+  ],
+  "why": "The small company was attacked first. Its domain controller writes a ticket that says \"member of your server operators\", and we believe it, because the filter was switched off for a migration that ended in August.",
+  "path": [
+   [
+    "FILTER",
+    "Switch SID filtering on, now. The migration is finished"
+   ],
+   [
+    "SELECTIVE",
+    "Allow only named users over the trust"
+   ],
+   [
+    "CHECK",
+    "All logons from SHOPS since August with our group numbers"
+   ],
+   [
+    "INFORM",
+    "The team of the shops: your domain must be seen as lost"
+   ],
+   [
+    "LIMIT",
+    "Close the network between the two sites except what is needed"
+   ]
+  ],
+  "mitre": [
+   "T1134.005 SID-History Injection",
+   "T1550.003 Pass the Ticket",
+   "T1199 Trusted Relationship"
+  ],
+  "lesson": "With a trust you inherit the security of the other company, on the first day.",
+  "ar": "الحكم TP: الدومين التاني هو اللي بيكتب التذكرة، ولما SID filtering مقفول يقدر يحط جروبات بتاعتنا فيها. الـ migration خلصت من أغسطس والإعداد فضل مفتوح.",
+  "ed": "a",
+  "cat": "Operation Two Forests (AD: trust, hybrid identity and cloud)",
+  "tier": 2,
+  "n": 351,
+  "rawsrc": "Security log · DCs",
+  "raw": [
+   "Security 4624 LogonType=3 TargetUserName=backup_op TargetDomainName=SHOPS IpAddress=172.20.1.15 Computer=FS02",
+   "Security 4627 GroupMembership=\"S-1-5-21-…-1131\" TargetUserName=backup_op",
+   "netdom trust /quarantine -> SID filtering is not enabled for this trust"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "The raw records",
+   "l": "Fictional training records, shortened.",
+   "win": "Security log · DCs · raw",
+   "lines": [
+    "Security 4624 LogonType=3 TargetUserName=backup_op TargetDomainName=SHOPS IpAddress=172.20.1.15 Computer=FS02",
+    "Security 4627 GroupMembership=\"S-1-5-21-…-1131\" TargetUserName=backup_op",
+    "netdom trust /quarantine -> SID filtering is not enabled for this trust"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "HIGH",
+  "rule": "AD-1405 Logon through a trust with extra identities",
+  "rel": [
+   [
+    "TF02",
+    "INCIDENT IR-0618"
+   ]
+  ],
+  "ttp": [
+   [
+    "T1134.005",
+    "Stealth",
+    "SID-History Injection",
+    1
+   ],
+   [
+    "T1550.003",
+    "Lateral Movement",
+    "Pass the Ticket",
+    1
+   ],
+   [
+    "T1199",
+    "Initial Access",
+    "Trusted Relationship",
+    1
+   ]
+  ],
+  "grp": "Multi-alert Operations",
+  "tags": [
+   "L2",
+   "Security log",
+   "Active Directory",
+   "Stealth",
+   "Lateral Movement"
+  ],
+  "refs": [],
+  "ir": "IR-0618"
+ },
+ {
+  "id": "TF02",
+  "title": "Two Forests 2/6: the server that connects two worlds",
+  "lead": "Tier 2, Wednesday 15:20. From FS02 the intruder went to a server that hardly anybody knows.",
+  "src": "Sysmon + Security log",
+  "alert": [
+   [
+    "ALERT",
+    "EDR-1618 Credentials read on a tier 0 server"
+   ],
+   [
+    "SEVERITY",
+    "HIGH"
+   ],
+   [
+    "TIME",
+    "2026-12-09 14:22:48 UTC"
+   ],
+   [
+    "HOST",
+    "SRV-SYNC-01 (Entra Connect)"
+   ],
+   [
+    "USER",
+    "SHOPS\\backup_op"
+   ],
+   [
+    "ACTION",
+    "Reads the database and the key of the sync service"
+   ],
+   [
+    "ACCOUNTS INSIDE",
+    "MSOL_ account (our domain) and the sync account (cloud)"
+   ],
+   [
+    "EDR MODE",
+    "detect only"
+   ]
+  ],
+  "hl": [
+   4,
+   5
+  ],
+  "obs": [
+   [
+    "HOST",
+    "SRV-SYNC-01",
+    "copies users and password hashes to the cloud"
+   ],
+   [
+    "ACCOUNT",
+    "MSOL_4f1c",
+    "may replicate the domain, by design"
+   ],
+   [
+    "ACCOUNT",
+    "Sync_SRV-SYNC-01",
+    "writes users in the cloud"
+   ]
+  ],
+  "tasks": [
+   "Why is this server tier 0?",
+   "Which two accounts are lost?",
+   "What is the next step of the intruder: domain or cloud?"
+  ],
+  "view": {
+   "k": "timeline",
+   "t": "What happened, in order",
+   "l": "Events of this step from all sources.",
+   "win": "Case timeline · IR-0618",
+   "ev": [
+    [
+     "14:19",
+     "SRV-SYNC-01",
+     "4624 type 3: backup_op, over \"Server Operators EU\"",
+     2
+    ],
+    [
+     "14:22:48",
+     "SRV-SYNC-01",
+     "PowerShell loads the encryption library of the sync service",
+     2
+    ],
+    [
+     "14:23",
+     "SRV-SYNC-01",
+     "Query on the local database ADSync",
+     2
+    ],
+    [
+     "14:24",
+     "SRV-SYNC-01",
+     "Session ends",
+     0
+    ]
+   ]
+  },
+  "notice": "This server holds two strong accounts: one for our domain, one for the cloud. It is as important as a DC, but it was in the normal server group.",
+  "verdict": [
+   "TP",
+   "Both sync accounts stolen from the Entra Connect server"
+  ],
+  "why": "A foreign backup user has no work on the sync server. He loaded its encryption library and read its database. That is the way to get both passwords in clear text.",
+  "path": [
+   [
+    "ISOLATE",
+    "SRV-SYNC-01, the sync may stop for some hours"
+   ],
+   [
+    "CHANGE",
+    "The password of the MSOL_ account and of the cloud sync account"
+   ],
+   [
+    "WATCH",
+    "Replication by MSOL_ from any address except this server"
+   ],
+   [
+    "CLOUD",
+    "Check the sign-ins of Sync_SRV-SYNC-01"
+   ],
+   [
+    "TIER",
+    "Move the server into tier 0, take away \"Server Operators EU\""
+   ]
+  ],
+  "mitre": [
+   "T1555 Credentials from Password Stores",
+   "T1003 OS Credential Dumping",
+   "T1556.007 Hybrid Identity"
+  ],
+  "lesson": "The sync server is a domain controller and a cloud administrator in one box.",
+  "ar": "الحكم TP: سيرفر الـ Entra Connect فيه حسابين أقوياء: واحد بيعمل replication للدومين وواحد بيكتب في الكلاود. لازم يتعامل زي الـ DC (Tier 0).",
+  "ed": "a",
+  "cat": "Operation Two Forests (AD: trust, hybrid identity and cloud)",
+  "tier": 2,
+  "n": 352,
+  "rawsrc": "Sysmon + Security log",
+  "raw": [
+   "Sysmon 7 Image=powershell.exe ImageLoaded=\"C:\\Program Files\\Microsoft Azure AD Sync\\Bin\\mcrypt.dll\" User=SHOPS\\backup_op",
+   "PowerShell 4104 ScriptBlockText contains \"mms_management_agent\" Computer=SRV-SYNC-01"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "The raw records",
+   "l": "Fictional training records, shortened.",
+   "win": "Sysmon + Security log · raw",
+   "lines": [
+    "Sysmon 7 Image=powershell.exe ImageLoaded=\"C:\\Program Files\\Microsoft Azure AD Sync\\Bin\\mcrypt.dll\" User=SHOPS\\backup_op",
+    "PowerShell 4104 ScriptBlockText contains \"mms_management_agent\" Computer=SRV-SYNC-01"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "HIGH",
+  "rule": "EDR-1618 Credentials read on a tier 0 server",
+  "rel": [
+   [
+    "TF01",
+    "INCIDENT IR-0618"
+   ],
+   [
+    "TF03",
+    "INCIDENT IR-0618"
+   ]
+  ],
+  "ttp": [
+   [
+    "T1555",
+    "Credential Access",
+    "Credentials from Password Stores",
+    1
+   ],
+   [
+    "T1003",
+    "Credential Access",
+    "OS Credential Dumping",
+    1
+   ],
+   [
+    "T1556.007",
+    "Defense Impairment",
+    "Hybrid Identity",
+    1
+   ]
+  ],
+  "grp": "Multi-alert Operations",
+  "tags": [
+   "L2",
+   "Sysmon",
+   "Active Directory",
+   "Credential Access",
+   "Defense Impairment"
+  ],
+  "refs": [
+   "host-srv-sync-01"
+  ],
+  "ir": "IR-0618"
+ },
+ {
+  "id": "TF03",
+  "title": "Two Forests 3/6: DCSync, again and again, every 30 minutes",
+  "lead": "Tier 2, Wednesday 15:45. A colleague shouts \"DCSync!\" and wants to reset the whole domain.",
+  "src": "Security log · DCs",
+  "alert": [
+   [
+    "ALERT",
+    "AD-1311 Directory replication by the sync account"
+   ],
+   [
+    "SEVERITY",
+    "HIGH"
+   ],
+   [
+    "TIME",
+    "2026-12-09 15:30:04 UTC"
+   ],
+   [
+    "ACCOUNT",
+    "CORP\\MSOL_4f1c"
+   ],
+   [
+    "SOURCE",
+    "10.40.1.30 (SRV-SYNC-01)"
+   ],
+   [
+    "RHYTHM",
+    "every 30 minutes since 2023"
+   ],
+   [
+    "OBJECTS",
+    "only what changed"
+   ],
+   [
+    "LAST RUN",
+    "15:30, before the isolation"
+   ]
+  ],
+  "hl": [
+   4,
+   5
+  ],
+  "obs": [
+   [
+    "ACCOUNT",
+    "MSOL_4f1c",
+    "made by the setup of Entra Connect"
+   ],
+   [
+    "HOST",
+    "SRV-SYNC-01",
+    "the right server"
+   ],
+   [
+    "HISTORY",
+    "17,000 runs in one year",
+    ""
+   ]
+  ],
+  "tasks": [
+   "What makes this replication normal?",
+   "Write the exception in one sentence.",
+   "When would the same event be an attack?"
+  ],
+  "view": {
+   "k": "timeline",
+   "t": "What happened, in order",
+   "l": "Events of this step from all sources.",
+   "win": "Case timeline · IR-0618",
+   "ev": [
+    [
+     "14:00",
+     "DC01",
+     "4662 by MSOL_4f1c from 10.40.1.30",
+     0
+    ],
+    [
+     "14:30",
+     "DC01",
+     "The same",
+     0
+    ],
+    [
+     "15:00",
+     "DC01",
+     "The same",
+     0
+    ],
+    [
+     "15:30",
+     "DC01",
+     "The same, the alert fires because the exception ended on 1 December",
+     1
+    ]
+   ]
+  },
+  "notice": "This account has the right and the duty to replicate. The rhythm and the address are normal. But remember step 2: the same account was stolen one hour ago.",
+  "verdict": [
+   "BTP",
+   "Benign: the normal password sync. The exception was missing"
+  ],
+  "why": "Same address, same rhythm, small amounts, for three years. It fired only because the exception had an end date. The danger is another one: the same account from another address. That must stay an alarm.",
+  "path": [
+   [
+    "COMPARE",
+    "Account + address + rhythm with the last months"
+   ],
+   [
+    "CLOSE",
+    "Benign, expected"
+   ],
+   [
+    "EXCEPTION",
+    "New one with both conditions: this account AND this address"
+   ],
+   [
+    "WATCH",
+    "MSOL_ from any other address = CRITICAL"
+   ],
+   [
+    "CALM",
+    "Do not reset the domain for this alert. Decide with step 2"
+   ]
+  ],
+  "mitre": [
+   "T1003.006 DCSync"
+  ],
+  "lesson": "An exception needs two conditions and an end date. And somebody must know the end date.",
+  "ar": "الحكم BTP: ده الـ sync العادي كل نص ساعة من السيرفر الصح. بس خلي الاستثناء بشرطين: الحساب والـ IP، لأن الحساب ده اتسرق في الخطوة اللي فاتت.",
+  "ed": "a",
+  "cat": "Operation Two Forests (AD: trust, hybrid identity and cloud)",
+  "tier": 2,
+  "n": 353,
+  "rawsrc": "Security log · DCs",
+  "raw": [
+   "Security 4662 SubjectUserName=MSOL_4f1c Properties=\"{1131f6ad-9c07-11d1-f79f-00c04fc2dcd2}\" (14:00, 14:30, 15:00, 15:30)",
+   "zeek dce_rpc.log id.orig_h=10.40.1.30 operation=DRSGetNCChanges every 1800 s"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "The raw records",
+   "l": "Fictional training records, shortened.",
+   "win": "Security log · DCs · raw",
+   "lines": [
+    "Security 4662 SubjectUserName=MSOL_4f1c Properties=\"{1131f6ad-9c07-11d1-f79f-00c04fc2dcd2}\" (14:00, 14:30, 15:00, 15:30)",
+    "zeek dce_rpc.log id.orig_h=10.40.1.30 operation=DRSGetNCChanges every 1800 s"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "HIGH",
+  "rule": "AD-1311 Directory replication by the sync account",
+  "rel": [
+   [
+    "TF02",
+    "INCIDENT IR-0618"
+   ],
+   [
+    "TF04",
+    "INCIDENT IR-0618"
+   ]
+  ],
+  "ttp": [
+   [
+    "T1003.006",
+    "Credential Access",
+    "DCSync",
+    1
+   ]
+  ],
+  "grp": "Multi-alert Operations",
+  "tags": [
+   "L2",
+   "Security log",
+   "Active Directory",
+   "Credential Access"
+  ],
+  "refs": [
+   "host-srv-sync-01",
+   "ip-10-40-1-30"
+  ],
+  "ir": "IR-0618"
+ },
+ {
+  "id": "TF04",
+  "title": "Two Forests 4/6: the sync robot opens a browser",
+  "lead": "Tier 3, Wednesday 16:30. The attack leaves the building and goes up to the cloud.",
+  "src": "Entra sign-in + audit",
+  "alert": [
+   [
+    "ALERT",
+    "CLD-0811 Sync account used from an unknown address"
+   ],
+   [
+    "SEVERITY",
+    "CRITICAL"
+   ],
+   [
+    "TIME",
+    "2026-12-09 15:52:31 UTC"
+   ],
+   [
+    "ACCOUNT",
+    "Sync_SRV-SYNC-01_4f1c@corp.example"
+   ],
+   [
+    "FROM",
+    "198.51.100.140, hosting company"
+   ],
+   [
+    "CLIENT",
+    "browser (normal: sync service)"
+   ],
+   [
+    "MFA",
+    "not asked, sync accounts are excluded"
+   ],
+   [
+    "ACTION",
+    "password reset for 1 cloud account"
+   ]
+  ],
+  "hl": [
+   4,
+   5,
+   7
+  ],
+  "obs": [
+   [
+    "IP",
+    "198.51.100.140",
+    "never seen"
+   ],
+   [
+    "ACCOUNT",
+    "ca.backup@corp.example",
+    "cloud account, forgotten, role: Privileged Authentication Administrator"
+   ],
+   [
+    "POLICY",
+    "conditional access",
+    "sync accounts are an exception without address limit"
+   ]
+  ],
+  "tasks": [
+   "Which field shows a human and not a robot?",
+   "Why was MFA not asked?",
+   "Which account is in danger next?"
+  ],
+  "view": {
+   "k": "timeline",
+   "t": "What happened, in order",
+   "l": "Events of this step from all sources.",
+   "win": "Case timeline · IR-0618",
+   "ev": [
+    [
+     "15:52",
+     "ENTRA",
+     "Sign-in of the sync account, browser, new address",
+     2
+    ],
+    [
+     "15:58",
+     "ENTRA",
+     "Password of ca.backup reset by the sync account",
+     2
+    ],
+    [
+     "16:04",
+     "ENTRA",
+     "ca.backup signs in, registers a new phone",
+     2
+    ],
+    [
+     "16:09",
+     "ENTRA",
+     "Temporary access pass created for the global admin g.root",
+     2
+    ]
+   ]
+  },
+  "notice": "A robot account never opens a browser. And an exception from MFA without an address is an open window.",
+  "verdict": [
+   "TP",
+   "From the local domain to the cloud with the stolen sync account"
+  ],
+  "why": "The stolen account came from a hosting company, reset a forgotten cloud admin, and this admin prepares the way into the global admin. Twelve minutes from robot to the top.",
+  "path": [
+   [
+    "BLOCK",
+    "Sync account, ca.backup and the temporary pass. End all sessions"
+   ],
+   [
+    "PROTECT",
+    "g.root: check sign-in methods with the owner by phone"
+   ],
+   [
+    "POLICY",
+    "Sync accounts only from the address of the sync server"
+   ],
+   [
+    "REVIEW",
+    "All cloud roles: who has them for ever, who is forgotten?"
+   ],
+   [
+    "BREAK GLASS",
+    "Test the emergency accounts now, before you need them"
+   ],
+   [
+    "HUNT",
+    "New apps, new credentials for apps, new trust settings since 15:52"
+   ]
+  ],
+  "mitre": [
+   "T1078.004 Cloud Accounts",
+   "T1098.005 Device Registration",
+   "T1556.006 Multi-Factor Authentication"
+  ],
+  "lesson": "Every exception from MFA needs a second lock: address, device or time.",
+  "ar": "الحكم TP: حساب الـ sync ده روبوت، عمره ما يفتح browser. اتستخدم من بره الشركة وعمل reset لأدمن منسي في الكلاود. أي استثناء من MFA لازم يتربط بعنوان.",
+  "ed": "a",
+  "cat": "Operation Two Forests (AD: trust, hybrid identity and cloud)",
+  "tier": 3,
+  "n": 354,
+  "rawsrc": "Entra sign-in + audit",
+  "raw": [
+   "SigninLogs UserPrincipalName=Sync_SRV-SYNC-01_4f1c@corp.example IPAddress=198.51.100.140 ClientAppUsed=Browser ConditionalAccessStatus=notApplied",
+   "AuditLogs OperationName=\"Reset user password\" InitiatedBy=Sync_SRV-SYNC-01_4f1c Target=ca.backup@corp.example",
+   "AuditLogs OperationName=\"Admin registered security info\" InitiatedBy=ca.backup Target=g.root"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "The raw records",
+   "l": "Fictional training records, shortened.",
+   "win": "Entra sign-in + audit · raw",
+   "lines": [
+    "SigninLogs UserPrincipalName=Sync_SRV-SYNC-01_4f1c@corp.example IPAddress=198.51.100.140 ClientAppUsed=Browser ConditionalAccessStatus=notApplied",
+    "AuditLogs OperationName=\"Reset user password\" InitiatedBy=Sync_SRV-SYNC-01_4f1c Target=ca.backup@corp.example",
+    "AuditLogs OperationName=\"Admin registered security info\" InitiatedBy=ca.backup Target=g.root"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "CRITICAL",
+  "rule": "CLD-0811 Sync account used from an unknown address",
+  "rel": [
+   [
+    "TF03",
+    "INCIDENT IR-0618"
+   ],
+   [
+    "TF05",
+    "INCIDENT IR-0618"
+   ]
+  ],
+  "ttp": [
+   [
+    "T1078.004",
+    "Stealth",
+    "Cloud Accounts",
+    1
+   ],
+   [
+    "T1098.005",
+    "Persistence",
+    "Device Registration",
+    1
+   ],
+   [
+    "T1556.006",
+    "Defense Impairment",
+    "Multi-Factor Authentication",
+    1
+   ]
+  ],
+  "grp": "Multi-alert Operations",
+  "tags": [
+   "L3",
+   "Entra sign-in",
+   "Active Directory",
+   "Stealth",
+   "Persistence"
+  ],
+  "refs": [
+   "ioc-ip-198-51-100-140",
+   "mbx-sync-srv-sync-01-4f1c-corp-example"
+  ],
+  "ir": "IR-0618"
+ },
+ {
+  "id": "TF05",
+  "title": "Two Forests 5/6: a second door for every user",
+  "lead": "Tier 3, Wednesday 17:15. You blocked three accounts. Then you read the list of domains.",
+  "src": "Entra audit",
+  "alert": [
+   [
+    "ALERT",
+    "CLD-0830 Federation setting of a domain changed"
+   ],
+   [
+    "SEVERITY",
+    "CRITICAL"
+   ],
+   [
+    "TIME",
+    "2026-12-09 16:21:10 UTC"
+   ],
+   [
+    "ACTOR",
+    "g.root@corp.example"
+   ],
+   [
+    "CHANGE",
+    "Domain \"shop-events.example\" changed to federated"
+   ],
+   [
+    "SIGNING CERTIFICATE",
+    "unknown, made today"
+   ],
+   [
+    "USERS IN THIS DOMAIN",
+    "0"
+   ],
+   [
+    "EFFECT",
+    "the owner of this certificate can sign in as any synced user"
+   ]
+  ],
+  "hl": [
+   4,
+   5
+  ],
+  "obs": [
+   [
+    "DOMAIN",
+    "shop-events.example",
+    "test domain, verified in 2022, never used"
+   ],
+   [
+    "CERT",
+    "made today at 16:12",
+    "not from our CA"
+   ],
+   [
+    "ACCOUNT",
+    "g.root",
+    "used with the temporary pass of step 4"
+   ]
+  ],
+  "tasks": [
+   "Why does a password reset not help here?",
+   "Which field in the sign-in shows the false issuer?",
+   "Which unused things in your tenant could be deleted today?"
+  ],
+  "view": {
+   "k": "timeline",
+   "t": "What happened, in order",
+   "l": "Events of this step from all sources.",
+   "win": "Case timeline · IR-0618",
+   "ev": [
+    [
+     "16:14",
+     "ENTRA",
+     "g.root signs in with a temporary access pass",
+     2
+    ],
+    [
+     "16:21",
+     "ENTRA",
+     "Set domain authentication: shop-events.example, federated",
+     2
+    ],
+    [
+     "16:40",
+     "ENTRA",
+     "Sign-in of cfo@corp.example, \"MFA done by the federation\"",
+     2
+    ],
+    [
+     "17:15",
+     "SOC",
+     "You read this line",
+     1
+    ]
+   ]
+  },
+  "notice": "The domain has no users, so everybody ignores it. But a federated domain may say \"this is the CFO, and he did MFA\", and the cloud believes it.",
+  "verdict": [
+   "TP",
+   "Back door in the federation: tokens for any user, without password"
+  ],
+  "why": "The forged issuer needs no password and no phone. Resets of users do not stop it. Only taking the domain out of the federation stops it.",
+  "path": [
+   [
+    "REMOVE",
+    "Set the domain back to managed, delete the unused domain"
+   ],
+   [
+    "REVOKE",
+    "All refresh tokens, first CFO, admins, finance"
+   ],
+   [
+    "LIST",
+    "All federated domains and their certificates"
+   ],
+   [
+    "READ",
+    "What did \"cfo\" open from 16:40 to 17:20?"
+   ],
+   [
+    "DETECT",
+    "\"Set domain authentication\" = always CRITICAL, always a phone call"
+   ],
+   [
+    "CLEAN",
+    "Global admins: phone key or hardware key, no temporary pass without two persons"
+   ]
+  ],
+  "mitre": [
+   "T1484.002 Trust Modification",
+   "T1606.002 SAML Tokens",
+   "T1078.004 Cloud Accounts"
+  ],
+  "lesson": "In the cloud, look at who may vouch for your users, not only at the users.",
+  "ar": "الحكم TP: حوّل دومين منسي لـ federated بشهادة من عنده، فبقى يقدر يدخل باسم أي يوزر ويقول إن الـ MFA اتعمل. تغيير الباسوردات مش هينفع، لازم تلغي الـ federation.",
+  "ed": "a",
+  "cat": "Operation Two Forests (AD: trust, hybrid identity and cloud)",
+  "tier": 3,
+  "n": 355,
+  "rawsrc": "Entra audit",
+  "raw": [
+   "AuditLogs OperationName=\"Set domain authentication\" InitiatedBy=g.root TargetResources=shop-events.example LiveType=Federated",
+   "SigninLogs UserPrincipalName=cfo@corp.example AuthenticationProtocol=wsFederation TokenIssuerName=\"http://shop-events.example/adfs/services/trust\" MfaDetail=\"satisfied by claim in the token\""
+  ],
+  "view2": {
+   "k": "code",
+   "t": "The raw records",
+   "l": "Fictional training records, shortened.",
+   "win": "Entra audit · raw",
+   "lines": [
+    "AuditLogs OperationName=\"Set domain authentication\" InitiatedBy=g.root TargetResources=shop-events.example LiveType=Federated",
+    "SigninLogs UserPrincipalName=cfo@corp.example AuthenticationProtocol=wsFederation TokenIssuerName=\"http://shop-events.example/adfs/services/trust\" MfaDetail=\"satisfied by claim in the token\""
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "CRITICAL",
+  "rule": "CLD-0830 Federation setting of a domain changed",
+  "rel": [
+   [
+    "TF04",
+    "INCIDENT IR-0618"
+   ],
+   [
+    "TF06",
+    "INCIDENT IR-0618"
+   ]
+  ],
+  "ttp": [
+   [
+    "T1484.002",
+    "Defense Impairment",
+    "Trust Modification",
+    1
+   ],
+   [
+    "T1606.002",
+    "Credential Access",
+    "SAML Tokens",
+    1
+   ],
+   [
+    "T1078.004",
+    "Stealth",
+    "Cloud Accounts",
+    1
+   ]
+  ],
+  "grp": "Multi-alert Operations",
+  "tags": [
+   "L3",
+   "Entra audit",
+   "Active Directory",
+   "Defense Impairment",
+   "Credential Access"
+  ],
+  "refs": [
+   "ioc-dom-shop-events-example",
+   "mbx-g-root-corp-example"
+  ],
+  "ir": "IR-0618"
+ },
+ {
+  "id": "TF06",
+  "title": "Two Forests 6/6: two domains, one cloud, one order",
+  "lead": "Tier 3, Thursday 07:30. Three teams want to start with their own part. You must give the order.",
+  "src": "IMS",
+  "alert": [
+   [
+    "ALERT",
+    "IR-0618 Recovery order for hybrid identity"
+   ],
+   [
+    "SEVERITY",
+    "CRITICAL"
+   ],
+   [
+    "TIME",
+    "2026-12-10 07:30:00 UTC"
+   ],
+   [
+    "TEAM A",
+    "wants to rebuild the shops domain first"
+   ],
+   [
+    "TEAM B",
+    "wants to reset all cloud users first"
+   ],
+   [
+    "TEAM C",
+    "wants krbtgt first"
+   ],
+   [
+    "FACT",
+    "the trust is still open"
+   ],
+   [
+    "FACT",
+    "the sync writes the state of our domain into the cloud every 30 minutes"
+   ]
+  ],
+  "hl": [
+   6,
+   7
+  ],
+  "obs": [
+   [
+    "LINK",
+    "trust SHOPS-CORP",
+    "way 1 back in"
+   ],
+   [
+    "LINK",
+    "sync server",
+    "way 2 back in"
+   ],
+   [
+    "LINK",
+    "federation",
+    "way 3, closed yesterday"
+   ]
+  ],
+  "tasks": [
+   "Why is team B right, but too early?",
+   "What happens if the sync starts before the domain is clean?",
+   "Write one rule for the next company that is bought."
+  ],
+  "view": {
+   "k": "timeline",
+   "t": "What happened, in order",
+   "l": "Events of this step from all sources.",
+   "win": "Case timeline · IR-0618",
+   "ev": [
+    [
+     "Thu 08:00",
+     "NET",
+     "Trust closed, network between the sites closed",
+     1
+    ],
+    [
+     "Thu 09:00",
+     "AD",
+     "Accounts, then krbtgt number 1",
+     1
+    ],
+    [
+     "Thu 11:00",
+     "CLOUD",
+     "Admins with hardware keys, all tokens revoked",
+     1
+    ],
+    [
+     "Thu 20:00",
+     "AD",
+     "krbtgt number 2",
+     1
+    ],
+    [
+     "Fri 08:00",
+     "SYNC",
+     "New sync server, new accounts, sync starts",
+     1
+    ],
+    [
+     "next week",
+     "SHOPS",
+     "The shops domain is built new, users move to ours",
+     0
+    ]
+   ]
+  },
+  "notice": "If you clean a room while the doors to the dirty rooms are open, you clean it two times. The links come first.",
+  "verdict": [
+   "TPC",
+   "Contained: links cut, then domain, cloud and sync in this order"
+  ],
+  "why": "Every team is right about its own part. But the trust, the sync and the federation connect the parts. First cut the links, then clean from the source of identity to its copies: domain, cloud, sync.",
+  "path": [
+   [
+    "LINKS",
+    "Trust, sync, federation, network"
+   ],
+   [
+    "SOURCE",
+    "Our domain: accounts, permissions, krbtgt two times"
+   ],
+   [
+    "CLOUD",
+    "Admin roles, tokens, apps, federation"
+   ],
+   [
+    "SYNC",
+    "New server, new accounts, tier 0"
+   ],
+   [
+    "PARTNER",
+    "Rebuild and move the users, no trust any more"
+   ],
+   [
+    "TEACH",
+    "New rule for the next company we buy: no trust before a security check"
+   ]
+  ],
+  "mitre": [
+   "T1484.002 Trust Modification",
+   "T1199 Trusted Relationship",
+   "T1003.006 DCSync"
+  ],
+  "lesson": "Cut the links, clean the source, then the copies.",
+  "ar": "الترتيب: اقفل الروابط (trust وsync وfederation)، بعدها نضف الدومين لأنه مصدر الهوية، بعدها الكلاود، بعدها sync جديد. لو بدأت بالكلاود الـ sync هيرجّع المشكلة.",
+  "ed": "a",
+  "cat": "Operation Two Forests (AD: trust, hybrid identity and cloud)",
+  "tier": 3,
+  "n": 356,
+  "rawsrc": "IMS",
+  "raw": [
+   "decision log 07:42: \"links first, then our domain, then cloud, then sync, partner last\", approved by CIO",
+   "check Fri 09:00: sign-ins with an unknown token issuer = 0, 4769 without 4768 = 0, logons from SHOPS = 0"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "The raw records",
+   "l": "Fictional training records, shortened.",
+   "win": "IMS · raw",
+   "lines": [
+    "decision log 07:42: \"links first, then our domain, then cloud, then sync, partner last\", approved by CIO",
+    "check Fri 09:00: sign-ins with an unknown token issuer = 0, 4769 without 4768 = 0, logons from SHOPS = 0"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "CRITICAL",
+  "rule": "IR-0618 Recovery order for hybrid identity",
+  "rel": [
+   [
+    "TF05",
+    "INCIDENT IR-0618"
+   ]
+  ],
+  "ttp": [
+   [
+    "T1484.002",
+    "Defense Impairment",
+    "Trust Modification",
+    1
+   ],
+   [
+    "T1199",
+    "Initial Access",
+    "Trusted Relationship",
+    1
+   ],
+   [
+    "T1003.006",
+    "Credential Access",
+    "DCSync",
+    1
+   ]
+  ],
+  "grp": "Multi-alert Operations",
+  "tags": [
+   "L3",
+   "IMS",
+   "Active Directory",
+   "Defense Impairment",
+   "Initial Access"
+  ],
+  "refs": [],
+  "ir": "IR-0618"
+ },
+ {
+  "id": "LG01",
+  "title": "Loud Policy 1/6: a VPN login that asks about password rules",
+  "lead": "Tier 2, Friday 20:40. Weekend starts. An external account logs in and asks a polite question.",
+  "src": "VPN + Security log",
+  "alert": [
+   [
+    "ALERT",
+    "AD-1210 Password policy and lockout settings read by an external account"
+   ],
+   [
+    "SEVERITY",
+    "HIGH"
+   ],
+   [
+    "TIME",
+    "2026-12-11 20:31:15 UTC"
+   ],
+   [
+    "USER",
+    "CORP\\ext_marco (external service partner)"
+   ],
+   [
+    "VPN FROM",
+    "203.0.113.190"
+   ],
+   [
+    "COUNTRY",
+    "new for this user"
+   ],
+   [
+    "QUESTION",
+    "password length, lockout after how many tries"
+   ],
+   [
+    "THEN",
+    "1 try each for 820 users"
+   ],
+   [
+    "MFA",
+    "accepted after 4 requests"
+   ]
+  ],
+  "hl": [
+   5,
+   6
+  ],
+  "obs": [
+   [
+    "USER",
+    "ext_marco",
+    "contract ended on 30 November"
+   ],
+   [
+    "IP",
+    "203.0.113.190",
+    "hosting company"
+   ],
+   [
+    "POLICY",
+    "lockout after 5, window 30 minutes",
+    ""
+   ]
+  ],
+  "tasks": [
+   "Why was no account locked?",
+   "Which rule finds this attack?",
+   "Which process failed before the attack began?"
+  ],
+  "view": {
+   "k": "timeline",
+   "t": "What happened, in order",
+   "l": "Events of this step from all sources.",
+   "win": "Case timeline · IR-0633",
+   "ev": [
+    [
+     "20:27",
+     "VPN",
+     "4 MFA requests, the last one accepted",
+     2
+    ],
+    [
+     "20:31",
+     "DC01",
+     "Policy of the domain read",
+     2
+    ],
+    [
+     "20:44",
+     "DC01",
+     "4771 for 820 users, one try each",
+     2
+    ],
+    [
+     "20:44",
+     "DC02",
+     "4768: success for 3 of them",
+     2
+    ],
+    [
+     "21:15",
+     "DC01",
+     "Second round, 31 minutes later",
+     2
+    ]
+   ]
+  },
+  "notice": "He reads the rules first and then stays under them: one try, wait 31 minutes, one try. No account is locked, so nobody calls the helpdesk.",
+  "verdict": [
+   "TP",
+   "Password spraying from the account of a former partner"
+  ],
+  "why": "The contract is over, the country is new, the MFA was accepted after four requests. Then the policy is read and the spraying respects it exactly. Three passwords are found.",
+  "path": [
+   [
+    "CUT",
+    "End the VPN session, disable ext_marco"
+   ],
+   [
+    "RESET",
+    "The three users with a success, close their sessions"
+   ],
+   [
+    "ROUND 3",
+    "Expect it at 21:46: watch it, block the address pool"
+   ],
+   [
+    "PROCESS",
+    "End date of a contract = end date of the account"
+   ],
+   [
+    "MFA",
+    "Number matching, limit the requests"
+   ]
+  ],
+  "mitre": [
+   "T1201 Password Policy Discovery",
+   "T1110.003 Password Spraying",
+   "T1621 Multi-Factor Authentication Request Generation",
+   "T1133 External Remote Services"
+  ],
+  "lesson": "A clever sprayer reads your lockout policy. Count users per source, not failures per user.",
+  "ar": "الحكم TP: عقد الشخص انتهى وحسابه شغال. قرا الـ password policy وعمل محاولة واحدة لكل يوزر كل 31 دقيقة عشان محدش يتقفل. عدّ اليوزرز لكل IP مش الفشل لكل يوزر.",
+  "ed": "a",
+  "cat": "Operation Loud Policy (AD: from VPN to a wave by group policy)",
+  "tier": 2,
+  "n": 357,
+  "rawsrc": "VPN + Security log",
+  "raw": [
+   "Security 4661 ObjectType=SAM_DOMAIN SubjectUserName=ext_marco Computer=DC01",
+   "Security 4771 FailureCode=0x18 IpAddress=::ffff:10.60.0.21 (820 users in 40 s)",
+   "vpn auth user=ext_marco mfa=push result=approved attempt=4"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "The raw records",
+   "l": "Fictional training records, shortened.",
+   "win": "VPN + Security log · raw",
+   "lines": [
+    "Security 4661 ObjectType=SAM_DOMAIN SubjectUserName=ext_marco Computer=DC01",
+    "Security 4771 FailureCode=0x18 IpAddress=::ffff:10.60.0.21 (820 users in 40 s)",
+    "vpn auth user=ext_marco mfa=push result=approved attempt=4"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "HIGH",
+  "rule": "AD-1210 Password policy and lockout settings read by an external account",
+  "rel": [
+   [
+    "LG02",
+    "INCIDENT IR-0633"
+   ]
+  ],
+  "ttp": [
+   [
+    "T1201",
+    "Discovery",
+    "Password Policy Discovery",
+    1
+   ],
+   [
+    "T1110.003",
+    "Credential Access",
+    "Password Spraying",
+    1
+   ],
+   [
+    "T1621",
+    "Credential Access",
+    "Multi-Factor Authentication Request Generation",
+    1
+   ],
+   [
+    "T1133",
+    "Persistence",
+    "External Remote Services",
+    1
+   ]
+  ],
+  "grp": "Multi-alert Operations",
+  "tags": [
+   "L2",
+   "VPN",
+   "Active Directory",
+   "Discovery",
+   "Credential Access"
+  ],
+  "refs": [
+   "ioc-ip-203-0-113-190"
+  ],
+  "ir": "IR-0633"
+ },
+ {
+  "id": "LG02",
+  "title": "Loud Policy 2/6: a computer that changed its name",
+  "lead": "Tier 2, Friday 21:40. One of the three users created a computer. Then the computer got a strange name.",
+  "src": "Security log · DCs",
+  "alert": [
+   [
+    "ALERT",
+    "AD-1351 Computer account renamed to the name of a domain controller"
+   ],
+   [
+    "SEVERITY",
+    "HIGH"
+   ],
+   [
+    "TIME",
+    "2026-12-11 21:33:09 UTC"
+   ],
+   [
+    "ACTOR",
+    "CORP\\l.hamed (one of the three)"
+   ],
+   [
+    "CREATED",
+    "DESKTOP-9K2$ at 21:31"
+   ],
+   [
+    "RENAMED TO",
+    "DC02 (without the $)"
+   ],
+   [
+    "RENAMED BACK",
+    "after 40 seconds"
+   ],
+   [
+    "TICKET",
+    "for DC02, with the name Administrator"
+   ],
+   [
+    "DC02 UPDATES",
+    "last in October 2021"
+   ]
+  ],
+  "hl": [
+   5,
+   6
+  ],
+  "obs": [
+   [
+    "ACCOUNT",
+    "DESKTOP-9K2$",
+    "every user may create 10 computers"
+   ],
+   [
+    "HOST",
+    "DC02",
+    "missing the update of November 2021"
+   ],
+   [
+    "EVENT",
+    "4781",
+    "the name of an account was changed"
+   ]
+  ],
+  "tasks": [
+   "What do you see in the two 4781 events?",
+   "Which setting would have stopped it without any update?",
+   "How bad is this: user, server or domain?"
+  ],
+  "view": {
+   "k": "timeline",
+   "t": "What happened, in order",
+   "l": "Events of this step from all sources.",
+   "win": "Case timeline · IR-0633",
+   "ev": [
+    [
+     "21:31:20",
+     "DC02",
+     "4741: DESKTOP-9K2$ created by l.hamed",
+     2
+    ],
+    [
+     "21:33:09",
+     "DC02",
+     "4781: DESKTOP-9K2$ → DC02",
+     2
+    ],
+    [
+     "21:33:31",
+     "DC02",
+     "4768 for \"DC02\"",
+     2
+    ],
+    [
+     "21:33:49",
+     "DC02",
+     "4781: DC02 → DESKTOP-9K2$",
+     2
+    ],
+    [
+     "21:34:02",
+     "DC02",
+     "4769 with the rights of Administrator",
+     2
+    ]
+   ]
+  },
+  "notice": "A computer name without the $ at the end is already strange. The name of a DC, for 40 seconds, is an attack.",
+  "verdict": [
+   "TP",
+   "Name confusion against an unpatched DC (CVE-2021-42278 and CVE-2021-42287)"
+  ],
+  "why": "He made a computer, gave it the name of the DC, took a ticket and gave the name back. The old DC could not find the name any more, took the real DC instead, and the user got its rights. The update from November 2021 closes this.",
+  "path": [
+   [
+    "CUT",
+    "l.hamed and the computer account"
+   ],
+   [
+    "TREAT",
+    "As domain admin access: start the domain recovery plan"
+   ],
+   [
+    "PATCH",
+    "DC02 tonight, and check the update level of every DC"
+   ],
+   [
+    "SETTING",
+    "ms-DS-MachineAccountQuota = 0"
+   ],
+   [
+    "DETECT",
+    "4781 where the new name of a computer has no $"
+   ]
+  ],
+  "mitre": [
+   "T1068 Exploitation for Privilege Escalation",
+   "T1136.002 Domain Account",
+   "T1550.003 Pass the Ticket"
+  ],
+  "lesson": "The oldest domain controller decides how safe the domain is.",
+  "ar": "الحكم TP: ده noPac. عمل كمبيوتر وغيّر اسمه لاسم الـ DC أربعين ثانية وأخد صلاحياته، لأن DC02 مش متحدث من 2021. خلي MachineAccountQuota بصفر.",
+  "ed": "a",
+  "cat": "Operation Loud Policy (AD: from VPN to a wave by group policy)",
+  "tier": 2,
+  "n": 358,
+  "rawsrc": "Security log · DCs",
+  "raw": [
+   "Security 4781 OldTargetUserName=DESKTOP-9K2$ NewTargetUserName=DC02 SubjectUserName=l.hamed",
+   "Security 4781 OldTargetUserName=DC02 NewTargetUserName=DESKTOP-9K2$ SubjectUserName=l.hamed",
+   "Security 4769 ServiceName=DC02$ TargetUserName=l.hamed@CORP.EXAMPLE IpAddress=::ffff:10.60.0.21"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "The raw records",
+   "l": "Fictional training records, shortened.",
+   "win": "Security log · DCs · raw",
+   "lines": [
+    "Security 4781 OldTargetUserName=DESKTOP-9K2$ NewTargetUserName=DC02 SubjectUserName=l.hamed",
+    "Security 4781 OldTargetUserName=DC02 NewTargetUserName=DESKTOP-9K2$ SubjectUserName=l.hamed",
+    "Security 4769 ServiceName=DC02$ TargetUserName=l.hamed@CORP.EXAMPLE IpAddress=::ffff:10.60.0.21"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "HIGH",
+  "rule": "AD-1351 Computer account renamed to the name of a domain controller",
+  "rel": [
+   [
+    "LG01",
+    "INCIDENT IR-0633"
+   ],
+   [
+    "LG03",
+    "INCIDENT IR-0633"
+   ]
+  ],
+  "ttp": [
+   [
+    "T1068",
+    "Privilege Escalation",
+    "Exploitation for Privilege Escalation",
+    1
+   ],
+   [
+    "T1136.002",
+    "Persistence",
+    "Domain Account",
+    1
+   ],
+   [
+    "T1550.003",
+    "Lateral Movement",
+    "Pass the Ticket",
+    1
+   ]
+  ],
+  "grp": "Multi-alert Operations",
+  "tags": [
+   "L2",
+   "Security log",
+   "Active Directory",
+   "Privilege Escalation",
+   "Persistence"
+  ],
+  "refs": [
+   "host-dc02",
+   "host-desktop-9k2",
+   "usr-l-hamed"
+  ],
+  "ir": "IR-0633"
+ },
+ {
+  "id": "LG03",
+  "title": "Loud Policy 3/6: every local password in one minute",
+  "lead": "Tier 3, Friday 22:20. The intruder prepares something big, and he prepares the way back too.",
+  "src": "EDR + Security log",
+  "alert": [
+   [
+    "ALERT",
+    "AD-1360 Many reads of local administrator passwords"
+   ],
+   [
+    "SEVERITY",
+    "CRITICAL"
+   ],
+   [
+    "TIME",
+    "2026-12-11 22:04:00 UTC"
+   ],
+   [
+    "ACTOR",
+    "CORP\\Administrator from 10.60.0.21"
+   ],
+   [
+    "READ",
+    "LAPS passwords of 612 computers in 55 seconds"
+   ],
+   [
+    "CHANGE ON DC02",
+    "DsrmAdminLogonBehavior = 2"
+   ],
+   [
+    "DSRM PASSWORD",
+    "set at 22:06"
+   ],
+   [
+    "NORMAL",
+    "2 LAPS reads a day by the helpdesk"
+   ]
+  ],
+  "hl": [
+   4,
+   5,
+   6
+  ],
+  "obs": [
+   [
+    "ATTRIBUTE",
+    "LAPS",
+    "612 reads"
+   ],
+   [
+    "REGISTRY",
+    "DsrmAdminLogonBehavior",
+    "2 allows the emergency account over the network"
+   ],
+   [
+    "EVENT",
+    "4794",
+    "password for the emergency mode was set"
+   ]
+  ],
+  "tasks": [
+   "Why does the DSRM account survive a reset?",
+   "What is the next target, and why do you unplug it first?",
+   "Write a rule for LAPS reads."
+  ],
+  "view": {
+   "k": "timeline",
+   "t": "What happened, in order",
+   "l": "Events of this step from all sources.",
+   "win": "Case timeline · IR-0633",
+   "ev": [
+    [
+     "22:04",
+     "DC01",
+     "4662: 612 LAPS passwords read",
+     2
+    ],
+    [
+     "22:06",
+     "DC02",
+     "4794: DSRM password set",
+     2
+    ],
+    [
+     "22:07",
+     "DC02",
+     "Sysmon 13: DsrmAdminLogonBehavior = 2",
+     2
+    ],
+    [
+     "22:15",
+     "BACKUP",
+     "Login on the backup server with a local account",
+     2
+    ]
+   ]
+  },
+  "notice": "LAPS is a good tool, but it is also a list. And the emergency account of a DC is not touched by a reset of the domain.",
+  "verdict": [
+   "TP",
+   "Mass collection of local passwords and a back door in the emergency account of the DC"
+  ],
+  "why": "612 passwords are for the wave that comes next. The DSRM account is for after the clean-up: it is local on the DC, no domain reset changes it. With the value 2 it works over the network.",
+  "path": [
+   [
+    "STOP",
+    "Disable Administrator sessions, block 10.60.0.21 and the VPN"
+   ],
+   [
+    "LAPS",
+    "Force new passwords on all 612 computers"
+   ],
+   [
+    "DSRM",
+    "Set the value back to 0, new password on every DC"
+   ],
+   [
+    "BACKUP",
+    "Take the backup server off the network NOW. It is the next target"
+   ],
+   [
+    "ALERT",
+    "More than 10 LAPS reads in one minute = CRITICAL"
+   ]
+  ],
+  "mitre": [
+   "T1555 Credentials from Password Stores",
+   "T1556.001 Domain Controller Authentication",
+   "T1003.004 LSA Secrets",
+   "T1112 Modify Registry"
+  ],
+  "lesson": "Before a wave there is always a quiet hour. In this hour you can still win.",
+  "ar": "الحكم TP: قرا 612 باسورد LAPS في أقل من دقيقة وفعّل حساب DSRM كباب خلفي مبيتأثرش بـ reset الدومين. أول حاجة: افصل سيرفر الـ backup.",
+  "ed": "a",
+  "cat": "Operation Loud Policy (AD: from VPN to a wave by group policy)",
+  "tier": 3,
+  "n": 359,
+  "rawsrc": "EDR + Security log",
+  "raw": [
+   "Security 4662 ObjectType=computer Properties=\"ms-Mcs-AdmPwd\" SubjectUserName=Administrator (612 objects, 55 s)",
+   "Security 4794 Workstation=DC02 Status=0x0",
+   "Sysmon 13 TargetObject=\"HKLM\\System\\CurrentControlSet\\Control\\Lsa\\DsrmAdminLogonBehavior\" Details=\"DWORD (0x00000002)\""
+  ],
+  "view2": {
+   "k": "code",
+   "t": "The raw records",
+   "l": "Fictional training records, shortened.",
+   "win": "EDR + Security log · raw",
+   "lines": [
+    "Security 4662 ObjectType=computer Properties=\"ms-Mcs-AdmPwd\" SubjectUserName=Administrator (612 objects, 55 s)",
+    "Security 4794 Workstation=DC02 Status=0x0",
+    "Sysmon 13 TargetObject=\"HKLM\\System\\CurrentControlSet\\Control\\Lsa\\DsrmAdminLogonBehavior\" Details=\"DWORD (0x00000002)\""
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "CRITICAL",
+  "rule": "AD-1360 Many reads of local administrator passwords",
+  "rel": [
+   [
+    "LG02",
+    "INCIDENT IR-0633"
+   ],
+   [
+    "LG04",
+    "INCIDENT IR-0633"
+   ]
+  ],
+  "ttp": [
+   [
+    "T1555",
+    "Credential Access",
+    "Credentials from Password Stores",
+    1
+   ],
+   [
+    "T1556.001",
+    "Defense Impairment",
+    "Domain Controller Authentication",
+    1
+   ],
+   [
+    "T1003.004",
+    "Credential Access",
+    "LSA Secrets",
+    1
+   ],
+   [
+    "T1112",
+    "Defense Impairment",
+    "Modify Registry",
+    1
+   ]
+  ],
+  "grp": "Multi-alert Operations",
+  "tags": [
+   "L3",
+   "EDR",
+   "Active Directory",
+   "Credential Access",
+   "Defense Impairment"
+  ],
+  "refs": [
+   "ip-10-60-0-21"
+  ],
+  "ir": "IR-0633"
+ },
+ {
+  "id": "LG04",
+  "title": "Loud Policy 4/6: a policy for all computers, at 23:10 on a Friday",
+  "lead": "Tier 3, Friday 23:14. A group policy changes. Computers read it every 90 to 120 minutes.",
+  "src": "Security log · DCs",
+  "alert": [
+   [
+    "ALERT",
+    "AD-1332 Group policy linked to the domain root outside a change window"
+   ],
+   [
+    "SEVERITY",
+    "CRITICAL"
+   ],
+   [
+    "TIME",
+    "2026-12-11 23:10:26 UTC"
+   ],
+   [
+    "POLICY",
+    "new, \"Windows Update Helper\""
+   ],
+   [
+    "LINK",
+    "root of the domain, all computers"
+   ],
+   [
+    "CONTENT",
+    "immediate task: copy and start a file as SYSTEM"
+   ],
+   [
+    "FILE",
+    "\\\\corp.example\\SYSVOL\\…\\wuhelper.exe"
+   ],
+   [
+    "FIRST COMPUTERS",
+    "23:35, all others until 01:10"
+   ]
+  ],
+  "hl": [
+   3,
+   4,
+   5
+  ],
+  "obs": [
+   [
+    "FILE",
+    "wuhelper.exe",
+    "unsigned, first seen now"
+   ],
+   [
+    "SHARE",
+    "SYSVOL",
+    "copied to every DC"
+   ],
+   [
+    "TIME",
+    "25 minutes until the first PC reads it",
+    ""
+   ]
+  ],
+  "tasks": [
+   "How many minutes do you have, and how do you know?",
+   "In which order do you act?",
+   "Which computers read the policy earlier than the others?"
+  ],
+  "view": {
+   "k": "timeline",
+   "t": "What happened, in order",
+   "l": "Events of this step from all sources.",
+   "win": "Case timeline · IR-0633",
+   "ev": [
+    [
+     "23:10:26",
+     "DC02",
+     "5137: new group policy object",
+     2
+    ],
+    [
+     "23:11:02",
+     "DC02",
+     "5136: gPLink on the domain root changed",
+     2
+    ],
+    [
+     "23:11:40",
+     "DC02",
+     "5145: wuhelper.exe written into SYSVOL",
+     2
+    ],
+    [
+     "23:14",
+     "SOC",
+     "You read the alert",
+     1
+    ],
+    [
+     "23:35",
+     "WS-*",
+     "The first PCs will read the policy",
+     2
+    ]
+   ]
+  },
+  "notice": "You have 21 minutes. The way to all computers goes through two places: the link and the file in SYSVOL.",
+  "verdict": [
+   "TP",
+   "Malware spread by group policy, still before the start"
+  ],
+  "why": "A new policy at the top of the domain that starts an unsigned file as SYSTEM is the last step before encryption. The computers have not read it yet. This is a decision of minutes, not of meetings.",
+  "path": [
+   [
+    "1 LINK",
+    "Remove the link from the domain root"
+   ],
+   [
+    "2 FILE",
+    "Take the file out of SYSVOL, keep a copy and the hash"
+   ],
+   [
+    "3 BLOCK",
+    "Hash in EDR, block mode for all"
+   ],
+   [
+    "4 DCS",
+    "Check on both DCs that the change arrived"
+   ],
+   [
+    "5 WATCH",
+    "Which PCs started since 23:10? They read policies at the start"
+   ],
+   [
+    "6 CALL",
+    "Wake up management: decide about switching off the network between the sites"
+   ]
+  ],
+  "mitre": [
+   "T1484.001 Group Policy Modification",
+   "T1053.005 Scheduled Task",
+   "T1570 Lateral Tool Transfer"
+  ],
+  "lesson": "Know by heart where the off switch is: the gPLink of the domain root.",
+  "ar": "قدامك 21 دقيقة. اشيل الـ link من جذر الدومين، وبعدها الملف من SYSVOL، وبلوك للهاش في الـ EDR. الأجهزة اللي لسه عاملة restart هتقرا الـ policy بدري.",
+  "ed": "a",
+  "cat": "Operation Loud Policy (AD: from VPN to a wave by group policy)",
+  "tier": 3,
+  "n": 360,
+  "rawsrc": "Security log · DCs",
+  "raw": [
+   "Security 5136 ObjectDN=\"DC=corp,DC=example\" AttributeLDAPDisplayName=gPLink SubjectUserName=Administrator",
+   "Security 5145 ShareName=\\\\*\\SYSVOL RelativeTargetName=\"corp.example\\Policies\\{7B1C…}\\Machine\\Preferences\\ScheduledTasks\\ScheduledTasks.xml\" AccessMask=0x2"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "The raw records",
+   "l": "Fictional training records, shortened.",
+   "win": "Security log · DCs · raw",
+   "lines": [
+    "Security 5136 ObjectDN=\"DC=corp,DC=example\" AttributeLDAPDisplayName=gPLink SubjectUserName=Administrator",
+    "Security 5145 ShareName=\\\\*\\SYSVOL RelativeTargetName=\"corp.example\\Policies\\{7B1C…}\\Machine\\Preferences\\ScheduledTasks\\ScheduledTasks.xml\" AccessMask=0x2"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "CRITICAL",
+  "rule": "AD-1332 Group policy linked to the domain root outside a change window",
+  "rel": [
+   [
+    "LG03",
+    "INCIDENT IR-0633"
+   ],
+   [
+    "LG05",
+    "INCIDENT IR-0633"
+   ]
+  ],
+  "ttp": [
+   [
+    "T1484.001",
+    "Defense Impairment",
+    "Group Policy Modification",
+    1
+   ],
+   [
+    "T1053.005",
+    "Execution",
+    "Scheduled Task",
+    1
+   ],
+   [
+    "T1570",
+    "Lateral Movement",
+    "Lateral Tool Transfer",
+    1
+   ]
+  ],
+  "grp": "Multi-alert Operations",
+  "tags": [
+   "L3",
+   "Security log",
+   "Active Directory",
+   "Defense Impairment",
+   "Execution"
+  ],
+  "refs": [
+   "dom-corp-example"
+  ],
+  "ir": "IR-0633"
+ },
+ {
+  "id": "LG05",
+  "title": "Loud Policy 5/6: four computers were faster than you",
+  "lead": "Tier 2, Friday 23:52. The link is gone since 23:21. Four computers had read it before.",
+  "src": "EDR",
+  "alert": [
+   [
+    "ALERT",
+    "EDR-1633 Many files changed, shadow copies deleted"
+   ],
+   [
+    "SEVERITY",
+    "HIGH"
+   ],
+   [
+    "TIME",
+    "2026-12-11 23:18:40 UTC"
+   ],
+   [
+    "HOSTS",
+    "KIOSK-01, KIOSK-02, WS-NIGHT-03, SRV-LABEL-01"
+   ],
+   [
+    "WHY THESE",
+    "all four restarted between 23:11 and 23:21"
+   ],
+   [
+    "ACTION",
+    "shadow copies deleted, files get the ending .loud"
+   ],
+   [
+    "EDR",
+    "stopped it on 3 of 4"
+   ],
+   [
+    "SRV-LABEL-01",
+    "encrypted, no EDR"
+   ]
+  ],
+  "hl": [
+   4,
+   5
+  ],
+  "obs": [
+   [
+    "HOST",
+    "SRV-LABEL-01",
+    "prints the labels for all parcels"
+   ],
+   [
+    "HASH",
+    "wuhelper.exe",
+    "blocked since 23:25"
+   ],
+   [
+    "FILE",
+    "README_LOUD.txt",
+    "note with an address"
+   ]
+  ],
+  "tasks": [
+   "How do you prove that no fifth computer is hit?",
+   "Why was the backup safe?",
+   "What do you say to the warehouse?"
+  ],
+  "view": {
+   "k": "timeline",
+   "t": "What happened, in order",
+   "l": "Events of this step from all sources.",
+   "win": "Case timeline · IR-0633",
+   "ev": [
+    [
+     "23:12",
+     "KIOSK-01",
+     "Restart by the night timer, reads the policy",
+     1
+    ],
+    [
+     "23:18",
+     "SRV-LABEL-01",
+     "vssadmin deletes the shadow copies",
+     2
+    ],
+    [
+     "23:19",
+     "SRV-LABEL-01",
+     "11,000 files changed in 4 minutes",
+     2
+    ],
+    [
+     "23:25",
+     "EDR",
+     "Hash blocked everywhere, KIOSK-01, -02 and WS-NIGHT-03 stopped",
+     1
+    ],
+    [
+     "23:40",
+     "SOC",
+     "No new host for 15 minutes",
+     0
+    ]
+   ]
+  },
+  "notice": "Three are saved, one is lost, 600 never read the policy. That is a good result, but only if the backup of the label server lives.",
+  "verdict": [
+   "TPA",
+   "Partly stopped: one server encrypted, the wave did not start"
+  ],
+  "why": "Event 1502 explains exactly who was hit: the computers that restarted in the ten minutes. The backup server was taken off the network in step 3, so its data is safe.",
+  "path": [
+   [
+    "ISOLATE",
+    "The four hosts"
+   ],
+   [
+    "PROVE",
+    "Search 1502 with the new policy on all 612 computers: only four"
+   ],
+   [
+    "RESTORE",
+    "SRV-LABEL-01 from the backup of 20:00 to a new machine"
+   ],
+   [
+    "BUSINESS",
+    "Labels by hand until 06:00, tell the warehouse"
+   ],
+   [
+    "KEEP",
+    "Copy of the encrypted disk and of the note"
+   ],
+   [
+    "DO NOT",
+    "answer the address in the note"
+   ]
+  ],
+  "mitre": [
+   "T1486 Data Encrypted for Impact",
+   "T1490 Inhibit System Recovery",
+   "T1053.005 Scheduled Task"
+  ],
+  "lesson": "Count exactly who was hit and why. \"Four, because they restarted\" is an answer that management trusts.",
+  "ar": "الحكم TPA: اتوقف جزئيا. أربع أجهزة بس لأنهم عملوا restart قبل ما نشيل الـ link، وحدث 1502 بيثبت ده. الـ backup سليم لأنه اتفصل بدري.",
+  "ed": "a",
+  "cat": "Operation Loud Policy (AD: from VPN to a wave by group policy)",
+  "tier": 2,
+  "n": 361,
+  "rawsrc": "EDR",
+  "raw": [
+   "Security 4688 NewProcessName=vssadmin.exe CommandLine=\"vssadmin delete shadows /all /quiet\" Computer=SRV-LABEL-01",
+   "EDR prevention hash=wuhelper.exe action=blocked hosts=3",
+   "Microsoft-Windows-GroupPolicy 1502 \"The Group Policy settings for the computer were processed successfully\" Computer=SRV-LABEL-01 23:16"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "The raw records",
+   "l": "Fictional training records, shortened.",
+   "win": "EDR · raw",
+   "lines": [
+    "Security 4688 NewProcessName=vssadmin.exe CommandLine=\"vssadmin delete shadows /all /quiet\" Computer=SRV-LABEL-01",
+    "EDR prevention hash=wuhelper.exe action=blocked hosts=3",
+    "Microsoft-Windows-GroupPolicy 1502 \"The Group Policy settings for the computer were processed successfully\" Computer=SRV-LABEL-01 23:16"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "HIGH",
+  "rule": "EDR-1633 Many files changed, shadow copies deleted",
+  "rel": [
+   [
+    "LG04",
+    "INCIDENT IR-0633"
+   ],
+   [
+    "LG06",
+    "INCIDENT IR-0633"
+   ]
+  ],
+  "ttp": [
+   [
+    "T1486",
+    "Impact",
+    "Data Encrypted for Impact",
+    1
+   ],
+   [
+    "T1490",
+    "Impact",
+    "Inhibit System Recovery",
+    1
+   ],
+   [
+    "T1053.005",
+    "Execution",
+    "Scheduled Task",
+    1
+   ]
+  ],
+  "grp": "Multi-alert Operations",
+  "tags": [
+   "L2",
+   "EDR",
+   "Active Directory",
+   "Impact",
+   "Execution"
+  ],
+  "refs": [
+   "host-srv-label-01",
+   "host-ws-night-03"
+  ],
+  "ir": "IR-0633"
+ },
+ {
+  "id": "LG06",
+  "title": "Loud Policy 6/6: Saturday morning, five doors to close",
+  "lead": "Tier 3, Saturday 09:00. Everybody is tired, and somebody says: \"We stopped it, let us go home.\"",
+  "src": "IMS",
+  "alert": [
+   [
+    "ALERT",
+    "IR-0633 Eviction checklist"
+   ],
+   [
+    "SEVERITY",
+    "CRITICAL"
+   ],
+   [
+    "TIME",
+    "2026-12-12 09:00:00 UTC"
+   ],
+   [
+    "DONE",
+    "Policy link and file removed, 4 hosts isolated"
+   ],
+   [
+    "OPEN 1",
+    "DSRM value on DC02"
+   ],
+   [
+    "OPEN 2",
+    "612 local passwords"
+   ],
+   [
+    "OPEN 3",
+    "krbtgt"
+   ],
+   [
+    "OPEN 4",
+    "DC02 without updates"
+   ],
+   [
+    "OPEN 5",
+    "ext_marco: how did he get the password?"
+   ]
+  ],
+  "hl": [
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "obs": [
+   [
+    "DOOR",
+    "DSRM",
+    "works without the domain"
+   ],
+   [
+    "DOOR",
+    "LAPS list",
+    "612 keys"
+   ],
+   [
+    "DOOR",
+    "ticket",
+    "Administrator ticket of Friday"
+   ],
+   [
+    "DOOR",
+    "DC02",
+    "same hole is still there"
+   ],
+   [
+    "DOOR",
+    "partner",
+    "the leak is outside"
+   ]
+  ],
+  "tasks": [
+   "Which five keys does he still have?",
+   "Why must they change in one window?",
+   "What worked well and should be praised in the report?"
+  ],
+  "view": {
+   "k": "timeline",
+   "t": "What happened, in order",
+   "l": "Events of this step from all sources.",
+   "win": "Case timeline · IR-0633",
+   "ev": [
+    [
+     "Sat 09:30",
+     "AD",
+     "DC02 replaced by a new server, DSRM reset on all",
+     1
+    ],
+    [
+     "Sat 10:00",
+     "AD",
+     "LAPS: new passwords for 612 computers",
+     1
+    ],
+    [
+     "Sat 10:30",
+     "AD",
+     "krbtgt number 1",
+     1
+    ],
+    [
+     "Sat 21:00",
+     "AD",
+     "krbtgt number 2",
+     1
+    ],
+    [
+     "Sun 12:00",
+     "SOC",
+     "Hunt: no DSRM logon, no old ticket, no new policy",
+     0
+    ],
+    [
+     "Mon 09:00",
+     "HR",
+     "List of all external accounts with their end date",
+     1
+    ]
+   ]
+  },
+  "notice": "The wave is stopped, but he still has five keys. If you go home now, he comes back on Sunday, and he will not use the VPN.",
+  "verdict": [
+   "TPC",
+   "Contained after all five doors were closed"
+  ],
+  "why": "Each step of the intruder left a key: emergency account, local passwords, ticket, old DC, partner account. An eviction is finished when each key is changed and a hunt shows that nobody tried it.",
+  "path": [
+   [
+    "LIST",
+    "One line for each key the intruder had"
+   ],
+   [
+    "CLOSE",
+    "All in one window, not one per day"
+   ],
+   [
+    "HUNT",
+    "Search for every old key being used"
+   ],
+   [
+    "SLEEP",
+    "Two shifts. Tired people make the next incident"
+   ],
+   [
+    "LEARN",
+    "Accounts of partners end with the contract, DCs get updates in the first week, backup is never in the same domain"
+   ],
+   [
+    "REPORT",
+    "Time line, costs, what worked: the unplugged backup"
+   ]
+  ],
+  "mitre": [
+   "T1486 Data Encrypted for Impact",
+   "T1556.001 Domain Controller Authentication",
+   "T1133 External Remote Services"
+  ],
+  "lesson": "Stopping the malware is half of the work. The other half is changing every key he touched.",
+  "ar": "وقف الـ ransomware نص الشغل. المهاجم لسه معاه 5 مفاتيح: DSRM، باسوردات LAPS، التذكرة، DC02 القديم، وحساب الشريك. اقفلهم كلهم في نافذة واحدة.",
+  "ed": "a",
+  "cat": "Operation Loud Policy (AD: from VPN to a wave by group policy)",
+  "tier": 3,
+  "n": 362,
+  "rawsrc": "IMS",
+  "raw": [
+   "hunt: 4624 TargetUserName=Administrator TargetDomainName=DC02 (local) since Sat 09:30 = 0",
+   "hunt: 5136 gPLink changes without ticket since Sat 00:00 = 0",
+   "audit: external accounts 64, contract ended 11, disabled 11"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "The raw records",
+   "l": "Fictional training records, shortened.",
+   "win": "IMS · raw",
+   "lines": [
+    "hunt: 4624 TargetUserName=Administrator TargetDomainName=DC02 (local) since Sat 09:30 = 0",
+    "hunt: 5136 gPLink changes without ticket since Sat 00:00 = 0",
+    "audit: external accounts 64, contract ended 11, disabled 11"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "CRITICAL",
+  "rule": "IR-0633 Eviction checklist",
+  "rel": [
+   [
+    "LG05",
+    "INCIDENT IR-0633"
+   ]
+  ],
+  "ttp": [
+   [
+    "T1486",
+    "Impact",
+    "Data Encrypted for Impact",
+    1
+   ],
+   [
+    "T1556.001",
+    "Defense Impairment",
+    "Domain Controller Authentication",
+    1
+   ],
+   [
+    "T1133",
+    "Persistence",
+    "External Remote Services",
+    1
+   ]
+  ],
+  "grp": "Multi-alert Operations",
+  "tags": [
+   "L3",
+   "IMS",
+   "Active Directory",
+   "Impact",
+   "Defense Impairment"
+  ],
+  "refs": [
+   "host-dc02"
+  ],
+  "ir": "IR-0633"
+ },
+ {
+  "id": "NQ01",
+  "title": "The user who was in two countries for one second",
+  "lead": "Fresher, Monday 08:20. Cairo and Frankfurt, the same user, one second apart.",
+  "src": "SIEM",
+  "alert": [
+   [
+    "ALERT",
+    "ID-771 Sign-ins from two countries at the same time"
+   ],
+   [
+    "SEVERITY",
+    "HIGH"
+   ],
+   [
+    "TIME",
+    "2026-12-14 08:12:30 UTC"
+   ],
+   [
+    "USER",
+    "CORP\\d.anwar"
+   ],
+   [
+    "SIGN-IN 1",
+    "Cairo, company laptop, 08:12:30"
+   ],
+   [
+    "SIGN-IN 2",
+    "Frankfurt, same laptop, 08:12:31"
+   ],
+   [
+    "ADDRESS 2",
+    "192.0.2.44, owner: our own web proxy provider"
+   ],
+   [
+    "MFA",
+    "done on the phone at 08:12"
+   ]
+  ],
+  "hl": [
+   5,
+   6
+  ],
+  "obs": [
+   [
+    "DEVICE",
+    "LT-ANWAR-02",
+    "managed and healthy in both sign-ins"
+   ],
+   [
+    "IP",
+    "192.0.2.44",
+    "exit point of the cloud proxy"
+   ]
+  ],
+  "tasks": [
+   "Which field ends this case in one minute?",
+   "Whose address is 192.0.2.44?",
+   "What do you change so that it does not come back tomorrow?"
+  ],
+  "view": {
+   "k": "timeline",
+   "t": "What happened, in order",
+   "l": "Events of this step from all sources.",
+   "win": "Case timeline · NQ01",
+   "ev": [
+    [
+     "08:12:30",
+     "ENTRA",
+     "Sign-in from the office line",
+     0
+    ],
+    [
+     "08:12:31",
+     "ENTRA",
+     "Sign-in for the calendar app, through the cloud proxy",
+     1
+    ],
+    [
+     "08:14",
+     "SIEM",
+     "The rule compares only the countries",
+     1
+    ]
+   ]
+  },
+  "notice": "Before the map, look at the device number. It is the same laptop.",
+  "verdict": [
+   "FP",
+   "False positive: one laptop, two ways to the internet"
+  ],
+  "why": "Mail goes over the office line, the calendar goes over the cloud proxy in Frankfurt. Same device, same MFA, one second. The person did not travel.",
+  "path": [
+   [
+    "DEVICE",
+    "Compare the device number of both sign-ins"
+   ],
+   [
+    "OWNER",
+    "Look up who owns the second address"
+   ],
+   [
+    "HISTORY",
+    "Do other users have the same pair of countries?"
+   ],
+   [
+    "CLOSE",
+    "False positive"
+   ],
+   [
+    "TUNE",
+    "Put the addresses of the proxy provider on the list of known places"
+   ]
+  ],
+  "mitre": [],
+  "lesson": "Impossible travel is often a proxy. Check the device before the distance.",
+  "ar": "الحكم FP: نفس اللابتوب في الاتنين. واحد خارج من خط الشركة والتاني من الـ cloud proxy في فرانكفورت. بص على الـ device قبل الخريطة.",
+  "ed": "a",
+  "cat": "The Other Half of the Queue (noise, gaps, mistakes)",
+  "tier": 0,
+  "n": 363,
+  "rawsrc": "SIEM",
+  "raw": [
+   "device_id=LT-ANWAR-02 ip=198.51.100.21 country=EG app=Office",
+   "device_id=LT-ANWAR-02 ip=192.0.2.44 country=DE app=Calendar"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "The raw records",
+   "l": "Fictional training records, shortened.",
+   "win": "SIEM · raw",
+   "lines": [
+    "device_id=LT-ANWAR-02 ip=198.51.100.21 country=EG app=Office",
+    "device_id=LT-ANWAR-02 ip=192.0.2.44 country=DE app=Calendar"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "HIGH",
+  "rule": "ID-771 Sign-ins from two countries at the same time",
+  "rel": [],
+  "ttp": [],
+  "grp": "The Other Half of the Queue (noise, gaps, mistakes)",
+  "tags": [
+   "Fresher",
+   "SIEM",
+   "The Other Half of the Queue (noise, gaps, mistakes)"
+  ],
+  "refs": [
+   "ioc-ip-192-0-2-44",
+   "usr-d-anwar"
+  ]
+ },
+ {
+  "id": "NQ02",
+  "title": "The quietest firewall in the company",
+  "lead": "Tier 1, Tuesday 09:00. The branch firewall sent no alert for eleven days. Everybody was happy.",
+  "src": "SIEM health",
+  "alert": [
+   [
+    "ALERT",
+    "OPS-041 Log source silent"
+   ],
+   [
+    "SEVERITY",
+    "MEDIUM"
+   ],
+   [
+    "TIME",
+    "2026-12-15 09:00:00 UTC"
+   ],
+   [
+    "SOURCE",
+    "FW-BRANCH-04"
+   ],
+   [
+    "LAST EVENT",
+    "4 December, 02:10"
+   ],
+   [
+    "NORMAL",
+    "1.2 million events a day"
+   ],
+   [
+    "CHANGE",
+    "firmware update on 4 December, 02:00"
+   ],
+   [
+    "HEALTH CHECK",
+    "sends mail to a person who left in October"
+   ]
+  ],
+  "hl": [
+   4,
+   6
+  ],
+  "obs": [
+   [
+    "DEVICE",
+    "FW-BRANCH-04",
+    "works, users have internet"
+   ],
+   [
+    "SETTING",
+    "syslog server",
+    "empty after the update"
+   ],
+   [
+    "MAIL",
+    "left employee",
+    "nobody read 11 warnings"
+   ]
+  ],
+  "tasks": [
+   "Why is \"nothing happened\" a wrong sentence?",
+   "Which sources can fill the hole?",
+   "Who should get the warning mail?"
+  ],
+  "view": {
+   "k": "timeline",
+   "t": "What happened, in order",
+   "l": "Events of this step from all sources.",
+   "win": "Case timeline · NQ02",
+   "ev": [
+    [
+     "4 Dec 02:00",
+     "NET",
+     "Firmware update, change CHG-2322",
+     0
+    ],
+    [
+     "4 Dec 02:10",
+     "SIEM",
+     "Last event",
+     2
+    ],
+    [
+     "4 Dec 03:00",
+     "SIEM",
+     "Warning mail to a closed mailbox",
+     2
+    ],
+    [
+     "15 Dec 09:00",
+     "SOC",
+     "You find it by chance",
+     1
+    ]
+   ]
+  },
+  "notice": "No alert can mean \"all good\" or \"nobody is speaking\". Only the health of the source tells you which one.",
+  "verdict": [
+   "GAP",
+   "Visibility gap: no logs for eleven days"
+  ],
+  "why": "The update deleted the log setting. The branch was not attacked as far as we know, but we cannot say it. That is the honest sentence.",
+  "path": [
+   [
+    "REPAIR",
+    "Set the log server again and see the first event"
+   ],
+   [
+    "RECOVER",
+    "Can the firewall still give its local logs of the last days?"
+   ],
+   [
+    "CHECK",
+    "Other sources (DNS, EDR) for the branch in these 11 days"
+   ],
+   [
+    "REPORT",
+    "Say \"not visible\", not \"nothing happened\""
+   ],
+   [
+    "PROCESS",
+    "After every update: is the log still coming? Warnings go to a team, not to a person"
+   ]
+  ],
+  "mitre": [],
+  "lesson": "Silence is a value. Put an alarm on it.",
+  "ar": "الحكم GAP: الـ firewall ساكت 11 يوم لأن الـ update مسح إعداد الـ syslog. متقولش \"محصلش حاجة\"، قول \"مكناش شايفين\".",
+  "ed": "a",
+  "cat": "The Other Half of the Queue (noise, gaps, mistakes)",
+  "tier": 1,
+  "n": 364,
+  "rawsrc": "SIEM health",
+  "raw": [
+   "| tstats latest(_time) by host -> FW-BRANCH-04 2026-12-04 02:10:07",
+   "show logging -> \"remote syslog: not configured\""
+  ],
+  "view2": {
+   "k": "code",
+   "t": "The raw records",
+   "l": "Fictional training records, shortened.",
+   "win": "SIEM health · raw",
+   "lines": [
+    "| tstats latest(_time) by host -> FW-BRANCH-04 2026-12-04 02:10:07",
+    "show logging -> \"remote syslog: not configured\""
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "MEDIUM",
+  "rule": "OPS-041 Log source silent",
+  "rel": [],
+  "ttp": [],
+  "grp": "The Other Half of the Queue (noise, gaps, mistakes)",
+  "tags": [
+   "L1",
+   "SIEM health",
+   "The Other Half of the Queue (noise, gaps, mistakes)"
+  ],
+  "refs": [
+   "host-fw-branch-04",
+   "host-ops-041"
+  ]
+ },
+ {
+  "id": "NQ03",
+  "title": "Four tickets, one laptop, three angry analysts",
+  "lead": "Tier 1, Tuesday 11:15. Four people work on four tickets. They all call the same user.",
+  "src": "IMS",
+  "alert": [
+   [
+    "ALERT",
+    "IMS-017 Several open tickets for one host"
+   ],
+   [
+    "SEVERITY",
+    "HIGH"
+   ],
+   [
+    "TIME",
+    "2026-12-15 11:10:00 UTC"
+   ],
+   [
+    "TICKETS",
+    "7781 (AV), 7782 (proxy), 7784 (EDR), 7790 (user call)"
+   ],
+   [
+    "HOST",
+    "the same laptop in all four"
+   ],
+   [
+    "TIME",
+    "all between 10:41 and 10:55"
+   ],
+   [
+    "USER",
+    "got three phone calls"
+   ],
+   [
+    "OWNER",
+    "four different analysts"
+   ]
+  ],
+  "hl": [
+   4,
+   5
+  ],
+  "obs": [
+   [
+    "HOST",
+    "LT-ACC-19",
+    "in all four tickets"
+   ],
+   [
+    "FILE",
+    "invoice_viewer.exe",
+    "in 7781 and 7784"
+   ],
+   [
+    "DOMAIN",
+    "same download page",
+    "in 7782 and 7784"
+   ]
+  ],
+  "tasks": [
+   "Which ticket do you keep, and why?",
+   "What did the user think after three calls?",
+   "Write the rule for grouping."
+  ],
+  "view": {
+   "k": "timeline",
+   "t": "What happened, in order",
+   "l": "Events of this step from all sources.",
+   "win": "Case timeline · NQ03",
+   "ev": [
+    [
+     "10:41",
+     "PROXY",
+     "Download from an unknown page (7782)",
+     1
+    ],
+    [
+     "10:42",
+     "AV",
+     "File moved to quarantine (7781)",
+     1
+    ],
+    [
+     "10:43",
+     "EDR",
+     "Start of the file prevented (7784)",
+     1
+    ],
+    [
+     "10:55",
+     "USER",
+     "\"My laptop shows a warning\" (7790)",
+     0
+    ]
+   ]
+  },
+  "notice": "Host and time are the same. Before you start, search the queue for the name of the host.",
+  "verdict": [
+   "DUP",
+   "Duplicates of one event: keep 7784, link the others"
+  ],
+  "why": "One download made four tickets in four tools. The EDR ticket has the most evidence, so it becomes the main one. The file never ran.",
+  "path": [
+   [
+    "SEARCH",
+    "Host name in the open tickets, always first"
+   ],
+   [
+    "MERGE",
+    "7784 is the main ticket, the three others are linked and closed as duplicates"
+   ],
+   [
+    "ONE VOICE",
+    "One analyst speaks with the user"
+   ],
+   [
+    "FINISH",
+    "File blocked, domain blocked, no start: close 7784"
+   ],
+   [
+    "IMPROVE",
+    "Group alerts of one host within 30 minutes"
+   ]
+  ],
+  "mitre": [],
+  "lesson": "Ten seconds of search save an hour of work for three people.",
+  "ar": "الحكم DUP: أربع تذاكر لنفس الجهاز في 14 دقيقة. سيب 7784 لأنها فيها أدلة أكتر، واربط الباقي بيها، وواحد بس يكلم اليوزر.",
+  "ed": "a",
+  "cat": "The Other Half of the Queue (noise, gaps, mistakes)",
+  "tier": 1,
+  "n": 365,
+  "rawsrc": "IMS",
+  "raw": [
+   "ticket 7781 host=LT-ACC-19 file=invoice_viewer.exe",
+   "ticket 7784 host=LT-ACC-19 file=invoice_viewer.exe action=prevented"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "The raw records",
+   "l": "Fictional training records, shortened.",
+   "win": "IMS · raw",
+   "lines": [
+    "ticket 7781 host=LT-ACC-19 file=invoice_viewer.exe",
+    "ticket 7784 host=LT-ACC-19 file=invoice_viewer.exe action=prevented"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "HIGH",
+  "rule": "IMS-017 Several open tickets for one host",
+  "rel": [],
+  "ttp": [],
+  "grp": "The Other Half of the Queue (noise, gaps, mistakes)",
+  "tags": [
+   "L1",
+   "IMS",
+   "The Other Half of the Queue (noise, gaps, mistakes)"
+  ],
+  "refs": []
+ },
+ {
+  "id": "NQ04",
+  "title": "The auditor who copies 9,000 invoices",
+  "lead": "Tier 2, Wednesday 10:30. A stranger copies half of the finance share.",
+  "src": "DLP",
+  "alert": [
+   [
+    "ALERT",
+    "DLP-208 Large copy from the finance share by an external account"
+   ],
+   [
+    "SEVERITY",
+    "MEDIUM"
+   ],
+   [
+    "TIME",
+    "2026-12-16 10:02:00 UTC"
+   ],
+   [
+    "USER",
+    "CORP\\ext_audit02"
+   ],
+   [
+    "VOLUME",
+    "9,140 files, 6 GB"
+   ],
+   [
+    "TARGET",
+    "audit room share, inside the company"
+   ],
+   [
+    "CONTRACT",
+    "audit letter from 1 December, signed by the CFO"
+   ],
+   [
+    "ACCOUNT ENDS",
+    "22 December"
+   ]
+  ],
+  "hl": [
+   4,
+   6
+  ],
+  "obs": [
+   [
+    "USER",
+    "ext_audit02",
+    "made by IT on 1 December, ticket REQ-8812"
+   ],
+   [
+    "SHARE",
+    "\\\\FS-FIN-01\\audit2026",
+    "only for the auditors"
+   ],
+   [
+    "FILES",
+    "invoices 2026",
+    "exactly what the letter names"
+   ]
+  ],
+  "tasks": [
+   "Which four limits do you check?",
+   "What would make it an incident?",
+   "What do you do on 22 December?"
+  ],
+  "view": {
+   "k": "timeline",
+   "t": "What happened, in order",
+   "l": "Events of this step from all sources.",
+   "win": "Case timeline · NQ04",
+   "ev": [
+    [
+     "1 Dec",
+     "IT",
+     "Account made with an end date",
+     0
+    ],
+    [
+     "16 Dec 10:02",
+     "FS",
+     "Copy starts, only from the folder \"invoices 2026\"",
+     1
+    ],
+    [
+     "16 Dec 10:31",
+     "FS",
+     "Copy ends inside the company",
+     0
+    ]
+   ]
+  },
+  "notice": "Real, big, external, and allowed. The paper and the data fit together: same folder, same account, same week.",
+  "verdict": [
+   "BTP",
+   "Benign: the yearly audit, inside its limits"
+  ],
+  "why": "The auditors copy what the letter names, to the place that was made for them. Nothing left the company. The alert did its job, and you did yours.",
+  "path": [
+   [
+    "PAPER",
+    "Ask for the letter and compare folder, account and dates"
+   ],
+   [
+    "LIMIT",
+    "Is the target inside the company?"
+   ],
+   [
+    "CALL",
+    "One short call to the CFO office"
+   ],
+   [
+    "CLOSE",
+    "Benign, with the number of the request"
+   ],
+   [
+    "WATCH",
+    "On 22 December the account must be closed and the copy deleted"
+   ]
+  ],
+  "mitre": [],
+  "lesson": "\"Allowed\" has limits: who, what, where, until when. Check all four.",
+  "ar": "الحكم BTP: المراجع الخارجي بينسخ الفواتير المكتوبة في خطاب المراجعة ولمكان جوه الشركة. راجع الأربعة: مين، إيه، فين، لحد إمتى.",
+  "ed": "a",
+  "cat": "The Other Half of the Queue (noise, gaps, mistakes)",
+  "tier": 2,
+  "n": 366,
+  "rawsrc": "DLP",
+  "raw": [
+   "user=ext_audit02 src=\\\\FS-FIN-01\\invoices2026 dst=\\\\FS-FIN-01\\audit2026 files=9140",
+   "REQ-8812 requester=CFO office valid_until=2026-12-22"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "The raw records",
+   "l": "Fictional training records, shortened.",
+   "win": "DLP · raw",
+   "lines": [
+    "user=ext_audit02 src=\\\\FS-FIN-01\\invoices2026 dst=\\\\FS-FIN-01\\audit2026 files=9140",
+    "REQ-8812 requester=CFO office valid_until=2026-12-22"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "MEDIUM",
+  "rule": "DLP-208 Large copy from the finance share by an external account",
+  "rel": [],
+  "ttp": [],
+  "grp": "The Other Half of the Queue (noise, gaps, mistakes)",
+  "tags": [
+   "L2",
+   "DLP",
+   "The Other Half of the Queue (noise, gaps, mistakes)"
+  ],
+  "refs": []
+ },
+ {
+  "id": "NQ05",
+  "title": "A free page turns the contract into a PDF",
+  "lead": "Tier 1, Wednesday 13:05. A helpful colleague uses a helpful website.",
+  "src": "Proxy",
+  "alert": [
+   [
+    "ALERT",
+    "PRX-319 Upload to a file conversion website"
+   ],
+   [
+    "SEVERITY",
+    "LOW"
+   ],
+   [
+    "TIME",
+    "2026-12-16 12:48:00 UTC"
+   ],
+   [
+    "USER",
+    "CORP\\n.saleh (Sales)"
+   ],
+   [
+    "SITE",
+    "free file converter, unknown owner"
+   ],
+   [
+    "FILE",
+    "Contract_Nile_Foods_draft.docx, 220 KB"
+   ],
+   [
+    "ACTION",
+    "allowed"
+   ],
+   [
+    "REASON",
+    "his Office could not make a PDF"
+   ]
+  ],
+  "hl": [
+   4,
+   5
+  ],
+  "obs": [
+   [
+    "SITE",
+    "converter",
+    "keeps files for \"up to 24 hours\", says the page"
+   ],
+   [
+    "FILE",
+    "draft contract",
+    "class: confidential"
+   ],
+   [
+    "USER",
+    "n.saleh",
+    "answered at once and was honest"
+   ]
+  ],
+  "tasks": [
+   "What is the real cause?",
+   "Who decides if the customer must know?",
+   "How do you talk with the user?"
+  ],
+  "view": {
+   "k": "timeline",
+   "t": "What happened, in order",
+   "l": "Events of this step from all sources.",
+   "win": "Case timeline · NQ05",
+   "ev": [
+    [
+     "12:46",
+     "HELP",
+     "User asks: \"PDF does not work\", no answer yet",
+     1
+    ],
+    [
+     "12:48",
+     "PROXY",
+     "Upload to the converter",
+     2
+    ],
+    [
+     "12:49",
+     "PROXY",
+     "PDF comes back",
+     0
+    ],
+    [
+     "13:05",
+     "USER",
+     "\"Yes, that was me, I had a meeting at 13:00\"",
+     0
+    ]
+   ]
+  },
+  "notice": "No bad person here. But a confidential file is now on a server of a stranger.",
+  "verdict": [
+   "POL",
+   "Policy violation without bad intention, data exposed"
+  ],
+  "why": "He wanted to be quick and the helpdesk was slow. The contract left the company to an unknown service. This is a data case, small but real, and the cause is a broken button.",
+  "path": [
+   [
+    "DELETE",
+    "Ask the site to delete the file now, save the answer"
+   ],
+   [
+    "INFORM",
+    "The owner of the contract and data protection decide about the customer"
+   ],
+   [
+    "TALK",
+    "Friendly, five minutes, no blame"
+   ],
+   [
+    "REPAIR",
+    "The PDF button in his Office"
+   ],
+   [
+    "OFFER",
+    "An approved converter for all, then block the others"
+   ]
+  ],
+  "mitre": [],
+  "lesson": "People go around the rules when the legal way is broken. Repair the way.",
+  "ar": "الحكم POL: مفيش نية وحشة، بس عقد سري راح لموقع مجهول. السبب الحقيقي إن زرار الـ PDF بايظ والـ helpdesk اتأخر. صلّح السبب.",
+  "ed": "a",
+  "cat": "The Other Half of the Queue (noise, gaps, mistakes)",
+  "tier": 1,
+  "n": 367,
+  "rawsrc": "Proxy",
+  "raw": [
+   "POST converter.example/upload bytes=225341 user=n.saleh",
+   "helpdesk 5521 12:46 \"Save as PDF is grey\" status=new"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "The raw records",
+   "l": "Fictional training records, shortened.",
+   "win": "Proxy · raw",
+   "lines": [
+    "POST converter.example/upload bytes=225341 user=n.saleh",
+    "helpdesk 5521 12:46 \"Save as PDF is grey\" status=new"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "LOW",
+  "rule": "PRX-319 Upload to a file conversion website",
+  "rel": [],
+  "ttp": [],
+  "grp": "The Other Half of the Queue (noise, gaps, mistakes)",
+  "tags": [
+   "L1",
+   "Proxy",
+   "The Other Half of the Queue (noise, gaps, mistakes)"
+  ],
+  "refs": [
+   "usr-n-saleh"
+  ]
+ },
+ {
+  "id": "NQ06",
+  "title": "214 infected computers at 06:00",
+  "lead": "Tier 2, Thursday 06:10. The biggest number you have ever seen. The phone rings already.",
+  "src": "EDR",
+  "alert": [
+   [
+    "ALERT",
+    "EDR-900 Same file detected on many computers"
+   ],
+   [
+    "SEVERITY",
+    "HIGH"
+   ],
+   [
+    "TIME",
+    "2026-12-17 06:00:11 UTC"
+   ],
+   [
+    "HOSTS",
+    "214 in 90 seconds"
+   ],
+   [
+    "FILE",
+    "payroll_client.dll"
+   ],
+   [
+    "FIRST SEEN",
+    "17 months ago, never changed"
+   ],
+   [
+    "SIGNATURE",
+    "valid, our payroll vendor"
+   ],
+   [
+    "ENGINE UPDATE",
+    "05:55 today"
+   ],
+   [
+    "ACTION",
+    "file moved to quarantine"
+   ]
+  ],
+  "hl": [
+   3,
+   5,
+   7
+  ],
+  "obs": [
+   [
+    "FILE",
+    "payroll_client.dll",
+    "same hash since 2025"
+   ],
+   [
+    "UPDATE",
+    "detection pattern 2026.12.17.1",
+    "five minutes before the first alert"
+   ],
+   [
+    "BUSINESS",
+    "payday is tomorrow",
+    ""
+   ]
+  ],
+  "tasks": [
+   "What changed at 05:55?",
+   "Why is waiting also expensive here?",
+   "How do you prevent the next one?"
+  ],
+  "view": {
+   "k": "timeline",
+   "t": "What happened, in order",
+   "l": "Events of this step from all sources.",
+   "win": "Case timeline · NQ06",
+   "ev": [
+    [
+     "05:55",
+     "EDR",
+     "New detection pattern installed",
+     1
+    ],
+    [
+     "06:00:11",
+     "EDR",
+     "First detection",
+     1
+    ],
+    [
+     "06:01:40",
+     "EDR",
+     "Detection 214",
+     1
+    ],
+    [
+     "06:20",
+     "VENDOR",
+     "Status page: \"We are looking at false detections\"",
+     0
+    ]
+   ]
+  },
+  "notice": "A real worm needs time and changes something. Here an old file became \"bad\" at the moment when the pattern changed.",
+  "verdict": [
+   "FP",
+   "False positive of the vendor, with real damage for payday"
+  ],
+  "why": "The file did not change for 17 months. Only the opinion of the product changed. The danger now is the quarantine: payroll does not start.",
+  "path": [
+   [
+    "CALM",
+    "Stop the isolation of hosts, this is not a worm"
+   ],
+   [
+    "PROVE",
+    "Old hash, valid signature, pattern of 05:55"
+   ],
+   [
+    "RESTORE",
+    "Exception for this hash, bring the file back on all 214"
+   ],
+   [
+    "VENDOR",
+    "Open a case and send the file"
+   ],
+   [
+    "BUSINESS",
+    "Tell payroll: back at 08:00"
+   ],
+   [
+    "AFTER",
+    "Test new patterns on 20 computers first"
+   ]
+  ],
+  "mitre": [],
+  "lesson": "Many computers in the same minute is more often an update than an attacker. Look what changed.",
+  "ar": "الحكم FP: الملف زي ما هو من 17 شهر، اللي اتغير هو pattern الـ EDR الساعة 5:55. رجّع الملف بسرعة لأن المرتبات بكرة.",
+  "ed": "a",
+  "cat": "The Other Half of the Queue (noise, gaps, mistakes)",
+  "tier": 2,
+  "n": 368,
+  "rawsrc": "EDR",
+  "raw": [
+   "hash=9f2c… first_seen=2025-07-02 signer=\"Payroll Vendor\" valid=true",
+   "pattern 2026.12.17.1 installed=05:55:02"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "The raw records",
+   "l": "Fictional training records, shortened.",
+   "win": "EDR · raw",
+   "lines": [
+    "hash=9f2c… first_seen=2025-07-02 signer=\"Payroll Vendor\" valid=true",
+    "pattern 2026.12.17.1 installed=05:55:02"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "HIGH",
+  "rule": "EDR-900 Same file detected on many computers",
+  "rel": [],
+  "ttp": [],
+  "grp": "The Other Half of the Queue (noise, gaps, mistakes)",
+  "tags": [
+   "L2",
+   "EDR",
+   "The Other Half of the Queue (noise, gaps, mistakes)"
+  ],
+  "refs": []
+ },
+ {
+  "id": "NQ07",
+  "title": "The bill grew by 1,900 percent",
+  "lead": "Tier 2, Thursday 14:00. Finance calls the SOC: \"Somebody is using our cloud!\"",
+  "src": "Cloud cost",
+  "alert": [
+   [
+    "ALERT",
+    "CLD-0902 Cloud cost far above the normal day"
+   ],
+   [
+    "SEVERITY",
+    "CRITICAL"
+   ],
+   [
+    "TIME",
+    "2026-12-17 13:40:00 UTC"
+   ],
+   [
+    "COST",
+    "4,300 USD today (normal 210)"
+   ],
+   [
+    "SERVICE",
+    "virtual machines, 60 large ones"
+   ],
+   [
+    "STARTED BY",
+    "pipeline \"loadtest-blackfriday\""
+   ],
+   [
+    "PLACE",
+    "our normal region"
+   ],
+   [
+    "OWNER TAG",
+    "team-shop"
+   ],
+   [
+    "END",
+    "no end time in the script"
+   ]
+  ],
+  "hl": [
+   3,
+   5,
+   7
+  ],
+  "obs": [
+   [
+    "PIPELINE",
+    "loadtest-blackfriday",
+    "ran last on 20 November"
+   ],
+   [
+    "USER",
+    "o.ramzy",
+    "started it today at 09:02"
+   ],
+   [
+    "NETWORK",
+    "traffic goes only to our own test shop",
+    ""
+   ]
+  ],
+  "tasks": [
+   "Which three facts separate a test from a thief?",
+   "Why did the machines stay?",
+   "Which alarm would have come at 10:30?"
+  ],
+  "view": {
+   "k": "timeline",
+   "t": "What happened, in order",
+   "l": "Events of this step from all sources.",
+   "win": "Case timeline · NQ07",
+   "ev": [
+    [
+     "09:02",
+     "CI",
+     "o.ramzy starts the load test",
+     0
+    ],
+    [
+     "09:05",
+     "CLOUD",
+     "60 machines start",
+     1
+    ],
+    [
+     "10:05",
+     "CI",
+     "The test ends, the machines stay",
+     2
+    ],
+    [
+     "13:40",
+     "FIN",
+     "Finance sees the cost",
+     1
+    ]
+   ]
+  },
+  "notice": "Compare with a stranger who misuses a cloud: he uses strange regions, has no tags and his traffic goes outside. Here all three are normal.",
+  "verdict": [
+   "BTP",
+   "Benign: a load test that nobody stopped"
+  ],
+  "why": "Known person, known pipeline, own region, own target. The step that deletes the machines failed. It costs money, but it is no intruder.",
+  "path": [
+   [
+    "ASK",
+    "Call o.ramzy, it takes two minutes"
+   ],
+   [
+    "STOP",
+    "Delete the 60 machines with the team"
+   ],
+   [
+    "CLOSE",
+    "Benign, cost goes to team-shop"
+   ],
+   [
+    "LIMIT",
+    "Each test gets an end time and a budget alarm"
+   ],
+   [
+    "KEEP",
+    "The rule is good: the next time it may be a thief"
+   ]
+  ],
+  "mitre": [],
+  "lesson": "Tags, region and target tell you in one minute who it is.",
+  "ar": "الحكم BTP: load test نسيوا يقفلوه. منطقة عادية، tags موجودة، والترافيك رايح لموقعنا التجريبي. حط end time وbudget alarm.",
+  "ed": "a",
+  "cat": "The Other Half of the Queue (noise, gaps, mistakes)",
+  "tier": 2,
+  "n": 369,
+  "rawsrc": "Cloud cost",
+  "raw": [
+   "RunInstances count=60 userAgent=ci-pipeline tag.owner=team-shop tag.job=loadtest-blackfriday",
+   "flow logs: 100 % to test-shop.corp.example"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "The raw records",
+   "l": "Fictional training records, shortened.",
+   "win": "Cloud cost · raw",
+   "lines": [
+    "RunInstances count=60 userAgent=ci-pipeline tag.owner=team-shop tag.job=loadtest-blackfriday",
+    "flow logs: 100 % to test-shop.corp.example"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "CRITICAL",
+  "rule": "CLD-0902 Cloud cost far above the normal day",
+  "rel": [],
+  "ttp": [],
+  "grp": "The Other Half of the Queue (noise, gaps, mistakes)",
+  "tags": [
+   "L2",
+   "Cloud cost",
+   "The Other Half of the Queue (noise, gaps, mistakes)"
+  ],
+  "refs": []
+ },
+ {
+  "id": "NQ08",
+  "title": "The lesson that looks like an attack",
+  "lead": "Tier 1, Thursday 16:20. An IDS rule finds dangerous words in a web page.",
+  "src": "IDS",
+  "alert": [
+   [
+    "ALERT",
+    "IDS-660 Attack text found in web traffic"
+   ],
+   [
+    "SEVERITY",
+    "MEDIUM"
+   ],
+   [
+    "TIME",
+    "2026-12-17 16:12:00 UTC"
+   ],
+   [
+    "HOST",
+    "LT-DEV-08"
+   ],
+   [
+    "DIRECTION",
+    "page from the internet to the laptop, not from the laptop"
+   ],
+   [
+    "SITE",
+    "a public school for web security"
+   ],
+   [
+    "MATCH",
+    "example text inside an article"
+   ],
+   [
+    "USER",
+    "CORP\\y.zaki, developer, in a course this week"
+   ]
+  ],
+  "hl": [
+   4,
+   5
+  ],
+  "obs": [
+   [
+    "SITE",
+    "public learning page",
+    "known, good category"
+   ],
+   [
+    "USER",
+    "y.zaki",
+    "course approved by HR"
+   ],
+   [
+    "RULE",
+    "IDS-660",
+    "looks for text, not for direction"
+   ]
+  ],
+  "tasks": [
+   "Which arrow in the flow decides the case?",
+   "Which source shows that nothing started?",
+   "Write the new condition of the rule."
+  ],
+  "view": {
+   "k": "timeline",
+   "t": "What happened, in order",
+   "l": "Events of this step from all sources.",
+   "win": "Case timeline · NQ08",
+   "ev": [
+    [
+     "16:10",
+     "PROXY",
+     "Page of the lesson opened",
+     0
+    ],
+    [
+     "16:12",
+     "IDS",
+     "Text matches the rule",
+     1
+    ],
+    [
+     "16:14",
+     "EDR",
+     "Nothing started on the laptop",
+     0
+    ]
+   ]
+  },
+  "notice": "Text about an attack is not an attack. Look at the direction and at what happened after it.",
+  "verdict": [
+   "FP",
+   "False positive: the text of a lesson"
+  ],
+  "why": "The words came in a page that the user read. Nothing was sent to one of our servers and nothing started. The rule does not look at the direction.",
+  "path": [
+   [
+    "DIRECTION",
+    "Who sent the text to whom?"
+   ],
+   [
+    "EFFECT",
+    "Did a process start, did a server answer?"
+   ],
+   [
+    "CONTEXT",
+    "Course, category of the site"
+   ],
+   [
+    "CLOSE",
+    "False positive"
+   ],
+   [
+    "TUNE",
+    "The rule should look only at requests to our servers"
+   ]
+  ],
+  "mitre": [],
+  "lesson": "Direction, effect, context. In this order.",
+  "ar": "الحكم FP: اليوزر بيقرا درس عن الـ web security والكلام نفسه عمل match. الاتجاه من الموقع لليوزر، ومفيش أي process اشتغل.",
+  "ed": "a",
+  "cat": "The Other Half of the Queue (noise, gaps, mistakes)",
+  "tier": 1,
+  "n": 370,
+  "rawsrc": "IDS",
+  "raw": [
+   "alert flow: 203.0.113.80:443 -> 10.20.9.30 (response body) sid=9000660",
+   "proxy category=education user=y.zaki"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "The raw records",
+   "l": "Fictional training records, shortened.",
+   "win": "IDS · raw",
+   "lines": [
+    "alert flow: 203.0.113.80:443 -> 10.20.9.30 (response body) sid=9000660",
+    "proxy category=education user=y.zaki"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "MEDIUM",
+  "rule": "IDS-660 Attack text found in web traffic",
+  "rel": [],
+  "ttp": [],
+  "grp": "The Other Half of the Queue (noise, gaps, mistakes)",
+  "tags": [
+   "L1",
+   "IDS",
+   "The Other Half of the Queue (noise, gaps, mistakes)"
+  ],
+  "refs": [
+   "host-lt-dev-08",
+   "usr-y-zaki"
+  ]
+ },
+ {
+  "id": "NQ09",
+  "title": "Salaries, sent to \"all\"",
+  "lead": "Tier 2, Sunday 09:40. No intruder, no malware. The worst mail of the year.",
+  "src": "Email gateway",
+  "alert": [
+   [
+    "ALERT",
+    "DLP-114 Personal data sent to a large list"
+   ],
+   [
+    "SEVERITY",
+    "HIGH"
+   ],
+   [
+    "TIME",
+    "2026-12-20 09:31:00 UTC"
+   ],
+   [
+    "FROM",
+    "CORP\\hr.team (a real person)"
+   ],
+   [
+    "TO",
+    "all-staff instead of all-managers"
+   ],
+   [
+    "ATTACHMENT",
+    "Salaries_2027.xlsx, 640 people"
+   ],
+   [
+    "OUTSIDE",
+    "11 partners are members of all-staff"
+   ],
+   [
+    "OPENED",
+    "43 people until 09:40"
+   ]
+  ],
+  "hl": [
+   4,
+   5
+  ],
+  "obs": [
+   [
+    "LIST",
+    "all-staff",
+    "suggested by the auto-complete"
+   ],
+   [
+    "FILE",
+    "no password",
+    ""
+   ],
+   [
+    "PARTNERS",
+    "11 external addresses",
+    "data left the company"
+   ]
+  ],
+  "tasks": [
+   "What is the difference between the 641 and the 11?",
+   "Who must know today?",
+   "Which two technical changes prevent the next mail?"
+  ],
+  "view": {
+   "k": "timeline",
+   "t": "What happened, in order",
+   "l": "Events of this step from all sources.",
+   "win": "Case timeline · NQ09",
+   "ev": [
+    [
+     "09:31",
+     "MAIL",
+     "Sent to all-staff",
+     2
+    ],
+    [
+     "09:33",
+     "USER",
+     "First answer: \"Is this for me?\"",
+     1
+    ],
+    [
+     "09:40",
+     "HR",
+     "HR calls the SOC, voice is shaking",
+     1
+    ],
+    [
+     "09:48",
+     "MAIL",
+     "You remove the mail from all inboxes",
+     0
+    ]
+   ]
+  },
+  "notice": "The gateway alert is late, but the clock for the data protection rules started at 09:31.",
+  "verdict": [
+   "POL",
+   "Personal data breach by mistake"
+  ],
+  "why": "The wrong list got the salaries of 640 people, and eleven people outside the company too. There is no attacker, but it is an incident, with the same steps: stop, count, inform, repair.",
+  "path": [
+   [
+    "STOP",
+    "Remove the mail from all inboxes, switch off the link in the file if there is one"
+   ],
+   [
+    "COUNT",
+    "Who opened it? Who saved it?"
+   ],
+   [
+    "OUTSIDE",
+    "Ask the 11 partners in writing to delete it and confirm"
+   ],
+   [
+    "LAW",
+    "Inform the data protection officer today, the time limit is short"
+   ],
+   [
+    "PEOPLE",
+    "HR tells the staff before the rumours do"
+   ],
+   [
+    "REPAIR",
+    "Warning for large lists, partners out of all-staff, files with salaries only as a link with rights"
+   ]
+  ],
+  "mitre": [],
+  "lesson": "An incident is measured by the damage, not by the intention.",
+  "ar": "الحكم POL ومعاه data breach: مرتبات 640 شخص راحت لكل الناس و11 حد من بره. مفيش مهاجم بس الخطوات نفسها: وقف، عد، بلّغ، صلّح.",
+  "ed": "a",
+  "cat": "The Other Half of the Queue (noise, gaps, mistakes)",
+  "tier": 2,
+  "n": 371,
+  "rawsrc": "Email gateway",
+  "raw": [
+   "MessageTrace subject=\"Salaries 2027\" recipients=652 external=11",
+   "purge job 09:48 removed=641 external=not possible"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "The raw records",
+   "l": "Fictional training records, shortened.",
+   "win": "Email gateway · raw",
+   "lines": [
+    "MessageTrace subject=\"Salaries 2027\" recipients=652 external=11",
+    "purge job 09:48 removed=641 external=not possible"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "HIGH",
+  "rule": "DLP-114 Personal data sent to a large list",
+  "rel": [],
+  "ttp": [],
+  "grp": "The Other Half of the Queue (noise, gaps, mistakes)",
+  "tags": [
+   "L2",
+   "Email gateway",
+   "The Other Half of the Queue (noise, gaps, mistakes)"
+  ],
+  "refs": [
+   "usr-hr-team"
+  ]
+ },
+ {
+  "id": "NQ10",
+  "title": "Somebody knocks on every door, on Sunday",
+  "lead": "Tier 1, Sunday 11:05. One machine tries 4,000 ports on all servers.",
+  "src": "Firewall",
+  "alert": [
+   [
+    "ALERT",
+    "NET-120 Port scan inside the server network"
+   ],
+   [
+    "SEVERITY",
+    "HIGH"
+   ],
+   [
+    "TIME",
+    "2026-12-20 11:00:04 UTC"
+   ],
+   [
+    "SOURCE",
+    "10.40.2.50, name: SCAN-01"
+   ],
+   [
+    "TARGETS",
+    "the whole server network"
+   ],
+   [
+    "START",
+    "11:00:04, like each third Sunday"
+   ],
+   [
+    "TOOL",
+    "our vulnerability scanner"
+   ],
+   [
+    "OWNER",
+    "team vulnerability management"
+   ]
+  ],
+  "hl": [
+   3,
+   5
+  ],
+  "obs": [
+   [
+    "HOST",
+    "SCAN-01",
+    "in the list of allowed scanners"
+   ],
+   [
+    "CALENDAR",
+    "scan window 11:00 to 15:00",
+    "today"
+   ],
+   [
+    "USER",
+    "svc_scan",
+    "log in on the targets works"
+   ]
+  ],
+  "tasks": [
+   "Why is the name alone not enough?",
+   "What happens if SCAN-01 scans on Tuesday at 02:00?",
+   "Who reads the result of the scan?"
+  ],
+  "view": {
+   "k": "timeline",
+   "t": "What happened, in order",
+   "l": "Events of this step from all sources.",
+   "win": "Case timeline · NQ10",
+   "ev": [
+    [
+     "11:00:04",
+     "FW",
+     "First connection from SCAN-01",
+     0
+    ],
+    [
+     "11:05",
+     "SIEM",
+     "NET-120 fires",
+     1
+    ],
+    [
+     "11:06",
+     "CMDB",
+     "SCAN-01: scanner, owner, window",
+     0
+    ],
+    [
+     "15:00",
+     "FW",
+     "The scan ends in time",
+     0
+    ]
+   ]
+  },
+  "notice": "The name fits. But anybody may give a computer the name SCAN-01: check the address and the calendar too.",
+  "verdict": [
+   "BTP",
+   "Benign: the monthly scan of our own team"
+  ],
+  "why": "Address, owner and window agree. Close it, and use the chance: the scanner should be in the exception with address and time window.",
+  "path": [
+   [
+    "IDENTITY",
+    "Address in the CMDB, not only the name"
+   ],
+   [
+    "WINDOW",
+    "Is the scan planned for now?"
+   ],
+   [
+    "CLOSE",
+    "Benign, expected"
+   ],
+   [
+    "EXCEPTION",
+    "This address, this window. Outside the window it fires"
+   ],
+   [
+    "USE",
+    "Read the scan report on Monday"
+   ]
+  ],
+  "mitre": [],
+  "lesson": "Allow the scanner by address and by time, never for ever.",
+  "ar": "الحكم BTP: ده الـ vulnerability scanner بتاعنا في ميعاده. الاستثناء يبقى بالـ IP وبالميعاد، ولو عمل scan الثلاثاء 2 الفجر لازم الـ rule تشتغل.",
+  "ed": "a",
+  "cat": "The Other Half of the Queue (noise, gaps, mistakes)",
+  "tier": 1,
+  "n": 372,
+  "rawsrc": "Firewall",
+  "raw": [
+   "src=10.40.2.50 dst_count=212 dport_count=4012 duration=290s",
+   "calendar cal-scan \"3rd Sunday 11:00-15:00\""
+  ],
+  "view2": {
+   "k": "code",
+   "t": "The raw records",
+   "l": "Fictional training records, shortened.",
+   "win": "Firewall · raw",
+   "lines": [
+    "src=10.40.2.50 dst_count=212 dport_count=4012 duration=290s",
+    "calendar cal-scan \"3rd Sunday 11:00-15:00\""
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "HIGH",
+  "rule": "NET-120 Port scan inside the server network",
+  "rel": [],
+  "ttp": [],
+  "grp": "The Other Half of the Queue (noise, gaps, mistakes)",
+  "tags": [
+   "L1",
+   "Firewall",
+   "The Other Half of the Queue (noise, gaps, mistakes)"
+  ],
+  "refs": [
+   "ip-10-40-2-50"
+  ]
+ },
+ {
+  "id": "NQ11",
+  "title": "The answer came before the question",
+  "lead": "Tier 2, Monday 10:15. In your timeline the user opens the file 58 minutes before the mail arrives.",
+  "src": "SIEM",
+  "alert": [
+   [
+    "ALERT",
+    "OPS-052 Events with a time that cannot be right"
+   ],
+   [
+    "SEVERITY",
+    "MEDIUM"
+   ],
+   [
+    "TIME",
+    "2026-12-21 10:15:00 UTC"
+   ],
+   [
+    "MAIL GATEWAY",
+    "09:58 (UTC+2)"
+   ],
+   [
+    "LAPTOP",
+    "09:00 (writes UTC, no zone)"
+   ],
+   [
+    "PROXY",
+    "2 minutes late"
+   ],
+   [
+    "PROBLEM",
+    "three clocks in one timeline"
+   ],
+   [
+    "CASE",
+    "IR-0641, an ordinary phishing check"
+   ]
+  ],
+  "hl": [
+   4,
+   5
+  ],
+  "obs": [
+   [
+    "SOURCE",
+    "laptop",
+    "UTC without a mark"
+   ],
+   [
+    "SOURCE",
+    "mail gateway",
+    "local time"
+   ],
+   [
+    "SOURCE",
+    "proxy",
+    "no time server since the move"
+   ]
+  ],
+  "tasks": [
+   "What is the right order of the three events?",
+   "How do you find the difference between two clocks?",
+   "Which old cases must you open again?"
+  ],
+  "view": {
+   "k": "timeline",
+   "t": "What happened, in order",
+   "l": "Events of this step from all sources.",
+   "win": "Case timeline · NQ11",
+   "ev": [
+    [
+     "09:00",
+     "LAPTOP",
+     "File opened (really 11:00 local)",
+     2
+    ],
+    [
+     "09:58",
+     "MAIL",
+     "Mail arrives (local time)",
+     1
+    ],
+    [
+     "10:02",
+     "PROXY",
+     "Download (really 10:00)",
+     1
+    ],
+    [
+     "10:15",
+     "SOC",
+     "You stop and compare the clocks",
+     0
+    ]
+   ]
+  },
+  "notice": "When the story is impossible, do not change the story. Check the clocks.",
+  "verdict": [
+   "GAP",
+   "Data quality problem: three sources, three times"
+  ],
+  "why": "The laptop writes UTC, the gateway local time, the proxy is two minutes late. In the right order the story is normal: mail 09:58, download 10:00, opened 11:00.",
+  "path": [
+   [
+    "ONE TIME",
+    "Bring everything to UTC, write it on the top of the timeline"
+   ],
+   [
+    "MEASURE",
+    "One event that is in two sources shows the difference"
+   ],
+   [
+    "REPAIR",
+    "Time server for the proxy, time zone in the parser for the laptops"
+   ],
+   [
+    "CHECK",
+    "Old cases of this week with the same three sources"
+   ],
+   [
+    "ALARM",
+    "Events from the future or older than 10 minutes"
+   ]
+  ],
+  "mitre": [],
+  "lesson": "First the clock, then the conclusion.",
+  "ar": "الحكم GAP: تلات مصادر بتلات توقيتات. وحّد الكل على UTC الأول، وبعدها القصة هتبقى منطقية: الإيميل، التحميل، وبعدين الفتح.",
+  "ed": "a",
+  "cat": "The Other Half of the Queue (noise, gaps, mistakes)",
+  "tier": 2,
+  "n": 373,
+  "rawsrc": "SIEM",
+  "raw": [
+   "laptop 2026-12-21T09:00:12 (no offset)",
+   "gateway 2026-12-21T09:58:40+02:00",
+   "proxy ntpq -p -> \"no association\", offset 121 s"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "The raw records",
+   "l": "Fictional training records, shortened.",
+   "win": "SIEM · raw",
+   "lines": [
+    "laptop 2026-12-21T09:00:12 (no offset)",
+    "gateway 2026-12-21T09:58:40+02:00",
+    "proxy ntpq -p -> \"no association\", offset 121 s"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "MEDIUM",
+  "rule": "OPS-052 Events with a time that cannot be right",
+  "rel": [],
+  "ttp": [],
+  "grp": "The Other Half of the Queue (noise, gaps, mistakes)",
+  "tags": [
+   "L2",
+   "SIEM",
+   "The Other Half of the Queue (noise, gaps, mistakes)"
+  ],
+  "refs": [
+   "host-ops-052"
+  ]
+ },
+ {
+  "id": "NQ12",
+  "title": "The best alert of the week, closed in 40 seconds",
+  "lead": "Tier 3, Monday 15:00. A review of closed tickets. One of them was real training, and nobody saw it.",
+  "src": "Purple team",
+  "alert": [
+   [
+    "ALERT",
+    "OPS-061 Test alert closed as false positive without a look"
+   ],
+   [
+    "SEVERITY",
+    "HIGH"
+   ],
+   [
+    "TIME",
+    "2026-12-21 15:00:00 UTC"
+   ],
+   [
+    "TICKET",
+    "8120, closed on Friday"
+   ],
+   [
+    "TIME OPEN",
+    "40 seconds"
+   ],
+   [
+    "REASON",
+    "\"known noise\""
+   ],
+   [
+    "TRUTH",
+    "planned test of the purple team"
+   ],
+   [
+    "QUEUE ON FRIDAY",
+    "310 alerts, 2 analysts"
+   ]
+  ],
+  "hl": [
+   4,
+   5
+  ],
+  "obs": [
+   [
+    "PERSON",
+    "analyst",
+    "good results the whole year"
+   ],
+   [
+    "QUEUE",
+    "310 alerts",
+    "74 of one noisy rule"
+   ],
+   [
+    "TEXT",
+    "\"known noise\"",
+    "copied 58 times that day"
+   ]
+  ],
+  "tasks": [
+   "Which number explains the mistake best?",
+   "How do you talk with the analyst?",
+   "How do you measure in January that it is better?"
+  ],
+  "view": {
+   "k": "timeline",
+   "t": "What happened, in order",
+   "l": "Events of this step from all sources.",
+   "win": "Case timeline · NQ12",
+   "ev": [
+    [
+     "Fri 16:01",
+     "PURPLE",
+     "Test starts, harmless",
+     0
+    ],
+    [
+     "Fri 16:03",
+     "SIEM",
+     "Alert 8120",
+     1
+    ],
+    [
+     "Fri 16:04",
+     "SOC",
+     "Closed, \"known noise\"",
+     2
+    ],
+    [
+     "Mon 15:00",
+     "LEAD",
+     "You read it in the review",
+     1
+    ]
+   ]
+  },
+  "notice": "You can ask \"who?\" or \"why?\". Only the second question makes the SOC better.",
+  "verdict": [
+   "POL",
+   "Process failure: too much noise, no reason needed to close"
+  ],
+  "why": "Two people had 310 alerts, a quarter of them from one bad rule. In such a queue the hand closes faster than the eye reads. The person is not the problem.",
+  "path": [
+   [
+    "TALK",
+    "With the analyst alone: what would have helped?"
+   ],
+   [
+    "NOISE",
+    "Repair rule NET-220 this week"
+   ],
+   [
+    "CLOSE RULE",
+    "A closed ticket needs one sentence with evidence"
+   ],
+   [
+    "SAMPLE",
+    "Read 5 percent of all closed tickets every week"
+   ],
+   [
+    "PEOPLE",
+    "Third analyst on Friday afternoon, or a lower number of alerts"
+   ],
+   [
+    "REPEAT",
+    "Run the same test again in January"
+   ]
+  ],
+  "mitre": [],
+  "lesson": "Alert fatigue is a defect of the system. Repair the rule before you blame the person.",
+  "ar": "المشكلة مش في الشخص: 310 alert على اتنين، وربعهم من rule واحدة بايظة. صلّح الـ rule، واطلب جملة فيها دليل قبل الإغلاق، وراجع 5% كل أسبوع.",
+  "ed": "a",
+  "cat": "The Other Half of the Queue (noise, gaps, mistakes)",
+  "tier": 3,
+  "n": 374,
+  "rawsrc": "Purple team",
+  "raw": [
+   "ticket 8120 opened=16:03:20 closed=16:04:00 comment=\"known noise\"",
+   "stats Friday: alerts=310 analysts=2 rule_NET-220=74"
+  ],
+  "view2": {
+   "k": "code",
+   "t": "The raw records",
+   "l": "Fictional training records, shortened.",
+   "win": "Purple team · raw",
+   "lines": [
+    "ticket 8120 opened=16:03:20 closed=16:04:00 comment=\"known noise\"",
+    "stats Friday: alerts=310 analysts=2 rule_NET-220=74"
+   ],
+   "hl": [
+    0
+   ]
+  },
+  "sev": "HIGH",
+  "rule": "OPS-061 Test alert closed as false positive without a look",
+  "rel": [],
+  "ttp": [],
+  "grp": "The Other Half of the Queue (noise, gaps, mistakes)",
+  "tags": [
+   "L3",
+   "Purple team",
+   "The Other Half of the Queue (noise, gaps, mistakes)"
+  ],
+  "refs": [
+   "host-ops-061"
+  ]
+ }
+]

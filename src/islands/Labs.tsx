@@ -1,7 +1,7 @@
 /** @jsxImportSource preact */
 /**
  * SentinelDesk training labs (Dec 15), ported from the classic CaseDesk into the same workstation:
- * Start here (guided path), Query Lab (33 SPL/KQL/Sigma challenges checked by the local engine), Threat Hunts (13
+ * Start here (guided path), Query Lab (33 SPL/KQL/Sigma challenges checked by the local engine), Threat Hunts (24
  * hypothesis hunts), DFIR Lab (6 simulated terminals), Flashcards (spaced repetition), Knowledge base (121 study
  * questions) and Study plan (exam domains → what to practise next). Plus the case-desk tools the classic had:
  * review flags, incident report with rubric, escalation call drill. Logic: src/lib/practice/labs.ts.
@@ -401,7 +401,7 @@ export function StartHere({ P, st }: { P: any; st: any }) {
         {next && <a class="px-btn pri" href={next.href}>Next: {next.t} →</a>}</div>
       <ol class="lb-path">{steps.map((s, i) => <li class={s.done ? "done" : s === next ? "next" : ""}><span class="lb-num" aria-hidden="true">{s.done ? "✓" : i + 1}</span><div><a href={s.href}><b>{s.t}</b></a><p class="px-sub">{s.d}{s.prog && <> · <span>{s.prog}</span></>}</p></div>{s.done && <span class="lb-sr">done</span>}</li>)}</ol>
       <div class="lb-grid">
-        {[["#lab", "Query Lab", "33 SPL / KQL / Sigma challenges"], ["#hunt", "Threat Hunts", "13 hypothesis-driven hunts"], ["#dfir", "DFIR Lab", "6 simulated forensic terminals"], ["#cards", "Flashcards", "Spaced repetition decks"], ["#kb", "Knowledge base", `${data?.kbq.length ?? 121} interview questions`], ["#plan", "Study plan", "BTL1, CCD L1 and CDSA domains"]].map(([h, t, d]) => <a class="px-panel lb-card" href={h}><b>{t}</b><p class="px-sub">{d}</p></a>)}
+        {[["#lab", "Query Lab", "33 SPL / KQL / Sigma challenges"], ["#hunt", "Threat Hunts", `${data?.hunts.length ?? 24} hypothesis-driven hunts`], ["#dfir", "DFIR Lab", "6 simulated forensic terminals"], ["#cards", "Flashcards", "Spaced repetition decks"], ["#kb", "Knowledge base", `${data?.kbq.length ?? 121} interview questions`], ["#plan", "Study plan", "BTL1, CCD L1 and CDSA domains"]].map(([h, t, d]) => <a class="px-panel lb-card" href={h}><b>{t}</b><p class="px-sub">{d}</p></a>)}
       </div>
     </section>
   );

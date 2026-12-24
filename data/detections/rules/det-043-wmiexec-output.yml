@@ -1,0 +1,30 @@
+id: det-043
+title: WMI child process that writes its output to ADMIN$
+status: production
+owner: per-soc-de
+version: 1
+severity: high
+attack: [T1047]
+datasources: [ls-sysmon]
+tuned: 2027-12-29
+changelog:
+  - { version: 1, date: 2027-12-29, by: per-soc-de, note: "Created after the Active Directory track (S55 to S60)." }
+logsource: { product: windows, category: process_creation }
+detection:
+  wmi_child:
+    ParentImage|endswith: '\WmiPrvSE.exe'
+    CommandLine|contains: 'ADMIN$'
+  condition: wmi_child
+spl: 'index=sysmon EventID=1 ParentImage="*\\WmiPrvSE.exe" CommandLine="*ADMIN$*"'
+covers: ["Command window started by the WMI provider"]
+thresholds: { precision: 0.9, recall: 1.0 }
+ads:
+  goal: "Detect remote commands through WMI whose answer is read back over the admin share."
+  strategy: "A child of WmiPrvSE.exe with ADMIN$ in its command line."
+  technical: "Sysmon event 1 with the full command line."
+  blindspots: "Tools that return the output through the registry or a WMI class."
+  falsepositives: "Very old inventory scripts; they have a known account and server."
+  validation: "Run a harmless command with an administration tool in the lab that uses this pattern; expect one alert."
+  priority: "High; critical on a server."
+  response: "Isolate source and target, disable the account, search all hosts for the same output pattern."
+  resources: "Playbook: Credential theft and lateral movement. eCIR Active Directory track."

@@ -1,0 +1,32 @@
+---
+/** "What is wrong here?" — the dashboard challenges of every deck. One screen, three questions, the answer stays closed. */
+import Base from "../layouts/Base.astro";
+import { challenges, sessionMap, MODULE_NAME } from "../lib/nav/learn.ts";
+const C = challenges(), S = sessionMap();
+---
+<Base title="What is wrong here?" root="" wide description={`${C.length} fictional companies, one screen each. Find the mistake in the dashboard, then open the answer.`}>
+  <link rel="stylesheet" href="assets/learn.css">
+  <div class="ch-home">
+  <h1>What is wrong here?</h1>
+  <p class="ln-lead">{C.length} fictional companies, one screen each. Look at it for three minutes, answer the three questions, then open the answer.</p>
+  <div class="ln-bar">
+    <label class="ln-q"><span class="sr-only">Search the challenges</span><input id="q" type="search" placeholder="Search a tool or a company, for example firewall" autocomplete="off"></label>
+    <div class="ln-chips" role="group" aria-label="Module"><button type="button" data-m="" aria-pressed="true">All</button>{[1, 2, 3, 4, 6, 7].map(m => <button type="button" data-m={m} aria-pressed="false">{MODULE_NAME[m]}</button>)}</div>
+    <button type="button" class="ln-go" id="rnd">Give me one</button>
+  </div>
+  <p class="ln-n" role="status"><span id="n">{C.length} challenges</span><span id="kn"></span></p>
+  <div class="ch-grid" id="list">{C.map(c => <a href={`#${c.id}`} data-m={c.m} data-id={c.id}><img src={c.img[0]} width={c.img[1]} height={c.img[2]} alt="" loading="lazy"><b>{c.co}</b><span>{c.tool}</span></a>)}</div>
+  <p id="none" hidden>No challenge matches.</p>
+  </div>
+  <div class="ch-all">{C.map((c, i) => { const s = S.get(c.s)!; return <article id={c.id} tabindex="-1">
+    <p class="ch-top"><a href="#list">All challenges</a><span>{i + 1} of {C.length} · {c.tool}</span></p>
+    <h2>{c.co}: what is wrong here?</h2><p class="ln-lead">{c.lead}</p>
+    <a class="shot" href={c.img[0]} target="_blank" rel="noopener" aria-label="Open the screen in full size"><img src={c.img[0]} width={c.img[1]} height={c.img[2]} alt={`Screen of ${c.tool} at ${c.co}. The questions below ask about it.`} loading="lazy"></a>
+    <div class="ch-two"><div><h3>Your turn</h3><ol>{c.q.map((q, k) => <li><label for={`${c.id}-${k}`}>{q}</label><textarea id={`${c.id}-${k}`} rows="2"></textarea></li>)}</ol></div>
+    <details><summary>Show the answer</summary><div class="ch-ans"><h3>{c.title}</h3><ol>{c.a.map(a => <li>{a}</li>)}</ol><p><b>What to do now</b> {c.do}</p>{c.ar && <p class="ar" lang="ar" dir="rtl">{c.ar}</p>}
+      <p class="ch-rate" role="group" aria-label="How did it go?"><button type="button" data-r="2">I found it</button><button type="button" data-r="1">Partly</button><button type="button" data-r="0">I missed it</button></p></div></details></div>
+    <p class="ch-nav"><a href={`#${C[(i + C.length - 1) % C.length].id}`}>Previous</a><a href={`index.html#/m/${s.m}/${s.i}`}>Questions of {s.short}</a><a href={`#${C[(i + 1) % C.length].id}`}>Next challenge</a></p>
+  </article>; })}</div>
+  <script is:inline src="assets/learn.js"></script>
+  <script is:inline>CDA_LEARN_PAGE("challenges")</script>
+</Base>

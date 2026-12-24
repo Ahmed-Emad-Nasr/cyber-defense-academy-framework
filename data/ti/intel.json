@@ -18891,47 +18891,44 @@
    "type": "ip",
    "value": "203.0.113.179",
    "verdict": "malicious",
-   "campaign": "camp-hollow-beacon-ext",
+   "campaign": "camp-hollow-beacon-s39",
    "campaigns": [
-    "camp-hollow-beacon-ext"
+    "camp-hollow-beacon-s39"
    ],
    "actor": "TA-CD-07",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2026-12-26T13:47:00Z",
-   "lastSeen": "2027-01-17T19:32:03Z",
-   "validUntil": "2027-02-16T19:32:03Z",
-   "tlp": "TLP:GREEN",
-   "desc": "C2 server · AS64510 Zephyr Anycast",
+   "firstSeen": "2027-07-26T15:28:01Z",
+   "lastSeen": "2027-07-26T15:28:01Z",
+   "validUntil": "2027-08-25T15:28:01Z",
+   "tlp": "TLP:AMBER",
+   "desc": "Exfiltration endpoint · AS64510 Zephyr Anycast",
    "src": "intel",
    "synthetic": true,
-   "feeds": [
-    "feed-lanternfish"
-   ]
+   "feeds": []
   },
   {
    "id": "ioc-ip-01e23d1129d5",
    "type": "ip",
    "value": "203.0.113.146",
    "verdict": "malicious",
-   "campaign": "camp-hollow-beacon-s12",
+   "campaign": "camp-static-heron-ext",
    "campaigns": [
-    "camp-hollow-beacon-s12"
+    "camp-static-heron-ext"
    ],
-   "actor": "TA-CD-07",
+   "actor": "TA-CD-06",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2027-03-22T14:15:14Z",
-   "lastSeen": "2027-04-12T06:00:00Z",
-   "validUntil": "2027-05-12T06:00:00Z",
+   "firstSeen": "2026-12-16T08:39:31Z",
+   "lastSeen": "2027-01-10T22:53:20Z",
+   "validUntil": "2027-02-09T22:53:20Z",
    "tlp": "TLP:AMBER",
-   "desc": "C2 server · AS64509 Velvet Servers",
+   "desc": "Phishing kit host · AS64509 Velvet Servers",
    "src": "intel",
    "synthetic": true,
    "feeds": [
-    "feed-isac",
     "feed-lanternfish",
     "feed-openblock"
    ]
@@ -18949,11 +18946,11 @@
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2026-11-11T04:01:59Z",
-   "lastSeen": "2026-12-05T22:54:17Z",
-   "validUntil": "2027-01-04T22:54:17Z",
-   "tlp": "TLP:AMBER",
-   "desc": "Payload staging server · AS64510 Zephyr Anycast",
+   "firstSeen": "2026-11-02T00:54:48Z",
+   "lastSeen": "2026-11-29T16:07:05Z",
+   "validUntil": "2026-12-29T16:07:05Z",
+   "tlp": "TLP:GREEN",
+   "desc": "C2 server · AS64510 Zephyr Anycast",
    "src": "intel",
    "synthetic": true,
    "feeds": [
@@ -18965,23 +18962,22 @@
    "type": "ip",
    "value": "203.0.113.89",
    "verdict": "malicious",
-   "campaign": "camp-midnight-loom-ext",
+   "campaign": "camp-midnight-loom-s45",
    "campaigns": [
-    "camp-midnight-loom-ext"
+    "camp-midnight-loom-s45"
    ],
    "actor": "TA-CD-05",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2026-12-09T11:48:34Z",
-   "lastSeen": "2026-12-29T01:10:20Z",
-   "validUntil": "2027-01-28T01:10:20Z",
+   "firstSeen": "2027-08-30T01:49:17Z",
+   "lastSeen": "2027-08-30T01:49:17Z",
+   "validUntil": "2027-09-29T01:49:17Z",
    "tlp": "TLP:AMBER",
-   "desc": "Exfiltration endpoint · AS64508 Umber Colocation",
+   "desc": "Scanner · AS64508 Umber Colocation",
    "src": "intel",
    "synthetic": true,
    "feeds": [
-    "feed-lanternfish",
     "feed-openblock"
    ]
   },
@@ -18990,19 +18986,19 @@
    "type": "ip",
    "value": "203.0.113.35",
    "verdict": "malicious",
-   "campaign": "camp-glass-orchard-s34",
+   "campaign": "camp-glass-orchard-s6",
    "campaigns": [
-    "camp-glass-orchard-s34"
+    "camp-glass-orchard-s6"
    ],
    "actor": "TA-CD-04",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2027-06-14T20:17:28Z",
-   "lastSeen": "2027-06-14T20:17:28Z",
-   "validUntil": "2027-07-14T20:17:28Z",
+   "firstSeen": "2027-03-19T22:06:30Z",
+   "lastSeen": "2027-04-12T06:00:00Z",
+   "validUntil": "2027-05-12T06:00:00Z",
    "tlp": "TLP:AMBER",
-   "desc": "Scanner · AS64506 Pyramid Online",
+   "desc": "C2 server · AS64506 Pyramid Online",
    "src": "intel",
    "synthetic": true,
    "feeds": [
@@ -19015,19 +19011,19 @@
    "type": "ip",
    "value": "203.0.113.157",
    "verdict": "malicious",
-   "campaign": "camp-hollow-beacon-s39",
+   "campaign": "camp-hollow-beacon-s21",
    "campaigns": [
-    "camp-hollow-beacon-s39"
+    "camp-hollow-beacon-s21"
    ],
    "actor": "TA-CD-07",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2027-08-03T02:17:46Z",
-   "lastSeen": "2027-08-03T02:17:46Z",
-   "validUntil": "2027-09-02T02:17:46Z",
+   "firstSeen": "2027-04-16T02:03:52Z",
+   "lastSeen": "2027-04-16T02:03:52Z",
+   "validUntil": "2027-05-16T02:03:52Z",
    "tlp": "TLP:AMBER",
-   "desc": "C2 server · AS64509 Velvet Servers",
+   "desc": "Scanner · AS64509 Velvet Servers",
    "src": "intel",
    "synthetic": true,
    "feeds": [
@@ -19039,22 +19035,23 @@
    "type": "ip",
    "value": "203.0.113.52",
    "verdict": "malicious",
-   "campaign": "camp-midnight-loom-s9",
+   "campaign": "camp-glass-orchard-ext",
    "campaigns": [
-    "camp-midnight-loom-s9"
+    "camp-glass-orchard-ext"
    ],
-   "actor": "TA-CD-05",
+   "actor": "TA-CD-04",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2027-04-13T07:36:36Z",
-   "lastSeen": "2027-04-13T07:36:36Z",
-   "validUntil": "2027-05-13T07:36:36Z",
-   "tlp": "TLP:AMBER",
-   "desc": "Scanner · AS64507 Reedcast Networks",
+   "firstSeen": "2026-11-12T02:54:25Z",
+   "lastSeen": "2026-12-13T11:05:56Z",
+   "validUntil": "2027-01-12T11:05:56Z",
+   "tlp": "TLP:CLEAR",
+   "desc": "Payload staging server · AS64507 Reedcast Networks",
    "src": "intel",
    "synthetic": true,
    "feeds": [
+    "feed-lanternfish",
     "feed-openblock"
    ]
   },
@@ -19071,11 +19068,11 @@
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2026-12-12T18:56:49Z",
-   "lastSeen": "2027-01-07T10:18:46Z",
-   "validUntil": "2027-02-06T10:18:46Z",
-   "tlp": "TLP:AMBER",
-   "desc": "Scanner · AS64509 Velvet Servers",
+   "firstSeen": "2026-12-24T05:07:36Z",
+   "lastSeen": "2027-01-14T19:32:04Z",
+   "validUntil": "2027-02-13T19:32:04Z",
+   "tlp": "TLP:CLEAR",
+   "desc": "C2 server · AS64509 Velvet Servers",
    "src": "intel",
    "synthetic": true,
    "feeds": [
@@ -19088,17 +19085,17 @@
    "type": "ip",
    "value": "203.0.113.73",
    "verdict": "malicious",
-   "campaign": "camp-midnight-loom-s28",
+   "campaign": "camp-midnight-loom-s18",
    "campaigns": [
-    "camp-midnight-loom-s28"
+    "camp-midnight-loom-s18"
    ],
    "actor": "TA-CD-05",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2027-05-04T19:20:28Z",
-   "lastSeen": "2027-05-04T19:20:28Z",
-   "validUntil": "2027-06-03T19:20:28Z",
+   "firstSeen": "2027-04-23T07:46:19Z",
+   "lastSeen": "2027-04-23T07:46:19Z",
+   "validUntil": "2027-05-23T07:46:19Z",
    "tlp": "TLP:AMBER",
    "desc": "Exfiltration endpoint · AS64507 Reedcast Networks",
    "src": "intel",
@@ -19138,15 +19135,15 @@
    "type": "ip",
    "value": "203.0.113.54",
    "verdict": "malicious",
-   "campaign": "camp-midnight-loom-s9",
+   "campaign": "camp-midnight-loom-s5",
    "campaigns": [
-    "camp-midnight-loom-s9"
+    "camp-midnight-loom-s5"
    ],
    "actor": "TA-CD-05",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2027-04-06T22:48:44Z",
+   "firstSeen": "2027-03-23T05:29:33Z",
    "lastSeen": "2027-04-12T06:00:00Z",
    "validUntil": "2027-05-12T06:00:00Z",
    "tlp": "TLP:AMBER",
@@ -19162,19 +19159,19 @@
    "type": "ip",
    "value": "203.0.113.193",
    "verdict": "malicious",
-   "campaign": "camp-dune-rat-s23",
+   "campaign": "camp-dune-rat-s13",
    "campaigns": [
-    "camp-dune-rat-s23"
+    "camp-dune-rat-s13"
    ],
    "actor": "TA-CD-08",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2027-04-26T13:06:55Z",
-   "lastSeen": "2027-04-26T13:06:55Z",
-   "validUntil": "2027-05-26T13:06:55Z",
+   "firstSeen": "2027-03-16T10:44:24Z",
+   "lastSeen": "2027-04-12T06:00:00Z",
+   "validUntil": "2027-05-12T06:00:00Z",
    "tlp": "TLP:AMBER",
-   "desc": "Phishing kit host · AS64510 Zephyr Anycast",
+   "desc": "Exfiltration endpoint · AS64510 Zephyr Anycast",
    "src": "intel",
    "synthetic": true,
    "feeds": [
@@ -19209,17 +19206,17 @@
    "type": "ip",
    "value": "203.0.113.56",
    "verdict": "malicious",
-   "campaign": "camp-midnight-loom-s18",
+   "campaign": "camp-midnight-loom-s5",
    "campaigns": [
-    "camp-midnight-loom-s18"
+    "camp-midnight-loom-s5"
    ],
    "actor": "TA-CD-05",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2027-04-23T07:46:19Z",
-   "lastSeen": "2027-04-23T07:46:19Z",
-   "validUntil": "2027-05-23T07:46:19Z",
+   "firstSeen": "2027-04-05T09:33:13Z",
+   "lastSeen": "2027-04-12T06:00:00Z",
+   "validUntil": "2027-05-12T06:00:00Z",
    "tlp": "TLP:AMBER",
    "desc": "Exfiltration endpoint · AS64507 Reedcast Networks",
    "src": "intel",
@@ -19234,24 +19231,23 @@
    "type": "ip",
    "value": "203.0.113.138",
    "verdict": "malicious",
-   "campaign": "camp-static-heron-ext",
+   "campaign": "camp-static-heron-s42",
    "campaigns": [
-    "camp-static-heron-ext"
+    "camp-static-heron-s42"
    ],
    "actor": "TA-CD-06",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2026-12-17T23:52:29Z",
-   "lastSeen": "2027-01-11T15:57:07Z",
-   "validUntil": "2027-02-10T15:57:07Z",
-   "tlp": "TLP:GREEN",
+   "firstSeen": "2027-07-23T04:42:00Z",
+   "lastSeen": "2027-07-23T04:42:00Z",
+   "validUntil": "2027-08-22T04:42:00Z",
+   "tlp": "TLP:AMBER",
    "desc": "C2 server · AS64509 Velvet Servers",
    "src": "intel",
    "synthetic": true,
    "feeds": [
-    "feed-isac",
-    "feed-lanternfish"
+    "feed-openblock"
    ]
   },
   {
@@ -19307,24 +19303,23 @@
    "type": "ip",
    "value": "203.0.113.182",
    "verdict": "malicious",
-   "campaign": "camp-dune-rat-s1",
+   "campaign": "camp-hollow-beacon-ext",
    "campaigns": [
-    "camp-dune-rat-s1"
+    "camp-hollow-beacon-ext"
    ],
-   "actor": "TA-CD-08",
+   "actor": "TA-CD-07",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2027-02-21T10:14:04Z",
-   "lastSeen": "2027-04-12T06:00:00Z",
-   "validUntil": "2027-05-12T06:00:00Z",
-   "tlp": "TLP:AMBER",
+   "firstSeen": "2026-12-26T13:47:00Z",
+   "lastSeen": "2027-01-17T19:32:03Z",
+   "validUntil": "2027-02-16T19:32:03Z",
+   "tlp": "TLP:GREEN",
    "desc": "C2 server · AS64510 Zephyr Anycast",
    "src": "intel",
    "synthetic": true,
    "feeds": [
-    "feed-lanternfish",
-    "feed-openblock"
+    "feed-lanternfish"
    ]
   },
   {
@@ -19406,19 +19401,19 @@
    "type": "ip",
    "value": "203.0.113.115",
    "verdict": "malicious",
-   "campaign": "camp-static-heron-s41",
+   "campaign": "camp-static-heron-s38",
    "campaigns": [
-    "camp-static-heron-s41"
+    "camp-static-heron-s38"
    ],
    "actor": "TA-CD-06",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2027-08-10T09:50:04Z",
-   "lastSeen": "2027-08-10T09:50:04Z",
-   "validUntil": "2027-09-09T09:50:04Z",
+   "firstSeen": "2027-07-11T13:51:12Z",
+   "lastSeen": "2027-07-11T13:51:12Z",
+   "validUntil": "2027-08-10T13:51:12Z",
    "tlp": "TLP:AMBER",
-   "desc": "Phishing kit host · AS64508 Umber Colocation",
+   "desc": "Scanner · AS64508 Umber Colocation",
    "src": "intel",
    "synthetic": true,
    "feeds": [
@@ -19457,22 +19452,23 @@
    "type": "ip",
    "value": "203.0.113.51",
    "verdict": "malicious",
-   "campaign": "camp-midnight-loom-s5",
+   "campaign": "camp-glass-orchard-ext",
    "campaigns": [
-    "camp-midnight-loom-s5"
+    "camp-glass-orchard-ext"
    ],
-   "actor": "TA-CD-05",
+   "actor": "TA-CD-04",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2027-04-05T09:33:13Z",
-   "lastSeen": "2027-04-12T06:00:00Z",
-   "validUntil": "2027-05-12T06:00:00Z",
-   "tlp": "TLP:AMBER",
-   "desc": "Exfiltration endpoint · AS64507 Reedcast Networks",
+   "firstSeen": "2026-11-12T00:25:22Z",
+   "lastSeen": "2026-12-13T03:56:27Z",
+   "validUntil": "2027-01-12T03:56:27Z",
+   "tlp": "TLP:CLEAR",
+   "desc": "Scanner · AS64507 Reedcast Networks",
    "src": "intel",
    "synthetic": true,
    "feeds": [
+    "feed-isac",
     "feed-lanternfish",
     "feed-openblock"
    ]
@@ -19482,19 +19478,19 @@
    "type": "ip",
    "value": "203.0.113.42",
    "verdict": "malicious",
-   "campaign": "camp-glass-orchard-ext",
+   "campaign": "camp-glass-orchard-s35",
    "campaigns": [
-    "camp-glass-orchard-ext"
+    "camp-glass-orchard-s35"
    ],
    "actor": "TA-CD-04",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2026-11-27T23:32:35Z",
-   "lastSeen": "2026-12-17T23:18:47Z",
-   "validUntil": "2027-01-16T23:18:47Z",
-   "tlp": "TLP:GREEN",
-   "desc": "Payload staging server · AS64506 Pyramid Online",
+   "firstSeen": "2027-06-11T22:43:07Z",
+   "lastSeen": "2027-06-11T22:43:07Z",
+   "validUntil": "2027-07-11T22:43:07Z",
+   "tlp": "TLP:AMBER",
+   "desc": "Phishing kit host · AS64506 Pyramid Online",
    "src": "intel",
    "synthetic": true,
    "feeds": [
@@ -19506,19 +19502,19 @@
    "type": "ip",
    "value": "203.0.113.76",
    "verdict": "malicious",
-   "campaign": "camp-midnight-loom-s45",
+   "campaign": "camp-midnight-loom-s28",
    "campaigns": [
-    "camp-midnight-loom-s45"
+    "camp-midnight-loom-s28"
    ],
    "actor": "TA-CD-05",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2027-08-30T01:49:17Z",
-   "lastSeen": "2027-08-30T01:49:17Z",
-   "validUntil": "2027-09-29T01:49:17Z",
+   "firstSeen": "2027-05-04T19:20:28Z",
+   "lastSeen": "2027-05-04T19:20:28Z",
+   "validUntil": "2027-06-03T19:20:28Z",
    "tlp": "TLP:AMBER",
-   "desc": "Scanner · AS64507 Reedcast Networks",
+   "desc": "Exfiltration endpoint · AS64507 Reedcast Networks",
    "src": "intel",
    "synthetic": true,
    "feeds": [
@@ -19556,19 +19552,19 @@
    "type": "ip",
    "value": "203.0.113.40",
    "verdict": "malicious",
-   "campaign": "camp-glass-orchard-s35",
+   "campaign": "camp-glass-orchard-s34",
    "campaigns": [
-    "camp-glass-orchard-s35"
+    "camp-glass-orchard-s34"
    ],
    "actor": "TA-CD-04",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2027-06-27T00:06:17Z",
-   "lastSeen": "2027-06-27T00:06:17Z",
-   "validUntil": "2027-07-27T00:06:17Z",
+   "firstSeen": "2027-06-14T20:17:28Z",
+   "lastSeen": "2027-06-14T20:17:28Z",
+   "validUntil": "2027-07-14T20:17:28Z",
    "tlp": "TLP:AMBER",
-   "desc": "Exfiltration endpoint · AS64506 Pyramid Online",
+   "desc": "Scanner · AS64506 Pyramid Online",
    "src": "intel",
    "synthetic": true,
    "feeds": [
@@ -19581,19 +19577,19 @@
    "type": "ip",
    "value": "203.0.113.109",
    "verdict": "malicious",
-   "campaign": "camp-static-heron-s38",
+   "campaign": "camp-static-heron-s14",
    "campaigns": [
-    "camp-static-heron-s38"
+    "camp-static-heron-s14"
    ],
    "actor": "TA-CD-06",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2027-07-11T13:51:12Z",
-   "lastSeen": "2027-07-11T13:51:12Z",
-   "validUntil": "2027-08-10T13:51:12Z",
+   "firstSeen": "2027-03-16T21:23:36Z",
+   "lastSeen": "2027-04-12T06:00:00Z",
+   "validUntil": "2027-05-12T06:00:00Z",
    "tlp": "TLP:AMBER",
-   "desc": "Scanner · AS64508 Umber Colocation",
+   "desc": "C2 server · AS64508 Umber Colocation",
    "src": "intel",
    "synthetic": true,
    "feeds": [
@@ -19604,150 +19600,6 @@
    "id": "ioc-ip-3c429b633276",
    "type": "ip",
    "value": "203.0.113.16",
-   "verdict": "malicious",
-   "campaign": "camp-sand-mantis-ext",
-   "campaigns": [
-    "camp-sand-mantis-ext"
-   ],
-   "actor": "TA-CD-03",
-   "malware": [],
-   "techniques": [],
-   "killChain": "command-and-control",
-   "firstSeen": "2026-12-17T04:53:26Z",
-   "lastSeen": "2027-01-12T10:53:16Z",
-   "validUntil": "2027-02-11T10:53:16Z",
-   "tlp": "TLP:GREEN",
-   "desc": "C2 server · AS64506 Pyramid Online",
-   "src": "intel",
-   "synthetic": true,
-   "feeds": [
-    "feed-isac",
-    "feed-lanternfish"
-   ]
-  },
-  {
-   "id": "ioc-ip-3d6062267169",
-   "type": "ip",
-   "value": "203.0.113.49",
-   "verdict": "malicious",
-   "campaign": "camp-midnight-loom-s5",
-   "campaigns": [
-    "camp-midnight-loom-s5"
-   ],
-   "actor": "TA-CD-05",
-   "malware": [],
-   "techniques": [],
-   "killChain": "command-and-control",
-   "firstSeen": "2027-03-23T05:29:33Z",
-   "lastSeen": "2027-04-12T06:00:00Z",
-   "validUntil": "2027-05-12T06:00:00Z",
-   "tlp": "TLP:AMBER",
-   "desc": "Exfiltration endpoint · AS64507 Reedcast Networks",
-   "src": "intel",
-   "synthetic": true,
-   "feeds": [
-    "feed-openblock"
-   ]
-  },
-  {
-   "id": "ioc-ip-437d2bfda1e0",
-   "type": "ip",
-   "value": "203.0.113.41",
-   "verdict": "malicious",
-   "campaign": "camp-glass-orchard-ext",
-   "campaigns": [
-    "camp-glass-orchard-ext"
-   ],
-   "actor": "TA-CD-04",
-   "malware": [],
-   "techniques": [],
-   "killChain": "command-and-control",
-   "firstSeen": "2026-11-25T02:29:56Z",
-   "lastSeen": "2026-12-18T06:30:46Z",
-   "validUntil": "2027-01-17T06:30:46Z",
-   "tlp": "TLP:GREEN",
-   "desc": "Phishing kit host · AS64506 Pyramid Online",
-   "src": "intel",
-   "synthetic": true,
-   "feeds": [
-    "feed-lanternfish"
-   ]
-  },
-  {
-   "id": "ioc-ip-4cd78204fa73",
-   "type": "ip",
-   "value": "203.0.113.102",
-   "verdict": "malicious",
-   "campaign": "camp-static-heron-s11",
-   "campaigns": [
-    "camp-static-heron-s11"
-   ],
-   "actor": "TA-CD-06",
-   "malware": [],
-   "techniques": [],
-   "killChain": "command-and-control",
-   "firstSeen": "2027-04-05T12:15:22Z",
-   "lastSeen": "2027-04-12T06:00:00Z",
-   "validUntil": "2027-05-12T06:00:00Z",
-   "tlp": "TLP:AMBER",
-   "desc": "C2 server · AS64508 Umber Colocation",
-   "src": "intel",
-   "synthetic": true,
-   "feeds": [
-    "feed-isac",
-    "feed-lanternfish"
-   ]
-  },
-  {
-   "id": "ioc-ip-4e3922783281",
-   "type": "ip",
-   "value": "203.0.113.97",
-   "verdict": "malicious",
-   "campaign": "camp-static-heron-s10",
-   "campaigns": [
-    "camp-static-heron-s10"
-   ],
-   "actor": "TA-CD-06",
-   "malware": [],
-   "techniques": [],
-   "killChain": "command-and-control",
-   "firstSeen": "2027-04-04T13:40:05Z",
-   "lastSeen": "2027-04-12T06:00:00Z",
-   "validUntil": "2027-05-12T06:00:00Z",
-   "tlp": "TLP:AMBER",
-   "desc": "Phishing kit host · AS64508 Umber Colocation",
-   "src": "intel",
-   "synthetic": true,
-   "feeds": []
-  },
-  {
-   "id": "ioc-ip-4ed9a9a862e6",
-   "type": "ip",
-   "value": "203.0.113.34",
-   "verdict": "malicious",
-   "campaign": "camp-glass-orchard-s29",
-   "campaigns": [
-    "camp-glass-orchard-s29"
-   ],
-   "actor": "TA-CD-04",
-   "malware": [],
-   "techniques": [],
-   "killChain": "command-and-control",
-   "firstSeen": "2027-04-25T01:10:46Z",
-   "lastSeen": "2027-04-25T01:10:46Z",
-   "validUntil": "2027-05-25T01:10:46Z",
-   "tlp": "TLP:AMBER",
-   "desc": "Payload staging server · AS64506 Pyramid Online",
-   "src": "intel",
-   "synthetic": true,
-   "feeds": [
-    "feed-lanternfish"
-   ]
-  },
-  {
-   "id": "ioc-ip-55777334c1fa",
-   "type": "ip",
-   "value": "203.0.113.12",
    "verdict": "malicious",
    "campaign": "camp-sand-mantis-s25",
    "campaigns": [
@@ -19765,14 +19617,114 @@
    "src": "intel",
    "synthetic": true,
    "feeds": [
+    "feed-isac"
+   ]
+  },
+  {
+   "id": "ioc-ip-3d6062267169",
+   "type": "ip",
+   "value": "203.0.113.49",
+   "verdict": "malicious",
+   "campaign": "camp-glass-orchard-ext",
+   "campaigns": [
+    "camp-glass-orchard-ext"
+   ],
+   "actor": "TA-CD-04",
+   "malware": [],
+   "techniques": [],
+   "killChain": "command-and-control",
+   "firstSeen": "2026-11-27T23:32:35Z",
+   "lastSeen": "2026-12-17T23:18:47Z",
+   "validUntil": "2027-01-16T23:18:47Z",
+   "tlp": "TLP:GREEN",
+   "desc": "Payload staging server · AS64507 Reedcast Networks",
+   "src": "intel",
+   "synthetic": true,
+   "feeds": [
     "feed-lanternfish",
     "feed-openblock"
    ]
   },
   {
-   "id": "ioc-ip-56fa9e1b5013",
+   "id": "ioc-ip-437d2bfda1e0",
    "type": "ip",
-   "value": "203.0.113.28",
+   "value": "203.0.113.41",
+   "verdict": "malicious",
+   "campaign": "camp-glass-orchard-s34",
+   "campaigns": [
+    "camp-glass-orchard-s34"
+   ],
+   "actor": "TA-CD-04",
+   "malware": [],
+   "techniques": [],
+   "killChain": "command-and-control",
+   "firstSeen": "2027-06-20T23:43:40Z",
+   "lastSeen": "2027-06-20T23:43:40Z",
+   "validUntil": "2027-07-20T23:43:40Z",
+   "tlp": "TLP:AMBER",
+   "desc": "Exfiltration endpoint · AS64506 Pyramid Online",
+   "src": "intel",
+   "synthetic": true,
+   "feeds": [
+    "feed-lanternfish",
+    "feed-openblock"
+   ]
+  },
+  {
+   "id": "ioc-ip-4cd78204fa73",
+   "type": "ip",
+   "value": "203.0.113.102",
+   "verdict": "malicious",
+   "campaign": "camp-midnight-loom-ext",
+   "campaigns": [
+    "camp-midnight-loom-ext"
+   ],
+   "actor": "TA-CD-05",
+   "malware": [],
+   "techniques": [],
+   "killChain": "command-and-control",
+   "firstSeen": "2026-11-26T13:44:14Z",
+   "lastSeen": "2026-12-26T20:33:10Z",
+   "validUntil": "2027-01-25T20:33:10Z",
+   "tlp": "TLP:GREEN",
+   "desc": "Payload staging server · AS64508 Umber Colocation",
+   "src": "intel",
+   "synthetic": true,
+   "feeds": [
+    "feed-isac",
+    "feed-lanternfish"
+   ]
+  },
+  {
+   "id": "ioc-ip-4e3922783281",
+   "type": "ip",
+   "value": "203.0.113.97",
+   "verdict": "malicious",
+   "campaign": "camp-midnight-loom-ext",
+   "campaigns": [
+    "camp-midnight-loom-ext"
+   ],
+   "actor": "TA-CD-05",
+   "malware": [],
+   "techniques": [],
+   "killChain": "command-and-control",
+   "firstSeen": "2026-12-09T11:48:34Z",
+   "lastSeen": "2026-12-29T01:10:20Z",
+   "validUntil": "2027-01-28T01:10:20Z",
+   "tlp": "TLP:AMBER",
+   "desc": "Exfiltration endpoint · AS64508 Umber Colocation",
+   "src": "intel",
+   "synthetic": true,
+   "feeds": [
+    "feed-isac",
+    "feed-lanternfish",
+    "feed-openblock"
+   ]
+  },
+  {
+   "id": "ioc-ip-4ed9a9a862e6",
+   "type": "ip",
+   "value": "203.0.113.34",
    "verdict": "malicious",
    "campaign": "camp-glass-orchard-s6",
    "campaigns": [
@@ -19782,10 +19734,34 @@
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2027-03-19T22:06:30Z",
+   "firstSeen": "2027-03-16T01:45:59Z",
    "lastSeen": "2027-04-12T06:00:00Z",
    "validUntil": "2027-05-12T06:00:00Z",
    "tlp": "TLP:AMBER",
+   "desc": "Scanner · AS64506 Pyramid Online",
+   "src": "intel",
+   "synthetic": true,
+   "feeds": [
+    "feed-lanternfish"
+   ]
+  },
+  {
+   "id": "ioc-ip-56fa9e1b5013",
+   "type": "ip",
+   "value": "203.0.113.28",
+   "verdict": "malicious",
+   "campaign": "camp-sand-mantis-ext",
+   "campaigns": [
+    "camp-sand-mantis-ext"
+   ],
+   "actor": "TA-CD-03",
+   "malware": [],
+   "techniques": [],
+   "killChain": "command-and-control",
+   "firstSeen": "2026-12-17T04:53:26Z",
+   "lastSeen": "2027-01-12T10:53:16Z",
+   "validUntil": "2027-02-11T10:53:16Z",
+   "tlp": "TLP:GREEN",
    "desc": "C2 server · AS64506 Pyramid Online",
    "src": "intel",
    "synthetic": true,
@@ -19798,19 +19774,19 @@
    "type": "ip",
    "value": "203.0.113.112",
    "verdict": "malicious",
-   "campaign": "camp-static-heron-s41",
+   "campaign": "camp-static-heron-s37",
    "campaigns": [
-    "camp-static-heron-s41"
+    "camp-static-heron-s37"
    ],
    "actor": "TA-CD-06",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2027-07-31T20:57:29Z",
-   "lastSeen": "2027-07-31T20:57:29Z",
-   "validUntil": "2027-08-30T20:57:29Z",
+   "firstSeen": "2027-06-03T14:05:04Z",
+   "lastSeen": "2027-06-03T14:05:04Z",
+   "validUntil": "2027-07-03T14:05:04Z",
    "tlp": "TLP:AMBER",
-   "desc": "C2 server · AS64508 Umber Colocation",
+   "desc": "Phishing kit host · AS64508 Umber Colocation",
    "src": "intel",
    "synthetic": true,
    "feeds": [
@@ -19847,23 +19823,24 @@
    "type": "ip",
    "value": "203.0.113.23",
    "verdict": "malicious",
-   "campaign": "camp-glass-orchard-s6",
+   "campaign": "camp-sand-mantis-ext",
    "campaigns": [
-    "camp-glass-orchard-s6"
+    "camp-sand-mantis-ext"
    ],
-   "actor": "TA-CD-04",
+   "actor": "TA-CD-03",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2027-03-16T01:45:59Z",
-   "lastSeen": "2027-04-12T06:00:00Z",
-   "validUntil": "2027-05-12T06:00:00Z",
-   "tlp": "TLP:AMBER",
-   "desc": "Scanner · AS64506 Pyramid Online",
+   "firstSeen": "2026-12-20T18:05:40Z",
+   "lastSeen": "2027-01-15T13:55:37Z",
+   "validUntil": "2027-02-14T13:55:37Z",
+   "tlp": "TLP:CLEAR",
+   "desc": "Payload staging server · AS64506 Pyramid Online",
    "src": "intel",
    "synthetic": true,
    "feeds": [
     "feed-isac",
+    "feed-lanternfish",
     "feed-openblock"
    ]
   },
@@ -19872,19 +19849,19 @@
    "type": "ip",
    "value": "203.0.113.119",
    "verdict": "malicious",
-   "campaign": "camp-static-heron-s42",
+   "campaign": "camp-static-heron-s38",
    "campaigns": [
-    "camp-static-heron-s42"
+    "camp-static-heron-s38"
    ],
    "actor": "TA-CD-06",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2027-08-07T13:18:17Z",
-   "lastSeen": "2027-08-07T13:18:17Z",
-   "validUntil": "2027-09-06T13:18:17Z",
+   "firstSeen": "2027-07-08T11:19:43Z",
+   "lastSeen": "2027-07-08T11:19:43Z",
+   "validUntil": "2027-08-07T11:19:43Z",
    "tlp": "TLP:AMBER",
-   "desc": "Scanner · AS64508 Umber Colocation",
+   "desc": "Phishing kit host · AS64508 Umber Colocation",
    "src": "intel",
    "synthetic": true,
    "feeds": [
@@ -19897,22 +19874,23 @@
    "type": "ip",
    "value": "203.0.113.29",
    "verdict": "malicious",
-   "campaign": "camp-glass-orchard-s29",
+   "campaign": "camp-sand-mantis-ext",
    "campaigns": [
-    "camp-glass-orchard-s29"
+    "camp-sand-mantis-ext"
    ],
-   "actor": "TA-CD-04",
+   "actor": "TA-CD-03",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2027-05-04T09:18:09Z",
-   "lastSeen": "2027-05-04T09:18:09Z",
-   "validUntil": "2027-06-03T09:18:09Z",
-   "tlp": "TLP:AMBER",
-   "desc": "Phishing kit host · AS64506 Pyramid Online",
+   "firstSeen": "2026-12-16T20:11:07Z",
+   "lastSeen": "2027-01-20T04:40:46Z",
+   "validUntil": "2027-02-19T04:40:46Z",
+   "tlp": "TLP:CLEAR",
+   "desc": "Payload staging server · AS64506 Pyramid Online",
    "src": "intel",
    "synthetic": true,
    "feeds": [
+    "feed-isac",
     "feed-lanternfish"
    ]
   },
@@ -19921,23 +19899,23 @@
    "type": "ip",
    "value": "203.0.113.67",
    "verdict": "malicious",
-   "campaign": "camp-midnight-loom-s28",
+   "campaign": "camp-midnight-loom-s9",
    "campaigns": [
-    "camp-midnight-loom-s28"
+    "camp-midnight-loom-s9"
    ],
    "actor": "TA-CD-05",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2027-05-05T16:04:31Z",
-   "lastSeen": "2027-05-05T16:04:31Z",
-   "validUntil": "2027-06-04T16:04:31Z",
+   "firstSeen": "2027-04-06T22:48:44Z",
+   "lastSeen": "2027-04-12T06:00:00Z",
+   "validUntil": "2027-05-12T06:00:00Z",
    "tlp": "TLP:AMBER",
    "desc": "Exfiltration endpoint · AS64507 Reedcast Networks",
    "src": "intel",
    "synthetic": true,
    "revoked": {
-    "at": "2027-05-10T16:04:31Z",
+    "at": "2027-04-17T06:00:00Z",
     "reason": "Address reassigned by the hosting provider; no longer attacker-controlled"
    },
    "feeds": [
@@ -19950,19 +19928,19 @@
    "type": "ip",
    "value": "203.0.113.103",
    "verdict": "malicious",
-   "campaign": "camp-static-heron-s11",
+   "campaign": "camp-static-heron-s10",
    "campaigns": [
-    "camp-static-heron-s11"
+    "camp-static-heron-s10"
    ],
    "actor": "TA-CD-06",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2027-03-24T17:57:09Z",
+   "firstSeen": "2027-04-04T13:40:05Z",
    "lastSeen": "2027-04-12T06:00:00Z",
    "validUntil": "2027-05-12T06:00:00Z",
    "tlp": "TLP:AMBER",
-   "desc": "Scanner · AS64508 Umber Colocation",
+   "desc": "Phishing kit host · AS64508 Umber Colocation",
    "src": "intel",
    "synthetic": true,
    "feeds": [
@@ -19974,23 +19952,22 @@
    "type": "ip",
    "value": "203.0.113.79",
    "verdict": "malicious",
-   "campaign": "camp-midnight-loom-ext",
+   "campaign": "camp-midnight-loom-s31",
    "campaigns": [
-    "camp-midnight-loom-ext"
+    "camp-midnight-loom-s31"
    ],
    "actor": "TA-CD-05",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2026-12-06T03:20:00Z",
-   "lastSeen": "2027-01-03T06:44:54Z",
-   "validUntil": "2027-02-02T06:44:54Z",
+   "firstSeen": "2027-06-04T04:02:55Z",
+   "lastSeen": "2027-06-04T04:02:55Z",
+   "validUntil": "2027-07-04T04:02:55Z",
    "tlp": "TLP:AMBER",
-   "desc": "Exfiltration endpoint · AS64507 Reedcast Networks",
+   "desc": "Payload staging server · AS64507 Reedcast Networks",
    "src": "intel",
    "synthetic": true,
    "feeds": [
-    "feed-lanternfish",
     "feed-openblock"
    ]
   },
@@ -20023,47 +20000,22 @@
    "type": "ip",
    "value": "203.0.113.38",
    "verdict": "malicious",
-   "campaign": "camp-glass-orchard-s34",
+   "campaign": "camp-glass-orchard-s29",
    "campaigns": [
-    "camp-glass-orchard-s34"
+    "camp-glass-orchard-s29"
    ],
    "actor": "TA-CD-04",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2027-06-20T23:43:40Z",
-   "lastSeen": "2027-06-20T23:43:40Z",
-   "validUntil": "2027-07-20T23:43:40Z",
+   "firstSeen": "2027-05-04T09:18:09Z",
+   "lastSeen": "2027-05-04T09:18:09Z",
+   "validUntil": "2027-06-03T09:18:09Z",
    "tlp": "TLP:AMBER",
-   "desc": "Exfiltration endpoint · AS64506 Pyramid Online",
+   "desc": "Phishing kit host · AS64506 Pyramid Online",
    "src": "intel",
    "synthetic": true,
    "feeds": []
-  },
-  {
-   "id": "ioc-ip-782b49a3e409",
-   "type": "ip",
-   "value": "203.0.113.8",
-   "verdict": "malicious",
-   "campaign": "camp-sand-mantis-s20",
-   "campaigns": [
-    "camp-sand-mantis-s20"
-   ],
-   "actor": "TA-CD-03",
-   "malware": [],
-   "techniques": [],
-   "killChain": "command-and-control",
-   "firstSeen": "2027-04-25T03:02:27Z",
-   "lastSeen": "2027-04-25T03:02:27Z",
-   "validUntil": "2027-05-25T03:02:27Z",
-   "tlp": "TLP:AMBER",
-   "desc": "C2 server · AS64506 Pyramid Online",
-   "src": "intel",
-   "synthetic": true,
-   "feeds": [
-    "feed-isac",
-    "feed-lanternfish"
-   ]
   },
   {
    "id": "ioc-ip-7a4430e72060",
@@ -20096,23 +20048,22 @@
    "type": "ip",
    "value": "203.0.113.137",
    "verdict": "malicious",
-   "campaign": "camp-static-heron-ext",
+   "campaign": "camp-static-heron-s42",
    "campaigns": [
-    "camp-static-heron-ext"
+    "camp-static-heron-s42"
    ],
    "actor": "TA-CD-06",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2026-12-16T08:39:31Z",
-   "lastSeen": "2027-01-10T22:53:20Z",
-   "validUntil": "2027-02-09T22:53:20Z",
+   "firstSeen": "2027-08-07T13:18:17Z",
+   "lastSeen": "2027-08-07T13:18:17Z",
+   "validUntil": "2027-09-06T13:18:17Z",
    "tlp": "TLP:AMBER",
-   "desc": "Phishing kit host · AS64509 Velvet Servers",
+   "desc": "Scanner · AS64509 Velvet Servers",
    "src": "intel",
    "synthetic": true,
    "feeds": [
-    "feed-isac",
     "feed-lanternfish"
    ]
   },
@@ -20121,17 +20072,17 @@
    "type": "ip",
    "value": "203.0.113.108",
    "verdict": "malicious",
-   "campaign": "camp-static-heron-s37",
+   "campaign": "camp-static-heron-s14",
    "campaigns": [
-    "camp-static-heron-s37"
+    "camp-static-heron-s14"
    ],
    "actor": "TA-CD-06",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2027-06-03T14:05:04Z",
-   "lastSeen": "2027-06-03T14:05:04Z",
-   "validUntil": "2027-07-03T14:05:04Z",
+   "firstSeen": "2027-04-07T15:10:43Z",
+   "lastSeen": "2027-04-12T06:00:00Z",
+   "validUntil": "2027-05-12T06:00:00Z",
    "tlp": "TLP:AMBER",
    "desc": "Phishing kit host · AS64508 Umber Colocation",
    "src": "intel",
@@ -20146,15 +20097,15 @@
    "type": "ip",
    "value": "203.0.113.106",
    "verdict": "malicious",
-   "campaign": "camp-static-heron-s14",
+   "campaign": "camp-static-heron-s11",
    "campaigns": [
-    "camp-static-heron-s14"
+    "camp-static-heron-s11"
    ],
    "actor": "TA-CD-06",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2027-03-16T21:23:36Z",
+   "firstSeen": "2027-04-05T12:15:22Z",
    "lastSeen": "2027-04-12T06:00:00Z",
    "validUntil": "2027-05-12T06:00:00Z",
    "tlp": "TLP:AMBER",
@@ -20170,19 +20121,19 @@
    "type": "ip",
    "value": "203.0.113.105",
    "verdict": "malicious",
-   "campaign": "camp-static-heron-s14",
+   "campaign": "camp-static-heron-s10",
    "campaigns": [
-    "camp-static-heron-s14"
+    "camp-static-heron-s10"
    ],
    "actor": "TA-CD-06",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2027-04-07T15:10:43Z",
+   "firstSeen": "2027-03-23T03:28:35Z",
    "lastSeen": "2027-04-12T06:00:00Z",
    "validUntil": "2027-05-12T06:00:00Z",
    "tlp": "TLP:AMBER",
-   "desc": "Phishing kit host · AS64508 Umber Colocation",
+   "desc": "Scanner · AS64508 Umber Colocation",
    "src": "intel",
    "synthetic": true,
    "feeds": [
@@ -20228,11 +20179,11 @@
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2026-12-30T05:07:46Z",
-   "lastSeen": "2027-01-16T15:37:35Z",
-   "validUntil": "2027-02-15T15:37:35Z",
-   "tlp": "TLP:CLEAR",
-   "desc": "Scanner · AS64510 Zephyr Anycast",
+   "firstSeen": "2026-12-23T12:15:52Z",
+   "lastSeen": "2027-01-22T08:29:11Z",
+   "validUntil": "2027-02-21T08:29:11Z",
+   "tlp": "TLP:AMBER",
+   "desc": "C2 server · AS64510 Zephyr Anycast",
    "src": "intel",
    "synthetic": true,
    "feeds": [
@@ -20244,19 +20195,19 @@
    "type": "ip",
    "value": "203.0.113.153",
    "verdict": "malicious",
-   "campaign": "camp-hollow-beacon-s27",
+   "campaign": "camp-hollow-beacon-s12",
    "campaigns": [
-    "camp-hollow-beacon-s27"
+    "camp-hollow-beacon-s12"
    ],
    "actor": "TA-CD-07",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2027-04-18T06:21:49Z",
-   "lastSeen": "2027-04-18T06:21:49Z",
-   "validUntil": "2027-05-18T06:21:49Z",
+   "firstSeen": "2027-02-28T20:24:14Z",
+   "lastSeen": "2027-04-12T06:00:00Z",
+   "validUntil": "2027-05-12T06:00:00Z",
    "tlp": "TLP:AMBER",
-   "desc": "Phishing kit host · AS64509 Velvet Servers",
+   "desc": "C2 server · AS64509 Velvet Servers",
    "src": "intel",
    "synthetic": true,
    "feeds": [
@@ -20276,11 +20227,11 @@
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2026-11-26T13:44:14Z",
-   "lastSeen": "2026-12-26T20:33:10Z",
-   "validUntil": "2027-01-25T20:33:10Z",
-   "tlp": "TLP:GREEN",
-   "desc": "Payload staging server · AS64508 Umber Colocation",
+   "firstSeen": "2026-12-06T03:20:00Z",
+   "lastSeen": "2027-01-03T06:44:54Z",
+   "validUntil": "2027-02-02T06:44:54Z",
+   "tlp": "TLP:AMBER",
+   "desc": "Exfiltration endpoint · AS64508 Umber Colocation",
    "src": "intel",
    "synthetic": true,
    "feeds": [
@@ -20374,11 +20325,11 @@
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2026-11-12T02:54:25Z",
-   "lastSeen": "2026-12-13T11:05:56Z",
-   "validUntil": "2027-01-12T11:05:56Z",
-   "tlp": "TLP:CLEAR",
-   "desc": "Payload staging server · AS64507 Reedcast Networks",
+   "firstSeen": "2026-11-25T02:29:56Z",
+   "lastSeen": "2026-12-18T06:30:46Z",
+   "validUntil": "2027-01-17T06:30:46Z",
+   "tlp": "TLP:GREEN",
+   "desc": "Phishing kit host · AS64507 Reedcast Networks",
    "src": "intel",
    "synthetic": true,
    "feeds": [
@@ -20391,23 +20342,24 @@
    "type": "ip",
    "value": "203.0.113.147",
    "verdict": "malicious",
-   "campaign": "camp-hollow-beacon-s12",
+   "campaign": "camp-static-heron-ext",
    "campaigns": [
-    "camp-hollow-beacon-s12"
+    "camp-static-heron-ext"
    ],
-   "actor": "TA-CD-07",
+   "actor": "TA-CD-06",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2027-02-28T20:24:14Z",
-   "lastSeen": "2027-04-12T06:00:00Z",
-   "validUntil": "2027-05-12T06:00:00Z",
-   "tlp": "TLP:AMBER",
+   "firstSeen": "2026-12-17T23:52:29Z",
+   "lastSeen": "2027-01-11T15:57:07Z",
+   "validUntil": "2027-02-10T15:57:07Z",
+   "tlp": "TLP:GREEN",
    "desc": "C2 server · AS64509 Velvet Servers",
    "src": "intel",
    "synthetic": true,
    "feeds": [
     "feed-isac",
+    "feed-lanternfish",
     "feed-openblock"
    ]
   },
@@ -20416,19 +20368,44 @@
    "type": "ip",
    "value": "203.0.113.156",
    "verdict": "malicious",
-   "campaign": "camp-hollow-beacon-s27",
+   "campaign": "camp-hollow-beacon-s21",
    "campaigns": [
-    "camp-hollow-beacon-s27"
+    "camp-hollow-beacon-s21"
    ],
    "actor": "TA-CD-07",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2027-04-29T17:31:15Z",
-   "lastSeen": "2027-04-29T17:31:15Z",
-   "validUntil": "2027-05-29T17:31:15Z",
+   "firstSeen": "2027-04-21T07:06:13Z",
+   "lastSeen": "2027-04-21T07:06:13Z",
+   "validUntil": "2027-05-21T07:06:13Z",
    "tlp": "TLP:AMBER",
-   "desc": "C2 server · AS64509 Velvet Servers",
+   "desc": "Phishing kit host · AS64509 Velvet Servers",
+   "src": "intel",
+   "synthetic": true,
+   "feeds": [
+    "feed-lanternfish",
+    "feed-openblock"
+   ]
+  },
+  {
+   "id": "ioc-ip-9fa977bed994",
+   "type": "ip",
+   "value": "203.0.113.223",
+   "verdict": "malicious",
+   "campaign": "camp-dune-rat-ext",
+   "campaigns": [
+    "camp-dune-rat-ext"
+   ],
+   "actor": "TA-CD-08",
+   "malware": [],
+   "techniques": [],
+   "killChain": "command-and-control",
+   "firstSeen": "2026-11-04T13:18:11Z",
+   "lastSeen": "2026-12-06T03:18:45Z",
+   "validUntil": "2027-01-05T03:18:45Z",
+   "tlp": "TLP:CLEAR",
+   "desc": "Exfiltration endpoint · AS64511 Kestrel Residential ISP",
    "src": "intel",
    "synthetic": true,
    "feeds": [
@@ -20441,19 +20418,19 @@
    "type": "ip",
    "value": "203.0.113.75",
    "verdict": "malicious",
-   "campaign": "camp-midnight-loom-s31",
+   "campaign": "camp-midnight-loom-s28",
    "campaigns": [
-    "camp-midnight-loom-s31"
+    "camp-midnight-loom-s28"
    ],
    "actor": "TA-CD-05",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2027-06-04T04:02:55Z",
-   "lastSeen": "2027-06-04T04:02:55Z",
-   "validUntil": "2027-07-04T04:02:55Z",
+   "firstSeen": "2027-05-05T16:04:31Z",
+   "lastSeen": "2027-05-05T16:04:31Z",
+   "validUntil": "2027-06-04T16:04:31Z",
    "tlp": "TLP:AMBER",
-   "desc": "Payload staging server · AS64507 Reedcast Networks",
+   "desc": "Exfiltration endpoint · AS64507 Reedcast Networks",
    "src": "intel",
    "synthetic": true,
    "feeds": []
@@ -20463,19 +20440,19 @@
    "type": "ip",
    "value": "203.0.113.39",
    "verdict": "malicious",
-   "campaign": "camp-glass-orchard-s35",
+   "campaign": "camp-glass-orchard-s29",
    "campaigns": [
-    "camp-glass-orchard-s35"
+    "camp-glass-orchard-s29"
    ],
    "actor": "TA-CD-04",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2027-06-11T22:43:07Z",
-   "lastSeen": "2027-06-11T22:43:07Z",
-   "validUntil": "2027-07-11T22:43:07Z",
+   "firstSeen": "2027-04-25T01:10:46Z",
+   "lastSeen": "2027-04-25T01:10:46Z",
+   "validUntil": "2027-05-25T01:10:46Z",
    "tlp": "TLP:AMBER",
-   "desc": "Phishing kit host · AS64506 Pyramid Online",
+   "desc": "Payload staging server · AS64506 Pyramid Online",
    "src": "intel",
    "synthetic": true,
    "feeds": []
@@ -20510,23 +20487,48 @@
    ]
   },
   {
+   "id": "ioc-ip-adc5648b78c6",
+   "type": "ip",
+   "value": "203.0.113.239",
+   "verdict": "malicious",
+   "campaign": "camp-dune-rat-ext",
+   "campaigns": [
+    "camp-dune-rat-ext"
+   ],
+   "actor": "TA-CD-08",
+   "malware": [],
+   "techniques": [],
+   "killChain": "command-and-control",
+   "firstSeen": "2026-11-03T10:07:59Z",
+   "lastSeen": "2026-11-28T15:14:27Z",
+   "validUntil": "2026-12-28T15:14:27Z",
+   "tlp": "TLP:CLEAR",
+   "desc": "Payload staging server · AS64511 Kestrel Residential ISP",
+   "src": "intel",
+   "synthetic": true,
+   "feeds": [
+    "feed-lanternfish",
+    "feed-openblock"
+   ]
+  },
+  {
    "id": "ioc-ip-adc6a84f7977",
    "type": "ip",
    "value": "203.0.113.59",
    "verdict": "malicious",
-   "campaign": "camp-midnight-loom-s18",
+   "campaign": "camp-midnight-loom-s9",
    "campaigns": [
-    "camp-midnight-loom-s18"
+    "camp-midnight-loom-s9"
    ],
    "actor": "TA-CD-05",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2027-04-22T11:38:20Z",
-   "lastSeen": "2027-04-22T11:38:20Z",
-   "validUntil": "2027-05-22T11:38:20Z",
+   "firstSeen": "2027-04-13T07:36:36Z",
+   "lastSeen": "2027-04-13T07:36:36Z",
+   "validUntil": "2027-05-13T07:36:36Z",
    "tlp": "TLP:AMBER",
-   "desc": "C2 server · AS64507 Reedcast Networks",
+   "desc": "Scanner · AS64507 Reedcast Networks",
    "src": "intel",
    "synthetic": true,
    "feeds": [
@@ -20564,19 +20566,19 @@
    "type": "ip",
    "value": "203.0.113.74",
    "verdict": "malicious",
-   "campaign": "camp-midnight-loom-s31",
+   "campaign": "camp-midnight-loom-s18",
    "campaigns": [
-    "camp-midnight-loom-s31"
+    "camp-midnight-loom-s18"
    ],
    "actor": "TA-CD-05",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2027-05-29T18:28:32Z",
-   "lastSeen": "2027-05-29T18:28:32Z",
-   "validUntil": "2027-06-28T18:28:32Z",
+   "firstSeen": "2027-04-22T11:38:20Z",
+   "lastSeen": "2027-04-22T11:38:20Z",
+   "validUntil": "2027-05-22T11:38:20Z",
    "tlp": "TLP:AMBER",
-   "desc": "Payload staging server · AS64507 Reedcast Networks",
+   "desc": "C2 server · AS64507 Reedcast Networks",
    "src": "intel",
    "synthetic": true,
    "feeds": [
@@ -20614,24 +20616,23 @@
    "type": "ip",
    "value": "203.0.113.198",
    "verdict": "malicious",
-   "campaign": "camp-dune-rat-ext",
+   "campaign": "camp-dune-rat-s23",
    "campaigns": [
-    "camp-dune-rat-ext"
+    "camp-dune-rat-s23"
    ],
    "actor": "TA-CD-08",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2026-11-03T10:07:59Z",
-   "lastSeen": "2026-11-28T15:14:27Z",
-   "validUntil": "2026-12-28T15:14:27Z",
-   "tlp": "TLP:CLEAR",
-   "desc": "Payload staging server · AS64510 Zephyr Anycast",
+   "firstSeen": "2027-04-26T13:06:55Z",
+   "lastSeen": "2027-04-26T13:06:55Z",
+   "validUntil": "2027-05-26T13:06:55Z",
+   "tlp": "TLP:AMBER",
+   "desc": "Phishing kit host · AS64510 Zephyr Anycast",
    "src": "intel",
    "synthetic": true,
    "feeds": [
     "feed-isac",
-    "feed-lanternfish",
     "feed-openblock"
    ]
   },
@@ -20665,19 +20666,19 @@
    "type": "ip",
    "value": "203.0.113.78",
    "verdict": "malicious",
-   "campaign": "camp-midnight-loom-s45",
+   "campaign": "camp-midnight-loom-s31",
    "campaigns": [
-    "camp-midnight-loom-s45"
+    "camp-midnight-loom-s31"
    ],
    "actor": "TA-CD-05",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2027-09-08T03:47:15Z",
-   "lastSeen": "2027-09-08T03:47:15Z",
-   "validUntil": "2027-10-08T03:47:15Z",
+   "firstSeen": "2027-05-29T18:28:32Z",
+   "lastSeen": "2027-05-29T18:28:32Z",
+   "validUntil": "2027-06-28T18:28:32Z",
    "tlp": "TLP:AMBER",
-   "desc": "C2 server · AS64507 Reedcast Networks",
+   "desc": "Payload staging server · AS64507 Reedcast Networks",
    "src": "intel",
    "synthetic": true,
    "feeds": [
@@ -20715,19 +20716,19 @@
    "type": "ip",
    "value": "203.0.113.192",
    "verdict": "malicious",
-   "campaign": "camp-dune-rat-s23",
+   "campaign": "camp-dune-rat-s1",
    "campaigns": [
-    "camp-dune-rat-s23"
+    "camp-dune-rat-s1"
    ],
    "actor": "TA-CD-08",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2027-04-19T22:11:37Z",
-   "lastSeen": "2027-04-19T22:11:37Z",
-   "validUntil": "2027-05-19T22:11:37Z",
+   "firstSeen": "2027-02-21T10:14:04Z",
+   "lastSeen": "2027-04-12T06:00:00Z",
+   "validUntil": "2027-05-12T06:00:00Z",
    "tlp": "TLP:AMBER",
-   "desc": "Scanner · AS64510 Zephyr Anycast",
+   "desc": "C2 server · AS64510 Zephyr Anycast",
    "src": "intel",
    "synthetic": true,
    "feeds": [
@@ -20735,26 +20736,52 @@
    ]
   },
   {
-   "id": "ioc-ip-c1a095a46b56",
+   "id": "ioc-ip-bc2fc6b90b12",
    "type": "ip",
-   "value": "203.0.113.185",
+   "value": "203.0.113.243",
    "verdict": "malicious",
-   "campaign": "camp-dune-rat-s13",
+   "campaign": "camp-dune-rat-ext",
    "campaigns": [
-    "camp-dune-rat-s13"
+    "camp-dune-rat-ext"
    ],
    "actor": "TA-CD-08",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2027-03-16T10:44:24Z",
-   "lastSeen": "2027-04-12T06:00:00Z",
-   "validUntil": "2027-05-12T06:00:00Z",
+   "firstSeen": "2026-11-11T04:01:59Z",
+   "lastSeen": "2026-12-05T22:54:17Z",
+   "validUntil": "2027-01-04T22:54:17Z",
    "tlp": "TLP:AMBER",
-   "desc": "Exfiltration endpoint · AS64510 Zephyr Anycast",
+   "desc": "Payload staging server · AS64511 Kestrel Residential ISP",
    "src": "intel",
    "synthetic": true,
    "feeds": [
+    "feed-isac",
+    "feed-lanternfish"
+   ]
+  },
+  {
+   "id": "ioc-ip-c1a095a46b56",
+   "type": "ip",
+   "value": "203.0.113.185",
+   "verdict": "malicious",
+   "campaign": "camp-hollow-beacon-ext",
+   "campaigns": [
+    "camp-hollow-beacon-ext"
+   ],
+   "actor": "TA-CD-07",
+   "malware": [],
+   "techniques": [],
+   "killChain": "command-and-control",
+   "firstSeen": "2026-12-30T05:07:46Z",
+   "lastSeen": "2027-01-16T15:37:35Z",
+   "validUntil": "2027-02-15T15:37:35Z",
+   "tlp": "TLP:CLEAR",
+   "desc": "Scanner · AS64510 Zephyr Anycast",
+   "src": "intel",
+   "synthetic": true,
+   "feeds": [
+    "feed-lanternfish",
     "feed-openblock"
    ]
   },
@@ -20771,11 +20798,11 @@
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2026-12-16T20:11:07Z",
-   "lastSeen": "2027-01-20T04:40:46Z",
-   "validUntil": "2027-02-19T04:40:46Z",
-   "tlp": "TLP:CLEAR",
-   "desc": "Payload staging server · AS64506 Pyramid Online",
+   "firstSeen": "2026-12-23T10:21:50Z",
+   "lastSeen": "2027-01-19T20:20:23Z",
+   "validUntil": "2027-02-18T20:20:23Z",
+   "tlp": "TLP:GREEN",
+   "desc": "Phishing kit host · AS64506 Pyramid Online",
    "src": "intel",
    "synthetic": true,
    "feeds": [
@@ -20789,69 +20816,49 @@
    "type": "ip",
    "value": "203.0.113.148",
    "verdict": "malicious",
-   "campaign": "camp-hollow-beacon-s21",
+   "campaign": "camp-static-heron-ext",
    "campaigns": [
-    "camp-hollow-beacon-s21"
+    "camp-static-heron-ext"
    ],
-   "actor": "TA-CD-07",
+   "actor": "TA-CD-06",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2027-04-21T07:06:13Z",
-   "lastSeen": "2027-04-21T07:06:13Z",
-   "validUntil": "2027-05-21T07:06:13Z",
+   "firstSeen": "2026-12-12T18:56:49Z",
+   "lastSeen": "2027-01-07T10:18:46Z",
+   "validUntil": "2027-02-06T10:18:46Z",
    "tlp": "TLP:AMBER",
-   "desc": "Phishing kit host · AS64509 Velvet Servers",
+   "desc": "Scanner · AS64509 Velvet Servers",
    "src": "intel",
    "synthetic": true,
    "feeds": [
+    "feed-isac",
     "feed-lanternfish"
    ]
-  },
-  {
-   "id": "ioc-ip-d028e8c7cbc7",
-   "type": "ip",
-   "value": "203.0.113.4",
-   "verdict": "malicious",
-   "campaign": "camp-sand-mantis-s20",
-   "campaigns": [
-    "camp-sand-mantis-s20"
-   ],
-   "actor": "TA-CD-03",
-   "malware": [],
-   "techniques": [],
-   "killChain": "command-and-control",
-   "firstSeen": "2027-04-28T06:32:42Z",
-   "lastSeen": "2027-04-28T06:32:42Z",
-   "validUntil": "2027-05-28T06:32:42Z",
-   "tlp": "TLP:AMBER",
-   "desc": "Scanner · AS64506 Pyramid Online",
-   "src": "intel",
-   "synthetic": true,
-   "feeds": []
   },
   {
    "id": "ioc-ip-d3373c51a8ae",
    "type": "ip",
    "value": "203.0.113.181",
    "verdict": "malicious",
-   "campaign": "camp-dune-rat-s1",
+   "campaign": "camp-hollow-beacon-ext",
    "campaigns": [
-    "camp-dune-rat-s1"
+    "camp-hollow-beacon-ext"
    ],
-   "actor": "TA-CD-08",
+   "actor": "TA-CD-07",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2027-03-01T14:03:50Z",
-   "lastSeen": "2027-04-12T06:00:00Z",
-   "validUntil": "2027-05-12T06:00:00Z",
-   "tlp": "TLP:AMBER",
-   "desc": "Exfiltration endpoint · AS64510 Zephyr Anycast",
+   "firstSeen": "2026-12-30T23:20:09Z",
+   "lastSeen": "2027-01-21T13:54:38Z",
+   "validUntil": "2027-02-20T13:54:38Z",
+   "tlp": "TLP:CLEAR",
+   "desc": "Scanner · AS64510 Zephyr Anycast",
    "src": "intel",
    "synthetic": true,
    "feeds": [
     "feed-isac",
+    "feed-lanternfish",
     "feed-openblock"
    ]
   },
@@ -20860,46 +20867,49 @@
    "type": "ip",
    "value": "203.0.113.100",
    "verdict": "malicious",
-   "campaign": "camp-static-heron-s10",
+   "campaign": "camp-midnight-loom-ext",
    "campaigns": [
-    "camp-static-heron-s10"
+    "camp-midnight-loom-ext"
    ],
-   "actor": "TA-CD-06",
+   "actor": "TA-CD-05",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2027-03-23T03:28:35Z",
-   "lastSeen": "2027-04-12T06:00:00Z",
-   "validUntil": "2027-05-12T06:00:00Z",
-   "tlp": "TLP:AMBER",
-   "desc": "Scanner · AS64508 Umber Colocation",
+   "firstSeen": "2026-12-09T06:58:36Z",
+   "lastSeen": "2026-12-31T16:10:12Z",
+   "validUntil": "2027-01-30T16:10:12Z",
+   "tlp": "TLP:CLEAR",
+   "desc": "Exfiltration endpoint · AS64508 Umber Colocation",
    "src": "intel",
    "synthetic": true,
-   "feeds": []
+   "feeds": [
+    "feed-lanternfish"
+   ]
   },
   {
    "id": "ioc-ip-d3ebfe4d5600",
    "type": "ip",
    "value": "203.0.113.43",
    "verdict": "malicious",
-   "campaign": "camp-glass-orchard-ext",
+   "campaign": "camp-glass-orchard-s35",
    "campaigns": [
-    "camp-glass-orchard-ext"
+    "camp-glass-orchard-s35"
    ],
    "actor": "TA-CD-04",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2026-11-12T00:25:22Z",
-   "lastSeen": "2026-12-13T03:56:27Z",
-   "validUntil": "2027-01-12T03:56:27Z",
-   "tlp": "TLP:CLEAR",
-   "desc": "Scanner · AS64507 Reedcast Networks",
+   "firstSeen": "2027-06-27T00:06:17Z",
+   "lastSeen": "2027-06-27T00:06:17Z",
+   "validUntil": "2027-07-27T00:06:17Z",
+   "tlp": "TLP:AMBER",
+   "desc": "Exfiltration endpoint · AS64507 Reedcast Networks",
    "src": "intel",
    "synthetic": true,
    "feeds": [
     "feed-isac",
-    "feed-lanternfish"
+    "feed-lanternfish",
+    "feed-openblock"
    ]
   },
   {
@@ -20907,19 +20917,19 @@
    "type": "ip",
    "value": "203.0.113.110",
    "verdict": "malicious",
-   "campaign": "camp-static-heron-s38",
+   "campaign": "camp-static-heron-s37",
    "campaigns": [
-    "camp-static-heron-s38"
+    "camp-static-heron-s37"
    ],
    "actor": "TA-CD-06",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2027-07-08T11:19:43Z",
-   "lastSeen": "2027-07-08T11:19:43Z",
-   "validUntil": "2027-08-07T11:19:43Z",
+   "firstSeen": "2027-06-20T10:52:50Z",
+   "lastSeen": "2027-06-20T10:52:50Z",
+   "validUntil": "2027-07-20T10:52:50Z",
    "tlp": "TLP:AMBER",
-   "desc": "Phishing kit host · AS64508 Umber Colocation",
+   "desc": "C2 server · AS64508 Umber Colocation",
    "src": "intel",
    "synthetic": true,
    "feeds": [
@@ -20957,27 +20967,26 @@
    "type": "ip",
    "value": "203.0.113.197",
    "verdict": "malicious",
-   "campaign": "camp-dune-rat-ext",
+   "campaign": "camp-dune-rat-s23",
    "campaigns": [
-    "camp-dune-rat-ext"
+    "camp-dune-rat-s23"
    ],
    "actor": "TA-CD-08",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2026-11-04T13:18:11Z",
-   "lastSeen": "2026-12-06T03:18:45Z",
-   "validUntil": "2027-01-05T03:18:45Z",
-   "tlp": "TLP:CLEAR",
-   "desc": "Exfiltration endpoint · AS64510 Zephyr Anycast",
+   "firstSeen": "2027-04-19T22:11:37Z",
+   "lastSeen": "2027-04-19T22:11:37Z",
+   "validUntil": "2027-05-19T22:11:37Z",
+   "tlp": "TLP:AMBER",
+   "desc": "Scanner · AS64510 Zephyr Anycast",
    "src": "intel",
    "synthetic": true,
    "revoked": {
-    "at": "2026-12-11T03:18:45Z",
+    "at": "2027-04-24T22:11:37Z",
     "reason": "Address reassigned by the hosting provider; no longer attacker-controlled"
    },
    "feeds": [
-    "feed-isac",
     "feed-lanternfish",
     "feed-openblock"
    ]
@@ -20987,24 +20996,23 @@
    "type": "ip",
    "value": "203.0.113.135",
    "verdict": "malicious",
-   "campaign": "camp-static-heron-ext",
+   "campaign": "camp-static-heron-s41",
    "campaigns": [
-    "camp-static-heron-ext"
+    "camp-static-heron-s41"
    ],
    "actor": "TA-CD-06",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2026-12-24T05:07:36Z",
-   "lastSeen": "2027-01-14T19:32:04Z",
-   "validUntil": "2027-02-13T19:32:04Z",
-   "tlp": "TLP:CLEAR",
-   "desc": "C2 server · AS64509 Velvet Servers",
+   "firstSeen": "2027-08-10T09:50:04Z",
+   "lastSeen": "2027-08-10T09:50:04Z",
+   "validUntil": "2027-09-09T09:50:04Z",
+   "tlp": "TLP:AMBER",
+   "desc": "Phishing kit host · AS64509 Velvet Servers",
    "src": "intel",
    "synthetic": true,
    "feeds": [
-    "feed-isac",
-    "feed-lanternfish"
+    "feed-isac"
    ]
   },
   {
@@ -21012,24 +21020,24 @@
    "type": "ip",
    "value": "203.0.113.93",
    "verdict": "malicious",
-   "campaign": "camp-midnight-loom-ext",
+   "campaign": "camp-midnight-loom-s45",
    "campaigns": [
-    "camp-midnight-loom-ext"
+    "camp-midnight-loom-s45"
    ],
    "actor": "TA-CD-05",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2026-12-09T06:58:36Z",
-   "lastSeen": "2026-12-31T16:10:12Z",
-   "validUntil": "2027-01-30T16:10:12Z",
-   "tlp": "TLP:CLEAR",
-   "desc": "Exfiltration endpoint · AS64508 Umber Colocation",
+   "firstSeen": "2027-09-08T03:47:15Z",
+   "lastSeen": "2027-09-08T03:47:15Z",
+   "validUntil": "2027-10-08T03:47:15Z",
+   "tlp": "TLP:AMBER",
+   "desc": "C2 server · AS64508 Umber Colocation",
    "src": "intel",
    "synthetic": true,
    "feeds": [
-    "feed-lanternfish",
-    "feed-openblock"
+    "feed-isac",
+    "feed-lanternfish"
    ]
   },
   {
@@ -21063,23 +21071,22 @@
    "type": "ip",
    "value": "203.0.113.14",
    "verdict": "malicious",
-   "campaign": "camp-sand-mantis-ext",
+   "campaign": "camp-sand-mantis-s20",
    "campaigns": [
-    "camp-sand-mantis-ext"
+    "camp-sand-mantis-s20"
    ],
    "actor": "TA-CD-03",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2026-12-23T10:21:50Z",
-   "lastSeen": "2027-01-19T20:20:23Z",
-   "validUntil": "2027-02-18T20:20:23Z",
-   "tlp": "TLP:GREEN",
-   "desc": "Phishing kit host · AS64506 Pyramid Online",
+   "firstSeen": "2027-04-25T03:02:27Z",
+   "lastSeen": "2027-04-25T03:02:27Z",
+   "validUntil": "2027-05-25T03:02:27Z",
+   "tlp": "TLP:AMBER",
+   "desc": "C2 server · AS64506 Pyramid Online",
    "src": "intel",
    "synthetic": true,
    "feeds": [
-    "feed-lanternfish",
     "feed-openblock"
    ]
   },
@@ -21088,19 +21095,19 @@
    "type": "ip",
    "value": "203.0.113.170",
    "verdict": "malicious",
-   "campaign": "camp-hollow-beacon-ext",
+   "campaign": "camp-hollow-beacon-s39",
    "campaigns": [
-    "camp-hollow-beacon-ext"
+    "camp-hollow-beacon-s39"
    ],
    "actor": "TA-CD-07",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2026-12-30T23:20:09Z",
-   "lastSeen": "2027-01-21T13:54:38Z",
-   "validUntil": "2027-02-20T13:54:38Z",
-   "tlp": "TLP:CLEAR",
-   "desc": "Scanner · AS64509 Velvet Servers",
+   "firstSeen": "2027-08-03T02:17:46Z",
+   "lastSeen": "2027-08-03T02:17:46Z",
+   "validUntil": "2027-09-02T02:17:46Z",
+   "tlp": "TLP:AMBER",
+   "desc": "C2 server · AS64509 Velvet Servers",
    "src": "intel",
    "synthetic": true,
    "feeds": [
@@ -21113,19 +21120,19 @@
    "type": "ip",
    "value": "203.0.113.164",
    "verdict": "malicious",
-   "campaign": "camp-hollow-beacon-s39",
+   "campaign": "camp-hollow-beacon-s27",
    "campaigns": [
-    "camp-hollow-beacon-s39"
+    "camp-hollow-beacon-s27"
    ],
    "actor": "TA-CD-07",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2027-07-26T15:28:01Z",
-   "lastSeen": "2027-07-26T15:28:01Z",
-   "validUntil": "2027-08-25T15:28:01Z",
+   "firstSeen": "2027-04-18T06:21:49Z",
+   "lastSeen": "2027-04-18T06:21:49Z",
+   "validUntil": "2027-05-18T06:21:49Z",
    "tlp": "TLP:AMBER",
-   "desc": "Exfiltration endpoint · AS64509 Velvet Servers",
+   "desc": "Phishing kit host · AS64509 Velvet Servers",
    "src": "intel",
    "synthetic": true,
    "feeds": [
@@ -21137,57 +21144,6 @@
    "id": "ioc-ip-ec4b82d2a654",
    "type": "ip",
    "value": "203.0.113.15",
-   "verdict": "malicious",
-   "campaign": "camp-sand-mantis-ext",
-   "campaigns": [
-    "camp-sand-mantis-ext"
-   ],
-   "actor": "TA-CD-03",
-   "malware": [],
-   "techniques": [],
-   "killChain": "command-and-control",
-   "firstSeen": "2026-12-20T18:05:40Z",
-   "lastSeen": "2027-01-15T13:55:37Z",
-   "validUntil": "2027-02-14T13:55:37Z",
-   "tlp": "TLP:CLEAR",
-   "desc": "Payload staging server · AS64506 Pyramid Online",
-   "src": "intel",
-   "synthetic": true,
-   "feeds": [
-    "feed-isac",
-    "feed-lanternfish"
-   ]
-  },
-  {
-   "id": "ioc-ip-eecbed5db3a8",
-   "type": "ip",
-   "value": "203.0.113.167",
-   "verdict": "malicious",
-   "campaign": "camp-hollow-beacon-ext",
-   "campaigns": [
-    "camp-hollow-beacon-ext"
-   ],
-   "actor": "TA-CD-07",
-   "malware": [],
-   "techniques": [],
-   "killChain": "command-and-control",
-   "firstSeen": "2026-12-23T12:15:52Z",
-   "lastSeen": "2027-01-22T08:29:11Z",
-   "validUntil": "2027-02-21T08:29:11Z",
-   "tlp": "TLP:AMBER",
-   "desc": "C2 server · AS64509 Velvet Servers",
-   "src": "intel",
-   "synthetic": true,
-   "feeds": [
-    "feed-isac",
-    "feed-lanternfish",
-    "feed-openblock"
-   ]
-  },
-  {
-   "id": "ioc-ip-f062fa906464",
-   "type": "ip",
-   "value": "203.0.113.11",
    "verdict": "malicious",
    "campaign": "camp-sand-mantis-s25",
    "campaigns": [
@@ -21202,6 +21158,54 @@
    "validUntil": "2027-05-12T06:00:00Z",
    "tlp": "TLP:AMBER",
    "desc": "Exfiltration endpoint · AS64506 Pyramid Online",
+   "src": "intel",
+   "synthetic": true,
+   "feeds": [
+    "feed-openblock"
+   ]
+  },
+  {
+   "id": "ioc-ip-eecbed5db3a8",
+   "type": "ip",
+   "value": "203.0.113.167",
+   "verdict": "malicious",
+   "campaign": "camp-hollow-beacon-s27",
+   "campaigns": [
+    "camp-hollow-beacon-s27"
+   ],
+   "actor": "TA-CD-07",
+   "malware": [],
+   "techniques": [],
+   "killChain": "command-and-control",
+   "firstSeen": "2027-04-29T17:31:15Z",
+   "lastSeen": "2027-04-29T17:31:15Z",
+   "validUntil": "2027-05-29T17:31:15Z",
+   "tlp": "TLP:AMBER",
+   "desc": "C2 server · AS64509 Velvet Servers",
+   "src": "intel",
+   "synthetic": true,
+   "feeds": [
+    "feed-openblock"
+   ]
+  },
+  {
+   "id": "ioc-ip-f062fa906464",
+   "type": "ip",
+   "value": "203.0.113.11",
+   "verdict": "malicious",
+   "campaign": "camp-sand-mantis-s20",
+   "campaigns": [
+    "camp-sand-mantis-s20"
+   ],
+   "actor": "TA-CD-03",
+   "malware": [],
+   "techniques": [],
+   "killChain": "command-and-control",
+   "firstSeen": "2027-04-28T06:32:42Z",
+   "lastSeen": "2027-04-28T06:32:42Z",
+   "validUntil": "2027-05-28T06:32:42Z",
+   "tlp": "TLP:AMBER",
+   "desc": "Scanner · AS64506 Pyramid Online",
    "src": "intel",
    "synthetic": true,
    "feeds": [
@@ -21261,17 +21265,17 @@
    "type": "ip",
    "value": "203.0.113.132",
    "verdict": "malicious",
-   "campaign": "camp-static-heron-s42",
+   "campaign": "camp-static-heron-s41",
    "campaigns": [
-    "camp-static-heron-s42"
+    "camp-static-heron-s41"
    ],
    "actor": "TA-CD-06",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2027-07-23T04:42:00Z",
-   "lastSeen": "2027-07-23T04:42:00Z",
-   "validUntil": "2027-08-22T04:42:00Z",
+   "firstSeen": "2027-07-31T20:57:29Z",
+   "lastSeen": "2027-07-31T20:57:29Z",
+   "validUntil": "2027-08-30T20:57:29Z",
    "tlp": "TLP:AMBER",
    "desc": "C2 server · AS64509 Velvet Servers",
    "src": "intel",
@@ -21285,19 +21289,19 @@
    "type": "ip",
    "value": "203.0.113.152",
    "verdict": "malicious",
-   "campaign": "camp-hollow-beacon-s21",
+   "campaign": "camp-hollow-beacon-s12",
    "campaigns": [
-    "camp-hollow-beacon-s21"
+    "camp-hollow-beacon-s12"
    ],
    "actor": "TA-CD-07",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2027-04-16T02:03:52Z",
-   "lastSeen": "2027-04-16T02:03:52Z",
-   "validUntil": "2027-05-16T02:03:52Z",
+   "firstSeen": "2027-03-22T14:15:14Z",
+   "lastSeen": "2027-04-12T06:00:00Z",
+   "validUntil": "2027-05-12T06:00:00Z",
    "tlp": "TLP:AMBER",
-   "desc": "Scanner · AS64509 Velvet Servers",
+   "desc": "C2 server · AS64509 Velvet Servers",
    "src": "intel",
    "synthetic": true,
    "feeds": [
@@ -21335,19 +21339,19 @@
    "type": "ip",
    "value": "203.0.113.189",
    "verdict": "malicious",
-   "campaign": "camp-dune-rat-s13",
+   "campaign": "camp-dune-rat-s1",
    "campaigns": [
-    "camp-dune-rat-s13"
+    "camp-dune-rat-s1"
    ],
    "actor": "TA-CD-08",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2027-03-20T07:02:42Z",
+   "firstSeen": "2027-03-01T14:03:50Z",
    "lastSeen": "2027-04-12T06:00:00Z",
    "validUntil": "2027-05-12T06:00:00Z",
    "tlp": "TLP:AMBER",
-   "desc": "Scanner · AS64510 Zephyr Anycast",
+   "desc": "Exfiltration endpoint · AS64510 Zephyr Anycast",
    "src": "intel",
    "synthetic": true,
    "feeds": [
@@ -21386,24 +21390,23 @@
    "type": "ip",
    "value": "203.0.113.196",
    "verdict": "malicious",
-   "campaign": "camp-dune-rat-ext",
+   "campaign": "camp-dune-rat-s13",
    "campaigns": [
-    "camp-dune-rat-ext"
+    "camp-dune-rat-s13"
    ],
    "actor": "TA-CD-08",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2026-11-02T00:54:48Z",
-   "lastSeen": "2026-11-29T16:07:05Z",
-   "validUntil": "2026-12-29T16:07:05Z",
-   "tlp": "TLP:GREEN",
-   "desc": "C2 server · AS64510 Zephyr Anycast",
+   "firstSeen": "2027-03-20T07:02:42Z",
+   "lastSeen": "2027-04-12T06:00:00Z",
+   "validUntil": "2027-05-12T06:00:00Z",
+   "tlp": "TLP:AMBER",
+   "desc": "Scanner · AS64510 Zephyr Anycast",
    "src": "intel",
    "synthetic": true,
    "feeds": [
-    "feed-isac",
-    "feed-lanternfish"
+    "feed-isac"
    ]
   },
   {
@@ -21435,19 +21438,19 @@
    "type": "ip",
    "value": "203.0.113.107",
    "verdict": "malicious",
-   "campaign": "camp-static-heron-s37",
+   "campaign": "camp-static-heron-s11",
    "campaigns": [
-    "camp-static-heron-s37"
+    "camp-static-heron-s11"
    ],
    "actor": "TA-CD-06",
    "malware": [],
    "techniques": [],
    "killChain": "command-and-control",
-   "firstSeen": "2027-06-20T10:52:50Z",
-   "lastSeen": "2027-06-20T10:52:50Z",
-   "validUntil": "2027-07-20T10:52:50Z",
+   "firstSeen": "2027-03-24T17:57:09Z",
+   "lastSeen": "2027-04-12T06:00:00Z",
+   "validUntil": "2027-05-12T06:00:00Z",
    "tlp": "TLP:AMBER",
-   "desc": "C2 server · AS64508 Umber Colocation",
+   "desc": "Scanner · AS64508 Umber Colocation",
    "src": "intel",
    "synthetic": true,
    "feeds": []
@@ -46117,6 +46120,35 @@
    "validUntil": "2030-04-11T06:00:00Z",
    "tlp": "TLP:AMBER",
    "desc": "Library rule: certutil used to download or decode a file",
+   "src": "intel",
+   "synthetic": true,
+   "feeds": []
+  },
+  {
+   "id": "ioc-sigma-4449db945f18",
+   "type": "sigma",
+   "value": "det-045",
+   "verdict": "reference",
+   "campaign": "camp-sand-mantis-s2",
+   "campaigns": [
+    "camp-sand-mantis-s2",
+    "camp-sand-mantis-s7",
+    "camp-sand-mantis-s16",
+    "camp-sand-mantis-s20",
+    "camp-sand-mantis-s25",
+    "camp-sand-mantis-ext"
+   ],
+   "actor": "TA-CD-03",
+   "malware": [],
+   "techniques": [
+    "T1557"
+   ],
+   "killChain": "detection",
+   "firstSeen": "2027-03-18T12:11:06Z",
+   "lastSeen": "2027-04-12T06:00:00Z",
+   "validUntil": "2030-04-11T06:00:00Z",
+   "tlp": "TLP:AMBER",
+   "desc": "Library rule: DNS record created in Active Directory by a normal account",
    "src": "intel",
    "synthetic": true,
    "feeds": []

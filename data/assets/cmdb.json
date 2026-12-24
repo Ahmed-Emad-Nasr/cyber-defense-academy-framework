@@ -2707,6 +2707,17 @@
    "exception": "exc-2027-004"
   },
   {
+   "id": "vf-desktop-9k2-cve-2022-30190",
+   "asset": "host-desktop-9k2",
+   "vulnerability": "cve-2022-30190",
+   "software": "sw-microsoft-support-diagnostic-tool-unpatched-pre-june-2022",
+   "severity": "high",
+   "firstSeen": "2027-02-01",
+   "dueBy": "2027-03-03",
+   "status": "open",
+   "src": "scan"
+  },
+  {
    "id": "vf-fin-lt-031-cve-2023-23397",
    "asset": "host-fin-lt-031",
    "vulnerability": "cve-2023-23397",
@@ -2802,6 +2813,17 @@
    "severity": "high",
    "firstSeen": "2027-01-23",
    "dueBy": "2027-02-22",
+   "status": "open",
+   "src": "scan"
+  },
+  {
+   "id": "vf-lt-dev-08-cve-2022-30190",
+   "asset": "host-lt-dev-08",
+   "vulnerability": "cve-2022-30190",
+   "software": "sw-microsoft-support-diagnostic-tool-unpatched-pre-june-2022",
+   "severity": "high",
+   "firstSeen": "2027-04-03",
+   "dueBy": "2027-05-03",
    "status": "open",
    "src": "scan"
   },
@@ -3226,10 +3248,10 @@
    "at": "2027-02-17T11:00:00Z",
    "scope": "all internal subnets + DMZ (credentialed where agents allow)",
    "credentialed": true,
-   "assets": 304,
+   "assets": 320,
    "findings": {
     "critical": 2,
-    "high": 10,
+    "high": 11,
     "medium": 0,
     "low": 0
    }
@@ -3240,10 +3262,10 @@
    "at": "2027-02-24T11:00:00Z",
    "scope": "all internal subnets + DMZ (credentialed where agents allow)",
    "credentialed": true,
-   "assets": 304,
+   "assets": 320,
    "findings": {
     "critical": 3,
-    "high": 13,
+    "high": 14,
     "medium": 0,
     "low": 0
    }
@@ -3254,10 +3276,10 @@
    "at": "2027-03-03T11:00:00Z",
    "scope": "all internal subnets + DMZ (credentialed where agents allow)",
    "credentialed": true,
-   "assets": 304,
+   "assets": 320,
    "findings": {
     "critical": 2,
-    "high": 14,
+    "high": 15,
     "medium": 0,
     "low": 0
    }
@@ -3268,10 +3290,10 @@
    "at": "2027-03-10T11:00:00Z",
    "scope": "all internal subnets + DMZ (credentialed where agents allow)",
    "credentialed": true,
-   "assets": 304,
+   "assets": 320,
    "findings": {
     "critical": 3,
-    "high": 14,
+    "high": 15,
     "medium": 0,
     "low": 0
    }
@@ -3282,10 +3304,10 @@
    "at": "2027-03-17T11:00:00Z",
    "scope": "all internal subnets + DMZ (credentialed where agents allow)",
    "credentialed": true,
-   "assets": 304,
+   "assets": 320,
    "findings": {
     "critical": 4,
-    "high": 17,
+    "high": 18,
     "medium": 0,
     "low": 0
    }
@@ -3296,10 +3318,10 @@
    "at": "2027-03-24T11:00:00Z",
    "scope": "all internal subnets + DMZ (credentialed where agents allow)",
    "credentialed": true,
-   "assets": 304,
+   "assets": 320,
    "findings": {
     "critical": 6,
-    "high": 20,
+    "high": 21,
     "medium": 1,
     "low": 0
    }
@@ -3310,10 +3332,10 @@
    "at": "2027-03-31T11:00:00Z",
    "scope": "all internal subnets + DMZ (credentialed where agents allow)",
    "credentialed": true,
-   "assets": 304,
+   "assets": 320,
    "findings": {
     "critical": 9,
-    "high": 26,
+    "high": 27,
     "medium": 2,
     "low": 0
    }
@@ -3324,10 +3346,10 @@
    "at": "2027-04-07T11:00:00Z",
    "scope": "all internal subnets + DMZ (credentialed where agents allow)",
    "credentialed": true,
-   "assets": 304,
+   "assets": 320,
    "findings": {
     "critical": 10,
-    "high": 28,
+    "high": 30,
     "medium": 2,
     "low": 0
    }
@@ -4552,6 +4574,14 @@
    ],
    "note": "default-style workstation name in failed logons; not in the asset register",
    "treatAs": "investigate"
+  },
+  {
+   "name": "kali-lab",
+   "seenIn": [
+    "scenario-s55"
+   ],
+   "note": "workstation name written by a foreign device in NTLM validation (4776) against adm-infra; not a company asset",
+   "treatAs": "indicator"
   }
  ],
  "invalidUsernames": [

@@ -314,3 +314,13 @@ flowchart LR
   AP[src/pages + islands] --> A
   A --> DIST[dist/ — file://, localhost, GitHub Pages]
 ```
+
+## 23 December 2026: site bar, learning pages, full cases, offline v2
+
+- **Site bar** `src/lib/nav/index.ts` holds the menus. `scripts/build.ts` puts the bar and the phone tab bar on every page except SentinelDesk and the classic CaseDesk; styles in `legacy/assets/nav.css`, behaviour in `legacy/assets/site-nav.js`. Entity pages carry a short bar that the script fills.
+- **Learning pages** `path.html`, `glossary.html`, `commands.html`, `challenges.html` are static Astro pages built from `data/learn/*.json` (words, commands, challenges, goals: taken from the slide decks). `legacy/assets/learn.js` adds search, flashcards and progress (`localStorage "soc-labs-path"`).
+- **Full cases** `cases.html` and `casefile/<operation>.html` come from `data/cases/*.json`: every category that starts with "Operation" becomes one page (`src/lib/nav/casefiles.ts`, `src/components/CaseView.astro`). New cases live in `data/cases/casedesk_ops.json`; run `npm run migrate:scenarios` after a change so that hosts, accounts and indicators exist in the company model.
+- **Practice home** counts and the set-to-module map are generated from `data/` (`practiceHome` in `scripts/gen.ts`). The text without JavaScript is real content.
+- **Pictures** stay as base64 bundles in `legacy/imgs/m*.js`; the build unpacks them to `imgs/q/*.webp`.
+- **Question bank** is written in two compact files, questions first and explanations second (`src/lib/qbank/pack.ts`).
+- **Service worker** small shell on install, the other files in the background when the connection allows it, unchanged files copied from the old cache on an update. `assets/offline-files.json` has a hash for each file; `offline.html` and `offline-server.cjs --check` use it.

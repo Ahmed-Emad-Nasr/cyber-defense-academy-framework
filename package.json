@@ -2,6 +2,8 @@
   "name": "cyber-defense-academy-framework",
   "description": "Offline-first cybersecurity training platform: SOC, incident response, threat hunting, detection engineering and GRC.",
   "private": true,
+  "license": "UNLICENSED",
+  "author": "Ahmed Emad Eldeen Nasr",
   "type": "module",
   "engines": {
     "node": ">=22.23.4"
@@ -11,6 +13,7 @@
     "test:detections": "node scripts/detections.ts",
     "migrate:detections": "node scripts/migrate/detection-catalog.ts",
     "migrate:scenarios": "node scripts/migrate/scenario-compile.ts && npm run migrate:company && npm run migrate:detections && node scripts/migrate/taxonomy.ts && node scripts/migrate/coverage.ts",
+    "authorship": "node scripts/authorship.ts",
     "gen": "node scripts/gen.ts",
     "build": "node scripts/build.ts",
     "dev": "node scripts/gen.ts && astro dev",

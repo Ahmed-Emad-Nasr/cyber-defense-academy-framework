@@ -96,6 +96,13 @@ const QSet = z.looseObject({ id: nonEmpty, kind: nonEmpty, title: str, items: z.
 const Session = z.looseObject({ key: nonEmpty, short: str, name: str, sets: z.array(QSet) });
 export const PracticeModule = z.looseObject({ title: nonEmpty, sessions: z.array(Session).min(1) });
 
+/* ---------------- learning pages (from the slide decks, 23 Dec 2026) ---------------- */
+const Shot = z.tuple([z.string().regex(/^imgs\/learn\/[a-z0-9-]+\.webp$/), z.number().int().positive(), z.number().int().positive()]);
+export const LearnWords = z.array(z.strictObject({ t: nonEmpty, s: str, d: nonEmpty, e: str, ar: nonEmpty.optional(), in: z.array(nonEmpty) })).min(1);
+export const LearnCommands = z.array(z.strictObject({ id: z.string().regex(/^[a-z0-9-]+$/), sh: z.enum(["Linux", "CMD", "PowerShell", "Sysinternals"]), s: nonEmpty, g: nonEmpty, n: nonEmpty, d: nonEmpty, p: z.array(z.tuple([nonEmpty, nonEmpty])).optional(), r: z.array(z.tuple([z.number().int(), nonEmpty])).optional(), w: nonEmpty.optional(), ar: nonEmpty.optional(), o: z.array(z.tuple([z.string(), z.number().int()])).optional(), real: z.boolean().optional(), img: Shot.optional() })).min(1);
+export const LearnChallenges = z.array(z.strictObject({ id: z.string().regex(/^w\d-[a-z0-9-]+$/), m: z.number().int(), s: nonEmpty, co: nonEmpty, tool: nonEmpty, lead: str, title: nonEmpty, q: z.array(nonEmpty).min(2), a: z.array(nonEmpty).min(2), do: nonEmpty, ar: str, img: Shot })).min(1);
+export const LearnGoals = z.record(nonEmpty, z.strictObject({ l: z.array(nonEmpty), a: z.array(nonEmpty), y: str, f: str }));
+
 /* ---------------- company ---------------- */
 export const CompanyConfig = z.looseObject({
   displayName: nonEmpty,
@@ -192,6 +199,7 @@ export const DATA_FILES: Record<string, z.ZodType> = {
   "training/hunts.json": z.array(z.looseObject({ id: z.any() })),
   "training/dfir.json": z.array(z.looseObject({ id: z.any() })),
   "practice/advanced.json": z.any(),
+  "learn/words.json": LearnWords, "learn/commands.json": LearnCommands, "learn/challenges.json": LearnChallenges, "learn/goals.json": LearnGoals,
   "attack/attack.json": z.looseObject({ enterprise: z.looseObject({ version: z.string(), techniques: z.record(z.string(), z.looseObject({ name: z.string(), status: z.enum(["active", "revoked", "deprecated"]) })) }), mobile: z.looseObject({ techniques: z.record(z.string(), z.any()) }) }),
   "assets/inventory.json": Inventory,
   "company/people.json": People,
@@ -228,6 +236,6 @@ export const DATA_FILES: Record<string, z.ZodType> = {
   "cases/_order.json": z.looseObject({ files: z.array(z.looseObject({ file: str, count: z.number() })) }),
 };
 for (let n = 1; n <= 12; n++) DATA_FILES[`practice/m${n}.json`] = PracticeModule;
-for (const f of ["casedesk_data", "casedesk_add", "casedesk_add2", "casedesk_add3", "casedesk_add4", "casedesk_add5", "casedesk_add6", "casedesk_phish100"]) {
+for (const f of ["casedesk_data", "casedesk_add", "casedesk_add2", "casedesk_add3", "casedesk_add4", "casedesk_add5", "casedesk_add6", "casedesk_phish100", "casedesk_ops"]) {
   DATA_FILES[`cases/${f}.json`] = CaseFile;
 }

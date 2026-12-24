@@ -1,0 +1,30 @@
+id: det-044
+title: Resource-based delegation written on a computer object
+status: production
+owner: per-soc-de
+version: 1
+severity: high
+attack: [T1098]
+datasources: [ls-winsec]
+tuned: 2027-12-29
+changelog:
+  - { version: 1, date: 2027-12-29, by: per-soc-de, note: "Created after the Active Directory track (S55 to S60)." }
+logsource: { product: windows, service: security }
+detection:
+  rbcd:
+    EventID: 5136
+    Properties|contains: 'msDS-AllowedToActOnBehalfOfOtherIdentity'
+  condition: rbcd
+spl: 'index=wineventlog EventID=5136 Properties="*msDS-AllowedToActOnBehalfOfOtherIdentity*"'
+covers: ["File server now trusts the new computer to act for other users"]
+thresholds: { precision: 0.9, recall: 1.0 }
+ads:
+  goal: "Detect an account that gives another account the right to log on to a server in the name of any user."
+  strategy: "Event 5136 on the attribute msDS-AllowedToActOnBehalfOfOtherIdentity."
+  technical: "Needs a SACL for property writes on computer objects."
+  blindspots: "A change on a DC without the audit policy."
+  falsepositives: "Planned delegation for a cluster or a web application, with a change ticket."
+  validation: "Set and clear the attribute on a lab computer; expect two alerts."
+  priority: "High; critical when the added account is a new computer."
+  response: "Clear the attribute, disable the added account, reset the user in whose name the logon happened."
+  resources: "Playbook: Credential theft and lateral movement. eCIR Active Directory track."

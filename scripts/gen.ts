@@ -25,6 +25,10 @@ import { adsScore } from "../src/lib/detection/quality.ts";
 import { lockInstructor } from "./instructor-lock.ts";
 import { buildRoutes } from "../src/routes.ts";
 import { COACH_HELP } from "../src/data/coach-help.ts";
+import { GROUPS } from "../src/lib/nav/index.ts";
+import { caseData } from "../src/lib/nav/casefiles.ts";
+import { wordIds } from "../src/lib/nav/learn.ts";
+import { packBank } from "../src/lib/qbank/pack.ts";
 import { PORTS } from "../src/lib/coach/explain.ts";
 
 export const ROOT = path.resolve(import.meta.dirname, "..");
@@ -62,6 +66,40 @@ export function assembleDataL(data: Record<string, any>) {
     out[k] = parts[k];
   }
   return out;
+}
+
+/** Practice home: module cards, totals and the set → module map come from data/ (they were typed by hand and had drifted). */
+function practiceHome(data: Record<string, any>) {
+  let html = fs.readFileSync(path.join(LEG, "index.html"), "utf8");
+  const m = html.match(/<script type="application\/json" id="META">([\s\S]*?)<\/script>/)!; const meta = JSON.parse(m[1]);
+  const setmod: Record<string, number> = {};
+  for (const x of meta.mods) {
+    const d = data[`practice/m${x.id}.json`]; const items = d.sessions.flatMap((s: any) => s.sets.flatMap((z: any) => { setmod[z.id] = x.id; return z.items; }));
+    x.sessions = d.sessions.length; x.total = items.length; x.auto = items.filter((i: any) => i.t === "mc" || i.t === "dd" || i.t === "cb").length;
+  }
+  for (const [id, list] of Object.entries(data["practice/advanced.json"]) as [string, any[]][]) if (Array.isArray(list)) for (const s of list) for (const z of s.sets) setmod[z.id] = +id;
+  meta.setmod = setmod;
+  html = html.replace(m[0], () => `<script type="application/json" id="META">${jsonInHtml(meta)}</script>`);
+  /* what a visitor without JavaScript, or a search engine, sees */
+  const e = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const total = meta.mods.reduce((a: number, x: any) => a + x.total, 0);
+  html = html.replace('<p class="mut">Loading…</p>', () => `<section class="hero2"><div><h1>Practise the whole diploma</h1><p>${total.toLocaleString("en-US")} questions and scenarios for SOC analysts, incident responders and threat hunters. Free, no account, works offline.</p><div class="acts"><a class="btn pri" href="path.html">See the learning path</a><a class="btn" href="practice.html">Open SentinelDesk</a></div></div></section><h2 class="sec">Modules</h2><div class="mods">${meta.mods.map((x: any) => `<a class="mod" href="path.html#m${x.id}" style="--mc:${x.c}"><span class="no">${e(x.name)}</span><h2>${e(x.title)}</h2><div class="cn"><span>${x.sessions} sessions</span><span>${x.total.toLocaleString("en-US")} questions</span></div></a>`).join("")}</div>`);
+  write("index.html", html);
+}
+
+/** The session pictures are kept as base64 bundles in legacy/imgs/m*.js (few files to upload). The site gets real .webp files:
+    a third smaller, and a page loads only the pictures it shows. */
+function unpackImages() {
+  const dir = path.join(PUB, "imgs"); const ctx: any = {};
+  for (const f of fs.readdirSync(dir)) {
+    if (!/^m\d+s\d+w?\.js$/.test(f)) continue;
+    ctx.window = {}; new Function("window", fs.readFileSync(path.join(dir, f), "utf8"))(ctx.window);
+    for (const [name, uri] of Object.entries(ctx.window.__IMG as Record<string, string>)) {
+      const out = path.join(dir, "q", name.replace(/^img\//, "").replace(/,/g, "-")); fs.mkdirSync(path.dirname(out), { recursive: true });
+      fs.writeFileSync(out, Buffer.from(uri.slice(uri.indexOf(",") + 1), "base64"));
+    }
+    fs.rmSync(path.join(dir, f));
+  }
 }
 
 export function generateLegacyData(data: Record<string, any>) {
@@ -157,14 +195,17 @@ export function generateLegacyData(data: Record<string, any>) {
   practice.alerts.push(...cd.alerts); (practice.scenarios as any[]).push(...cd.scenarios);
   write("assets/data/practice.js", `${COPYRIGHT}\nwindow.CDA_PRACTICE=${json(practice)};\n`);
   /* Phase 11: unified question bank */
-  write("assets/data/qbank.js", `${COPYRIGHT}\nwindow.CDA_QBANK=${json({ bank: buildBank(data, practice.alerts), domains: DOMAINS.map(d => [d[0], d[1]]) })};\n`);
+  /* two files: the questions first, the explanations in the background (the page is usable after the first one) */
+  const packed = packBank(buildBank(data, practice.alerts));
+  write("assets/data/qbank.js", `${COPYRIGHT}\nwindow.CDA_QBANK=${json({ ...packed.core, domains: DOMAINS.map(d => [d[0], d[1]]) })};\n`);
+  write("assets/data/qbank-why.js", `${COPYRIGHT}\nwindow.CDA_QBANK_WHY=${json(packed.why)};\n`);
   write("assets/data/practice-cd.js", `${COPYRIGHT}\nwindow.CDA_PRACTICE_CD=${json({ ev: cd.ev, logs: cd.logs, emails: cd.emails, hosts: cd.hosts, intel: cd.intel, sandbox: cd.sandbox })};\n`);
 
   /* Phase 8: hands-on labs (new purple/analysis labs + the original DFIR labs) */
   /* site-wide "Find a page" index: main destinations first, then every real route */
   const mods = Array.from({ length: 12 }, (_, i) => data[`practice/m${i + 1}.json`]);
   const MAIN: [string, string, string][] = [
-    ["Practice home", "index.html", "Start"], ["Foundations — start here if you are new", "foundations.html", "Start"], ["SentinelDesk — SOC practice range", "practice.html", "SentinelDesk"],
+    ["Practice home", "index.html", "Start"], ["Learning path: every session in order", "path.html", "Start"], ["Case library: full cases and single cases", "cases.html", "SentinelDesk"], ...caseData().files.map(f => [`Full case: Operation ${f.name}`, `casefile/${f.slug}.html`, f.ad ? "Active Directory" : "Full case"] as [string, string, string]), ["Glossary: words in simple English", "glossary.html", "Reference"], ["Command library: Linux, CMD, PowerShell, Sysinternals", "commands.html", "Reference"], ["What is wrong here? Dashboard challenges", "challenges.html", "Training labs"], ["Foundations — start here if you are new", "foundations.html", "Start"], ["SentinelDesk — SOC practice range", "practice.html", "SentinelDesk"],
     ["Start here (guided first week)", "practice.html#start", "SentinelDesk"], ["Alert queue (Monitoring)", "practice.html#monitoring", "SentinelDesk"], ["Log Search (SIEM)", "practice.html#logs", "SentinelDesk"],
     ["Endpoint Security (EDR)", "practice.html#endpoint", "SentinelDesk"], ["Network Sensor", "practice.html#network", "SentinelDesk"], ["Email Gateway", "practice.html#email", "SentinelDesk"],
     ["Threat Intel", "practice.html#ti", "SentinelDesk"], ["SOAR", "practice.html#soar", "SentinelDesk"], ["Asset Inventory", "practice.html#assets", "SentinelDesk"], ["ADS Library", "practice.html#ads", "SentinelDesk"],
@@ -178,6 +219,10 @@ export function generateLegacyData(data: Record<string, any>) {
     ...mods.map((m: any, i: number) => [`Module ${i + 1} · ${m.title}`, `module${i + 1}.html`, "Modules"] as [string, string, string]),
   ];
   const site = [...MAIN.map(([t, h, g]) => ({ t, h, g })), ...buildRoutes().filter(r => !/^Module \d+$|^Practice modules$/.test(r.group)).map(r => ({ t: r.title, h: `${r.path}.html`, g: r.group }))];
+  const learnWords = data["learn/words.json"], learnIds = wordIds(learnWords);
+  site.push(...data["learn/commands.json"].map((c: any) => ({ t: `${c.n}: ${c.d}`, h: `commands.html#c-${c.id}`, g: `${c.sh} command` })),
+    ...data["learn/challenges.json"].map((c: any) => ({ t: `${c.co}: what is wrong here?`, h: `challenges.html#${c.id}`, g: "Challenge" })),
+    ...learnWords.map((x: any, i: number) => ({ t: x.t, h: `glossary.html#${learnIds[i]}`, g: "Word" })));
   write("assets/data/site-index.js", `${COPYRIGHT}\nwindow.CDA_SITE=${json(site)};\n`);
   /* offline coach knowledge base (loaded on first use of the coach) */
   {
@@ -187,6 +232,8 @@ export function generateLegacyData(data: Record<string, any>) {
     const docs = [
       ...COACH_HELP.map((h, i) => ({ id: "help" + i, t: h.t, x: h.x, ar: h.ar, kw: h.kw, src: "Platform help", href: h.href })),
       ...st.gloss.map((g: string[], i: number) => ({ id: "gl" + i, t: g[0], x: g[1], ar: g[2] || undefined, kw: "glossary term define meaning", src: "SOC glossary", href: "practice.html#cards/gloss" })),
+      ...learnWords.map((x: any, i: number) => ({ id: "wd" + i, t: x.t, x: [x.s, x.d, x.e && `Example: ${x.e}`].filter(Boolean).join(" · "), ar: x.ar, kw: "glossary term define meaning word", src: "Glossary", href: `glossary.html#${learnIds[i]}` })).filter((x: any) => !st.gloss.some((g: string[]) => g[0].toLowerCase() === x.t.toLowerCase())),
+      ...data["learn/commands.json"].map((c: any) => ({ id: "cm" + c.id, t: `${c.n} (${c.sh})`, x: [c.d, ...(c.p ?? []).map((p: string[]) => `${p[0]}: ${p[1]}`), c.w && `When: ${c.w}`].filter(Boolean).join("\n"), ar: c.ar, kw: `command ${c.sh} ${c.g} terminal option switch`, src: "Command library", href: `commands.html#c-${c.id}` })),
       ...st.events.map((e: string[]) => ({ id: "ev" + e[0], t: `Event ${e[0]} — ${e[1]}`, x: e[2] || e[1], kw: `event id ${e[0]} windows sysmon log`, src: "Event IDs", href: "practice.html#cards/events" })),
       ...st.syntax.map((x: string[], i: number) => ({ id: "sx" + i, t: `SPL / KQL: ${x[0]}`, x: `SPL: ${x[1]}  ·  KQL: ${x[2]}`, kw: "spl kql syntax query splunk kusto", src: "Query syntax", href: "practice.html#cards/syntax" })),
       ...kbq.map((q: any) => ({ id: "kb" + q.id, t: q.q, x: [q.a, ...(q.pts ?? []).map((p: string) => "• " + p)].join("\n"), ar: q.ar || undefined, kw: `${q.topic} ${q.level ?? ""} ${q.tag ?? ""}`, src: `Knowledge base · ${q.level ?? q.topic}`, href: "practice.html#kb" })),
@@ -204,6 +251,10 @@ export function generateLegacyData(data: Record<string, any>) {
 
   /* Practice modules */
   for (let n = 1; n <= 12; n++) write(`data/m${n}.js`, `${COPYRIGHT}window.DQ=window.DQ||{};window.DQ[${n}]=${json(data[`practice/m${n}.json`])};\n`);
+  practiceHome(data);
+  unpackImages();
+  /* the site bar's menus, for the entity pages that carry only the short bar */
+  write("assets/site-nav.js", `window.CDA_NAV=${json(GROUPS.map(g => ({ title: g.title, items: g.items })))};\n` + fs.readFileSync(path.join(LEG, "assets/site-nav.js"), "utf8"));
   write("data/advanced.js", `${COPYRIGHT}\nwindow.DQ_ADVANCED=${json(data["practice/advanced.json"])};\n`);
 }
 
@@ -228,7 +279,12 @@ export async function bundleClient(outRoot = PUB) {
   await esbuild.build({ ...common, external: [], entryPoints: [path.join(ROOT, "src/client/det-editor.entry.tsx")], outfile: path.join(outRoot, "assets/islands/det-editor.js"), banner: { js: COPYRIGHT } });
 }
 
-/** Service worker: precache the app shell found in `dir`; cache name changes whenever a shell file changes. */
+/** Saved on the first visit: enough to open the site, find pages and practise without internet. The rest follows in the background. */
+const SHELL = ["index.html", "path.html", "offline.html", "manifest.webmanifest", "imgs/app-icon.svg",
+  ...["style.css", "polish.css", "fonts.css", "nav.css", "base.css", "learn.css", "cyber.css", "bg-words.svg", "app.js", "polish.js", "offline.js", "site-nav.js", "learn.js", "owner.js", "adhkar.js", "update-notice.js", "islands/storage-guard.js", "islands/find-page.js", "fonts/inter-latin-wght-normal.woff2"].map(f => "assets/" + f),
+  "data/advanced.js", "data/m1.js"];
+
+/** Service worker: lists the app files found in `dir`; cache name changes whenever a shell file changes. */
 export function writeServiceWorker(dir: string) {
   const tpl = fs.readFileSync(path.join(LEG, "service-worker.template.js"), "utf8");
   const extra: string[] = JSON.parse(fs.readFileSync(path.join(LEG, "precache-extra.json"), "utf8")).files;
@@ -239,6 +295,7 @@ export function writeServiceWorker(dir: string) {
     ...list("detections", /\.html$/).sort(), // detection library, rule pages, editor
     ...list("tip", /\.html$/).sort(), // threat intelligence platform
     ...list("soc", /\.html$/).sort(), // SOC consoles
+    ...list("casefile", /\.html$/).sort(), // full cases
     ...list("vm", /\.html$/).sort(), // VMs and labs
     ...list("grc", /\.html$/).sort(), // GRC workspace
     "manifest.webmanifest", "imgs/app-icon.svg",
@@ -249,10 +306,12 @@ export function writeServiceWorker(dir: string) {
   ];
   const uniq = [...new Set(core)];
   for (const f of uniq) if (!fs.existsSync(path.join(dir, f))) throw new Error("precache file missing: " + f);
-  const h = crypto.createHash("sha256");
-  for (const f of uniq) h.update(f).update(fs.readFileSync(path.join(dir, f)));
+  const files: Record<string, string> = {}; const h = crypto.createHash("sha256");
+  for (const f of uniq) { files["./" + f] = crypto.createHash("sha256").update(fs.readFileSync(path.join(dir, f))).digest("hex").slice(0, 10); h.update(f).update(files["./" + f]); }
+  h.update(tpl);
+  const shell = ["./", ...SHELL.filter(f => fs.existsSync(path.join(dir, f))).map(f => "./" + f)];
   const cache = "soc-practice-shell-" + h.digest("hex").slice(0, 12);
-  const body = tpl.replace("@@CACHE@@", cache).replace("@@CORE@@", JSON.stringify(["./", ...uniq.map(f => "./" + f)], null, 2));
+  const body = tpl.replace("@@CACHE@@", () => cache).replace("@@SHELL@@", () => JSON.stringify(shell)).replace("@@FILES@@", () => JSON.stringify(files));
   fs.writeFileSync(path.join(dir, "service-worker.js"), body);
   return { cache, count: uniq.length + 1 };
 }

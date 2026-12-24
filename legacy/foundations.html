@@ -19,7 +19,7 @@
 .bar{height:8px;border-radius:99px;background:rgba(127,127,127,.25);overflow:hidden;margin:8px 0 16px}.bar i{display:block;height:100%;background:#A3EA2A;width:0;transition:width .3s}
 .done{display:flex;gap:8px;align-items:center;margin-top:10px}.table-scroll{max-width:100%;overflow-x:auto}table.sch{width:100%;min-width:420px;border-collapse:collapse}table.sch th,table.sch td{padding:7px 8px;border-bottom:1px solid var(--line,#26314d);text-align:left}table.sch td.n{text-align:right;white-space:nowrap}
 .ctl{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0}.ctl select,.ctl input{padding:7px 10px;border-radius:8px;border:1px solid var(--line2,#2a3550);background:var(--panel2,#1b2745);color:inherit;font:inherit}.note{font-size:13px;color:var(--dim,#9aa7c2)}</style></head><body>
-<main class="fw"><div class="top"><a href="index.html#/">&#8592; Practice</a><a href="labs.html">Training files and labs</a><a href="investigations.html#home">CaseDesk</a></div>
+<main class="fw">
 <h1>Foundations: start here if you are new</h1>
 <p>Eight short lessons. No background needed. Do one lesson, answer its two questions, tick &ldquo;Done&rdquo;, then move on. Then pick a track in the schedule at the bottom.</p>
 <div class="bar"><i id="pb"></i></div><div id="lessons"></div>
@@ -58,4 +58,4 @@ function sched(){var request=++scheduleRequest,ids=T[sel.value],sum=document.get
  document.getElementById("rows").innerHTML=rows;sum.innerHTML='<b>Total: '+cum.toFixed(1)+' hours, about '+Math.ceil(cum/w)+' weeks at '+w+' h/week.</b>';sum.classList.remove("error");
  }).catch(function(error){if(request!==scheduleRequest)return;console.error("Could not build the study schedule from module data.",error);sum.textContent="The schedule could not load module data. Open the page from the complete local platform folder and try again.";sum.classList.add("error")})}
 sel.onchange=sched;hpw.oninput=sched;draw();sched();
-</script><script src="assets/polish.js"></script><script src="assets/site-nav.js"></script></body></html>
+</script><script src="assets/polish.js"></script></body></html>

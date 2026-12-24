@@ -2,14 +2,15 @@ id: det-004
 title: Directory replication (DCSync) requested by a non-DC account
 status: production
 owner: per-soc-de
-version: 2
+version: 3
 severity: critical
 attack: [T1003.006]
 datasources: [ls-winsec]
-tuned: 2027-04-16
+tuned: 2027-12-22
 changelog:
   - { version: 1, date: 2026-11-05, by: per-soc-de, note: "Created on 4662 with the replication GUIDs." }
   - { version: 2, date: 2027-04-16, by: per-soc-de, note: "Excluded the DC computer accounts (names ending in $) and the Entra Connect sync account." }
+  - { version: 3, date: 2027-12-22, by: per-soc-de, note: "Excluded svc_sync, the service account of SRV-AADC-01 (false positive in shift S59)." }
 logsource: { product: windows, service: security }
 detection:
   replication:
@@ -18,10 +19,10 @@ detection:
   filter_dc:
     Account|endswith: '$'
   filter_sync:
-    Account|contains: 'MSOL_'
+    Account|contains: ['MSOL_', 'svc_sync']
   condition: replication and not filter_dc and not filter_sync
-spl: index=wineventlog EventID=4662 (Properties="*1131f6ad-9c07-11d1-f79f-00c04fc2dcd2*" OR Properties="*1131f6aa-9c07-11d1-f79f-00c04fc2dcd2*" OR Properties="*89e95b76-444d-4c62-991a-0facbeda640c*") NOT Account="*$" NOT Account="*MSOL_*"
-covers: ["Directory replication requested"]
+spl: index=wineventlog EventID=4662 (Properties="*1131f6ad-9c07-11d1-f79f-00c04fc2dcd2*" OR Properties="*1131f6aa-9c07-11d1-f79f-00c04fc2dcd2*" OR Properties="*89e95b76-444d-4c62-991a-0facbeda640c*") NOT Account="*$" NOT (Account="*MSOL_*" OR Account="*svc_sync*")
+covers: ["Directory replication requested", "Print administrator asked a domain controller for all password data"]
 thresholds: { precision: 0.9, recall: 1.0 }
 ads:
   goal: Detect a user account asking a domain controller to replicate password data (DCSync), which gives the attacker every hash in the domain.

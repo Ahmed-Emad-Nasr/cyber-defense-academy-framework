@@ -2,34 +2,55 @@
 /** Download the whole site into the browser for offline use (PWA cache). */
 import Base from "../layouts/Base.astro";
 ---
-<Base title="Download for offline" root="" description="Save the academy on this device and use it without internet.">
+<Base title="Use it offline" root="" wide description="Save the academy on your phone or computer and use it without internet, or download the ready package.">
   <h1>Use it offline</h1>
-  <p>Save the site on this device once, over internet. After that it opens without a connection. <b>Essentials</b> keeps the questions, SentinelDesk and the labs, and leaves out the 3,758 company pages and the images, so it is the small one for a phone.</p>
-  <section class="panel off">
-    <label><input type="radio" name="what" value="core" checked /> <span id="s-core">Essentials</span></label>
-    <label><input type="radio" name="what" value="pages" /> <span id="s-pages">Without images</span></label>
-    <label><input type="radio" name="what" value="all" /> <span id="s-all">Everything, with images</span></label>
-    <button type="button" id="dl" class="off-main">⬇ Download for offline</button>
-    <p id="space"><small></small></p>
-    <progress id="bar" max="1" value="0" hidden></progress>
+  <p class="lead">Everything works without internet: questions, SentinelDesk, labs, glossary and commands. Choose one way.</p>
+  <div class="two">
+  <section aria-labelledby="h-b">
+    <h2 id="h-b">In this browser</h2>
+    <p>Best for a phone, or a computer you use every day. Save once over Wi-Fi, then open the site as usual, also without a connection. If the download stops, press the button again: it goes on where it stopped.</p>
+    <div class="off">
+    <label><input type="radio" name="what" value="core" checked /> <span><b>Essentials</b><small>Questions, SentinelDesk, labs, words, commands. No pictures and no company pages.</small><em id="s-core"></em></span></label>
+    <label><input type="radio" name="what" value="pics" /> <span><b>Essentials and pictures</b><small>Adds the screens of the investigations and the challenges.</small><em id="s-pics"></em></span></label>
+    <label><input type="radio" name="what" value="all" /> <span><b>Everything</b><small>Adds a page for every host, person and alert of the company.</small><em id="s-all"></em></span></label>
+    <button type="button" id="dl" class="off-main">Save for offline use</button>
+    <progress id="bar" max="1" value="0" hidden aria-label="Download progress"></progress>
     <p id="msg" role="status"></p>
     <p id="state" role="status"></p>
-    <button type="button" id="rm" hidden>Remove the saved copy</button>
-    <button type="button" id="inst" hidden>Install as an app</button>
-    <p><small>iPhone / iPad: open in Safari, tap Share, then “Add to Home Screen”. The browser can delete saved files if the device runs low on space.</small></p>
+    <p class="row"><button type="button" id="chk" hidden>Check the saved copy</button><button type="button" id="rm" hidden>Remove the saved copy</button><button type="button" id="inst" hidden>Install as an app</button></p>
+    <p id="space"><small></small></p>
+    </div>
+    <p><small>iPhone and iPad: open the site in Safari, tap Share, then “Add to Home Screen”. A browser may delete saved files when the device is nearly full.</small></p>
   </section>
+  <section aria-labelledby="h-z">
+    <h2 id="h-z">As a package for a computer</h2>
+    <p>Best for a classroom, a USB stick or a computer without internet. No installation.</p>
+    <p><a class="zip" href="https://github.com/Ahmed-Emad-Nasr/cyber-defense-academy-framework/releases/latest">Open the download page</a></p>
+    <ol>
+      <li>Download <code>cyber-defense-academy-offline.zip</code> and extract it. On Windows: right click, “Extract All”. Do not open it inside the zip.</li>
+      <li>Open <code>START-HERE.html</code>. The site opens in your browser.</li>
+      <li>If you want the full features of a local server, double-click <code>start-offline.cmd</code> on Windows, or run <code>sh start-offline.sh</code> on Linux and macOS.</li>
+    </ol>
+    <p>Your progress stays in the browser. To take it to another computer, save a backup on the <a href="index.html">Practice page</a> and restore it there.</p>
+    <p class="ar" lang="ar" dir="rtl">نزّل الملف، فك الضغط عنه بالكامل، وبعدين افتح START-HERE.html. الموقع هيشتغل من غير إنترنت ومن غير تسطيب أي حاجة. تقدمك بيتحفظ في المتصفح، ولو هتنقل لجهاز تاني اعمل Backup من صفحة Practice.</p>
+  </section>
+  </div>
   <style>
-    .off{display:flex;flex-direction:column;gap:14px;max-width:560px;padding:22px;border:1px solid var(--line);background:var(--panel)}
-    .off label{display:flex;gap:10px;align-items:center;min-height:36px}
-    .off button{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border:1px solid var(--line);background:none;color:var(--text);cursor:pointer}
-    .off .off-main{background:#FFDD00;border-color:#FFDD00;color:#000}
-    .off button:disabled{opacity:.6;cursor:wait}
-    .off progress{width:100%;height:14px}
+    .lead{color:var(--sub);max-width:70ch}.two{display:grid;grid-template-columns:1fr 1fr;gap:28px 56px;align-items:start;margin-top:22px}.two h2{font-size:22px;margin:0 0 6px}.two li{margin:0 0 8px}
+    .off{display:flex;flex-direction:column;gap:10px;margin:16px 0}
+    .off label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);background:var(--panel);cursor:pointer}.off label:has(:checked){border-color:var(--act)}
+    .off input{width:20px;height:20px;margin-top:2px;accent-color:var(--act);flex:none}.off span{flex:1;position:relative;padding-right:74px}.off small{display:block;color:var(--sub);font-size:13.5px}.off em{position:absolute;right:0;top:0;font-style:normal;font-weight:600;font-size:14px}
+    .off button,.zip{font:inherit;font-weight:700;min-height:44px;padding:8px 18px;border:1px solid var(--line2,var(--line));background:none;color:var(--text);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+    .off .off-main,.zip{background:var(--act);border-color:var(--act);color:#001417}
+    .off button:disabled{opacity:.6;cursor:wait}.off p{margin:0}.off .row{display:flex;flex-wrap:wrap;gap:8px}
+    .off progress{width:100%;height:12px;accent-color:var(--act)}.ar{line-height:1.8;color:var(--sub);font-family:"IBM Plex Sans Arabic",sans-serif}
+    @media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
   </style>
   <script is:inline>
   (function(){
     var $=function(i){return document.getElementById(i)},msg=$("msg"),dl=$("dl"),bar=$("bar"),list=null,prompt=null;
-    var NAMES={core:"Essentials",pages:"Without images",all:"Everything"};
+    var NAMES={core:"Essentials",pages:"Without images",pics:"Essentials and pictures",all:"Everything"},CN="cda-offline-full",META="__files.json";
+    function inMode(f,m){var img=f.indexOf("imgs/")===0,ent=f.indexOf("entity/")===0;return m==="all"||(!ent&&(!img||m==="pics"||f.indexOf("imgs/learn/")===0||f.split("/").length===2))||(m==="pages"&&!img)}
     var link=document.createElement("link");link.rel="manifest";link.href="manifest.webmanifest";document.head.appendChild(link);
     addEventListener("beforeinstallprompt",function(e){e.preventDefault();prompt=e;$("inst").hidden=false});
     $("inst").onclick=function(){if(prompt){prompt.prompt();prompt=null;$("inst").hidden=true}};
@@ -38,7 +59,7 @@ import Base from "../layouts/Base.astro";
     function showState(){
       var o=saved();
       $("state").textContent=o?("Saved on this device"+(o.at?" on "+new Date(o.at).toLocaleDateString():"")+(o.mode&&NAMES[o.mode]?" · "+NAMES[o.mode]:"")+(o.bytes?" · "+mb(o.bytes):"")):"";
-      $("rm").hidden=!o;
+      $("rm").hidden=!o;$("chk").hidden=!o||location.protocol==="file:";
     }
     showState();
     /* How much room the browser says is left (an estimate; some browsers round it) */
@@ -48,39 +69,49 @@ import Base from "../layouts/Base.astro";
     }).catch(function(){});
     if(location.protocol==="file:"){dl.disabled=true;msg.textContent="You opened the files directly, so this copy already works without internet.";return}
     if(!("serviceWorker" in navigator)||!window.caches){dl.disabled=true;msg.textContent="This browser cannot save the site. Open it over https in a current browser.";return}
-    navigator.serviceWorker.register("service-worker.js");
-    var sizes={core:0,pages:0,all:0};
+    var sizes={core:0,pics:0,all:0};
     fetch("assets/offline-files.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(j){
-      list=j;j.files.forEach(function(f){sizes.all+=f[1];if(f[0].indexOf("imgs/")!==0){sizes.pages+=f[1];if(f[0].indexOf("entity/")!==0)sizes.core+=f[1]}});
-      $("s-core").textContent="Essentials — about "+mb(sizes.core);$("s-pages").textContent="Without images — about "+mb(sizes.pages);$("s-all").textContent="Everything, with images — about "+mb(sizes.all);
+      list=j;Object.keys(sizes).forEach(function(m){j.files.forEach(function(f){if(inMode(f[0],m))sizes[m]+=f[1]});$("s-"+m).textContent=mb(sizes[m])});
+      var o=saved();if(o&&o.mode&&sizes[o.mode]!=null)document.querySelector("[name=what][value="+o.mode+"]").checked=true;
+      if(o)plan(document.querySelector("[name=what]:checked").value).then(function(p){if(p.need.length)msg.textContent="A newer version is out: "+p.need.length+" files, "+Math.max(1,Math.round(p.bytes/1048576))+" MB to download.";});
     }).catch(function(){msg.textContent="Could not read the file list. Check the connection and reload."});
+    /* what is missing or changed since the last save */
+    function plan(mode){
+      return caches.open(CN).then(function(c){return Promise.all([c.match(META).then(function(r){return r?r.json():{}}).catch(function(){return {}}),c.keys()]).then(function(x){
+        var have={},base=location.href.replace(/[^/]*([?#].*)?$/,"");x[1].forEach(function(q){have[q.url.slice(base.length)]=1});
+        var files=list.files.filter(function(f){return inMode(f[0],mode)}),need=files.filter(function(f){return !have[f[0]]||x[0][f[0]]!==f[2]});
+        return {c:c,had:x[0],files:files,need:need,bytes:need.reduce(function(a,f){return a+f[1]},0)};
+      })});
+    }
     $("rm").onclick=function(){
       if(!confirm("Remove the offline copy from this device? Pages you opened may stay in the browser cache until it clears them."))return;
       caches.delete("cda-offline-full").then(function(){try{localStorage.removeItem("cda:offline")}catch(e){}showState();msg.textContent="The saved copy was removed."});
     };
+    $("chk").onclick=function(){
+      var o=saved();if(!o||!list)return;msg.textContent="Checking…";
+      plan(o.mode||"core").then(function(p){msg.textContent=p.need.length?p.need.length+" of "+p.files.length+" files are missing or old. Press Save to repair the copy.":"The saved copy is complete: "+p.files.length+" files, all current."});
+    };
     dl.onclick=function(){
       if(!list)return;
-      var mode=document.querySelector("[name=what]:checked").value;
-      var files=list.files.map(function(f){return f[0]}).filter(function(f){return mode==="all"||(f.indexOf("imgs/")!==0&&(mode==="pages"||f.indexOf("entity/")!==0))});
-      files.push("./");
-      if(free!==null&&sizes[mode]>free*0.95&&!confirm("This needs about "+mb(sizes[mode])+" and the browser reports about "+mb(free)+" free. Try anyway?"))return;
-      dl.disabled=true;bar.hidden=false;bar.max=files.length;bar.value=0;
+      var mode=document.querySelector("[name=what]:checked").value;dl.disabled=true;msg.textContent="Preparing…";
       if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
-      caches.open("cda-offline-full").then(function(c){
-        var i=0,failed=0,full=false;
+      plan(mode).then(function(p){
+        if(free!==null&&p.bytes>free*0.95&&!confirm("This needs about "+mb(p.bytes)+" and the browser reports about "+mb(free)+" free. Try anyway?")){msg.textContent="";return}
+        var total=p.bytes||1,got=0,i=0,failed=0,full=false,n=0,had=p.had;bar.hidden=false;bar.max=total;bar.value=0;
+        function note(){return p.c.put(META,new Response(JSON.stringify(had),{headers:{"Content-Type":"application/json"}})).catch(function(){})}
         function next(){
-          if(full||i>=files.length)return Promise.resolve();
-          var u=files[i++];
-          return fetch(u,{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return c.put(u,r)})
+          if(full||i>=p.need.length)return Promise.resolve();
+          var f=p.need[i++];
+          return fetch(f[0],{cache:"no-cache"}).then(function(r){if(!r.ok)throw 0;return p.c.put(f[0],r)}).then(function(){had[f[0]]=f[2]})
             .catch(function(e){failed++;if(e&&e.name==="QuotaExceededError")full=true})
-            .then(function(){bar.value++;msg.textContent="Saving "+bar.value+" / "+files.length;return next()});
+            .then(function(){got+=f[1];bar.value=got;msg.textContent="Saving "+mb(got)+" of "+mb(total);return ++n%150===0?note():null}).then(next);
         }
         var w=[];for(var k=0;k<6;k++)w.push(next());
-        return Promise.all(w).then(function(){
-          msg.textContent=full?"Not enough space on this device.":failed?failed+" files failed. Press Download again.":"Done. The site now works offline on this device.";
-          if(!full&&!failed)fetch("service-worker.js",{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/soc-practice-shell-[a-f0-9]+/);try{localStorage.setItem("cda:offline",JSON.stringify({id:m?m[0]:"1",mode:mode,at:Date.now(),bytes:sizes[mode]}))}catch(e){}showState()}).catch(function(){});
+        return Promise.all(w).then(note).then(function(){return fetch("./",{cache:"no-cache"}).then(function(r){if(r.ok)return p.c.put("./",r)}).catch(function(){})}).then(function(){
+          msg.textContent=full?"Not enough space on this device. Choose a smaller option.":failed?failed+" files failed. Press Save again to continue.":"Done. The site now works offline on this device.";
+          if(!full&&!failed)return fetch("service-worker.js",{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=t.match(/soc-practice-shell-[a-f0-9]+/);try{localStorage.setItem("cda:offline",JSON.stringify({id:m?m[0]:"1",mode:mode,at:Date.now(),bytes:sizes[mode]}))}catch(e){}showState()});
         });
-      }).catch(function(){msg.textContent="Saving failed."}).then(function(){dl.disabled=false});
+      }).catch(function(){msg.textContent="Saving failed. Check the connection and try again."}).then(function(){dl.disabled=false;bar.hidden=true});
     };
   })();
   </script>

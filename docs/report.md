@@ -485,3 +485,13 @@ SentinelDesk now behaves like one company's SOC, where the analyst's decisions h
 - **Coach** rebuilt from `src/lib/coach/*` into `assets/coach.js` (same `window.OfflineCoach` API): staged context hints, Ask (BM25 over 382 local docs, Arabic synonyms), Explain (artifact decoder), Review; on every page including SentinelDesk and Astro pages.
 - **Start over**: My Data & Backup can delete every platform key in this browser (`wipeAll`, typed confirmation).
 - **Cyberpunk layer** `assets/cyber.css` injected last on 3,848 pages (classic CaseDesk excluded): token overrides, grid background, neon accents, nav icons as CSS masks. axe color-contrast: 0 violations on 23 page states; no horizontal overflow on mobile.
+
+
+## 23 December 2026 — Active Directory track, new hunts, ownership
+
+- **Six shifts (S55 to S60), 58 alerts** for the eCIR exam: password attacks, poisoning and relay, hashes and tickets, mapping and movement, persistence, one full intrusion. 20 of 58 are not attacks. New queue "eCIR focus" (120 alerts).
+- **Eleven hunts (H14 to H24)** for the eCTHP exam on new tables: `index=disk` (Prefetch, Amcache, MFT, USN journal, SRUM, Autoruns), `index=zeek`, `index=dc`, `index=iis`.
+- **Eight detection rules** (det-038 to det-045); det-004 now excludes `svc_sync`.
+- **Study plan**: eCIR and eCTHP. **Practice module 9**: decks 13 to 16 (48 questions).
+- **Ownership**: LICENSE, `assets/owner.js`, meta tags on every page, `AUTHORSHIP.sha256`, `docs/takedown.md`.
+- `npm run migrate:company` resets `governance.json` to 6 risks. Keep the 30 risks of the committed file when you run it.

@@ -5,14 +5,79 @@
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#151C2B",
-  "theme_color": "#151C2B",
+  "background_color": "#080808",
+  "theme_color": "#080808",
   "icons": [
     {
       "src": "./imgs/app-icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any"
+    },
+    {
+      "src": "./imgs/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./imgs/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./imgs/icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "./",
+  "lang": "en",
+  "categories": [
+    "education"
+  ],
+  "shortcuts": [
+    {
+      "name": "Learning path",
+      "url": "./path.html",
+      "icons": [
+        {
+          "src": "./imgs/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "SentinelDesk",
+      "url": "./practice.html",
+      "icons": [
+        {
+          "src": "./imgs/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Command library",
+      "url": "./commands.html",
+      "icons": [
+        {
+          "src": "./imgs/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "What is wrong here?",
+      "url": "./challenges.html",
+      "icons": [
+        {
+          "src": "./imgs/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,18 @@
+/* Shared look of the Astro pages (was inline in every page) */
+:root{--bg:#151C2B;--panel:#1C2538;--text:#E8ECF4;--sub:#9EA9BF;--act:#A3EA2A;--line:#2B3650}
+:root[data-theme=light]{--bg:#F6F7FB;--panel:#fff;--text:#152033;--sub:#5A6680;--act:#4D7C0F;--line:#DCE1EC}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Inter,"IBM Plex Sans Arabic",system-ui,sans-serif}
+a{color:var(--act)}code{font:13px "JetBrains Mono",monospace;color:var(--sub)}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 18px 64px}.wrap.wide{max-width:1480px}
+:focus-visible{outline:2px solid var(--act);outline-offset:2px}
+.tbl-wrap,.table-wrap{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+code{overflow-wrap:anywhere}img,svg,video{max-width:100%}
+h1,h2,h3{line-height:1.25;overflow-wrap:anywhere}
+.site-foot{border-top:1px solid var(--line);margin-top:40px;padding:18px;text-align:center;font-size:13px;color:var(--mut,#94a3b8)}.site-foot a{color:inherit;text-decoration:underline}
+@media (max-width:760px){.wrap{padding:16px 14px 56px}}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--panel);padding:8px;z-index:9}
+[hidden]{display:none!important}
+.kv th{letter-spacing:0;overflow-wrap:normal!important;hyphens:auto;min-width:110px}
+select{max-width:100%}.filters label{max-width:100%;min-width:0}.filters label select{width:auto;max-width:100%}
+@media(max-width:600px){.tabs{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}.tabs a,.tabs button{white-space:nowrap;flex:none}}

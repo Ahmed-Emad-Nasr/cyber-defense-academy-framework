@@ -13,7 +13,9 @@ import { shortHash } from "../../src/lib/entities/classify.ts";
 const ROOT = path.resolve(import.meta.dirname, "..", "..");
 const D = (p: string) => path.join(ROOT, "data", p);
 const J = (p: string) => JSON.parse(fs.readFileSync(D(p), "utf8"));
-const W = (p: string, v: unknown) => { fs.writeFileSync(D(p), JSON.stringify(v, null, 1) + "\n"); console.log("wrote", p); };
+/* the risk register was extended by hand (30 records): a rebuild must never shorten it */
+const keepRisks = (p: string, v: any) => { if (p === "company/governance.json" && fs.existsSync(D(p))) { const old = J(p).risks ?? []; if (old.length > (v.risks ?? []).length) v.risks = old; } return v; };
+const W = (p: string, v: unknown) => { v = keepRisks(p, v); fs.writeFileSync(D(p), JSON.stringify(v, null, 1) + "\n"); console.log("wrote", p); };
 
 const P = J("company/people.json");
 const inv = J("assets/inventory.json");

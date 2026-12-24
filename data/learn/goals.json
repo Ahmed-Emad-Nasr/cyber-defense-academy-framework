@@ -1,0 +1,1630 @@
+{
+ "Module1_Session01_The_Network_as_an_Attack_Surface": {
+  "l": [
+   "What a network really is and why it exists",
+   "How attackers see a network vs. how defenders do",
+   "The cyber kill chain, from recon to objectives",
+   "Where an analyst sits in the defence picture",
+   "Core terms you'll use for the whole diploma"
+  ],
+  "a": [
+   "Describe how data moves between two hosts",
+   "Point to the stages an attacker moves through",
+   "Explain why every service is an entry point",
+   "Talk about networks using correct terminology",
+   "Frame any incident against the kill chain"
+  ],
+  "y": "Everything you defend later — logs, alerts, malware — rides on the network. This is the map.",
+  "f": "None. This is the starting point of the diploma."
+ },
+ "Module1_Session02_Layers_Models_and_Encapsulation": {
+  "l": [
+   "The OSI 7-layer and TCP/IP 4-layer models",
+   "What each layer is responsible for",
+   "How data is encapsulated and de-encapsulated",
+   "Headers, PDUs and what lives at each layer",
+   "Where common attacks map onto the layers"
+  ],
+  "a": [
+   "Match any protocol to its correct layer",
+   "Trace a packet up and down the stack",
+   "Read a header and name its layer",
+   "Reason about attacks by layer",
+   "Explain encapsulation to someone else"
+  ],
+  "y": "The layer model is the language of networking — every tool, log and attack is described in its terms.",
+  "f": "Session 01 — networks as an attack surface."
+ },
+ "Module1_Session03_Addressing_MAC_and_IP": {
+  "l": [
+   "The difference between MAC and IP addressing",
+   "How ARP resolves IP to MAC on a LAN",
+   "IPv4 structure, classes and private ranges",
+   "How switches and routers use each address",
+   "ARP spoofing and why addressing gets abused"
+  ],
+  "a": [
+   "Read a MAC and an IP and tell them apart",
+   "Explain how ARP works step by step",
+   "Identify private vs. public addresses",
+   "Describe how a frame finds its destination",
+   "Spot the signs of an ARP-based attack"
+  ],
+  "y": "Every packet you'll ever investigate is stamped with these addresses — they tell you who talked to whom.",
+  "f": "Session 02 — the OSI and TCP/IP layer models."
+ },
+ "Module1_Session04_Network_and_Security_Devices": {
+  "l": [
+   "What hubs, switches and routers actually do",
+   "Firewalls, IDS/IPS and where they sit",
+   "Proxies, load balancers and their roles",
+   "How devices shape a network's topology",
+   "Where each device generates useful logs"
+  ],
+  "a": [
+   "Choose the right device for a given job",
+   "Place security controls at the right choke points",
+   "Explain a firewall vs. an IDS vs. an IPS",
+   "Read a simple network diagram",
+   "Predict which device logs a given event"
+  ],
+  "y": "You'll pull evidence from these devices daily — knowing their role tells you what their logs mean.",
+  "f": "Session 03 — MAC and IP addressing."
+ },
+ "Module1_Session05_IP_Addressing_and_Subnetting": {
+  "l": [
+   "Binary behind IP addresses and masks",
+   "How subnet masks split a network",
+   "CIDR notation and how to read it",
+   "Calculating network, broadcast and host ranges",
+   "Why subnetting matters for segmentation"
+  ],
+  "a": [
+   "Convert between decimal, binary and CIDR",
+   "Subnet a network into the sizes you need",
+   "Find the range a given IP belongs to",
+   "Read /24, /16 and custom masks fluently",
+   "Design segmented networks for security"
+  ],
+  "y": "Subnetting is the skill that separates people who guess about networks from people who know.",
+  "f": "Sessions 03–04 — IP addressing and devices."
+ },
+ "Module1_Session06_Switching_Routing_and_VLANs": {
+  "l": [
+   "How switches build and use MAC tables",
+   "How routers choose paths between networks",
+   "VLANs and why we segment at layer 2",
+   "Routing basics: static vs. dynamic",
+   "Switching attacks: VLAN hopping, MAC flooding"
+  ],
+  "a": [
+   "Explain the life of a frame through a switch",
+   "Describe how a packet is routed hop by hop",
+   "Justify VLAN segmentation for security",
+   "Read a basic routing table",
+   "Recognise layer-2 attack techniques"
+  ],
+  "y": "Segmentation is one of your strongest defences — you can't design it without understanding switching and routing.",
+  "f": "Session 05 — IP addressing and subnetting."
+ },
+ "Module1_Session07_Network_Protocols_and_Security_Devices": {
+  "l": [
+   "Key protocols: DNS, DHCP, HTTP/S, TLS",
+   "How each protocol normally behaves",
+   "Ports and services you must recognise",
+   "How protocols are abused by attackers",
+   "What security devices watch for in traffic"
+  ],
+  "a": [
+   "Name the port and role of common services",
+   "Spot abnormal protocol behaviour",
+   "Explain a TLS handshake at a high level",
+   "Map a protocol to the evidence it leaves",
+   "Tie protocol misuse to device alerts"
+  ],
+  "y": "Alerts and PCAPs are full of protocols — knowing normal is the only way to see abnormal.",
+  "f": "Session 06 — switching, routing and VLANs."
+ },
+ "Module1_Session08_Wireless_and_VPN_Security": {
+  "l": [
+   "How Wi-Fi works and its security modes",
+   "WPA2/WPA3 and common wireless attacks",
+   "What a VPN is and the problems it solves",
+   "Tunnelling, IPsec and TLS VPNs",
+   "Remote-access risks a SOC must watch"
+  ],
+  "a": [
+   "Compare WEP, WPA2 and WPA3",
+   "Describe an evil-twin or deauth attack",
+   "Explain how a VPN protects traffic",
+   "Choose a VPN type for a scenario",
+   "Flag risky remote-access patterns"
+  ],
+  "y": "Wireless and VPNs are where the perimeter gets fuzzy — and where a lot of intrusions begin.",
+  "f": "Sessions 01–07 — the full networking foundation."
+ },
+ "Module1_Session09_Cables_Power_and_Rooms": {
+  "l": [
+   "Copper, fibre, plugs and modules",
+   "How power travels in a network cable",
+   "How a building is wired: MDF, IDF, rack",
+   "What the interface counters mean",
+   "Which tool answers which question"
+  ],
+  "a": [
+   "Choose the right cable for a job",
+   "Read an Ethernet name like 10GBASE-LR",
+   "Find out why a port is down",
+   "Calculate a PoE budget",
+   "Protect a server room"
+  ],
+  "y": "Half of the \"strange\" tickets are layer 1, and a free wall socket is an open door.",
+  "f": "Sessions 01 to 03: layers, frames and MAC addresses."
+ },
+ "Module1_Session10_CCNA_Switch_and_Router_Configuration": {
+  "l": [
+   "The modes of Cisco IOS",
+   "VLANs, trunks, voice VLAN and EtherChannel",
+   "Spanning tree: roles, states and guards",
+   "Static routes, OSPF and HSRP",
+   "ACL, NAT, SSH and layer 2 security"
+  ],
+  "a": [
+   "Configure a new switch from zero",
+   "Read show commands without fear",
+   "Explain why a route wins",
+   "Write a short ACL that works",
+   "Close the usual holes of layer 2"
+  ],
+  "y": "An analyst reads configurations and logs of switches every week. Who has typed the commands once can read them.",
+  "f": "Sessions 03 to 06: addressing, subnetting, switching and routing ideas."
+ },
+ "Module1_Session11_Cloud_SDN_Automation_and_AI": {
+  "l": [
+   "Cloud models and the parts of a VPC",
+   "Containers, VMs, VRF and NFV",
+   "SDN, SD-WAN, SASE and VXLAN",
+   "Infrastructure as code, REST and JSON",
+   "What AI can do in network work"
+  ],
+  "a": [
+   "Find a dangerous security group rule",
+   "Explain north, south, overlay and underlay",
+   "Read a small Ansible file and a JSON answer",
+   "Say what belongs into a prompt, and what not",
+   "Use git history as evidence"
+  ],
+  "y": "Attackers also moved to the cloud. The questions are the same: which door is open, who opened it, where is the log?",
+  "f": "Sessions 04 to 07: firewalls, subnets, routing and protocols."
+ },
+ "Module1_Session12_Operations_and_Troubleshooting": {
+  "l": [
+   "Which documents a network needs",
+   "How SNMP, syslog and flows work",
+   "What RPO, RTO, MTTR and MTBF mean",
+   "How QoS decides who goes first",
+   "The seven steps of troubleshooting"
+  ],
+  "a": [
+   "Read a syslog line word by word",
+   "Find the PC that fills the line",
+   "Choose cold, warm or hot",
+   "Solve a ticket layer by layer",
+   "Say if it is a fault or an attack"
+  ],
+  "y": "Most alerts are not attacks. Who knows the boring reasons finds the real attack faster.",
+  "f": "Sessions 01 to 08, and the cable session (09)."
+ },
+ "Module2_Session01_Linux_Architecture_and_the_CLI": {
+  "l": [
+   "Why SOC work runs on Linux",
+   "The kernel, shell and filesystem layers",
+   "The Linux directory hierarchy that matters",
+   "Core commands for moving and reading files",
+   "File permissions, ownership and octal modes"
+  ],
+  "a": [
+   "Navigate any Linux system confidently",
+   "Read, copy, move and inspect files from the CLI",
+   "Interpret and set permissions with chmod",
+   "Explain the three-layer OS model",
+   "Find the files and logs that matter to a SOC"
+  ],
+  "y": "Your SIEM, your tools and half your evidence live on Linux. The CLI is your daily workspace.",
+  "f": "None — but comfort with a keyboard helps."
+ },
+ "Module2_Session02_Linux_System_Administration": {
+  "l": [
+   "Users, groups and account management",
+   "Processes, services and how to control them",
+   "System logging and where logs live",
+   "Reading logs with tail, less and journalctl",
+   "Kali vs. Ubuntu differences for analysts"
+  ],
+  "a": [
+   "Create, modify and audit user accounts",
+   "Find, inspect and kill processes",
+   "Start, stop and check services",
+   "Read /var/log and systemd journals",
+   "Investigate activity from the command line"
+  ],
+  "y": "Investigations happen in the logs and processes of a live system — this is how you read one.",
+  "f": "Session 01 — Linux architecture and the CLI."
+ },
+ "Module2_Session03_Windows_Architecture_and_Security_Internals": {
+  "l": [
+   "User vs. kernel mode and process execution",
+   "Processes, threads and how malware hides",
+   "NTFS, the registry and data-hiding spots",
+   "Windows identity and access control",
+   "Event logs, key Event IDs and PowerShell abuse"
+  ],
+  "a": [
+   "Explain how Windows runs and isolates code",
+   "Spot suspicious process and registry behaviour",
+   "Locate forensic artefacts in NTFS",
+   "Read Windows Event Logs by ID",
+   "Recognise living-off-the-land PowerShell"
+  ],
+  "y": "Most endpoints you'll defend are Windows — attackers know its internals, so you must too.",
+  "f": "Sessions 01–02 — Linux fundamentals and admin."
+ },
+ "Module2_Session04_Active_Directory_and_AD_Attacks": {
+  "l": [
+   "Forests, domains, OUs, FSMO roles",
+   "GPO, NTDS.dit, SYSVOL, NTLM, Entra ID",
+   "The AD attack path, step by step",
+   "The DC event behind each attack"
+  ],
+  "a": [
+   "Read AD structure and GPO results like an admin",
+   "Spot spraying and roasting in DC logs",
+   "Recognise PtH, DCSync, Golden Tickets",
+   "Recommend the controls that break each path"
+  ],
+  "y": "Whoever controls Active Directory controls every Windows host — attackers go straight for it.",
+  "f": "Session 03 — Windows internals, event IDs and the Kerberos three-phase exchange."
+ },
+ "Module2_Session05_Linux_Commands_1_Files_and_Text": {
+  "l": [
+   "Move through folders",
+   "Look inside every kind of file",
+   "Search and count in logs",
+   "Pack files and prove they did not change",
+   "Give and take rights"
+  ],
+  "a": [
+   "Find a file by time, size or right",
+   "Build a top list with sort and uniq",
+   "Read ls -l and stat like an analyst",
+   "Prove a copy with sha256sum",
+   "Find help without the internet"
+  ],
+  "y": "Logs, evidence and settings on Linux are files. Who can read, search and count files can investigate.",
+  "f": "Session 01 — how Linux is built."
+ },
+ "Module2_Session06_Linux_Commands_2_System_and_Network": {
+  "l": [
+   "See users, logins and groups",
+   "Read and control processes",
+   "Control services, read the journal",
+   "Test the network and the firewall",
+   "Find what starts by itself"
+  ],
+  "a": [
+   "Answer \"who is here?\" in one minute",
+   "Find the program behind a port",
+   "Read a systemctl status screen",
+   "Lock a user, block an address",
+   "Check cron, at and timers"
+  ],
+  "y": "In an incident you have ten minutes: who is here, what is running, who talks to whom, what starts again?",
+  "f": "Session 02 and Session 05 (files and text)."
+ },
+ "Module2_Session07_Windows_Commands_CMD": {
+  "l": [
+   "Work with files and rights",
+   "Ask who, what, where on a PC",
+   "Read users, services, tasks, registry",
+   "Test the network",
+   "Save and read event logs"
+  ],
+  "a": [
+   "Read a command line in event 4688",
+   "Find the program behind a port",
+   "Find what starts by itself",
+   "Save a log before it is lost",
+   "Name five commands that ring a bell"
+  ],
+  "y": "Attackers type these commands, and so do administrators. You must read a command line and know: normal, or not?",
+  "f": "Session 03 — Windows from the inside."
+ },
+ "Module2_Session08_PowerShell_Commands": {
+  "l": [
+   "Find commands and read help",
+   "Filter, sort, group, save",
+   "Look at programs, services, tasks",
+   "Ask users, groups and AD",
+   "Read event logs and Defender"
+  ],
+  "a": [
+   "Write Get, Where, Select in one line",
+   "Find the program behind an address",
+   "Find what is new since the baseline",
+   "Read Security events fast",
+   "Read a suspicious command line"
+  ],
+  "y": "One line of PowerShell asks 500 computers. The attacker knows it too, so you must read it.",
+  "f": "Session 03, and Session 07 (CMD)."
+ },
+ "Module2_Session09_Sysinternals_1_Look_into_a_PC": {
+  "l": [
+   "Read a process tree with colours",
+   "Find what starts by itself",
+   "See who talks to whom",
+   "Check a file without starting it",
+   "Install and read Sysmon"
+  ],
+  "a": [
+   "Choose the right tool for a question",
+   "Prove that a process is false",
+   "Write a good Procmon filter",
+   "Find an unsigned autostart",
+   "Follow one process through Sysmon"
+  ],
+  "y": "No EDR on this PC? With ten free tools you can answer nearly every question.",
+  "f": "Session 03 and Session 07."
+ },
+ "Module2_Session10_Sysinternals_2_PsTools_AD_Disk_Desktop": {
+  "l": [
+   "Work on a far computer with PsTools",
+   "See the marks of PsExec",
+   "Compare two photos of the AD",
+   "Find what fills a disk",
+   "Use ZoomIt in your own demo"
+  ],
+  "a": [
+   "Restart a far service",
+   "Name a user from a SID",
+   "Find a password in a description",
+   "Delete a file for ever",
+   "Choose the right small tool"
+  ],
+  "y": "After this session you know the whole Sysinternals family, and you know which ten you need every week.",
+  "f": "Session 09."
+ },
+ "Module3_Session01_General_Security_Concepts": {
+  "l": [
+   "The CIA triad and core security goals",
+   "Control types: technical, managerial, physical",
+   "Authentication, authorisation and accounting",
+   "Cryptography basics and PKI",
+   "Zero trust and defence in depth"
+  ],
+  "a": [
+   "Classify any control by type and function",
+   "Explain the CIA triad with real examples",
+   "Describe how PKI and certificates work",
+   "Apply zero-trust thinking to a scenario",
+   "Use Security+ vocabulary correctly"
+  ],
+  "y": "This is the vocabulary and mental model the entire Security+ certification is built on.",
+  "f": "The Network and OS modules give useful grounding."
+ },
+ "Module3_Session02_Cyber_Threats_and_Human_Vulnerabilities": {
+  "l": [
+   "Threat actors and their motivations",
+   "Malware families and how they spread",
+   "Social engineering and phishing tactics",
+   "Attack vectors and the human factor",
+   "Threat intelligence at a high level"
+  ],
+  "a": [
+   "Profile a threat actor by capability and intent",
+   "Identify malware by behaviour",
+   "Recognise social-engineering techniques",
+   "Explain why humans are the weakest link",
+   "Map a threat to its likely vector"
+  ],
+  "y": "You can't defend against what you can't name — this is the catalogue of what's coming at you.",
+  "f": "Session 01 — general security concepts."
+ },
+ "Module3_Session03_Network_Security_Architecture": {
+  "l": [
+   "Secure network design principles",
+   "Segmentation, zones and DMZs",
+   "Firewalls, proxies and network controls",
+   "Secure protocols and their ports",
+   "On-prem architecture trade-offs"
+  ],
+  "a": [
+   "Design a segmented, defensible network",
+   "Place controls at the right boundaries",
+   "Choose secure protocols over insecure ones",
+   "Explain a DMZ and when to use it",
+   "Evaluate an architecture for weak points"
+  ],
+  "y": "Good architecture stops attacks before they start — bad architecture makes your job impossible.",
+  "f": "Session 01–02 and the Network module."
+ },
+ "Module3_Session04_Network_Security_Architecture_II": {
+  "l": [
+   "Advanced segmentation and micro-perimeters",
+   "Secure remote access and VPN design",
+   "Cloud and hybrid architecture basics",
+   "High availability and resilience",
+   "Network access control (NAC)"
+  ],
+  "a": [
+   "Extend segmentation into cloud/hybrid",
+   "Design secure remote access",
+   "Build resilience into a network",
+   "Apply NAC to control who connects",
+   "Compare on-prem, cloud and hybrid risk"
+  ],
+  "y": "Modern networks span cloud and remote work — your defences have to stretch with them.",
+  "f": "Session 03 — network security architecture."
+ },
+ "Module3_Session05_Identity_and_Access_Management": {
+  "l": [
+   "Identity, authentication and authorisation",
+   "MFA, SSO and federation",
+   "Access models: RBAC, ABAC, least privilege",
+   "Privileged access management",
+   "Account and identity attacks"
+  ],
+  "a": [
+   "Design least-privilege access",
+   "Explain MFA, SSO and federation",
+   "Choose an access model for a scenario",
+   "Protect privileged accounts",
+   "Spot identity-based attack patterns"
+  ],
+  "y": "Identity is the new perimeter — most breaches start with a stolen or misused credential.",
+  "f": "Session 01 — AAA and core concepts."
+ },
+ "Module3_Session06_Security_Implementation": {
+  "l": [
+   "Hardening systems and applications",
+   "Endpoint and mobile security",
+   "Secure baselines and configuration",
+   "Encryption in transit and at rest",
+   "Application security controls"
+  ],
+  "a": [
+   "Harden a host to a secure baseline",
+   "Apply endpoint protection sensibly",
+   "Choose encryption for the right data state",
+   "Reduce an attack surface methodically",
+   "Turn policy into concrete controls"
+  ],
+  "y": "This is where security stops being theory and becomes the settings that actually protect systems.",
+  "f": "Sessions 01–05 — concepts, architecture, identity."
+ },
+ "Module3_Session07_Logging_and_Auditing": {
+  "l": [
+   "What to log and why",
+   "SIEM fundamentals and log sources",
+   "Correlation, alerting and dashboards",
+   "Audit trails and integrity",
+   "Turning logs into detections"
+  ],
+  "a": [
+   "Decide which events are worth logging",
+   "Explain how a SIEM ingests and correlates",
+   "Build a basic detection from log data",
+   "Read an audit trail for accountability",
+   "Prioritise log sources by value"
+  ],
+  "y": "Logs are the raw material of every investigation — without them, you're blind.",
+  "f": "The OS module and Session 06."
+ },
+ "Module3_Session08_Vulnerability_and_Patch_Management": {
+  "l": [
+   "The vulnerability management lifecycle",
+   "Scanning, CVEs, CVSS and prioritisation",
+   "Patch management and its challenges",
+   "Configuration and exposure management",
+   "Reporting risk to the business"
+  ],
+  "a": [
+   "Run and interpret a vulnerability scan",
+   "Score and prioritise findings with CVSS",
+   "Build a realistic patch strategy",
+   "Track remediation to closure",
+   "Communicate risk clearly"
+  ],
+  "y": "Attackers exploit known holes far more than novel ones — closing them is a core defensive job.",
+  "f": "Sessions 01–07 — concepts through logging."
+ },
+ "Module3_Session09_Incident_Response": {
+  "l": [
+   "The incident response lifecycle",
+   "Preparation, detection and analysis",
+   "Containment, eradication and recovery",
+   "Roles, communication and playbooks",
+   "Lessons learned and improvement"
+  ],
+  "a": [
+   "Walk an incident through every IR phase",
+   "Contain a threat without losing evidence",
+   "Follow and write a basic playbook",
+   "Coordinate roles during an incident",
+   "Run a useful post-incident review"
+  ],
+  "y": "When — not if — an incident hits, this process is the difference between control and chaos.",
+  "f": "Session 07 — logging and auditing."
+ },
+ "Module3_Session10_Digital_Forensics_and_Recovery": {
+  "l": [
+   "Forensic principles and chain of custody",
+   "Order of volatility and evidence handling",
+   "Disk, memory and network evidence",
+   "Acquisition and imaging basics",
+   "Recovery and business continuity links"
+  ],
+  "a": [
+   "Preserve evidence without contaminating it",
+   "Maintain a defensible chain of custody",
+   "Prioritise evidence by volatility",
+   "Explain the imaging process",
+   "Support recovery after an incident"
+  ],
+  "y": "Mishandled evidence is worthless in court and in root-cause analysis — process is everything.",
+  "f": "Session 09 — incident response."
+ },
+ "Module3_Session11,12_GRC_Full": {
+  "l": [
+   "Governance, policies and standards",
+   "Frameworks: NIST CSF 2.0, ISO 27001, CIS",
+   "Laws and industry rules: GDPR, HIPAA, PCI DSS",
+   "Roles, responsibilities and accountability",
+   "Control categories and control types",
+   "Audits, attestation and evidence",
+   "Privacy principles and data classification",
+   "Ethics in security work",
+   "Risk methods, risk value and ALE",
+   "Risk register, treatment and vendors",
+   "BIA, RTO, RPO and recovery sites",
+   "Change management, pen tests, disposal"
+  ],
+  "a": [
+   "Tell a policy, standard and procedure apart",
+   "Map a control to a known framework",
+   "Say which clock starts after a breach",
+   "Find the accountable person in a RACI",
+   "Name the category and type of a control",
+   "Show evidence that an auditor accepts",
+   "Classify data and pick the right protection",
+   "Decide what an analyst may look at",
+   "Calculate a Risk Value and an ALE",
+   "Read a risk register and find the gap",
+   "Check if a backup meets RTO and RPO",
+   "Put a legal hold before a deletion job"
+  ],
+  "y": "Security lives inside rules and audits. Knowing the frameworks makes you credible with the business.",
+  "f": "A broad grasp of Sessions 01–10. Session 12 continues with risk and continuity."
+ },
+ "Module3_Session13B_OT_ICS_IoT_Security": {
+  "l": [
+   "What OT, ICS, SCADA, PLC and HMI mean",
+   "The Purdue model and the DMZ",
+   "Real attacks from Stuxnet to FrostyGoop",
+   "Weak points of IoT and embedded systems",
+   "How to protect what you cannot patch"
+  ],
+  "a": [
+   "Explain IT and OT to a manager",
+   "Find a write command in Wireshark",
+   "Design the wall between office and plant",
+   "Check a camera before it goes online",
+   "React to an alarm in a plant safely"
+  ],
+  "y": "SY0-701 objectives 3.1 and 4.1 name ICS/SCADA, IoT, embedded systems and RTOS. Real plants need people who understand both worlds.",
+  "f": "Session 03 (network zones) and 04 (cloud and virtualisation)."
+ },
+ "Module3_Session13C_AI_Security": {
+  "l": [
+   "How a language model works, in one picture",
+   "The OWASP Top 10 for LLM applications",
+   "Attacks: injection, poisoning, evasion, theft",
+   "AI in the hands of criminals and of the SOC",
+   "Policy, frameworks and an AI incident"
+  ],
+  "a": [
+   "Find a hidden order in a mail",
+   "Give an agent only the rights it needs",
+   "Check an AI summary against the log",
+   "Write a one-page AI policy",
+   "React when a bot goes wrong"
+  ],
+  "y": "SY0-801 (November 2026) has its own AI objective. SY0-701 has none, but every company already uses AI. Learn it now.",
+  "f": "Session 02 (attacks), 06 (secure applications) and 11 (governance)."
+ },
+ "Module3_Session13_Cloud_Security_Deep_Dive": {
+  "l": [
+   "Cloud service and deployment models",
+   "The shared responsibility model",
+   "Cloud identity, storage and network security",
+   "Common cloud misconfigurations",
+   "Cloud logging and monitoring"
+  ],
+  "a": [
+   "Explain IaaS, PaaS and SaaS security",
+   "Split responsibility between you and the provider",
+   "Spot classic cloud misconfigurations",
+   "Secure cloud identity and storage",
+   "Monitor a cloud environment"
+  ],
+  "y": "Workloads have moved to the cloud — and so have the breaches. This is where modern defence happens.",
+  "f": "Sessions 03–04 (architecture) and 05 (identity)."
+ },
+ "Module3_Session14_Exam_Review_and_Practice": {
+  "l": [
+   "The five SY0-701 domains and weights",
+   "How the exam is scored, and PBQs",
+   "Exam-day strategy and a study plan",
+   "Rapid acronym review across all domains",
+   "Two PBQ drills and a 40-question mock exam"
+  ],
+  "a": [
+   "Prioritise study by domain weight",
+   "Explain the 750/900 scaled score",
+   "Solve firewall and log-matching PBQs",
+   "Sit a timed, domain-weighted mock exam",
+   "Turn your mock score into a study plan"
+  ],
+  "y": "Domain 4.0 (Security Operations) carries 28% — the SOC work this diploma is about.",
+  "f": "Sessions 01–13 — the full Security+ content."
+ },
+ "Module4_Session00_Web_Fundamentals_with_Lab_Evidence": {
+  "l": [
+   "How the client–server model and HTTP actually work",
+   "The URL, request and response — read every part",
+   "Methods, status codes and the headers that matter",
+   "Cookies, sessions and the Same-Origin Policy",
+   "DNS, TLS/HTTPS, and encoding vs hashing vs encryption",
+   "HTML, JavaScript, APIs and web-app architecture"
+  ],
+  "a": [
+   "Read a raw HTTP request and response line by line",
+   "Explain what each status code and header tells you",
+   "Describe how a browser keeps a user logged in",
+   "Tell encoding, encryption and hashing apart",
+   "Trace a request from the URL to the database and back",
+   "Inspect live traffic with DevTools and a proxy"
+  ],
+  "y": "Every attack in this module abuses a normal web mechanism — you can't recognise the abuse until you know the intended behaviour.",
+  "f": "No prior web or security background is assumed — just a browser and curiosity."
+ },
+ "Module4_Session01_The_Attackers_Playbook": {
+  "l": [
+   "How web applications actually work",
+   "The cyber kill chain for web attacks",
+   "Reconnaissance and information gathering",
+   "The attacker mindset and methodology",
+   "How defenders use this knowledge"
+  ],
+  "a": [
+   "Describe how a web request/response works",
+   "Walk an attack from recon to objective",
+   "Perform basic passive reconnaissance",
+   "Think through a target like an attacker",
+   "Turn attacker steps into detections"
+  ],
+  "y": "To defend web apps you must understand how they break — this is the attacker's roadmap.",
+  "f": "The Network module and basic HTTP knowledge."
+ },
+ "Module4_Session02_Authentication_Attacks": {
+  "l": [
+   "How authentication is meant to work",
+   "Credential attacks: brute force, stuffing",
+   "Weak password and reset flaws",
+   "MFA bypass techniques",
+   "Defences and detection signals"
+  ],
+  "a": [
+   "Spot weak authentication design",
+   "Explain credential-stuffing vs. brute force",
+   "Identify insecure password-reset flows",
+   "Reason about MFA bypasses",
+   "Detect authentication attacks in logs"
+  ],
+  "y": "Broken authentication is one of the most common and damaging web flaws — and very detectable.",
+  "f": "Session 01 — the attacker's playbook."
+ },
+ "Module4_Session03_Session_and_Cookie_Attacks": {
+  "l": [
+   "How sessions and cookies work",
+   "Session hijacking and fixation",
+   "Insecure cookie attributes",
+   "Token handling weaknesses",
+   "Protecting session state"
+  ],
+  "a": [
+   "Explain the session lifecycle",
+   "Describe hijacking and fixation attacks",
+   "Audit cookie flags (HttpOnly, Secure)",
+   "Spot weak token generation",
+   "Recommend session hardening"
+  ],
+  "y": "Stealing a session is often easier than stealing a password — and just as powerful.",
+  "f": "Session 02 — authentication attacks."
+ },
+ "Module4_Session04_Broken_Access_Control": {
+  "l": [
+   "Authorisation vs. authentication",
+   "IDOR and object-level access flaws",
+   "Privilege escalation, horizontal & vertical",
+   "Forced browsing and missing checks",
+   "Access-control defences"
+  ],
+  "a": [
+   "Distinguish authz from authn clearly",
+   "Identify an IDOR vulnerability",
+   "Explain horizontal vs. vertical escalation",
+   "Spot missing access checks",
+   "Design proper access controls"
+  ],
+  "y": "Broken access control tops the OWASP list — small mistakes give attackers other users' data.",
+  "f": "Session 02–03 — authentication and sessions."
+ },
+ "Module4_Session05_Injection": {
+  "l": [
+   "What injection is and why it happens",
+   "SQL injection: in-band, blind, out-of-band",
+   "How untrusted input reaches interpreters",
+   "Impact of a successful injection",
+   "Prevention with parameterisation"
+  ],
+  "a": [
+   "Explain the root cause of injection",
+   "Recognise SQL injection techniques",
+   "Trace tainted input to a sink",
+   "Assess the impact of an injection",
+   "Recommend parameterised queries"
+  ],
+  "y": "Injection can hand over an entire database — it's the classic high-impact web attack.",
+  "f": "Session 01 and basic SQL familiarity."
+ },
+ "Module4_Session06_The_Injection_Family": {
+  "l": [
+   "Injection beyond SQL: command, LDAP, XPath",
+   "OS command injection",
+   "Template and NoSQL injection",
+   "How context changes the payload",
+   "Detection and defence patterns"
+  ],
+  "a": [
+   "Recognise multiple injection types",
+   "Explain OS command injection",
+   "Match an injection to its interpreter",
+   "Spot injection signals in logs",
+   "Apply input validation and encoding"
+  ],
+  "y": "Wherever input meets an interpreter, injection can follow — the family is bigger than SQL.",
+  "f": "Session 05 — SQL injection fundamentals."
+ },
+ "Module4_Session07_Client_Side_Attacks": {
+  "l": [
+   "Cross-site scripting (XSS) types",
+   "How XSS payloads execute in a browser",
+   "Cross-site request forgery (CSRF)",
+   "Clickjacking and UI redress",
+   "Client-side defences: CSP, tokens"
+  ],
+  "a": [
+   "Distinguish stored, reflected and DOM XSS",
+   "Explain how XSS steals sessions",
+   "Describe a CSRF attack flow",
+   "Recognise clickjacking",
+   "Apply CSP and anti-CSRF tokens"
+  ],
+  "y": "Client-side attacks turn the victim's own browser into the weapon — and they're everywhere.",
+  "f": "Session 03 (sessions) and 05 (injection)."
+ },
+ "Module4_Session08_File_and_Server_Attacks": {
+  "l": [
+   "Insecure file upload flaws",
+   "Path traversal and LFI/RFI",
+   "Server-side request forgery (SSRF)",
+   "Server misconfiguration risks",
+   "Deserialization at a high level"
+  ],
+  "a": [
+   "Spot dangerous file-upload handling",
+   "Explain path traversal and file inclusion",
+   "Describe an SSRF attack",
+   "Identify risky server configuration",
+   "Recommend server-side hardening"
+  ],
+  "y": "These flaws reach past the app into the server itself — often the path to full compromise.",
+  "f": "Sessions 05–06 — the injection concepts."
+ },
+ "Module4_Session09_Recap_and_Defense": {
+  "l": [
+   "How the attacks fit together",
+   "The OWASP Top 10 as a whole",
+   "Defence in depth for web apps",
+   "Secure development basics",
+   "How a SOC detects web attacks"
+  ],
+  "a": [
+   "Connect each attack to a defence",
+   "Use the OWASP Top 10 as a checklist",
+   "Argue for layered web defences",
+   "Explain secure-by-design principles",
+   "Translate attacks into detections"
+  ],
+  "y": "This ties the whole module together — from attacker techniques to the defences you'll actually deploy.",
+  "f": "Sessions 01–08 — the full attack module."
+ },
+ "Module6_Session01_Splunk_Fundamentals_I": {
+  "l": [
+   "How Splunk collects, parses, indexes and searches data",
+   "Where Splunk sits next to TIP, ticketing and SOAR",
+   "Inputs, indexes, sourcetypes and timestamps",
+   "Index time versus search time",
+   "SPL: terms, pipes, stats, eval, time, speed"
+  ],
+  "a": [
+   "Install Splunk and onboard five CorpNet log sources",
+   "Prove the data is right with one verification search",
+   "Write fast, correct SPL with the core commands",
+   "Read failed-logon tables like an analyst",
+   "Spot brute force versus spraying in the results"
+  ],
+  "y": "Every SOC alert you will ever triage starts as data someone onboarded and a search someone wrote. Get these two right and everything after is easier.",
+  "f": "Modules 1 to 5, especially Windows event IDs (Module 2) and log analysis (Module 5, Session 4)."
+ },
+ "Module6_Session02_Splunk_Fundamentals_II": {
+  "l": [
+   "How Splunk turns raw text into fields at search time",
+   "Lookups and the CIM: context and common names",
+   "Dashboard Studio, tokens, drilldowns, reports",
+   "Alerts that fire on attacks and stay quiet otherwise",
+   "Hypothesis-driven hunting with PEAK and ATT&CK"
+  ],
+  "a": [
+   "Extract fields with rex and save them permanently",
+   "Enrich events with an asset lookup",
+   "Build the CorpNet SOC Overview dashboard",
+   "Ship and tune a brute-force alert",
+   "Hunt, validate and report a full intrusion"
+  ],
+  "y": "Searching is half the job. Turning searches into context, dashboards, alerts and hunts is what makes a SOC work while nobody is looking.",
+  "f": "Session 1 and its Lab 2.5 — the CorpNet data must be loaded and verified (6,434 events)."
+ },
+ "Module6_Session03_IBM_QRadar_Fundamentals": {
+  "l": [
+   "How QRadar collects, normalises, correlates and stores",
+   "Log sources, protocols, DSMs, QIDs and categories",
+   "Log Activity, Network Activity and the offense",
+   "The Custom Rules Engine, building blocks and reference data",
+   "AQL for events and flows"
+  ],
+  "a": [
+   "Explain how a raw log becomes a scored offense",
+   "Onboard a syslog source and fix an \"Unknown\" event",
+   "Triage an offense by magnitude and close it properly",
+   "Write a stateful rule and a reference-set check",
+   "Translate a Splunk hunt into AQL"
+  ],
+  "y": "QRadar runs in banks, telcos and governments across the region. Many SOC job adverts list it alongside Splunk.",
+  "f": "Sessions 1 and 2 — every QRadar idea today is introduced by contrast with what you already do in Splunk."
+ },
+ "Module6_Session04_Comparative_SIEM_Analysis": {
+  "l": [
+   "How the major SIEMs map onto the same concepts",
+   "Schema-on-read versus schema-on-write in practice",
+   "Translating hunts between SPL, AQL and KQL",
+   "How SIEMs are priced and what that changes",
+   "How organisations choose and migrate"
+  ],
+  "a": [
+   "Map any SIEM feature to its Splunk or QRadar twin",
+   "Rewrite a detection in another query language",
+   "Argue a SIEM choice for a given organisation",
+   "Plan a detection migration with ATT&CK coverage",
+   "Answer the SIEM questions interviewers actually ask"
+  ],
+  "y": "You will rarely choose your SIEM — you inherit it. Analysts who think in concepts move between tools in weeks, not months.",
+  "f": "Sessions 1–3. Have one SPL hunt and one AQL query of your own ready to translate."
+ },
+ "Module6_Session05_Wazuh": {
+  "l": [
+   "How the four parts work together",
+   "How a line becomes an alert",
+   "What FIM, SCA and vulnerability detection do",
+   "How active response blocks an address",
+   "What is new in version 5.0"
+  ],
+  "a": [
+   "Install Wazuh and one agent",
+   "Read and write a simple rule",
+   "Test a rule with wazuh-logtest",
+   "Find out why an alert is missing",
+   "Tell a story from five small alerts"
+  ],
+  "y": "Many small companies and many SOC labs use Wazuh, because it is free. You can start tonight on your own laptop.",
+  "f": "Sessions 01 and 04: what a SIEM is, and the concept map."
+ },
+ "Module6_Session06_ELK_Elastic": {
+  "l": [
+   "What each letter of ELK does",
+   "How a line becomes a document",
+   "Which language is for what",
+   "How detection rules are made",
+   "How old data moves to cheap disks"
+  ],
+  "a": [
+   "Start Elastic on your laptop",
+   "Filter in Discover, count with ES|QL",
+   "Create a threshold rule",
+   "Build a timeline and a case",
+   "Explain a yellow cluster"
+  ],
+  "y": "Many companies already have ELK for their web site. With some clicks it becomes a SIEM.",
+  "f": "Sessions 01 and 04. Session 05 helps too: Wazuh is a cousin of Elastic."
+ },
+ "Module6_Session07_FortiSIEM": {
+  "l": [
+   "What the three machines do",
+   "How the CMDB is filled",
+   "How a rule is made of subpatterns",
+   "What status and resolution mean",
+   "How one tool serves many customers"
+  ],
+  "a": [
+   "Draw a FortiSIEM for three offices",
+   "Search with filter and group by",
+   "Read and design a two step rule",
+   "Sort a list of incidents",
+   "Find out why a device is silent"
+  ],
+  "y": "Many companies here have FortiGate firewalls. FortiSIEM is often the next thing that they buy.",
+  "f": "Sessions 01, 03 and 04. The way of thinking is close to QRadar."
+ },
+ "Module6_Session08_Microsoft_Sentinel": {
+  "l": [
+   "How a cloud SIEM works",
+   "Which table has which logs",
+   "KQL with eight words",
+   "Which kind of rule fits",
+   "What makes the bill big"
+  ],
+  "a": [
+   "Read and write a simple KQL query",
+   "Create a scheduled rule",
+   "Investigate a stolen account",
+   "Design a playbook with a human gate",
+   "Explain the move to the Defender portal"
+  ],
+  "y": "Very many job ads ask for Sentinel and KQL. The exam SC-200 is about it.",
+  "f": "Sessions 01 and 04. If you can read SPL, you can read KQL in one evening."
+ },
+ "Bonus01_Scripting_for_SOC_Analysts": {
+  "l": [
+   "Why and when to script",
+   "Python & PowerShell basics",
+   "Regex for IOCs",
+   "Safe enrichment APIs"
+  ],
+  "a": [
+   "Rank events from any log",
+   "Pull Windows events to a table",
+   "Extract and defang IOCs",
+   "Package a script for the team"
+  ],
+  "y": "The analyst who scripts answers in seconds what others answer in an hour — and the answer is repeatable.",
+  "f": "Module 2 (Linux & Windows CLI) and Module 5 Sessions 03–04."
+ },
+ "Bonus02_Build_Your_Home_SOC_Lab": {
+  "l": [
+   "What a SOC home lab contains",
+   "Keeping it isolated and legal",
+   "How logs reach the SIEM",
+   "Testing detections safely"
+  ],
+  "a": [
+   "Build a 4-VM lab on a laptop",
+   "Install Sysmon properly",
+   "Forward logs to a SIEM",
+   "Test your own detections"
+  ],
+  "y": "Interviewers ask 'tell me about your lab'. A lab you built and broke is the strongest answer a junior can give.",
+  "f": "Module 2 (Windows & AD), Module 6 (Splunk) and Bonus 01."
+ },
+ "Bonus03_SOC_Career_Launch": {
+  "l": [
+   "What employers look for",
+   "Showing skills with evidence",
+   "How SOC interviews work",
+   "Growing after the first role"
+  ],
+  "a": [
+   "Write a one-page analyst CV",
+   "Publish a lab portfolio",
+   "Answer a triage scenario",
+   "Plan your first 90 days"
+  ],
+  "y": "Skills get you the interview; evidence of skills gets you the job.",
+  "f": "The whole diploma — this session packages it."
+ },
+ "Bonus04_Wireshark_Essentials": {
+  "l": [
+   "How Wireshark captures and decodes traffic",
+   "How to write capture and display filters",
+   "Which menus answer which questions",
+   "What attacks look like in a PCAP"
+  ],
+  "a": [
+   "Capture safely and set up an analyst profile",
+   "Write display filters from memory",
+   "Work a PCAP from overview to evidence",
+   "Automate it with tshark"
+  ],
+  "y": "Every alert eventually becomes a question about traffic. Wireshark is where you answer it with packets instead of guesses.",
+  "f": "Module 1 (TCP/IP and the OSI model)."
+ },
+ "Bonus05_Splunk_Fundamentals": {
+  "l": [
+   "What forwarders, indexers and search heads do",
+   "How SPL pipes work",
+   "Which commands answer which questions",
+   "How alerts are scheduled"
+  ],
+  "a": [
+   "Write a search with the right index and time range",
+   "Summarise with stats and timechart",
+   "Build a dashboard panel",
+   "Save a tuned alert"
+  ],
+  "y": "Splunk is the most common SIEM in SOC job adverts. If you can search it fast, you can triage fast.",
+  "f": "Module 1–2 basics."
+ },
+ "Bonus06_Microsoft_Sentinel_Fundamentals": {
+  "l": [
+   "What a workspace and a table are",
+   "How data reaches Sentinel",
+   "How KQL pipes work",
+   "How rules create incidents"
+  ],
+  "a": [
+   "Query SigninLogs and SecurityEvent with KQL",
+   "Check connector health",
+   "Build a scheduled analytics rule",
+   "Work an incident with entities"
+  ],
+  "y": "Most Microsoft-based companies run Sentinel. KQL also powers Defender XDR hunting — learn it once, use it twice.",
+  "f": "Module 1–2 basics."
+ },
+ "Bonus07_Elastic_Stack_Fundamentals": {
+  "l": [
+   "How data flows through the stack",
+   "Why ECS matters",
+   "How to search in Discover",
+   "How detection rules work"
+  ],
+  "a": [
+   "Search events with KQL",
+   "Build a Lens visual",
+   "Read and triage alerts",
+   "Create a custom-query rule"
+  ],
+  "y": "Elastic is free to start, powers Security Onion and many MSSPs, and its ECS field names are reused across tools.",
+  "f": "Module 1–2 basics."
+ },
+ "Bonus08_Wazuh_Fundamentals": {
+  "l": [
+   "How agents, manager, indexer and dashboard fit",
+   "What rule levels mean",
+   "How FIM catches persistence",
+   "How to test a rule"
+  ],
+  "a": [
+   "Check agent health",
+   "Read security events by level",
+   "Investigate FIM changes",
+   "Write and test a local rule"
+  ],
+  "y": "Wazuh is free, popular in home labs and small SOCs, and many interview tasks use it.",
+  "f": "Module 1–2 basics."
+ },
+ "Bonus09_IBM_QRadar_Fundamentals": {
+  "l": [
+   "How events and flows reach QRadar",
+   "How offenses are built",
+   "How to filter Log Activity",
+   "How AQL works"
+  ],
+  "a": [
+   "Triage an offense",
+   "Filter events to one source",
+   "Write an AQL query",
+   "Read contributing rules"
+  ],
+  "y": "QRadar is common in banks, telecoms and government SOCs in the region — and its 'offense' model is different from other SIEMs.",
+  "f": "Module 1–2 basics."
+ },
+ "Bonus10_Defender_for_Endpoint_Fundamentals": {
+  "l": [
+   "How MDE sensors, cloud and portal connect",
+   "How an incident tells a story",
+   "Where to find device evidence",
+   "Which response action fits which situation"
+  ],
+  "a": [
+   "Read an incident's process tree",
+   "Pivot through a device timeline",
+   "Hunt with KQL on Device tables",
+   "Isolate, collect and remediate safely"
+  ],
+  "y": "EDR is where most real intrusions are confirmed. Defender is built into Windows and included in many Microsoft 365 licences.",
+  "f": "Module 1–2 basics."
+ },
+ "Bonus11_Sysmon_and_Event_Viewer": {
+  "l": [
+   "Which event IDs matter",
+   "How Sysmon is configured",
+   "How to read an event's fields",
+   "How to query logs without a SIEM"
+  ],
+  "a": [
+   "Recognise key Security and Sysmon IDs",
+   "Read a Sysmon config",
+   "Link events with ProcessGuid",
+   "Query logs with Get-WinEvent"
+  ],
+  "y": "Every SIEM detection on Windows is built on these events. When the SIEM is down, Event Viewer and PowerShell still work.",
+  "f": "Module 1–2 basics."
+ },
+ "Bonus12_Zeek_Fundamentals": {
+  "l": [
+   "How Zeek differs from an IDS",
+   "What each log contains",
+   "How to slice logs on the command line",
+   "How uid links logs"
+  ],
+  "a": [
+   "Read conn, dns, http and ssl logs",
+   "Find top talkers and long connections",
+   "Spot DNS tunnelling and beacons",
+   "Pivot from one connection to all its logs"
+  ],
+  "y": "Zeek logs are compact, searchable and kept far longer than full packet captures — perfect for hunting weeks back.",
+  "f": "Module 1–2 basics."
+ },
+ "Bonus13_Suricata_Fundamentals": {
+  "l": [
+   "How Suricata processes packets",
+   "How to read a rule",
+   "How to query alerts with jq",
+   "How to keep rules healthy"
+  ],
+  "a": [
+   "Read and write a simple rule",
+   "Query eve.json for alerts and flows",
+   "Update and test rule sets",
+   "Tune noisy signatures"
+  ],
+  "y": "Suricata is the IDS inside Security Onion, many firewalls and MSSP sensors. Reading its alerts is a daily SOC task.",
+  "f": "Module 1–2 basics."
+ },
+ "Bonus14_Security_Onion_Fundamentals": {
+  "l": [
+   "How sensors, manager and search nodes fit",
+   "How to check sensor health",
+   "How to hunt with groupby",
+   "How to build a case with evidence"
+  ],
+  "a": [
+   "Triage alerts",
+   "Hunt across Zeek and Suricata data",
+   "Open and fill a case",
+   "Pull the PCAP for a connection"
+  ],
+  "y": "Security Onion bundles Suricata, Zeek, Elastic and case management — the best free platform to practise full SOC workflows.",
+  "f": "Module 1–2 basics."
+ },
+ "Bonus15_TheHive_and_Cortex": {
+  "l": [
+   "How alerts become cases",
+   "How tasks split work across a team",
+   "How observables are enriched",
+   "How a case links to MISP"
+  ],
+  "a": [
+   "Triage, merge and import alerts",
+   "Work a case with tasks",
+   "Run analyzers on observables",
+   "Close a case with a clear summary"
+  ],
+  "y": "A SOC is a team sport. TheHive keeps who-does-what, the evidence and the decisions in one place — and it is free to run in a lab.",
+  "f": "Module 1–2 basics."
+ },
+ "Bonus16_MISP_Threat_Intelligence": {
+  "l": [
+   "What events, attributes, objects and tags are",
+   "How correlation links events",
+   "How feeds work",
+   "How MISP feeds the SIEM and IDS"
+  ],
+  "a": [
+   "Read a MISP event",
+   "Add attributes from a case",
+   "Enable a feed",
+   "Record sightings and export IOCs"
+  ],
+  "y": "Intelligence is only useful if it reaches your tools. MISP is the free standard for storing, sharing and exporting it.",
+  "f": "Module 1–2 basics."
+ },
+ "Bonus17_CyberChef_for_Analysts": {
+  "l": [
+   "How recipes work",
+   "Which operations analysts use most",
+   "How Magic guesses encodings",
+   "How to share IOCs safely"
+  ],
+  "a": [
+   "Decode Base64, hex and gzip",
+   "Use Magic on unknown strings",
+   "Extract URLs and IPs from text",
+   "Identify file types and hashes"
+  ],
+  "y": "Encoded strings appear in almost every alert. CyberChef turns them into readable text in seconds — without running anything.",
+  "f": "Module 1–2 basics."
+ },
+ "Bonus18_VirusTotal_and_Sandboxes": {
+  "l": [
+   "Why you check hashes before uploading",
+   "How to read detection ratios",
+   "What a sandbox report shows",
+   "How to extract IOCs"
+  ],
+  "a": [
+   "Check a hash, domain or IP",
+   "Pivot through relations",
+   "Read processes, network and ATT&CK in a sandbox",
+   "Scan a URL safely"
+  ],
+  "y": "Every phishing and malware alert ends with 'is this bad?'. These tools answer in minutes — if you use them safely.",
+  "f": "Module 1–2 basics."
+ },
+ "Bonus19_Velociraptor_Fundamentals": {
+  "l": [
+   "How Velociraptor works",
+   "What artifacts are",
+   "How VQL queries look",
+   "When to collect vs hunt"
+  ],
+  "a": [
+   "Find and label clients",
+   "Run a triage collection",
+   "Write a simple VQL query",
+   "Hunt one question across the fleet"
+  ],
+  "y": "When the EDR is missing or limited, Velociraptor gives you deep, fast evidence from every endpoint — free and open source.",
+  "f": "Module 1–2 basics."
+ },
+ "Bonus20_YARA_Fundamentals": {
+  "l": [
+   "How a rule matches",
+   "Which strings make a good rule",
+   "How conditions narrow matches",
+   "How to avoid false positives"
+  ],
+  "a": [
+   "Read any YARA rule",
+   "Write a simple family rule",
+   "Scan folders and memory dumps",
+   "Test rules against clean files"
+  ],
+  "y": "YARA is used by EDRs, sandboxes, VirusTotal and DFIR tools. One good rule finds every copy of a malware family — even renamed.",
+  "f": "Module 1–2 basics."
+ },
+ "Bonus21_Sigma_Fundamentals": {
+  "l": [
+   "How logsource and detection work",
+   "How conditions combine selections",
+   "How backends and pipelines convert",
+   "Where to find rules"
+  ],
+  "a": [
+   "Read and write a Sigma rule",
+   "Convert it to SPL, KQL and Lucene",
+   "Run community rules on logs",
+   "Tune false positives"
+  ],
+  "y": "Sigma is the common language for detections. Community rules cover most ATT&CK techniques — and you can port them to any SIEM.",
+  "f": "Module 1–2 basics."
+ },
+ "Bonus22_Volatility_Memory_Forensics": {
+  "l": [
+   "What memory holds that disk does not",
+   "Which plugins answer which questions",
+   "How to spot hidden or injected code",
+   "How to extract evidence"
+  ],
+  "a": [
+   "Identify the OS and list processes",
+   "Read pstree and command lines",
+   "Find network connections",
+   "Use malfind and YARA on dumps"
+  ],
+  "y": "Modern malware often lives only in memory. Volatility is the free standard for reading a memory image.",
+  "f": "Module 1–2 basics."
+ },
+ "Bonus23_KAPE_and_Timeline_Explorer": {
+  "l": [
+   "Why triage beats full images for speed",
+   "How targets and modules differ",
+   "Which parser reads which artifact",
+   "How to filter a timeline"
+  ],
+  "a": [
+   "Run a triage collection",
+   "Parse artifacts to CSV",
+   "Filter and group in Timeline Explorer",
+   "Build a short incident timeline"
+  ],
+  "y": "A full disk image takes hours. KAPE collects the files that matter in minutes, and EZ tools turn them into reviewable timelines.",
+  "f": "Module 1–2 basics."
+ },
+ "Bonus24_Nmap_for_SOC_Analysts": {
+  "l": [
+   "When and where scanning is allowed",
+   "What each scan type does",
+   "How to read results",
+   "How to detect change with ndiff"
+  ],
+  "a": [
+   "Plan an authorised scan",
+   "Discover hosts and open ports",
+   "Identify services and versions",
+   "Compare scans to find new exposure"
+  ],
+  "y": "SOC analysts use Nmap to check exposure, confirm alerts and spot changes. It also teaches you what scans look like in your logs.",
+  "f": "Module 1–2 basics."
+ },
+ "Bonus25_SOAR_Let_the_Robot_Do_It": {
+  "l": [
+   "What orchestration and automation mean",
+   "How a playbook is built",
+   "Which SOAR tools exist",
+   "Which steps need a person"
+  ],
+  "a": [
+   "Draw a phishing playbook",
+   "Read a workflow in Shuffle",
+   "Find a broken step",
+   "Choose a tool for a team"
+  ],
+  "y": "A SOC gets the same alert 50 times a day. A playbook does the boring part in seconds, and always in the same way.",
+  "f": "Bonus 01 (scripts) and Bonus 15 (cases)."
+ },
+ "Bonus26_EDR_and_XDR_Other_Names": {
+  "l": [
+   "The difference between AV, EDR, XDR, MDR",
+   "What every EDR console has",
+   "Which product calls it what",
+   "How isolation works"
+  ],
+  "a": [
+   "Read a process tree in Falcon",
+   "Read a storyline in SentinelOne",
+   "Find the same button in five tools",
+   "Check if the sensors are healthy"
+  ],
+  "y": "Not every company has Microsoft Defender. If you know one EDR, you can work with all of them after a week.",
+  "f": "Bonus 10 (Defender for Endpoint) and Bonus 11 (Sysmon)."
+ },
+ "Bonus27_More_SIEMs_and_Log_Pipelines": {
+  "l": [
+   "Which other SIEMs exist",
+   "What a pipeline does",
+   "What Fluent Bit, Cribl and Kafka are for",
+   "Where logs get lost"
+  ],
+  "a": [
+   "Send a log with syslog",
+   "Read a pipeline file",
+   "Drop noise before you pay",
+   "Find a gap in the data"
+  ],
+  "y": "A SIEM is only as good as the logs that arrive. Most \"the rule does not work\" problems are pipeline problems.",
+  "f": "Bonus 05 to 09 (the big SIEMs)."
+ },
+ "Bonus28_Firewall_WAF_Proxy_and_Packet_Tools": {
+  "l": [
+   "What firewall, IPS, WAF and proxy do",
+   "How to read a traffic log",
+   "What a rule table looks like",
+   "When to use tcpdump or Arkime"
+  ],
+  "a": [
+   "Read a FortiGate line",
+   "Find a dangerous rule",
+   "Explain a WAF block",
+   "Take a small capture"
+  ],
+  "y": "Every investigation asks one question to the network team: was it allowed or blocked? You should be able to read the answer yourself.",
+  "f": "Bonus 04 (Wireshark) and Bonus 13 (Suricata)."
+ },
+ "Bonus29_E_mail_Security_Tools": {
+  "l": [
+   "Where a mail is checked",
+   "What SPF, DKIM and DMARC prove",
+   "Which mail tools exist",
+   "What to do after a click"
+  ],
+  "a": [
+   "Read a mail header",
+   "Check a domain with dig",
+   "Use message trace",
+   "Write an answer to the user"
+  ],
+  "y": "Most attacks begin with a mail. And most of the tickets of a junior analyst are: \"Is this mail dangerous?\"",
+  "f": "Bonus 17 (CyberChef) and Bonus 18 (VirusTotal)."
+ },
+ "Bonus30_Look_up_and_Threat_Intel_Tools": {
+  "l": [
+   "Which page answers which question",
+   "What a score really means",
+   "What Shodan shows about you",
+   "How OpenCTI joins the dots"
+  ],
+  "a": [
+   "Check one address in two minutes",
+   "Read a Shodan result",
+   "Search certificates of your domain",
+   "Write a clean verdict"
+  ],
+  "y": "You get an address and must say in two minutes: is it bad, is it only noise, or is it our own supplier?",
+  "f": "Bonus 16 (MISP) and Bonus 18 (VirusTotal)."
+ },
+ "Bonus31_Vulnerability_Scanners": {
+  "l": [
+   "How a scanner works",
+   "What CVE, CVSS, EPSS and KEV say",
+   "Which scanners exist",
+   "How to follow a fix"
+  ],
+  "a": [
+   "Read a Nessus result",
+   "Sort findings by real risk",
+   "Explain \"with login\" scans",
+   "Write a fix ticket"
+  ],
+  "y": "A scan of a small company gives 3,000 findings. The skill is not the scan. The skill is to choose the first ten.",
+  "f": "Bonus 24 (Nmap)."
+ },
+ "Bonus32_Windows_and_Linux_Host_Tools": {
+  "l": [
+   "The best Sysinternals tools",
+   "How to ask 500 PCs one question",
+   "Linux tools for a first look",
+   "How to protect SSH"
+  ],
+  "a": [
+   "Find a strange program",
+   "Read Autoruns",
+   "Write one osquery question",
+   "Read a fail2ban log"
+  ],
+  "y": "Sometimes there is no EDR. Then you sit in front of the machine and must answer: what is running here, and why?",
+  "f": "Bonus 11 (Sysmon and Event Viewer)."
+ },
+ "Bonus33_Forensic_Tools_Disk_and_Timeline": {
+  "l": [
+   "How to make a clean copy",
+   "What Autopsy shows",
+   "What a super timeline is",
+   "How to read event logs fast"
+  ],
+  "a": [
+   "Check a hash of an image",
+   "Find deleted files in Autopsy",
+   "Read a timeline",
+   "Use Hayabusa on a folder"
+  ],
+  "y": "An alert says that something happened. Forensics says what, when, and in which order, so that a judge can believe it.",
+  "f": "Bonus 22 (Volatility) and Bonus 23 (KAPE)."
+ },
+ "Bonus34_Identity_Tools_AD_Entra_ID_Okta_PAM": {
+  "l": [
+   "What AD, Entra ID and Okta do",
+   "Which logins are strange",
+   "What a PAM tool is for",
+   "How to check the health of an AD"
+  ],
+  "a": [
+   "Read a sign-in log",
+   "Spot MFA fatigue",
+   "Explain a vault",
+   "Find old admin accounts"
+  ],
+  "y": "Today thieves do not break in. They log in. So the login log is the most important log of all.",
+  "f": "Bonus 06 (Sentinel) and Bonus 11 (Event Viewer)."
+ },
+ "Bonus35_Cloud_Security_Tools": {
+  "l": [
+   "Who is responsible for what",
+   "Where cloud logs are",
+   "What CSPM and CWPP mean",
+   "How to read a CloudTrail event"
+  ],
+  "a": [
+   "Read a CloudTrail line",
+   "Understand a GuardDuty finding",
+   "Run Prowler",
+   "Read a Falco alarm"
+  ],
+  "y": "In the cloud one wrong click can show a million files to the world. And one stolen key can cost more than a car.",
+  "f": "Bonus 06 (Sentinel)."
+ },
+ "Bonus36_Traps_and_Data_Protection": {
+  "l": [
+   "What a honeypot is",
+   "Which trap fits where",
+   "How DLP finds a card number",
+   "How labels work"
+  ],
+  "a": [
+   "Make a canary token",
+   "Read a T-Pot dashboard",
+   "Understand a DLP alarm",
+   "Write a fair DLP rule"
+  ],
+  "y": "A trap has almost no false alarms: nobody has a good reason to touch it. And DLP watches the thing that thieves really want: data.",
+  "f": "Bonus 28 (firewall, proxy) and Bonus 34 (identity)."
+ },
+ "Bonus37_Tickets_Monitoring_and_On_call": {
+  "l": [
+   "How a ticket lives",
+   "What SLA, MTTD and MTTR are",
+   "What monitoring tools show",
+   "How on-call works"
+  ],
+  "a": [
+   "Write a clear ticket",
+   "Read a Grafana panel",
+   "Hand over a shift",
+   "Calculate MTTR"
+  ],
+  "y": "You will spend more time in the ticket system than in the SIEM. A good ticket saves an hour for the next person.",
+  "f": "Bonus 15 (cases)."
+ },
+ "Bonus38_AI_Tools_in_the_SOC": {
+  "l": [
+   "Where AI helps an analyst",
+   "Where it makes mistakes",
+   "What data may go in",
+   "What prompt injection is"
+  ],
+  "a": [
+   "Write a good question",
+   "Check an AI summary",
+   "Hide private data first",
+   "Say no to a wrong answer"
+  ],
+  "y": "Your tools have an AI button now. It saves an hour, if you check it. If you do not check it, it costs a day.",
+  "f": "Bonus 05 to 10. First learn to do it yourself, then let AI help."
+ },
+ "Bonus39_The_Big_Tool_Map": {
+  "l": [
+   "The 18 families of tools",
+   "Which session explains which tool",
+   "What is free",
+   "What employers ask for"
+  ],
+  "a": [
+   "Choose a tool for a question",
+   "Build a lab without money",
+   "Make a learning plan",
+   "Explain a tool in one sentence"
+  ],
+  "y": "More than 150 tool names in 39 sessions. Nobody knows them all. A good analyst knows which FAMILY answers the question.",
+  "f": "You can use this session first, as a map, or last, as a review."
+ }
+}

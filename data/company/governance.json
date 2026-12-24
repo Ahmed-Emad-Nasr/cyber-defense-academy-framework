@@ -1760,6 +1760,19 @@
    ]
   },
   {
+   "id": "chg-22904",
+   "ticket": "CHG-22904",
+   "summary": "The field TransmittedServices is filled when a service works in the name of a user. The web shop may do this for SRV-SQL-02 and only there (CHG-22904), and that is exactly what happened.",
+   "requester": "per-a-helmy",
+   "approver": "per-cio",
+   "approverSrc": "assigned",
+   "status": "completed",
+   "risk": "medium",
+   "records": [
+    "scenario-s57"
+   ]
+  },
+  {
    "id": "chg-2291",
    "ticket": "CHG-2291",
    "summary": "Match the change ticket CHG-2291.",
@@ -1769,7 +1782,8 @@
    "status": "completed",
    "risk": "medium",
    "records": [
-    "case-pa006"
+    "case-pa006",
+    "case-pk05"
    ]
   },
   {
@@ -1825,6 +1839,19 @@
    ]
   },
   {
+   "id": "chg-2310",
+   "ticket": "CHG-2310",
+   "summary": "CHG-2310, \"extra DC for the recovery\"",
+   "requester": "per-a-helmy",
+   "approver": "per-cio",
+   "approverSrc": "assigned",
+   "status": "completed",
+   "risk": "medium",
+   "records": [
+    "case-sp05"
+   ]
+  },
+  {
    "id": "chg-23101",
    "ticket": "CHG-23101",
    "summary": "The reported message comes from the approved phishing-simulation platform (CHG-23101). h.wahba reported it without clicking — the outcome the exercise wants.",
@@ -1861,6 +1888,58 @@
    "risk": "medium",
    "records": [
     "scenario-s54"
+   ]
+  },
+  {
+   "id": "chg-2322",
+   "ticket": "CHG-2322",
+   "summary": "Firmware update, change CHG-2322",
+   "requester": "per-a-helmy",
+   "approver": "per-cio",
+   "approverSrc": "assigned",
+   "status": "completed",
+   "risk": "medium",
+   "records": [
+    "case-nq02"
+   ]
+  },
+  {
+   "id": "chg-23310",
+   "ticket": "CHG-23310",
+   "summary": "LLMNR is still on in the Cairo office. It is switched off in December (CHG-23310).",
+   "requester": "per-a-helmy",
+   "approver": "per-cio",
+   "approverSrc": "assigned",
+   "status": "completed",
+   "risk": "medium",
+   "records": [
+    "scenario-s56"
+   ]
+  },
+  {
+   "id": "chg-23377",
+   "ticket": "CHG-23377",
+   "summary": "Migration of the old company domain: svc_admt on SRV-MIG-01 writes SID history until 31 December (CHG-23377).",
+   "requester": "per-a-helmy",
+   "approver": "per-cio",
+   "approverSrc": "assigned",
+   "status": "completed",
+   "risk": "high",
+   "records": [
+    "scenario-s59"
+   ]
+  },
+  {
+   "id": "chg-23402",
+   "ticket": "CHG-23402",
+   "summary": "GPO 'Printer Mapping' is changed this morning by adm.print from PAW-02 (CHG-23402).",
+   "requester": "per-a-helmy",
+   "approver": "per-cio",
+   "approverSrc": "assigned",
+   "status": "completed",
+   "risk": "medium",
+   "records": [
+    "scenario-s60"
    ]
   },
   {

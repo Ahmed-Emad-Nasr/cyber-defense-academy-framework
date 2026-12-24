@@ -6,6 +6,7 @@
  * renderer only after the case is closed / the scenario is finished. Everything here is either visible in the
  * record already or comes from the company model (CMDB, organisation, playbooks).
  */
+import { alignCases } from "../practice/clock.ts";
 import type { Registry, Entity } from "../entities/registry.ts";
 import { TYPE_INFO, alertEntityId, caseEntityId } from "../entities/registry.ts";
 export { entityPathOf } from "../entities/registry.ts";
@@ -138,7 +139,9 @@ export function buildSummaries(d: Record<string, any>, reg: Registry) {
   /* ---------------- cases ---------------- */
   const TB: Record<number, number> = { 0: 8, 1: 6, 2: 10, 3: 15 }; // CaseDesk timebox per tier (minutes)
   const cases: Record<string, Summary> = {};
-  for (const o of d["cases/_order.json"].files) for (const c of d[`cases/${o.file}.json`]) {
+  /* same calendar as SentinelDesk: the summary and the alert show the same date */
+  const dated = alignCases(d["cases/_order.json"].files.flatMap((o: any) => d[`cases/${o.file}.json`]) as any[], (c: any) => { const m = String(c.alert.find((p: any) => /^TIME$/i.test(p[0]))?.[1] ?? "").match(/(\d{4}-\d\d-\d\d)[ T](\d\d:\d\d(?::\d\d)?)/); return m ? Date.parse(`${m[1]}T${m[2].length === 5 ? m[2] + ":00" : m[2]}Z`) : undefined; });
+  for (const c of dated) {
     const id = caseEntityId(c.id);
     const tf = String(c.alert.find((p: any) => /^(TIME|WINDOW|PERIOD)$/i.test(p[0]))?.[1] ?? "");
     const pool = [tf, ...c.alert.map((p: any) => String(p[1] ?? "")), ...(c.view?.rows ?? []).map((r: any) => r.map(String).join(" ")), ...(c.raw ?? []).map(String), ...(c.view?.lines ?? []).map(String)];

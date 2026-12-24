@@ -1,0 +1,24 @@
+---
+/** The case library: full cases on top, then every single case with search, level and verdict. */
+import Base from "../layouts/Base.astro";
+import { caseData, VERDICT, levelOf, deskLink } from "../lib/nav/casefiles.ts";
+const { all, files } = caseData(); const AD = files.filter(f => f.ad), OT = files.filter(f => !f.ad);
+const isAD = (c: any) => /Active Directory|\(AD:/.test(c.cat) || /Kerbero|krbtgt|DCSync|domain controller|Group Policy|NTLM|LDAP|LAPS/i.test(`${c.title} ${c.why} ${c.rule}`);
+const cats = new Map<string, any[]>(); for (const c of all) { const k = c.cat.replace(/ \(.*/, ""); cats.set(k, [...(cats.get(k) ?? []), c]); }
+const order = [...cats].sort((a, b) => Number(/^Operation/.test(a[0])) - Number(/^Operation/.test(b[0])));
+const slug = new Map(files.flatMap(f => f.steps.map((s: any, i: number) => [s.id, `casefile/${f.slug}.html#step-${i + 1}`])));
+---
+<Base title="Case library" root="" wide description={`${all.length} SOC cases with evidence and a worked answer: ${files.length} full intrusions, Active Directory attacks, phishing, cloud, ransomware, false positives.`}>
+  <link rel="stylesheet" href="assets/learn.css">
+  <h1>Case library</h1>
+  <p class="ln-lead">{all.length} cases. A full case follows one intruder from the first alert to the report. A single case is one alert with its evidence and a worked answer.</p>
+  {[[`Active Directory, from the first alert to the recovery`, AD], ["More full cases", OT]].map(([t, L]: any) => <section class="cl-sec"><h2>{t}</h2><div class={`cl-full n${L.length}`}>{L.map((f: any) => <a href={`casefile/${f.slug}.html`} data-slug={f.slug}><b>{f.name}</b><span class="d">{f.brief}</span><ol aria-hidden="true">{f.steps.map((s: any) => <li class={s.sev.toLowerCase()}></li>)}</ol><span class="m">{f.steps.length} steps · {f.level}</span></a>)}</div></section>)}
+  <section class="cl-sec"><h2>Single cases</h2>
+  <div class="ln-bar"><label class="ln-q"><span class="sr-only">Search the cases</span><input id="q" type="search" placeholder="Search, for example ransomware, OAuth, T1558" autocomplete="off"></label>
+    <div class="ln-chips" role="group" aria-label="Filter"><button type="button" data-m="" aria-pressed="true">All</button>{["Fresher", "L1", "L2", "L3"].map(l => <button type="button" data-m={l} aria-pressed="false">{l}</button>)}<button type="button" data-m="AD" aria-pressed="false">Active Directory</button><button type="button" data-m="calm" aria-pressed="false">Not an attack</button></div></div>
+  <p class="ln-n" role="status"><span id="n">{all.length} cases</span></p>
+  <div id="list">{order.map(([k, L]) => <div class="ln-cg cl-cat"><h3>{k} <span>{L.length}</span></h3><ul>{L.map((c: any) => <li data-m={`${levelOf(c)}${isAD(c) ? " AD" : ""}${["FP", "BTP", "DUP", "GAP", "POL"].includes(c.verdict[0]) ? " calm" : ""}`}><a href={slug.get(c.id) ?? deskLink(c.id)}>{c.title}</a><span class={`sev ${c.sev.toLowerCase()}`}>{c.sev[0] + c.sev.slice(1).toLowerCase()}</span><span class="lv">{levelOf(c)}</span><span class="sr-only">{c.id} {(c.mitre ?? []).join(" ")}</span></li>)}</ul></div>)}</div>
+  <p id="none" hidden>No case matches. Try another word.</p></section>
+  <script is:inline src="assets/learn.js"></script>
+  <script is:inline>CDA_LEARN_PAGE("cases")</script>
+</Base>

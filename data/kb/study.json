@@ -1125,6 +1125,233 @@
      }
     ]
    ]
+  },
+  "eCIR": {
+   "name": "Certified Incident Responder",
+   "by": "INE Security",
+   "url": "https://ine.com/newsroom/press-release-ecir-certification-launch",
+   "exam": "Practical: you investigate incidents in Splunk and ELK and with packet captures. Check the current format with INE before you book.",
+   "domains": [
+    [
+     "Threat Detection & SIEM Operations",
+     {
+      "cats": [
+       "IR: SIEM, Flows & Enterprise IR"
+      ],
+      "q": [
+       "Q01",
+       "Q04",
+       "Q08",
+       "Q09",
+       "Q10",
+       "Q13",
+       "Q14",
+       "Q15"
+      ],
+      "decks": [
+       "syntax",
+       "events"
+      ]
+     }
+    ],
+    [
+     "Active Directory attacks (extra focus)",
+     {
+      "cats": [
+       "Active Directory",
+       "Identity & Active Directory",
+       "Active Directory Deep Dive",
+       "Identity & Access Triage",
+       "Lateral Movement"
+      ],
+      "q": [
+       "Q10",
+       "S07"
+      ],
+      "h": [
+       "H03",
+       "H09",
+       "H12",
+       "H22",
+       "H23"
+      ]
+     }
+    ],
+    [
+     "Endpoint & Network Analysis",
+     {
+      "cats": [
+       "Windows Threat Hunting",
+       "Network, C2 & DNS",
+       "Endpoint & Malware",
+       "IR: Network Attacks on the Wire",
+       "IR: Host Compromise & Post-Exploitation"
+      ],
+      "q": [
+       "Q11",
+       "Q12",
+       "Q16",
+       "Q17"
+      ],
+      "h": [
+       "H18",
+       "H19",
+       "H24"
+      ],
+      "d": [
+       "D5"
+      ]
+     }
+    ],
+    [
+     "Digital Forensics & Evidence-Based Analysis",
+     {
+      "cats": [
+       "DFIR Artefacts"
+      ],
+      "h": [
+       "H14",
+       "H15",
+       "H16"
+      ],
+      "d": [
+       "D1",
+       "D2",
+       "D3",
+       "D4"
+      ]
+     }
+    ],
+    [
+     "Threat Intelligence & Attribution",
+     {
+      "cats": [
+       "Packets, Sandboxes & Threat Intel"
+      ],
+      "h": [
+       "H13"
+      ],
+      "decks": [
+       "attack",
+       "gloss"
+      ]
+     }
+    ],
+    [
+     "Reporting & Communication",
+     {
+      "cats": [
+       "Incident Command & Hard Calls"
+      ]
+     }
+    ]
+   ]
+  },
+  "eCTHP": {
+   "name": "Certified Threat Hunting Professional",
+   "by": "INE Security",
+   "url": "https://ine.com/newsroom/ine-security-launches-updated-certified-threat-hunting-professional-ecthp-cybersecurity-certification",
+   "exam": "Practical: you hunt in a lab with Splunk, ELK and Wireshark. Check the current format and weights with INE before you book.",
+   "domains": [
+    [
+     "Threat Hunting Methodology",
+     {
+      "h": [
+       "H01",
+       "H04",
+       "H07"
+      ],
+      "decks": [
+       "gloss"
+      ]
+     }
+    ],
+    [
+     "Threat Hunting Strategies",
+     {
+      "h": [
+       "H08",
+       "H11",
+       "H13",
+       "H16"
+      ],
+      "decks": [
+       "attack"
+      ]
+     }
+    ],
+    [
+     "Cyber Threat Intelligence",
+     {
+      "cats": [
+       "Threat Hunting: Intel-Driven Hunts",
+       "Packets, Sandboxes & Threat Intel"
+      ],
+      "h": [
+       "H13"
+      ]
+     }
+    ],
+    [
+     "Network Threat Hunting",
+     {
+      "cats": [
+       "Threat Hunting: Network Hunts",
+       "Network, C2 & DNS"
+      ],
+      "q": [
+       "Q11",
+       "Q12",
+       "Q13",
+       "Q19"
+      ],
+      "h": [
+       "H18",
+       "H19",
+       "H20",
+       "H21",
+       "H24"
+      ],
+      "d": [
+       "D5"
+      ]
+     }
+    ],
+    [
+     "Endpoint Threat Hunting",
+     {
+      "cats": [
+       "Threat Hunting: Endpoint & SIEM Hunts",
+       "Windows Threat Hunting",
+       "Evasion & Stealthy Persistence"
+      ],
+      "q": [
+       "Q15",
+       "Q16",
+       "Q17",
+       "Q23"
+      ],
+      "h": [
+       "H02",
+       "H12",
+       "H14",
+       "H15",
+       "H16",
+       "H17",
+       "H22",
+       "H23"
+      ],
+      "d": [
+       "D1",
+       "D2",
+       "D3"
+      ],
+      "decks": [
+       "events"
+      ]
+     }
+    ]
+   ]
   }
  },
  "links": [

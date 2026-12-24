@@ -11,7 +11,7 @@ import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import { QE } from "../lib/query-engine/index.ts";
 import { decodeRow } from "../lib/logs/rows.ts";
 import { scoreSummary } from "../lib/summary/score.ts";
-import { realisticMix, followOns, impacts, riskOf, tickets as ticketsOf, interview, entitiesOf, slaState, type FollowOn } from "../lib/practice/world.ts";
+import { realisticMix, adQueue, followOns, impacts, riskOf, tickets as ticketsOf, interview, entitiesOf, slaState, type FollowOn } from "../lib/practice/world.ts";
 import { MyData, Tickets, Identity, Network, Incident, InjectInbox, ContactUser, Escalate, TuneRule, Replay, ProgressExtras, Certificate, ArHelp, outageActive } from "./SentinelWorld.tsx";
 import { AssetInventory, AdsLibrary, RiskRegister } from "./Workspace.tsx";
 import { QueryLab, Hunts, DfirLab, Flashcards, KnowledgeBase, StudyPlan, StartHere, FlagDialog, ReportDialog, CallDrill, useCoach, coachUsed } from "./Labs.tsx";
@@ -105,7 +105,7 @@ function useCD(need: boolean) {
   useEffect(() => { if (!need || ok) return; const s = document.createElement("script"); s.src = (w.CDA_ROOT ?? "") + "assets/data/practice-cd.js"; s.onload = () => setOk(true); document.head.appendChild(s); }, [need]);
   return ok ? w.CDA_PRACTICE_CD : null;
 }
-const isAllMode = (mode: string) => mode === "all" || mode === "mix";
+const isAllMode = (mode: string) => mode === "all" || mode === "mix" || mode === "ad";
 const withLab = (mode: string) => isAllMode(mode) || mode.startsWith("CD-");
 function rowsFor(est: any, mode: string): Row[] {
   const key = "__rows_" + mode; if (est[key]) return est[key];
@@ -165,7 +165,7 @@ export function PracticeApp({ P, soc }: { P: any; soc: any }) {
   const [view, arg] = route.split("/") as [View, string | undefined];
   const scen = isAllMode(st.mode) ? null : P.scenarios.find((s: any) => s.id === st.mode);
   const simNow = scen && !scen.queue && st.shiftStart ? Date.parse(scen.start) + (now - st.shiftStart) * st.speed : null;
-  const base0: PAlert[] = useMemo(() => (scen ? P.alerts.filter((a: PAlert) => a.sc === scen.id) : st.mode === "mix" ? realisticMix(P.alerts) : P.alerts), [st.mode]);
+  const base0: PAlert[] = useMemo(() => (scen ? P.alerts.filter((a: PAlert) => a.sc === scen.id) : st.mode === "mix" ? realisticMix(P.alerts) : st.mode === "ad" ? adQueue(P.alerts) : P.alerts), [st.mode]);
   /* consequences: missed or late real attacks let the attacker move on (follow-on alerts) */
   const fo: FollowOn[] = useMemo(() => followOns(base0, st as any, simNow, soc?.alertSla), [base0, st.closed, st.contained, st.blocks, simNow === null ? -1 : Math.floor(simNow / 30000)]);
   const pool: PAlert[] = useMemo(() => [...base0, ...fo], [base0, fo]);
@@ -208,6 +208,7 @@ export function PracticeApp({ P, soc }: { P: any; soc: any }) {
             <select value={st.mode} onChange={e => { const m = (e.target as HTMLSelectElement).value; save(s => ({ ...s, mode: m, shiftStart: undefined })); }}>
               <option value="all">Practice — all alerts ({P.alerts.length})</option>
               <option value="mix">Realistic SOC day — 75% benign ({realisticMix(P.alerts).length})</option>
+              <option value="ad">eCIR focus — Active Directory attacks ({adQueue(P.alerts).length})</option>
               <optgroup label="CaseDesk queues">{P.scenarios.filter((s: any) => s.queue).map((s: any) => <option value={s.id}>{s.title}</option>)}</optgroup>
               <optgroup label="Live shifts (scenarios against the clock)">{P.scenarios.filter((s: any) => !s.queue).map((s: any) => <option value={s.id}>Shift {s.id} · {s.title}</option>)}</optgroup>
             </select>

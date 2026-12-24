@@ -269,8 +269,9 @@ const S = {
 /* onboarded = policy expectation minus real-world gaps: stated ones, end-of-support OS, and a few deterministic ones */
 const LOG_GAPS: Record<string, string[]> = { "KIOSK-PRINT-1": ["ls-winsec", "ls-sysmon", "ls-av", "ls-dlp"], "WS-DES-02": ["ls-av", "ls-dlp"], "WS-PRN-01": ["ls-av", "ls-sysmon"], "CAM-NVR-01": ["ls-syslog-net"], "PLC-WH-01": ["ls-syslog-net"], "HMI-WH-01": ["ls-syslog-net"] };
 // sources a host demonstrably sends (it produced rows of them): a gap may never contradict the logs
-const COL_REPORTERS: Record<string, [string, string]> = { SecurityEvent: ["Computer", "ls-winsec"], Sysmon: ["Computer", "ls-sysmon"], AVEvents: ["Computer", "ls-av"], DLP: ["Host", "ls-dlp"], LinuxAuth: ["Computer", "ls-linuxauth"], Auditd: ["Computer", "ls-auditd"], WebAccess: ["Computer", "ls-web"], DbAudit: ["Server", "ls-db"] };
+const COL_REPORTERS: Record<string, [string, string]> = { Prefetch: ["Computer", "ls-prefetch"], Amcache: ["Computer", "ls-amcache"], MFT: ["Computer", "ls-mft"], UsnJournal: ["Computer", "ls-usn"], SRUM: ["Computer", "ls-srum"], Autoruns: ["Computer", "ls-autoruns"], DcSecurity: ["Computer", "ls-dcsec"], IIS: ["Computer", "ls-iis"], SecurityEvent: ["Computer", "ls-winsec"], Sysmon: ["Computer", "ls-sysmon"], AVEvents: ["Computer", "ls-av"], DLP: ["Host", "ls-dlp"], LinuxAuth: ["Computer", "ls-linuxauth"], Auditd: ["Computer", "ls-auditd"], WebAccess: ["Computer", "ls-web"], DbAudit: ["Server", "ls-db"] };
 const sends = new Map<string, Set<string>>();
+{ const m = hostByName.get("SRV-MON-01"); if (m) sends.set(m.id, new Set(["ls-zeek-conn", "ls-zeek-dns", "ls-zeek-ssl"])); } // the Zeek sensor
 for (const r of allRows(scenarios, labEstate)) { const cr = COL_REPORTERS[r.table]; if (!cr) continue; const h = hostByName.get(String(r.row[cr[0]] ?? "").toUpperCase()); if (h) (sends.get(h.id) ?? sends.set(h.id, new Set()).get(h.id)!).add(cr[1]); }
 const onboarded = (h: any, cls: string, sub: string): string[] => [...new Set([...expectedLogs(cls, sub, h.os), ...(sends.get(h.id) ?? [])])].filter(l => {
   if (sends.get(h.id)?.has(l)) return true;
@@ -501,6 +502,17 @@ const nat = [
 /* ------------------------------------------------------------------ log sources */
 const COLLECTOR = { wec: H("SRV-WEC-01"), syslog: H("SYSLOG-01"), siem: H("SIEM-01") };
 const LS = [
+  { id: "ls-prefetch", table: "Prefetch", name: "Windows Prefetch (disk trace)", parser: "triage collection → index=disk", transport: "endpoint collection", collector: COLLECTOR.siem, reporter: { column: "Computer" } },
+  { id: "ls-amcache", table: "Amcache", name: "Amcache inventory (disk trace)", parser: "triage collection → index=disk", transport: "endpoint collection", collector: COLLECTOR.siem, reporter: { column: "Computer" } },
+  { id: "ls-mft", table: "MFT", name: "NTFS master file table (disk trace)", parser: "triage collection → index=disk", transport: "endpoint collection", collector: COLLECTOR.siem, reporter: { column: "Computer" } },
+  { id: "ls-usn", table: "UsnJournal", name: "NTFS change journal (disk trace)", parser: "triage collection → index=disk", transport: "endpoint collection", collector: COLLECTOR.siem, reporter: { column: "Computer" } },
+  { id: "ls-srum", table: "SRUM", name: "System resource usage monitor (disk trace)", parser: "triage collection → index=disk", transport: "endpoint collection", collector: COLLECTOR.siem, reporter: { column: "Computer" } },
+  { id: "ls-autoruns", table: "Autoruns", name: "Autoruns collection", parser: "triage collection → index=disk", transport: "endpoint collection", collector: COLLECTOR.siem, reporter: { column: "Computer" } },
+  { id: "ls-zeek-conn", table: "ZeekConn", name: "Zeek conn.log", parser: "Zeek TSV → index=zeek", transport: "syslog", collector: COLLECTOR.syslog, reporter: { fixed: H("SRV-MON-01") } },
+  { id: "ls-zeek-dns", table: "ZeekDns", name: "Zeek dns.log", parser: "Zeek TSV → index=zeek", transport: "syslog", collector: COLLECTOR.syslog, reporter: { fixed: H("SRV-MON-01") } },
+  { id: "ls-zeek-ssl", table: "ZeekSsl", name: "Zeek ssl.log", parser: "Zeek TSV → index=zeek", transport: "syslog", collector: COLLECTOR.syslog, reporter: { fixed: H("SRV-MON-01") } },
+  { id: "ls-dcsec", table: "DcSecurity", name: "Domain controller security log (hunting copy)", parser: "WinEventLog XML", transport: "Windows Event Forwarding", collector: COLLECTOR.wec, reporter: { column: "Computer" } },
+  { id: "ls-iis", table: "IIS", name: "IIS web server log", parser: "W3C → CIM Web", transport: "rsyslog TLS", collector: COLLECTOR.syslog, reporter: { column: "Computer" } },
   { id: "ls-winsec", table: "SecurityEvent", name: "Windows Security event log", parser: "WinEventLog XML → CIM Authentication/Change", transport: "Windows Event Forwarding", collector: COLLECTOR.wec, reporter: { column: "Computer" } },
   { id: "ls-sysmon", table: "Sysmon", name: "Sysmon operational log", parser: "Sysmon XML → CIM Endpoint (process, network, registry, file)", transport: "Windows Event Forwarding", collector: COLLECTOR.wec, reporter: { column: "Computer" } },
   { id: "ls-av", table: "AVEvents", name: "Endpoint antivirus events", parser: "AV JSON → CIM Malware", transport: "EDR/AV manager API", collector: H("EDR-MGR-01"), reporter: { column: "Computer" } },
@@ -568,6 +580,7 @@ inv.ips.sort((a: any, b: any) => a.address.localeCompare(b.address, undefined, {
 const unknownDevices = [
   { name: "WIN-8F2KD", seenIn: ["scenario-s16"], note: "workstation name sent by an external host (203.0.113.121) in failed RDP logons to SRV-RDS-01; attacker-controlled, not a company asset", treatAs: "indicator" },
   { name: "DESKTOP-Q1", seenIn: ["scenario-s16"], note: "default-style workstation name in failed logons; not in the asset register", treatAs: "investigate" },
+  { name: "kali-lab", seenIn: ["scenario-s55"], note: "workstation name written by a foreign device in NTLM validation (4776) against adm-infra; not a company asset", treatAs: "indicator" },
 ];
 const invalidUsernames = [
   { name: "admin", note: "generic name tried in brute force (Windows RDP and Linux SSH); no such account exists" },

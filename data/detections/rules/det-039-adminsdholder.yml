@@ -1,0 +1,30 @@
+id: det-039
+title: Access rights of AdminSDHolder changed
+status: production
+owner: per-soc-de
+version: 1
+severity: critical
+attack: [T1098]
+datasources: [ls-winsec]
+tuned: 2027-12-29
+changelog:
+  - { version: 1, date: 2027-12-29, by: per-soc-de, note: "Created after the Active Directory track (S55 to S60)." }
+logsource: { product: windows, service: security }
+detection:
+  sdholder:
+    EventID: 5136
+    TargetUserName|contains: 'AdminSDHolder'
+  condition: sdholder
+spl: 'index=wineventlog EventID=5136 TargetUserName="*AdminSDHolder*"'
+covers: ["Full control for a marketing user on the template of all admin accounts", "AdminSDHolder"]
+thresholds: { precision: 0.9, recall: 1.0 }
+ads:
+  goal: "Detect a new right on the object whose rights are copied to every protected admin account each hour."
+  strategy: "Event 5136 on CN=AdminSDHolder. The object is almost never changed on purpose."
+  technical: "Needs Audit Directory Service Changes and the default SACL of the domain."
+  blindspots: "Changes written with DCShadow or directly in an offline database."
+  falsepositives: "Exchange or identity products during installation, with a change ticket."
+  validation: "Add and remove a harmless read right in the lab domain; expect one alert."
+  priority: "Critical."
+  response: "Remove the right from AdminSDHolder first, then from the admin accounts; disable the actor."
+  resources: "Playbook: Credential theft and lateral movement. eCIR Active Directory track."

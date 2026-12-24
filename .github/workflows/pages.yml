@@ -44,6 +44,8 @@ jobs:
             dist
             start-offline.cmd
             offline-server.cjs
+            start-offline.sh
+            START-HERE.html
           retention-days: 30
 
   deploy:
@@ -72,3 +74,26 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+  offline-package:
+    if: github.event_name != 'pull_request' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out source (start scripts)
+        uses: actions/checkout@v4
+      - name: Download the built site
+        uses: actions/download-artifact@v4
+        with:
+          name: site-dist
+          path: dist
+      - name: Pack and attach to the release "offline-latest"
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node offline-server.cjs --check
+          zip -qr9 cyber-defense-academy-offline.zip dist START-HERE.html start-offline.cmd start-offline.sh offline-server.cjs LICENSE NOTICE.md
+          gh release view offline-latest >/dev/null 2>&1 || gh release create offline-latest --latest --title "Offline package" --notes "Extract the whole zip, then open START-HERE.html. No internet and no installation needed."
+          gh release upload offline-latest cyber-defense-academy-offline.zip --clobber

@@ -5,7 +5,7 @@
   "industry": "B2B trading and distribution with a customer portal, ERP and logistics",
   "founded": 2009,
   "employees": 640,
-  "modelledPeople": 258,
+  "modelledPeople": 266,
   "hq": "site-hq-cairo",
   "primaryDomain": "corp.example"
  },
@@ -167,7 +167,7 @@
    "code": "ENG",
    "name": "Engineering & Product",
    "head": "per-a-farouk",
-   "modelledHeadcount": 32,
+   "modelledHeadcount": 35,
    "vlan": 6,
    "aliases": [
     "DEV",
@@ -180,7 +180,7 @@
    "code": "SAL",
    "name": "Sales",
    "head": "per-k-nabil",
-   "modelledHeadcount": 17,
+   "modelledHeadcount": 18,
    "vlan": 7,
    "aliases": [
     "SALES"
@@ -224,7 +224,7 @@
    "code": "PRC",
    "name": "Procurement",
    "head": "per-a-soliman",
-   "modelledHeadcount": 18,
+   "modelledHeadcount": 19,
    "vlan": 11,
    "aliases": [
     "PUR"
@@ -235,7 +235,7 @@
    "code": "FAC",
    "name": "Facilities & Reception",
    "head": "per-a-hamed",
-   "modelledHeadcount": 17,
+   "modelledHeadcount": 18,
    "vlan": 12,
    "aliases": [
     "REC",
@@ -248,7 +248,7 @@
    "code": "PRJ",
    "name": "Projects (PMO)",
    "head": "per-a-gamal",
-   "modelledHeadcount": 11,
+   "modelledHeadcount": 13,
    "vlan": 13,
    "aliases": []
   },

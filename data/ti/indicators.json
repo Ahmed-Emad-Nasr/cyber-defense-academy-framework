@@ -1542,6 +1542,43 @@
    ]
   },
   {
+   "id": "ioc-dom-docs-portal-share-example",
+   "type": "domain",
+   "value": "docs-portal-share.example",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s60-106001"
+   ],
+   "src": "ground-truth",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-12-28T07:05:30Z",
+   "lastSeen": "2027-12-28T07:05:30Z",
+   "validUntil": "2028-04-26T07:05:30Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "command-and-control",
+   "sightings": [
+    "S60:Proxy:0",
+    "S60:Proxy:1",
+    "S60:Proxy:2",
+    "S60:Proxy:3",
+    "S60:Proxy:4",
+    "S60:Proxy:5",
+    "S60:Proxy:6",
+    "S60:Proxy:7",
+    "S60:Proxy:8",
+    "S60:Proxy:9",
+    "S60:Proxy:10",
+    "S60:Proxy:11",
+    "S60:Proxy:12"
+   ],
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
    "id": "ioc-dom-docs-sign-review-example",
    "type": "domain",
    "value": "docs-sign-review.example",
@@ -1739,6 +1776,28 @@
    ],
    "feeds": [
     "feed-soc-sightings"
+   ]
+  },
+  {
+   "id": "ioc-dom-fares-update-example",
+   "type": "domain",
+   "value": "fares-update.example",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "case-cg01"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2026-11-10T09:12:40Z",
+   "lastSeen": "2026-11-10T09:12:40Z",
+   "validUntil": "2027-03-10T09:12:40Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "command-and-control",
+   "feeds": [
+    "feed-analyst"
    ]
   },
   {
@@ -2805,6 +2864,68 @@
    "validUntil": "2027-06-30T11:28:05Z",
    "tlp": "TLP:AMBER",
    "killChain": "command-and-control",
+   "sightings": [
+    "LAB:ZeekDns:5",
+    "LAB:ZeekDns:39",
+    "LAB:ZeekDns:56",
+    "LAB:ZeekDns:64",
+    "LAB:ZeekDns:68",
+    "LAB:ZeekDns:95",
+    "LAB:ZeekDns:103",
+    "LAB:ZeekDns:116",
+    "LAB:ZeekDns:124",
+    "LAB:ZeekDns:136",
+    "LAB:ZeekDns:141",
+    "LAB:ZeekDns:146",
+    "LAB:ZeekDns:150",
+    "LAB:ZeekDns:154",
+    "LAB:ZeekDns:167",
+    "LAB:ZeekDns:168",
+    "LAB:ZeekDns:184",
+    "LAB:ZeekDns:187",
+    "LAB:ZeekDns:203",
+    "LAB:ZeekDns:235",
+    "LAB:ZeekDns:391",
+    "LAB:ZeekDns:403",
+    "LAB:ZeekDns:420",
+    "LAB:ZeekDns:427",
+    "LAB:ZeekDns:438",
+    "LAB:ZeekDns:439",
+    "LAB:ZeekDns:445",
+    "LAB:ZeekDns:448",
+    "LAB:ZeekDns:453",
+    "LAB:ZeekDns:469",
+    "LAB:ZeekDns:483",
+    "LAB:ZeekDns:489",
+    "LAB:ZeekSsl:21",
+    "LAB:ZeekSsl:25",
+    "LAB:ZeekSsl:29",
+    "LAB:ZeekSsl:40",
+    "LAB:ZeekSsl:43",
+    "LAB:ZeekSsl:45",
+    "LAB:ZeekSsl:59",
+    "LAB:ZeekSsl:60",
+    "LAB:ZeekSsl:77",
+    "LAB:ZeekSsl:78",
+    "LAB:ZeekSsl:85",
+    "LAB:ZeekSsl:86",
+    "LAB:ZeekSsl:89",
+    "LAB:ZeekSsl:90",
+    "LAB:ZeekSsl:95",
+    "LAB:ZeekSsl:101",
+    "LAB:ZeekSsl:109",
+    "LAB:ZeekSsl:114",
+    "LAB:ZeekSsl:122",
+    "LAB:ZeekSsl:129",
+    "LAB:ZeekSsl:136",
+    "LAB:ZeekSsl:137",
+    "LAB:ZeekSsl:142",
+    "LAB:ZeekSsl:147",
+    "LAB:ZeekSsl:164",
+    "LAB:ZeekSsl:165",
+    "LAB:ZeekSsl:168",
+    "LAB:ZeekSsl:171"
+   ],
    "feeds": [
     "feed-analyst"
    ]
@@ -3880,6 +4001,28 @@
    "feeds": [
     "feed-lab-osint",
     "feed-soc-sightings"
+   ]
+  },
+  {
+   "id": "ioc-dom-shop-events-example",
+   "type": "domain",
+   "value": "shop-events.example",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "case-tf05"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2026-12-09T16:21:10Z",
+   "lastSeen": "2026-12-09T16:21:10Z",
+   "validUntil": "2027-04-08T16:21:10Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "command-and-control",
+   "feeds": [
+    "feed-analyst"
    ]
   },
   {
@@ -5170,6 +5313,50 @@
    ]
   },
   {
+   "id": "ioc-domain-344d703efb8c",
+   "type": "domain",
+   "value": "l.fathy",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s59-105906"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-12-21T08:31:20Z",
+   "lastSeen": "2027-12-21T08:31:20Z",
+   "validUntil": "2028-04-19T08:31:20Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "command-and-control",
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
+   "id": "ioc-domain-45b81e101a81",
+   "type": "domain",
+   "value": "s.tmp",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s60-106008"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-12-28T07:43:20Z",
+   "lastSeen": "2027-12-28T07:43:20Z",
+   "validUntil": "2028-04-26T07:43:20Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "command-and-control",
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
    "id": "ioc-domain-5089abd40865",
    "type": "domain",
    "value": "nxq7.session",
@@ -5207,6 +5394,28 @@
    "firstSeen": "2027-10-18T09:05:10Z",
    "lastSeen": "2027-10-18T09:05:10Z",
    "validUntil": "2028-02-15T09:05:10Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "command-and-control",
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
+   "id": "ioc-domain-b9fa9b724d22",
+   "type": "domain",
+   "value": "ntds.dit",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s59-105905"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-12-21T08:25:40Z",
+   "lastSeen": "2027-12-21T08:25:40Z",
+   "validUntil": "2028-04-19T08:25:40Z",
    "tlp": "TLP:AMBER",
    "killChain": "command-and-control",
    "feeds": [
@@ -9527,6 +9736,28 @@
    ]
   },
   {
+   "id": "ioc-file-09bf6126d6c4",
+   "type": "filename",
+   "value": "u.bat",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s58-105808"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-12-14T08:37:30Z",
+   "lastSeen": "2027-12-14T08:37:30Z",
+   "validUntil": "2028-12-13T08:37:30Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "installation",
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
    "id": "ioc-file-0e0abac0f16e",
    "type": "filename",
    "value": "Chrome_updates.exe",
@@ -9639,6 +9870,28 @@
    ]
   },
   {
+   "id": "ioc-file-2567193ce0f9",
+   "type": "filename",
+   "value": "diag64.exe",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s57-105701"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-12-07T08:03:20Z",
+   "lastSeen": "2027-12-07T08:03:20Z",
+   "validUntil": "2028-12-06T08:03:20Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "installation",
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
    "id": "ioc-file-2eaa166ad34b",
    "type": "filename",
    "value": "HelpConnect.exe",
@@ -9686,6 +9939,28 @@
    ]
   },
   {
+   "id": "ioc-file-37baff335513",
+   "type": "filename",
+   "value": "tscon.exe",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s58-105809"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-12-14T08:43:20Z",
+   "lastSeen": "2027-12-14T08:43:20Z",
+   "validUntil": "2028-12-13T08:43:20Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "installation",
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
    "id": "ioc-file-39b891fa8803",
    "type": "filename",
    "value": "cvx.dll",
@@ -9723,6 +9998,28 @@
    "firstSeen": "2027-04-15T13:04:00Z",
    "lastSeen": "2027-04-15T13:04:00Z",
    "validUntil": "2028-04-14T13:04:00Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "installation",
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
+   "id": "ioc-file-4a52db0b5a64",
+   "type": "filename",
+   "value": "ntdsutil.exe",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s59-105905"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-12-21T08:25:40Z",
+   "lastSeen": "2027-12-21T08:25:40Z",
+   "validUntil": "2028-12-20T08:25:40Z",
    "tlp": "TLP:AMBER",
    "killChain": "installation",
    "feeds": [
@@ -9934,6 +10231,50 @@
    ]
   },
   {
+   "id": "ioc-file-88002c1c383e",
+   "type": "filename",
+   "value": "offer.dll",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s60-106001"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-12-28T07:05:30Z",
+   "lastSeen": "2027-12-28T07:05:30Z",
+   "validUntil": "2028-12-27T07:05:30Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "installation",
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
+   "id": "ioc-file-8aef24c207c9",
+   "type": "filename",
+   "value": "20271214_BH.zip",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s58-105801"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-12-14T08:03:40Z",
+   "lastSeen": "2027-12-14T08:03:40Z",
+   "validUntil": "2028-12-13T08:03:40Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "installation",
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
    "id": "ioc-file-92aaea23f25a",
    "type": "filename",
    "value": "EDR-Freeze_1.0.exe",
@@ -9971,6 +10312,28 @@
    "firstSeen": "2027-04-22T01:05:00Z",
    "lastSeen": "2027-04-22T01:05:00Z",
    "validUntil": "2028-04-21T01:05:00Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "installation",
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
+   "id": "ioc-file-a5901cc80fd1",
+   "type": "filename",
+   "value": "rb.exe",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s55-105501"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-11-23T08:05:30Z",
+   "lastSeen": "2027-11-23T08:05:30Z",
+   "validUntil": "2028-11-22T08:05:30Z",
    "tlp": "TLP:AMBER",
    "killChain": "installation",
    "feeds": [
@@ -10059,6 +10422,28 @@
    "firstSeen": "2027-05-02T11:18:00Z",
    "lastSeen": "2027-05-02T11:18:00Z",
    "validUntil": "2028-05-01T11:18:00Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "installation",
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
+   "id": "ioc-file-b630fdbad85d",
+   "type": "filename",
+   "value": "WmiPrvSE.exe",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s58-105805"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-12-14T08:22:20Z",
+   "lastSeen": "2027-12-14T08:22:20Z",
+   "validUntil": "2028-12-13T08:22:20Z",
    "tlp": "TLP:AMBER",
    "killChain": "installation",
    "feeds": [
@@ -10194,6 +10579,50 @@
    "firstSeen": "2027-04-23T16:05:00Z",
    "lastSeen": "2027-04-23T16:11:00Z",
    "validUntil": "2028-04-22T16:11:00Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "installation",
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
+   "id": "ioc-file-e5818cb8abe1",
+   "type": "filename",
+   "value": "oh.exe",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s57-105704"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-12-07T08:19:20Z",
+   "lastSeen": "2027-12-07T08:19:20Z",
+   "validUntil": "2028-12-06T08:19:20Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "installation",
+   "feeds": [
+    "feed-soc-sightings"
+   ]
+  },
+  {
+   "id": "ioc-file-e9ab8c5b30a5",
+   "type": "filename",
+   "value": "mon.exe",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s57-105709"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-12-07T08:47:20Z",
+   "lastSeen": "2027-12-07T08:47:20Z",
+   "validUntil": "2028-12-06T08:47:20Z",
    "tlp": "TLP:AMBER",
    "killChain": "installation",
    "feeds": [
@@ -11839,6 +12268,34 @@
    ]
   },
   {
+   "id": "ioc-ip-192-0-2-44",
+   "type": "ip",
+   "value": "192.0.2.44",
+   "verdict": "clean",
+   "desc": "",
+   "sources": [
+    "case-nq01"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2026-12-14T08:12:30Z",
+   "lastSeen": "2026-12-14T08:12:30Z",
+   "validUntil": "2027-01-13T08:12:30Z",
+   "tlp": "TLP:AMBER",
+   "killChain": "command-and-control",
+   "sightings": [
+    "S10:WebAccess:467",
+    "LAB:WebAccess:5",
+    "LAB:WebAccess:50",
+    "LAB:WebAccess:666"
+   ],
+   "feeds": [
+    "feed-analyst"
+   ]
+  },
+  {
    "id": "ioc-ip-192-0-2-45",
    "type": "ip",
    "value": "192.0.2.45",
@@ -12430,7 +12887,12 @@
     "S10:WebAccess:688",
     "S10:WebAccess:705",
     "LAB:WebAccess:428",
-    "LAB:WebAccess:743"
+    "LAB:WebAccess:743",
+    "LAB:IIS:15",
+    "LAB:IIS:146",
+    "LAB:IIS:200",
+    "LAB:IIS:363",
+    "LAB:IIS:372"
    ],
    "feeds": [
     "feed-analyst"
@@ -12458,7 +12920,8 @@
     "S10:WebAccess:659",
     "LAB:WebAccess:291",
     "LAB:WebAccess:684",
-    "LAB:WebAccess:774"
+    "LAB:WebAccess:774",
+    "LAB:IIS:364"
    ],
    "feeds": [
     "feed-analyst"
@@ -12603,7 +13066,8 @@
    "sightings": [
     "S37:WebAccess:42",
     "S37:WebAccess:43",
-    "S37:Firewall:31"
+    "S37:Firewall:31",
+    "LAB:IIS:376"
    ],
    "feeds": [
     "feed-lab-osint",
@@ -12620,7 +13084,8 @@
     "case-m02",
     "case-o03",
     "case-cl02",
-    "case-in06"
+    "case-in06",
+    "case-tf04"
    ],
    "src": "observed",
    "synthetic": true,
@@ -12635,7 +13100,10 @@
     "S10:WebAccess:582",
     "S10:WebAccess:715",
     "LAB:WebAccess:279",
-    "LAB:WebAccess:703"
+    "LAB:WebAccess:703",
+    "LAB:IIS:16",
+    "LAB:IIS:437",
+    "LAB:IIS:537"
    ],
    "feeds": [
     "feed-analyst"
@@ -12777,7 +13245,9 @@
    "sightings": [
     "S10:WebAccess:621",
     "S10:WebAccess:625",
-    "LAB:WebAccess:371"
+    "LAB:WebAccess:371",
+    "LAB:IIS:201",
+    "LAB:IIS:533"
    ],
    "feeds": [
     "feed-analyst"
@@ -12890,6 +13360,12 @@
    "validUntil": "2027-08-05T13:41:00Z",
    "tlp": "TLP:AMBER",
    "killChain": "command-and-control",
+   "sightings": [
+    "LAB:IIS:8",
+    "LAB:IIS:75",
+    "LAB:IIS:150",
+    "LAB:IIS:438"
+   ],
    "feeds": [
     "feed-analyst"
    ]
@@ -12916,7 +13392,15 @@
     "S10:WebAccess:700",
     "S20:SigninLogs:23",
     "LAB:WebAccess:426",
-    "LAB:WebAccess:575"
+    "LAB:WebAccess:575",
+    "LAB:IIS:3",
+    "LAB:IIS:140",
+    "LAB:IIS:148",
+    "LAB:IIS:342",
+    "LAB:IIS:421",
+    "LAB:IIS:430",
+    "LAB:IIS:453",
+    "LAB:IIS:456"
    ],
    "feeds": [
     "feed-lab-osint",
@@ -12943,7 +13427,9 @@
    "killChain": "command-and-control",
    "sightings": [
     "S20:SigninLogs:31",
-    "LAB:WebAccess:605"
+    "LAB:WebAccess:605",
+    "LAB:IIS:49",
+    "LAB:IIS:88"
    ],
    "feeds": [
     "feed-lab-osint",
@@ -12980,7 +13466,8 @@
     "S20:SigninLogs:41",
     "S20:SigninLogs:42",
     "LAB:WebAccess:459",
-    "LAB:WebAccess:597"
+    "LAB:WebAccess:597",
+    "LAB:IIS:187"
    ],
    "feeds": [
     "feed-lab-osint",
@@ -13061,7 +13548,9 @@
    "sightings": [
     "S10:WebAccess:593",
     "S10:WebAccess:685",
-    "S10:WebAccess:693"
+    "S10:WebAccess:693",
+    "LAB:IIS:2",
+    "LAB:IIS:19"
    ],
    "feeds": [
     "feed-analyst"
@@ -13087,7 +13576,9 @@
    "killChain": "command-and-control",
    "sightings": [
     "S10:WebAccess:687",
-    "LAB:WebAccess:386"
+    "LAB:WebAccess:386",
+    "LAB:IIS:11",
+    "LAB:IIS:485"
    ],
    "feeds": [
     "feed-analyst"
@@ -13139,7 +13630,10 @@
    "tlp": "TLP:AMBER",
    "killChain": "command-and-control",
    "sightings": [
-    "S26:Sysmon:44"
+    "S26:Sysmon:44",
+    "LAB:IIS:32",
+    "LAB:IIS:406",
+    "LAB:IIS:459"
    ],
    "feeds": [
     "feed-lab-osint",
@@ -13255,7 +13749,8 @@
    "tlp": "TLP:AMBER",
    "killChain": "command-and-control",
    "sightings": [
-    "S21:Firewall:933"
+    "S21:Firewall:933",
+    "LAB:IIS:135"
    ],
    "feeds": [
     "feed-analyst"
@@ -13281,7 +13776,8 @@
    "killChain": "command-and-control",
    "sightings": [
     "S10:WebAccess:801",
-    "LAB:WebAccess:198"
+    "LAB:WebAccess:198",
+    "LAB:IIS:144"
    ],
    "feeds": [
     "feed-analyst"
@@ -13311,7 +13807,13 @@
     "S10:WebAccess:701",
     "LAB:WebAccess:79",
     "LAB:WebAccess:289",
-    "LAB:WebAccess:626"
+    "LAB:WebAccess:626",
+    "LAB:IIS:128",
+    "LAB:IIS:221",
+    "LAB:IIS:323",
+    "LAB:IIS:327",
+    "LAB:IIS:346",
+    "LAB:IIS:355"
    ],
    "feeds": [
     "feed-analyst"
@@ -13422,7 +13924,13 @@
     "LAB:WebAccess:556",
     "LAB:WebAccess:557",
     "LAB:WebAccess:558",
-    "LAB:WebAccess:761"
+    "LAB:WebAccess:761",
+    "LAB:IIS:111",
+    "LAB:IIS:122",
+    "LAB:IIS:159",
+    "LAB:IIS:321",
+    "LAB:IIS:441",
+    "LAB:IIS:534"
    ],
    "feeds": [
     "feed-analyst",
@@ -13453,7 +13961,11 @@
     "LAB:WebAccess:285",
     "LAB:WebAccess:405",
     "LAB:WebAccess:407",
-    "LAB:WebAccess:737"
+    "LAB:WebAccess:737",
+    "LAB:IIS:62",
+    "LAB:IIS:163",
+    "LAB:IIS:334",
+    "LAB:IIS:368"
    ],
    "feeds": [
     "feed-analyst"
@@ -13479,7 +13991,10 @@
    "killChain": "command-and-control",
    "sightings": [
     "S10:WebAccess:779",
-    "LAB:WebAccess:412"
+    "LAB:WebAccess:412",
+    "LAB:IIS:51",
+    "LAB:IIS:124",
+    "LAB:IIS:329"
    ],
    "feeds": [
     "feed-analyst"
@@ -13509,7 +14024,12 @@
     "LAB:WebAccess:49",
     "LAB:WebAccess:366",
     "LAB:WebAccess:373",
-    "LAB:WebAccess:403"
+    "LAB:WebAccess:403",
+    "LAB:IIS:102",
+    "LAB:IIS:207",
+    "LAB:IIS:447",
+    "LAB:IIS:466",
+    "LAB:IIS:505"
    ],
    "feeds": [
     "feed-analyst"
@@ -13537,7 +14057,63 @@
     "S10:WebAccess:671",
     "S40:WebAccess:2",
     "LAB:WebAccess:668",
-    "LAB:WebAccess:754"
+    "LAB:WebAccess:754",
+    "LAB:ZeekConn:7",
+    "LAB:ZeekConn:19",
+    "LAB:ZeekConn:21",
+    "LAB:ZeekConn:24",
+    "LAB:ZeekConn:26",
+    "LAB:ZeekConn:31",
+    "LAB:ZeekConn:36",
+    "LAB:ZeekConn:47",
+    "LAB:ZeekConn:69",
+    "LAB:ZeekConn:70",
+    "LAB:ZeekConn:71",
+    "LAB:ZeekConn:72",
+    "LAB:ZeekConn:86",
+    "LAB:ZeekConn:93",
+    "LAB:ZeekConn:103",
+    "LAB:ZeekConn:121",
+    "LAB:ZeekConn:129",
+    "LAB:ZeekConn:131",
+    "LAB:ZeekConn:133",
+    "LAB:ZeekConn:142",
+    "LAB:ZeekConn:164",
+    "LAB:ZeekConn:167",
+    "LAB:ZeekConn:177",
+    "LAB:ZeekConn:182",
+    "LAB:ZeekConn:185",
+    "LAB:ZeekConn:197",
+    "LAB:ZeekConn:217",
+    "LAB:ZeekConn:228",
+    "LAB:ZeekConn:259",
+    "LAB:ZeekConn:264",
+    "LAB:ZeekConn:284",
+    "LAB:ZeekConn:294",
+    "LAB:ZeekConn:303",
+    "LAB:ZeekConn:304",
+    "LAB:ZeekConn:312",
+    "LAB:ZeekConn:319",
+    "LAB:ZeekConn:324",
+    "LAB:ZeekConn:328",
+    "LAB:ZeekConn:346",
+    "LAB:ZeekConn:355",
+    "LAB:ZeekConn:358",
+    "LAB:ZeekConn:364",
+    "LAB:ZeekConn:367",
+    "LAB:ZeekConn:369",
+    "LAB:ZeekConn:373",
+    "LAB:ZeekConn:393",
+    "LAB:ZeekConn:411",
+    "LAB:ZeekConn:414",
+    "LAB:ZeekConn:434",
+    "LAB:ZeekConn:443",
+    "LAB:ZeekConn:462",
+    "LAB:ZeekConn:471",
+    "LAB:ZeekConn:494",
+    "LAB:ZeekConn:507",
+    "LAB:ZeekConn:526",
+    "LAB:ZeekConn:534"
    ],
    "feeds": [
     "feed-analyst"
@@ -13564,7 +14140,9 @@
    "sightings": [
     "S14:WebAccess:0",
     "S14:WebAccess:1",
-    "S14:WebAccess:2"
+    "S14:WebAccess:2",
+    "LAB:IIS:91",
+    "LAB:IIS:350"
    ],
    "feeds": [
     "feed-lab-osint",
@@ -13594,7 +14172,10 @@
    "killChain": "command-and-control",
    "sightings": [
     "S10:WebAccess:128",
-    "LAB:WebAccess:562"
+    "LAB:WebAccess:562",
+    "LAB:IIS:13",
+    "LAB:IIS:94",
+    "LAB:IIS:499"
    ],
    "feeds": [
     "feed-analyst"
@@ -13618,6 +14199,11 @@
    "validUntil": "2026-12-25T20:02:00Z",
    "tlp": "TLP:AMBER",
    "killChain": "command-and-control",
+   "sightings": [
+    "LAB:IIS:202",
+    "LAB:IIS:394",
+    "LAB:IIS:433"
+   ],
    "feeds": [
     "feed-analyst"
    ]
@@ -13642,7 +14228,12 @@
    "killChain": "command-and-control",
    "sightings": [
     "S35:KubeAudit:59",
-    "S35:KubeAudit:60"
+    "S35:KubeAudit:60",
+    "LAB:IIS:43",
+    "LAB:IIS:194",
+    "LAB:IIS:373",
+    "LAB:IIS:391",
+    "LAB:IIS:515"
    ],
    "feeds": [
     "feed-lab-osint",
@@ -13667,6 +14258,14 @@
    "validUntil": "2027-09-26T12:31:00Z",
    "tlp": "TLP:AMBER",
    "killChain": "command-and-control",
+   "sightings": [
+    "LAB:IIS:77",
+    "LAB:IIS:116",
+    "LAB:IIS:147",
+    "LAB:IIS:431",
+    "LAB:IIS:445",
+    "LAB:IIS:497"
+   ],
    "feeds": [
     "feed-analyst"
    ]
@@ -13793,7 +14392,12 @@
     "S7:SigninLogs:94",
     "S7:SigninLogs:95",
     "LAB:WebAccess:423",
-    "LAB:WebAccess:708"
+    "LAB:WebAccess:708",
+    "LAB:IIS:26",
+    "LAB:IIS:199",
+    "LAB:IIS:385",
+    "LAB:IIS:387",
+    "LAB:IIS:457"
    ],
    "feeds": [
     "feed-analyst",
@@ -13821,7 +14425,9 @@
    "killChain": "command-and-control",
    "sightings": [
     "LAB:WebAccess:355",
-    "LAB:WebAccess:676"
+    "LAB:WebAccess:676",
+    "LAB:IIS:131",
+    "LAB:IIS:414"
    ],
    "feeds": [
     "feed-analyst"
@@ -14416,7 +15022,63 @@
     "S1:Proxy:192",
     "S1:Sysmon:121",
     "LAB:WebAccess:721",
-    "LAB:WebAccess:759"
+    "LAB:WebAccess:759",
+    "LAB:ZeekConn:11",
+    "LAB:ZeekConn:25",
+    "LAB:ZeekConn:29",
+    "LAB:ZeekConn:30",
+    "LAB:ZeekConn:54",
+    "LAB:ZeekConn:68",
+    "LAB:ZeekConn:78",
+    "LAB:ZeekConn:82",
+    "LAB:ZeekConn:87",
+    "LAB:ZeekConn:104",
+    "LAB:ZeekConn:117",
+    "LAB:ZeekConn:127",
+    "LAB:ZeekConn:137",
+    "LAB:ZeekConn:143",
+    "LAB:ZeekConn:159",
+    "LAB:ZeekConn:163",
+    "LAB:ZeekConn:165",
+    "LAB:ZeekConn:175",
+    "LAB:ZeekConn:203",
+    "LAB:ZeekConn:205",
+    "LAB:ZeekConn:231",
+    "LAB:ZeekConn:233",
+    "LAB:ZeekConn:235",
+    "LAB:ZeekConn:241",
+    "LAB:ZeekConn:242",
+    "LAB:ZeekConn:257",
+    "LAB:ZeekConn:265",
+    "LAB:ZeekConn:268",
+    "LAB:ZeekConn:270",
+    "LAB:ZeekConn:273",
+    "LAB:ZeekConn:278",
+    "LAB:ZeekConn:280",
+    "LAB:ZeekConn:285",
+    "LAB:ZeekConn:297",
+    "LAB:ZeekConn:307",
+    "LAB:ZeekConn:313",
+    "LAB:ZeekConn:332",
+    "LAB:ZeekConn:339",
+    "LAB:ZeekConn:347",
+    "LAB:ZeekConn:352",
+    "LAB:ZeekConn:361",
+    "LAB:ZeekConn:366",
+    "LAB:ZeekConn:376",
+    "LAB:ZeekConn:381",
+    "LAB:ZeekConn:388",
+    "LAB:ZeekConn:389",
+    "LAB:ZeekConn:394",
+    "LAB:ZeekConn:401",
+    "LAB:ZeekConn:415",
+    "LAB:ZeekConn:423",
+    "LAB:ZeekConn:424",
+    "LAB:ZeekConn:426",
+    "LAB:ZeekConn:430",
+    "LAB:ZeekConn:435",
+    "LAB:ZeekConn:439",
+    "LAB:ZeekConn:450"
    ],
    "feeds": [
     "feed-analyst",
@@ -14584,6 +15246,68 @@
    "validUntil": "2027-03-03T19:58:00Z",
    "tlp": "TLP:AMBER",
    "killChain": "command-and-control",
+   "sightings": [
+    "LAB:ZeekConn:8",
+    "LAB:ZeekConn:15",
+    "LAB:ZeekConn:17",
+    "LAB:ZeekConn:18",
+    "LAB:ZeekConn:33",
+    "LAB:ZeekConn:43",
+    "LAB:ZeekConn:48",
+    "LAB:ZeekConn:50",
+    "LAB:ZeekConn:53",
+    "LAB:ZeekConn:56",
+    "LAB:ZeekConn:66",
+    "LAB:ZeekConn:83",
+    "LAB:ZeekConn:109",
+    "LAB:ZeekConn:115",
+    "LAB:ZeekConn:120",
+    "LAB:ZeekConn:148",
+    "LAB:ZeekConn:171",
+    "LAB:ZeekConn:173",
+    "LAB:ZeekConn:186",
+    "LAB:ZeekConn:187",
+    "LAB:ZeekConn:195",
+    "LAB:ZeekConn:207",
+    "LAB:ZeekConn:208",
+    "LAB:ZeekConn:209",
+    "LAB:ZeekConn:218",
+    "LAB:ZeekConn:224",
+    "LAB:ZeekConn:226",
+    "LAB:ZeekConn:227",
+    "LAB:ZeekConn:238",
+    "LAB:ZeekConn:240",
+    "LAB:ZeekConn:253",
+    "LAB:ZeekConn:262",
+    "LAB:ZeekConn:289",
+    "LAB:ZeekConn:290",
+    "LAB:ZeekConn:306",
+    "LAB:ZeekConn:318",
+    "LAB:ZeekConn:333",
+    "LAB:ZeekConn:337",
+    "LAB:ZeekConn:348",
+    "LAB:ZeekConn:362",
+    "LAB:ZeekConn:368",
+    "LAB:ZeekConn:392",
+    "LAB:ZeekConn:406",
+    "LAB:ZeekConn:407",
+    "LAB:ZeekConn:409",
+    "LAB:ZeekConn:420",
+    "LAB:ZeekConn:440",
+    "LAB:ZeekConn:445",
+    "LAB:ZeekConn:453",
+    "LAB:ZeekConn:498",
+    "LAB:ZeekConn:506",
+    "LAB:ZeekConn:510",
+    "LAB:ZeekConn:511",
+    "LAB:ZeekConn:515",
+    "LAB:ZeekConn:560",
+    "LAB:ZeekConn:562",
+    "LAB:ZeekConn:567",
+    "LAB:ZeekConn:577",
+    "LAB:ZeekConn:585",
+    "LAB:ZeekConn:590"
+   ],
    "feeds": [
     "feed-analyst"
    ]
@@ -15324,6 +16048,44 @@
    "validUntil": "2027-11-18T15:58:00Z",
    "tlp": "TLP:AMBER",
    "killChain": "command-and-control",
+   "sightings": [
+    "LAB:ZeekConn:726",
+    "LAB:ZeekConn:727",
+    "LAB:ZeekConn:728",
+    "LAB:ZeekConn:729",
+    "LAB:ZeekConn:731",
+    "LAB:ZeekConn:732",
+    "LAB:ZeekConn:733",
+    "LAB:ZeekConn:734",
+    "LAB:ZeekConn:735",
+    "LAB:ZeekConn:736",
+    "LAB:ZeekConn:737",
+    "LAB:ZeekConn:738",
+    "LAB:ZeekConn:739",
+    "LAB:ZeekConn:740",
+    "LAB:ZeekConn:742",
+    "LAB:ZeekConn:743",
+    "LAB:ZeekConn:744",
+    "LAB:ZeekConn:745",
+    "LAB:ZeekConn:746",
+    "LAB:ZeekConn:747",
+    "LAB:ZeekConn:748",
+    "LAB:ZeekConn:749",
+    "LAB:ZeekConn:751",
+    "LAB:ZeekConn:752",
+    "LAB:ZeekConn:753",
+    "LAB:ZeekConn:754",
+    "LAB:ZeekConn:755",
+    "LAB:ZeekConn:756",
+    "LAB:ZeekConn:758",
+    "LAB:ZeekConn:759",
+    "LAB:ZeekConn:760",
+    "LAB:ZeekConn:762",
+    "LAB:ZeekConn:763",
+    "LAB:ZeekConn:764",
+    "LAB:ZeekConn:765",
+    "LAB:ZeekConn:766"
+   ],
    "feeds": [
     "feed-analyst"
    ]
@@ -15939,13 +16701,14 @@
    "verdict": "malicious",
    "desc": "",
    "sources": [
-    "case-pa063"
+    "case-pa063",
+    "case-lg01"
    ],
    "src": "observed",
    "synthetic": true,
    "campaign": null,
    "actor": null,
-   "firstSeen": "2027-09-02T10:05:00Z",
+   "firstSeen": "2026-12-11T20:31:15Z",
    "lastSeen": "2027-09-02T10:05:00Z",
    "validUntil": "2027-10-02T10:05:00Z",
    "tlp": "TLP:AMBER",
@@ -17317,17 +18080,80 @@
    "desc": "",
    "sources": [
     "case-ms01",
-    "case-qn02"
+    "case-qn02",
+    "case-cg01"
    ],
    "src": "observed",
    "synthetic": true,
    "campaign": null,
    "actor": null,
-   "firstSeen": "2027-04-20T02:11:00Z",
+   "firstSeen": "2026-11-10T09:12:40Z",
    "lastSeen": "2027-07-07T04:31:00Z",
    "validUntil": "2027-08-06T04:31:00Z",
    "tlp": "TLP:AMBER",
    "killChain": "command-and-control",
+   "sightings": [
+    "LAB:ZeekConn:95",
+    "LAB:ZeekConn:98",
+    "LAB:ZeekConn:100",
+    "LAB:ZeekConn:105",
+    "LAB:ZeekConn:108",
+    "LAB:ZeekConn:114",
+    "LAB:ZeekConn:119",
+    "LAB:ZeekConn:123",
+    "LAB:ZeekConn:125",
+    "LAB:ZeekConn:128",
+    "LAB:ZeekConn:132",
+    "LAB:ZeekConn:135",
+    "LAB:ZeekConn:138",
+    "LAB:ZeekConn:141",
+    "LAB:ZeekConn:145",
+    "LAB:ZeekConn:149",
+    "LAB:ZeekConn:151",
+    "LAB:ZeekConn:155",
+    "LAB:ZeekConn:158",
+    "LAB:ZeekConn:166",
+    "LAB:ZeekConn:172",
+    "LAB:ZeekConn:178",
+    "LAB:ZeekConn:179",
+    "LAB:ZeekConn:181",
+    "LAB:ZeekConn:184",
+    "LAB:ZeekConn:190",
+    "LAB:ZeekConn:198",
+    "LAB:ZeekConn:201",
+    "LAB:ZeekConn:204",
+    "LAB:ZeekConn:210",
+    "LAB:ZeekConn:212",
+    "LAB:ZeekConn:216",
+    "LAB:ZeekConn:219",
+    "LAB:ZeekConn:222",
+    "LAB:ZeekConn:229",
+    "LAB:ZeekConn:230",
+    "LAB:ZeekConn:234",
+    "LAB:ZeekConn:239",
+    "LAB:ZeekConn:245",
+    "LAB:ZeekConn:246",
+    "LAB:ZeekConn:248",
+    "LAB:ZeekConn:250",
+    "LAB:ZeekConn:254",
+    "LAB:ZeekConn:256",
+    "LAB:ZeekConn:260",
+    "LAB:ZeekConn:263",
+    "LAB:ZeekConn:267",
+    "LAB:ZeekConn:269",
+    "LAB:ZeekConn:272",
+    "LAB:ZeekConn:274",
+    "LAB:ZeekConn:277",
+    "LAB:ZeekConn:281",
+    "LAB:ZeekConn:283",
+    "LAB:ZeekConn:288",
+    "LAB:ZeekConn:291",
+    "LAB:ZeekConn:293",
+    "LAB:ZeekConn:296",
+    "LAB:ZeekConn:302",
+    "LAB:ZeekConn:305",
+    "LAB:ZeekConn:310"
+   ],
    "feeds": [
     "feed-analyst"
    ]
@@ -17797,7 +18623,8 @@
    "killChain": "command-and-control",
    "sightings": [
     "S11:Auditd:9",
-    "S11:Firewall:0"
+    "S11:Firewall:0",
+    "LAB:ZeekConn:601"
    ],
    "feeds": [
     "feed-analyst",
@@ -18071,7 +18898,36 @@
     "S13:Sysmon:180",
     "S13:Sysmon:184",
     "S13:Sysmon:187",
-    "S13:AuditLogs:0"
+    "S13:AuditLogs:0",
+    "LAB:IIS:153",
+    "LAB:IIS:154",
+    "LAB:IIS:155",
+    "LAB:IIS:156",
+    "LAB:IIS:157",
+    "LAB:IIS:158",
+    "LAB:IIS:160",
+    "LAB:IIS:161",
+    "LAB:IIS:162",
+    "LAB:IIS:164",
+    "LAB:IIS:165",
+    "LAB:IIS:166",
+    "LAB:IIS:167",
+    "LAB:IIS:168",
+    "LAB:IIS:169",
+    "LAB:IIS:170",
+    "LAB:IIS:171",
+    "LAB:IIS:172",
+    "LAB:IIS:173",
+    "LAB:IIS:174",
+    "LAB:IIS:175",
+    "LAB:IIS:176",
+    "LAB:IIS:177",
+    "LAB:IIS:178",
+    "LAB:IIS:179",
+    "LAB:IIS:180",
+    "LAB:IIS:181",
+    "LAB:IIS:182",
+    "LAB:IIS:183"
    ],
    "feeds": [
     "feed-analyst",
@@ -18099,6 +18955,28 @@
    "killChain": "command-and-control",
    "feeds": [
     "feed-analyst"
+   ]
+  },
+  {
+   "id": "ioc-path-018430fad66d",
+   "type": "filepath",
+   "value": "C:\\PerfLogs\\x",
+   "verdict": "malicious",
+   "desc": "",
+   "sources": [
+    "alert-s59-105905"
+   ],
+   "src": "observed",
+   "synthetic": true,
+   "campaign": null,
+   "actor": null,
+   "firstSeen": "2027-12-21T08:25:40Z",
+   "lastSeen": "2027-12-21T08:25:40Z",
+   "validUntil": "2028-03-20T08:25:40Z",
+   "tlp": "TLP:AMBER",
+   "killChain": null,
+   "feeds": [
+    "feed-soc-sightings"
    ]
   },
   {

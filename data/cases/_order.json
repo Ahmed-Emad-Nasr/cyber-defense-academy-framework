@@ -32,6 +32,10 @@
   {
    "file": "casedesk_phish100",
    "count": 100
+  },
+  {
+   "file": "casedesk_ops",
+   "count": 43
   }
  ]
 }

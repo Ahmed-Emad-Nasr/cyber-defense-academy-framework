@@ -3,9 +3,11 @@
  * Output: dist/ (open dist/index.html directly, serve it with `npm run preview`, or deploy it to GitHub Pages).
  */
 import fs from "node:fs";
+import crypto from "node:crypto";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { gen, writeServiceWorker, ROOT } from "./gen.ts";
+import { barHtml, tabsHtml } from "../src/lib/nav/index.ts";
 
 const DIST = path.join(ROOT, "dist");
 await gen();
@@ -44,6 +46,19 @@ for (const f of walk(DIST)) {
   const pos = charset ? at + charset[0].length : at;
   fs.writeFileSync(f, html.slice(0, pos) + `<script src="${prefix}assets/islands/storage-guard.js"></script>` + html.slice(pos)); guarded++;
 }
+/* one site bar on every page (SentinelDesk and the classic CaseDesk are full-screen apps with their own menus) */
+let barred = 0;
+for (const f of walk(DIST)) {
+  if (!f.endsWith(".html") || /(^|[\\/])(practice|investigations)\.html$/.test(f)) continue;
+  let html = fs.readFileSync(f, "utf8"); if (html.includes('class="cda-bar"') || /http-equiv="refresh"/i.test(html.slice(0, 2000))) continue;
+  const rel = path.relative(DIST, f).split(path.sep).join("/"), prefix = "../".repeat(rel.split("/").length - 1);
+  const b = html.match(/<body[^>]*>/i), h = html.search(/<\/head>/i); if (!b || h < 0) continue;
+  const skip = html.match(/<a class="skip"[^>]*>[^<]*<\/a>/); const at = skip ? skip.index! + skip[0].length : b.index! + b[0].length;
+  html = html.slice(0, at) + barHtml(prefix, rel, rel.startsWith("entity/")) + html.slice(at);
+  html = html.slice(0, h) + `<link rel="stylesheet" href="${prefix}assets/nav.css"><link rel="apple-touch-icon" href="${prefix}imgs/icon-180.png">` + html.slice(h);
+  const e = html.search(/<\/body>/i);
+  fs.writeFileSync(f, html.slice(0, e) + tabsHtml(prefix, rel) + `<script defer src="${prefix}assets/site-nav.js"></script>` + html.slice(e)); barred++;
+}
 /* cyberpunk layer last in <head> on every page (the classic CaseDesk keeps its own look) */
 let themed = 0;
 for (const f of walk(DIST)) {
@@ -53,6 +68,16 @@ for (const f of walk(DIST)) {
   const i = html.search(/<\/head>/i); if (i < 0) continue;
   const tc = /name="theme-color"/i.test(html) ? "" : `<meta name="theme-color" content="#070a12">`;
   fs.writeFileSync(f, html.slice(0, i) + `<link rel="stylesheet" href="${prefix}assets/cyber.css">${tc}` + html.slice(i)); themed++;
+}
+/* ownership layer on every page: author, copyright and no-AI-training tags, plus assets/owner.js (credit on copy and print, notice on unofficial hosts) */
+let owned = 0;
+for (const f of walk(DIST)) {
+  if (!f.endsWith(".html")) continue;
+  let html = fs.readFileSync(f, "utf8"); if (html.includes("assets/owner.js") || /http-equiv="refresh"/i.test(html.slice(0, 2000))) continue;
+  const prefix = "../".repeat(path.relative(DIST, f).split(path.sep).length - 1);
+  const i = html.search(/<\/head>/i); if (i < 0) continue;
+  const tags = [/name="author"/i.test(html) ? "" : `<meta name="author" content="Ahmed Emad Nasr">`, /name="copyright"/i.test(html) ? "" : `<meta name="copyright" content="© 2026 Ahmed Emad Eldeen Nasr. All rights reserved.">`, `<meta name="robots" content="noai, noimageai">`, `<meta name="tdm-reservation" content="1">`].join("");
+  fs.writeFileSync(f, html.slice(0, i) + tags + `<script defer src="${prefix}assets/owner.js"></script>` + html.slice(i)); owned++;
 }
 /* the remembrance card (assets/adhkar.js) on every page */
 for (const f of walk(DIST)) {
@@ -92,9 +117,9 @@ for (const u of urls.filter(x => !x.includes("/"))) {
   fs.writeFileSync(f, html.slice(0, k) + tags + html.slice(k));
 }
 const sw = writeServiceWorker(DIST); // re-run on the final file list (adds routes.html)
-/* file list (with sizes) for the "Download for offline" page */
+/* file list (with sizes and content hashes) for the "Download for offline" page */
 const offline = walk(DIST).map(f => [path.relative(DIST, f).split(path.sep).join("/"), fs.statSync(f).size] as [string, number])
   .filter(([f]) => f !== "service-worker.js" && f !== "assets/offline-files.json");
-fs.writeFileSync(path.join(DIST, "assets/offline-files.json"), JSON.stringify({ files: offline.map(([f, n]) => [encodeURI(f), n]) }));
+fs.writeFileSync(path.join(DIST, "assets/offline-files.json"), JSON.stringify({ files: offline.map(([f, n]) => [encodeURI(f), n, crypto.createHash("sha256").update(fs.readFileSync(path.join(DIST, f))).digest("hex").slice(0, 10)]) }));
 const pages = walk(DIST).filter(f => f.endsWith(".html")).length;
-console.log(`build: dist/ ready — ${pages} HTML pages (${guarded} with the storage guard, ${themed} with the cyber theme, ${findable} with Find a page, ${urls.length} in sitemap.xml), service worker ${sw.cache} (${sw.count} files)`);
+console.log(`build: dist/ ready — ${pages} HTML pages (${guarded} with the storage guard, ${themed} with the cyber theme, ${owned} with the ownership layer, ${barred} with the site bar, ${findable} with Find a page, ${urls.length} in sitemap.xml), service worker ${sw.cache} (${sw.count} files)`);

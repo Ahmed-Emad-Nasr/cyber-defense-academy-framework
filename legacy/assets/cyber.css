@@ -149,3 +149,28 @@ html:root body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-even
 
 /* Touch targets: the footer links and the support-page email link were about 15-20px tall */
 .foot a{display:inline-block;padding:10px 2px}
+
+/* One look on every page (23 Dec): square corners, the same card, the same tabs, calmer glow on titles */
+html:root main :is(.hero2,.rankc,.lc,.fc,.brief,.qcard,.qh,.opt,.set,.stab,.model,.fb,.ox,.oxr,.ctx,.slimg,.box,.pq,.po,.tw,.bar,.tr,.empty2,.k,.kpi,.lb-card,.chip,.pill,.sevp,.tag,.badge,pre,kbd,select,.ev button,.term,.win,.split>*,details):not(.coach-toggle){border-radius:0!important}
+html:root:not([data-theme=light]) main :is(h1,h2){text-shadow:0 0 14px color-mix(in srgb,currentColor 18%,transparent)}
+html:root main h2{letter-spacing:-.01em}
+html:root main .tiles{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+html:root .tile .ic,html:root main .sbx .ic{border-radius:0}
+html:root .coffee-btn{border-radius:0!important}
+.site-foot,.foot{line-height:1.7}
+/* Specialist, GRC Lab, question bank and SentinelDesk in the same black palette */
+html:root main :is(.sp-hero,.sp-stat,.sp-track,.sp-card,.sp-callout,.sp-case,.sp-side,.sp-pill,.sp-option,.sp-feedback,.sp-progress,.sp-model,.sp-notice,.qb-tabs a,.qb-opt,.qb-fb,.qb-bar,.qb-bar i,.qb-grid button,.st,.score){border-radius:0!important}
+html:root:not([data-theme=light]) .sp-hero{background:var(--panel)!important}
+html:root main:has(>.hero) .hero,html:root main .hero:has(h1){padding:24px 26px}
+html:root main .qb-tabs{gap:0;border-bottom:1px solid var(--line)}html:root main .qb-tabs a{border:0;padding:11px 15px;color:var(--mut)}html:root main .qb-tabs a.on{background:none;color:var(--act);box-shadow:inset 0 -2px 0 var(--act)}
+html:root main .qb-cards .card{border:1px solid var(--line);background-color:var(--panel);padding:16px 18px}html:root main .qb-cards b{line-height:1.25}
+html:root main #qbank-app table{border-collapse:collapse}html:root main #qbank-app :is(th,td){padding:9px 18px 9px 0;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+html:root:not([data-theme=light]){--px-bg:#080808;--px-side:#0b0b0b;--px-panel:#101010;--px-panel2:#171717;--px-line:#2b2b2b;--px-sub:#bdbdbd;--px-acc:#00f0ff;--px-acc2:#00f0ff}
+html:root:not([data-theme=light]) .px-side{background:#0b0b0b!important;border-right:1px solid #262626}
+html:root:not([data-theme=light]) .px-top{background:#080808!important;border-image:none!important;border-bottom:1px solid #262626!important}
+html:root:not([data-theme=light]) :is(.px-top select,.px-filters input,.px-filters select,.px-step textarea,.spl-search select,.spl-tools select,.edr-tabs select,.edr-search input,.px-ar,.px-pre,.px-lang,.px-go){background:#0d0d0d;border-color:#363636}
+html:root:not([data-theme=light]) :is(.px-panel,.px-card,.lb-card,.lb-item,.lb-path li,.lb-hero){background-color:#101010}
+html:root .px :is(.px-panel,.px-card,.px-btn,.lb-card,.lb-item,.lb-hero,.lb-path li,.px-go,.px-ar,.px-pre,input,select,textarea,.px-arhelp){border-radius:0!important}
+html:root:not([data-theme=light]) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){background-color:#0d0d0d;border-color:#363636}
+html:root:not([data-theme=light]) main .term{background-color:#0b0b0d}
+@media (max-width:760px){html:root main #qbank-app table{display:block;position:relative;max-width:100%;overflow-x:auto}html:root main #qbank-app :is(th,td):first-child{white-space:normal;min-width:130px}}

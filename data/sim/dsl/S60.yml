@@ -1,0 +1,1607 @@
+# eCIR Active Directory track. (c) 2026 Ahmed Emad Eldeen Nasr. All rights reserved.
+id: S60
+title: 'AD track 6: from one e-mail to the whole domain (capstone)'
+level: Hard
+tier: Senior
+cat: Active Directory
+start: '2027-12-28T07:00:00Z'
+dur: 3600
+skills:
+- Correlation
+- Timeline
+- Active Directory rights
+- Delegation
+- Group Policy
+- Reporting
+blurb: 'One intrusion from the first click to the last command, with two innocent alerts in the middle. Write the timeline while you work: patient zero, every account, every host, and the moment when the domain was lost.'
+objectives:
+- Build one timeline from Sysmon, Security, DNS and proxy events
+- Follow the change of accounts from a user to a domain admin
+- 'Find abuse of directory rights: password reset, new computer, delegation, group membership'
+- Write scope and containment for a domain compromise
+prerequisites:
+- AD track 1 to 5
+- Reading a proxy and a DNS log
+attack:
+- T1003.004
+- T1021.001
+- T1069.002
+- T1071.001
+- T1078.002
+- T1087.002
+- T1098
+- T1136.002
+- T1204.002
+- T1218.011
+- T1550.003
+- T1566.002
+- T1685.005
+evidence:
+- SecurityEvent
+- Proxy
+- Sysmon
+notes:
+- - IT
+  - The helpdesk (adm.helpdesk, WS-HD-02) resets about ten passwords a day.
+- - IT
+  - New PCs join the domain only through svc_deploy from SRV-SCCM-01.
+- - IT
+  - GPO 'Printer Mapping' is changed this morning by adm.print from PAW-02 (CHG-23402).
+- - Threat intel
+  - docs-portal-share.example was registered two days ago.
+events:
+  SecurityEvent:
+  - at: +00:11:00
+    Computer: DC-01
+    EventID: 4662
+    Activity: An operation was performed on an object
+    IpAddress: 10.10.11.207
+    WorkstationName: WS-PRC-05
+    Account: d.ashraf
+    TargetUserName: OU=Helpdesk,DC=corp,DC=example
+    Properties: Read Property; ObjectType=nTSecurityDescriptor
+  - at: +00:11:01
+    Computer: DC-01
+    EventID: 4662
+    Activity: An operation was performed on an object
+    IpAddress: 10.10.11.207
+    WorkstationName: WS-PRC-05
+    Account: d.ashraf
+    TargetUserName: CN=object-00,DC=corp,DC=example
+    Properties: Read Property; ObjectType=nTSecurityDescriptor
+  - at: +00:11:01
+    Computer: DC-01
+    EventID: 4662
+    Activity: An operation was performed on an object
+    IpAddress: 10.10.11.207
+    WorkstationName: WS-PRC-05
+    Account: d.ashraf
+    TargetUserName: CN=object-01,DC=corp,DC=example
+    Properties: Read Property; ObjectType=nTSecurityDescriptor
+  - at: +00:11:01
+    Computer: DC-01
+    EventID: 4662
+    Activity: An operation was performed on an object
+    IpAddress: 10.10.11.207
+    WorkstationName: WS-PRC-05
+    Account: d.ashraf
+    TargetUserName: CN=object-02,DC=corp,DC=example
+    Properties: Read Property; ObjectType=nTSecurityDescriptor
+  - at: +00:11:01
+    Computer: DC-01
+    EventID: 4662
+    Activity: An operation was performed on an object
+    IpAddress: 10.10.11.207
+    WorkstationName: WS-PRC-05
+    Account: d.ashraf
+    TargetUserName: CN=object-03,DC=corp,DC=example
+    Properties: Read Property; ObjectType=nTSecurityDescriptor
+  - at: +00:11:01
+    Computer: DC-01
+    EventID: 4662
+    Activity: An operation was performed on an object
+    IpAddress: 10.10.11.207
+    WorkstationName: WS-PRC-05
+    Account: d.ashraf
+    TargetUserName: CN=object-04,DC=corp,DC=example
+    Properties: Read Property; ObjectType=nTSecurityDescriptor
+  - at: +00:11:01
+    Computer: DC-01
+    EventID: 4662
+    Activity: An operation was performed on an object
+    IpAddress: 10.10.11.207
+    WorkstationName: WS-PRC-05
+    Account: d.ashraf
+    TargetUserName: CN=object-05,DC=corp,DC=example
+    Properties: Read Property; ObjectType=nTSecurityDescriptor
+  - at: +00:11:01
+    Computer: DC-01
+    EventID: 4662
+    Activity: An operation was performed on an object
+    IpAddress: 10.10.11.207
+    WorkstationName: WS-PRC-05
+    Account: d.ashraf
+    TargetUserName: CN=object-06,DC=corp,DC=example
+    Properties: Read Property; ObjectType=nTSecurityDescriptor
+  - at: +00:11:01
+    Computer: DC-01
+    EventID: 4662
+    Activity: An operation was performed on an object
+    IpAddress: 10.10.11.207
+    WorkstationName: WS-PRC-05
+    Account: d.ashraf
+    TargetUserName: CN=object-07,DC=corp,DC=example
+    Properties: Read Property; ObjectType=nTSecurityDescriptor
+  - at: +00:11:02
+    Computer: DC-01
+    EventID: 4662
+    Activity: An operation was performed on an object
+    IpAddress: 10.10.11.207
+    WorkstationName: WS-PRC-05
+    Account: d.ashraf
+    TargetUserName: CN=object-08,DC=corp,DC=example
+    Properties: Read Property; ObjectType=nTSecurityDescriptor
+  - at: +00:11:02
+    Computer: DC-01
+    EventID: 4662
+    Activity: An operation was performed on an object
+    IpAddress: 10.10.11.207
+    WorkstationName: WS-PRC-05
+    Account: d.ashraf
+    TargetUserName: CN=object-09,DC=corp,DC=example
+    Properties: Read Property; ObjectType=nTSecurityDescriptor
+  - at: +00:11:02
+    Computer: DC-01
+    EventID: 4662
+    Activity: An operation was performed on an object
+    IpAddress: 10.10.11.207
+    WorkstationName: WS-PRC-05
+    Account: d.ashraf
+    TargetUserName: CN=object-10,DC=corp,DC=example
+    Properties: Read Property; ObjectType=nTSecurityDescriptor
+  - at: +00:11:02
+    Computer: DC-01
+    EventID: 4662
+    Activity: An operation was performed on an object
+    IpAddress: 10.10.11.207
+    WorkstationName: WS-PRC-05
+    Account: d.ashraf
+    TargetUserName: CN=object-11,DC=corp,DC=example
+    Properties: Read Property; ObjectType=nTSecurityDescriptor
+  - at: +00:11:02
+    Computer: DC-01
+    EventID: 4662
+    Activity: An operation was performed on an object
+    IpAddress: 10.10.11.207
+    WorkstationName: WS-PRC-05
+    Account: d.ashraf
+    TargetUserName: CN=object-12,DC=corp,DC=example
+    Properties: Read Property; ObjectType=nTSecurityDescriptor
+  - at: +00:11:02
+    Computer: DC-01
+    EventID: 4662
+    Activity: An operation was performed on an object
+    IpAddress: 10.10.11.207
+    WorkstationName: WS-PRC-05
+    Account: d.ashraf
+    TargetUserName: CN=object-13,DC=corp,DC=example
+    Properties: Read Property; ObjectType=nTSecurityDescriptor
+  - at: +00:11:02
+    Computer: DC-01
+    EventID: 4662
+    Activity: An operation was performed on an object
+    IpAddress: 10.10.11.207
+    WorkstationName: WS-PRC-05
+    Account: d.ashraf
+    TargetUserName: CN=object-14,DC=corp,DC=example
+    Properties: Read Property; ObjectType=nTSecurityDescriptor
+  - at: +00:11:02
+    Computer: DC-01
+    EventID: 4662
+    Activity: An operation was performed on an object
+    IpAddress: 10.10.11.207
+    WorkstationName: WS-PRC-05
+    Account: d.ashraf
+    TargetUserName: CN=object-15,DC=corp,DC=example
+    Properties: Read Property; ObjectType=nTSecurityDescriptor
+  - at: +00:11:03
+    Computer: DC-01
+    EventID: 4662
+    Activity: An operation was performed on an object
+    IpAddress: 10.10.11.207
+    WorkstationName: WS-PRC-05
+    Account: d.ashraf
+    TargetUserName: CN=object-16,DC=corp,DC=example
+    Properties: Read Property; ObjectType=nTSecurityDescriptor
+  - at: +00:11:03
+    Computer: DC-01
+    EventID: 4662
+    Activity: An operation was performed on an object
+    IpAddress: 10.10.11.207
+    WorkstationName: WS-PRC-05
+    Account: d.ashraf
+    TargetUserName: CN=object-17,DC=corp,DC=example
+    Properties: Read Property; ObjectType=nTSecurityDescriptor
+  - at: +00:11:03
+    Computer: DC-01
+    EventID: 4662
+    Activity: An operation was performed on an object
+    IpAddress: 10.10.11.207
+    WorkstationName: WS-PRC-05
+    Account: d.ashraf
+    TargetUserName: CN=object-18,DC=corp,DC=example
+    Properties: Read Property; ObjectType=nTSecurityDescriptor
+  - at: +00:11:03
+    Computer: DC-01
+    EventID: 4662
+    Activity: An operation was performed on an object
+    IpAddress: 10.10.11.207
+    WorkstationName: WS-PRC-05
+    Account: d.ashraf
+    TargetUserName: CN=object-19,DC=corp,DC=example
+    Properties: Read Property; ObjectType=nTSecurityDescriptor
+  - at: +00:11:03
+    Computer: DC-01
+    EventID: 4662
+    Activity: An operation was performed on an object
+    IpAddress: 10.10.11.207
+    WorkstationName: WS-PRC-05
+    Account: d.ashraf
+    TargetUserName: CN=object-20,DC=corp,DC=example
+    Properties: Read Property; ObjectType=nTSecurityDescriptor
+  - at: +00:11:03
+    Computer: DC-01
+    EventID: 4662
+    Activity: An operation was performed on an object
+    IpAddress: 10.10.11.207
+    WorkstationName: WS-PRC-05
+    Account: d.ashraf
+    TargetUserName: CN=object-21,DC=corp,DC=example
+    Properties: Read Property; ObjectType=nTSecurityDescriptor
+  - at: +00:11:03
+    Computer: DC-01
+    EventID: 4662
+    Activity: An operation was performed on an object
+    IpAddress: 10.10.11.207
+    WorkstationName: WS-PRC-05
+    Account: d.ashraf
+    TargetUserName: CN=object-22,DC=corp,DC=example
+    Properties: Read Property; ObjectType=nTSecurityDescriptor
+  - at: +00:11:03
+    Computer: DC-01
+    EventID: 4662
+    Activity: An operation was performed on an object
+    IpAddress: 10.10.11.207
+    WorkstationName: WS-PRC-05
+    Account: d.ashraf
+    TargetUserName: CN=object-23,DC=corp,DC=example
+    Properties: Read Property; ObjectType=nTSecurityDescriptor
+  - at: +00:11:04
+    Computer: DC-01
+    EventID: 4662
+    Activity: An operation was performed on an object
+    IpAddress: 10.10.11.207
+    WorkstationName: WS-PRC-05
+    Account: d.ashraf
+    TargetUserName: CN=object-24,DC=corp,DC=example
+    Properties: Read Property; ObjectType=nTSecurityDescriptor
+  - at: +00:11:04
+    Computer: DC-01
+    EventID: 4662
+    Activity: An operation was performed on an object
+    IpAddress: 10.10.11.207
+    WorkstationName: WS-PRC-05
+    Account: d.ashraf
+    TargetUserName: CN=object-25,DC=corp,DC=example
+    Properties: Read Property; ObjectType=nTSecurityDescriptor
+  - at: +00:11:04
+    Computer: DC-01
+    EventID: 4662
+    Activity: An operation was performed on an object
+    IpAddress: 10.10.11.207
+    WorkstationName: WS-PRC-05
+    Account: d.ashraf
+    TargetUserName: CN=object-26,DC=corp,DC=example
+    Properties: Read Property; ObjectType=nTSecurityDescriptor
+  - at: +00:11:04
+    Computer: DC-01
+    EventID: 4662
+    Activity: An operation was performed on an object
+    IpAddress: 10.10.11.207
+    WorkstationName: WS-PRC-05
+    Account: d.ashraf
+    TargetUserName: CN=object-27,DC=corp,DC=example
+    Properties: Read Property; ObjectType=nTSecurityDescriptor
+  - at: +00:11:04
+    Computer: DC-01
+    EventID: 4662
+    Activity: An operation was performed on an object
+    IpAddress: 10.10.11.207
+    WorkstationName: WS-PRC-05
+    Account: d.ashraf
+    TargetUserName: CN=object-28,DC=corp,DC=example
+    Properties: Read Property; ObjectType=nTSecurityDescriptor
+  - at: +00:11:04
+    Computer: DC-01
+    EventID: 4662
+    Activity: An operation was performed on an object
+    IpAddress: 10.10.11.207
+    WorkstationName: WS-PRC-05
+    Account: d.ashraf
+    TargetUserName: CN=object-29,DC=corp,DC=example
+    Properties: Read Property; ObjectType=nTSecurityDescriptor
+  - at: +00:11:04
+    Computer: DC-01
+    EventID: 4662
+    Activity: An operation was performed on an object
+    IpAddress: 10.10.11.207
+    WorkstationName: WS-PRC-05
+    Account: d.ashraf
+    TargetUserName: CN=object-30,DC=corp,DC=example
+    Properties: Read Property; ObjectType=nTSecurityDescriptor
+  - at: +00:11:04
+    Computer: DC-01
+    EventID: 4662
+    Activity: An operation was performed on an object
+    IpAddress: 10.10.11.207
+    WorkstationName: WS-PRC-05
+    Account: d.ashraf
+    TargetUserName: CN=object-31,DC=corp,DC=example
+    Properties: Read Property; ObjectType=nTSecurityDescriptor
+  - at: +00:11:05
+    Computer: DC-01
+    EventID: 4662
+    Activity: An operation was performed on an object
+    IpAddress: 10.10.11.207
+    WorkstationName: WS-PRC-05
+    Account: d.ashraf
+    TargetUserName: CN=object-32,DC=corp,DC=example
+    Properties: Read Property; ObjectType=nTSecurityDescriptor
+  - at: +00:11:05
+    Computer: DC-01
+    EventID: 4662
+    Activity: An operation was performed on an object
+    IpAddress: 10.10.11.207
+    WorkstationName: WS-PRC-05
+    Account: d.ashraf
+    TargetUserName: CN=object-33,DC=corp,DC=example
+    Properties: Read Property; ObjectType=nTSecurityDescriptor
+  - at: +00:11:05
+    Computer: DC-01
+    EventID: 4662
+    Activity: An operation was performed on an object
+    IpAddress: 10.10.11.207
+    WorkstationName: WS-PRC-05
+    Account: d.ashraf
+    TargetUserName: CN=object-34,DC=corp,DC=example
+    Properties: Read Property; ObjectType=nTSecurityDescriptor
+  - at: +00:11:05
+    Computer: DC-01
+    EventID: 4662
+    Activity: An operation was performed on an object
+    IpAddress: 10.10.11.207
+    WorkstationName: WS-PRC-05
+    Account: d.ashraf
+    TargetUserName: CN=object-35,DC=corp,DC=example
+    Properties: Read Property; ObjectType=nTSecurityDescriptor
+  - at: +00:11:05
+    Computer: DC-01
+    EventID: 4662
+    Activity: An operation was performed on an object
+    IpAddress: 10.10.11.207
+    WorkstationName: WS-PRC-05
+    Account: d.ashraf
+    TargetUserName: CN=object-36,DC=corp,DC=example
+    Properties: Read Property; ObjectType=nTSecurityDescriptor
+  - at: +00:11:05
+    Computer: DC-01
+    EventID: 4662
+    Activity: An operation was performed on an object
+    IpAddress: 10.10.11.207
+    WorkstationName: WS-PRC-05
+    Account: d.ashraf
+    TargetUserName: CN=object-37,DC=corp,DC=example
+    Properties: Read Property; ObjectType=nTSecurityDescriptor
+  - at: +00:11:05
+    Computer: DC-01
+    EventID: 4662
+    Activity: An operation was performed on an object
+    IpAddress: 10.10.11.207
+    WorkstationName: WS-PRC-05
+    Account: d.ashraf
+    TargetUserName: CN=object-38,DC=corp,DC=example
+    Properties: Read Property; ObjectType=nTSecurityDescriptor
+  - at: +00:11:05
+    Computer: DC-01
+    EventID: 4662
+    Activity: An operation was performed on an object
+    IpAddress: 10.10.11.207
+    WorkstationName: WS-PRC-05
+    Account: d.ashraf
+    TargetUserName: CN=object-39,DC=corp,DC=example
+    Properties: Read Property; ObjectType=nTSecurityDescriptor
+  - at: +00:12:44
+    Computer: DC-01
+    EventID: 4768
+    Activity: A Kerberos authentication ticket (TGT) was requested
+    IpAddress: 10.10.7.15
+    WorkstationName: WS-SAL-05
+    Account: u.ghaly
+    TargetUserName: u.ghaly
+    TicketEncryptionType: '0x12'
+    PreAuthType: '2'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12; Pre-Authentication Type: 2'
+  - at: +00:12:45
+    Computer: DC-01
+    EventID: 4769
+    Activity: A Kerberos service ticket was requested
+    IpAddress: 10.10.7.15
+    WorkstationName: WS-SAL-05
+    Account: u.ghaly
+    TargetUserName: u.ghaly
+    ServiceName: SRV-PRT-01$
+    TicketEncryptionType: '0x12'
+    TicketOptions: '0x40810000'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12'
+  - at: +00:12:46
+    Computer: SRV-PRT-01
+    EventID: 4624
+    Activity: An account was successfully logged on
+    IpAddress: 10.10.7.15
+    WorkstationName: WS-SAL-05
+    Account: u.ghaly
+    TargetUserName: u.ghaly
+    LogonType: 3
+    AuthPackage: Kerberos
+  - at: +00:13:06
+    Computer: SRV-PRT-01
+    EventID: 4634
+    Activity: An account was logged off
+    Account: u.ghaly
+    TargetUserName: u.ghaly
+    LogonType: 3
+  - at: +00:15:16
+    Computer: DC-01
+    EventID: 4768
+    Activity: A Kerberos authentication ticket (TGT) was requested
+    IpAddress: 10.10.2.13
+    WorkstationName: WS-FIN-03
+    Account: d.mostafa
+    TargetUserName: d.mostafa
+    TicketEncryptionType: '0x12'
+    PreAuthType: '2'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12; Pre-Authentication Type: 2'
+  - at: +00:15:17
+    Computer: DC-01
+    EventID: 4769
+    Activity: A Kerberos service ticket was requested
+    IpAddress: 10.10.2.13
+    WorkstationName: WS-FIN-03
+    Account: d.mostafa
+    TargetUserName: d.mostafa
+    ServiceName: SRV-SQL-01$
+    TicketEncryptionType: '0x12'
+    TicketOptions: '0x40810000'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12'
+  - at: +00:15:18
+    Computer: SRV-SQL-01
+    EventID: 4624
+    Activity: An account was successfully logged on
+    IpAddress: 10.10.2.13
+    WorkstationName: WS-FIN-03
+    Account: d.mostafa
+    TargetUserName: d.mostafa
+    LogonType: 3
+    AuthPackage: Kerberos
+  - at: +00:15:52
+    Computer: SRV-SQL-01
+    EventID: 4634
+    Activity: An account was logged off
+    Account: d.mostafa
+    TargetUserName: d.mostafa
+    LogonType: 3
+  - at: +00:16:00
+    Computer: DC-01
+    EventID: 4724
+    Activity: An attempt was made to reset an account's password
+    IpAddress: 10.10.5.43
+    WorkstationName: WS-HD-02
+    Account: adm.helpdesk
+    TargetUserName: m.anwar
+  - at: +00:18:00
+    Computer: DC-01
+    EventID: 4768
+    Activity: A Kerberos authentication ticket (TGT) was requested
+    IpAddress: 10.10.2.52
+    WorkstationName: WS-FIN-30
+    Account: m.anwar
+    TargetUserName: m.anwar
+    TicketEncryptionType: '0x12'
+    PreAuthType: '2'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12; Pre-Authentication Type: 2'
+  - at: +00:19:25
+    Computer: DC-01
+    EventID: 4768
+    Activity: A Kerberos authentication ticket (TGT) was requested
+    IpAddress: 10.10.6.11
+    WorkstationName: WS-ENG-01
+    Account: b.sherif
+    TargetUserName: b.sherif
+    TicketEncryptionType: '0x12'
+    PreAuthType: '2'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12; Pre-Authentication Type: 2'
+  - at: +00:19:26
+    Computer: DC-01
+    EventID: 4769
+    Activity: A Kerberos service ticket was requested
+    IpAddress: 10.10.6.11
+    WorkstationName: WS-ENG-01
+    Account: b.sherif
+    TargetUserName: b.sherif
+    ServiceName: SRV-ERP-01$
+    TicketEncryptionType: '0x12'
+    TicketOptions: '0x40810000'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12'
+  - at: +00:19:27
+    Computer: SRV-ERP-01
+    EventID: 4624
+    Activity: An account was successfully logged on
+    IpAddress: 10.10.6.11
+    WorkstationName: WS-ENG-01
+    Account: b.sherif
+    TargetUserName: b.sherif
+    LogonType: 3
+    AuthPackage: Kerberos
+  - at: +00:19:59
+    Computer: SRV-ERP-01
+    EventID: 4634
+    Activity: An account was logged off
+    Account: b.sherif
+    TargetUserName: b.sherif
+    LogonType: 3
+  - at: +00:20:11
+    Computer: DC-01
+    EventID: 4768
+    Activity: A Kerberos authentication ticket (TGT) was requested
+    IpAddress: 10.10.4.13
+    WorkstationName: WS-HR-03
+    Account: e.kamel
+    TargetUserName: e.kamel
+    TicketEncryptionType: '0x12'
+    PreAuthType: '2'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12; Pre-Authentication Type: 2'
+  - at: +00:20:12
+    Computer: DC-01
+    EventID: 4769
+    Activity: A Kerberos service ticket was requested
+    IpAddress: 10.10.4.13
+    WorkstationName: WS-HR-03
+    Account: e.kamel
+    TargetUserName: e.kamel
+    ServiceName: SRV-HR-01$
+    TicketEncryptionType: '0x12'
+    TicketOptions: '0x40810000'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12'
+  - at: +00:20:13
+    Computer: SRV-HR-01
+    EventID: 4624
+    Activity: An account was successfully logged on
+    IpAddress: 10.10.4.13
+    WorkstationName: WS-HR-03
+    Account: e.kamel
+    TargetUserName: e.kamel
+    LogonType: 3
+    AuthPackage: Kerberos
+  - at: +00:20:41
+    Computer: DC-01
+    EventID: 4768
+    Activity: A Kerberos authentication ticket (TGT) was requested
+    IpAddress: 10.10.2.14
+    WorkstationName: WS-FIN-04
+    Account: l.hassan
+    TargetUserName: l.hassan
+    TicketEncryptionType: '0x12'
+    PreAuthType: '2'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12; Pre-Authentication Type: 2'
+  - at: +00:20:42
+    Computer: DC-01
+    EventID: 4769
+    Activity: A Kerberos service ticket was requested
+    IpAddress: 10.10.2.14
+    WorkstationName: WS-FIN-04
+    Account: l.hassan
+    TargetUserName: l.hassan
+    ServiceName: FS-01$
+    TicketEncryptionType: '0x12'
+    TicketOptions: '0x40810000'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12'
+  - at: +00:20:43
+    Computer: FS-01
+    EventID: 4624
+    Activity: An account was successfully logged on
+    IpAddress: 10.10.2.14
+    WorkstationName: WS-FIN-04
+    Account: l.hassan
+    TargetUserName: l.hassan
+    LogonType: 3
+    AuthPackage: Kerberos
+  - at: +00:20:48
+    Computer: SRV-HR-01
+    EventID: 4634
+    Activity: An account was logged off
+    Account: e.kamel
+    TargetUserName: e.kamel
+    LogonType: 3
+  - at: +00:20:58
+    Computer: DC-01
+    EventID: 4768
+    Activity: A Kerberos authentication ticket (TGT) was requested
+    IpAddress: 10.10.2.15
+    WorkstationName: WS-FIN-05
+    Account: w.ali
+    TargetUserName: w.ali
+    TicketEncryptionType: '0x12'
+    PreAuthType: '2'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12; Pre-Authentication Type: 2'
+  - at: +00:20:59
+    Computer: DC-01
+    EventID: 4769
+    Activity: A Kerberos service ticket was requested
+    IpAddress: 10.10.2.15
+    WorkstationName: WS-FIN-05
+    Account: w.ali
+    TargetUserName: w.ali
+    ServiceName: SRV-HR-01$
+    TicketEncryptionType: '0x12'
+    TicketOptions: '0x40810000'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12'
+  - at: +00:21:00
+    Computer: SRV-HR-01
+    EventID: 4624
+    Activity: An account was successfully logged on
+    IpAddress: 10.10.2.15
+    WorkstationName: WS-FIN-05
+    Account: w.ali
+    TargetUserName: w.ali
+    LogonType: 3
+    AuthPackage: Kerberos
+  - at: +00:21:00
+    Computer: DC-01
+    EventID: 4724
+    Activity: An attempt was made to reset an account's password
+    IpAddress: 10.10.11.207
+    WorkstationName: WS-PRC-05
+    Account: d.ashraf
+    TargetUserName: svc_rmm
+  - at: +00:21:30
+    Computer: DC-01
+    EventID: 4768
+    Activity: A Kerberos authentication ticket (TGT) was requested
+    IpAddress: 10.10.11.207
+    WorkstationName: WS-PRC-05
+    Account: svc_rmm
+    TargetUserName: svc_rmm
+    TicketEncryptionType: '0x12'
+    PreAuthType: '2'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12; Pre-Authentication Type: 2'
+  - at: +00:21:37
+    Computer: FS-01
+    EventID: 4634
+    Activity: An account was logged off
+    Account: l.hassan
+    TargetUserName: l.hassan
+    LogonType: 3
+  - at: +00:21:49
+    Computer: DC-02
+    EventID: 4768
+    Activity: A Kerberos authentication ticket (TGT) was requested
+    IpAddress: 10.10.8.12
+    WorkstationName: WS-OPS-02
+    Account: w.naguib
+    TargetUserName: w.naguib
+    TicketEncryptionType: '0x12'
+    PreAuthType: '2'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12; Pre-Authentication Type: 2'
+  - at: +00:21:50
+    Computer: DC-02
+    EventID: 4769
+    Activity: A Kerberos service ticket was requested
+    IpAddress: 10.10.8.12
+    WorkstationName: WS-OPS-02
+    Account: w.naguib
+    TargetUserName: w.naguib
+    ServiceName: SRV-ERP-01$
+    TicketEncryptionType: '0x12'
+    TicketOptions: '0x40810000'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12'
+  - at: +00:21:51
+    Computer: SRV-ERP-01
+    EventID: 4624
+    Activity: An account was successfully logged on
+    IpAddress: 10.10.8.12
+    WorkstationName: WS-OPS-02
+    Account: w.naguib
+    TargetUserName: w.naguib
+    LogonType: 3
+    AuthPackage: Kerberos
+  - at: +00:21:56
+    Computer: SRV-HR-01
+    EventID: 4634
+    Activity: An account was logged off
+    Account: w.ali
+    TargetUserName: w.ali
+    LogonType: 3
+  - at: +00:22:33
+    Computer: SRV-ERP-01
+    EventID: 4634
+    Activity: An account was logged off
+    Account: w.naguib
+    TargetUserName: w.naguib
+    LogonType: 3
+  - at: +00:27:00
+    Computer: DC-02
+    EventID: 4741
+    Activity: A computer account was created
+    IpAddress: 10.10.11.207
+    WorkstationName: WS-PRC-05
+    Account: svc_rmm
+    TargetUserName: NEWPC7Q1$
+    Properties: SamAccountName=NEWPC7Q1$; ServicePrincipalNames=HOST/NEWPC7Q1
+  - at: +00:31:00
+    Computer: DC-02
+    EventID: 5136
+    Activity: A directory service object was modified
+    IpAddress: 10.10.11.207
+    WorkstationName: WS-PRC-05
+    Account: svc_rmm
+    TargetUserName: CN=SRV-FILE-01,OU=Servers,DC=corp,DC=example
+    Properties: AttributeLDAPDisplayName=msDS-AllowedToActOnBehalfOfOtherIdentity; Operation=Value Added
+  - at: +00:31:58
+    Computer: DC-02
+    EventID: 4768
+    Activity: A Kerberos authentication ticket (TGT) was requested
+    IpAddress: 10.10.3.15
+    WorkstationName: WS-MKT-05
+    Account: t.saad
+    TargetUserName: t.saad
+    TicketEncryptionType: '0x12'
+    PreAuthType: '2'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12; Pre-Authentication Type: 2'
+  - at: +00:31:59
+    Computer: DC-02
+    EventID: 4769
+    Activity: A Kerberos service ticket was requested
+    IpAddress: 10.10.3.15
+    WorkstationName: WS-MKT-05
+    Account: t.saad
+    TargetUserName: t.saad
+    ServiceName: FS-01$
+    TicketEncryptionType: '0x12'
+    TicketOptions: '0x40810000'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12'
+  - at: +00:32:00
+    Computer: FS-01
+    EventID: 4624
+    Activity: An account was successfully logged on
+    IpAddress: 10.10.3.15
+    WorkstationName: WS-MKT-05
+    Account: t.saad
+    TargetUserName: t.saad
+    LogonType: 3
+    AuthPackage: Kerberos
+  - at: +00:32:00
+    Computer: DC-02
+    EventID: 4769
+    Activity: A Kerberos service ticket was requested
+    IpAddress: 10.10.11.207
+    WorkstationName: WS-PRC-05
+    Account: NEWPC7Q1$
+    TargetUserName: NEWPC7Q1$
+    ServiceName: SRV-FILE-01$
+    TicketEncryptionType: '0x12'
+    TicketOptions: '0x40810000'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12; TransmittedServices=HOST/NEWPC7Q1'
+  - at: +00:32:02
+    Computer: SRV-FILE-01
+    EventID: 4624
+    Activity: An account was successfully logged on
+    IpAddress: 10.10.11.207
+    WorkstationName: WS-PRC-05
+    Account: adm.storage
+    TargetUserName: adm.storage
+    LogonType: 3
+    AuthPackage: Kerberos
+  - at: +00:32:23
+    Computer: FS-01
+    EventID: 4634
+    Activity: An account was logged off
+    Account: t.saad
+    TargetUserName: t.saad
+    LogonType: 3
+  - at: +00:37:00
+    Computer: DC-01
+    EventID: 5136
+    Activity: A directory service object was modified
+    IpAddress: 10.10.20.100
+    WorkstationName: PAW-02
+    Account: adm.print
+    TargetUserName: Printer Mapping
+    Properties: AttributeLDAPDisplayName=versionNumber; GPO change CHG-23402
+  - at: +00:43:00
+    Computer: SRV-BKP-01
+    EventID: 4624
+    Activity: An account was successfully logged on
+    IpAddress: 10.10.1.21
+    WorkstationName: SRV-FILE-01
+    Account: svc_sqlbackup_old
+    TargetUserName: svc_sqlbackup_old
+    LogonType: 3
+    AuthPackage: NTLM
+  - at: +00:43:41
+    Computer: DC-01
+    EventID: 4768
+    Activity: A Kerberos authentication ticket (TGT) was requested
+    IpAddress: 10.10.4.13
+    WorkstationName: WS-HR-03
+    Account: e.kamel
+    TargetUserName: e.kamel
+    TicketEncryptionType: '0x12'
+    PreAuthType: '2'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12; Pre-Authentication Type: 2'
+  - at: +00:43:42
+    Computer: DC-01
+    EventID: 4769
+    Activity: A Kerberos service ticket was requested
+    IpAddress: 10.10.4.13
+    WorkstationName: WS-HR-03
+    Account: e.kamel
+    TargetUserName: e.kamel
+    ServiceName: SRV-PRT-01$
+    TicketEncryptionType: '0x12'
+    TicketOptions: '0x40810000'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12'
+  - at: +00:43:43
+    Computer: SRV-PRT-01
+    EventID: 4624
+    Activity: An account was successfully logged on
+    IpAddress: 10.10.4.13
+    WorkstationName: WS-HR-03
+    Account: e.kamel
+    TargetUserName: e.kamel
+    LogonType: 3
+    AuthPackage: Kerberos
+  - at: +00:44:11
+    Computer: SRV-PRT-01
+    EventID: 4634
+    Activity: An account was logged off
+    Account: e.kamel
+    TargetUserName: e.kamel
+    LogonType: 3
+  - at: +00:47:16
+    Computer: DC-02
+    EventID: 4768
+    Activity: A Kerberos authentication ticket (TGT) was requested
+    IpAddress: 10.10.6.16
+    WorkstationName: WS-ENG-06
+    Account: k.morsy
+    TargetUserName: k.morsy
+    TicketEncryptionType: '0x12'
+    PreAuthType: '2'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12; Pre-Authentication Type: 2'
+  - at: +00:47:17
+    Computer: DC-02
+    EventID: 4769
+    Activity: A Kerberos service ticket was requested
+    IpAddress: 10.10.6.16
+    WorkstationName: WS-ENG-06
+    Account: k.morsy
+    TargetUserName: k.morsy
+    ServiceName: SRV-HR-01$
+    TicketEncryptionType: '0x12'
+    TicketOptions: '0x40810000'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12'
+  - at: +00:47:18
+    Computer: SRV-HR-01
+    EventID: 4624
+    Activity: An account was successfully logged on
+    IpAddress: 10.10.6.16
+    WorkstationName: WS-ENG-06
+    Account: k.morsy
+    TargetUserName: k.morsy
+    LogonType: 3
+    AuthPackage: Kerberos
+  - at: +00:48:00
+    Computer: DC-01
+    EventID: 4728
+    Activity: A member was added to a security-enabled global group
+    IpAddress: 10.10.1.61
+    WorkstationName: SRV-BKP-01
+    Account: svc_sqlbackup_old
+    TargetUserName: d.ashraf
+    TargetGroup: Domain Admins
+  - at: +00:48:11
+    Computer: SRV-HR-01
+    EventID: 4634
+    Activity: An account was logged off
+    Account: k.morsy
+    TargetUserName: k.morsy
+    LogonType: 3
+  - at: +00:49:00
+    Computer: DC-01
+    EventID: 4624
+    Activity: An account was successfully logged on
+    IpAddress: 10.10.11.207
+    WorkstationName: WS-PRC-05
+    Account: d.ashraf
+    TargetUserName: d.ashraf
+    LogonType: 10
+    AuthPackage: Kerberos
+  - at: +00:49:19
+    Computer: DC-01
+    EventID: 4768
+    Activity: A Kerberos authentication ticket (TGT) was requested
+    IpAddress: 10.10.8.13
+    WorkstationName: WS-OPS-03
+    Account: x.saber
+    TargetUserName: x.saber
+    TicketEncryptionType: '0x12'
+    PreAuthType: '2'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12; Pre-Authentication Type: 2'
+  - at: +00:49:20
+    Computer: DC-01
+    EventID: 4769
+    Activity: A Kerberos service ticket was requested
+    IpAddress: 10.10.8.13
+    WorkstationName: WS-OPS-03
+    Account: x.saber
+    TargetUserName: x.saber
+    ServiceName: FS-01$
+    TicketEncryptionType: '0x12'
+    TicketOptions: '0x40810000'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12'
+  - at: +00:49:21
+    Computer: FS-01
+    EventID: 4624
+    Activity: An account was successfully logged on
+    IpAddress: 10.10.8.13
+    WorkstationName: WS-OPS-03
+    Account: x.saber
+    TargetUserName: x.saber
+    LogonType: 3
+    AuthPackage: Kerberos
+  - at: +00:49:50
+    Computer: FS-01
+    EventID: 4634
+    Activity: An account was logged off
+    Account: x.saber
+    TargetUserName: x.saber
+    LogonType: 3
+  - at: +00:50:02
+    Computer: DC-01
+    EventID: 4768
+    Activity: A Kerberos authentication ticket (TGT) was requested
+    IpAddress: 10.10.4.12
+    WorkstationName: WS-HR-02
+    Account: s.lotfy
+    TargetUserName: s.lotfy
+    TicketEncryptionType: '0x12'
+    PreAuthType: '2'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12; Pre-Authentication Type: 2'
+  - at: +00:50:03
+    Computer: DC-01
+    EventID: 4769
+    Activity: A Kerberos service ticket was requested
+    IpAddress: 10.10.4.12
+    WorkstationName: WS-HR-02
+    Account: s.lotfy
+    TargetUserName: s.lotfy
+    ServiceName: SRV-HR-01$
+    TicketEncryptionType: '0x12'
+    TicketOptions: '0x40810000'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12'
+  - at: +00:50:04
+    Computer: SRV-HR-01
+    EventID: 4624
+    Activity: An account was successfully logged on
+    IpAddress: 10.10.4.12
+    WorkstationName: WS-HR-02
+    Account: s.lotfy
+    TargetUserName: s.lotfy
+    LogonType: 3
+    AuthPackage: Kerberos
+  - at: +00:50:22
+    Computer: DC-02
+    EventID: 4768
+    Activity: A Kerberos authentication ticket (TGT) was requested
+    IpAddress: 10.10.6.16
+    WorkstationName: WS-ENG-06
+    Account: k.morsy
+    TargetUserName: k.morsy
+    TicketEncryptionType: '0x12'
+    PreAuthType: '2'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12; Pre-Authentication Type: 2'
+  - at: +00:50:23
+    Computer: DC-02
+    EventID: 4769
+    Activity: A Kerberos service ticket was requested
+    IpAddress: 10.10.6.16
+    WorkstationName: WS-ENG-06
+    Account: k.morsy
+    TargetUserName: k.morsy
+    ServiceName: SRV-HR-01$
+    TicketEncryptionType: '0x12'
+    TicketOptions: '0x40810000'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12'
+  - at: +00:50:24
+    Computer: SRV-HR-01
+    EventID: 4624
+    Activity: An account was successfully logged on
+    IpAddress: 10.10.6.16
+    WorkstationName: WS-ENG-06
+    Account: k.morsy
+    TargetUserName: k.morsy
+    LogonType: 3
+    AuthPackage: Kerberos
+  - at: +00:50:29
+    Computer: SRV-HR-01
+    EventID: 4634
+    Activity: An account was logged off
+    Account: s.lotfy
+    TargetUserName: s.lotfy
+    LogonType: 3
+  - at: +00:50:52
+    Computer: SRV-HR-01
+    EventID: 4634
+    Activity: An account was logged off
+    Account: k.morsy
+    TargetUserName: k.morsy
+    LogonType: 3
+  - at: +00:54:00
+    Computer: DC-01
+    EventID: 4729
+    Activity: A member was removed from a security-enabled global group
+    IpAddress: 10.10.1.61
+    WorkstationName: SRV-BKP-01
+    Account: svc_sqlbackup_old
+    TargetUserName: d.ashraf
+    TargetGroup: Domain Admins
+  - at: +00:55:00
+    Computer: DC-01
+    EventID: 1102
+    Activity: The audit log was cleared
+    IpAddress: 10.10.11.207
+    WorkstationName: WS-PRC-05
+    Account: d.ashraf
+  - at: +00:55:31
+    Computer: DC-01
+    EventID: 4768
+    Activity: A Kerberos authentication ticket (TGT) was requested
+    IpAddress: 10.10.8.13
+    WorkstationName: WS-OPS-03
+    Account: x.saber
+    TargetUserName: x.saber
+    TicketEncryptionType: '0x12'
+    PreAuthType: '2'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12; Pre-Authentication Type: 2'
+  - at: +00:55:32
+    Computer: DC-01
+    EventID: 4769
+    Activity: A Kerberos service ticket was requested
+    IpAddress: 10.10.8.13
+    WorkstationName: WS-OPS-03
+    Account: x.saber
+    TargetUserName: x.saber
+    ServiceName: SRV-HR-01$
+    TicketEncryptionType: '0x12'
+    TicketOptions: '0x40810000'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12'
+  - at: +00:55:33
+    Computer: SRV-HR-01
+    EventID: 4624
+    Activity: An account was successfully logged on
+    IpAddress: 10.10.8.13
+    WorkstationName: WS-OPS-03
+    Account: x.saber
+    TargetUserName: x.saber
+    LogonType: 3
+    AuthPackage: Kerberos
+  - at: +00:56:26
+    Computer: DC-01
+    EventID: 4768
+    Activity: A Kerberos authentication ticket (TGT) was requested
+    IpAddress: 10.10.2.13
+    WorkstationName: WS-FIN-03
+    Account: d.mostafa
+    TargetUserName: d.mostafa
+    TicketEncryptionType: '0x12'
+    PreAuthType: '2'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12; Pre-Authentication Type: 2'
+  - at: +00:56:27
+    Computer: SRV-HR-01
+    EventID: 4634
+    Activity: An account was logged off
+    Account: x.saber
+    TargetUserName: x.saber
+    LogonType: 3
+  - at: +00:56:27
+    Computer: DC-01
+    EventID: 4769
+    Activity: A Kerberos service ticket was requested
+    IpAddress: 10.10.2.13
+    WorkstationName: WS-FIN-03
+    Account: d.mostafa
+    TargetUserName: d.mostafa
+    ServiceName: FS-01$
+    TicketEncryptionType: '0x12'
+    TicketOptions: '0x40810000'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12'
+  - at: +00:56:28
+    Computer: FS-01
+    EventID: 4624
+    Activity: An account was successfully logged on
+    IpAddress: 10.10.2.13
+    WorkstationName: WS-FIN-03
+    Account: d.mostafa
+    TargetUserName: d.mostafa
+    LogonType: 3
+    AuthPackage: Kerberos
+  - at: +00:56:47
+    Computer: FS-01
+    EventID: 4634
+    Activity: An account was logged off
+    Account: d.mostafa
+    TargetUserName: d.mostafa
+    LogonType: 3
+  Proxy:
+  - at: +00:04:00
+    src_ip: 10.10.11.207
+    user: d.ashraf
+    method: GET
+    url: https://docs-portal-share.example/tender/Tender_2028.zip
+    domain: docs-portal-share.example
+    status: 200
+    bytes_out: 812
+    bytes_in: 184220
+    category: newly-registered
+    action: allowed
+    host: WS-PRC-05
+  - at: +00:05:30
+    src_ip: 10.10.11.207
+    user: d.ashraf
+    method: POST
+    url: https://docs-portal-share.example/api/v2/ping
+    domain: docs-portal-share.example
+    status: 200
+    bytes_out: 640
+    bytes_in: 210
+    category: newly-registered
+    action: allowed
+    host: WS-PRC-05
+  - at: +00:09:30
+    src_ip: 10.10.11.207
+    user: d.ashraf
+    method: POST
+    url: https://docs-portal-share.example/api/v2/ping
+    domain: docs-portal-share.example
+    status: 200
+    bytes_out: 640
+    bytes_in: 210
+    category: newly-registered
+    action: allowed
+    host: WS-PRC-05
+  - at: +00:13:30
+    src_ip: 10.10.11.207
+    user: d.ashraf
+    method: POST
+    url: https://docs-portal-share.example/api/v2/ping
+    domain: docs-portal-share.example
+    status: 200
+    bytes_out: 640
+    bytes_in: 210
+    category: newly-registered
+    action: allowed
+    host: WS-PRC-05
+  - at: +00:17:30
+    src_ip: 10.10.11.207
+    user: d.ashraf
+    method: POST
+    url: https://docs-portal-share.example/api/v2/ping
+    domain: docs-portal-share.example
+    status: 200
+    bytes_out: 640
+    bytes_in: 210
+    category: newly-registered
+    action: allowed
+    host: WS-PRC-05
+  - at: +00:21:30
+    src_ip: 10.10.11.207
+    user: d.ashraf
+    method: POST
+    url: https://docs-portal-share.example/api/v2/ping
+    domain: docs-portal-share.example
+    status: 200
+    bytes_out: 640
+    bytes_in: 210
+    category: newly-registered
+    action: allowed
+    host: WS-PRC-05
+  - at: +00:25:30
+    src_ip: 10.10.11.207
+    user: d.ashraf
+    method: POST
+    url: https://docs-portal-share.example/api/v2/ping
+    domain: docs-portal-share.example
+    status: 200
+    bytes_out: 640
+    bytes_in: 210
+    category: newly-registered
+    action: allowed
+    host: WS-PRC-05
+  - at: +00:29:30
+    src_ip: 10.10.11.207
+    user: d.ashraf
+    method: POST
+    url: https://docs-portal-share.example/api/v2/ping
+    domain: docs-portal-share.example
+    status: 200
+    bytes_out: 640
+    bytes_in: 210
+    category: newly-registered
+    action: allowed
+    host: WS-PRC-05
+  - at: +00:33:30
+    src_ip: 10.10.11.207
+    user: d.ashraf
+    method: POST
+    url: https://docs-portal-share.example/api/v2/ping
+    domain: docs-portal-share.example
+    status: 200
+    bytes_out: 640
+    bytes_in: 210
+    category: newly-registered
+    action: allowed
+    host: WS-PRC-05
+  - at: +00:37:30
+    src_ip: 10.10.11.207
+    user: d.ashraf
+    method: POST
+    url: https://docs-portal-share.example/api/v2/ping
+    domain: docs-portal-share.example
+    status: 200
+    bytes_out: 640
+    bytes_in: 210
+    category: newly-registered
+    action: allowed
+    host: WS-PRC-05
+  - at: +00:41:30
+    src_ip: 10.10.11.207
+    user: d.ashraf
+    method: POST
+    url: https://docs-portal-share.example/api/v2/ping
+    domain: docs-portal-share.example
+    status: 200
+    bytes_out: 640
+    bytes_in: 210
+    category: newly-registered
+    action: allowed
+    host: WS-PRC-05
+  - at: +00:45:30
+    src_ip: 10.10.11.207
+    user: d.ashraf
+    method: POST
+    url: https://docs-portal-share.example/api/v2/ping
+    domain: docs-portal-share.example
+    status: 200
+    bytes_out: 640
+    bytes_in: 210
+    category: newly-registered
+    action: allowed
+    host: WS-PRC-05
+  - at: +00:49:30
+    src_ip: 10.10.11.207
+    user: d.ashraf
+    method: POST
+    url: https://docs-portal-share.example/api/v2/ping
+    domain: docs-portal-share.example
+    status: 200
+    bytes_out: 640
+    bytes_in: 210
+    category: newly-registered
+    action: allowed
+    host: WS-PRC-05
+  Sysmon:
+  - at: +00:05:00
+    Computer: WS-PRC-05
+    EventID: 1
+    User: CORP\d.ashraf
+    Image: C:\Windows\System32\rundll32.exe
+    ParentImage: C:\Windows\explorer.exe
+    CommandLine: rundll32.exe C:\Users\d.ashraf\AppData\Local\Temp\Tender_2028\offer.dll,Start
+    ProcessId: 4884
+  - at: +00:41:00
+    Computer: SRV-FILE-01
+    EventID: 1
+    User: NT AUTHORITY\SYSTEM
+    Image: C:\Windows\System32\reg.exe
+    ParentImage: C:\Windows\System32\cmd.exe
+    CommandLine: reg.exe save hklm\security (target removed)
+    ProcessId: 5120
+  - at: +00:41:03
+    Computer: SRV-FILE-01
+    EventID: 11
+    User: NT AUTHORITY\SYSTEM
+    Image: C:\Windows\System32\reg.exe
+    TargetFilename: C:\Windows\Temp\s.tmp
+    ProcessId: 5120
+alerts:
+- id: 106001
+  attack:
+  - T1566.002
+  - T1204.002
+  - T1218.011
+  - T1071.001
+  at: +00:05:30
+  rule: Shortcut from a tender ZIP loaded a library and calls home every four minutes
+  type: Initial access
+  sev: HIGH
+  datasource: sysmon
+  kind: tp-escalate
+  fields:
+    host: WS-PRC-05
+    user: d.ashraf
+    process: rundll32.exe offer.dll
+    domain: docs-portal-share.example
+  iocs:
+  - docs-portal-share.example
+  - offer.dll
+  ents:
+  - WS-PRC-05
+  - d.ashraf
+  why: Patient zero. A buyer opened a tender from a domain that is two days old. rundll32 loaded offer.dll from the Temp folder, and after that the PC sends 640 bytes every 240 seconds. Everything below starts here.
+  acts: Escalate; isolate WS-PRC-05, block the domain, reset d.ashraf, and look for other people who opened the same link.
+  ar: 'أول جهاز: ملف مناقصة وهمي وبيكلم C2 كل 4 دقايق — صعّد واعزل.'
+  check: index=proxy domain=docs-portal-share.example
+  hint: Look at the time between two POST requests.
+- id: 106002
+  attack:
+  - T1069.002
+  - T1087.002
+  at: +00:11:20
+  rule: A buyer read the access rights of forty directory objects
+  type: Discovery
+  sev: MEDIUM
+  datasource: wineventlog
+  kind: tp-escalate
+  fields:
+    dc: DC-01
+    account: d.ashraf
+    from: WS-PRC-05
+    attribute: nTSecurityDescriptor
+  iocs:
+  - nTSecurityDescriptor
+  - 10.10.11.207
+  ents:
+  - d.ashraf
+  - WS-PRC-05
+  why: nTSecurityDescriptor is the list 'who may do what with this object'. A buyer never reads it. The attacker looks for a road of rights, not for a weak password.
+  acts: 'Escalate with the first alert; isolate WS-PRC-05 and find which objects were read last: they show the next step.'
+  ar: بيقرا صلاحيات الـ objects في الـ AD — بيدور على طريق. صعّد.
+  check: index=wineventlog EventID=4662 Account=d.ashraf | stats count by Account
+  hint: What is stored in this attribute?
+- id: 106003
+  attack: []
+  at: +00:16:20
+  rule: Password reset by the helpdesk
+  type: Account change
+  sev: LOW
+  datasource: wineventlog
+  kind: benign
+  fields:
+    actor: adm.helpdesk
+    target: m.anwar
+    from: WS-HD-02
+  iocs: []
+  ents:
+  - adm.helpdesk
+  - m.anwar
+  why: The helpdesk account, from the helpdesk PC, for a normal user who logs on from her own PC two minutes later.
+  acts: Close as benign.
+  ar: الهيلب ديسك عمل reset عادي — طبيعي.
+  check: index=wineventlog EventID=4724 Account=adm.helpdesk
+  hint: Who did it, and from where?
+- id: 106004
+  attack:
+  - T1098
+  - T1078.002
+  at: +00:21:45
+  rule: A buyer reset the password of a service account
+  type: Privilege escalation
+  sev: CRITICAL
+  datasource: wineventlog
+  kind: tp-escalate
+  fields:
+    actor: d.ashraf
+    target: svc_rmm
+    from: WS-PRC-05
+    next: TGT for svc_rmm from the same PC
+  iocs:
+  - svc_rmm
+  - 10.10.11.207
+  ents:
+  - d.ashraf
+  - svc_rmm
+  - WS-PRC-05
+  why: d.ashraf is not in the helpdesk, but an old rule in the directory gave his group the right 'reset password' on svc_rmm. The attacker found it five minutes ago. Now he owns a second account, and 30 seconds later he uses it from the same
+    PC. No password was guessed or stolen.
+  acts: Escalate; disable svc_rmm, isolate WS-PRC-05, remove the wrong right from the group, and check SRV-RMM-01, because this account manages every PC.
+  ar: يوزر عادي عمل reset لـ service account بسبب صلاحية قديمة — صعّد.
+  check: index=wineventlog EventID=4724 Account=d.ashraf
+  hint: 'Compare with the helpdesk reset: actor, source, and what happens next.'
+- id: 106005
+  attack:
+  - T1136.002
+  at: +00:27:20
+  rule: Computer account created from a buyer PC
+  type: Persistence
+  sev: HIGH
+  datasource: wineventlog
+  kind: tp-escalate
+  fields:
+    dc: DC-02
+    actor: svc_rmm
+    new_computer: NEWPC7Q1$
+    from: WS-PRC-05
+  iocs:
+  - NEWPC7Q1
+  ents:
+  - svc_rmm
+  - WS-PRC-05
+  why: 'By default every user may add ten computers to the domain. Our PCs are added only by svc_deploy. NEWPC7Q1 is not a real PC: it is an account with a password that the attacker knows, and with a service name. He needs exactly this for the
+    next step.'
+  acts: Escalate; disable the computer account, set ms-DS-MachineAccountQuota to 0, and keep svc_rmm disabled.
+  ar: عمل حساب كمبيوتر وهمي في الدومين — تجهيز للخطوة الجاية، صعّد.
+  check: index=wineventlog EventID=4741
+  hint: Which account is allowed to join PCs? Is this name in the inventory?
+- id: 106006
+  attack:
+  - T1098
+  - T1550.003
+  at: +00:32:20
+  rule: File server now trusts the new computer to act for other users
+  type: Privilege escalation
+  sev: CRITICAL
+  datasource: wineventlog
+  kind: tp-escalate
+  fields:
+    object: SRV-FILE-01
+    attribute: msDS-AllowedToActOnBehalfOfOtherIdentity
+    actor: svc_rmm
+    result: logon as adm.storage
+  iocs:
+  - msDS-AllowedToActOnBehalfOfOtherIdentity
+  - NEWPC7Q1
+  ents:
+  - SRV-FILE-01
+  - svc_rmm
+  - adm.storage
+  - WS-PRC-05
+  why: 'This attribute is a list on the server: ''these accounts may come in the name of somebody else'' (resource-based delegation). The attacker wrote his false computer into it. One minute later the ticket request has TransmittedServices filled,
+    and adm.storage logs on to SRV-FILE-01 from the buyer''s PC. adm.storage did nothing.'
+  acts: Escalate; isolate SRV-FILE-01 and WS-PRC-05, clear the attribute, disable NEWPC7Q1$ and reset adm.storage.
+  ar: كتب الجهاز الوهمي في صلاحيات السيرفر ودخل باسم الأدمن — RBCD، صعّد.
+  check: index=wineventlog EventID=5136 Properties=*AllowedToAct*
+  hint: Which object got the new value, and who can now pretend to be somebody else?
+  diff: Hard
+- id: 106007
+  attack: []
+  at: +00:37:20
+  rule: Group Policy for printers got a new version
+  type: Group policy
+  sev: LOW
+  datasource: wineventlog
+  kind: fp
+  fields:
+    actor: adm.print
+    gpo: Printer Mapping
+    from: PAW-02
+  iocs: []
+  ents:
+  - adm.print
+  - PAW-02
+  why: Planned change CHG-23402, by the right admin, from a PAW.
+  acts: Close as false positive.
+  ar: تغيير مجدول من PAW — عادي.
+  check: index=wineventlog EventID=5136 WorkstationName=PAW-02
+  hint: Is there a change ticket?
+- id: 106008
+  attack:
+  - T1003.004
+  - T1078.002
+  at: +00:43:20
+  rule: Secrets hive saved, then a forgotten service account appeared
+  type: Credential access
+  sev: CRITICAL
+  datasource: sysmon
+  kind: tp-escalate
+  fields:
+    host: SRV-FILE-01
+    file: C:\Windows\Temp\s.tmp
+    next: svc_sqlbackup_old on SRV-BKP-01
+  iocs:
+  - s.tmp
+  - svc_sqlbackup_old
+  ents:
+  - SRV-FILE-01
+  - SRV-BKP-01
+  - svc_sqlbackup_old
+  why: Windows keeps the passwords of its services in the SECURITY hive (LSA secrets), and SYSTEM can read them. The old account svc_sqlbackup_old was still configured on this server and is still a domain administrator. Two minutes later it logs
+    on to the backup server, with NTLM, from SRV-FILE-01. From this moment the domain is lost.
+  acts: Escalate as a domain compromise; disable svc_sqlbackup_old, isolate SRV-FILE-01 and SRV-BKP-01, and protect the backups offline.
+  ar: سحب LSA secrets ولقى service account قديم لسه domain admin — الدومين ضاع هنا، صعّد.
+  check: index=wineventlog Account=svc_sqlbackup_old
+  hint: Which account was still written in the services of this server?
+  diff: Hard
+- id: 106009
+  attack:
+  - T1098
+  - T1685.005
+  - T1021.001
+  at: +00:55:20
+  rule: Buyer was Domain Admin for six minutes and then the log was cleared
+  type: Privilege escalation
+  sev: CRITICAL
+  datasource: wineventlog
+  kind: tp-escalate
+  fields:
+    dc: DC-01
+    member: d.ashraf
+    added_removed: 07:48 / 07:54
+    remote_desktop: 07:49 from WS-PRC-05
+    log: 1102 at 07:55
+  iocs:
+  - Domain Admins
+  - 10.10.11.207
+  ents:
+  - DC-01
+  - d.ashraf
+  - svc_sqlbackup_old
+  - WS-PRC-05
+  why: 4728 adds the buyer to Domain Admins, 4624 type 10 shows him on DC-01, 4729 takes him out again, and 1102 clears the log. A check of the group at 08:00 would find nothing. You can still see it because the events had already been sent to
+    the SIEM.
+  acts: Escalate; start the major-incident process, isolate DC-01 and WS-PRC-05, disable both accounts, reset krbtgt twice, check scheduled tasks, services and GPOs on DC-01, and write the timeline from 07:04 to 07:55.
+  ar: بقى Domain Admin 6 دقايق وشال نفسه ومسح اللوج — صعّد وابدأ major incident.
+  check: index=wineventlog TargetGroup="Domain Admins"
+  hint: Read the group events and the 1102 in order.

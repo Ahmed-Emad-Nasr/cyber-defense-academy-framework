@@ -175,6 +175,12 @@ export function interview(a: PAlert): { who: string; qs: Interview[] } {
 /* ---------- realistic queue ---------- */
 /** A real SOC day is mostly noise: every false positive plus an even spread of real attacks, so ~75% of the
  *  queue is benign (the default practice queue is ~73% true positives, which teaches the wrong instinct). */
+/** eCIR focus queue: every Active Directory alert — the AD track (S55 to S60), the older identity shifts and the AD cases. */
+const AD_SHIFTS = new Set(["S31", "S49", "S55", "S56", "S57", "S58", "S59", "S60"]);
+const AD_TECH = /^T(1558|1550|1207|1649|1187|1003\.006|1003\.003|1134\.005|1484\.001|1557\.001|1482|1069\.002)/;
+export const isAdAlert = (a: PAlert): boolean => AD_SHIFTS.has(a.sc) || a.mitre.some(t => AD_TECH.test(t));
+export const adQueue = (alerts: PAlert[]): PAlert[] => alerts.filter(isAdAlert);
+
 export function realisticMix(alerts: PAlert[], benignShare = 0.75): PAlert[] {
   const fp = alerts.filter(a => a.truth.v === "FP"), tp = alerts.filter(a => a.truth.v === "TP");
   const want = Math.round((fp.length * (1 - benignShare)) / benignShare);

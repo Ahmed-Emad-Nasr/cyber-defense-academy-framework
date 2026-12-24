@@ -1,0 +1,30 @@
+id: det-040
+title: SID history with a privileged group of the own domain
+status: production
+owner: per-soc-de
+version: 1
+severity: critical
+attack: [T1134.005]
+datasources: [ls-winsec]
+tuned: 2027-12-29
+changelog:
+  - { version: 1, date: 2027-12-29, by: per-soc-de, note: "Created after the Active Directory track (S55 to S60)." }
+logsource: { product: windows, service: security }
+detection:
+  sidhist:
+    EventID: 4765
+    Properties|contains: ['-500 ', '-512 ', '-518 ', '-519 ']
+  condition: sidhist
+spl: 'index=wineventlog EventID=4765 (Properties="*-500 *" OR Properties="*-512 *" OR Properties="*-518 *" OR Properties="*-519 *")'
+covers: ["SID history gives a normal user the identity of Enterprise Admins"]
+thresholds: { precision: 0.9, recall: 1.0 }
+ads:
+  goal: "Detect a hidden admin: a normal user whose ticket carries the SID of a privileged group."
+  strategy: "Event 4765 with a RID of a privileged account or group (500, 512, 518, 519)."
+  technical: "4765 is written on the DC that changes the account."
+  blindspots: "SID history written by DCShadow or offline."
+  falsepositives: "None expected. A migration writes only SIDs of the old domain with normal RIDs."
+  validation: "Check with a migrated test user (normal RID); expect no alert."
+  priority: "Critical."
+  response: "Disable the user, clear the attribute, search the directory for other privileged SID history."
+  resources: "Playbook: Credential theft and lateral movement. eCIR Active Directory track."

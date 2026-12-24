@@ -1,0 +1,1421 @@
+# eCIR Active Directory track. (c) 2026 Ahmed Emad Eldeen Nasr. All rights reserved.
+id: S58
+title: 'AD track 4: mapping the domain and moving through it'
+level: Medium
+tier: L2
+cat: Active Directory
+start: '2027-12-14T08:00:00Z'
+dur: 3600
+skills:
+- LDAP
+- SMB shares
+- Services
+- WMI and WinRM
+- Scheduled tasks
+- RDP
+blurb: First a map of the domain, then a walk through it. Seven different doors lead from one Windows computer to the next, and each one leaves another trace.
+objectives:
+- Recognise a BloodHound-style collection in 4662, 4799 and 5145
+- Name the trace of PsExec, WMI, WinRM, DCOM, remote tasks and RDP hijacking
+- Separate SCCM and helpdesk work from the same techniques in other hands
+prerequisites:
+- Sysmon events 1, 3 and 11
+- Windows events 4697, 4698, 4778, 5145
+- Parent and child processes
+attack:
+- T1021.002
+- T1021.003
+- T1047
+- T1053.005
+- T1059.001
+- T1069.002
+- T1087.002
+- T1482
+- T1563.002
+- T1569.002
+evidence:
+- SecurityEvent
+- Sysmon
+notes:
+- - IT
+  - SCCM (SRV-SCCM-01, svc_sccm) installs software through ADMIN$ and a service named ccmsetup.
+- - IT
+  - h.wahba (IT) manages servers with PowerShell remoting from WS-IT-03, account adm.waleed.
+- - IT
+  - AD Health (svc_adhealth on SRV-AADC-01) reads the whole directory every hour.
+- - HR
+  - i.hamdy (Engineering) has no IT duties.
+events:
+  SecurityEvent:
+  - at: +00:03:02
+    Computer: WS-FIN-01
+    EventID: 5145
+    Activity: A network share object was checked to see whether client can be granted desired access
+    IpAddress: 10.10.6.14
+    WorkstationName: WS-ENG-04
+    Account: i.hamdy
+    TargetUserName: i.hamdy
+    ShareName: \\*\IPC$
+    Properties: RelativeTargetName=srvsvc
+  - at: +00:03:02
+    Computer: WS-FIN-01
+    EventID: 4799
+    Activity: A security-enabled local group membership was enumerated
+    IpAddress: 10.10.6.14
+    WorkstationName: WS-ENG-04
+    Account: i.hamdy
+    TargetUserName: Administrators
+  - at: +00:03:03
+    Computer: WS-FIN-02
+    EventID: 5145
+    Activity: A network share object was checked to see whether client can be granted desired access
+    IpAddress: 10.10.6.14
+    WorkstationName: WS-ENG-04
+    Account: i.hamdy
+    TargetUserName: i.hamdy
+    ShareName: \\*\IPC$
+    Properties: RelativeTargetName=srvsvc
+  - at: +00:03:03
+    Computer: WS-FIN-02
+    EventID: 4799
+    Activity: A security-enabled local group membership was enumerated
+    IpAddress: 10.10.6.14
+    WorkstationName: WS-ENG-04
+    Account: i.hamdy
+    TargetUserName: Administrators
+  - at: +00:03:04
+    Computer: WS-HR-01
+    EventID: 5145
+    Activity: A network share object was checked to see whether client can be granted desired access
+    IpAddress: 10.10.6.14
+    WorkstationName: WS-ENG-04
+    Account: i.hamdy
+    TargetUserName: i.hamdy
+    ShareName: \\*\IPC$
+    Properties: RelativeTargetName=srvsvc
+  - at: +00:03:04
+    Computer: WS-HR-01
+    EventID: 4799
+    Activity: A security-enabled local group membership was enumerated
+    IpAddress: 10.10.6.14
+    WorkstationName: WS-ENG-04
+    Account: i.hamdy
+    TargetUserName: Administrators
+  - at: +00:03:05
+    Computer: WS-MKT-01
+    EventID: 5145
+    Activity: A network share object was checked to see whether client can be granted desired access
+    IpAddress: 10.10.6.14
+    WorkstationName: WS-ENG-04
+    Account: i.hamdy
+    TargetUserName: i.hamdy
+    ShareName: \\*\IPC$
+    Properties: RelativeTargetName=srvsvc
+  - at: +00:03:05
+    Computer: WS-MKT-01
+    EventID: 4799
+    Activity: A security-enabled local group membership was enumerated
+    IpAddress: 10.10.6.14
+    WorkstationName: WS-ENG-04
+    Account: i.hamdy
+    TargetUserName: Administrators
+  - at: +00:03:06
+    Computer: WS-OPS-02
+    EventID: 5145
+    Activity: A network share object was checked to see whether client can be granted desired access
+    IpAddress: 10.10.6.14
+    WorkstationName: WS-ENG-04
+    Account: i.hamdy
+    TargetUserName: i.hamdy
+    ShareName: \\*\IPC$
+    Properties: RelativeTargetName=srvsvc
+  - at: +00:03:06
+    Computer: WS-OPS-02
+    EventID: 4799
+    Activity: A security-enabled local group membership was enumerated
+    IpAddress: 10.10.6.14
+    WorkstationName: WS-ENG-04
+    Account: i.hamdy
+    TargetUserName: Administrators
+  - at: +00:03:07
+    Computer: WS-SAL-02
+    EventID: 5145
+    Activity: A network share object was checked to see whether client can be granted desired access
+    IpAddress: 10.10.6.14
+    WorkstationName: WS-ENG-04
+    Account: i.hamdy
+    TargetUserName: i.hamdy
+    ShareName: \\*\IPC$
+    Properties: RelativeTargetName=srvsvc
+  - at: +00:03:07
+    Computer: WS-SAL-02
+    EventID: 4799
+    Activity: A security-enabled local group membership was enumerated
+    IpAddress: 10.10.6.14
+    WorkstationName: WS-ENG-04
+    Account: i.hamdy
+    TargetUserName: Administrators
+  - at: +00:03:08
+    Computer: SRV-ERP-01
+    EventID: 5145
+    Activity: A network share object was checked to see whether client can be granted desired access
+    IpAddress: 10.10.6.14
+    WorkstationName: WS-ENG-04
+    Account: i.hamdy
+    TargetUserName: i.hamdy
+    ShareName: \\*\IPC$
+    Properties: RelativeTargetName=srvsvc
+  - at: +00:03:08
+    Computer: SRV-ERP-01
+    EventID: 4799
+    Activity: A security-enabled local group membership was enumerated
+    IpAddress: 10.10.6.14
+    WorkstationName: WS-ENG-04
+    Account: i.hamdy
+    TargetUserName: Administrators
+  - at: +00:03:09
+    Computer: SRV-FILE-01
+    EventID: 5145
+    Activity: A network share object was checked to see whether client can be granted desired access
+    IpAddress: 10.10.6.14
+    WorkstationName: WS-ENG-04
+    Account: i.hamdy
+    TargetUserName: i.hamdy
+    ShareName: \\*\IPC$
+    Properties: RelativeTargetName=srvsvc
+  - at: +00:03:09
+    Computer: SRV-FILE-01
+    EventID: 4799
+    Activity: A security-enabled local group membership was enumerated
+    IpAddress: 10.10.6.14
+    WorkstationName: WS-ENG-04
+    Account: i.hamdy
+    TargetUserName: Administrators
+  - at: +00:03:10
+    Computer: SRV-SQL-01
+    EventID: 5145
+    Activity: A network share object was checked to see whether client can be granted desired access
+    IpAddress: 10.10.6.14
+    WorkstationName: WS-ENG-04
+    Account: i.hamdy
+    TargetUserName: i.hamdy
+    ShareName: \\*\IPC$
+    Properties: RelativeTargetName=srvsvc
+  - at: +00:03:10
+    Computer: SRV-SQL-01
+    EventID: 4799
+    Activity: A security-enabled local group membership was enumerated
+    IpAddress: 10.10.6.14
+    WorkstationName: WS-ENG-04
+    Account: i.hamdy
+    TargetUserName: Administrators
+  - at: +00:03:11
+    Computer: FS-01
+    EventID: 5145
+    Activity: A network share object was checked to see whether client can be granted desired access
+    IpAddress: 10.10.6.14
+    WorkstationName: WS-ENG-04
+    Account: i.hamdy
+    TargetUserName: i.hamdy
+    ShareName: \\*\IPC$
+    Properties: RelativeTargetName=srvsvc
+  - at: +00:03:11
+    Computer: FS-01
+    EventID: 4799
+    Activity: A security-enabled local group membership was enumerated
+    IpAddress: 10.10.6.14
+    WorkstationName: WS-ENG-04
+    Account: i.hamdy
+    TargetUserName: Administrators
+  - at: +00:03:12
+    Computer: FS-02
+    EventID: 5145
+    Activity: A network share object was checked to see whether client can be granted desired access
+    IpAddress: 10.10.6.14
+    WorkstationName: WS-ENG-04
+    Account: i.hamdy
+    TargetUserName: i.hamdy
+    ShareName: \\*\IPC$
+    Properties: RelativeTargetName=srvsvc
+  - at: +00:03:12
+    Computer: FS-02
+    EventID: 4799
+    Activity: A security-enabled local group membership was enumerated
+    IpAddress: 10.10.6.14
+    WorkstationName: WS-ENG-04
+    Account: i.hamdy
+    TargetUserName: Administrators
+  - at: +00:03:13
+    Computer: SRV-HR-01
+    EventID: 5145
+    Activity: A network share object was checked to see whether client can be granted desired access
+    IpAddress: 10.10.6.14
+    WorkstationName: WS-ENG-04
+    Account: i.hamdy
+    TargetUserName: i.hamdy
+    ShareName: \\*\IPC$
+    Properties: RelativeTargetName=srvsvc
+  - at: +00:03:13
+    Computer: SRV-HR-01
+    EventID: 4799
+    Activity: A security-enabled local group membership was enumerated
+    IpAddress: 10.10.6.14
+    WorkstationName: WS-ENG-04
+    Account: i.hamdy
+    TargetUserName: Administrators
+  - at: +00:07:00
+    Computer: DC-01
+    EventID: 4662
+    Activity: An operation was performed on an object
+    IpAddress: 10.10.1.82
+    WorkstationName: SRV-AADC-01
+    Account: svc_adhealth
+    TargetUserName: DC=corp,DC=example
+    Properties: Read Property; ObjectType=user
+  - at: +00:07:01
+    Computer: DC-01
+    EventID: 4662
+    Activity: An operation was performed on an object
+    IpAddress: 10.10.1.82
+    WorkstationName: SRV-AADC-01
+    Account: svc_adhealth
+    TargetUserName: DC=corp,DC=example
+    Properties: Read Property; ObjectType=user
+  - at: +00:07:02
+    Computer: DC-01
+    EventID: 4662
+    Activity: An operation was performed on an object
+    IpAddress: 10.10.1.82
+    WorkstationName: SRV-AADC-01
+    Account: svc_adhealth
+    TargetUserName: DC=corp,DC=example
+    Properties: Read Property; ObjectType=user
+  - at: +00:07:03
+    Computer: DC-01
+    EventID: 4662
+    Activity: An operation was performed on an object
+    IpAddress: 10.10.1.82
+    WorkstationName: SRV-AADC-01
+    Account: svc_adhealth
+    TargetUserName: DC=corp,DC=example
+    Properties: Read Property; ObjectType=user
+  - at: +00:07:04
+    Computer: DC-01
+    EventID: 4662
+    Activity: An operation was performed on an object
+    IpAddress: 10.10.1.82
+    WorkstationName: SRV-AADC-01
+    Account: svc_adhealth
+    TargetUserName: DC=corp,DC=example
+    Properties: Read Property; ObjectType=user
+  - at: +00:07:05
+    Computer: DC-01
+    EventID: 4662
+    Activity: An operation was performed on an object
+    IpAddress: 10.10.1.82
+    WorkstationName: SRV-AADC-01
+    Account: svc_adhealth
+    TargetUserName: DC=corp,DC=example
+    Properties: Read Property; ObjectType=user
+  - at: +00:12:00
+    Computer: SRV-ERP-01
+    EventID: 5145
+    Activity: A network share object was checked to see whether client can be granted desired access
+    IpAddress: 10.10.6.14
+    WorkstationName: WS-ENG-04
+    Account: adm.hossam
+    TargetUserName: adm.hossam
+    ShareName: \\*\ADMIN$
+    Properties: RelativeTargetName=PSEXESVC.exe; Access=WriteData
+  - at: +00:12:02
+    Computer: SRV-ERP-01
+    EventID: 7045
+    Activity: A service was installed in the system
+    Account: adm.hossam
+    ServiceName: PSEXESVC
+    ServiceFileName: '%SystemRoot%\PSEXESVC.exe'
+  - at: +00:13:13
+    Computer: DC-02
+    EventID: 4768
+    Activity: A Kerberos authentication ticket (TGT) was requested
+    IpAddress: 10.10.2.12
+    WorkstationName: WS-FIN-02
+    Account: r.samir
+    TargetUserName: r.samir
+    TicketEncryptionType: '0x12'
+    PreAuthType: '2'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12; Pre-Authentication Type: 2'
+  - at: +00:13:14
+    Computer: DC-02
+    EventID: 4769
+    Activity: A Kerberos service ticket was requested
+    IpAddress: 10.10.2.12
+    WorkstationName: WS-FIN-02
+    Account: r.samir
+    TargetUserName: r.samir
+    ServiceName: SRV-PRT-01$
+    TicketEncryptionType: '0x12'
+    TicketOptions: '0x40810000'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12'
+  - at: +00:13:15
+    Computer: SRV-PRT-01
+    EventID: 4624
+    Activity: An account was successfully logged on
+    IpAddress: 10.10.2.12
+    WorkstationName: WS-FIN-02
+    Account: r.samir
+    TargetUserName: r.samir
+    LogonType: 3
+    AuthPackage: Kerberos
+  - at: +00:13:32
+    Computer: DC-01
+    EventID: 4768
+    Activity: A Kerberos authentication ticket (TGT) was requested
+    IpAddress: 10.10.7.12
+    WorkstationName: WS-SAL-02
+    Account: r.osman
+    TargetUserName: r.osman
+    TicketEncryptionType: '0x12'
+    PreAuthType: '2'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12; Pre-Authentication Type: 2'
+  - at: +00:13:33
+    Computer: DC-01
+    EventID: 4769
+    Activity: A Kerberos service ticket was requested
+    IpAddress: 10.10.7.12
+    WorkstationName: WS-SAL-02
+    Account: r.osman
+    TargetUserName: r.osman
+    ServiceName: SRV-SQL-01$
+    TicketEncryptionType: '0x12'
+    TicketOptions: '0x40810000'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12'
+  - at: +00:13:34
+    Computer: SRV-SQL-01
+    EventID: 4624
+    Activity: An account was successfully logged on
+    IpAddress: 10.10.7.12
+    WorkstationName: WS-SAL-02
+    Account: r.osman
+    TargetUserName: r.osman
+    LogonType: 3
+    AuthPackage: Kerberos
+  - at: +00:13:50
+    Computer: DC-02
+    EventID: 4768
+    Activity: A Kerberos authentication ticket (TGT) was requested
+    IpAddress: 10.10.4.11
+    WorkstationName: WS-HR-01
+    Account: a.mansour
+    TargetUserName: a.mansour
+    TicketEncryptionType: '0x12'
+    PreAuthType: '2'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12; Pre-Authentication Type: 2'
+  - at: +00:13:51
+    Computer: DC-02
+    EventID: 4769
+    Activity: A Kerberos service ticket was requested
+    IpAddress: 10.10.4.11
+    WorkstationName: WS-HR-01
+    Account: a.mansour
+    TargetUserName: a.mansour
+    ServiceName: FS-02$
+    TicketEncryptionType: '0x12'
+    TicketOptions: '0x40810000'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12'
+  - at: +00:13:52
+    Computer: FS-02
+    EventID: 4624
+    Activity: An account was successfully logged on
+    IpAddress: 10.10.4.11
+    WorkstationName: WS-HR-01
+    Account: a.mansour
+    TargetUserName: a.mansour
+    LogonType: 3
+    AuthPackage: Kerberos
+  - at: +00:13:55
+    Computer: SRV-PRT-01
+    EventID: 4634
+    Activity: An account was logged off
+    Account: r.samir
+    TargetUserName: r.samir
+    LogonType: 3
+  - at: +00:14:04
+    Computer: SRV-SQL-01
+    EventID: 4634
+    Activity: An account was logged off
+    Account: r.osman
+    TargetUserName: r.osman
+    LogonType: 3
+  - at: +00:14:18
+    Computer: FS-02
+    EventID: 4634
+    Activity: An account was logged off
+    Account: a.mansour
+    TargetUserName: a.mansour
+    LogonType: 3
+  - at: +00:17:00
+    Computer: WS-FIN-03
+    EventID: 5145
+    Activity: A network share object was checked to see whether client can be granted desired access
+    IpAddress: 10.10.1.51
+    WorkstationName: SRV-SCCM-01
+    Account: svc_sccm
+    TargetUserName: svc_sccm
+    ShareName: \\*\ADMIN$
+    Properties: RelativeTargetName=ccmsetup\ccmsetup.exe
+  - at: +00:17:02
+    Computer: WS-FIN-03
+    EventID: 7045
+    Activity: A service was installed in the system
+    Account: svc_sccm
+    ServiceName: ccmsetup
+    ServiceFileName: C:\Windows\ccmsetup\ccmsetup.exe /runservice
+  - at: +00:19:27
+    Computer: DC-01
+    EventID: 4768
+    Activity: A Kerberos authentication ticket (TGT) was requested
+    IpAddress: 10.10.3.11
+    WorkstationName: WS-MKT-01
+    Account: m.zaki
+    TargetUserName: m.zaki
+    TicketEncryptionType: '0x12'
+    PreAuthType: '2'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12; Pre-Authentication Type: 2'
+  - at: +00:19:28
+    Computer: DC-01
+    EventID: 4769
+    Activity: A Kerberos service ticket was requested
+    IpAddress: 10.10.3.11
+    WorkstationName: WS-MKT-01
+    Account: m.zaki
+    TargetUserName: m.zaki
+    ServiceName: FS-01$
+    TicketEncryptionType: '0x12'
+    TicketOptions: '0x40810000'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12'
+  - at: +00:19:29
+    Computer: FS-01
+    EventID: 4624
+    Activity: An account was successfully logged on
+    IpAddress: 10.10.3.11
+    WorkstationName: WS-MKT-01
+    Account: m.zaki
+    TargetUserName: m.zaki
+    LogonType: 3
+    AuthPackage: Kerberos
+  - at: +00:20:07
+    Computer: DC-02
+    EventID: 4768
+    Activity: A Kerberos authentication ticket (TGT) was requested
+    IpAddress: 10.10.4.11
+    WorkstationName: WS-HR-01
+    Account: a.mansour
+    TargetUserName: a.mansour
+    TicketEncryptionType: '0x12'
+    PreAuthType: '2'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12; Pre-Authentication Type: 2'
+  - at: +00:20:08
+    Computer: DC-02
+    EventID: 4769
+    Activity: A Kerberos service ticket was requested
+    IpAddress: 10.10.4.11
+    WorkstationName: WS-HR-01
+    Account: a.mansour
+    TargetUserName: a.mansour
+    ServiceName: FS-02$
+    TicketEncryptionType: '0x12'
+    TicketOptions: '0x40810000'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12'
+  - at: +00:20:09
+    Computer: FS-02
+    EventID: 4624
+    Activity: An account was successfully logged on
+    IpAddress: 10.10.4.11
+    WorkstationName: WS-HR-01
+    Account: a.mansour
+    TargetUserName: a.mansour
+    LogonType: 3
+    AuthPackage: Kerberos
+  - at: +00:20:18
+    Computer: FS-01
+    EventID: 4634
+    Activity: An account was logged off
+    Account: m.zaki
+    TargetUserName: m.zaki
+    LogonType: 3
+  - at: +00:21:06
+    Computer: FS-02
+    EventID: 4634
+    Activity: An account was logged off
+    Account: a.mansour
+    TargetUserName: a.mansour
+    LogonType: 3
+  - at: +00:22:00
+    Computer: SRV-FILE-02
+    EventID: 4624
+    Activity: An account was successfully logged on
+    IpAddress: 10.10.6.14
+    WorkstationName: WS-ENG-04
+    Account: adm.hossam
+    TargetUserName: adm.hossam
+    LogonType: 3
+    AuthPackage: NTLM
+  - at: +00:25:47
+    Computer: DC-02
+    EventID: 4768
+    Activity: A Kerberos authentication ticket (TGT) was requested
+    IpAddress: 10.10.7.15
+    WorkstationName: WS-SAL-05
+    Account: u.ghaly
+    TargetUserName: u.ghaly
+    TicketEncryptionType: '0x12'
+    PreAuthType: '2'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12; Pre-Authentication Type: 2'
+  - at: +00:25:48
+    Computer: DC-02
+    EventID: 4769
+    Activity: A Kerberos service ticket was requested
+    IpAddress: 10.10.7.15
+    WorkstationName: WS-SAL-05
+    Account: u.ghaly
+    TargetUserName: u.ghaly
+    ServiceName: FS-01$
+    TicketEncryptionType: '0x12'
+    TicketOptions: '0x40810000'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12'
+  - at: +00:25:49
+    Computer: FS-01
+    EventID: 4624
+    Activity: An account was successfully logged on
+    IpAddress: 10.10.7.15
+    WorkstationName: WS-SAL-05
+    Account: u.ghaly
+    TargetUserName: u.ghaly
+    LogonType: 3
+    AuthPackage: Kerberos
+  - at: +00:26:13
+    Computer: FS-01
+    EventID: 4634
+    Activity: An account was logged off
+    Account: u.ghaly
+    TargetUserName: u.ghaly
+    LogonType: 3
+  - at: +00:27:00
+    Computer: SRV-APP-15
+    EventID: 4624
+    Activity: An account was successfully logged on
+    IpAddress: 10.10.5.13
+    WorkstationName: WS-IT-03
+    Account: adm.waleed
+    TargetUserName: adm.waleed
+    LogonType: 3
+    AuthPackage: Kerberos
+  - at: +00:27:23
+    Computer: DC-01
+    EventID: 4768
+    Activity: A Kerberos authentication ticket (TGT) was requested
+    IpAddress: 10.10.7.12
+    WorkstationName: WS-SAL-02
+    Account: r.osman
+    TargetUserName: r.osman
+    TicketEncryptionType: '0x12'
+    PreAuthType: '2'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12; Pre-Authentication Type: 2'
+  - at: +00:27:24
+    Computer: DC-01
+    EventID: 4769
+    Activity: A Kerberos service ticket was requested
+    IpAddress: 10.10.7.12
+    WorkstationName: WS-SAL-02
+    Account: r.osman
+    TargetUserName: r.osman
+    ServiceName: SRV-ERP-01$
+    TicketEncryptionType: '0x12'
+    TicketOptions: '0x40810000'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12'
+  - at: +00:27:25
+    Computer: SRV-ERP-01
+    EventID: 4624
+    Activity: An account was successfully logged on
+    IpAddress: 10.10.7.12
+    WorkstationName: WS-SAL-02
+    Account: r.osman
+    TargetUserName: r.osman
+    LogonType: 3
+    AuthPackage: Kerberos
+  - at: +00:27:59
+    Computer: SRV-ERP-01
+    EventID: 4634
+    Activity: An account was logged off
+    Account: r.osman
+    TargetUserName: r.osman
+    LogonType: 3
+  - at: +00:31:39
+    Computer: DC-01
+    EventID: 4768
+    Activity: A Kerberos authentication ticket (TGT) was requested
+    IpAddress: 10.10.4.12
+    WorkstationName: WS-HR-02
+    Account: s.lotfy
+    TargetUserName: s.lotfy
+    TicketEncryptionType: '0x12'
+    PreAuthType: '2'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12; Pre-Authentication Type: 2'
+  - at: +00:31:40
+    Computer: DC-01
+    EventID: 4769
+    Activity: A Kerberos service ticket was requested
+    IpAddress: 10.10.4.12
+    WorkstationName: WS-HR-02
+    Account: s.lotfy
+    TargetUserName: s.lotfy
+    ServiceName: SRV-HR-01$
+    TicketEncryptionType: '0x12'
+    TicketOptions: '0x40810000'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12'
+  - at: +00:31:41
+    Computer: SRV-HR-01
+    EventID: 4624
+    Activity: An account was successfully logged on
+    IpAddress: 10.10.4.12
+    WorkstationName: WS-HR-02
+    Account: s.lotfy
+    TargetUserName: s.lotfy
+    LogonType: 3
+    AuthPackage: Kerberos
+  - at: +00:31:59
+    Computer: SRV-HR-01
+    EventID: 4624
+    Activity: An account was successfully logged on
+    IpAddress: 10.10.6.14
+    WorkstationName: WS-ENG-04
+    Account: adm.hr
+    TargetUserName: adm.hr
+    LogonType: 3
+    AuthPackage: NTLM
+  - at: +00:32:09
+    Computer: DC-01
+    EventID: 4768
+    Activity: A Kerberos authentication ticket (TGT) was requested
+    IpAddress: 10.10.4.12
+    WorkstationName: WS-HR-02
+    Account: s.lotfy
+    TargetUserName: s.lotfy
+    TicketEncryptionType: '0x12'
+    PreAuthType: '2'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12; Pre-Authentication Type: 2'
+  - at: +00:32:10
+    Computer: DC-01
+    EventID: 4769
+    Activity: A Kerberos service ticket was requested
+    IpAddress: 10.10.4.12
+    WorkstationName: WS-HR-02
+    Account: s.lotfy
+    TargetUserName: s.lotfy
+    ServiceName: SRV-PRT-01$
+    TicketEncryptionType: '0x12'
+    TicketOptions: '0x40810000'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12'
+  - at: +00:32:11
+    Computer: SRV-PRT-01
+    EventID: 4624
+    Activity: An account was successfully logged on
+    IpAddress: 10.10.4.12
+    WorkstationName: WS-HR-02
+    Account: s.lotfy
+    TargetUserName: s.lotfy
+    LogonType: 3
+    AuthPackage: Kerberos
+  - at: +00:32:13
+    Computer: SRV-HR-01
+    EventID: 4634
+    Activity: An account was logged off
+    Account: s.lotfy
+    TargetUserName: s.lotfy
+    LogonType: 3
+  - at: +00:33:04
+    Computer: SRV-PRT-01
+    EventID: 4634
+    Activity: An account was logged off
+    Account: s.lotfy
+    TargetUserName: s.lotfy
+    LogonType: 3
+  - at: +00:37:00
+    Computer: SRV-PAY-01
+    EventID: 4698
+    Activity: A scheduled task was created
+    IpAddress: 10.10.6.14
+    WorkstationName: WS-ENG-04
+    Account: adm.hr
+    TargetUserName: adm.hr
+    Properties: TaskName=\Updtr; Command=C:\Windows\Temp\u.bat; RunAs=SYSTEM
+  - at: +00:37:10
+    Computer: SRV-PAY-01
+    EventID: 4699
+    Activity: A scheduled task was deleted
+    IpAddress: 10.10.6.14
+    WorkstationName: WS-ENG-04
+    Account: adm.hr
+    TargetUserName: adm.hr
+    Properties: TaskName=\Updtr
+  - at: +00:40:19
+    Computer: DC-02
+    EventID: 4768
+    Activity: A Kerberos authentication ticket (TGT) was requested
+    IpAddress: 10.10.7.15
+    WorkstationName: WS-SAL-05
+    Account: u.ghaly
+    TargetUserName: u.ghaly
+    TicketEncryptionType: '0x12'
+    PreAuthType: '2'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12; Pre-Authentication Type: 2'
+  - at: +00:40:20
+    Computer: DC-02
+    EventID: 4769
+    Activity: A Kerberos service ticket was requested
+    IpAddress: 10.10.7.15
+    WorkstationName: WS-SAL-05
+    Account: u.ghaly
+    TargetUserName: u.ghaly
+    ServiceName: SRV-HR-01$
+    TicketEncryptionType: '0x12'
+    TicketOptions: '0x40810000'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12'
+  - at: +00:40:21
+    Computer: SRV-HR-01
+    EventID: 4624
+    Activity: An account was successfully logged on
+    IpAddress: 10.10.7.15
+    WorkstationName: WS-SAL-05
+    Account: u.ghaly
+    TargetUserName: u.ghaly
+    LogonType: 3
+    AuthPackage: Kerberos
+  - at: +00:41:00
+    Computer: SRV-HR-01
+    EventID: 4634
+    Activity: An account was logged off
+    Account: u.ghaly
+    TargetUserName: u.ghaly
+    LogonType: 3
+  - at: +00:42:38
+    Computer: DC-01
+    EventID: 4768
+    Activity: A Kerberos authentication ticket (TGT) was requested
+    IpAddress: 10.10.3.12
+    WorkstationName: WS-MKT-02
+    Account: n.ibrahim
+    TargetUserName: n.ibrahim
+    TicketEncryptionType: '0x12'
+    PreAuthType: '2'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12; Pre-Authentication Type: 2'
+  - at: +00:42:39
+    Computer: DC-01
+    EventID: 4769
+    Activity: A Kerberos service ticket was requested
+    IpAddress: 10.10.3.12
+    WorkstationName: WS-MKT-02
+    Account: n.ibrahim
+    TargetUserName: n.ibrahim
+    ServiceName: FS-02$
+    TicketEncryptionType: '0x12'
+    TicketOptions: '0x40810000'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12'
+  - at: +00:42:40
+    Computer: FS-02
+    EventID: 4624
+    Activity: An account was successfully logged on
+    IpAddress: 10.10.3.12
+    WorkstationName: WS-MKT-02
+    Account: n.ibrahim
+    TargetUserName: n.ibrahim
+    LogonType: 3
+    AuthPackage: Kerberos
+  - at: +00:43:00
+    Computer: SRV-RDS-02
+    EventID: 4778
+    Activity: A session was reconnected to a Window Station
+    Account: adm.sherif
+    TargetUserName: adm.sherif
+    Properties: SessionName=RDP-Tcp#4; ClientName=WS-ENG-04
+  - at: +00:43:03
+    Computer: FS-02
+    EventID: 4634
+    Activity: An account was logged off
+    Account: n.ibrahim
+    TargetUserName: n.ibrahim
+    LogonType: 3
+  - at: +00:45:58
+    Computer: DC-01
+    EventID: 4768
+    Activity: A Kerberos authentication ticket (TGT) was requested
+    IpAddress: 10.10.4.14
+    WorkstationName: WS-HR-04
+    Account: n.fathy
+    TargetUserName: n.fathy
+    TicketEncryptionType: '0x12'
+    PreAuthType: '2'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12; Pre-Authentication Type: 2'
+  - at: +00:45:59
+    Computer: DC-01
+    EventID: 4769
+    Activity: A Kerberos service ticket was requested
+    IpAddress: 10.10.4.14
+    WorkstationName: WS-HR-04
+    Account: n.fathy
+    TargetUserName: n.fathy
+    ServiceName: SRV-PRT-01$
+    TicketEncryptionType: '0x12'
+    TicketOptions: '0x40810000'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12'
+  - at: +00:46:00
+    Computer: SRV-PRT-01
+    EventID: 4624
+    Activity: An account was successfully logged on
+    IpAddress: 10.10.4.14
+    WorkstationName: WS-HR-04
+    Account: n.fathy
+    TargetUserName: n.fathy
+    LogonType: 3
+    AuthPackage: Kerberos
+  - at: +00:46:50
+    Computer: SRV-PRT-01
+    EventID: 4634
+    Activity: An account was logged off
+    Account: n.fathy
+    TargetUserName: n.fathy
+    LogonType: 3
+  - at: +00:49:09
+    Computer: DC-01
+    EventID: 4768
+    Activity: A Kerberos authentication ticket (TGT) was requested
+    IpAddress: 10.10.2.15
+    WorkstationName: WS-FIN-05
+    Account: w.ali
+    TargetUserName: w.ali
+    TicketEncryptionType: '0x12'
+    PreAuthType: '2'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12; Pre-Authentication Type: 2'
+  - at: +00:49:10
+    Computer: DC-01
+    EventID: 4769
+    Activity: A Kerberos service ticket was requested
+    IpAddress: 10.10.2.15
+    WorkstationName: WS-FIN-05
+    Account: w.ali
+    TargetUserName: w.ali
+    ServiceName: FS-01$
+    TicketEncryptionType: '0x12'
+    TicketOptions: '0x40810000'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12'
+  - at: +00:49:11
+    Computer: FS-01
+    EventID: 4624
+    Activity: An account was successfully logged on
+    IpAddress: 10.10.2.15
+    WorkstationName: WS-FIN-05
+    Account: w.ali
+    TargetUserName: w.ali
+    LogonType: 3
+    AuthPackage: Kerberos
+  - at: +00:49:19
+    Computer: DC-02
+    EventID: 4768
+    Activity: A Kerberos authentication ticket (TGT) was requested
+    IpAddress: 10.10.3.15
+    WorkstationName: WS-MKT-05
+    Account: t.saad
+    TargetUserName: t.saad
+    TicketEncryptionType: '0x12'
+    PreAuthType: '2'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12; Pre-Authentication Type: 2'
+  - at: +00:49:20
+    Computer: DC-02
+    EventID: 4769
+    Activity: A Kerberos service ticket was requested
+    IpAddress: 10.10.3.15
+    WorkstationName: WS-MKT-05
+    Account: t.saad
+    TargetUserName: t.saad
+    ServiceName: SRV-ERP-01$
+    TicketEncryptionType: '0x12'
+    TicketOptions: '0x40810000'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12'
+  - at: +00:49:21
+    Computer: SRV-ERP-01
+    EventID: 4624
+    Activity: An account was successfully logged on
+    IpAddress: 10.10.3.15
+    WorkstationName: WS-MKT-05
+    Account: t.saad
+    TargetUserName: t.saad
+    LogonType: 3
+    AuthPackage: Kerberos
+  - at: +00:49:38
+    Computer: DC-01
+    EventID: 4768
+    Activity: A Kerberos authentication ticket (TGT) was requested
+    IpAddress: 10.10.7.13
+    WorkstationName: WS-SAL-03
+    Account: s.hegazy
+    TargetUserName: s.hegazy
+    TicketEncryptionType: '0x12'
+    PreAuthType: '2'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12; Pre-Authentication Type: 2'
+  - at: +00:49:39
+    Computer: DC-01
+    EventID: 4769
+    Activity: A Kerberos service ticket was requested
+    IpAddress: 10.10.7.13
+    WorkstationName: WS-SAL-03
+    Account: s.hegazy
+    TargetUserName: s.hegazy
+    ServiceName: SRV-SQL-01$
+    TicketEncryptionType: '0x12'
+    TicketOptions: '0x40810000'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12'
+  - at: +00:49:40
+    Computer: SRV-SQL-01
+    EventID: 4624
+    Activity: An account was successfully logged on
+    IpAddress: 10.10.7.13
+    WorkstationName: WS-SAL-03
+    Account: s.hegazy
+    TargetUserName: s.hegazy
+    LogonType: 3
+    AuthPackage: Kerberos
+  - at: +00:49:45
+    Computer: FS-01
+    EventID: 4634
+    Activity: An account was logged off
+    Account: w.ali
+    TargetUserName: w.ali
+    LogonType: 3
+  - at: +00:50:02
+    Computer: SRV-SQL-01
+    EventID: 4634
+    Activity: An account was logged off
+    Account: s.hegazy
+    TargetUserName: s.hegazy
+    LogonType: 3
+  - at: +00:50:07
+    Computer: SRV-ERP-01
+    EventID: 4634
+    Activity: An account was logged off
+    Account: t.saad
+    TargetUserName: t.saad
+    LogonType: 3
+  - at: +00:53:10
+    Computer: DC-01
+    EventID: 4768
+    Activity: A Kerberos authentication ticket (TGT) was requested
+    IpAddress: 10.10.7.15
+    WorkstationName: WS-SAL-05
+    Account: u.ghaly
+    TargetUserName: u.ghaly
+    TicketEncryptionType: '0x12'
+    PreAuthType: '2'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12; Pre-Authentication Type: 2'
+  - at: +00:53:11
+    Computer: DC-01
+    EventID: 4769
+    Activity: A Kerberos service ticket was requested
+    IpAddress: 10.10.7.15
+    WorkstationName: WS-SAL-05
+    Account: u.ghaly
+    TargetUserName: u.ghaly
+    ServiceName: SRV-ERP-01$
+    TicketEncryptionType: '0x12'
+    TicketOptions: '0x40810000'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12'
+  - at: +00:53:12
+    Computer: SRV-ERP-01
+    EventID: 4624
+    Activity: An account was successfully logged on
+    IpAddress: 10.10.7.15
+    WorkstationName: WS-SAL-05
+    Account: u.ghaly
+    TargetUserName: u.ghaly
+    LogonType: 3
+    AuthPackage: Kerberos
+  - at: +00:53:32
+    Computer: SRV-ERP-01
+    EventID: 4634
+    Activity: An account was logged off
+    Account: u.ghaly
+    TargetUserName: u.ghaly
+    LogonType: 3
+  - at: +00:55:03
+    Computer: DC-02
+    EventID: 4768
+    Activity: A Kerberos authentication ticket (TGT) was requested
+    IpAddress: 10.10.6.11
+    WorkstationName: WS-ENG-01
+    Account: b.sherif
+    TargetUserName: b.sherif
+    TicketEncryptionType: '0x12'
+    PreAuthType: '2'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12; Pre-Authentication Type: 2'
+  - at: +00:55:04
+    Computer: DC-02
+    EventID: 4769
+    Activity: A Kerberos service ticket was requested
+    IpAddress: 10.10.6.11
+    WorkstationName: WS-ENG-01
+    Account: b.sherif
+    TargetUserName: b.sherif
+    ServiceName: SRV-PRT-01$
+    TicketEncryptionType: '0x12'
+    TicketOptions: '0x40810000'
+    Status: '0x0'
+    Properties: 'Ticket Encryption Type: 0x12'
+  - at: +00:55:05
+    Computer: SRV-PRT-01
+    EventID: 4624
+    Activity: An account was successfully logged on
+    IpAddress: 10.10.6.11
+    WorkstationName: WS-ENG-01
+    Account: b.sherif
+    TargetUserName: b.sherif
+    LogonType: 3
+    AuthPackage: Kerberos
+  - at: +00:56:02
+    Computer: SRV-PRT-01
+    EventID: 4634
+    Activity: An account was logged off
+    Account: b.sherif
+    TargetUserName: b.sherif
+    LogonType: 3
+  Sysmon:
+  - at: +00:03:00
+    Computer: WS-ENG-04
+    EventID: 11
+    User: CORP\i.hamdy
+    Image: C:\Users\i.hamdy\Downloads\SH.exe
+    TargetFilename: C:\Users\i.hamdy\AppData\Local\Temp\20271214_BH.zip
+    ProcessId: 8800
+  - at: +00:12:03
+    Computer: SRV-ERP-01
+    EventID: 1
+    User: NT AUTHORITY\SYSTEM
+    Image: C:\Windows\System32\cmd.exe
+    ParentImage: C:\Windows\PSEXESVC.exe
+    CommandLine: cmd.exe
+    ProcessId: 5510
+  - at: +00:22:01
+    Computer: SRV-FILE-02
+    EventID: 1
+    User: CORP\adm.hossam
+    Image: C:\Windows\System32\cmd.exe
+    ParentImage: C:\Windows\System32\wbem\WmiPrvSE.exe
+    CommandLine: cmd.exe /Q /c dir C:\Shares > \\127.0.0.1\ADMIN$\__1734163321.45
+    ProcessId: 6011
+  - at: +00:27:01
+    Computer: SRV-APP-15
+    EventID: 1
+    User: CORP\adm.waleed
+    Image: C:\Windows\System32\wsmprovhost.exe
+    ParentImage: C:\Windows\System32\svchost.exe
+    CommandLine: wsmprovhost.exe -Embedding
+    ProcessId: 4100
+  - at: +00:32:00
+    Computer: SRV-HR-01
+    EventID: 1
+    User: CORP\adm.hr
+    Image: C:\Windows\System32\mmc.exe
+    ParentImage: C:\Windows\System32\svchost.exe
+    CommandLine: mmc.exe -Embedding
+    ProcessId: 2280
+  - at: +00:32:02
+    Computer: SRV-HR-01
+    EventID: 1
+    User: CORP\adm.hr
+    Image: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+    ParentImage: C:\Windows\System32\mmc.exe
+    CommandLine: powershell.exe -w hidden (script removed)
+    ProcessId: 2291
+  - at: +00:37:03
+    Computer: SRV-PAY-01
+    EventID: 1
+    User: NT AUTHORITY\SYSTEM
+    Image: C:\Windows\System32\cmd.exe
+    ParentImage: C:\Windows\System32\svchost.exe
+    CommandLine: cmd.exe /c C:\Windows\Temp\u.bat
+    ProcessId: 7710
+  - at: +00:42:59
+    Computer: SRV-RDS-02
+    EventID: 1
+    User: NT AUTHORITY\SYSTEM
+    Image: C:\Windows\System32\tscon.exe
+    ParentImage: C:\Windows\System32\cmd.exe
+    CommandLine: tscon.exe (session numbers removed)
+    ProcessId: 9021
+alerts:
+- id: 105801
+  attack:
+  - T1087.002
+  - T1069.002
+  - T1482
+  at: +00:03:40
+  rule: One user asked twelve computers for their local administrators and sessions
+  type: Discovery
+  sev: HIGH
+  datasource: wineventlog
+  kind: tp-escalate
+  fields:
+    account: i.hamdy
+    from: WS-ENG-04 (10.10.6.14)
+    computers: '12'
+    pipe: srvsvc
+    file: 20271214_BH.zip
+  iocs:
+  - 20271214_BH.zip
+  - srvsvc
+  - 10.10.6.14
+  ents:
+  - i.hamdy
+  - WS-ENG-04
+  why: 'In 12 seconds the PC asked 12 computers ''who is your administrator and who is logged on?''. The results went into a ZIP with a date in its name. This is how BloodHound collects data: afterwards the attacker sees the shortest road from
+    this engineer to Domain Admin.'
+  acts: 'Escalate; isolate WS-ENG-04, reset i.hamdy, take the ZIP and read it yourself: it shows which road he will use next.'
+  ar: بيجمع خريطة الدومين (BloodHound) في 12 ثانية — صعّد.
+  check: index=wineventlog Account=i.hamdy EventID=5145 | stats dc(Computer) as computers by Account
+  hint: How many computers in how many seconds?
+- id: 105802
+  attack: []
+  at: +00:07:20
+  rule: Bulk read of user objects in the directory
+  type: Discovery
+  sev: LOW
+  datasource: wineventlog
+  kind: fp
+  fields:
+    dc: DC-01
+    account: svc_adhealth
+    from: SRV-AADC-01
+  iocs: []
+  ents:
+  - svc_adhealth
+  - SRV-AADC-01
+  why: The health service reads the directory every hour from its own server. It reads properties and does not ask workstations for sessions.
+  acts: Close as false positive; allow-list this pair of account and server.
+  ar: خدمة الـ AD Health بتقرا الدايركتوري كل ساعة — طبيعي.
+  check: index=wineventlog EventID=4662 Account=svc_adhealth
+  hint: Which server does it come from, and how often?
+- id: 105803
+  attack:
+  - T1021.002
+  - T1569.002
+  at: +00:12:20
+  rule: Remote-execution service installed on the ERP server from an engineering PC
+  type: Lateral movement
+  sev: CRITICAL
+  datasource: wineventlog
+  kind: tp-escalate
+  fields:
+    host: SRV-ERP-01
+    service: PSEXESVC
+    account: adm.hossam
+    from: WS-ENG-04
+  iocs:
+  - PSEXESVC
+  - 10.10.6.14
+  ents:
+  - SRV-ERP-01
+  - adm.hossam
+  - WS-ENG-04
+  why: 'Three traces in three seconds: a file is written to ADMIN$, a service starts it, and a command window runs as SYSTEM under it. PsExec is a legal Sysinternals tool, but it comes from the PC that just mapped the domain, with an admin account
+    that does not belong to that PC.'
+  acts: Escalate; isolate WS-ENG-04 and SRV-ERP-01, disable adm.hossam, and check what the SYSTEM shell started.
+  ar: PsExec على سيرفر الـ ERP من نفس الجهاز اللي عمل الخريطة — صعّد.
+  check: index=wineventlog EventID=7045 ServiceName=PSEXESVC
+  hint: Which share, which service, which child process?
+- id: 105804
+  attack: []
+  at: +00:17:20
+  rule: New service through the admin share of a finance PC
+  type: Lateral movement
+  sev: MEDIUM
+  datasource: wineventlog
+  kind: fp
+  fields:
+    host: WS-FIN-03
+    service: ccmsetup
+    account: svc_sccm
+    from: SRV-SCCM-01
+  iocs: []
+  ents:
+  - WS-FIN-03
+  - svc_sccm
+  - SRV-SCCM-01
+  why: The technique is the same as in the ERP alert (file in ADMIN$, then a service), but this is the software-deployment server with its own account and the known service name ccmsetup.
+  acts: Close as false positive.
+  ar: نفس الطريقة بس من SCCM بتاعنا — false positive.
+  check: index=wineventlog EventID=7045 Computer=WS-FIN-03
+  hint: Compare server, account and service name with the note.
+- id: 105805
+  attack:
+  - T1047
+  - T1021.002
+  at: +00:22:20
+  rule: Command window started by the WMI provider with its output in ADMIN$
+  type: Execution
+  sev: CRITICAL
+  datasource: sysmon
+  kind: tp-escalate
+  fields:
+    host: SRV-FILE-02
+    parent: WmiPrvSE.exe
+    child: cmd.exe
+    output: \\127.0.0.1\ADMIN$\__1734163321.45
+  iocs:
+  - WmiPrvSE.exe
+  - __1734163321.45
+  ents:
+  - SRV-FILE-02
+  - adm.hossam
+  - WS-ENG-04
+  why: WMI starts programs as children of WmiPrvSE.exe. Here cmd.exe writes its answer into a file with a time number in ADMIN$, so that the attacker can read it over SMB. This output file is a well-known habit of the tool wmiexec. No service
+    is installed, so a rule for 7045 sees nothing.
+  acts: Escalate; isolate SRV-FILE-02 and WS-ENG-04, keep adm.hossam disabled, and search all hosts for the same output pattern.
+  ar: أمر عن طريق WMI ونتيجته في ADMIN$ — wmiexec، صعّد.
+  check: index=sysmon ParentImage=*WmiPrvSE.exe Computer=SRV-FILE-02
+  hint: Who is the parent, and where does the output go?
+- id: 105806
+  attack: []
+  at: +00:27:20
+  rule: PowerShell remoting session opened on an application server
+  type: Lateral movement
+  sev: LOW
+  datasource: sysmon
+  kind: authorised
+  fields:
+    host: SRV-APP-15
+    process: wsmprovhost.exe
+    account: adm.waleed
+    from: WS-IT-03
+  iocs: []
+  ents:
+  - SRV-APP-15
+  - adm.waleed
+  - WS-IT-03
+  why: wsmprovhost.exe is the server side of PowerShell remoting. The account, the PC and the way of working are described in the IT note, with Kerberos and no strange child process.
+  acts: Close as authorised.
+  ar: PowerShell remoting من الأدمن وجهازه المعروف — مسموح.
+  check: index=sysmon Computer=SRV-APP-15 Image=*wsmprovhost.exe
+  hint: Does the session start any child process?
+- id: 105807
+  attack:
+  - T1021.003
+  - T1059.001
+  at: +00:32:20
+  rule: Management console without a window started PowerShell
+  type: Lateral movement
+  sev: HIGH
+  datasource: sysmon
+  kind: tp-escalate
+  fields:
+    host: SRV-HR-01
+    chain: svchost > mmc.exe -Embedding > powershell.exe -w hidden
+    account: adm.hr
+    from: WS-ENG-04
+  iocs:
+  - mmc.exe -Embedding
+  - 10.10.6.14
+  ents:
+  - SRV-HR-01
+  - adm.hr
+  - WS-ENG-04
+  why: '''-Embedding'' means that another program started mmc.exe over the network (DCOM), not a person. The console then starts a hidden PowerShell. It is a quiet door because there is no new service, no task and no WMI. The logon comes again
+    from WS-ENG-04, with a second admin account.'
+  acts: Escalate; isolate SRV-HR-01, disable adm.hr, and block DCOM and RPC from workstations to servers with the firewall.
+  ar: حركة عن طريق DCOM من نفس الجهاز وبأدمن تاني — صعّد.
+  check: index=sysmon Computer=SRV-HR-01 ParentImage=*mmc.exe
+  hint: What does -Embedding tell you about who started it?
+  diff: Hard
+- id: 105808
+  attack:
+  - T1053.005
+  at: +00:37:30
+  rule: Scheduled task lived for ten seconds on the payroll server
+  type: Lateral movement
+  sev: HIGH
+  datasource: wineventlog
+  kind: tp-escalate
+  fields:
+    host: SRV-PAY-01
+    task: \Updtr
+    runs: C:\Windows\Temp\u.bat as SYSTEM
+    created_deleted: 08:37:00 / 08:37:10
+  iocs:
+  - \Updtr
+  - u.bat
+  ents:
+  - SRV-PAY-01
+  - adm.hr
+  - WS-ENG-04
+  why: Created at 08:37:00, executed at 08:37:03, deleted at 08:37:10. Real maintenance tasks stay. A task that cleans itself up is used only to run one command as SYSTEM on another computer.
+  acts: Escalate; isolate SRV-PAY-01, collect u.bat, and keep both admin accounts disabled.
+  ar: task اتعملت واشتغلت واتمسحت في 10 ثواني — صعّد.
+  check: index=wineventlog Computer=SRV-PAY-01 EventID=4699
+  hint: Look for the deletion event of the same task.
+- id: 105809
+  attack:
+  - T1563.002
+  at: +00:43:20
+  rule: Remote desktop session of another admin taken over without a password
+  type: Lateral movement
+  sev: CRITICAL
+  datasource: sysmon
+  kind: tp-escalate
+  fields:
+    host: SRV-RDS-02
+    tool: tscon.exe as SYSTEM
+    victim_session: adm.sherif
+    client: WS-ENG-04
+  iocs:
+  - tscon.exe
+  ents:
+  - SRV-RDS-02
+  - adm.sherif
+  - WS-ENG-04
+  why: adm.sherif had left a disconnected session. SYSTEM may attach any session to its own screen without a password, and that is what tscon.exe did one second before the reconnect event 4778. There is no 4624 for adm.sherif, so a rule for logons
+    misses it.
+  acts: Escalate; isolate SRV-RDS-02, log off and reset adm.sherif, and set a policy that ends disconnected sessions after a few minutes.
+  ar: خطف جلسة RDP مفصولة لأدمن تاني — صعّد.
+  check: index=sysmon Computer=SRV-RDS-02 Image=*tscon.exe
+  hint: Is there a new logon of adm.sherif before 4778?

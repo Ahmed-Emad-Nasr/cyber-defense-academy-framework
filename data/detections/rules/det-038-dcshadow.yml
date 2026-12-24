@@ -1,0 +1,30 @@
+id: det-038
+title: Rogue domain controller object created and removed (DCShadow)
+status: production
+owner: per-soc-de
+version: 1
+severity: critical
+attack: [T1207]
+datasources: [ls-winsec]
+tuned: 2027-12-29
+changelog:
+  - { version: 1, date: 2027-12-29, by: per-soc-de, note: "Created after the Active Directory track (S55 to S60)." }
+logsource: { product: windows, service: security }
+detection:
+  ntds_object:
+    EventID: [5137, 5141]
+    Properties|contains: 'nTDSDSA'
+  condition: ntds_object
+spl: 'index=wineventlog (EventID=5137 OR EventID=5141) Properties="*nTDSDSA*"'
+covers: ["A PC was a domain controller for twenty seconds"]
+thresholds: { precision: 0.9, recall: 1.0 }
+ads:
+  goal: "Detect a computer that registers itself as a domain controller for a short time to push changes into the directory."
+  strategy: "Creation (5137) or deletion (5141) of an nTDSDSA object in the configuration partition."
+  technical: "Needs Audit Directory Service Changes on all DCs and a SACL on the configuration partition."
+  blindspots: "The pushed changes themselves are not audited. DCs without the SACL."
+  falsepositives: "A real promotion or demotion of a domain controller; it has a change ticket and the object stays."
+  validation: "Promote and demote a test DC in the lab; expect one alert for each."
+  priority: "Critical outside a planned promotion."
+  response: "Isolate the source computer, disable the account, compare replication metadata with the last backup."
+  resources: "Playbook: Credential theft and lateral movement. eCIR Active Directory track."

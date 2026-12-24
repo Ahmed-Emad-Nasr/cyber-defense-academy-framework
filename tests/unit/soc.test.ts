@@ -11,7 +11,7 @@ const soc = buildSocData(d, buildRegistry(d));
 const A = (kind: Action["kind"], target: string, extra: Partial<Action> = {}, t = 0): Action => ({ id: `a${Math.random()}`, t, by: "Ahmed", kind, target, ...extra });
 
 test("SOC data covers every alert, case and host, with real evidence times", () => {
-  assert.equal(soc.alerts.length, d["sim/scenarios.json"].reduce((n: number, s: any) => n + s.alerts.length, 0)); assert.ok(soc.alerts.length >= 296); assert.equal(soc.cases.length, 484); assert.ok(soc.hosts.length > 300);
+  assert.equal(soc.alerts.length, d["sim/scenarios.json"].reduce((n: number, s: any) => n + s.alerts.length, 0)); assert.ok(soc.alerts.length >= 296); assert.equal(soc.cases.length, 527); assert.ok(soc.hosts.length > 300);
   const withEv = soc.alerts.filter((a: any) => a.ev);
   assert.ok(withEv.length > 200, `${withEv.length}`);
   for (const a of withEv) assert.ok(a.ev <= a.t, a.k);

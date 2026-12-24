@@ -1,0 +1,30 @@
+id: det-042
+title: Machine account changed by ANONYMOUS LOGON (Zerologon)
+status: production
+owner: per-soc-de
+version: 1
+severity: critical
+attack: [T1210]
+datasources: [ls-winsec]
+tuned: 2027-12-29
+changelog:
+  - { version: 1, date: 2027-12-29, by: per-soc-de, note: "Created after the Active Directory track (S55 to S60)." }
+logsource: { product: windows, service: security }
+detection:
+  anon:
+    EventID: 4742
+    Account: 'ANONYMOUS LOGON'
+  condition: anon
+spl: 'index=wineventlog EventID=4742 Account="ANONYMOUS LOGON"'
+covers: ["Machine password of a domain controller changed by ANONYMOUS LOGON"]
+thresholds: { precision: 0.9, recall: 1.0 }
+ads:
+  goal: "Detect the password reset of a domain controller without a logon (CVE-2020-1472)."
+  strategy: "4742 where the actor is ANONYMOUS LOGON. A computer always changes its own password with its own account."
+  technical: "Event IDs 5805 and 5827 to 5829 in the System log support the finding."
+  blindspots: "DCs that are patched and enforced are not vulnerable; the rule then stays silent."
+  falsepositives: "None expected."
+  validation: "Only with recorded events; never test the exploit on a production DC."
+  priority: "Critical."
+  response: "Treat the domain as compromised, restore the machine password, patch, reset krbtgt twice."
+  resources: "Playbook: Credential theft and lateral movement. eCIR Active Directory track."

@@ -1,0 +1,45 @@
+---
+/** Command library: every command of Module 2 with its parts, a real or sample output, and how to read it. */
+import Base from "../layouts/Base.astro";
+import { commands, sessionMap } from "../lib/nav/learn.ts";
+const C = commands(), S = sessionMap();
+const SH = ["Linux", "CMD", "PowerShell", "Sysinternals"];
+const FULL: Record<string, string> = { Linux: "Linux", CMD: "Windows CMD", PowerShell: "PowerShell", Sysinternals: "Sysinternals" };
+const by = SH.map(s => { const L = C.filter(c => c.sh === s); const g = [...new Set(L.map(c => c.g))]; return { s, n: L.length, g: g.map(x => ({ x, L: L.filter(c => c.g === x) })) }; });
+const quiz = (c: any) => { const s = S.get(c.s)!; const k = s.sets.findIndex(x => x.id.endsWith("#1")); return `index.html#/m/${s.m}/${s.i}/${k + 1}`; };
+const isCmd = (t: string) => /^(\S+@\S+:.*?[$#] |[A-Z]:\\[^>]*> ?|PS [^>]*> ?|sudo |> )/.test(t);
+---
+<Base title="Command library" root="" wide description={`${C.length} commands for SOC analysts: Linux, Windows CMD, PowerShell and Sysinternals, with their options, output and how to read it.`}>
+  <link rel="stylesheet" href="assets/learn.css">
+  <h1>Command library</h1>
+  <p class="ln-lead">{C.length} commands. For each one: what it does, its parts, what comes out, and how to read the result. The Linux output comes from a real lab server. Windows screens are samples.</p>
+  <div class="ln-bar">
+    <label class="ln-q"><span class="sr-only">Search the commands</span><input id="q" type="search" placeholder="Search a command or a job, for example open ports" autocomplete="off"></label>
+    <div class="ln-chips" role="group" aria-label="Shell"><button type="button" data-m="" aria-pressed="true">All</button>{by.map(b => <button type="button" data-m={b.s} aria-pressed="false">{FULL[b.s]}</button>)}</div>
+  </div>
+  <p class="ln-n" role="status"><span id="n">{C.length} commands</span></p>
+  <div id="list">
+  {by.map(b => <section class="ln-sec" id={`sh-${b.s.toLowerCase()}`}><h2>{FULL[b.s]}</h2>
+    {b.g.map(g => <div class="ln-cg"><h3>{g.x}</h3>
+      {g.L.map(c => <details id={`c-${c.id}`} data-m={c.sh}><summary><code>{c.n}</code><span>{c.d}</span></summary>
+        <div class="ln-cmd">
+          <div>
+            {c.p && <table><caption class="sr-only">Parts of {c.n}</caption><tbody>{c.p.map(p => <tr><th scope="row"><code>{p[0]}</code></th><td>{p[1]}</td></tr>)}</tbody></table>}
+            {c.w && <p class="w"><b>When do I need it?</b> {c.w}</p>}
+            {c.ar && <p class="ar" lang="ar" dir="rtl">{c.ar}</p>}
+            <p class="in"><a href={quiz(c)}>Test yourself on this session</a></p>
+          </div>
+          <div>
+            {c.o ? <div class="term" tabindex="0" role="region" aria-label={`Output of ${c.n}`}>{c.o.map(([t, k]) => <div class={isCmd(t) ? "c" : ""}>{t || " "}{k > 0 && <i>{k}</i>}</div>)}</div>
+              : c.img && <img src={c.img[0]} width={c.img[1]} height={c.img[2]} alt={`${c.n}, sample window`} loading="lazy">}
+            {c.r && <ol class="rd">{c.r.map(r => <li><i>{r[0]}</i>{r[1]}</li>)}</ol>}
+            {c.o && <button type="button" class="cp" hidden>Copy the commands</button>}
+          </div>
+        </div></details>)}
+    </div>)}
+  </section>)}
+  </div>
+  <p id="none" hidden>No command matches. Try another word for the job, for example “user” or “port”.</p>
+  <script is:inline src="assets/learn.js"></script>
+  <script is:inline>CDA_LEARN_PAGE("commands")</script>
+</Base>

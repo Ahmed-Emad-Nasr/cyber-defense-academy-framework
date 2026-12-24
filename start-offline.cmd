@@ -2,6 +2,8 @@
 setlocal
 rem Double-click to run. Builds the site the first time, then starts it and opens the browser.
 rem Optional: start-offline.cmd 9000   (another port)
+rem           start-offline.cmd check  (is every file complete? needs Node.js)
+if /i "%~1"=="check" node "%~dp0offline-server.cjs" --check & if /i "%~1"=="check" pause & if /i "%~1"=="check" exit /b
 set "PORT=%~1"
 if not defined PORT set "PORT=8765"
 for /f "delims=0123456789" %%A in ("%PORT%") do goto :badport

@@ -34,7 +34,7 @@ test("CaseDesk: same 484 cases, scenarios, alerts, questions, playbooks, TI, hun
   assert.deepEqual(Q.map((q: any) => q.id), B.studyQuestions);
   assert.equal(L.sim.playbooks.length, B.playbooks);
   assert.deepEqual(Object.keys(L.sim.ti), B.tiIndicators);
-  assert.deepEqual(L.hunts.map((h: any) => h.id), B.hunts);
+  assert.deepEqual(L.hunts.map((h: any) => h.id).filter((id: string) => B.hunts.includes(id)), B.hunts); /* new hunts (H14 to H24) come after the originals */
   assert.deepEqual(L.dfir.map((x: any) => x.id), B.dfir);
   assert.deepEqual(L.ch.map((x: any) => x.id), B.challenges);
 });

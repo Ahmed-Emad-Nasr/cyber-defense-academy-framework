@@ -1,0 +1,2440 @@
+[
+ {
+  "id": "w1-s01",
+  "m": 1,
+  "s": "Module1_Session01_The_Network_as_an_Attack_Surface",
+  "co": "Sahara Print House",
+  "tool": "Network map",
+  "lead": "The network map of a printing house with 60 people. \"We have a firewall, we are safe,\" says the owner.",
+  "title": "One flat network, and a stranger in it",
+  "q": [
+   "Why does a door camera talk to 41 PCs?",
+   "What is wrong with the guest phone?",
+   "Which device came at a strange time?"
+  ],
+  "a": [
+   "It should talk only to its recorder. It scans the network: probably hacked.",
+   "A guest sits in the same network as the ERP server and can reach its file sharing.",
+   "A small computer without a name, plugged in on Friday at 22:14, when nobody works."
+  ],
+  "do": "Take the camera and the unknown box off the network, look at the door video of Friday, then build three zones: staff, guests, cameras.",
+  "ar": "شبكة flat: كاميرا بتعمل scan، ضيف واصل للسيرفر، وجهاز مجهول اتركب الجمعة بالليل. الحل: عزل الجهازين وتقسيم الشبكة.",
+  "img": [
+   "imgs/learn/w1-s01.webp",
+   1392,
+   413
+  ]
+ },
+ {
+  "id": "w1-s02",
+  "m": 1,
+  "s": "Module1_Session02_Layers_Models_and_Encapsulation",
+  "co": "Delta Radio FM",
+  "tool": "Conversations",
+  "lead": "Ten minutes of traffic of a small radio station.",
+  "title": "Three conversations that do not fit",
+  "q": [
+   "What is strange about port 53 here?",
+   "What does 10.7.1.44 do?",
+   "Which service runs on 10.7.1.9?"
+  ],
+  "a": [
+   "DNS over TCP with 88 MB going OUT. DNS answers are small: this looks like data theft.",
+   "4,000 packets to 4,000 different ports of one server: a port scan from inside.",
+   "Telnet, port 23: user name and password can be read by everybody on the way."
+  ],
+  "do": "First the 88 MB: stop 10.7.1.33 and keep the capture. Then ask who sits at 10.7.1.44. Replace Telnet with SSH.",
+  "ar": "88 ميجا طالعة على بورت 53 = تسريب، و 4000 بورت = scan، وبورت 23 = Telnet.",
+  "img": [
+   "imgs/learn/w1-s02.webp",
+   1392,
+   370
+  ]
+ },
+ {
+  "id": "w1-s03",
+  "m": 1,
+  "s": "Module1_Session03_Addressing_MAC_and_IP",
+  "co": "Red Sea Diving Center",
+  "tool": "IP scanner",
+  "lead": "The network of a diving center. Some guests say: \"Internet is sometimes there, sometimes not.\"",
+  "title": "Two gateways, one mask, one wrong PC",
+  "q": [
+   "Two devices have the same IP. Which one is right?",
+   "STORE-PC cannot print on .200. Why?",
+   "What does the address of the iPad tell you?"
+  ],
+  "a": [
+   "The Cisco is the real gateway. The Raspberry Pi says \"I am .1\": ARP spoofing or a very bad accident.",
+   "Its mask is /25: it thinks .200 is in another network and asks the gateway.",
+   "169.254 = no DHCP answer. The pool is empty or the server is not reachable."
+  ],
+  "do": "Find the switch port of b8:27:eb:11:90:3c and close it. Then correct the mask, then look at the DHCP pool.",
+  "ar": "نفس الـ IP بـ MAC مختلف = ARP spoofing. ماسك /25 غلط. و 169.254 يعني DHCP مردش.",
+  "img": [
+   "imgs/learn/w1-s03.webp",
+   1392,
+   413
+  ]
+ },
+ {
+  "id": "w1-s04",
+  "m": 1,
+  "s": "Module1_Session04_Network_and_Security_Devices",
+  "co": "Oasis Hotel Group",
+  "tool": "Firewall rules",
+  "lead": "The firewall of a hotel. The audit asks: which three rules are wrong?",
+  "title": "The rule that is never read",
+  "q": [
+   "Rule 2: what is the danger?",
+   "Why has rule 3 zero hits?",
+   "Rule 5 has no hits. Is it harmless?"
+  ],
+  "a": [
+   "Everybody may reach all servers on every port, also from the internet. \"Temp\" has 41,870 hits.",
+   "Rule 2 stands above it and already lets the guests in. The deny is never read: a shadowed rule.",
+   "No. Port 445 is open to the internet for an address that is free. The next server with this IP is open."
+  ],
+  "do": "Switch off rule 2 now, look who used it, delete rule 5, then test: a guest phone must not reach any server.",
+  "ar": "قاعدة 2 فوق قاعدة 3 فالـ deny عمره ما هيتقرا (shadowed rule). وقاعدة 5 باب مفتوح لعنوان فاضي.",
+  "img": [
+   "imgs/learn/w1-s04.webp",
+   1392,
+   413
+  ]
+ },
+ {
+  "id": "w1-s05",
+  "m": 1,
+  "s": "Module1_Session05_IP_Addressing_and_Subnetting",
+  "co": "Nile Valley Schools",
+  "tool": "IPAM",
+  "lead": "The address plan for four schools. School C has no internet since the summer.",
+  "title": "Four schools, one calculation mistake",
+  "q": [
+   "School B has 140 PCs. Is the subnet big enough?",
+   "Why has school C no internet?",
+   "Why does school D have IP conflicts?"
+  ],
+  "a": [
+   "No. A /25 has 126 usable addresses, and the pool has only 117.",
+   "Its gateway .1 is in the subnet of school B. A PC in .128/25 cannot reach it. It must be 10.70.1.129.",
+   "10.70.1.192/26 lies inside 10.70.1.128/25: the same addresses are given twice."
+  ],
+  "do": "New plan: every school gets its own /24 (10.70.0, .1, .2, .3). The /22 has exactly four of them.",
+  "ar": "/25 = 126 عنوان بس. الـ gateway لازم يكون جوه نفس الـ subnet. و /26 داخل /25 = overlap.",
+  "img": [
+   "imgs/learn/w1-s05.webp",
+   1392,
+   374
+  ]
+ },
+ {
+  "id": "w1-s06",
+  "m": 1,
+  "s": "Module1_Session06_Switching_Routing_and_VLANs",
+  "co": "Pyramids Logistics",
+  "tool": "Switch CLI",
+  "lead": "A warehouse switch after the visit of a technician.",
+  "title": "Four lines, three mistakes",
+  "q": [
+   "Port 12 is a wall socket in the hall. What is wrong?",
+   "The small warehouse switch is the root. Is this good?",
+   "Port 9 should be free. What do you see?"
+  ],
+  "a": [
+   "It became a trunk by itself (DTP, mode auto). Whoever sits there can reach all VLANs.",
+   "No. All traffic now goes through the weakest switch. Priority 0 was typed by a person: who?",
+   "Something is connected, in VLAN 1, with full speed. Nobody wrote a name."
+  ],
+  "do": "Port 12: switchport mode access + nonegotiate. Priority back to normal. Go to port 9 and look at the device.",
+  "ar": "بورت 12 بقى trunk لوحده عن طريق DTP. والسويتش الصغير بقى root بـ priority 0. وبورت 9 عليه جهاز مجهول.",
+  "img": [
+   "imgs/learn/w1-s06.webp",
+   1392,
+   417
+  ]
+ },
+ {
+  "id": "w1-s07",
+  "m": 1,
+  "s": "Module1_Session07_Network_Protocols_and_Security_Devices",
+  "co": "Luxor Travel Agency",
+  "tool": "DNS log",
+  "lead": "The DNS server log of a travel agency, 14:00 to 15:00.",
+  "title": "Which PC is sick?",
+  "q": [
+   "10.3.2.31 asks for thousands of names that do not exist. Why?",
+   "What travels inside the names of 10.3.2.52?",
+   "10.3.2.77 asks for public DoH servers. Is this a problem?"
+  ],
+  "a": [
+   "Malware with a DGA: it makes many names every day and looks which one answers.",
+   "Data. The long part is base64 text, TXT brings orders back: a DNS tunnel.",
+   "Maybe a browser setting. But after this its questions are hidden from our log: we are blind."
+  ],
+  "do": "Isolate .52 first (data is leaving), then .31. Block public DoH servers and set the browser by policy.",
+  "ar": "NXDOMAIN كتير بأسماء عشوائية = DGA. اسم طويل base64 + TXT = tunnel. و DoH بيعمي السجل.",
+  "img": [
+   "imgs/learn/w1-s07.webp",
+   1392,
+   413
+  ]
+ },
+ {
+  "id": "w1-s08",
+  "m": 1,
+  "s": "Module1_Session08_Wireless_and_VPN_Security",
+  "co": "Cairo Co-Working Space",
+  "tool": "Wireless controller",
+  "lead": "The controller hears everything on four floors.",
+  "title": "Three Wi-Fi names that look innocent",
+  "q": [
+   "Two networks have the same name. Which one is false?",
+   "What can happen on the guest network?",
+   "What is wrong with the TV?"
+  ],
+  "a": [
+   "The one with the unknown BSSID, WPA2-Personal and a very strong signal: an evil twin near the reception.",
+   "Everybody in the room can read traffic that is not encrypted by HTTPS. OWE would encrypt it without a password.",
+   "WEP is broken in minutes. Then the thief is in the network of the meeting room."
+  ],
+  "do": "Walk with a Wi-Fi analyser to the strongest point of 9e:1f:… and take it away. New TV, or its own cable. Switch on OWE.",
+  "ar": "نفس الاسم بـ BSSID غريب وإشارة قوية = evil twin. والـ WEP مكسور. والـ guest المفتوح محتاج OWE.",
+  "img": [
+   "imgs/learn/w1-s08.webp",
+   1392,
+   413
+  ]
+ },
+ {
+  "id": "w1-s09",
+  "m": 1,
+  "s": "Module1_Session09_Cables_Power_and_Rooms",
+  "co": "Alex Seafood Exports",
+  "tool": "PoE + port status",
+  "lead": "Monday morning in a fish factory. Five new cameras, three pictures.",
+  "title": "The cold store has no cameras",
+  "q": [
+   "Camera 5 is dark. Is the cable broken?",
+   "Camera 6 makes snow in the picture. Why?",
+   "What closed port 7?"
+  ],
+  "a": [
+   "No. The switch has only 6 W left, the camera wants 30 W. The power budget is used up.",
+   "131 m of copper: 31 m too long. The signal is weak, so many frames arrive broken.",
+   "The switch itself: err-disabled. First read the reason (port security, BPDU guard), then open it."
+  ],
+  "do": "Camera 5: a second PoE switch. Camera 6: fibre, or a switch in the middle. Port 7: show interfaces status err-disabled.",
+  "ar": "كاميرا 5: الميزانية خلصت. كاميرا 6: الكابل 131 متر. بورت 7: السويتش قفله لسبب لازم نعرفه.",
+  "img": [
+   "imgs/learn/w1-s09.webp",
+   1392,
+   417
+  ]
+ },
+ {
+  "id": "w1-s10",
+  "m": 1,
+  "s": "Module1_Session10_CCNA_Switch_and_Router_Configuration",
+  "co": "Fayoum Furniture",
+  "tool": "Router config",
+  "lead": "A technician sends the configuration of a new shop router. \"All done!\"",
+  "title": "The configuration that looks finished",
+  "q": [
+   "How can somebody log in from the internet?",
+   "What does the ACL really block?",
+   "Why have the PCs of the shop no internet?"
+  ],
+  "a": [
+   "Telnet is open, and the user is admin / admin, stored in clear text.",
+   "Nothing. Line 10 permits everything, so line 20 is never read.",
+   "The inside port was never opened: \"no shutdown\" is missing on Gi0/1."
+  ],
+  "do": "secret instead of password, SSH only, access-class for vty, turn the ACL lines around, no shutdown, and then copy run start.",
+  "ar": "Telnet مفتوح و admin/admin، الـ ACL أول سطر permit any، والبورت الداخلي shutdown.",
+  "img": [
+   "imgs/learn/w1-s10.webp",
+   1392,
+   417
+  ]
+ },
+ {
+  "id": "w1-s11",
+  "m": 1,
+  "s": "Module1_Session11_Cloud_SDN_Automation_and_AI",
+  "co": "SunRise E-Commerce",
+  "tool": "Cloud console + git",
+  "lead": "A young online shop. One developer, one cloud account.",
+  "title": "The shop is fast, cheap, and open",
+  "q": [
+   "What is wrong with the database?",
+   "What must happen in the next 10 minutes?",
+   "What does the difference between file and cloud mean?"
+  ],
+  "a": [
+   "It has a public address and is open for the whole world. It belongs in a private subnet, open only for the app.",
+   "A secret key is public since 3 hours. Bots find it in minutes: make the key invalid NOW, then look who used it.",
+   "Configuration drift: somebody opened SSH by hand. Who, when, and why not in git?"
+  ],
+  "do": "Order: 1 key off, 2 read the access log of this key, 3 database private, 4 close port 22, 5 put all changes back into git.",
+  "ar": "مفتاح سري في git عام = يتلغي فورا. الـ database عام. والـ drift يعني حد غيّر بإيده.",
+  "img": [
+   "imgs/learn/w1-s11.webp",
+   1392,
+   380
+  ]
+ },
+ {
+  "id": "w1-s12",
+  "m": 1,
+  "s": "Module1_Session12_Operations_and_Troubleshooting",
+  "co": "Mansoura Paper Mill",
+  "tool": "Syslog viewer",
+  "lead": "Five lines from last night. The mill stood still for 40 minutes.",
+  "title": "One sentence hides in the noise",
+  "q": [
+   "Who changed what, one second before the stop?",
+   "Is this an attack or a mistake?",
+   "Which document is missing?"
+  ],
+  "a": [
+   "Omar changed the configuration at 22:59:02. One second later VLAN 30 (the machines) was down.",
+   "Probably a mistake: known user, he repaired it himself. But ask him: was it really you, from 10.8.9.31?",
+   "A change ticket with window, test and way back. And the MTTR of 40 minutes belongs in the report."
+  ],
+  "do": "Call Omar (on the phone, not by chat), check the address 10.8.9.31, compare the config backups of 22:00 and 24:00, write the ticket.",
+  "ar": "الإعدادات اتغيرت 22:59:02 والـ VLAN وقع بعدها بثانية. غالبا غلطة، بس لازم نتأكد من عمر بالتليفون.",
+  "img": [
+   "imgs/learn/w1-s12.webp",
+   1392,
+   413
+  ]
+ },
+ {
+  "id": "w1-wrap-up",
+  "m": 1,
+  "s": "Module1_WrapUp_Labs_Capstone_FinalExam",
+  "co": "Giza Children's Museum",
+  "tool": "SIEM",
+  "lead": "Everything from this module in one table. Put it in order.",
+  "title": "The last challenge: four logs, one story",
+  "q": [
+   "How did it come into the building?",
+   "What did it do in the first ten minutes?",
+   "Which machine is the second victim?"
+  ],
+  "a": [
+   "Somebody plugged a small computer into a free socket in the exhibition hall. The port was open, no 802.1X.",
+   "It called home through DNS (TXT, base64), then it scanned the server network for file sharing.",
+   "10.44.1.12: a server that sends 3.2 GB to the internet a few minutes after the scan."
+  ],
+  "do": "Close port Gi1/0/19 and keep the box as evidence. Isolate 10.44.1.12. Block upd-check.example. Then: free ports off, 802.1X, a wall between hall and servers.",
+  "ar": "القصة: جهاز اتركب في الصالة، DHCP، بعدين DNS tunnel، بعدين scan على 445، بعدين سيرفر بيسرب 3.2 جيجا.",
+  "img": [
+   "imgs/learn/w1-wrap-up.webp",
+   1392,
+   413
+  ]
+ },
+ {
+  "id": "w2-s01",
+  "m": 2,
+  "s": "Module2_Session01_Linux_Architecture_and_the_CLI",
+  "co": "Banha Printing House",
+  "tool": "Linux terminal",
+  "lead": "Users say: the file server is slow and some files are gone. You log in and look at the folder of the web shop.",
+  "title": "The helpful colleague",
+  "q": [
+   "One permission lets everybody delete files. Which one?",
+   "Look at .bash-old. Why is this file very dangerous?",
+   "When did it begin? Which two times fit together?"
+  ],
+  "a": [
+   "drwxrwxrwx = 777. Everybody can write into this folder, and so also delete files of others.",
+   "A hidden copy of bash with the s of root (SUID). Who starts it with -p is root.",
+   "23:51 the file, 23:58 the folder: both in the night of 21 December."
+  ],
+  "do": "Save the file and its hash first. Then remove the SUID bit, set the folder to 755, and look in auth.log of 21 December from 23:30: who used sudo? id_deploy is fine, only its owner can read it.",
+  "ar": "الفولدر 777 يعني أي حد يمسح. و.bash-old نسخة bash عليها SUID ومملوكة لـ root: أي يوزر يشغلها يبقى root. الاتنين اتعملوا نفس الليلة 21 ديسمبر.",
+  "img": [
+   "imgs/learn/w2-s01.webp",
+   1392,
+   417
+  ]
+ },
+ {
+  "id": "w2-s02",
+  "m": 2,
+  "s": "Module2_Session02_Linux_System_Administration",
+  "co": "Beheira Bus Lines",
+  "tool": "Linux terminal",
+  "lead": "The monitoring says: bus-gps01 sends data at night. You look at the services and the connections.",
+  "title": "Two services for the time",
+  "q": [
+   "Two services want to keep the time. Which one is false?",
+   "What is strange in its ExecStart line?",
+   "Two connections have the name chronyd. Which one is not a clock?"
+  ],
+  "a": [
+   "chronyd-sync.service. No package owns its file, says dpkg -S.",
+   "A hidden folder .cache and a settings file in /dev/shm (only in memory). Restart=always brings it back after a kill.",
+   "TCP to port 8443. A clock uses UDP port 123, like PID 701."
+  ],
+  "do": "Do not only kill it: it comes back. First copy the file and /proc/2288, then \"systemctl disable --now chronyd-sync\". Block 203.0.113.91 and search it on all servers.",
+  "ar": "خدمتين للوقت: المزيفة ملفها في فولدر مستخبي ومش تبع أي package، وبتكلم TCP 8443 بدل UDP 123. خد نسخة قبل القفل، وبعدها disable --now.",
+  "img": [
+   "imgs/learn/w2-s02.webp",
+   1392,
+   417
+  ]
+ },
+ {
+  "id": "w2-s03",
+  "m": 2,
+  "s": "Module2_Session03_Windows_Architecture_and_Security_Internals",
+  "co": "Sadat City Ceramics",
+  "tool": "Event viewer",
+  "lead": "At 6:40 in the morning the SIEM shows three events from the PC of the sales manager. She comes at 9.",
+  "title": "The printer that logs in",
+  "q": [
+   "svc_print is a service account. What is wrong with Type 10?",
+   "Two lines show spoolsv.exe. Which one is true?",
+   "What will happen every 30 minutes?"
+  ],
+  "a": [
+   "Type 10 is Remote Desktop. A service logs in with type 5, never with a screen.",
+   "The one in System32 with the parent services.exe. The other lives in Public and was started by cmd.exe.",
+   "The false program starts again and again: this is persistence."
+  ],
+  "do": "Isolate WS-SALES-03. Disable svc_print and change its password. Go to 10.40.9.77: this is where he came from. Search the hash of the false spoolsv.exe and the task \\PrinterRefresh on all PCs.",
+  "ar": "حساب خدمة بيدخل بـ Remote Desktop (type 10) ده غلط. وفيه اتنين spoolsv.exe: الحقيقي في System32 وأبوه services.exe، والمزيف في Public. والـ task بيرجعه كل نص ساعة.",
+  "img": [
+   "imgs/learn/w2-s03.webp",
+   1392,
+   331
+  ]
+ },
+ {
+  "id": "w2-s04",
+  "m": 2,
+  "s": "Module2_Session04_Active_Directory_and_AD_Attacks",
+  "co": "Nile Delta Cotton",
+  "tool": "Event viewer",
+  "lead": "On the DC you filter for changes of Group Policy and groups. The change calendar for today shows only: \"10:00 new wallpaper, by adm.lobna\".",
+  "title": "The policy at lunch time",
+  "q": [
+   "Three changes by adm.lobna look normal. Which two lines are not?",
+   "Why is this policy so dangerous?",
+   "What will happen at the next start of the PCs?"
+  ],
+  "a": [
+   "13:07 and 13:09: a scanner account changes a policy and makes itself an administrator.",
+   "It is linked to the whole domain. One change reaches 1,140 computers.",
+   "All of them run u.ps1 as SYSTEM. This is how ransomware is spread in one minute."
+  ],
+  "do": "Fast: take the script out of the policy (or unlink it) BEFORE people start their PCs. Save u.ps1. Disable svc_scan. Ask: which PCs have already run it (gpresult, event 4104)? Then find the way in.",
+  "ar": "حساب السكان عدل الـ Default Domain Policy وحط startup script، وبعدها بقى أدمن. ده هيوصل لـ 1140 جهاز. شيل السكربت من السياسة فورا قبل ما الناس تفتح أجهزتها.",
+  "img": [
+   "imgs/learn/w2-s04.webp",
+   1392,
+   390
+  ]
+ },
+ {
+  "id": "w2-s05",
+  "m": 2,
+  "s": "Module2_Session05_Linux_Commands_1_Files_and_Text",
+  "co": "Hurghada Dive Shop",
+  "tool": "Find + stat",
+  "lead": "\"Nobody changed anything since October\", says the owner. You look at the folder of the web site.",
+  "title": "The web site shows a strange price",
+  "q": [
+   "Modify says October. What does Change say?",
+   "Which second file changed in the last two days?",
+   "Which right in the list is dangerous?"
+  ],
+  "a": [
+   "ls shows only the Modify time, and touch can set it to any date.",
+   "Change = 22 December, 03:17. This time cannot be set with touch. Somebody was here this night.",
+   "upload.php changed too, and it has 777: everybody may write into it."
+  ],
+  "do": "Copy both files with cp -p and write their sha256sum. Then look into the web log at 03:17. Repair: chmod 644, no upload page without login.",
+  "ar": "الـ Modify ممكن يتزور بـ touch، لكن Change لأ. حد دخل الساعة 3:17 الفجر وغير الأسعار وظبط الوقت القديم.",
+  "img": [
+   "imgs/learn/w2-s05.webp",
+   1392,
+   417
+  ]
+ },
+ {
+  "id": "w2-s06",
+  "m": 2,
+  "s": "Module2_Session06_Linux_Commands_2_System_and_Network",
+  "co": "Assiut Seed Company",
+  "tool": "First look",
+  "lead": "The order system is slow. The night guard says: \"The server fan is loud since Tuesday.\"",
+  "title": "A helper that works too much",
+  "q": [
+   "Which user, which folder, how long is it running?",
+   "Who does it talk to?",
+   "You type kill -9 8814. Is the problem solved?"
+  ],
+  "a": [
+   "User tomcat, a hidden folder in /var/tmp, since 1 day and 8 hours. Its parent is 1: it lost its father.",
+   "To an outside address on a strange port, without a break.",
+   "No. The line with @reboot starts it again after the next restart. And how did it come in?"
+  ],
+  "do": "Freeze it (kill -STOP), copy /proc/8814/exe, make a hash. Then remove the cron line, stop it, block the address. At the end look into the Tomcat log: how did it come in?",
+  "ar": "برنامج مستخبي في /var/tmp باسم يوزر الويب وواخد كل البروسيسور. لو قتلته بس هيرجع بعد الريستارت بسبب سطر @reboot.",
+  "img": [
+   "imgs/learn/w2-s06.webp",
+   1392,
+   417
+  ]
+ },
+ {
+  "id": "w2-s07",
+  "m": 2,
+  "s": "Module2_Session07_Windows_Commands_CMD",
+  "co": "Fayoum Dairy",
+  "tool": "First look",
+  "lead": "Monday, 07:40. Users say: \"The files on the server have strange names.\"",
+  "title": "Too many readers in the night",
+  "q": [
+   "Which computer opens the files?",
+   "What happens to the names?",
+   "Is there a rescue?"
+  ],
+  "a": [
+   "10.8.0.77 has 1,904 files open. Normal is 2 or 3. The user is k.fouad.",
+   "Every file gets the end .lockd: ransomware is working now, over the network share.",
+   "Yes: a shadow copy from 01:00, before the attack. Protect it."
+  ],
+  "do": "Take 10.8.0.77 off the network NOW, then: net session \\\\10.8.0.77 /delete. Switch off k.fouad. Do not restart the server. Restore from the shadow copy or the backup later.",
+  "ar": "جهاز واحد فاتح 1904 ملف وبيشفر على الفولدر المشترك. اعزل الجهاز ده فورا، وفيه shadow copy الساعة 1 تنفع في الاسترجاع.",
+  "img": [
+   "imgs/learn/w2-s07.webp",
+   1392,
+   417
+  ]
+ },
+ {
+  "id": "w2-s08",
+  "m": 2,
+  "s": "Module2_Session08_PowerShell_Commands",
+  "co": "Damietta Furniture",
+  "tool": "Baseline",
+  "lead": "You saved a list of services in October. Today you compare.",
+  "title": "A service with a good name",
+  "q": [
+   "Two services are new. Which one do you check first?",
+   "What is strange about its path?",
+   "What does the signature say?"
+  ],
+  "a": [
+   "WindowsAudioSrv. The real one is called \"Audiosrv\" (Windows Audio). This name only looks like it.",
+   "A Windows service lives in C:\\Windows\\System32 inside svchost.exe, not in ProgramData.",
+   "No signature. Everything from Microsoft is signed."
+  ],
+  "do": "Ask the backup team about BackupAgentV2 (is there a change?). For the false one: save the file and its hash, look for event 7045 (who, when), isolate the PC.",
+  "ar": "الخدمة الحقيقية اسمها Audiosrv وبتشتغل جوه svchost. دي اسمها قريب بس ملفها في ProgramData ومن غير توقيع.",
+  "img": [
+   "imgs/learn/w2-s08.webp",
+   1392,
+   417
+  ]
+ },
+ {
+  "id": "w2-s09",
+  "m": 2,
+  "s": "Module2_Session09_Sysinternals_1_Look_into_a_PC",
+  "co": "Minya Sugar Mill",
+  "tool": "Autoruns",
+  "lead": "The PC of the accountant opens advertising pages. You start Autoruns and hide the Microsoft entries.",
+  "title": "Two updaters",
+  "q": [
+   "Two entries want to be Google. Which one is false, and why?",
+   "PDF Helper has a good signature. Is it good?",
+   "Which two facts belong together?"
+  ],
+  "a": [
+   "The second one: not verified, in the folder Public, new since 21 December. The real one is signed by Google LLC.",
+   "No. A signature only says who made it. 14 scanners say it is adware, and it sits in AppData.",
+   "The same day, 21 December: the free \"PDF Helper\" probably brought the false updater with it."
+  ],
+  "do": "Save both files and their hashes. Take the ticks away (do not delete yet). Look into Downloads and the browser history of 21 December. Then remove both, and search the hashes on all PCs.",
+  "ar": "التوقيع بيقول مين عمل البرنامج مش إنه كويس. الاتنين نزلوا يوم 21 ديسمبر، غالبا برنامج الـ PDF المجاني جاب المزيف معاه.",
+  "img": [
+   "imgs/learn/w2-s09.webp",
+   1392,
+   382
+  ]
+ },
+ {
+  "id": "w2-s10",
+  "m": 2,
+  "s": "Module2_Session10_Sysinternals_2_PsTools_AD_Disk_Desktop",
+  "co": "Kafr El-Sheikh Rice Trade",
+  "tool": "ADExplorer",
+  "lead": "Every month the admin compares two photos of Active Directory. This is the list for December.",
+  "title": "The quiet helper",
+  "q": [
+   "Three changes are normal. Which two are not?",
+   "Why is svc_print in this group a big problem?",
+   "What do the two times tell you?"
+  ],
+  "a": [
+   "svc_print became a Domain Admin, and a new user helpdesk2 was made.",
+   "A printer service does not need the whole domain. Service passwords are often old and known by many.",
+   "02:47 and 02:51, at night, four minutes apart: one person did both, and it was not the IT team."
+  ],
+  "do": "Take svc_print out of the group and disable helpdesk2. Search events 4728 and 4720 of 20 December: which account did it, from which PC? Then change all admin passwords.",
+  "ar": "خدمة الطابعة بقت Domain Admin ويوزر جديد اتعمل بعدها بأربع دقايق الساعة 2:47 بالليل. حد واحد عمل الاتنين. دور على أحداث 4728 و4720.",
+  "img": [
+   "imgs/learn/w2-s10.webp",
+   1392,
+   390
+  ]
+ },
+ {
+  "id": "w2-wrap-up",
+  "m": 2,
+  "s": "Module2_WrapUp_Windows_Labs_Capstone_FinalExam",
+  "co": "Ras El Bar Seafood",
+  "tool": "Linux + Windows",
+  "lead": "The boss found a strange file on the file server. You put the logs of a Linux web server and a Windows server into one list.",
+  "title": "One night, two systems",
+  "q": [
+   "What did the attacker find in the file .env?",
+   "How did he come from Linux to Windows?",
+   "One line does not fit into the list. Which one, and why?"
+  ],
+  "a": [
+   "The password of svc_web. Web programs often keep passwords in .env.",
+   "With this password, over the network (type 3). The same account works on both systems.",
+   "23:21:15 between 01:21 and 01:40: this line is in another time (UTC, two hours less). In Cairo it is 01:21:15."
+  ],
+  "do": "Always bring all logs to ONE time zone first. Isolate both servers, change the password of svc_web, and give it rights only on web-01. The log on FS-01 was cleared: take the copy from the SIEM.",
+  "ar": "المهاجم لقى باسورد svc_web في ملف .env ودخل بيه على ويندوز. والسطر اللي وقته 23:21 مكتوب بـ UTC يعني 1:21 بتوقيت القاهرة. وحد كل اللوجات على توقيت واحد الأول.",
+  "img": [
+   "imgs/learn/w2-wrap-up.webp",
+   1392,
+   380
+  ]
+ },
+ {
+  "id": "w3-s01",
+  "m": 3,
+  "s": "Module3_Session01_General_Security_Concepts",
+  "co": "Lotus Dental Clinics",
+  "tool": "Control register",
+  "lead": "The control list for five clinics. The auditor comes on Monday.",
+  "title": "One control has the wrong type, one does not exist",
+  "q": [
+   "Which type is wrong?",
+   "Which result is not believable?",
+   "Which control works only for some people?"
+  ],
+  "a": [
+   "A camera does not stop anybody. It is a detective control.",
+   "\"Never tested\" and \"Passed\" cannot both be true. An untested backup is a hope.",
+   "22 people had no training, and the last one is more than a year old."
+  ],
+  "do": "Correct C-02, run a restore test this week, and send the missing 22 people to the training.",
+  "ar": "الكاميرا detective مش preventive، والـ backup مكتوب Passed من غير أي اختبار، والتدريب ناقص 22 شخص.",
+  "img": [
+   "imgs/learn/w3-s01.webp",
+   1392,
+   374
+  ]
+ },
+ {
+  "id": "w3-s02",
+  "m": 3,
+  "s": "Module3_Session02_Cyber_Threats_and_Human_Vulnerabilities",
+  "co": "Blue Nile Bakery",
+  "tool": "Mail gateway",
+  "lead": "The quarantine and delivery list of a bakery with 90 people.",
+  "title": "Three mails, one attack",
+  "q": [
+   "Why did SPF and DMARC say \"pass\"?",
+   "What kind of attack is this?",
+   "What does line 4 tell you?"
+  ],
+  "a": [
+   "Look at the letters: blue-nlle, not blue-nile. The attacker owns this domain, so all checks are correct for HIS domain.",
+   "Business email compromise: no link, no file, only pressure and a new bank account.",
+   "Accounts has already answered \"Done\". The money may be on its way."
+  ],
+  "do": "Call the bank now and ask for a recall. Then block the domain and call the real Omar. Minutes count.",
+  "ar": "BEC من دومين شبيه: الـ SPF/DMARC بينجحوا لأن الدومين ملك المهاجم. أول خطوة مكالمة البنك.",
+  "img": [
+   "imgs/learn/w3-s02.webp",
+   1392,
+   374
+  ]
+ },
+ {
+  "id": "w3-s03",
+  "m": 3,
+  "s": "Module3_Session03_Network_Security_Architecture",
+  "co": "Cedar Furniture",
+  "tool": "Firewall policy",
+  "lead": "The firewall of a furniture factory with a web shop in the DMZ.",
+  "title": "The rule that nobody wanted",
+  "q": [
+   "Why has rule 4 zero hits?",
+   "Which rule is the door for everybody?",
+   "What will you miss tomorrow?"
+  ],
+  "a": [
+   "Rule 2 comes first and allows everything to the database. Rule 4 is never reached for this server.",
+   "RDP is open to the whole internet, and 41,870 hits are not one support company. This is password guessing.",
+   "The last deny rule does not write logs, so blocked attacks are invisible."
+  ],
+  "do": "Rule 2: only the database port. Rule 3: remove it, use VPN with MFA. Rule 5: switch logging on. Then read the RDP logins of the last week.",
+  "ar": "ترتيب القواعد: rule 2 بيلغي rule 4، وRDP مفتوح للإنترنت، والـ deny الأخير من غير لوج.",
+  "img": [
+   "imgs/learn/w3-s03.webp",
+   1392,
+   413
+  ]
+ },
+ {
+  "id": "w3-s04",
+  "m": 3,
+  "s": "Module3_Session04_Network_Security_Architecture_II",
+  "co": "Sinai Dive Centers",
+  "tool": "Cloud network",
+  "lead": "The cloud network of a booking site for divers.",
+  "title": "The private subnet that is not private",
+  "q": [
+   "Which name lies?",
+   "Two doors are open too wide. Which ones?",
+   "What would you delete today?"
+  ],
+  "a": [
+   "\"db-private\" has a route to the internet gateway, a public IP and an open port. The name is private, the route is not.",
+   "The database port and SSH on the jump host accept the whole world.",
+   "old-test: no owner, everything open. This is VM sprawl."
+  ],
+  "do": "Private means: no route to the internet gateway. Change the route, remove the public IP, and allow 5432 only from app-private.",
+  "ar": "الاسم private مش بيحمي؛ الـ route table هو اللي بيحدد. وold-test مثال على VM sprawl.",
+  "img": [
+   "imgs/learn/w3-s04.webp",
+   1392,
+   413
+  ]
+ },
+ {
+  "id": "w3-s05",
+  "m": 3,
+  "s": "Module3_Session05_Identity_and_Access_Management",
+  "co": "Karnak Insurance",
+  "tool": "Access review",
+  "lead": "The access review of the claims system, once per quarter.",
+  "title": "Four accounts, three problems",
+  "q": [
+   "Which login is impossible?",
+   "Which person can pay herself?",
+   "Why is the last account a problem for the auditor?"
+  ],
+  "a": [
+   "Hany left in August, but his account was used in December. This is an incident, not a review comment.",
+   "Salma writes a claim and approves the payment. Separation of duties is broken.",
+   "Five people share it, without MFA. Nobody can prove who did something: no accounting."
+  ],
+  "do": "Disable h.nabil, look at everything he \"did\" since September, split the roles of Salma, and give five people five accounts. And talk to the reviewer: \"Keep\" on every line is no review.",
+  "ar": "موظف سابق حسابه شغال، SoD مكسورة، وحساب admin مشترك من غير MFA. والمراجع ضغط Keep على كله.",
+  "img": [
+   "imgs/learn/w3-s05.webp",
+   1392,
+   374
+  ]
+ },
+ {
+  "id": "w3-s06",
+  "m": 3,
+  "s": "Module3_Session06_Security_Implementation",
+  "co": "Oasis Hotels",
+  "tool": "Endpoint policy",
+  "lead": "The compliance page for the laptops of a hotel group.",
+  "title": "Green dashboard, open laptop",
+  "q": [
+   "Why is LT-GM-01 not safe?",
+   "What does \"71 days ago\" mean?",
+   "What is missing at the exception?"
+  ],
+  "a": [
+   "Suspended = the key lies in clear text on the disk. The laptop of the general manager can be read by a thief.",
+   "The state is 71 days old. The laptop may be lost, sold or stolen. Compliant means nothing here.",
+   "An owner and an end date. And without EDR this old PC needs its own network."
+  ],
+  "do": "Resume BitLocker, search the sales laptop today, and mark every device as \"not compliant\" after 14 days of silence.",
+  "ar": "suspended BitLocker مش حماية، وجهاز ساكت 71 يوم حالته قديمة، والاستثناء محتاج مالك وتاريخ.",
+  "img": [
+   "imgs/learn/w3-s06.webp",
+   1392,
+   374
+  ]
+ },
+ {
+  "id": "w3-s07",
+  "m": 3,
+  "s": "Module3_Session07_Logging_and_Auditing",
+  "co": "Delta Railways",
+  "tool": "Log sources",
+  "lead": "The health page of all log sources, Thursday 17 December 2026, 09:00.",
+  "title": "What does the SIEM not see?",
+  "q": [
+   "Which source is dead?",
+   "Which source is too loud?",
+   "Which source will confuse every timeline?"
+  ],
+  "a": [
+   "The firewall sent nothing since 02:11 last night. Green only means \"it answers a ping\".",
+   "30 times more events than normal: an attack on the booking page, or somebody switched on debug logs.",
+   "The clock of the VPN is three hours wrong. Every correlation with it fails."
+  ],
+  "do": "Start with the firewall: who changed something at 02:11? Then add an alarm: \"source silent for 30 minutes\".",
+  "ar": "المصدر الصامت، والمصدر العالي، والساعة الغلط. والـ green هنا مجرد ping.",
+  "img": [
+   "imgs/learn/w3-s07.webp",
+   1392,
+   374
+  ]
+ },
+ {
+  "id": "w3-s08",
+  "m": 3,
+  "s": "Module3_Session08_Vulnerability_and_Patch_Management",
+  "co": "Pyramid Print House",
+  "tool": "Vulnerability scanner",
+  "lead": "Four findings, one technician, one evening.",
+  "title": "Which one do you fix first?",
+  "q": [
+   "The list is sorted by CVSS. Is this the right order?",
+   "Which one is first, and why?",
+   "Why can the lab wait?"
+  ],
+  "a": [
+   "No. CVSS says how bad it could be, not how likely it is here.",
+   "The VPN gateway: attackers use this hole today, and the whole internet can reach it.",
+   "9.8, but no exploit in use, no road from outside and no business behind it."
+  ],
+  "do": "Order: vpn-gw tonight, print-queue tomorrow, lab-test-3 this month. Or better: switch the lab machine off.",
+  "ar": "الترتيب: KEV + مكشوف للإنترنت أهم من CVSS أعلى في معمل معزول.",
+  "img": [
+   "imgs/learn/w3-s08.webp",
+   1392,
+   374
+  ]
+ },
+ {
+  "id": "w3-s09",
+  "m": 3,
+  "s": "Module3_Session09_Incident_Response",
+  "co": "Zamalek Pharmacy Group",
+  "tool": "Incident",
+  "lead": "The timeline of an incident, written by the night shift.",
+  "title": "The team did four things. One was a mistake",
+  "q": [
+   "Which step destroyed something important?",
+   "Why is the new password not enough?",
+   "Is the incident over?"
+  ],
+  "a": [
+   "Memory and disk are gone. Nobody can find out how he came in, or which key was used.",
+   "A stolen session works without a password. Sessions and tokens must be revoked.",
+   "No. Without the entry point he comes back the same way, perhaps at the next PC."
+  ],
+  "do": "Reopen it. Look for the first hour: mail, VPN and proxy logs still exist. Search the same file and the same user on all PCs.",
+  "ar": "إعادة التثبيت قبل جمع الأدلة، وعدم إلغاء الـ sessions، والقفل من غير معرفة الـ entry point.",
+  "img": [
+   "imgs/learn/w3-s09.webp",
+   1392,
+   413
+  ]
+ },
+ {
+  "id": "w3-s10",
+  "m": 3,
+  "s": "Module3_Session10_Digital_Forensics_and_Recovery",
+  "co": "Museum of the Sea",
+  "tool": "Evidence log",
+  "lead": "A chain-of-custody form. A laptop with stolen pictures of an exhibition.",
+  "title": "Would a judge accept this disk?",
+  "q": [
+   "Where is the chain broken?",
+   "What do the two hash values say?",
+   "Is the case lost?"
+  ],
+  "a": [
+   "Between 15 and 16 December nobody knows who had the laptop, and the seal was broken.",
+   "They are different. The disk changed after the first image.",
+   "Not completely. The first image was made before the gap and has a hash. Work only with this one."
+  ],
+  "do": "Write down the gap honestly, lock the laptop, use the image 7c1e…94ab, and never lend evidence again.",
+  "ar": "سلسلة الحيازة اتكسرت يوم 15، والـ hash اتغير. الصورة الأولى لسه صالحة لأنها قبل الفجوة.",
+  "img": [
+   "imgs/learn/w3-s10.webp",
+   1392,
+   413
+  ]
+ },
+ {
+  "id": "w3-s11",
+  "m": 3,
+  "s": "Module3_Session11,12_GRC_Full",
+  "co": "Alexandria Dental Clinics",
+  "tool": "Compliance dashboard",
+  "lead": "A clinic group with patients from Egypt and Germany. The dashboard for the yearly audit.",
+  "title": "All green, and three lines are not true",
+  "q": [
+   "Which line can you prove, and which can you not?",
+   "What is wrong with line 2?",
+   "Who set these lines to green, and why does it matter?"
+  ],
+  "a": [
+   "Only the access review: it has a date and a signature. 90 days is not 12 months, and 41 is not 63.",
+   "The clock starts when the clinic finds the breach. 72 hours after 12 December is 15 December, not 20.",
+   "Often the person who wants a good audit. A status needs evidence, and somebody else must check it."
+  ],
+  "do": "Change the three lines to red today, report the breach now and explain the delay, raise the log retention, and send the policy again to 22 people.",
+  "ar": "المبدأ: اللون الأخضر مش دليل. الـ 72 ساعة بتبدأ من وقت الاكتشاف، والـ retention لازم 12 شهر في PCI DSS.",
+  "img": [
+   "imgs/learn/w3-s11.webp",
+   1392,
+   374
+  ]
+ },
+ {
+  "id": "w3-s12",
+  "m": 3,
+  "s": "Module3_Session11,12_GRC_Full",
+  "co": "Nour Solar Energy",
+  "tool": "Risk register",
+  "lead": "Four lines for the board meeting.",
+  "title": "A register that looks finished",
+  "q": [
+   "Which owner is not an owner?",
+   "Which number is wrong?",
+   "Who may accept a risk of 16?"
+  ],
+  "a": [
+   "\"IT\" is a department. A risk needs one person with a name and a budget.",
+   "3 × 4 = 12, not 15.",
+   "Not a technician. A risk above the appetite must go to the board, or somebody must treat it."
+  ],
+  "do": "Three corrections before the meeting: a name, a number and a signature.",
+  "ar": "مالك الخطر لازم يكون شخص، و3×4=12، وقبول خطر 16 مش من صلاحية فني.",
+  "img": [
+   "imgs/learn/w3-s12.webp",
+   1392,
+   373
+  ]
+ },
+ {
+  "id": "w3-s13b",
+  "m": 3,
+  "s": "Module3_Session13B_OT_ICS_IoT_Security",
+  "co": "Delta Water Company",
+  "tool": "Alarm list",
+  "lead": "A small waterworks, Friday night, 18 December 2026.",
+  "title": "The water is too clean",
+  "q": [
+   "What did he change first, and what second?",
+   "Why is the operator screen green?",
+   "Who do you call first?"
+  ],
+  "a": [
+   "First the wish for chlorine, nine times higher. Then the alarm, so nobody hears it.",
+   "The limit is now 9.9, so 3.1 is \"normal\" for the machine. The screen does not lie, the limit does.",
+   "The operator at the station: stop the dosing by hand, close the valve to the town, measure with a test kit."
+  ],
+  "do": "After the water is safe: cut the link from office to plant, keep the PLC program and the logs. No PC in the office may write to a PLC.",
+  "ar": "غيّر الـ setpoint وبعدين قفل الإنذار. أول مكالمة للمشغّل في المحطة: وقف يدوي وقياس حقيقي.",
+  "img": [
+   "imgs/learn/w3-s13b.webp",
+   1392,
+   413
+  ]
+ },
+ {
+  "id": "w3-s13c",
+  "m": 3,
+  "s": "Module3_Session13C_AI_Security",
+  "co": "Nile Ferries",
+  "tool": "AI chatbot log",
+  "lead": "A ferry company lets a bot answer customers. It may give refunds.",
+  "title": "The friendliest bot in Egypt",
+  "q": [
+   "Who gave the order for the refund?",
+   "Name two mistakes in the design of the tool.",
+   "What do you switch off first?"
+  ],
+  "a": [
+   "The PDF, not the customer in the chat. This is indirect prompt injection.",
+   "The tool accepts \"ALL\" bookings, also of other people, and it pays any amount without a human \"yes\". This is excessive agency.",
+   "The refund tool. The bot may continue to talk, but without hands."
+  ],
+  "do": "Stop the 31 payments, limit the tool to the booking of this customer and to 20 euros, and let a person confirm the rest. Then read all sessions with a PDF.",
+  "ar": "indirect injection من PDF + excessive agency. أول إجراء: قفل أداة الـ refund.",
+  "img": [
+   "imgs/learn/w3-s13c.webp",
+   1392,
+   413
+  ]
+ },
+ {
+  "id": "w3-s13",
+  "m": 3,
+  "s": "Module3_Session13_Cloud_Security_Deep_Dive",
+  "co": "Falcon Couriers",
+  "tool": "Cloud audit log",
+  "lead": "The audit log of a delivery company, Tuesday 15 December 2026.",
+  "title": "A key goes for a walk",
+  "q": [
+   "How do you know that the key was stolen?",
+   "What is he doing at 13:41?",
+   "Why is it not enough to delete the key?"
+  ],
+  "a": [
+   "The key belongs to a build server with one address. Now it comes from the internet and from another region.",
+   "\"Who am I, and what can I see?\" These are the first questions of every thief with a new key.",
+   "He made himself a new user, support2. The old key can go, and he stays."
+  ],
+  "do": "Disable the key, delete support2 and its keys, check the other regions for running machines, and find the place where the key leaked, often a public repository.",
+  "ar": "مفتاح CI اتسرق: GetCallerIdentity ثم List ثم CreateUser للـ persistence.",
+  "img": [
+   "imgs/learn/w3-s13.webp",
+   1392,
+   413
+  ]
+ },
+ {
+  "id": "w3-s14",
+  "m": 3,
+  "s": "Module3_Session14_Exam_Review_and_Practice",
+  "co": "Sunrise Language School",
+  "tool": "Mixed exam case",
+  "lead": "One evening, one student portal. Put the clues together.",
+  "title": "Three clues from three domains",
+  "q": [
+   "Name the attack in line 2.",
+   "Lines 3 and 4 belong together. What is it called?",
+   "Which control would have stopped line 4?"
+  ],
+  "a": [
+   "SQL injection. A normal answer has a few kilobytes. This one has 4 megabytes: the whole table.",
+   "Password spraying: many users, one password. One of them, t.hassan, had this password.",
+   "Segmentation: a web server has no reason to log in to the domain controller. MFA helps too."
+  ],
+  "do": "Isolate the portal, reset t.hassan, tell the data protection officer: names and grades of students left the house. The 72-hour clock is running.",
+  "ar": "SQL injection ثم password spraying ثم خروج بيانات. وسؤال segmentation والـ 72 ساعة.",
+  "img": [
+   "imgs/learn/w3-s14.webp",
+   1392,
+   413
+  ]
+ },
+ {
+  "id": "w4-s00",
+  "m": 4,
+  "s": "Module4_Session00_Web_Fundamentals_with_Lab_Evidence",
+  "co": "Sohag Handmade Carpets",
+  "tool": "DevTools",
+  "lead": "The boss says: \"There is a lock in the address bar. So our shop is safe.\" Read the answer of the server.",
+  "title": "The shop is \"secure\", because it has a lock",
+  "q": [
+   "What does he learn from the line \"Server\"?",
+   "Which three words are missing in the line \"Set-Cookie\"?",
+   "This is the page of a customer. What is wrong with \"public, max-age=3600\"?"
+  ],
+  "a": [
+   "Product and exact version, both very old. He only has to search for the known holes.",
+   "Secure, HttpOnly, SameSite. And 8842 is a number that he can guess.",
+   "Every cache may keep this private page for one hour. The next visitor may see it."
+  ],
+  "do": "Update Apache and PHP, hide the version, set the three cookie flags and a long random ID, and use \"Cache-Control: no-store\" for every private page.",
+  "ar": "القفل معناه إن الطريق متشفر بس، مش إن السيرفر آمن. النسخة قديمة وظاهرة، الـ cookie من غير flags ورقمه يتخمن، والصفحة الخاصة بتتخزن في الـ cache ساعة.",
+  "img": [
+   "imgs/learn/w4-s00.webp",
+   1392,
+   417
+  ]
+ },
+ {
+  "id": "w4-s01",
+  "m": 4,
+  "s": "Module4_Session01_The_Attackers_Playbook",
+  "co": "Minya Banana Farm",
+  "tool": "Firewall + web log",
+  "lead": "The IT service says: \"Nobody logged in, so nothing happened.\" Who are these three?",
+  "title": "Three visitors before breakfast",
+  "q": [
+   "Which of the visitors is harmless, and how do you prove it?",
+   "Name the two steps of 203.0.113.44 in the right order.",
+   "The IT service says: nothing happened. Is this true?"
+  ],
+  "a": [
+   "66.249.66.12: a few normal pages and a DNS name of a search engine. Check the name in both directions.",
+   "First a port scan, then a search for hidden folders with a word list. This is active recon.",
+   "No. He took a backup of 48 MB. For this he did not need any login."
+  ],
+  "do": "Move /backup away from the web server, find out what is in the ZIP, change every password in it, and make an alarm: many 404 and then one 200.",
+  "ar": "أول واحد محرك بحث. التاني عمل port scan وبعدين دور على فولدرات مخفية ولقى backup وحمله. محدش عمل login بس البيانات خرجت.",
+  "img": [
+   "imgs/learn/w4-s01.webp",
+   1392,
+   330
+  ]
+ },
+ {
+  "id": "w4-s02",
+  "m": 4,
+  "s": "Module4_Session02_Authentication_Attacks",
+  "co": "Alamein Beach Rentals",
+  "tool": "Sign-in log",
+  "lead": "The support says: \"Every user had just one wrong password this morning. People are still asleep.\"",
+  "title": "Only one error per person",
+  "q": [
+   "One try per user. What is the name of this attack?",
+   "Why did nobody get locked?",
+   "What must happen in the next ten minutes?"
+  ],
+  "a": [
+   "Password spraying: one common password, many accounts. Same address, same rhythm, a script as browser.",
+   "The lock counts per account. Here every account has only one failure.",
+   "He is in, as \"reception\". 3,400 bookings are already out."
+  ],
+  "do": "End the sessions of \"reception\", new password, MFA on. Block the address, and count failures per SOURCE, not only per account.",
+  "ar": "كل يوزر غلطة واحدة بس من نفس العنوان كل 5 ثواني = password spraying. القفل بيعد لكل حساب فمشتغلش. حساب reception دخل من غير MFA.",
+  "img": [
+   "imgs/learn/w4-s02.webp",
+   1392,
+   413
+  ]
+ },
+ {
+  "id": "w4-s03",
+  "m": 4,
+  "s": "Module4_Session03_Session_and_Cookie_Attacks",
+  "co": "Dahab Yoga Retreat",
+  "tool": "Sessions",
+  "lead": "The help desk says: \"We gave her a new password at 10:30. The case is closed.\"",
+  "title": "She changed her password, and he is still there",
+  "q": [
+   "One session, two devices. What happened?",
+   "There is no login from Romania. Why?",
+   "Why did the new password not help?"
+  ],
+  "a": [
+   "Somebody copied the session cookie. An iPhone does not become a Windows PC.",
+   "With the cookie he does not need a login: the server thinks he is Mona.",
+   "A new password does not end old sessions. The cookie is still valid at 10:46."
+  ],
+  "do": "End ALL sessions of mona on the server, then the new password. Rule for the developers: password change = all sessions end. Then look how the cookie was stolen.",
+  "ar": "نفس الـ session من آيفون في مصر وويندوز في رومانيا = الكوكي اتسرقت. وتغيير الباسورد لوحده مبيقفلش الجلسات القديمة.",
+  "img": [
+   "imgs/learn/w4-s03.webp",
+   1392,
+   413
+  ]
+ },
+ {
+  "id": "w4-s04",
+  "m": 4,
+  "s": "Module4_Session04_Broken_Access_Control",
+  "co": "Edfu Temple Tickets",
+  "tool": "Application log",
+  "lead": "The shop team says: \"Customer 7120 loves our tickets. He looks at so many of them!\"",
+  "title": "A very interested customer",
+  "q": [
+   "What is the name of the attack in the first lines?",
+   "At 12:31:44 the door is closed (403). Good news?",
+   "What is the difference between the two bugs?"
+  ],
+  "a": [
+   "IDOR: he only counts up, and the server never asks \"is this YOUR ticket?\".",
+   "Only half. Six seconds later the API behind the page does what he wants.",
+   "First: data of others at the same level (horizontal). Second: a job of the admin (vertical)."
+  ],
+  "do": "Stop user 7120, take back the refund, and check the owner in EVERY request on the server. 3,962 people are affected: inform the data protection officer.",
+  "ar": "بيزود الرقم واحد واحد والسيرفر مبيسألش التذكرة دي بتاعتك؟ = IDOR أفقي. وصفحة الأدمن مقفولة بس الـ API بتاعها مفتوح = تصعيد رأسي.",
+  "img": [
+   "imgs/learn/w4-s04.webp",
+   1392,
+   413
+  ]
+ },
+ {
+  "id": "w4-s05",
+  "m": 4,
+  "s": "Module4_Session05_Injection",
+  "co": "Balteem Fish Feed",
+  "tool": "Sizes",
+  "lead": "The developer says: \"We had some errors at noon, but now the page works again.\"",
+  "title": "One page, many sizes",
+  "q": [
+   "How many columns has the query, and how does he know?",
+   "Which line is the incident? Look at the numbers.",
+   "What does the last command tell you?"
+  ],
+  "a": [
+   "Six. Sorting by column 7 gives an error, so there is no column 7.",
+   "The line with 61,884 bytes. A normal page has 3,120. The table of the users left the house.",
+   "The account of the website may do everything in every database. So the damage can be much bigger."
+  ],
+  "do": "Page off, repair the query with parameters, new passwords for all users, and give \"webapp\" only SELECT on its own tables.",
+  "ar": "خطأ مع علامة تنصيص، ORDER BY 7 فشل يبقى 6 أعمدة، والسطر اللي حجمه 61 ألف هو الحادثة. وكمان حساب الموقع عنده كل الصلاحيات.",
+  "img": [
+   "imgs/learn/w4-s05.webp",
+   1392,
+   417
+  ]
+ },
+ {
+  "id": "w4-s06",
+  "m": 4,
+  "s": "Module4_Session06_The_Injection_Family",
+  "co": "Borg El Arab Tyres",
+  "tool": "EDR",
+  "lead": "The web team says: \"The ping page is only for our technicians. It is harmless.\"",
+  "title": "Our website can count and look around",
+  "q": [
+   "What is different between the first and the second line?",
+   "What does he do at 14:09, and why is it so dangerous?",
+   "How would you repair the page?"
+  ],
+  "a": [
+   "After the address there is a semicolon and a second command. The page gives the text to a shell.",
+   "He loads his own program and starts it. Now he does not need the website any more.",
+   "No shell at all: call ping with separate arguments and accept only a correct IP address."
+  ],
+  "do": "Isolate WEB-3, save /tmp/k and the memory, block 185.231.0.80. Rule: a web server that starts sh, curl or cmd is always an alarm.",
+  "ar": "بعد العنوان فيه ; وأمر تاني = command injection. بعدها حمل برنامج وشغله. التصليح: من غير shell وتتأكد إن المدخل IP بس.",
+  "img": [
+   "imgs/learn/w4-s06.webp",
+   1392,
+   380
+  ]
+ },
+ {
+  "id": "w4-s07",
+  "m": 4,
+  "s": "Module4_Session07_Client_Side_Attacks",
+  "co": "Heliopolis Chess Club",
+  "tool": "Kibana",
+  "lead": "Marketing says: \"The guest book is a big success. So many visitors look at it!\"",
+  "title": "500 browsers complain about one page",
+  "q": [
+   "Which attack is in the guest book? Which of the three types?",
+   "Did the visitors lose their cookies? Look at the second line.",
+   "What happened at 21:02?"
+  ],
+  "a": [
+   "Stored XSS: one entry at 18:19, and then every visitor gets the script.",
+   "No. \"blocked\" means: the CSP stopped the script and also the way out. Very good.",
+   "SSRF: the server itself opened the address of the cloud keys, and the answer is 200."
+  ],
+  "do": "Two jobs: delete the entry and encode the output. And more urgent: new keys for the server role, IMDSv2, and a list of allowed addresses for the picture import.",
+  "ar": "دخلة واحدة في دفتر الزوار وبعدها 512 متصفح اشتكى = Stored XSS والـ CSP منعه. لكن 21:02 دي SSRF على الـ metadata ونجحت، ودي الأخطر.",
+  "img": [
+   "imgs/learn/w4-s07.webp",
+   1392,
+   413
+  ]
+ },
+ {
+  "id": "w4-s08",
+  "m": 4,
+  "s": "Module4_Session08_File_and_Server_Attacks",
+  "co": "Rashid Boat Builders",
+  "tool": "Files",
+  "lead": "The web team says: \"We allow only pictures. The filter works.\"",
+  "title": "A photo of a boat that answers",
+  "q": [
+   "Find two things that are wrong with \"boat.php.jpg\".",
+   "The filter looked at what, and forgot what?",
+   "Three times POST to a picture. What does it mean?"
+  ],
+  "a": [
+   "1.1 KB is no photo (the others have 2 MB). And \"file\" says: this is a PHP script.",
+   "It looked only at the last ending (.jpg). It forgot the content.",
+   "A picture is only read (GET). Somebody sends orders to it and gets answers: a web shell."
+  ],
+  "do": "Server off the network, save the file and the logs. Then: check the content, give every upload a new name, and no programs may run in /uploads.",
+  "ar": "ملف 1 كيلو اسمه boat.php.jpg وجواه PHP. الفلتر بص على آخر امتداد بس. والـ POST على صورة معناه إن حد بيبعت أوامر = web shell.",
+  "img": [
+   "imgs/learn/w4-s08.webp",
+   1392,
+   417
+  ]
+ },
+ {
+  "id": "w4-s09",
+  "m": 4,
+  "s": "Module4_Session09_Recap_and_Defense",
+  "co": "Shubra Tailors",
+  "tool": "Incident timeline",
+  "lead": "The shift lead says: \"Four small alarms, all medium. We work on them one by one, tomorrow.\"",
+  "title": "Four alarms, one story?",
+  "q": [
+   "What do the first four alarms have in common?",
+   "Tell the story in four steps.",
+   "Would you wait until tomorrow?"
+  ],
+  "a": [
+   "The same address and the same server, in 42 minutes. This is ONE case, not four.",
+   "He looks around, takes the users from the database, logs in as admin, and puts a web shell on the server.",
+   "No. The last step gives him the server. The level of the case is critical."
+  ],
+  "do": "Join the four alarms to one case, set it to critical, isolate www, lock \"admin\", block the address, keep the logs. The certificate can wait.",
+  "ar": "نفس العنوان ونفس السيرفر في 42 دقيقة: recon، بعدها SQLi، بعدها دخول admin، بعدها web shell. دي قضية واحدة critical مش أربع تنبيهات medium.",
+  "img": [
+   "imgs/learn/w4-s09.webp",
+   1392,
+   380
+  ]
+ },
+ {
+  "id": "w4-s10",
+  "m": 4,
+  "s": "Module4_Part10_Phishing_and_Social_Engineering",
+  "co": "Nuweiba Ferry",
+  "tool": "The message",
+  "lead": "The accountant says: \"The mail is in our old conversation with the shipyard. So it is real.\"",
+  "title": "New bank account, very urgent",
+  "q": [
+   "Look at the name of the domain, letter by letter.",
+   "SPF, DKIM and DMARC say \"pass\". So is the mail real?",
+   "What must the accountant do before he pays?"
+  ],
+  "a": [
+   "There is an \"l\" where an \"i\" should be: shlpyard. A look-alike domain, only 6 days old.",
+   "No. \"pass\" only says: the mail really comes from THIS false domain.",
+   "Call the shipyard, with the number from the old contract, never with the number in the mail."
+  ],
+  "do": "Do not pay. Tell the shipyard: their mailbox (or yours) was read by somebody, because he knows the old conversation. Search the domain in all mailboxes.",
+  "ar": "حرف l مكان i في الدومين وعمره 6 أيام. والـ pass معناها إن الميل فعلا طالع من الدومين المزيف ده. دي BEC: اتصل بالرقم القديم قبل أي تحويل.",
+  "img": [
+   "imgs/learn/w4-s10.webp",
+   1392,
+   413
+  ]
+ },
+ {
+  "id": "w4-s11",
+  "m": 4,
+  "s": "Module4_Part11_Network_Attacks",
+  "co": "Safaga Cruise Port",
+  "tool": "Guest WLAN",
+  "lead": "A passenger says: \"In the terminal the page of my bank had a warning. I clicked it away.\"",
+  "title": "The login page looks a little different",
+  "q": [
+   "Who says \"I am 10.80.0.1\"? Who should say it?",
+   "Look at the answer for bank.example. What is wrong with the address?",
+   "Which attack is this, and what did the warning of the browser want to say?"
+  ],
+  "a": [
+   "The device 7c:2f:80:aa:01:02 says it again and again. The real router is the Cisco.",
+   "10.80.0.77 is inside the terminal. A bank is not in our WLAN. And the answer took only one millisecond.",
+   "ARP spoofing + false DNS = man in the middle. The warning said: this is not your bank."
+  ],
+  "do": "Find the port or access point of 7c:2f:80:aa:01:02 and switch it off. Then: separate the guests from each other, DAI and DHCP snooping. Tell the passenger to call the bank now.",
+  "ar": "جهاز غريب بيقول أنا الراوتر، والبنك طلع عنوانه جوه الشبكة = ARP spoofing و DNS مزيف. تحذير الشهادة كان صح.",
+  "img": [
+   "imgs/learn/w4-s11.webp",
+   1392,
+   413
+  ]
+ },
+ {
+  "id": "w4-s12",
+  "m": 4,
+  "s": "Module4_Part12_Malware_and_Ransomware",
+  "co": "Mahalla Cotton Mill",
+  "tool": "Timeline",
+  "lead": "The admin says: \"vssadmin is from Windows. The antivirus is quiet. I go back to sleep.\"",
+  "title": "It is only an old tool from Microsoft",
+  "q": [
+   "How did it begin?",
+   "What did he do on Wednesday, and what is the plan with it?",
+   "It is Thursday, 02:59. What comes next, and how much time do you have?"
+  ],
+  "a": [
+   "A Word file with a macro. Word must never start PowerShell.",
+   "He copied 96 GB. Later he says: \"pay, or everybody can read it\". This is double extortion.",
+   "The encryption. Minutes, not hours: nobody deletes shadow copies for another reason at night."
+  ],
+  "do": "Isolate FS-02 NOW, then all servers with the same account. Take the backup server off the network. Do not switch the PC off: the memory may hold the key.",
+  "ar": "ماكرو في Word، بعدها سرقة 96 جيجا، بعدها مسح الـ shadow copies. اللي جاي بعد دقايق هو التشفير. اعزل فوراً واحمي الباك أب.",
+  "img": [
+   "imgs/learn/w4-s12.webp",
+   1392,
+   380
+  ]
+ },
+ {
+  "id": "w4-s13",
+  "m": 4,
+  "s": "Module4_Part13_Post_Exploitation_and_Lateral_Movement",
+  "co": "Suez Glass Bottles",
+  "tool": "DC",
+  "lead": "The admin says: \"No malware found. All programs are from Microsoft.\"",
+  "title": "Good night, domain controller",
+  "q": [
+   "41 tickets in one minute. What is the name of this attack?",
+   "What happened between 01:04 and 02:20?",
+   "Who may normally do what we see at 02:35?"
+  ],
+  "a": [
+   "Kerberoasting: he collects tickets of service accounts, in the old, weak form RC4.",
+   "He guessed the password of svc_sql at home, offline. We cannot see this part.",
+   "Only another domain controller. From a lab PC this is DCSync: now he has every hash."
+  ],
+  "do": "Critical: isolate WS-LAB-9, lock h.lab and svc_sql, reset krbtgt two times. Then: long random passwords for service accounts (gMSA), and no replication right for svc_sql.",
+  "ar": "41 تذكرة RC4 في دقيقة = Kerberoasting، بعدها كسر باسورد svc_sql عنده، بعدها PsExec، وآخرها DCSync. مفيش malware لأن كله بأدوات عادية.",
+  "img": [
+   "imgs/learn/w4-s13.webp",
+   1392,
+   413
+  ]
+ },
+ {
+  "id": "w4-s14",
+  "m": 4,
+  "s": "Module4_Part14_Cloud_Based_Attacks",
+  "co": "Qena Sugar Cane Juice",
+  "tool": "CloudTrail",
+  "lead": "The developer says: \"This key is only for our build server. It cannot do any harm.\"",
+  "title": "A build key that travels at night",
+  "q": [
+   "How do you see that it is not the build server?",
+   "Is the developer right: \"no harm\"?",
+   "You delete the build key now. Why is he still inside?"
+  ],
+  "a": [
+   "Another address, at night. And a build server never asks \"who am I?\".",
+   "No. The key could read all customer data and make new keys. Far too many rights.",
+   "He made a second key for admin-omar at 02:20. The old key is not important for him any more."
+  ],
+  "do": "Switch off BOTH keys, check all actions of admin-omar since 02:20, inform about juice-customers. Then: short-living roles for the build, only PutObject on one bucket.",
+  "ar": "عنوان غريب بالليل وأول أمر \"أنا مين؟\". قرا بيانات العملاء وعمل مفتاح جديد لـ admin-omar، فمسح المفتاح الأول لوحده مش كفاية.",
+  "img": [
+   "imgs/learn/w4-s14.webp",
+   1392,
+   413
+  ]
+ },
+ {
+  "id": "w4-s15",
+  "m": 4,
+  "s": "Module4_Part15_Advanced_Persistent_Threats",
+  "co": "Ain Sokhna Cold Storage",
+  "tool": "Proxy",
+  "lead": "The boss says: \"No alarm for six months. We are safe.\" The hunter opens the proxy log.",
+  "title": "The most punctual computer in the company",
+  "q": [
+   "Two computers are very punctual. Which one is bad, and why?",
+   "How long was he inside? What did he get?",
+   "Why was there no alarm?"
+  ],
+  "a": [
+   "PC-DIR-1: rundll32 does not need the weather, and the domain is new. SRV-TEMP only asks for the time.",
+   "Since 21 August: 90 days. On 3 October he took 4.1 GB from the PC of the director.",
+   "Every single call looks normal. Only the rhythm over many weeks shows him. This is why we hunt."
+  ],
+  "do": "Do not wake him: first find ALL PCs that call this domain, then isolate all at the same moment. Then make a rule from this hunt.",
+  "ar": "جهاز المدير بيكلم دومين جديد كل 10 دقايق بـ rundll32 من 90 يوم وسرق 4 جيجا. مفيش تنبيه عشان كل اتصال لوحده عادي. ده لازمة الـ threat hunting.",
+  "img": [
+   "imgs/learn/w4-s15.webp",
+   1392,
+   413
+  ]
+ },
+ {
+  "id": "w6-s01",
+  "m": 6,
+  "s": "Module6_Session01_Splunk_Fundamentals_I",
+  "co": "Port Said Shipping Agency",
+  "tool": "Splunk search",
+  "lead": "The boss asks: \"Were there failed logins on the customs server tonight?\" The trainee says: \"No, zero.\"",
+  "title": "The search is correct, the answer is wrong",
+  "q": [
+   "Which time does this search look at? \"Tonight\" means what?",
+   "What does the last update of SRV-CUSTOMS tell you?",
+   "Compare the sourcetype in the search with the real one."
+  ],
+  "a": [
+   "Only the last 15 minutes. The night is 20:00 to 08:00.",
+   "The server is silent since 21:03. There is nothing to find after it: this is the real alarm.",
+   "The search asks for WinEventLog, the data is called XmlWinEventLog. Zero hits, for ever."
+  ],
+  "do": "Call the server team: why no logs since 21:03? Then search 18:00 to 21:03 with the right sourcetype.",
+  "ar": "تلات أخطاء: الوقت 15 دقيقة بس، السيرفر ساكت من 21:03، والـ sourcetype غلط. درس: صفر نتائج مش معناه مفيش هجوم.",
+  "img": [
+   "imgs/learn/w6-s01.webp",
+   1078,
+   606
+  ]
+ },
+ {
+  "id": "w6-s02",
+  "m": 6,
+  "s": "Module6_Session02_Splunk_Fundamentals_II",
+  "co": "Aswan Solar Park",
+  "tool": "Splunk alert",
+  "lead": "This alert sent 1,912 e-mails in one week. Now nobody opens them.",
+  "title": "An alert that everybody hates",
+  "q": [
+   "One event is counted how many times?",
+   "What does throttle do, and why is it needed here?",
+   "Which line of the small table is the real attack?"
+  ],
+  "a": [
+   "Every minute it looks at the last 60 minutes: the same failure is reported up to 60 times.",
+   "After the first mail for a user it would be quiet, for example 4 hours. Off = a mail every minute.",
+   "A program with an old password makes 85 % of the noise. Repair the program, do not delete the alert.",
+   "contractor7: only 9 alerts, but 9 countries. The noise is hiding him."
+  ],
+  "do": "Run every 15 minutes over 15 minutes, throttle 4 hours by user, send to the SOC only. Disable contractor7 now.",
+  "ar": "الـ schedule متداخل مع الـ time range فالحدث بيتعد 60 مرة، ومفيش throttle، والمهم مستخبي وسط الدوشة: contractor7.",
+  "img": [
+   "imgs/learn/w6-s02.webp",
+   1078,
+   606
+  ]
+ },
+ {
+  "id": "w6-s03",
+  "m": 6,
+  "s": "Module6_Session03_IBM_QRadar_Fundamentals",
+  "co": "Assiut Cement",
+  "tool": "QRadar",
+  "lead": "Three offenses are open. The new analyst takes the first one, because 9 is more than 4.",
+  "title": "The highest number is not the most dangerous",
+  "q": [
+   "Who is 10.8.0.250, really?",
+   "What happened in offense 411?",
+   "Why has the dangerous offense such a small number?"
+  ],
+  "a": [
+   "Our own scanner, every Tuesday. Loud, but planned.",
+   "60 failures and then a success as orders_admin. This is a break-in.",
+   "The scanner is missing in the building block, so it opens an offense every week.",
+   "WEB-ORDERS is not in the network hierarchy. Relevance is 0, so magnitude is too low."
+  ],
+  "do": "Take 411 first: disable orders_admin. Then add the scanner to the building block and the server to the network hierarchy.",
+  "ar": "رقم 9 سكانر بتاعنا، ورقم 4 اختراق حقيقي. السبب: السيرفر مش في network hierarchy والسكانر مش في الـ building block.",
+  "img": [
+   "imgs/learn/w6-s03.webp",
+   1392,
+   413
+  ]
+ },
+ {
+  "id": "w6-s04",
+  "m": 6,
+  "s": "Module6_Session04_Comparative_SIEM_Analysis",
+  "co": "Maadi Language Center",
+  "tool": "Splunk + Sentinel",
+  "lead": "For one month both tools run together. Same question: failed logins on Tuesday. The boss is angry: 412 or 289?",
+  "title": "Two SIEMs, two answers",
+  "q": [
+   "When does \"Tuesday\" begin in each tool?",
+   "Which computer is missing on the right?",
+   "Is one of the two tools broken?"
+  ],
+  "a": [
+   "Left: Tuesday in Cairo time.",
+   "Right: UTC, so it begins at 02:00 in Cairo.",
+   "SRV-OLD is not in Sentinel: 412 − 289 = 123."
+  ],
+  "do": "Install the agent on SRV-OLD. Use one time zone in both tools. Count again before you switch Splunk off.",
+  "ar": "الفرق 123 = سيرفر واحد مش متوصل بـ Sentinel. وكمان المنطقة الزمنية مختلفة: Splunk بتوقيت القاهرة و KQL بـ UTC.",
+  "img": [
+   "imgs/learn/w6-s04.webp",
+   1392,
+   413
+  ]
+ },
+ {
+  "id": "w6-s05",
+  "m": 6,
+  "s": "Module6_Session05_Wazuh",
+  "co": "Nour Pharmacies",
+  "tool": "Wazuh",
+  "lead": "Saturday, 23:40. \"Nothing important,\" says the night shift, \"only one level 10.\"",
+  "title": "Level 3 tells the story",
+  "q": [
+   "Compare the address of 23:02 with 23:07.",
+   "What is special about UID=0?",
+   "Why did the agent stop, and what do we see now?"
+  ],
+  "a": [
+   "The same address: the password was guessed. Level 3, but the most important line.",
+   "UID 0 = root. A second boss account, for coming back.",
+   "The attacker switched off our eyes. Since 23:12 we are blind.",
+   "The block works only for unknown users (5712). For known users the rule is 5763: it was forgotten."
+  ],
+  "do": "Pull the network cable of SRV-STOCK (or isolate it), do not switch it off. Add 5763 to active response. Check SRV-PRICES for the same address.",
+  "ar": "نفس الـ IP نجح، عمل يوزر UID 0، ووقف الـ agent. والـ active response كان على 5712 بس مش 5763.",
+  "img": [
+   "imgs/learn/w6-s05.webp",
+   1078,
+   606
+  ]
+ },
+ {
+  "id": "w6-s06",
+  "m": 6,
+  "s": "Module6_Session06_ELK_Elastic",
+  "co": "Karnak Tickets",
+  "tool": "Kibana",
+  "lead": "A big concert is on sale. The security page shows: no alerts since yesterday. Good news?",
+  "title": "The dashboard is green, the data is old",
+  "q": [
+   "\"0 alerts\": what is the reason?",
+   "What does the message about \"flood stage\" mean?",
+   "Why did the disks become full?"
+  ],
+  "a": [
+   "61 of 64 rules fail. No rule = no alert. A green zero can be a red sign.",
+   "A disk over 95 %: Elasticsearch stops writing to protect itself.",
+   "No new event for 19 hours. Everything since yesterday 13:05 is unseen.",
+   "Nobody made a plan for old data. Without ILM every disk is full one day."
+  ],
+  "do": "Delete or move the oldest indices, add ILM (30 days), check that events come in again, then search the 19 hours by hand.",
+  "ar": "صفر alerts لأن الـ rules نفسها واقعة: الهارد عدّى 95% فبقى read-only. ومفيش ILM. لازم نراجع الـ 19 ساعة بإيدينا.",
+  "img": [
+   "imgs/learn/w6-s06.webp",
+   1392,
+   430
+  ]
+ },
+ {
+  "id": "w6-s07",
+  "m": 6,
+  "s": "Module6_Session07_FortiSIEM",
+  "co": "Damietta Wood Works",
+  "tool": "FortiSIEM",
+  "lead": "A furniture factory lost money. The rule \"VPN password guessed\" existed for months, but it never made an incident.",
+  "title": "The rule that could never ring",
+  "q": [
+   "Look at the first column. What is wrong?",
+   "Would the rule ring if it was on?",
+   "How fast does this attacker work?"
+  ],
+  "a": [
+   "The rule was saved, but never activated.",
+   "No: it asks for 100 failures in 60 seconds. He made 23 in 42 minutes.",
+   "He is slow on purpose. \"Low and slow\" goes under every fast counter."
+  ],
+  "do": "Change to 10 failures in 3,600 seconds, test with the events of this night, then activate it. And: MFA for the VPN.",
+  "ar": "الـ rule متقفولة أصلاً، وكمان الرقم 100 في دقيقة مستحيل يمسك مهاجم بطيء (23 في 42 دقيقة).",
+  "img": [
+   "imgs/learn/w6-s07.webp",
+   1048,
+   606
+  ]
+ },
+ {
+  "id": "w6-s08",
+  "m": 6,
+  "s": "Module6_Session08_Microsoft_Sentinel",
+  "co": "Zamalek Art Gallery",
+  "tool": "Sentinel",
+  "lead": "Friday evening, an exhibition opens. An incident was closed by a machine in 4 seconds.",
+  "title": "A closed incident that was open",
+  "q": [
+   "Who closed the incident, and was that a good idea?",
+   "What do the next two lines tell you?",
+   "Who can lose money tonight?"
+  ],
+  "a": [
+   "A machine closes ALL sign-in alerts of managers. These are the people that attackers want most.",
+   "The thief adds his own phone: now he passes MFA whenever he likes.",
+   "He hides the answers of the bank and of the customers.",
+   "212 customers got a false bank account. Call them, do not wait for Sunday."
+  ],
+  "do": "Revoke sessions, remove the new phone and the inbox rule, warn the 212 customers by phone. Delete this automation rule.",
+  "ar": "الأتمتة قفلت alert حقيقي لأن المدير \"بيسافر كتير\". المديرين هم أكتر هدف. واتبعت 212 إيميل بحساب بنكي مزور.",
+  "img": [
+   "imgs/learn/w6-s08.webp",
+   1392,
+   430
+  ]
+ },
+ {
+  "id": "w6-wrap-up",
+  "m": 6,
+  "s": "Module6_WrapUp_Labs_Capstone_FinalExam",
+  "co": "Suez Ferry Lines",
+  "tool": "Three tools, one night",
+  "lead": "A ferry company has QRadar for the network, Wazuh on the servers and Sentinel for e-mail. Every team says: \"Only a small thing.\"",
+  "title": "Put the three windows into one story",
+  "q": [
+   "Two clocks are used. Put everything into one time zone.",
+   "Which name and which address connect the lines?",
+   "What is the size of the damage?"
+  ],
+  "a": [
+   "UTC + 2 = Cairo. The click was at 04:14 Cairo, the sign-in at 04:31: only five minutes before the VPN.",
+   "y.ashraf and 91.0.2.44 are in all three tools. One person, one address, one attack.",
+   "A new script on the crew server: his tool for collecting files.",
+   "6.1 GB went out at 05:20. From click to loss: 66 minutes."
+  ],
+  "do": "Close the account in all three worlds (mail, VPN, server), isolate SRV-CREW, and write ONE incident with ONE time zone.",
+  "ar": "ست alerts صغيرة من تلات أدوات = هجوم واحد. وحّد التوقيت الأول (UTC+2) وبعدين اربط باليوزر والـ IP: من الضغطة للتسريب 66 دقيقة.",
+  "img": [
+   "imgs/learn/w6-wrap-up.webp",
+   1392,
+   413
+  ]
+ },
+ {
+  "id": "w7-b01",
+  "m": 7,
+  "s": "Bonus01_Scripting_for_SOC_Analysts",
+  "co": "Beni Suef Cement",
+  "tool": "Python script",
+  "lead": "A script counts failed logins every morning. For a week it says 0. The boss is happy, the firewall team is not.",
+  "title": "The report says \"0 attacks\"",
+  "q": [
+   "May the user \"reports\" read this file?",
+   "What does the script do if something goes wrong?",
+   "The log writes \"Failed password\". Compare the letters."
+  ],
+  "a": [
+   "No. Only root and the group adm may read it.",
+   "It hides the error and works with an empty list. So the answer is always 0.",
+   "Even with rights: \"failed\" is not \"Failed\". Python sees big and small letters."
+  ],
+  "do": "Put the user into the group adm. Let the script shout: print the error and stop. Search with l.lower(). Test it with a line that MUST be counted.",
+  "ar": "السكربت معندوش صلاحية يقرا الملف، وبيخبي الخطأ ويرجع صفر، وكمان حرف F كبير. صفر من سكربت ساكت مش معناه أمان.",
+  "img": [
+   "imgs/learn/w7-b01.webp",
+   1392,
+   417
+  ]
+ },
+ {
+  "id": "w7-b02",
+  "m": 7,
+  "s": "Bonus02_Build_Your_Home_SOC_Lab",
+  "co": "Karim, a student in Tanta",
+  "tool": "Home lab",
+  "lead": "Karim built a lab on Friday. On Saturday his mother says: \"The TV is slow, and there is a new device in our Wi-Fi.\"",
+  "title": "The lab is too open",
+  "q": [
+   "Which adapter has the weak machine? Who can see it?",
+   "What does the rule in the router do?",
+   "How can he go back to a clean state?"
+  ],
+  "a": [
+   "Bridged = the weak machine sits in the family Wi-Fi, beside the TV and the phones.",
+   "And the whole internet may come in through port 8080.",
+   "There is no snapshot. He must build it again."
+  ],
+  "do": "Delete the router rule now. Turn the machine off. Put it into \"Internal network\". Make a snapshot before every test. Look at the router: which devices were new?",
+  "ar": "الجهاز الضعيف على Bridged يعني قاعد على واي فاي البيت، وكمان فاتحه للإنترنت. الصح: Internal network وsnapshot قبل أي تجربة.",
+  "img": [
+   "imgs/learn/w7-b02.webp",
+   1392,
+   318
+  ]
+ },
+ {
+  "id": "w7-b03",
+  "m": 7,
+  "s": "Bonus03_SOC_Career_Launch",
+  "co": "Mariam looks for her first job",
+  "tool": "CV and profile",
+  "lead": "Mariam is good: 60 labs, two certificates. But nobody calls. This is her public page.",
+  "title": "40 applications, no answer",
+  "q": [
+   "Does the title say which job she wants?",
+   "Which project could a boss open and read?",
+   "What is dangerous in the screenshot?"
+  ],
+  "a": [
+   "Nobody searches for \"enthusiast\". Write: \"Junior SOC Analyst, Splunk, Wireshark\".",
+   "No link, no number, no report. Three good reports on GitHub are better than 60 labs.",
+   "Real customer data! A boss thinks: she will do this with our data too.",
+   "A simple address with her name looks serious."
+  ],
+  "do": "Delete the screenshot today and tell the internship company. New title, three written reports with links, and one number for each project.",
+  "ar": "العنوان مش بيقول عايزة شغلانة إيه، ومفيش مشروع يتفتح، والأخطر: صورة فيها بيانات عميل حقيقية.",
+  "img": [
+   "imgs/learn/w7-b03.webp",
+   1392,
+   350
+  ]
+ },
+ {
+  "id": "w7-b04",
+  "m": 7,
+  "s": "Bonus04_Wireshark_Essentials",
+  "co": "Zagazig Radio",
+  "tool": "Wireshark",
+  "lead": "The studio computer talks to a strange address. The trainee sends this and writes: \"I see nothing, it is clean.\"",
+  "title": "The capture shows nothing",
+  "q": [
+   "Read the green line on top. What does it hide?",
+   "Look at the bottom: 94,118 packets, displayed 2.",
+   "What do 60 seconds tell you?"
+  ],
+  "a": [
+   "The filter \"http\" shows only old web traffic without encryption.",
+   "88 MB went out in TLS. The filter has hidden it.",
+   "Every 60 seconds = a program, not a person. Five minutes are too short to be sure: take longer."
+  ],
+  "do": "First without a filter: Statistics › Conversations, sort by bytes. Then a filter: ip.addr == 203.0.113.171. Read the server name (SNI). Isolate the PC.",
+  "ar": "الفلتر http بيخبي الـ TLS. من 94 ألف باكت ظاهر 2 بس. ابدأ دايماً من Statistics › Conversations من غير فلتر.",
+  "img": [
+   "imgs/learn/w7-b04.webp",
+   1392,
+   413
+  ]
+ },
+ {
+  "id": "w7-b05",
+  "m": 7,
+  "s": "Bonus05_Splunk_Fundamentals",
+  "co": "Siwa Dates",
+  "tool": "Splunk",
+  "lead": "The date factory looks for one address. The search runs, the coffee is cold, the admin calls: \"Who is killing my Splunk?\"",
+  "title": "A search that costs an hour",
+  "q": [
+   "How many days does this search read, how many are needed?",
+   "Which index is enough?",
+   "What do the two stars around the address do?"
+  ],
+  "a": [
+   "\"All time\" and \"index=*\": it reads everything since the first day.",
+   "Ten minutes and one index are enough.",
+   "A star at the beginning means: read every line. A field is much faster: dstip=203.0.113.8."
+  ],
+  "do": "Stop the job. Write: index=firewall sourcetype=fgt_traffic dstip=203.0.113.8 earliest=-30m | stats sum(sentbyte) BY srcip. It needs seconds.",
+  "ar": "index=* مع All time مع نجمة في الأول = يقرا كل حاجة من أول يوم. حدد الوقت، الـ index، والحقل.",
+  "img": [
+   "imgs/learn/w7-b05.webp",
+   1392,
+   386
+  ]
+ },
+ {
+  "id": "w7-b06",
+  "m": 7,
+  "s": "Bonus06_Microsoft_Sentinel_Fundamentals",
+  "co": "Nile Felucca Cruises",
+  "tool": "Sentinel",
+  "lead": "\"I wrote a rule for sign-ins without MFA. It was tested. For ten days: no alert.\" You look at the rule.",
+  "title": "The rule is new, and it is silent",
+  "q": [
+   "The rule runs once a day. Which hours does it see?",
+   "500 results in one hour, in a company with 80 people?",
+   "An alert comes: how do you know which user it is?"
+  ],
+  "a": [
+   "The query itself looks good. Test it alone in Hunting: it finds 31 lines.",
+   "It sees one hour of 24. The other 23 hours are never read.",
+   "500 is never reached with 80 people. One is already enough.",
+   "Without entities there is no user name in the incident."
+  ],
+  "do": "Run every 1 hour, look back 1 hour. Threshold: greater than 0. Map the Account to UserPrincipalName. Then sign in once without MFA and see if it rings.",
+  "ar": "بيشتغل مرة في اليوم وبيبص على ساعة واحدة، والحد 500 لشركة فيها 80 شخص. مستحيل يرن.",
+  "img": [
+   "imgs/learn/w7-b06.webp",
+   1392,
+   385
+  ]
+ },
+ {
+  "id": "w7-b07",
+  "m": 7,
+  "s": "Bonus07_Elastic_Stack_Fundamentals",
+  "co": "Qalyubia Strawberry Farm",
+  "tool": "Kibana",
+  "lead": "The dashboard says: \"All logins come from Egypt.\" But a farmer got a call from the bank about a login from abroad.",
+  "title": "The map shows the wrong country",
+  "q": [
+   "1,204 logins, and always the same address. Whose address is it?",
+   "Where is the real address of the user?",
+   "What must be repaired: the map or the pipeline?"
+  ],
+  "a": [
+   "One country looks nice, but it is a mistake.",
+   "Every visitor comes through the load balancer. Kibana sees only its address.",
+   "The real address is in the text, after \"x-forwarded-for\".",
+   "The pipeline takes the wrong address. The map only paints what it gets."
+  ],
+  "do": "Change the grok pattern: put the forwarded address into source.ip. Test it with one line. Then read the old lines again (reindex), and look for omar.",
+  "ar": "كل الدخول باين من عنوان الـ load balancer. العنوان الحقيقي في x-forwarded-for والـ pipeline مبتقراهوش.",
+  "img": [
+   "imgs/learn/w7-b07.webp",
+   1392,
+   406
+  ]
+ },
+ {
+  "id": "w7-b08",
+  "m": 7,
+  "s": "Bonus08_Wazuh_Fundamentals",
+  "co": "Marsa Alam Camp",
+  "tool": "Wazuh",
+  "lead": "\"All 200 computers have the agent,\" says the report. Then a laptop is encrypted without one alert.",
+  "title": "200 agents, 12 are eyes",
+  "q": [
+   "How many of the 200 can we really see?",
+   "What happened 71 days ago?",
+   "Installed = protected?"
+  ],
+  "a": [
+   "12 of 200. The other 188 are blind places.",
+   "The agent was installed, but it never registered.",
+   "On 12 October the manager got a new address. The agents still call the old one."
+  ],
+  "do": "Give the manager a DNS name, not a number, and write it into all agents. Rule: an agent that is silent for one hour is an alert. Report \"active\", not \"installed\".",
+  "ar": "71 يوم فاتوا على تغيير عنوان الـ manager، والـ agents لسه بتنادي على القديم. \"متسطب\" مش زي \"شغال\".",
+  "img": [
+   "imgs/learn/w7-b08.webp",
+   1392,
+   412
+  ]
+ },
+ {
+  "id": "w7-b09",
+  "m": 7,
+  "s": "Bonus09_IBM_QRadar_Fundamentals",
+  "co": "Suez Tyre Factory",
+  "tool": "QRadar",
+  "lead": "One offense comes back every Sunday. Four analysts closed it. Everybody wrote the same word.",
+  "title": "The offense that was always closed",
+  "q": [
+   "Look at the bytes from week to week.",
+   "When is the real backup, and where does it go?",
+   "Who checked the word \"backup\"?"
+  ],
+  "a": [
+   "It doubles each week. A backup does not do this.",
+   "Four people copied the word of the first one. Nobody asked.",
+   "The real backup is on Friday and stays inside. This goes to the internet."
+  ],
+  "do": "Open it again. Isolate 10.8.2.14, block 198.51.100.77. A reason for \"false positive\" needs a proof: a ticket or a name. Same offense three times = a senior looks.",
+  "ar": "الباك أب الحقيقي يوم الجمعة وداخلي. ده يوم الأحد وبيطلع بره وبيتضاعف. أربع محللين نسخوا كلمة بعض من غير ما يتأكدوا.",
+  "img": [
+   "imgs/learn/w7-b09.webp",
+   1392,
+   413
+  ]
+ },
+ {
+  "id": "w7-b10",
+  "m": 7,
+  "s": "Bonus10_Defender_for_Endpoint_Fundamentals",
+  "co": "Obour Toy Factory",
+  "tool": "Defender for endpoint",
+  "lead": "A designer says that her files have a new ending. The analyst looks: \"No active alerts. All good.\"",
+  "title": "The device page is quiet",
+  "q": [
+   "\"No known risk\": from which day is this information?",
+   "What does an exclusion of C:\\ mean?",
+   "Read the last alert again. Was \"resolved\" right?"
+  ],
+  "a": [
+   "The page is nine days old. \"Inactive\" is itself a warning.",
+   "Without tamper protection a local admin can switch things off.",
+   "The antivirus may not look at anything on drive C.",
+   "This was the only shout before the silence. It was closed."
+  ],
+  "do": "Go to the PC, pull the cable, keep it on. Look for the same exclusion on all other PCs. Tamper protection on for everybody. Alert: device inactive for 24 hours.",
+  "ar": "الجهاز ساكت من 9 أيام، والاستثناء على الـ C كله، وآخر إنذار اتقفل. \"مفيش خطر معروف\" معناها \"منعرفش\".",
+  "img": [
+   "imgs/learn/w7-b10.webp",
+   1392,
+   377
+  ]
+ },
+ {
+  "id": "w7-b11",
+  "m": 7,
+  "s": "Bonus11_Sysmon_and_Event_Viewer",
+  "co": "Fayoum Pottery Village",
+  "tool": "Event viewer",
+  "lead": "The owner of a small shop asks for help. \"Somebody was in my computer, but the log is empty.\"",
+  "title": "The empty log",
+  "q": [
+   "What does event 1102 tell you, and who did it?",
+   "The thief deleted ONE log. Which others are left?",
+   "Put 03:20, 03:38 and 03:41 into one sentence."
+  ],
+  "a": [
+   "The user \"support\" deleted the log at 03:41. The deleting is itself an event.",
+   "He forgot the log of the task scheduler. He left a task behind.",
+   "And the log of Remote Desktop: he came from 203.0.113.33."
+  ],
+  "do": "Export all logs before you do anything. Remove the task, lock \"support\", close Remote Desktop to the internet. Next time: send logs to a second computer.",
+  "ar": "المسح نفسه بيتسجل (1102). واللي مسح Security نسي TaskScheduler و RDP logs: دخل 3:20، عمل task 3:38، ومسح 3:41.",
+  "img": [
+   "imgs/learn/w7-b11.webp",
+   1392,
+   430
+  ]
+ },
+ {
+  "id": "w7-b12",
+  "m": 7,
+  "s": "Bonus12_Zeek_Fundamentals",
+  "co": "Damanhour Public Library",
+  "tool": "Zeek",
+  "lead": "A reader complains about a strange page at 15:30. You look into the Zeek logs of the library.",
+  "title": "Zeek has forgotten the afternoon",
+  "q": [
+   "Compare the size of the three files.",
+   "What does 97.4 mean?",
+   "What is the reason, and did Zeek say something?"
+  ],
+  "a": [
+   "1.2 KB instead of 40 MB: this hour is nearly empty.",
+   "97 % of the packets were lost. Zeek was blind.",
+   "The disk is full. No room, no logs.",
+   "Zeek told us four times in notice.log. Nobody read it."
+  ],
+  "do": "Free the disk, delete old logs by a rule (30 days). Alarm at 80 % disk and at 1 % capture loss. For 15:30 use other sources: DNS server, proxy, firewall.",
+  "ar": "الهارد اتملى فـ Zeek ضيّع 97% من الباكتس، وحذّرنا 4 مرات في notice.log ومحدش قرا.",
+  "img": [
+   "imgs/learn/w7-b12.webp",
+   1392,
+   417
+  ]
+ },
+ {
+  "id": "w7-b13",
+  "m": 7,
+  "s": "Bonus13_Suricata_Fundamentals",
+  "co": "Rosetta Boatyard",
+  "tool": "Suricata",
+  "lead": "\"We have an IPS,\" says the boss. The attack came in, although Suricata knew the rule.",
+  "title": "It saw everything and stopped nothing",
+  "q": [
+   "What does \"allowed\" mean in this line?",
+   "Is this machine an IDS or an IPS?",
+   "How many rules say \"drop\"? How old are they?"
+  ],
+  "a": [
+   "The rule fits, but the packet went on. Suricata only wrote it down.",
+   "One interface and no copy-mode: it only listens. So it is an IDS.",
+   "0 rules with drop. Even inline it would stop nothing.",
+   "Seven months old. New attacks are unknown."
+  ],
+  "do": "Tell the boss: today it is a camera, not a door. Run suricata-update every night. Choose 20 safe rules for drop, test inline for two weeks. And read the alerts.",
+  "ar": "action: allowed يعني شافها وعداها. مفيش copy-mode ولا rule واحدة drop، والقواعد عمرها 7 شهور. ده كاميرا مش باب.",
+  "img": [
+   "imgs/learn/w7-b13.webp",
+   1392,
+   417
+  ]
+ },
+ {
+  "id": "w7-b25",
+  "m": 7,
+  "s": "Bonus25_SOAR_Let_the_Robot_Do_It",
+  "co": "Tanta Dental Clinic",
+  "tool": "Shuffle",
+  "lead": "Monday, 08:30. No patient gets an appointment mail any more. A playbook ran on Sunday night.",
+  "title": "The robot was too fast",
+  "q": [
+   "What did the robot read in step 2, and what should it read?",
+   "A file was missing. What did the condition answer?",
+   "Which step could have stopped this?"
+  ],
+  "a": [
+   "It read the list of partners, not a list of bad senders.",
+   "Missing file = \"true\". An error must never mean \"yes, block\".",
+   "214 blocks in one run. There was no limit.",
+   "The question to a person was switched off."
+  ],
+  "do": "Undo the block. Error = stop. Limit: 5 blocks in one run. Switch the human gate on again.",
+  "ar": "الروبوت قرا ملف الشركاء بدل القايمة السودا، ولما ملف كان ناقص اعتبر الإجابة \"نعم\". ومفيش حد أقصى ولا موافقة بني آدم.",
+  "img": [
+   "imgs/learn/w7-b25.webp",
+   1392,
+   413
+  ]
+ },
+ {
+  "id": "w7-b26",
+  "m": 7,
+  "s": "Bonus26_EDR_and_XDR_Other_Names",
+  "co": "Sharm Reef Hotel",
+  "tool": "SentinelOne",
+  "lead": "A manager writes: \"The tool is great, 0 open threats.\" You look at the list of last week.",
+  "title": "Everything is \"resolved\"",
+  "q": [
+   "\"0 open\": does it mean \"0 problems\"?",
+   "The same file on three PCs that read credit cards. What do you think?",
+   "Who closed the threats, and what else did he change?"
+  ],
+  "a": [
+   "0 open only means: somebody pressed \"resolved\".",
+   "Not mitigated = it still runs, on PCs with credit cards.",
+   "The policy only watches since 3 December.",
+   "He also told the tool to ignore the whole folder."
+  ],
+  "do": "Isolate the three PCs (use paper for check-in). Policy back to \"protect\". Delete the exclusion. A hotel manager does not need admin rights in the EDR.",
+  "ar": "صفر مفتوح مش معناه صفر مشاكل. الملف لسه شغال على أجهزة الكروت، والسياسة بقت مراقبة بس، واتضاف استثناء للفولدر كله.",
+  "img": [
+   "imgs/learn/w7-b26.webp",
+   1392,
+   430
+  ]
+ },
+ {
+  "id": "w7-b27",
+  "m": 7,
+  "s": "Bonus27_More_SIEMs_and_Log_Pipelines",
+  "co": "Alexandria Spice Export",
+  "tool": "Cribl",
+  "lead": "The boss is happy: the SIEM bill is 40 % lower since Friday. On Monday you look for a login from Saturday and find nothing.",
+  "title": "A cheaper bill, a lost Saturday",
+  "q": [
+   "0 errors. Is that a good sign?",
+   "The order counts: which route sees the servers first?",
+   "When was it changed, and how?"
+  ],
+  "a": [
+   "No errors: the machine did exactly what it was told.",
+   "Route 1 takes everything from SRV… and throws it away. Route 2 never sees it.",
+   "Friday, 16:55, \"test\", no second person."
+  ],
+  "do": "Put the Windows route first. Use \"cheap storage\", never \"thrown away\", for servers. Alarm: a source is silent for one hour. No changes on Friday evening.",
+  "ar": "الترتيب مهم: أول route بياخد كل السيرفرات ويرميها، فالتاني مبيشوفهاش. صفر أخطاء لأن الجهاز نفذ اللي اتقاله بالظبط.",
+  "img": [
+   "imgs/learn/w7-b27.webp",
+   1392,
+   401
+  ]
+ },
+ {
+  "id": "w7-b28",
+  "m": 7,
+  "s": "Bonus28_Firewall_WAF_Proxy_and_Packet_Tools",
+  "co": "Fayoum Poultry Farms",
+  "tool": "pfSense",
+  "lead": "A camera in a barn sends mails to the whole world. The owner says: \"But we have a firewall!\"",
+  "title": "The rule that nobody deleted",
+  "q": [
+   "Rules 2 and 3 are good. Why do they have 0 states?",
+   "What does rule 1 allow?",
+   "Who changed the rules, and from where?"
+  ],
+  "a": [
+   "Rule 1 lets everything pass. \"1 day only\" was in March.",
+   "Rule 2 is never reached. The office is open too.",
+   "Rule 3 is never reached: so the camera sends mail.",
+   "The change came from a camera address. Is it a camera at all?"
+  ],
+  "do": "Delete rule 1. Allow the cameras only to the recorder. Change the admin password. Look at 192.168.10.44. Give every \"temporary\" rule an end date.",
+  "ar": "القاعدة الأولى بتسمح بكل حاجة فالباقي مبيشتغلش (0 states). والتغيير جه من عنوان كاميرا!",
+  "img": [
+   "imgs/learn/w7-b28.webp",
+   1392,
+   370
+  ]
+ },
+ {
+  "id": "w7-b29",
+  "m": 7,
+  "s": "Bonus29_E_mail_Security_Tools",
+  "co": "Mansoura Medical Supplies",
+  "tool": "Mail header",
+  "lead": "Accounts asks: \"The hospital has a new bank account. SPF, DKIM, DMARC are all pass. Can I pay EGP 640,000?\"",
+  "title": "Everything is green, and it is a fraud",
+  "q": [
+   "Compare the two addresses letter by letter.",
+   "What does \"pass\" prove here, and what not?",
+   "The old conversation is real. How did he get it?"
+  ],
+  "a": [
+   "\"hospitals\" with s. Another domain, not our partner.",
+   "Pass proves only: it really comes from the FALSE domain.",
+   "Three days old. No hospital has such a new domain.",
+   "He has read a mailbox, theirs or ours. Somebody is inside!"
+  ],
+  "do": "Do not pay. Call the hospital on the number from the old contract, not from the mail. Check both mailboxes for strange logins and forwarding rules. Block the false domain.",
+  "ar": "حرف s زيادة. الـ pass بيثبت إن الإيميل من الدومين المزيف فعلاً. والمحادثة القديمة الحقيقية معناها إن حد جوه صندوق بريد.",
+  "img": [
+   "imgs/learn/w7-b29.webp",
+   1392,
+   382
+  ]
+ },
+ {
+  "id": "w7-b30",
+  "m": 7,
+  "s": "Bonus30_Look_up_and_Threat_Intel_Tools",
+  "co": "Assiut Pharmacy Group",
+  "tool": "Block list",
+  "lead": "07:30. In 22 branches the card payment does not work. A new \"threat feed\" was switched on last night.",
+  "title": "The pharmacy blocks itself",
+  "q": [
+   "Compare the two lists: entries and confidence.",
+   "Who is blocked most often? Is he an enemy?",
+   "What was missing before the switch-on?"
+  ],
+  "a": [
+   "Nearly 2 million entries, confidence 0. Everything that anybody ever wrote down.",
+   "The partner for card payments was on this list.",
+   "Even our own mail server is on it."
+  ],
+  "do": "Switch the new list off. New lists: two weeks \"only alarm\", then block. A good list (partners, own addresses) always comes before the bad list.",
+  "ar": "قايمة مجانية فيها 2 مليون عنوان وبدون حد أدنى للثقة. حظرت شركة الدفع والميل سيرفر بتاعنا. أي قايمة جديدة: أسبوعين alert بس.",
+  "img": [
+   "imgs/learn/w7-b30.webp",
+   1392,
+   413
+  ]
+ },
+ {
+  "id": "w7-b31",
+  "m": 7,
+  "s": "Bonus31_Vulnerability_Scanners",
+  "co": "Luxor Balloon Tours",
+  "tool": "Nessus",
+  "lead": "The boss prints it and hangs it on the wall: \"0 critical, 0 high\". Three days later the booking server is encrypted.",
+  "title": "The perfect report",
+  "q": [
+   "How many addresses has a /24, and how many did we scan?",
+   "Authentication \"Fail\": what did the scanner see?",
+   "A hole became known two months ago. Can this scan know it?"
+  ],
+  "a": [
+   "Only 14 of 254 addresses. The booking server was not in the list.",
+   "No login: it looked only from the street.",
+   "Four months old: all new holes are unknown."
+  ],
+  "do": "Repeat it: the whole network, with a read-only account, with new plugins. Write on every report: how many hosts, how many with login, how old are the plugins.",
+  "ar": "الفحص غطى 14 عنوان من 254، ومن غير تسجيل دخول، وببلاجنز عمرها 4 شهور. صفر معناها \"مشفناش\" مش \"مفيش\".",
+  "img": [
+   "imgs/learn/w7-b31.webp",
+   1392,
+   413
+  ]
+ },
+ {
+  "id": "w7-b32",
+  "m": 7,
+  "s": "Bonus32_Windows_and_Linux_Host_Tools",
+  "co": "Ismailia Bus Card",
+  "tool": "Fail2ban",
+  "lead": "\"fail2ban works very well, look at the list!\" says the admin. But the server sends spam.",
+  "title": "19 blocked, and still hacked",
+  "q": [
+   "Who came in at 02:31, and how?",
+   "How many times does his address appear? Would fail2ban see it?",
+   "Which two settings made it easy?"
+  ],
+  "a": [
+   "User \"test\", with a password, from outside, in the night.",
+   "Only 2 lines: one try, one success. He knew the password. fail2ban counts wrong tries only.",
+   "Passwords are allowed, and even root may log in."
+  ],
+  "do": "Isolate. Lock \"test\", look what it did since 02:31. Then: only keys, no root login, SSH only over the VPN.",
+  "ar": "fail2ban بيعد المحاولات الغلط بس. ده دخل من أول مرة بباسورد يوزر test. الحل: مفاتيح بس، ومنع root، وSSH من الـ VPN.",
+  "img": [
+   "imgs/learn/w7-b32.webp",
+   1392,
+   417
+  ]
+ },
+ {
+  "id": "w7-b33",
+  "m": 7,
+  "s": "Bonus33_Forensic_Tools_Disk_and_Timeline",
+  "co": "Damietta Furniture House",
+  "tool": "Autopsy",
+  "lead": "A designer left the company. The lawyer wants to use this in court tomorrow.",
+  "title": "The evidence that proves nothing",
+  "q": [
+   "The laptop was started and used. What did this change?",
+   "Which copy is missing, and which hash?",
+   "Who opened the contract at 09:22?"
+  ],
+  "a": [
+   "Starting Windows changes thousands of files and times.",
+   "No hash of the original: nobody can prove that the copy is true.",
+   "09:22 is after 09:05. The IT helper opened it, not the designer!",
+   "So the report is wrong. Explorer also does not copy deleted files."
+  ],
+  "do": "Stop. Take out the disk, make a real image with a write blocker, note everything that happened. Be honest with the lawyer. Next time: do not touch, call.",
+  "ar": "موظف الـ IT شغّل الجهاز ودخل بحساب المصمم، فهو اللي فتح العقد 09:22. مفيش hash للأصل. يبقى الدليل ضعيف والتقرير غلط.",
+  "img": [
+   "imgs/learn/w7-b33.webp",
+   1392,
+   332
+  ]
+ },
+ {
+  "id": "w7-b34",
+  "m": 7,
+  "s": "Bonus34_Identity_Tools_AD_Entra_ID_Okta_PAM",
+  "co": "Minya Language School",
+  "tool": "Entra ID",
+  "lead": "Summer holidays. The head of the school asks: \"Why did 300 parents get a mail from our secretary?\"",
+  "title": "The school is closed. Who is working?",
+  "q": [
+   "Put the four lines into the right order.",
+   "Which account was the door?",
+   "New password for the secretary: is it enough?"
+  ],
+  "a": [
+   "The help desk account deleted her second proof.",
+   "First step: an old account without MFA.",
+   "An app may now send mails in her name, also after a new password.",
+   "A trainee from 2023, still with a strong role."
+  ],
+  "do": "Delete the consent of the app, close all sessions, switch off helpdesk-2, new MFA for the secretary. Every month: list of admins without login. MFA for all.",
+  "ar": "الباب كان يوزر helpdesk قديم من غير MFA. مسح الـ MFA بتاع السكرتيرة ودخل، ووافق على app يبعت إيميلات. تغيير الباسورد لوحده مش كفاية.",
+  "img": [
+   "imgs/learn/w7-b34.webp",
+   1392,
+   389
+  ]
+ },
+ {
+  "id": "w7-b35",
+  "m": 7,
+  "s": "Bonus35_Cloud_Security_Tools",
+  "co": "Giza Wedding Photos",
+  "tool": "AWS billing",
+  "lead": "A studio with two employees normally pays 60 dollars. \"GuardDuty shows nothing!\" says the owner.",
+  "title": "A bill of 41,000 dollars",
+  "q": [
+   "In which regions does the studio work?",
+   "Why did GuardDuty show nothing?",
+   "Who could have called the owner on day 1?"
+  ],
+  "a": [
+   "About 675 times more than last month.",
+   "94 GPU machines in two countries where nobody works. Somebody is mining.",
+   "GuardDuty was on in one region only.",
+   "Without a budget alert the bill is the alarm."
+  ],
+  "do": "Stop the machines (first a snapshot of one). Find the key in CloudTrail, make it inactive. Call the support. Switch on GuardDuty everywhere, forbid unused regions, budget alert at 100 dollars.",
+  "ar": "الاستوديو في فرانكفورت بس، و94 جهاز GPU في بلدين تانيين. GuardDuty متفعل في region واحدة، ومفيش budget alert.",
+  "img": [
+   "imgs/learn/w7-b35.webp",
+   1392,
+   413
+  ]
+ },
+ {
+  "id": "w7-b36",
+  "m": 7,
+  "s": "Bonus36_Traps_and_Data_Protection",
+  "co": "Hurghada Dive Center",
+  "tool": "OpenCanary",
+  "lead": "\"No alarm for a year, we are safe!\" On 20 December all customer passports were for sale.",
+  "title": "The trap that never rang",
+  "q": [
+   "When did the trap SRV-ARCHIVE last say \"I am alive\"?",
+   "Who gets the mail from the Excel file?",
+   "What must happen when somebody uses svc_diver_old?"
+  ],
+  "a": [
+   "It is off since February. A dead trap is silent.",
+   "The person left the company in March. Nobody reads this mailbox.",
+   "Without a rule nobody notices the login.",
+   "Everybody knows this trap. So it is no trap."
+  ],
+  "do": "Test every trap once a month: touch it yourself. Alarm to a team address. SIEM rule for the honey user. Alarm if a trap is silent.",
+  "ar": "صفر إنذارات مش معناها أمان: فخ مقفول من فبراير، وفخ بيبعت لموظف ساب الشغل، وفخ من غير rule، وفخ الكل عارفه.",
+  "img": [
+   "imgs/learn/w7-b36.webp",
+   1392,
+   406
+  ]
+ },
+ {
+  "id": "w7-b37",
+  "m": 7,
+  "s": "Bonus37_Tickets_Monitoring_and_On_call",
+  "co": "Sohag Sugar Mill",
+  "tool": "SLA dashboard",
+  "lead": "The report for the boss is perfect. The people on the phone are angry.",
+  "title": "100 % green, and nobody is happy",
+  "q": [
+   "Who answers after two seconds?",
+   "97 of 214 were opened again. What does it mean?",
+   "The user did not answer for one hour. Is this a reason to close?"
+  ],
+  "a": [
+   "A robot answers. The clock stops, but nobody has looked.",
+   "Nearly half were closed without being solved.",
+   "Closed fast, so that the number is nice."
+  ],
+  "do": "Count the first answer of a PERSON. Show the time until it is solved and the number of tickets opened again. Close only after the user said yes, or after three days and two reminders.",
+  "ar": "الرد أوتوماتيك بعد ثانيتين فالـ SLA أخضر، بس نص التذاكر اتفتحت تاني. قيس أول رد من بني آدم ووقت الحل.",
+  "img": [
+   "imgs/learn/w7-b37.webp",
+   1392,
+   355
+  ]
+ },
+ {
+  "id": "w7-b38",
+  "m": 7,
+  "s": "Bonus38_AI_Tools_in_the_SOC",
+  "co": "Kafr El-Sheikh Fish Export",
+  "tool": "AI summary",
+  "lead": "The trainee copied the AI text into the ticket and closed it. He is proud: \"Two minutes!\"",
+  "title": "A calm summary",
+  "q": [
+   "Compare the numbers in the summary with the evidence.",
+   "Which user logged in at last?",
+   "Would you find the source that the AI names?"
+  ],
+  "a": [
+   "\"KB 5099999\": a source that nobody can find. It is invented.",
+   "Not 3 but 318, from 41 addresses. This is no typing mistake.",
+   "m.hassan is not m.hassanin. The AI mixed two people."
+  ],
+  "do": "Open the case again. Lock m.hassanin, close his sessions, look what he did since 03:11. New team rule: no AI text in a ticket without a look at the evidence.",
+  "ar": "الـ AI كتب 3 والحقيقة 318، وخلط بين m.hassan وm.hassanin، وألف رقم KB. والمتدرب نسخ من غير ما يبص على الدليل.",
+  "img": [
+   "imgs/learn/w7-b38.webp",
+   1392,
+   335
+  ]
+ },
+ {
+  "id": "w7-b39",
+  "m": 7,
+  "s": "Bonus39_The_Big_Tool_Map",
+  "co": "Qena Aluminium Works",
+  "tool": "Tool list",
+  "lead": "The boss: \"We paid for nine tools. Why did we hear about the attack from a newspaper?\"",
+  "title": "We have bought everything",
+  "q": [
+   "How many PCs have an EDR, how many have two, how many none?",
+   "A SIEM with three sources: what does \"0 alarms\" mean?",
+   "Which family is missing?"
+  ],
+  "a": [
+   "Two EDR tools fight on 180 PCs, and most PCs have none. Nobody reads 2,700 alarms.",
+   "Three sources: the SIEM is nearly blind. Zero alarms is no good news.",
+   "No eyes on logins. This is where most attacks begin."
+  ],
+  "do": "Buy nothing this year. One EDR on all 640 PCs. Domain controllers, VPN, firewall and mail into the SIEM. One person per tool. One scanner is enough.",
+  "ar": "تسع أدوات ومحدش بيقرا. الحل مش أداة جديدة: EDR واحد على كل الأجهزة، ومصادر أهم في الـ SIEM، وصاحب لكل أداة.",
+  "img": [
+   "imgs/learn/w7-b39.webp",
+   1392,
+   380
+  ]
+ }
+]

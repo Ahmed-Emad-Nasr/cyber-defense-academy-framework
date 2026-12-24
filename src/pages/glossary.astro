@@ -1,0 +1,36 @@
+---
+/** Every "New words" slide of the diploma in one searchable page, with a flashcard mode. Static HTML, works without JavaScript. */
+import Base from "../layouts/Base.astro";
+import { words, wordIds, sessionMap, MODULE_NAME } from "../lib/nav/learn.ts";
+const W = words(), ids = wordIds(W), S = sessionMap();
+const rows = W.map((w, i) => ({ ...w, id: ids[i], ss: w.in.map(k => S.get(k)).filter(Boolean) as any[] }));
+const letter = (t: string) => { const c = t.replace(/^[^a-z0-9]+/i, "")[0]?.toUpperCase() ?? "#"; return /[A-Z]/.test(c) ? c : "0–9"; };
+const groups = new Map<string, typeof rows>();
+for (const r of rows) { const l = letter(r.t); groups.set(l, [...(groups.get(l) ?? []), r]); }
+const letters = [...groups.keys()].sort((a, b) => (a === "0–9" ? -1 : b === "0–9" ? 1 : a.localeCompare(b)));
+const mods = [1, 2, 3, 4, 6, 7];
+---
+<Base title="Glossary" root="" wide description={`${W.length} cybersecurity words in simple English, each with a short meaning and an example, from the SOC & Cybersecurity Diploma.`}>
+  <link rel="stylesheet" href="assets/learn.css">
+  <h1>Glossary</h1>
+  <p class="ln-lead">{W.length} words from the slides, in simple English. Every word has a short meaning and an example. Mark the ones you know, and practise the rest as flashcards.</p>
+  <div class="ln-bar">
+    <label class="ln-q"><span class="sr-only">Search the glossary</span><input id="q" type="search" placeholder="Search a word, for example proxy" autocomplete="off"></label>
+    <div class="ln-chips" role="group" aria-label="Module"><button type="button" data-m="" aria-pressed="true">All</button>{mods.map(m => <button type="button" data-m={m} aria-pressed="false">{MODULE_NAME[m]}</button>)}</div>
+    <button type="button" class="ln-go" id="fc">Flashcards</button>
+  </div>
+  <p class="ln-n" role="status"><span id="n">{W.length} words</span><span id="kn"></span></p>
+  <nav class="ln-az" aria-label="Letters">{letters.map(l => <a href={`#l-${l === "0–9" ? "0" : l}`}>{l}</a>)}</nav>
+  <div id="list">
+  {letters.map(l => <section class="ln-sec" id={`l-${l === "0–9" ? "0" : l}`}><h2>{l}</h2><div class="ln-words">
+    {groups.get(l)!.map(w => <article id={w.id} data-m={[...new Set(w.ss.map(s => s.m))].join(" ")} data-s={w.ss.map(s => `${s.m}/${s.i}`).join(" ")}>
+      <h3>{w.t}</h3>{w.s && <p class="s">{w.s}</p>}<p>{w.d}</p>{w.e && <p class="e"><b>Example</b> {w.e}</p>}{w.ar && <p class="ar" lang="ar" dir="rtl">{w.ar}</p>}
+      {w.ss.length > 0 && <p class="in">{w.ss.slice(0, 3).map(s => <a href={`index.html#/m/${s.m}/${s.i}`} title={s.name}>M{s.m} · {s.short}</a>)}</p>}
+    </article>)}
+  </div></section>)}
+  </div>
+  <p id="none" hidden>No word matches. Try a shorter part of the word.</p>
+  <dialog id="card" class="ln-card" aria-label="Flashcards"><p class="ln-cn"><span id="cp"></span><button type="button" id="cx">Close</button></p><button type="button" id="cf" class="ln-face"></button><div class="ln-acts"><button type="button" id="no">Again later</button><button type="button" id="yes" class="ln-go">I know it</button></div></dialog>
+  <script is:inline src="assets/learn.js"></script>
+  <script is:inline>CDA_LEARN_PAGE("glossary")</script>
+</Base>

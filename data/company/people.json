@@ -392,6 +392,19 @@
    "src": "inferred"
   },
   {
+   "id": "per-d-anwar",
+   "name": "D. Anwar",
+   "account": "usr-d-anwar",
+   "dept": "dept-fac",
+   "title": "Facilities Technician",
+   "manager": "per-a-hamed",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
    "id": "per-d-ashraf",
    "name": "D. Ashraf",
    "account": "usr-d-ashraf",
@@ -587,6 +600,19 @@
    "src": "inferred"
   },
   {
+   "id": "per-e-shokry",
+   "name": "E. Shokry",
+   "account": "usr-e-shokry",
+   "dept": "dept-eng",
+   "title": "QA Engineer",
+   "manager": "per-a-farouk",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
    "id": "per-f-adel",
    "name": "F. Adel",
    "account": "usr-f-adel",
@@ -736,6 +762,19 @@
    "dept": "dept-it",
    "title": "Network Engineer",
    "manager": "per-a-helmy",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
+   "id": "per-g-root",
+   "name": "G. Root",
+   "account": "usr-g-root",
+   "dept": "dept-prj",
+   "title": "Business Analyst",
+   "manager": "per-a-gamal",
    "site": "site-hq-cairo",
    "mfa": "push",
    "privileged": false,
@@ -1014,6 +1053,19 @@
    "privileged": false,
    "employment": "employee",
    "src": "inferred"
+  },
+  {
+   "id": "per-hr-team",
+   "name": "HR. Team",
+   "account": "usr-hr-team",
+   "dept": "dept-eng",
+   "title": "DevOps Engineer",
+   "manager": "per-a-farouk",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
   },
   {
    "id": "per-i-abbas",
@@ -1458,6 +1510,19 @@
    "src": "assigned"
   },
   {
+   "id": "per-l-hamed",
+   "name": "L. Hamed",
+   "account": "usr-l-hamed",
+   "dept": "dept-prc",
+   "title": "Vendor Management Officer",
+   "manager": "per-a-soliman",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
    "id": "per-l-hamza",
    "name": "L. Hamza",
    "account": "usr-l-hamza",
@@ -1718,6 +1783,19 @@
    "src": "assigned"
   },
   {
+   "id": "per-m-sabry",
+   "name": "M. Sabry",
+   "account": "usr-m-sabry",
+   "dept": "dept-prj",
+   "title": "Project Manager",
+   "manager": "per-a-gamal",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "assigned"
+  },
+  {
    "id": "per-m-saeed",
    "name": "M. Saeed",
    "account": "usr-m-saeed",
@@ -1911,6 +1989,19 @@
    "privileged": false,
    "employment": "employee",
    "src": "assigned"
+  },
+  {
+   "id": "per-n-saleh",
+   "name": "N. Saleh",
+   "account": "usr-n-saleh",
+   "dept": "dept-sal",
+   "title": "Sales Executive",
+   "manager": "per-k-nabil",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
   },
   {
    "id": "per-n-samir",
@@ -3304,6 +3395,19 @@
    "src": "inferred"
   },
   {
+   "id": "per-y-zaki",
+   "name": "Y. Zaki",
+   "account": "usr-y-zaki",
+   "dept": "dept-eng",
+   "title": "QA Engineer",
+   "manager": "per-a-farouk",
+   "site": "site-hq-cairo",
+   "mfa": "push",
+   "privileged": false,
+   "employment": "employee",
+   "src": "inferred"
+  },
+  {
    "id": "per-z-badr",
    "name": "Z. Badr",
    "account": "usr-z-badr",
@@ -3696,6 +3800,32 @@
    "src": "observed+owner-assigned"
   },
   {
+   "id": "usr-adm-ir01",
+   "sam": "adm_ir01",
+   "kind": "admin",
+   "person": null,
+   "owner": "per-a-helmy",
+   "mfa": "fido2",
+   "privileged": true,
+   "groups": [
+    "grp-server-admins"
+   ],
+   "src": "observed+owner-assigned"
+  },
+  {
+   "id": "usr-adm-nader",
+   "sam": "adm_nader",
+   "kind": "admin",
+   "person": null,
+   "owner": "per-a-helmy",
+   "mfa": "fido2",
+   "privileged": true,
+   "groups": [
+    "grp-server-admins"
+   ],
+   "src": "observed+owner-assigned"
+  },
+  {
    "id": "usr-adm-ops1",
    "sam": "adm-ops1",
    "kind": "admin",
@@ -3789,6 +3919,19 @@
   {
    "id": "usr-adm-virt",
    "sam": "adm.virt",
+   "kind": "admin",
+   "person": null,
+   "owner": "per-a-helmy",
+   "mfa": "fido2",
+   "privileged": true,
+   "groups": [
+    "grp-server-admins"
+   ],
+   "src": "observed+owner-assigned"
+  },
+  {
+   "id": "usr-adm-wael",
+   "sam": "adm_wael",
    "kind": "admin",
    "person": null,
    "owner": "per-a-helmy",
@@ -4008,6 +4151,19 @@
    "src": "inferred"
   },
   {
+   "id": "usr-d-anwar",
+   "sam": "d.anwar",
+   "kind": "user",
+   "person": "per-d-anwar",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-fac-users"
+   ],
+   "src": "assigned"
+  },
+  {
    "id": "usr-d-ashraf",
    "sam": "d.ashraf",
    "kind": "user",
@@ -4203,6 +4359,19 @@
    "src": "inferred"
   },
   {
+   "id": "usr-e-shokry",
+   "sam": "e.shokry",
+   "kind": "user",
+   "person": "per-e-shokry",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-eng-users"
+   ],
+   "src": "assigned"
+  },
+  {
    "id": "usr-f-adel",
    "sam": "f.adel",
    "kind": "user",
@@ -4355,6 +4524,19 @@
    "privileged": false,
    "groups": [
     "grp-it-users"
+   ],
+   "src": "assigned"
+  },
+  {
+   "id": "usr-g-root",
+   "sam": "g.root",
+   "kind": "user",
+   "person": "per-g-root",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-prj-users"
    ],
    "src": "assigned"
   },
@@ -4630,6 +4812,19 @@
     "grp-it-users"
    ],
    "src": "inferred"
+  },
+  {
+   "id": "usr-hr-team",
+   "sam": "hr.team",
+   "kind": "user",
+   "person": "per-hr-team",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-eng-users"
+   ],
+   "src": "assigned"
   },
   {
    "id": "usr-i-abbas",
@@ -5074,6 +5269,19 @@
    "src": "assigned"
   },
   {
+   "id": "usr-l-hamed",
+   "sam": "l.hamed",
+   "kind": "user",
+   "person": "per-l-hamed",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-prc-users"
+   ],
+   "src": "assigned"
+  },
+  {
    "id": "usr-l-hamza",
    "sam": "l.hamza",
    "kind": "user",
@@ -5334,6 +5542,19 @@
    "src": "assigned"
   },
   {
+   "id": "usr-m-sabry",
+   "sam": "m.sabry",
+   "kind": "user",
+   "person": "per-m-sabry",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-prj-users"
+   ],
+   "src": "assigned"
+  },
+  {
    "id": "usr-m-saeed",
    "sam": "m.saeed",
    "kind": "user",
@@ -5527,6 +5748,19 @@
     "grp-prc-users"
    ],
    "src": "assigned"
+  },
+  {
+   "id": "usr-n-saleh",
+   "sam": "n.saleh",
+   "kind": "user",
+   "person": "per-n-saleh",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-sal-users"
+   ],
+   "src": "inferred"
   },
   {
    "id": "usr-n-samir",
@@ -6646,6 +6880,19 @@
    "src": "observed"
   },
   {
+   "id": "usr-svc-fares",
+   "sam": "svc_fares",
+   "kind": "service",
+   "person": null,
+   "owner": "per-a-helmy",
+   "mfa": "n/a (non-interactive)",
+   "privileged": false,
+   "groups": [
+    "grp-service-accounts"
+   ],
+   "src": "observed"
+  },
+  {
    "id": "usr-svc-files",
    "sam": "svc_files",
    "kind": "service",
@@ -6687,6 +6934,19 @@
   {
    "id": "usr-svc-legacy",
    "sam": "svc_legacy",
+   "kind": "service",
+   "person": null,
+   "owner": "per-a-helmy",
+   "mfa": "n/a (non-interactive)",
+   "privileged": false,
+   "groups": [
+    "grp-service-accounts"
+   ],
+   "src": "observed"
+  },
+  {
+   "id": "usr-svc-legacyapp",
+   "sam": "svc_legacyapp",
    "kind": "service",
    "person": null,
    "owner": "per-a-helmy",
@@ -6842,6 +7102,19 @@
    "aliases": [
     "svc_sql"
    ]
+  },
+  {
+   "id": "usr-svc-sql2",
+   "sam": "svc_sql2",
+   "kind": "service",
+   "person": null,
+   "owner": "per-a-helmy",
+   "mfa": "n/a (non-interactive)",
+   "privileged": true,
+   "groups": [
+    "grp-service-accounts"
+   ],
+   "src": "observed"
   },
   {
    "id": "usr-svc-sqlbackup-old",
@@ -7364,6 +7637,19 @@
    "src": "inferred"
   },
   {
+   "id": "usr-y-zaki",
+   "sam": "y.zaki",
+   "kind": "user",
+   "person": "per-y-zaki",
+   "owner": null,
+   "mfa": "push",
+   "privileged": false,
+   "groups": [
+    "grp-eng-users"
+   ],
+   "src": "inferred"
+  },
+  {
    "id": "usr-z-badr",
    "sam": "z.badr",
    "kind": "user",
@@ -7414,34 +7700,6 @@
     "grp-ops-users"
    ],
    "src": "assigned"
-  },
-  {
-   "id": "usr-svc-legacyapp",
-   "sam": "svc_legacyapp",
-   "kind": "service",
-   "person": null,
-   "owner": "per-a-helmy",
-   "mfa": "n/a",
-   "privileged": false,
-   "groups": [
-    "grp-service-accounts"
-   ],
-   "src": "cmdb",
-   "note": "named in SecurityEvent rows (simulator)"
-  },
-  {
-   "id": "usr-svc-sql2",
-   "sam": "svc_sql2",
-   "kind": "service",
-   "person": null,
-   "owner": "per-a-helmy",
-   "mfa": "n/a",
-   "privileged": false,
-   "groups": [
-    "grp-service-accounts"
-   ],
-   "src": "cmdb",
-   "note": "named in SecurityEvent rows (simulator)"
   }
  ],
  "mailboxes": [
@@ -7709,6 +7967,13 @@
    "address": "g.hosny@corp.example",
    "kind": "user",
    "owner": "per-g-hosny",
+   "src": "observed"
+  },
+  {
+   "id": "mbx-g-root-corp-example",
+   "address": "g.root@corp.example",
+   "kind": "user",
+   "owner": "per-g-root",
    "src": "observed"
   },
   {
@@ -8244,6 +8509,13 @@
    "src": "observed"
   },
   {
+   "id": "mbx-sync-srv-sync-01-4f1c-corp-example",
+   "address": "sync_srv-sync-01_4f1c@corp.example",
+   "kind": "shared",
+   "owner": null,
+   "src": "observed"
+  },
+  {
    "id": "mbx-t-abbas-corp-example",
    "address": "t.abbas@corp.example",
    "kind": "user",
@@ -8462,6 +8734,12 @@
    "src": "observed"
   },
   {
+   "id": "dom-fs-o1-corp-example",
+   "name": "fs-o1.corp.example",
+   "purpose": "internal service",
+   "src": "observed"
+  },
+  {
    "id": "dom-hr-app-corp-example",
    "name": "hr-app.corp.example",
    "purpose": "internal service",
@@ -8536,6 +8814,12 @@
   {
    "id": "dom-vpn-corp-example",
    "name": "vpn.corp.example",
+   "purpose": "internal service",
+   "src": "observed"
+  },
+  {
+   "id": "dom-wpad-corp-example",
+   "name": "wpad.corp.example",
    "purpose": "internal service",
    "src": "observed"
   },

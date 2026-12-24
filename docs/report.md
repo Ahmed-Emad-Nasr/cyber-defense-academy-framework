@@ -495,3 +495,10 @@ SentinelDesk now behaves like one company's SOC, where the analyst's decisions h
 - **Study plan**: eCIR and eCTHP. **Practice module 9**: decks 13 to 16 (48 questions).
 - **Ownership**: LICENSE, `assets/owner.js`, meta tags on every page, `AUTHORSHIP.sha256`, `docs/takedown.md`.
 - `npm run migrate:company` resets `governance.json` to 6 risks. Keep the 30 risks of the committed file when you run it.
+
+## 24 December 2026 — questions repaired, two new modules, new look
+
+- **Questions**: 1,769 "Which term matches this definition?" questions have the right options again, 1,365 notes under wrong options point to the right term, and more than 220 sets of wrong options are harder to guess. New modules 14 (SEC504 syllabus) and 15 (eCDFP syllabus). Set IDs and the order of old questions did not change, so saved progress stays.
+- **Look**: new palette, Chakra Petch titles, one colour for each area of the site, one shape for the main action. `practice.css` uses tokens instead of fixed colours.
+- **SentinelDesk**: the queue opens with a severity bar that is also the filter; each alert shows type, level and EventID under its name; SLA and the take button have their own columns; the case has a header with severity and steps done (press it to go to the playbook); alerts are cards on a phone; the coach no longer covers table buttons.
+- **Checks**: 145 unit tests, 232 smoke tests, axe color-contrast on 43 page states in the dark theme and 28 in the light theme with 0 violations.

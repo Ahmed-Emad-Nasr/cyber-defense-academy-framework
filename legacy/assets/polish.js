@@ -18,7 +18,7 @@ var s=document.createElement("script");s.src="assets/coach.js";document.body.app
 (function(){
 var L=[["Foundations","foundations.html"],["Training files","labs.html"]];
 function banner(){var m=document.querySelector("main");if(!m||m.querySelector(".newhere")||/foundations\.html$/.test(location.pathname))return;var h=m.querySelector("h1,h2");if(!h||!/start here/i.test(h.textContent))return;
- var d=document.createElement("div");d.className="newhere";d.setAttribute("style","margin:14px 0;padding:14px 16px;border:1px solid #A3EA2A;border-radius:12px;background:rgba(163,234,42,.08)");
+ var d=document.createElement("div");d.className="newhere";d.setAttribute("style","margin:14px 0;padding:14px 16px;border:1px solid #2be4f5;border-radius:12px;background:rgba(43,228,245,.08)");
  d.innerHTML='<b>New to cybersecurity?</b> Begin with <a href="foundations.html">Foundations</a> (8 short lessons and a study schedule with hours per module), then practise with <a href="labs.html">10 training files</a> (5 packet captures and 5 logs) with step-by-step sheets.';h.parentNode.insertBefore(d,h.nextSibling)}
 function run(){banner()}
 var t=null;function soon(){clearTimeout(t);t=setTimeout(run,60)}

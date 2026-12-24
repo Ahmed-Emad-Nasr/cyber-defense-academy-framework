@@ -17,6 +17,7 @@ import { buildRegistry, TYPE_INFO, scenarioEntityId } from "../src/lib/entities/
 import { buildSummaries } from "../src/lib/summary/build.ts";
 import { detections, testCases } from "../src/data/detections.ts";
 import { buildSocData } from "../src/lib/soc/build.ts";
+import { MODULE_IDS } from "../src/lib/modules.ts";
 import { buildPractice } from "../src/lib/practice/build.ts";
 import { buildCaseDesk } from "../src/lib/practice/casedesk.ts";
 import { buildBank, DOMAINS } from "../src/lib/qbank/build.ts";
@@ -203,7 +204,7 @@ export function generateLegacyData(data: Record<string, any>) {
 
   /* Phase 8: hands-on labs (new purple/analysis labs + the original DFIR labs) */
   /* site-wide "Find a page" index: main destinations first, then every real route */
-  const mods = Array.from({ length: 12 }, (_, i) => data[`practice/m${i + 1}.json`]);
+  const mods = MODULE_IDS.map(n => data[`practice/m${n}.json`]);
   const MAIN: [string, string, string][] = [
     ["Practice home", "index.html", "Start"], ["Learning path: every session in order", "path.html", "Start"], ["Case library: full cases and single cases", "cases.html", "SentinelDesk"], ...caseData().files.map(f => [`Full case: Operation ${f.name}`, `casefile/${f.slug}.html`, f.ad ? "Active Directory" : "Full case"] as [string, string, string]), ["Glossary: words in simple English", "glossary.html", "Reference"], ["Command library: Linux, CMD, PowerShell, Sysinternals", "commands.html", "Reference"], ["What is wrong here? Dashboard challenges", "challenges.html", "Training labs"], ["Foundations — start here if you are new", "foundations.html", "Start"], ["SentinelDesk — SOC practice range", "practice.html", "SentinelDesk"],
     ["Start here (guided first week)", "practice.html#start", "SentinelDesk"], ["Alert queue (Monitoring)", "practice.html#monitoring", "SentinelDesk"], ["Log Search (SIEM)", "practice.html#logs", "SentinelDesk"],
@@ -250,7 +251,7 @@ export function generateLegacyData(data: Record<string, any>) {
   write("assets/data/labs.js", `${COPYRIGHT}\nwindow.CDA_LABS=${json({ labs: data["training/labs.json"].labs, dfir: data["training/dfir.json"] })};\n`);
 
   /* Practice modules */
-  for (let n = 1; n <= 12; n++) write(`data/m${n}.js`, `${COPYRIGHT}window.DQ=window.DQ||{};window.DQ[${n}]=${json(data[`practice/m${n}.json`])};\n`);
+  for (const n of MODULE_IDS) write(`data/m${n}.js`, `${COPYRIGHT}window.DQ=window.DQ||{};window.DQ[${n}]=${json(data[`practice/m${n}.json`])};\n`);
   practiceHome(data);
   unpackImages();
   /* the site bar's menus, for the entity pages that carry only the short bar */

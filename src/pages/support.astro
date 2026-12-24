@@ -31,14 +31,14 @@ const methods = [
 ---
 <Base skin="portfolio" title="Support the work" root="" description="Ways to support the Cyber Defense Academy Framework: InstaPay, Vodafone Cash, PayPal and Ko-fi.">
   <header class="hero">
-    <p class="kicker">// support · contact</p>
+    <p class="kicker">Support and contact</p>
     <h1>Support the work</h1>
     <p>If this academy helped you, you can support it here. It is entirely optional.</p>
     <p class="jump"><a href="#donate">Donate</a><a href="#ways">Other ways to help</a><a href="#contact">Write to me</a></p>
   </header>
 
   <section class="panel" id="donate" aria-labelledby="h-don">
-    <p class="kicker">01 · donations</p>
+    <p class="kicker">Donations</p>
     <h2 id="h-don">Buy me a coffee ☕</h2>
     <div class="don">
       {methods.map(m => <div class="don-card">
@@ -54,7 +54,7 @@ const methods = [
   </section>
 
   <section class="panel" id="ways" aria-labelledby="h-ways">
-    <p class="kicker">02 · other ways to help</p>
+    <p class="kicker">Other ways to help</p>
     <h2 id="h-ways">Prefer not to donate? These help too</h2>
     <ul class="ways">
       {ways.map(w => <li class="way">
@@ -67,7 +67,7 @@ const methods = [
   </section>
 
   <section class="panel" id="contact" aria-labelledby="h-con">
-    <p class="kicker">03 · contact</p>
+    <p class="kicker">Contact</p>
     <h2 id="h-con">Write to me</h2>
     <p>Or email <a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
     <form id="cform" data-key={KEY} data-email={EMAIL}>

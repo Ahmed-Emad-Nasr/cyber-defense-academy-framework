@@ -1,4 +1,5 @@
 /** Cross-file integrity checks. Phase 1: identity of records (no duplicate IDs). Later phases add references. */
+import { MODULE_IDS } from "../../src/lib/modules.ts";
 import { attackProblems } from "./attack.ts";
 import { companyProblems } from "./company.ts";
 import { cmdbProblems } from "./cmdb.ts";
@@ -37,7 +38,7 @@ export function runIntegrity(data: Record<string, any>): Problem[] {
   const q = data["questions/casedesk-study.json"] ?? [];
   for (const id of dupes(q.map((x: any) => x.id))) P.push({ file: "questions/casedesk-study.json", msg: `duplicate question id ${id}` });
 
-  for (let n = 1; n <= 12; n++) {
+  for (const n of MODULE_IDS) {
     const m = data[`practice/m${n}.json`];
     if (!m) continue;
     const sets = m.sessions.flatMap((s: any) => s.sets.map((x: any) => x.id));

@@ -17,13 +17,13 @@
        "q": "Which conclusion is supported by this telemetry?",
        "h": "10:00–10:12Z | host=10.20.4.18 | 240 TXT lookups | labels: high-entropy, 48–56 chars | parent=sync-gw.example\n10:12Z | resolver action=NOERROR | destination=198.51.100.27\nPeer workstations: 0–3 TXT lookups in the same interval",
        "o": [
-        "The host definitely exfiltrated confidential data.",
-        "The host is a high-priority investigation: unusual TXT volume merits process and egress validation, but the records alone do not prove data transfer.",
-        "The activity is benign because DNS returned NOERROR.",
-        "The resolver is compromised because it answered the queries."
+        "The host definitely sent confidential data to the outside.",
+        "Unusual TXT volume: check process and egress; no proof of theft.",
+        "The activity is harmless, because DNS returned NOERROR.",
+        "The resolver is compromised, because it answered them."
        ],
        "a": 1,
-       "w": "The host's outlier TXT pattern justifies a scoped investigation. DNS query evidence alone cannot establish payload contents or intent.",
+       "w": "The host is a high-priority investigation: unusual TXT volume merits process and egress validation, but the records alone do not prove data transfer. The host's outlier TXT pattern justifies a scoped investigation. DNS query evidence alone cannot establish payload contents or intent.",
        "wn": {
         "0": "Query shape is suspicious, but the log contains no payload, endpoint process, or confirmed transfer evidence.",
         "1": "The host's outlier TXT pattern justifies a scoped investigation. DNS query evidence alone cannot establish payload contents or intent.",
@@ -36,13 +36,13 @@
        "q": "A flow record shows 180 MB from a finance laptop to a familiar cloud provider over TLS. What is the most useful next pivot?",
        "h": "14:02Z | src=10.20.8.41 | dst=203.0.113.44:443 | bytes_out=180MB | SNI=drive.example\nDLP: no block | asset label=Finance-Restricted | user has an approved browser session",
        "o": [
-        "Block the provider's entire address space immediately.",
-        "Correlate the user's approved file activity, endpoint process, object/audit events, and the destination's organization tenancy before deciding whether the transfer was authorized.",
-        "Treat TLS as proof the content was encrypted and therefore safe.",
-        "Close the alert because the provider is familiar."
+        "Block all addresses of the provider, then ask the user about it.",
+        "Check the file activity, the process and the tenancy of the target.",
+        "Accept it, because TLS shows that the content is protected.",
+        "Close the alert, because many users work with this provider."
        ],
        "a": 1,
-       "w": "A familiar service can be used legitimately or for unsanctioned transfer. Correlating endpoint, identity, and object-level records determines scope without an indiscriminate block.",
+       "w": "Correlate the user's approved file activity, endpoint process, object/audit events, and the destination's organization tenancy before deciding whether the transfer was authorized. A familiar service can be used legitimately or for unsanctioned transfer. Correlating endpoint, identity, and object-level records determines scope without an indiscriminate block.",
        "wn": {
         "0": "A broad provider block could disrupt unrelated services and does not establish which object or tenant was involved.",
         "1": "A familiar service can be used legitimately or for unsanctioned transfer. Correlating endpoint, identity, and object-level records determines scope without an indiscriminate block.",
@@ -55,13 +55,13 @@
        "q": "A sensor reports many TCP resets from one host, but no successful sessions. Which check best distinguishes a scan from a service fault?",
        "h": "09:15Z | src=10.20.2.9 | 420 SYNs to 180 internal destinations | 417 RST responses | 3 SYN-ACK responses\nChange calendar: network health-check deployment at 09:00Z, owner=unknown",
        "o": [
-        "Compare the destinations and timing with the approved health-check scope and owner, then validate the three completed connections and host process.",
-        "Declare lateral movement because the host touched many systems.",
-        "Suppress all reset alerts for the subnet.",
-        "Reboot the source host before preserving telemetry."
+        "Compare targets and times with the approved health checks.",
+        "Declare lateral movement, because it touched many systems.",
+        "Suppress the reset alerts for the subnet until tomorrow.",
+        "Restart the host first, then look at the new telemetry."
        ],
        "a": 0,
-       "w": "The broad pattern could be an unapproved scan or a misconfigured check. Change ownership, destination scope, and the few completed sessions are discriminating evidence.",
+       "w": "Compare the destinations and timing with the approved health-check scope and owner, then validate the three completed connections and host process. The broad pattern could be an unapproved scan or a misconfigured check. Change ownership, destination scope, and the few completed sessions are discriminating evidence.",
        "wn": {
         "0": "The broad pattern could be an unapproved scan or a misconfigured check. Change ownership, destination scope, and the few completed sessions are discriminating evidence.",
         "1": "A connection attempt is not proof of compromise or successful lateral movement; the scheduled check is a plausible competing explanation.",
@@ -74,13 +74,13 @@
        "q": "Two sensors disagree by seven minutes about an event sequence. What is the soundest timeline method?",
        "h": "EDR host clock=10:07:12Z | NTP offset=+6m58s\nProxy collector time=10:00:20Z | collector clock verified\nIdentity audit event=10:01:03Z | provider timestamp is UTC",
        "o": [
-        "Sort raw timestamps as received and select the earliest.",
-        "Correct the host time using the measured offset, retain original timestamps and source metadata, then compare uncertainty and event ordering.",
-        "Discard the EDR data because its clock is wrong.",
-        "Change every event to the proxy time without recording the adjustment."
+        "Sort the raw times as received and take the earliest as true.",
+        "Correct by the measured offset and keep the original times.",
+        "Leave out the EDR data, because its clock is not correct.",
+        "Change every event to proxy time and delete the old values."
        ],
        "a": 1,
-       "w": "Preserving raw and normalized time supports a defensible timeline and lets reviewers understand clock uncertainty.",
+       "w": "Correct the host time using the measured offset, retain original timestamps and source metadata, then compare uncertainty and event ordering. Preserving raw and normalized time supports a defensible timeline and lets reviewers understand clock uncertainty.",
        "wn": {
         "0": "Raw clock skew can invert event order and produce a false chronology.",
         "1": "Preserving raw and normalized time supports a defensible timeline and lets reviewers understand clock uncertainty.",
@@ -111,13 +111,13 @@
        "q": "Which finding best fits the sequence below?",
        "h": "08:40Z 4624 type 10 | user=svc-report | host=WS-22\n08:42Z 4688 | parent=services.exe | image=C:\\Program Files\\Corp\\report-agent.exe | signer=valid\n08:43Z 7045 | service=ReportAgent | change=CHG-4812 approved 08:00–09:00Z\n08:50Z EDR | no child process or external connection",
        "o": [
-        "Confirmed persistence by an intruder.",
-        "Likely approved service maintenance, but verify the binary hash, service parameters, and change owner before closure.",
-        "A log-clear event occurred.",
-        "The type-10 sign-in proves remote desktop abuse."
+        "Confirmed persistence, because a service was installed.",
+        "Likely approved service work: verify hash and owner first.",
+        "Log clearing, because the order of events looks strange.",
+        "Remote desktop abuse, because a type 10 logon exists."
        ],
        "a": 1,
-       "w": "The signed image and matching change ticket support benign activity, while verifying the installed hash and service configuration closes the remaining gap.",
+       "w": "Likely approved service maintenance, but verify the binary hash, service parameters, and change owner before closure. The signed image and matching change ticket support benign activity, while verifying the installed hash and service configuration closes the remaining gap.",
        "wn": {
         "0": "The available sequence lacks unauthorized change or suspicious follow-on behavior; the approved change is material context.",
         "1": "The signed image and matching change ticket support benign activity, while verifying the installed hash and service configuration closes the remaining gap.",
@@ -130,13 +130,13 @@
        "q": "A PowerShell alert has no 4104 script-block event on the host. What is the best interpretation?",
        "h": "EDR: powershell.exe started at 11:04Z | parent=winword.exe\nPowerShell operational log: no 4104 events\nPolicy inventory: script-block logging disabled on this OU since last month's baseline change",
        "o": [
-        "The command did not run because 4104 is absent.",
-        "Treat the missing event as a visibility gap; preserve EDR process evidence and collect other authorized records before concluding.",
-        "Enable verbose logging remotely on every workstation immediately.",
-        "Clear the EDR alert because the audit source is incomplete."
+        "The command did not run, because 4104 is missing here.",
+        "A visibility gap: keep the EDR data and collect more records.",
+        "The logging must be enabled on all workstations at once.",
+        "The alert is false, because the audit source is empty."
        ],
        "a": 1,
-       "w": "A disabled audit policy explains the absence without disproving the EDR observation. Use available evidence and document the gap.",
+       "w": "Treat the missing event as a visibility gap; preserve EDR process evidence and collect other authorized records before concluding. A disabled audit policy explains the absence without disproving the EDR observation. Use available evidence and document the gap.",
        "wn": {
         "0": "An absent event is not evidence of absence when the policy did not generate that event.",
         "1": "A disabled audit policy explains the absence without disproving the EDR observation. Use available evidence and document the gap.",
@@ -149,13 +149,13 @@
        "q": "What should an analyst verify before labeling a new local administrator account malicious?",
        "h": "4720 account=svc_patch | 4732 added to Administrators | host=SRV-14\nSoftware deployment window=22:00–23:00Z | ticket references service accounts, not this hostname",
        "o": [
-        "Check account owner, creation method, host scope, approved change records, sign-in/use history, and whether the membership is still required.",
-        "Delete the account immediately because every new admin is malicious.",
-        "Assume it is approved because it starts with svc_.",
-        "Reset every domain user's password."
+        "Owner, way of creation, change record and use of the account.",
+        "Delete the account, because every new admin is an attacker.",
+        "Accept it, because the name starts with the usual svc_.",
+        "Reset the passwords of all users in the whole domain."
        ],
        "a": 0,
-       "w": "The evidence confirms a privileged account change, not its authorization. Scope, owner, provenance, and use determine the safe disposition.",
+       "w": "Check account owner, creation method, host scope, approved change records, sign-in/use history, and whether the membership is still required. The evidence confirms a privileged account change, not its authorization. Scope, owner, provenance, and use determine the safe disposition.",
        "wn": {
         "0": "The evidence confirms a privileged account change, not its authorization. Scope, owner, provenance, and use determine the safe disposition.",
         "1": "Immediate deletion can interrupt a legitimate service and destroy context; validate and contain through the approved owner.",
@@ -168,13 +168,13 @@
        "q": "A host has an unexplained reboot during collection. Which evidence should be prioritized next?",
        "h": "Endpoint uptime reset=13:21Z | last EDR heartbeat=13:19Z | Windows event log has a gap from 13:18–13:24Z\nCentral identity and proxy logs remain available",
        "o": [
-        "Preserve central records and endpoint acquisition metadata, establish the reboot cause and time source, then document the local logging gap.",
-        "Treat the log gap itself as proof of deliberate wiping.",
-        "Overwrite the endpoint to restore normal operation.",
-        "Use the analyst laptop clock as the authoritative time for every source."
+        "Central records and the cause of the reboot; note the gap.",
+        "Take the log gap as a proof that somebody wiped the host.",
+        "Reinstall the host, so that the user can work again soon.",
+        "Use the clock of the analyst laptop for every source."
        ],
        "a": 0,
-       "w": "Independent central evidence and collection metadata preserve the timeline while the reboot and local gap are investigated.",
+       "w": "Preserve central records and endpoint acquisition metadata, establish the reboot cause and time source, then document the local logging gap. Independent central evidence and collection metadata preserve the timeline while the reboot and local gap are investigated.",
        "wn": {
         "0": "Independent central evidence and collection metadata preserve the timeline while the reboot and local gap are investigated.",
         "1": "A gap can result from a crash, update, power event, or tampering; corroboration is needed.",
@@ -205,13 +205,13 @@
        "q": "A supplier account accessed a restricted portal from a new region. MFA succeeded, but no download event is present. What is the best initial statement?",
        "h": "Identity: new region, successful MFA | Portal: sensitive records viewed | download audit: delayed 25 min | supplier access approved for one project",
        "o": [
-        "The supplier stole customer data.",
-        "A valid account viewed restricted records from an anomalous context; access scope and delayed download telemetry are being verified.",
-        "No incident occurred because MFA succeeded.",
-        "The supplier must be terminated immediately."
+        "The supplier stole customer data through the portal at night.",
+        "A valid account read records in an unusual context; scope open.",
+        "No incident happened, because the MFA was successful.",
+        "The contract with the supplier must end today, before review."
        ],
        "a": 1,
-       "w": "This separates verified access from unverified impact and records the visibility delay that affects confidence.",
+       "w": "A valid account viewed restricted records from an anomalous context; access scope and delayed download telemetry are being verified. This separates verified access from unverified impact and records the visibility delay that affects confidence.",
        "wn": {
         "0": "No download is confirmed, and a view event does not establish exfiltration.",
         "1": "This separates verified access from unverified impact and records the visibility delay that affects confidence.",
@@ -224,13 +224,13 @@
        "q": "A critical server has a confirmed vulnerable component, but patching requires a restart. Which decision is most defensible?",
        "h": "Exposure: internal-only | exploit activity: none observed | service: clinical scheduling | vendor fix available | maintenance window: 4 hours",
        "o": [
-        "Never patch the service because it is important.",
-        "Validate the affected version and dependencies, apply available mitigations, obtain service-owner approval for a tested maintenance and rollback plan, then verify the fix.",
-        "Restart immediately without informing the owner.",
-        "Accept the risk indefinitely because no exploit is observed."
+        "Never patch it, because the service is too important for that.",
+        "Mitigate now, agree a tested maintenance window, then verify.",
+        "Restart it now, and inform the owner after the work is done.",
+        "Accept the risk without an end, because no exploit was seen."
        ],
        "a": 1,
-       "w": "This balances exposure and availability through a time-bounded, tested change and explicit verification.",
+       "w": "Validate the affected version and dependencies, apply available mitigations, obtain service-owner approval for a tested maintenance and rollback plan, then verify the fix. This balances exposure and availability through a time-bounded, tested change and explicit verification.",
        "wn": {
         "0": "Business criticality changes the change plan, not the need to reduce the vulnerability.",
         "1": "This balances exposure and availability through a time-bounded, tested change and explicit verification.",
@@ -243,13 +243,13 @@
        "q": "A control owner claims encryption makes an exposed storage bucket acceptable. What evidence best resolves the control question?",
        "h": "Control objective: prevent unauthorized disclosure | Bucket policy: public read enabled for 4 hours | encryption: provider-managed at rest | access audit: retained",
        "o": [
-        "The encryption setting alone.",
-        "Policy history, access logs, data classification, key/access design, and the approved exception or change record.",
-        "The current policy only.",
-        "A screenshot from the owner."
+        "The encryption setting of the bucket, exported today.",
+        "Policy history, access logs, classification and the exception.",
+        "The current policy of the bucket, without its history.",
+        "A screenshot that the owner took from the console."
        ],
        "a": 1,
-       "w": "Encryption at rest does not prevent an authorized public read path. The investigation needs configuration history, access evidence, data context, and governance records.",
+       "w": "Policy history, access logs, data classification, key/access design, and the approved exception or change record. Encryption at rest does not prevent an authorized public read path. The investigation needs configuration history, access evidence, data context, and governance records.",
        "wn": {
         "0": "At-rest encryption protects stored media but does not itself control who can read objects.",
         "1": "Encryption at rest does not prevent an authorized public read path. The investigation needs configuration history, access evidence, data context, and governance records.",
@@ -262,13 +262,13 @@
        "q": "A risk exception is due to expire, but the remediation is incomplete. Which renewal record is strongest?",
        "h": "Finding: unsupported service | compensating control: network allow-list | due date passed | owner requests another 90 days",
        "o": [
-        "Renew automatically because the team is busy.",
-        "Record residual risk, evidence that the mitigation still works, accountable risk acceptance, a bounded new expiry, milestones, and review triggers.",
-        "Close the finding and reopen it next year.",
-        "Let the technical team accept the risk without a business owner."
+        "Renew it without questions, because the team is very busy.",
+        "Residual risk, working mitigation, owner, new end date, milestones.",
+        "Close the finding now, and open it again in the next year.",
+        "Let the technical team sign it, without a business owner."
        ],
        "a": 1,
-       "w": "A valid exception is explicit, time-bound, monitored, owned by the appropriate risk authority, and tied to measurable remediation.",
+       "w": "Record residual risk, evidence that the mitigation still works, accountable risk acceptance, a bounded new expiry, milestones, and review triggers. A valid exception is explicit, time-bound, monitored, owned by the appropriate risk authority, and tied to measurable remediation.",
        "wn": {
         "0": "A deadline or staffing issue does not establish that the residual risk is acceptable.",
         "1": "A valid exception is explicit, time-bound, monitored, owned by the appropriate risk authority, and tied to measurable remediation.",
@@ -393,13 +393,13 @@
        "q": "Which alert should the lone L1 analyst open first?",
        "h": "A | MEDIUM | 6 failed logins, then success | standard user laptop\nB | HIGH | EDR credential-access behavior | domain controller | response action pending\nC | LOW | approved vulnerability scan | change ticket attached\nD | MEDIUM | DNS anomaly | isolated lab subnet | no endpoint match",
        "o": [
-        "A, because it arrived first.",
-        "B, because asset criticality and credential-access behavior create the highest plausible impact; follow the escalation and containment authority.",
-        "C, because scanners should always be investigated first.",
-        "D, because DNS anomalies are always command-and-control."
+        "A, because it arrived first and the queue is strictly by time.",
+        "B, because the asset is critical and credentials are at risk.",
+        "C, because an alert of a scanner should always come first.",
+        "D, because strange DNS traffic is always command and control."
        ],
        "a": 1,
-       "w": "Prioritize by credible impact and asset value, while following authorized response controls for a domain controller.",
+       "w": "B, because asset criticality and credential-access behavior create the highest plausible impact; follow the escalation and containment authority. Prioritize by credible impact and asset value, while following authorized response controls for a domain controller.",
        "wn": {
         "0": "Arrival time alone ignores severity, asset criticality, and evidence of progression.",
         "1": "Prioritize by credible impact and asset value, while following authorized response controls for a domain controller.",
@@ -412,13 +412,13 @@
        "q": "The EDR agent is offline on a host with a suspicious process tree. What should happen next?",
        "h": "EDR: parent-child chain observed at 02:14Z; agent heartbeat stopped at 02:16Z\nNetwork sensor: host still online | server owner: overnight batch job",
        "o": [
-        "Assume isolation succeeded because the agent stopped reporting.",
-        "Confirm the actual network and host state through independent telemetry, notify the owner, and use the approved containment path while preserving the outage as a visibility gap.",
-        "Reinstall the agent immediately and erase its local queue.",
-        "Close the alert because no new EDR events arrived."
+        "Assume that it is isolated, because the agent stopped to report.",
+        "Check the host with other telemetry and contain it as approved.",
+        "Install the agent again at once and delete its local queue.",
+        "Close the alert, because no new events of the EDR arrived."
        ],
        "a": 1,
-       "w": "An offline agent is not proof of isolation. Independent sources and owner coordination establish current state without destroying queued evidence.",
+       "w": "Confirm the actual network and host state through independent telemetry, notify the owner, and use the approved containment path while preserving the outage as a visibility gap. An offline agent is not proof of isolation. Independent sources and owner coordination establish current state without destroying queued evidence.",
        "wn": {
         "0": "A heartbeat loss can reflect failure, network interruption, or tampering; it does not confirm containment.",
         "1": "An offline agent is not proof of isolation. Independent sources and owner coordination establish current state without destroying queued evidence.",
@@ -431,13 +431,13 @@
        "q": "A user reports a suspicious login, but identity logs show a familiar device and a valid passkey. Which next step is most proportionate?",
        "h": "Identity: passkey authentication, known device ID | Session: new mailbox forwarding rule created 3 minutes later | user says they did not create it",
        "o": [
-        "Close as benign because passkey authentication succeeded.",
-        "Preserve identity and mailbox audit records, revoke the affected session through the approved process, and investigate the forwarding-rule change and related actions.",
-        "Disable all workforce sign-ins.",
-        "Delete the forwarding rule and discard its audit event."
+        "Close it, because the passkey authentication was successful.",
+        "Save the audit records, revoke the session, check the new rule.",
+        "Block the sign-in of the whole company until tomorrow.",
+        "Delete the forwarding rule together with its audit event."
        ],
        "a": 1,
-       "w": "Strong authentication is not conclusive proof of user intent; the unrecognized post-login change warrants targeted containment and evidence preservation.",
+       "w": "Preserve identity and mailbox audit records, revoke the affected session through the approved process, and investigate the forwarding-rule change and related actions. Strong authentication is not conclusive proof of user intent; the unrecognized post-login change warrants targeted containment and evidence preservation.",
        "wn": {
         "0": "Authentication strength does not explain an action the user denies.",
         "1": "Strong authentication is not conclusive proof of user intent; the unrecognized post-login change warrants targeted containment and evidence preservation.",
@@ -450,13 +450,13 @@
        "q": "When should the analyst escalate to L2 rather than continue routine L1 checks?",
        "h": "Two hosts show the same rare process lineage; one is a privileged server; the affected identity has elevated access; scope is still unknown",
        "o": [
-        "After completing every possible L1 checklist item.",
-        "Now, with the shared evidence, affected assets, uncertainty, actions taken, and a specific decision request.",
-        "Only if the user confirms an incident.",
-        "Never; L1 should decide containment alone."
+        "After every item of the L1 checklist is completed in full.",
+        "Now, with evidence, assets, open questions and a clear request.",
+        "Only when the user has confirmed that it is an incident.",
+        "Never, because L1 should decide the containment alone."
        ],
        "a": 1,
-       "w": "Privilege, multiple hosts, and uncertain scope meet a reasonable escalation threshold; a concise evidence-led handoff speeds safe decisions.",
+       "w": "Now, with the shared evidence, affected assets, uncertainty, actions taken, and a specific decision request. Privilege, multiple hosts, and uncertain scope meet a reasonable escalation threshold; a concise evidence-led handoff speeds safe decisions.",
        "wn": {
         "0": "Waiting for exhaustive checks can delay response when impact and privilege are already elevated.",
         "1": "Privilege, multiple hosts, and uncertain scope meet a reasonable escalation threshold; a concise evidence-led handoff speeds safe decisions.",
@@ -487,13 +487,13 @@
        "q": "A 15-minute search returns 37 failures and one success. Which next query refinement best tests whether they are related?",
        "h": "Data fields: user, src_ip, host, event_time_utc, event_id | some VPN events have a shared NAT address",
        "o": [
-        "Group only by src_ip and label every match as one actor.",
-        "Correlate by normalized user, source context, host, and ordered time window; account for NAT and check the successful session's later actions.",
-        "Increase the time range to 90 days without narrowing.",
-        "Count all failures globally and compare the total with yesterday."
+        "Group only by src_ip, and call every match the same actor.",
+        "Correlate by user, source, host and order in a short window.",
+        "Search 90 days instead of 15 minutes, without a new filter.",
+        "Count all failures and compare the number with yesterday."
        ],
        "a": 1,
-       "w": "Multi-field, ordered correlation tests the hypothesis while avoiding a false merge of users sharing an egress address.",
+       "w": "Correlate by normalized user, source context, host, and ordered time window; account for NAT and check the successful session's later actions. Multi-field, ordered correlation tests the hypothesis while avoiding a false merge of users sharing an egress address.",
        "wn": {
         "0": "NAT can make unrelated users share an address, so IP-only grouping overstates linkage.",
         "1": "Multi-field, ordered correlation tests the hypothesis while avoiding a false merge of users sharing an egress address.",
@@ -506,13 +506,13 @@
        "q": "A SPL-style search shows 120 events before aggregation and 8 rows after `stats count by host`. What does this result mean?",
        "h": "Search window=30m | raw events=120 | grouped rows=8 | result column=count",
        "o": [
-        "Only eight events occurred.",
-        "The aggregation returned eight distinct host groups; the counts across those rows should reconcile to the matched raw events if no filtering or sampling changed the set.",
-        "The search engine silently removed 112 malicious events.",
-        "Each host generated exactly 15 events."
+        "Only eight events happened in the time range of the search.",
+        "There are eight hosts; the counts together should give 120.",
+        "The search engine removed 112 events without telling you.",
+        "Each of the hosts created exactly fifteen of the events."
        ],
        "a": 1,
-       "w": "A grouped result's row count is the number of groups, not the number of raw events; inspect the per-group counts and pipeline.",
+       "w": "The aggregation returned eight distinct host groups; the counts across those rows should reconcile to the matched raw events if no filtering or sampling changed the set. A grouped result's row count is the number of groups, not the number of raw events; inspect the per-group counts and pipeline.",
        "wn": {
         "0": "The 8 output rows represent groups, not necessarily 8 underlying records.",
         "1": "A grouped result's row count is the number of groups, not the number of raw events; inspect the per-group counts and pipeline.",
@@ -525,13 +525,13 @@
        "q": "A KQL-style join multiplies a sign-in row into 14 matches. Which check should come first?",
        "h": "SignIns: 1 row per event | AssetInventory: 14 historical records for device_id=WS-04\nJoin key=device_id | time predicate absent",
        "o": [
-        "Increase the join timeout.",
-        "Constrain the inventory side to the relevant current record and time context, then validate join cardinality before interpreting results.",
-        "Drop the device_id field.",
-        "Treat the 14 matches as 14 separate sign-ins."
+        "Increase the timeout of the join and run it once again.",
+        "Limit the inventory to the current record and check the join.",
+        "Remove the field device_id from both sides of the join.",
+        "Take the fourteen matches as fourteen separate sign-ins."
        ],
        "a": 1,
-       "w": "A one-to-many historical dimension join duplicates the event. Correct the data window and cardinality before drawing conclusions.",
+       "w": "Constrain the inventory side to the relevant current record and time context, then validate join cardinality before interpreting results. A one-to-many historical dimension join duplicates the event. Correct the data window and cardinality before drawing conclusions.",
        "wn": {
         "0": "Timeout affects execution duration, not duplicate matching rows.",
         "1": "A one-to-many historical dimension join duplicates the event. Correct the data window and cardinality before drawing conclusions.",
@@ -544,13 +544,13 @@
        "q": "A detection rule's alert volume falls 90% after a parser update. What is the best validation?",
        "h": "Parser v2 renamed `client_ip` to `src_ip`; rule still filters `client_ip`; ingestion volume is unchanged",
        "o": [
-        "Assume the threat disappeared.",
-        "Inspect parsed field availability and rule test events, update the field mapping or rule, then compare known-positive and benign samples.",
-        "Increase the alert threshold.",
-        "Disable the parser so the old rule works."
+        "Assume that the threat has disappeared after the update.",
+        "Check the fields after the update, fix the mapping, test again.",
+        "Raise the threshold, so that the rule fits to the volume.",
+        "Switch the parser off, so that the old rule works again."
        ],
        "a": 1,
-       "w": "The field mismatch explains a likely coverage regression. Validate the parser and rule on labelled data before changing thresholds.",
+       "w": "Inspect parsed field availability and rule test events, update the field mapping or rule, then compare known-positive and benign samples. The field mismatch explains a likely coverage regression. Validate the parser and rule on labelled data before changing thresholds.",
        "wn": {
         "0": "Unchanged ingestion and a renamed field point to detection logic, not necessarily a change in adversary behavior.",
         "1": "The field mismatch explains a likely coverage regression. Validate the parser and rule on labelled data before changing thresholds.",
@@ -581,13 +581,13 @@
        "q": "EDR reports a file as quarantined, but a second sensor still sees the process. What should the analyst do?",
        "h": "EDR action=quarantine reported success at 16:20Z | Network sensor: process continues outbound at 16:23Z | host=WS-31",
        "o": [
-        "Trust the EDR success message and close.",
-        "Verify the action scope and current process state with independent telemetry; preserve events and escalate if execution continues.",
-        "Run another quarantine repeatedly without checking.",
-        "Disable the network sensor."
+        "Trust the EDR message and close the alert as resolved.",
+        "Check the process with other telemetry; escalate if it runs.",
+        "Start the quarantine again and again until it works.",
+        "Turn off the network sensor, because it is wrong here."
        ],
        "a": 1,
-       "w": "A success response may refer to a file, not a running process or every copy. Verify state independently and avoid blind repeated actions.",
+       "w": "Verify the action scope and current process state with independent telemetry; preserve events and escalate if execution continues. A success response may refer to a file, not a running process or every copy. Verify state independently and avoid blind repeated actions.",
        "wn": {
         "0": "The independent sensor conflicts with the success status and needs reconciliation.",
         "1": "A success response may refer to a file, not a running process or every copy. Verify state independently and avoid blind repeated actions.",
@@ -600,13 +600,13 @@
        "q": "The malware sandbox and endpoint disagree about a file's risk. Which evidence is most useful to reconcile?",
        "h": "Sandbox: suspicious behavior in isolated detonation | Endpoint: signed binary path under managed updater | hash prevalence high | file timestamp differs from change window",
        "o": [
-        "The sandbox score alone.",
-        "Compare exact file hash and signer, acquisition path, parent process, version, prevalence, and approved update record; repeat analysis on a verified sample if needed.",
-        "The endpoint label alone.",
-        "Upload the file to an unapproved public service."
+        "The score of the sandbox alone, because it is automatic.",
+        "Compare hash, signer, source, parent and the approved update.",
+        "The label of the endpoint alone, because it is local.",
+        "A public upload, without asking who owns the file."
        ],
        "a": 1,
-       "w": "Different samples or versions can explain the disagreement. Establish identity and provenance before deciding, and use approved analysis handling.",
+       "w": "Compare exact file hash and signer, acquisition path, parent process, version, prevalence, and approved update record; repeat analysis on a verified sample if needed. Different samples or versions can explain the disagreement. Establish identity and provenance before deciding, and use approved analysis handling.",
        "wn": {
         "0": "A score is a signal, not a complete verdict; sample identity and context matter.",
         "1": "Different samples or versions can explain the disagreement. Establish identity and provenance before deciding, and use approved analysis handling.",
@@ -619,13 +619,13 @@
        "q": "A log source is delayed by 40 minutes during a live investigation. How should the dashboard represent it?",
        "h": "Collector status=delayed | last_event=40m ago | pipeline queue depth rising | source host still reachable",
        "o": [
-        "Green, because data is still arriving.",
-        "Show delayed/degraded status with the last-event time and queue condition; do not treat the absence of recent events as clean.",
-        "Red and automatically declare an incident on every monitored host.",
-        "Hide the source from the dashboard."
+        "Green, because some data is still arriving from the source.",
+        "Degraded, with the time of the last event; not \"clean\".",
+        "Red, with an automatic incident for each monitored host.",
+        "Hidden, until all of the events have arrived again."
        ],
        "a": 1,
-       "w": "Freshness is part of evidence quality. A visible delay prevents analysts from mistaking stale telemetry for a quiet environment.",
+       "w": "Show delayed/degraded status with the last-event time and queue condition; do not treat the absence of recent events as clean. Freshness is part of evidence quality. A visible delay prevents analysts from mistaking stale telemetry for a quiet environment.",
        "wn": {
         "0": "Some data arriving does not mean the feed meets its freshness objective.",
         "1": "Freshness is part of evidence quality. A visible delay prevents analysts from mistaking stale telemetry for a quiet environment.",
@@ -638,13 +638,13 @@
        "q": "When is an enrichment result useful enough to influence priority?",
        "h": "Threat feed: medium confidence, observed 110 days ago | internal DNS match=1 | endpoint corroboration=none | asset criticality=high",
        "o": [
-        "Use the feed label as a confirmed verdict.",
-        "Use it as one contextual signal, record provenance/age, and seek fresh endpoint or network corroboration before escalating the confidence.",
-        "Discard the event because confidence is not high.",
-        "Block the entire hosting provider."
+        "Take the label of the feed as a confirmed verdict.",
+        "As one signal with source and age, plus fresh evidence.",
+        "Ignore the event, because the confidence is not high.",
+        "Block the whole hosting provider of this address."
        ],
        "a": 1,
-       "w": "The high-value asset warrants review, while stale medium-confidence intelligence should remain a lead rather than a verdict.",
+       "w": "Use it as one contextual signal, record provenance/age, and seek fresh endpoint or network corroboration before escalating the confidence. The high-value asset warrants review, while stale medium-confidence intelligence should remain a lead rather than a verdict.",
        "wn": {
         "0": "A feed score does not prove the current domain is malicious or that the host is compromised.",
         "1": "The high-value asset warrants review, while stale medium-confidence intelligence should remain a lead rather than a verdict.",
@@ -769,13 +769,13 @@
        "q": "Which hunt hypothesis is most testable with the available fields?",
        "h": "Available: process, parent_process, host, user, timestamp, destination, bytes_out | retention=14 days | 3% endpoint sensor gap",
        "o": [
-        "A named actor is inside the network.",
-        "A subset of user workstations may show periodic outbound sessions from an unexpected process; define interval, host scope, and benign software exclusions before searching.",
-        "All outbound HTTPS is malicious.",
-        "The sensor gap proves evasion."
+        "The group from the news report is already inside our network.",
+        "Some workstations have regular sessions from a strange process.",
+        "All of the outbound HTTPS traffic of the company is malicious.",
+        "The missing sensor data proves that somebody is evading us."
        ],
        "a": 1,
-       "w": "The hypothesis is behavior-based, bounded, and falsifiable with the available telemetry; it explicitly records a visibility gap.",
+       "w": "A subset of user workstations may show periodic outbound sessions from an unexpected process; define interval, host scope, and benign software exclusions before searching. The hypothesis is behavior-based, bounded, and falsifiable with the available telemetry; it explicitly records a visibility gap.",
        "wn": {
         "0": "No attribution evidence or unique actor-specific behaviors are provided.",
         "1": "The hypothesis is behavior-based, bounded, and falsifiable with the available telemetry; it explicitly records a visibility gap.",
@@ -788,13 +788,13 @@
        "q": "A hunt finds a periodic process on 12 hosts, all with the same signed management agent. What is the best next step?",
        "h": "Interval=300s ± 8s | signer=Corp IT | deployment ticket covers 11 hosts | twelfth host belongs to a different OU",
        "o": [
-        "Close all 12 as benign.",
-        "Compare binary hash/version and deployment scope; validate the out-of-scope host with its owner and retain a narrow detection for unexplained instances.",
-        "Declare a coordinated intrusion.",
-        "Exclude every signed process from future hunts."
+        "Close all twelve as harmless, because the file is signed.",
+        "Compare hash and deployment scope; ask the owner of host 12.",
+        "Declare an intrusion, because the timing is the same.",
+        "Exclude every signed process from all future hunts."
        ],
        "a": 1,
-       "w": "The common agent explains most matches, but the twelfth host is outside approved scope and warrants a targeted check.",
+       "w": "Compare binary hash/version and deployment scope; validate the out-of-scope host with its owner and retain a narrow detection for unexplained instances. The common agent explains most matches, but the twelfth host is outside approved scope and warrants a targeted check.",
        "wn": {
         "0": "The ticket does not cover one host, so the apparent match needs scope validation.",
         "1": "The common agent explains most matches, but the twelfth host is outside approved scope and warrants a targeted check.",
@@ -807,13 +807,13 @@
        "q": "A hunt query returns no matches. What is the best way to report the result?",
        "h": "Search window=14 days | endpoint process table has 3% collection gap | query tested against a known-positive sample successfully",
        "o": [
-        "No threat exists.",
-        "No matching behavior was found in the searched data and interval; report the tested query, coverage gap, and remaining evidence limits.",
-        "The query is useless because it found nothing.",
-        "Extend the hunt to all historical data without a hypothesis."
+        "There is no threat in the company at this time.",
+        "No match in this data and period; name the gaps and limits.",
+        "The query is useless, because it has found nothing.",
+        "The hunt must be repeated over all historical data."
        ],
        "a": 1,
-       "w": "A negative result is bounded by the query, data coverage, and time window; stating those limits prevents false assurance.",
+       "w": "No matching behavior was found in the searched data and interval; report the tested query, coverage gap, and remaining evidence limits. A negative result is bounded by the query, data coverage, and time window; stating those limits prevents false assurance.",
        "wn": {
         "0": "A clean search cannot prove absence beyond the available telemetry and time range.",
         "1": "A negative result is bounded by the query, data coverage, and time window; stating those limits prevents false assurance.",
@@ -826,13 +826,13 @@
        "q": "Which outcome best turns a successful hunt into durable detection?",
        "h": "Hunt result: rare executable launched by office software on two hosts; one approved document-conversion workflow explains both",
        "o": [
-        "Create an alert for every office child process.",
-        "Document the expected workflow, identify a discriminating process/signature/context combination, test against positive and benign samples, and assign an owner for tuning.",
-        "Keep the hunt private so no one can challenge it.",
-        "Block all office software."
+        "Create an alert for every child process of Office.",
+        "Find the distinguishing combination, test it, name an owner.",
+        "Keep the hunt private, so that nobody can criticise it.",
+        "Block all Office programs until a rule has been written."
        ],
        "a": 1,
-       "w": "A durable analytic should detect the behavior while accounting for the approved workflow and being tested against both classes.",
+       "w": "Document the expected workflow, identify a discriminating process/signature/context combination, test against positive and benign samples, and assign an owner for tuning. A durable analytic should detect the behavior while accounting for the approved workflow and being tested against both classes.",
        "wn": {
         "0": "A broad parent-child rule may create excessive false positives and alert fatigue.",
         "1": "A durable analytic should detect the behavior while accounting for the approved workflow and being tested against both classes.",
@@ -957,13 +957,13 @@
        "q": "A Sigma-style rule matches 18 benign inventory jobs and one suspicious event. What should be changed first?",
        "h": "Selection: process creation | current fields: Image, ParentImage, User, CommandLine, Signed\nBenign jobs: signed inventory agent, fixed path, approved task window\nSuspicious event: same parent class, unsigned image, unusual user",
        "o": [
-        "Add a global exclusion for the parent process.",
-        "Use validated context that separates the approved signer/path/task window from the suspicious image and user; replay labelled positive and benign events.",
-        "Increase severity to Critical.",
-        "Remove the process-creation condition."
+        "A global exclusion for the parent process of all these jobs.",
+        "Add context: approved signer, path and window; then test again.",
+        "A higher severity, so that analysts look at it more often.",
+        "The process condition, because it makes the most matches."
        ],
        "a": 1,
-       "w": "A discriminating, evidence-backed condition reduces false positives while preserving the true event; replay tests verify both sides.",
+       "w": "Use validated context that separates the approved signer/path/task window from the suspicious image and user; replay labelled positive and benign events. A discriminating, evidence-backed condition reduces false positives while preserving the true event; replay tests verify both sides.",
        "wn": {
         "0": "A parent-wide exclusion would hide the suspicious event that shares the parent class.",
         "1": "A discriminating, evidence-backed condition reduces false positives while preserving the true event; replay tests verify both sides.",
@@ -976,13 +976,13 @@
        "q": "A detection uses `Image|endswith: powershell.exe` and misses a renamed binary. Which assessment is best?",
        "h": "Known event: image path ends in `pwsh.exe` | signer=Microsoft | parent=approved updater | command line includes a policy-approved script",
        "o": [
-        "Add every possible executable name to the rule and alert on all of them.",
-        "Revisit the detection objective: combine process identity with parent, signer, command context, and expected policy, then test renamed and benign cases.",
-        "Disable process logging.",
-        "Change `endswith` to a wildcard that matches every image."
+        "Add every possible name to the rule, and alert on all of them.",
+        "Combine identity, parent, signer and command; test renamed files.",
+        "Stop the process logging, because the names are not reliable.",
+        "Use a wildcard that matches every image on every host."
        ],
        "a": 1,
-       "w": "A filename-only predicate is brittle. The rule should model the behavior and relevant context, then be validated against alternate names and normal activity.",
+       "w": "Revisit the detection objective: combine process identity with parent, signer, command context, and expected policy, then test renamed and benign cases. A filename-only predicate is brittle. The rule should model the behavior and relevant context, then be validated against alternate names and normal activity.",
        "wn": {
         "0": "An unbounded name list is hard to maintain and may increase noise without capturing intent.",
         "1": "A filename-only predicate is brittle. The rule should model the behavior and relevant context, then be validated against alternate names and normal activity.",
@@ -995,13 +995,13 @@
        "q": "A YARA rule matches a clean vendor installer because it contains one common string. What is the strongest correction?",
        "h": "Rule logic: one generic string is sufficient | clean installer and labelled training sample both match | two rarer family-specific strings are available",
        "o": [
-        "Keep the rule and raise its priority.",
-        "Require a more discriminating combination of stable family-specific features, test against a clean corpus, and document the rule's scope.",
-        "Add the vendor name as a match condition.",
-        "Remove the clean installer from the test set."
+        "Keep the rule as it is, and give it a higher priority.",
+        "Use several features of the family and test clean files.",
+        "Add the name of the vendor as a condition for a match.",
+        "Remove the clean installer from the set of test files."
        ],
        "a": 1,
-       "w": "A stronger conjunction and clean-corpus testing reduce false positives while documenting the intended sample family.",
+       "w": "Require a more discriminating combination of stable family-specific features, test against a clean corpus, and document the rule's scope. A stronger conjunction and clean-corpus testing reduce false positives while documenting the intended sample family.",
        "wn": {
         "0": "Priority does not change match precision.",
         "1": "A stronger conjunction and clean-corpus testing reduce false positives while documenting the intended sample family.",
@@ -1014,13 +1014,13 @@
        "q": "A rule test reports zero matches on all 20 events. What should the author verify before revising the logic?",
        "h": "Test file parsed successfully | event field names use `process_path` and `parent_process_path` | rule refers to `Image` and `ParentImage`",
        "o": [
-        "Assume the sample contains no relevant behavior.",
-        "Check the normalized field mapping and rule translation, then test one known-positive event and one benign event.",
-        "Broaden the rule to match any event.",
-        "Delete the test corpus."
+        "Assume that the sample has no relevant behaviour in it.",
+        "Check the field mapping, then test one known positive event.",
+        "Make the rule wider until it matches every event.",
+        "Delete the test events and collect twenty new ones."
        ],
        "a": 1,
-       "w": "A schema mismatch can explain zero matches. Verify field translation with labelled cases before changing detection breadth.",
+       "w": "Check the normalized field mapping and rule translation, then test one known-positive event and one benign event. A schema mismatch can explain zero matches. Verify field translation with labelled cases before changing detection breadth.",
        "wn": {
         "0": "A successful parse does not prove that the rule fields exist in the test schema.",
         "1": "A schema mismatch can explain zero matches. Verify field translation with labelled cases before changing detection breadth.",
@@ -1051,13 +1051,13 @@
        "q": "An auditor finds a signed policy but no operating evidence for the sampled quarter. What is the most accurate finding?",
        "h": "Policy: approved and current | sample: 8 privileged access reviews | completed records: 5 | 3 have no reviewer or date",
        "o": [
-        "The control operated effectively because the policy exists.",
-        "The design is documented, but operating effectiveness is not fully evidenced for the sample; quantify the gap and request corroborating records.",
-        "The control never existed.",
-        "All privileged access is unauthorized."
+        "The control worked, because a signed policy exists for it.",
+        "The design is documented; its operation is not proven.",
+        "The control never existed, because no record was found.",
+        "All of the privileged access was given without approval."
        ],
        "a": 1,
-       "w": "A documented design does not establish that the control operated. The evidence supports a scoped sample gap, not a universal conclusion.",
+       "w": "The design is documented, but operating effectiveness is not fully evidenced for the sample; quantify the gap and request corroborating records. A documented design does not establish that the control operated. The evidence supports a scoped sample gap, not a universal conclusion.",
        "wn": {
         "0": "Policies describe expectations; they do not prove execution for the sampled period.",
         "1": "A documented design does not establish that the control operated. The evidence supports a scoped sample gap, not a universal conclusion.",
@@ -1070,13 +1070,13 @@
        "q": "A vendor's security questionnaire says backups are immutable. What evidence should support reliance on that claim?",
        "h": "Service supports regulated records | contract has no recovery metric | questionnaire completed 14 months ago",
        "o": [
-        "The questionnaire answer alone.",
-        "Current technical evidence and a recent restore-test result, plus contractual scope, recovery targets, shared responsibilities, and an accountable owner.",
-        "A sales presentation.",
-        "A vendor logo on the trust page."
+        "The answer of the vendor in the questionnaire, with a date.",
+        "Technical evidence, a recent restore test and the contract.",
+        "The slides of the sales team about the new backup product.",
+        "The logo of the vendor on the page of a certification."
        ],
        "a": 1,
-       "w": "Third-party assurance should be current, scoped, testable, and tied to the service and recovery obligations actually used.",
+       "w": "Current technical evidence and a recent restore-test result, plus contractual scope, recovery targets, shared responsibilities, and an accountable owner. Third-party assurance should be current, scoped, testable, and tied to the service and recovery obligations actually used.",
        "wn": {
         "0": "A self-attestation is useful input but is stale and lacks evidence or contractual context.",
         "1": "Third-party assurance should be current, scoped, testable, and tied to the service and recovery obligations actually used.",
@@ -1089,13 +1089,13 @@
        "q": "A control failed for one month, but the owner says there was no incident. How should risk be assessed?",
        "h": "Control: daily privileged access review | outage: 31 days | no misuse detected in available logs | logging coverage=92%",
        "o": [
-        "Close with no risk because no misuse was found.",
-        "Record the control failure and exposure window, assess affected privileges and monitoring limits, assign remediation and residual-risk ownership, and avoid claiming either compromise or zero impact.",
-        "Declare a confirmed breach.",
-        "Remove the control from the register."
+        "Close it without a risk, because no misuse was found in time.",
+        "Record failure and exposure, assess the impact, name an owner.",
+        "Declare a breach, because the control was not working.",
+        "Remove the control from the register, because it failed."
        ],
        "a": 1,
-       "w": "A control failure creates exposure even without observed misuse; incomplete logging limits assurance and should be stated.",
+       "w": "Record the control failure and exposure window, assess affected privileges and monitoring limits, assign remediation and residual-risk ownership, and avoid claiming either compromise or zero impact. A control failure creates exposure even without observed misuse; incomplete logging limits assurance and should be stated.",
        "wn": {
         "0": "No observed misuse is not conclusive where log coverage is incomplete.",
         "1": "A control failure creates exposure even without observed misuse; incomplete logging limits assurance and should be stated.",
@@ -1108,13 +1108,13 @@
        "q": "A risk owner asks to accept an overdue high risk without an expiry date. Which response is most appropriate?",
        "h": "Risk: internet-facing unsupported component | mitigation: partial network restriction | remediation: vendor migration not scheduled",
        "o": [
-        "Approve the request because the owner asked.",
-        "Require a documented rationale, residual-risk assessment, accountable authority, compensating controls, expiry/review date, and a funded remediation milestone.",
-        "Reject every exception automatically.",
-        "Close the risk because a restriction exists."
+        "Approve it, because the owner is responsible for the risk.",
+        "Ask for a reason, residual risk, controls and an end date.",
+        "Reject it, because an exception is never allowed in audits.",
+        "Close the risk, because a restriction exists for the system."
        ],
        "a": 1,
-       "w": "A bounded exception makes residual risk visible and reviewable while preserving an accountable path to remediation.",
+       "w": "Require a documented rationale, residual-risk assessment, accountable authority, compensating controls, expiry/review date, and a funded remediation milestone. A bounded exception makes residual risk visible and reviewable while preserving an accountable path to remediation.",
        "wn": {
         "0": "A request alone does not demonstrate authority, mitigation, or time-bounded acceptance.",
         "1": "A bounded exception makes residual risk visible and reviewable while preserving an accountable path to remediation.",

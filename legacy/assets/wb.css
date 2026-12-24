@@ -20,11 +20,11 @@
 .log{padding-left:18px;margin:0;font-size:13px}.log li{margin:3px 0}.log b{font-family:var(--mono);color:var(--mut);font-weight:500}
 .alert{border:1px solid var(--line2);border-left:4px solid var(--blue);border-radius:8px;padding:10px 12px;margin-bottom:10px;background:var(--panel2)}.alert.high{border-left-color:var(--amber)}.alert.critical{border-left-color:var(--red)}.alert.low{border-left-color:var(--dim)}
 .alert p{margin:6px 0}.ah{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sev{font:600 11.5px var(--mono);padding:1px 7px;border-radius:4px;background:var(--line2)}
-.alert select,.sbar input,.fld input,.fld textarea,textarea,.coc input,select{background:#0f1522;color:var(--ink);border:1px solid var(--line2);border-radius:7px;padding:7px 9px;font:inherit}
+.alert select,.sbar input,.fld input,.fld textarea,textarea,.coc input,select{background:var(--in,#0f1522);color:var(--ink);border:1px solid var(--line2);border-radius:7px;padding:7px 9px;font:inherit}
 .sbar{display:flex;gap:8px;margin:8px 0}.sbar input{flex:1}
 .tw{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin:6px 0 10px}table{border-collapse:collapse;width:100%;font-size:13.5px}th,td{padding:6px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--mut);font-weight:500;background:var(--panel2)}
 table.pk tr{cursor:pointer}table.pk tr.on,tr.on{background:color-mix(in srgb,var(--act) 14%,transparent)}
-pre.code{background:#0f1522;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:13px/1.5 var(--mono);white-space:pre-wrap;overflow-x:auto}
+pre.code{background:var(--in,#0f1522);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:13px/1.5 var(--mono);white-space:pre-wrap;overflow-x:auto}
 .box{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:10px;background:var(--panel2)}.box p{margin:6px 0}
 .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.cols2{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:900px){.cols,.cols2{grid-template-columns:1fr}}
 .cols h4{margin:6px 0;font-size:13px;color:var(--mut)}.cols ul{margin:0;padding-left:18px;font-size:13.5px}

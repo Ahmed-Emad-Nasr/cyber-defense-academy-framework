@@ -13,18 +13,18 @@
   const pct = (a, b) => b ? Math.round(100 * a / b) : 0;
   const badge = id => P[id] != null ? `<span class="pill ${P[id] >= 80 ? "ok" : P[id] >= 50 ? "mid" : "bad"}">${P[id]}%</span>` : `<span class="pill">new</span>`;
   const record = (id, score) => { P[id] = Math.max(P[id] || 0, score); save(); };
-  const head = (kind, o, back = "#/") => `<a class="back" href="${back}">← GRC Lab</a><div class="lhead"><span class="kick">// ${kind} ${esc(o.n)} · ${esc(o.tag)}</span><h1>${esc(o.title)}</h1><p class="lead">${esc(o.brief)}</p></div>`;
+  const head = (kind, o, back = "#/") => `<a class="back" href="${back}">← GRC Lab</a><div class="lhead"><span class="kick">${kind} ${esc(o.n)} · ${esc(o.tag)}</span><h1>${esc(o.title)}</h1><p class="lead">${esc(o.brief)}</p></div>`;
   const result = (got, max, extra = "") => `<div class="lres ${pct(got, max) >= 80 ? "ok" : pct(got, max) >= 50 ? "mid" : "bad"}"><b>${got} / ${max}</b> · ${pct(got, max)}% ${extra}</div>`;
 
   /* ---------------------------------------------------------------- home */
   function home() {
     const done = Object.keys(P).length, all = D.sims.length + D.cases.length;
     const avg = done ? Math.round(Object.values(P).reduce((a, b) => a + b, 0) / done) : 0;
-    app.innerHTML = `<section class="hero"><div><span class="kick">// MODULE 12 · GRC TRACK</span><h1>GRC Lab</h1>
+    app.innerHTML = `<section class="hero"><div><span class="kick">Module 12, GRC track</span><h1>GRC Lab</h1>
       <p class="lead">Hands-on simulations and case files for governance, risk and compliance — score risks, build an SoA, sample an audit, triage vendors and incidents, then work through realistic cases where every option is explained.</p></div>
       <div class="stat"><div><b>${done}</b><small>of ${all} started</small></div><div><b>${avg}%</b><small>average best score</small></div></div></section>
       <h2 class="sec">Simulations <small>${D.sims.length} interactive tools</small></h2>
-      <div class="cards">${D.sims.map(s => `<a class="card" href="#/sim/${s.id}"><span class="kick">SIM ${s.n} · ${esc(s.tag)}</span><b>${esc(s.title)}</b><p>${esc(s.brief)}</p><span class="foot2">${badge(s.id)}<span class="mut">${s.s} tasks</span></span></a>`).join("")}</div>
+      <div class="cards">${D.sims.map(s => `<a class="card" href="#/sim/${s.id}"><span class="kick">Simulation ${s.n} · ${esc(s.tag)}</span><b>${esc(s.title)}</b><p>${esc(s.brief)}</p><span class="foot2">${badge(s.id)}<span class="mut">${s.s} tasks</span></span></a>`).join("")}</div>
       <h2 class="sec">Case files <small>${D.cases.length} decision scenarios</small></h2>
       <div class="cards">${D.cases.map(c => `<a class="card case" href="#/case/${c.id}"><span class="kick">${c.n} · ${esc(c.tag)}</span><b>${esc(c.title)}</b><p>${esc(c.brief)}</p><span class="foot2">${badge(c.id)}<span class="mut">${c.steps.length} decisions · ${c.lvl}</span></span></a>`).join("")}</div>
       <p class="note">Full solved write-ups (brief → exhibits → solution path → findings → lessons) for cases C1–C12 are in the slides and on the site: <a href="index.html#/m/12">Module 12 · sessions 26–27, GRC Casebook</a>.</p>      <p class="note">Progress is stored only in this browser. <button class="lnk" id="rst">Reset progress</button></p>
@@ -35,7 +35,7 @@
   /* ---------------------------------------------------------------- generic table sim */
   function tableSim(s) {
     const st = {};
-    app.innerHTML = head("SIM", s) + `<div class="intro">${s.intro}</div>
+    app.innerHTML = head("Simulation", s) + `<div class="intro">${s.intro}</div>
       <div class="tw"><table class="lt"><thead><tr><th>#</th><th>Item</th>${s.cols.map(c => `<th>${esc(c.l)}</th>`).join("")}</tr></thead><tbody>
       ${s.rows.map((r, i) => `<tr data-i="${i}"><td class="mono">${i + 1}</td><td>${r.t}<div class="why" hidden></div></td>${s.cols.map(c => `<td><select data-k="${c.k}"><option value="">— choose —</option>${c.o.map(o => `<option>${esc(o)}</option>`).join("")}</select></td>`).join("")}</tr>`).join("")}
       </tbody></table></div><div class="bar"><button class="btn" id="chk">Check answers</button><button class="btn ghost" id="rs">Reset</button><span id="out"></span></div>`;
@@ -73,7 +73,7 @@
     };
     const list = () => { $("#sc").innerHTML = s.rows.map((r, k) => `<button class="scn ${k === cur ? "on" : ""} ${pos[k] ? "set" : ""}" data-k="${k}"><span class="hd">${k + 1}</span><span>${esc(r.t)}${pos[k] ? `<em>L${pos[k].L} × I${pos[k].I} = ${pos[k].L * pos[k].I}</em>` : ""}</span><div class="why" hidden></div></button>`).join("");
       $$(".scn", app).forEach(b => b.onclick = () => { cur = +b.dataset.k; list(); draw(); }); };
-    app.innerHTML = head("SIM", s) + `<div class="intro">${s.intro}</div>
+    app.innerHTML = head("Simulation", s) + `<div class="intro">${s.intro}</div>
       <div class="scales"><div><b>Likelihood</b>${s.scales.L.map((x, i) => `<span><i>${i + 1}</i>${esc(x)}</span>`).join("")}</div><div><b>Impact</b>${s.scales.I.map((x, i) => `<span><i>${i + 1}</i>${esc(x)}</span>`).join("")}</div>
       <div><b>Appetite bands</b>${s.bands.map(b => `<span><i style="background:${b[3]}"></i>${b[0]}–${b[1]}: ${esc(b[2])}</span>`).join("")}</div></div>
       <div class="heat"><div id="sc" class="scl"></div><div><div class="hmt">Likelihood ↑ · Impact →</div><div id="hm" class="hm"></div><p class="mut sm">Purple dots after checking = committee rating.</p></div></div>
@@ -95,7 +95,7 @@
   /* ---------------------------------------------------------------- ALE */
   function aleSim(s) {
     const f = n => isFinite(n) ? n.toLocaleString("en-US", { maximumFractionDigits: 1 }) : "—";
-    app.innerHTML = head("SIM", s) + `<div class="intro">${s.intro}</div>
+    app.innerHTML = head("Simulation", s) + `<div class="intro">${s.intro}</div>
       <div class="calc"><div class="inputs">
         <label>Asset value (AV) <input type="number" id="av" value="1000000"></label><label>Exposure factor (EF %) <input type="number" id="ef" value="25"></label>
         <label>ARO before <input type="number" id="aro" value="0.5" step="0.1"></label><label>ARO after control <input type="number" id="aro2" value="0.1" step="0.1"></label>
@@ -117,7 +117,7 @@
   /* ---------------------------------------------------------------- sampling */
   function sampleSim(s) {
     const g = shuffle(s.grade.o, s.id);
-    app.innerHTML = head("SIM", s) + `<div class="intro">${s.intro}</div>
+    app.innerHTML = head("Simulation", s) + `<div class="intro">${s.intro}</div>
       <h2 class="sec">Step 1 · Sample size</h2><div class="opts" id="sz">${s.sizes.map(([v, t]) => `<label class="opt"><input type="radio" name="sz" value="${v}"><span><b>${v}</b> — ${esc(t)}</span></label>`).join("")}</div><div class="why" id="szw" hidden></div>
       <h2 class="sec">Step 2 · Test the sample <small>tick every ticket that fails the control</small></h2>
       <div class="tw"><table class="lt"><thead><tr><th>Exc.</th><th>Ticket</th><th>Requester</th><th>Access</th><th>Approver</th><th>Approved</th><th>Provisioned</th></tr></thead><tbody>
@@ -140,16 +140,16 @@
   /* ---------------------------------------------------------------- case file */
   function caseFile(c) {
     let step = 0, score = 0; const max = c.steps.length * 3;
-    app.innerHTML = head("CASE", c) + `<div class="exh">${c.ex.map(([t, b], i) => `<details ${i === 0 ? "open" : ""}><summary>📎 Exhibit ${String.fromCharCode(65 + i)} · ${esc(t)}</summary><div>${b}</div></details>`).join("")}</div>
+    app.innerHTML = head("Case", c) + `<div class="exh">${c.ex.map(([t, b], i) => `<details ${i === 0 ? "open" : ""}><summary>📎 Exhibit ${String.fromCharCode(65 + i)} · ${esc(t)}</summary><div>${b}</div></details>`).join("")}</div>
       <div class="prog"><div id="pb"></div></div><div id="st"></div>`;
     const render = () => {
       $("#pb").style.width = pct(step, c.steps.length) + "%";
       if (step >= c.steps.length) { const p = pct(score, max); record(c.id, p);
-        $("#st").innerHTML = `<div class="stepc"><span class="kick">// DEBRIEF</span><h2>Case closed</h2>${result(score, max, p >= 80 ? "· senior-level decisions" : p >= 50 ? "· solid, review the misses" : "· replay after reviewing the sessions")}<p>${esc(c.debrief)}</p>
+        $("#st").innerHTML = `<div class="stepc"><span class="kick">Debrief</span><h2>Case closed</h2>${result(score, max, p >= 80 ? "· senior-level decisions" : p >= 50 ? "· solid, review the misses" : "· replay after reviewing the sessions")}<p>${esc(c.debrief)}</p>
           <div class="bar"><button class="btn" id="again">Replay case</button><a class="btn ghost" href="#/">All labs</a></div></div>`;
         $("#again").onclick = () => caseFile(c); return; }
       const s = c.steps[step], o = shuffle(s.o, c.id + step);
-      $("#st").innerHTML = `<div class="stepc"><span class="kick">// DECISION ${step + 1} OF ${c.steps.length}</span><h2>${esc(s.q)}</h2><div class="opts">${o.map(([x], k) => `<button class="opt ob" data-k="${k}"><span>${esc(x[0])}</span><div class="why" hidden></div></button>`).join("")}</div><div class="bar" id="nx"></div></div>`;
+      $("#st").innerHTML = `<div class="stepc"><span class="kick">Decision ${step + 1} of ${c.steps.length}</span><h2>${esc(s.q)}</h2><div class="opts">${o.map(([x], k) => `<button class="opt ob" data-k="${k}"><span>${esc(x[0])}</span><div class="why" hidden></div></button>`).join("")}</div><div class="bar" id="nx"></div></div>`;
       $$(".ob", app).forEach(b => b.onclick = () => { if (b.closest(".opts").dataset.done) return; b.closest(".opts").dataset.done = 1;
         const pick = o[+b.dataset.k][0]; score += pick[1];
         $$(".ob", app).forEach((bb, k) => { const x = o[k][0], d = $(".why", bb); d.hidden = false; d.className = "why " + (x[1] === 3 ? "ok" : x[1] ? "mid" : "bad");

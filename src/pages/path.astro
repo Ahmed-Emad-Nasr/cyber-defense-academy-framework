@@ -10,8 +10,9 @@ const NEXT: Record<number, [string, string][]> = {
   7: [["Rule editor", "detections/editor.html"], ["Training files", "labs.html"]], 8: [["Exam mode", "index.html#/exam"], ["Flashcards", "practice.html#cards"]],
   9: [["Threat hunts", "practice.html#hunt"], ["Threat intelligence", "tip.html"]], 10: [["DFIR Lab", "practice.html#dfir"], ["Alert queue", "practice.html#monitoring"]],
   11: [["Analyst VMs", "vm/windows.html"], ["Workbench", "workbench.html"]], 12: [["GRC Lab", "grc_lab.html"], ["GRC workspace", "grc.html"]],
+  14: [["Workbench simulations", "workbench.html#/sims"], ["Case library", "cases.html"]], 15: [["DFIR Lab", "practice.html#dfir"], ["Training files", "labs.html"]],
 };
-const PARTS: [string, string, number[]][] = [["The diploma", "Seven modules in teaching order.", [1, 2, 3, 4, 5, 6, 7]], ["After the diploma", "Pick the track of the job or the exam you want.", [9, 10, 11, 12, 8]]];
+const PARTS: [string, string, number[]][] = [["The diploma", "Seven modules in teaching order.", [1, 2, 3, 4, 5, 6, 7]], ["After the diploma", "Pick the track of the job or the exam you want.", [9, 10, 15, 14, 11, 12, 8]]];
 const count = (s: any, k: string[]) => s.sets.filter((x: any) => k.includes(x.kind) && !x.id.includes("#dash")).reduce((a: number, x: any) => a + x.n, 0);
 const setIdx = (s: any, f: (x: any) => boolean) => s.sets.findIndex(f) + 1;
 const SHELL: Record<string, string> = { Linux: "sh-linux", CMD: "sh-cmd", PowerShell: "sh-powershell", Sysinternals: "sh-sysinternals" };
@@ -23,7 +24,7 @@ const sets = Object.fromEntries(M.flatMap(m => m.sessions.flatMap((s: any) => s.
   <p class="ln-lead">Go from top to bottom. Read a session, answer its questions, then tick it. The bars fill from your answers in this browser.</p>
   <p class="pt-next" id="next"><a class="ln-go" href="index.html#/m/1/1">Start with Module 1, Session 01</a><a href="foundations.html">I am completely new</a></p>
   {PARTS.map(([t, d, L]) => <section class="pt-part"><h2>{t}</h2><p>{d}</p>
-    {L.map(id => { const m = M[id - 1]; return <details class="pt-mod" id={`m${id}`} open={id === 1}><summary><span class="k">{m.name}</span><b>{m.title}</b><span class="c">{m.sessions.length} sessions</span><span class="pt-bar" data-m={id}><i></i></span></summary>
+    {L.map(id => { const m = M.find(x => x.id === id)!; return <details class="pt-mod" id={`m${id}`} open={id === 1}><summary><span class="k">{m.name}</span><b>{m.title}</b><span class="c">{m.sessions.length} sessions</span><span class="pt-bar" data-m={id}><i></i></span></summary>
       <ol>{m.sessions.map((s: any) => { const g = G[s.key], w = W.filter(x => x.in.includes(s.key)).length, c = C.filter(x => x.s === s.key), h = H.filter(x => x.s === s.key); return <li id={`s-${id}-${s.i}`} data-s={`${id}/${s.i}`}>
         <label class="tick"><input type="checkbox" data-k={s.key}><span class="sr-only">I finished {s.short}, {s.name}</span></label>
         <div><h3><span>{s.short}</span>{s.name}</h3>

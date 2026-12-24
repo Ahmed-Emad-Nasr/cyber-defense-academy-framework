@@ -28,7 +28,7 @@
 
   /* ---------------------------------------------------------------- data */
   function loadAll() {
-    const ids = Array.from({ length: 12 }, (_, i) => i + 1);
+    const ids = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15];
     const loadScript = src => new Promise((resolve, reject) => {
       const s = document.createElement("script"); s.src = src;
       s.onload = resolve; s.onerror = () => reject(new Error(`Could not load ${src}.`));

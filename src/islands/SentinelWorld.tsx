@@ -13,7 +13,7 @@ import { useLearn, flagsMd } from "./Labs.tsx";
 import { wipeAll } from "../lib/storage/guard.ts";
 
 const w = window as any;
-const SEVC: Record<string, string> = { LOW: "#22c55e", MEDIUM: "#eab308", HIGH: "#f97316", CRITICAL: "#ef4444" };
+const SEVC: Record<string, string> = { LOW: "#46d69a", MEDIUM: "#ffd04a", HIGH: "#ff9142", CRITICAL: "#ff5468" };
 const sevName = (s: string) => s.charAt(0) + s.slice(1).toLowerCase();
 const p2 = (n: number) => String(n).padStart(2, "0");
 const fmt = (ms: number | string) => { const d = new Date(ms); return isNaN(+d) ? "—" : `${d.getUTCFullYear()}-${p2(d.getUTCMonth() + 1)}-${p2(d.getUTCDate())} ${p2(d.getUTCHours())}:${p2(d.getUTCMinutes())}`; };

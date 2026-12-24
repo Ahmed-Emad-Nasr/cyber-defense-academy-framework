@@ -1,5 +1,5 @@
 /* Shared look of the Astro pages (was inline in every page) */
-:root{--bg:#151C2B;--panel:#1C2538;--text:#E8ECF4;--sub:#9EA9BF;--act:#A3EA2A;--line:#2B3650}
+:root{--bg:#151C2B;--panel:#1C2538;--text:#E8ECF4;--sub:#9EA9BF;--act:#2be4f5;--line:#2B3650}
 :root[data-theme=light]{--bg:#F6F7FB;--panel:#fff;--text:#152033;--sub:#5A6680;--act:#4D7C0F;--line:#DCE1EC}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Inter,"IBM Plex Sans Arabic",system-ui,sans-serif}
 a{color:var(--act)}code{font:13px "JetBrains Mono",monospace;color:var(--sub)}

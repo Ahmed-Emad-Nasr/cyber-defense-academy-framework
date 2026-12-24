@@ -21,7 +21,7 @@ export function useActions() {
   const add = (kind: ActionKind, target: string, extra: Partial<Action> = {}) => { const a: Action = { id: `act-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`, t: Date.now(), by: me(), kind, target, ...extra }; const next = [...loadActions(), a]; try { localStorage.setItem(ACTIONS_KEY, JSON.stringify(next)); } catch { /* storage off: keep in memory */ } bus.forEach(f => f(next)); return a; };
   return { acts, st: useMemo(() => reduce(acts), [acts]), add };
 }
-const fmtMin = (m: number | null) => (m === null ? "—" : m < 60 ? `${Math.round(m)} min` : m < 1440 ? `${(m / 60).toFixed(1)} h` : `${(m / 1440).toFixed(1)} d`);
+const fmtMin = (m: number | null) => (m === null ? "—" : m < 60 ? `${Math.round(m)} min` : m < 1440 ? `${(m / 60).toFixed(1)}\u00a0h` : `${(m / 1440).toFixed(1)}\u00a0d`);
 const pct = (x: number | null) => (x === null ? "—" : `${Math.round(100 * x)}%`);
 const alertHref = (root: string, a: Alert) => `${root}entity/alert/alert-${a.sc.toLowerCase()}-${a.id}.html`;
 const ent = (root: string, id: string) => { const m = id.match(/^(host|usr|per|svc|ioc)-/); const p = m && { host: "host", usr: "account", per: "person", svc: "service", ioc: "indicator" }[m[1]]; return p ? `${root}entity/${p}/${id}.html` : null; };

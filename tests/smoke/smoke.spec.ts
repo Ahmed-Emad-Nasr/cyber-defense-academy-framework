@@ -592,7 +592,7 @@ test("one platform: CaseDesk SOC routes open SentinelDesk; SOAR and Firewall wor
   await page.goto(FILE + "practice.html#firewall");
   await expect(page.locator(".px-t")).toContainText("hash");
   await page.goto(FILE + "qbank.html#practice");
-  await page.getByLabel("Format").selectOption("mc");
+  await page.getByLabel("Format", { exact: true }).selectOption("mc");
   await page.locator(".qb-opt").first().click();
   await page.getByRole("button", { name: "Check" }).click();
   await expect(page.locator(".qb-fb")).toBeVisible();

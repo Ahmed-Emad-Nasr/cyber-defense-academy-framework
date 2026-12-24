@@ -4,6 +4,7 @@
  * unified SentinelDesk queue (each answer comes from the alert's own verdict and explanation). Every item gets a stable
  * ID, domains, level, difficulty, format and a review status.
  */
+import { MODULE_IDS } from "../modules.ts";
 export const DOMAINS: [string, string, RegExp][] = [
   ["grc", "Risk, GRC & privacy", /\b(grc|risk|governance|compliance|policy|policies|audit|iso ?27|nist csf|privacy|gdpr|pdpl|vendor|third[- ]party|control assessment|bcp|business continuity)\b/i],
   ["asset", "Asset & data security", /\b(data classification|dlp|data loss|asset inventory|retention|encryption at rest|insider)\b/i],
@@ -22,7 +23,7 @@ export const DOMAINS: [string, string, RegExp][] = [
   ["ot", "OT, IoT & special systems", /\b(ot\b|ics|scada|plc|iot|modbus|operational technology)\b/i],
 ];
 export const LEVELS = ["Fresher", "L1", "L2", "L3"] as const;
-const MODLVL: Record<number, number> = { 1: 0, 2: 0, 3: 1, 4: 2, 5: 2, 6: 1, 7: 1, 8: 1, 9: 3, 10: 2, 11: 2, 12: 2 };
+const MODLVL: Record<number, number> = { 1: 0, 2: 0, 3: 1, 4: 2, 5: 2, 6: 1, 7: 1, 8: 1, 9: 3, 10: 2, 11: 2, 12: 2, 14: 2, 15: 2 };
 
 export interface QItem { id: string; src: string; fmt: "mc" | "multi" | "order" | "written" | "card"; dom: string[]; lvl: number; diff: "easy" | "medium" | "hard"; q: string; o?: string[]; a?: number | number[]; w?: string; ar?: string; wn?: Record<string, string>; m?: string; refs?: string[]; rel?: string; status: string; topic: string }
 
@@ -34,7 +35,7 @@ export function domainsOf(text: string, fallback = "secops") {
 
 export function buildBank(data: Record<string, any>, alerts: any[] = []): QItem[] {
   const out: QItem[] = [];
-  for (let m = 1; m <= 12; m++) {
+  for (const m of MODULE_IDS) {
     const mod = data[`practice/m${m}.json`]; if (!mod) continue;
     for (const s of mod.sessions) for (const set of s.sets) (set.items ?? []).forEach((it: any, i: number) => {
       if (!["mc", "cb", "dd", "para", "card"].includes(it.t) || !it.q) return;

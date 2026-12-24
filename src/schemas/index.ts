@@ -4,6 +4,7 @@
  * Phase 2 tightens them with entity IDs and relationships.
  */
 import { z } from "zod";
+import { MODULE_IDS } from "../lib/modules.ts";
 
 const str = z.string();
 const nonEmpty = z.string().min(1);
@@ -235,7 +236,7 @@ export const DATA_FILES: Record<string, z.ZodType> = {
   "legacy-layout.json": z.looseObject({ dataL: z.array(str) }),
   "cases/_order.json": z.looseObject({ files: z.array(z.looseObject({ file: str, count: z.number() })) }),
 };
-for (let n = 1; n <= 12; n++) DATA_FILES[`practice/m${n}.json`] = PracticeModule;
+for (const n of MODULE_IDS) DATA_FILES[`practice/m${n}.json`] = PracticeModule;
 for (const f of ["casedesk_data", "casedesk_add", "casedesk_add2", "casedesk_add3", "casedesk_add4", "casedesk_add5", "casedesk_add6", "casedesk_phish100", "casedesk_ops"]) {
   DATA_FILES[`cases/${f}.json`] = CaseFile;
 }

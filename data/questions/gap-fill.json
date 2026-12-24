@@ -9,13 +9,13 @@
   "fmt": "mc",
   "q": "Why is active vulnerability scanning of a running PLC network usually avoided during production?",
   "o": [
-   "PLCs have no IP addresses",
-   "Some controllers can crash or behave unpredictably on unexpected traffic, stopping the physical process",
-   "Scanners cannot speak TCP",
-   "It is illegal everywhere"
+   "Controllers do not have any IP address",
+   "Unexpected packets can crash a controller",
+   "Scanners cannot open TCP connections to them",
+   "Scanning is illegal in most countries"
   ],
   "a": 1,
-  "w": "Fragile embedded stacks and safety impact make passive monitoring the default in OT.",
+  "w": "Some controllers can crash or behave unpredictably on unexpected traffic, stopping the physical process. Fragile embedded stacks and safety impact make passive monitoring the default in OT.",
   "ar": "بعض الـ PLCs ممكن تقع من ترافيك غير متوقع فتوقف العملية — فالمراقبة السلبية هي الأساس.",
   "wn": {
    "0": "Many PLCs use Ethernet/IP.",
@@ -93,13 +93,13 @@
   "fmt": "mc",
   "q": "An engineering workstation downloads new logic to a PLC at 02:00 with no change ticket. What do you do first?",
   "o": [
-   "Ignore it — engineers work late",
-   "Confirm with the plant owner and compare the logic to the approved baseline before anything else",
-   "Reboot the PLC immediately",
-   "Block all OT traffic"
+   "Ignore it, because engineers often work at night",
+   "Ask the plant owner and compare with the approved logic",
+   "Reboot the PLC so that the old logic comes back",
+   "Block all OT traffic until the next working day"
   ],
   "a": 1,
-  "w": "Unplanned logic changes can be safety events; verify with operations, compare to baseline, coordinate any action with the plant.",
+  "w": "Confirm with the plant owner and compare the logic to the approved baseline before anything else. Unplanned logic changes can be safety events; verify with operations, compare to baseline, coordinate any action with the plant.",
   "ar": "تعديل لوجيك من غير تذكرة ممكن يبقى حادثة أمان — اتأكد مع صاحب المصنع وقارن بالـ baseline قبل أي إجراء.",
   "wn": {
    "0": "Unapproved changes need verification.",
@@ -121,13 +121,13 @@
   "fmt": "mc",
   "q": "Which is the most common first step attackers use to reach OT networks?",
   "o": [
-   "Compromise of the IT network or remote-access paths",
-   "Physical theft of a PLC",
-   "Radio jamming",
-   "Hacking the HMI screen glass"
+   "Compromise of the IT network or remote access",
+   "Theft of a PLC from the factory at night",
+   "Radio jamming of the wireless sensors",
+   "Physical damage to the screen of an HMI"
   ],
   "a": 0,
-  "w": "Most OT intrusions pivot from IT or abuse remote access.",
+  "w": "Compromise of the IT network or remote-access paths. Most OT intrusions pivot from IT or abuse remote access.",
   "ar": "معظم الهجمات على الـ OT بتعدي من شبكة الـ IT أو الـ remote access.",
   "wn": {
    "1": "Physical theft is rare.",
@@ -149,13 +149,13 @@
   "fmt": "mc",
   "q": "Why are default passwords on IoT cameras a serious risk?",
   "o": [
-   "They slow the video",
-   "Botnets scan the internet for them and take over devices at scale",
-   "They use too much storage",
-   "They break Wi-Fi"
+   "They make the video stream slower at night",
+   "Botnets search for them and take devices over",
+   "They fill the storage of the recorder faster",
+   "They break the encryption of the Wi-Fi network"
   ],
   "a": 1,
-  "w": "Default credentials are tried automatically by botnets such as Mirai-style malware.",
+  "w": "Botnets scan the internet for them and take over devices at scale. Default credentials are tried automatically by botnets such as Mirai-style malware.",
   "ar": "البوت نتس بتدور على الباسوردات الافتراضية وتستولي على الأجهزة بالآلاف.",
   "wn": {
    "0": "Passwords do not affect video speed.",
@@ -177,13 +177,13 @@
   "fmt": "mc",
   "q": "Which monitoring approach suits OT best?",
   "o": [
-   "Passive network monitoring with protocol-aware detection (span/tap)",
-   "Installing a desktop EDR on every PLC",
-   "Daily full-range active scans",
-   "Disabling logging to save bandwidth"
+   "Passive monitoring that knows the OT protocols",
+   "A desktop EDR agent installed on every PLC",
+   "Active scans of the full address range every day",
+   "No logging, so that the bandwidth stays free"
   ],
   "a": 0,
-  "w": "Passive, protocol-aware monitoring sees control commands without touching fragile devices.",
+  "w": "Passive network monitoring with protocol-aware detection (span/tap). Passive, protocol-aware monitoring sees control commands without touching fragile devices.",
   "ar": "المراقبة السلبية الفاهمة لبروتوكولات الـ OT هي الأنسب.",
   "wn": {
    "1": "PLCs cannot run desktop agents.",
@@ -205,13 +205,13 @@
   "fmt": "mc",
   "q": "A safety instrumented system (SIS) should be:",
   "o": [
-   "Connected to the corporate Wi-Fi for remote updates",
-   "Separated from the basic control system and changed only under strict management",
-   "Merged with the HMI to save cost",
-   "Exposed to the vendor cloud by default"
+   "Connected to the company Wi-Fi for remote updates",
+   "Separated from the control system, with strict changes",
+   "Merged with the HMI, so that one server can be saved",
+   "Open to the cloud of the vendor in the default setup"
   ],
   "a": 1,
-  "w": "SIS independence is a core safety principle; attacks on SIS (e.g. TRITON) show why.",
+  "w": "Separated from the basic control system and changed only under strict management. SIS independence is a core safety principle; attacks on SIS (e.g. TRITON) show why.",
   "ar": "الـ SIS لازم يكون منفصل وتعديله تحت رقابة شديدة.",
   "wn": {
    "0": "Wi-Fi exposure undermines safety.",
@@ -233,13 +233,13 @@
   "fmt": "mc",
   "q": "What decides how strongly a document must be protected?",
   "o": [
-   "Its file size",
-   "Its data classification (e.g. public, internal, confidential, restricted)",
-   "Its file extension",
-   "Who printed it last"
+   "The size of the file",
+   "Its classification label",
+   "The type of the file",
+   "The last person who printed it"
   ],
   "a": 1,
-  "w": "Classification drives handling rules: storage, sharing, encryption, retention.",
+  "w": "Its data classification (e.g. public, internal, confidential, restricted). Classification drives handling rules: storage, sharing, encryption, retention.",
   "ar": "التصنيف هو اللي بيحدد قواعد التعامل مع الملف.",
   "wn": {
    "0": "Size is irrelevant.",
@@ -261,13 +261,13 @@
   "fmt": "mc",
   "q": "Which control best stops a laptop theft from becoming a data breach?",
   "o": [
-   "Full-disk encryption with a strong pre-boot or TPM-protected key",
-   "A screen saver",
-   "A cable lock only",
-   "Antivirus"
+   "Full-disk encryption with a protected key",
+   "A screen saver that starts after five minutes",
+   "A cable lock on the desk of the user",
+   "An antivirus with the newest signatures"
   ],
   "a": 0,
-  "w": "Encrypted disks are unreadable without the key.",
+  "w": "Full-disk encryption with a strong pre-boot or TPM-protected key. Encrypted disks are unreadable without the key.",
   "ar": "تشفير الديسك بالكامل بيخلي البيانات مش مقروءة لو اللابتوب اتسرق.",
   "wn": {
    "1": "Screen savers do not protect the disk.",
@@ -289,13 +289,13 @@
   "fmt": "mc",
   "q": "A DLP alert shows 2 GB uploaded to a personal cloud drive the day after an employee resigned. What is the right first move?",
   "o": [
-   "Delete the employee's account immediately and post about it",
-   "Preserve evidence, confirm what data left, and involve HR and Legal before contacting the user",
-   "Ignore — personal drives are allowed",
-   "Block the whole cloud provider for everyone"
+   "Delete the account at once and inform the whole department",
+   "Preserve evidence, confirm the data, involve HR and Legal",
+   "Close it, because personal cloud drives are often allowed",
+   "Block the cloud provider for everybody in the company"
   ],
   "a": 1,
-  "w": "Insider cases need evidence preservation and HR/Legal coordination.",
+  "w": "Preserve evidence, confirm what data left, and involve HR and Legal before contacting the user. Insider cases need evidence preservation and HR/Legal coordination.",
   "ar": "حالات الـ insider محتاجة حفظ أدلة والتنسيق مع HR والقانونية الأول.",
   "wn": {
    "0": "Acting publicly harms the investigation.",
@@ -317,13 +317,13 @@
   "fmt": "mc",
   "q": "Why should backups be kept offline or immutable?",
   "o": [
-   "To make restores faster",
-   "So ransomware or an attacker with admin rights cannot delete or encrypt them",
-   "To save licence costs",
-   "Because cloud storage is forbidden"
+   "So a restore of the whole system becomes much faster",
+   "So an attacker with admin rights cannot delete them",
+   "So the company needs fewer licences for the software",
+   "So the rules against cloud storage are always followed"
   ],
   "a": 1,
-  "w": "Attackers target backups before encrypting; immutability preserves recovery.",
+  "w": "So ransomware or an attacker with admin rights cannot delete or encrypt them. Attackers target backups before encrypting; immutability preserves recovery.",
   "ar": "المهاجم بيستهدف الباك أب الأول، فلازم يكون offline أو immutable.",
   "wn": {
    "0": "Offline backups are usually slower.",
@@ -345,13 +345,13 @@
   "fmt": "mc",
   "q": "What does RTO measure?",
   "o": [
-   "How much data you can lose",
-   "The maximum acceptable time to restore a service after disruption",
-   "The number of backups",
-   "The age of the oldest log"
+   "The largest acceptable loss of data in hours",
+   "The longest acceptable time without the service",
+   "The number of backups that you keep each month",
+   "The age of the oldest log in the archive"
   ],
   "a": 1,
-  "w": "Recovery Time Objective is a time-to-restore target; RPO is acceptable data loss.",
+  "w": "The maximum acceptable time to restore a service after disruption. Recovery Time Objective is a time-to-restore target; RPO is acceptable data loss.",
   "ar": "RTO = أقصى وقت مقبول لرجوع الخدمة؛ RPO = كمية البيانات المقبول خسارتها.",
   "wn": {
    "0": "That is RPO.",
@@ -373,13 +373,13 @@
   "fmt": "mc",
   "q": "A tabletop exercise reveals nobody knows who can authorise taking the payment system offline. Which document fixes this?",
   "o": [
-   "The incident response plan's roles and decision authority section",
-   "The password policy",
-   "The asset inventory",
-   "The firewall rule base"
+   "The incident response plan, roles and authority",
+   "The password policy for all of the employees",
+   "The asset inventory with all of the servers",
+   "The rule base of the firewall at the edge"
   ],
   "a": 0,
-  "w": "IR plans must name decision owners for high-impact actions.",
+  "w": "The incident response plan's roles and decision authority section. IR plans must name decision owners for high-impact actions.",
   "ar": "خطة الاستجابة لازم تحدد مين يقرر الإجراءات الكبيرة.",
   "wn": {
    "1": "Password policy covers credentials.",
@@ -401,13 +401,13 @@
   "fmt": "mc",
   "q": "Why do many OT networks still run unsupported operating systems such as old Windows versions?",
   "o": [
-   "Vendors certify control software only on specific versions, and upgrades need plant downtime",
-   "Old systems are faster at encryption",
-   "Licences for old versions are free",
-   "Attackers cannot target them"
+   "Vendors certify only some versions, and upgrades stop the plant",
+   "Old systems are faster when they encrypt the process data",
+   "Licences for old versions are free for industrial companies",
+   "Attackers have no tools for such old versions of Windows"
   ],
   "a": 0,
-  "w": "Certification and uptime constraints keep legacy systems in service; compensate with segmentation and monitoring.",
+  "w": "Vendors certify control software only on specific versions, and upgrades need plant downtime. Certification and uptime constraints keep legacy systems in service; compensate with segmentation and monitoring.",
   "ar": "البرامج الصناعية متعتمدة على إصدارات معينة والترقية محتاجة توقف — فبنعوض بالفصل والمراقبة.",
   "wn": {
    "1": "Age does not make encryption faster.",
@@ -429,13 +429,13 @@
   "fmt": "mc",
   "q": "An HMI suddenly shows normal values while the plant floor reports abnormal pressure. Which attack does this resemble?",
   "o": [
-   "Manipulation of view (operators see false data)",
+   "Manipulation of view",
    "Password spraying",
-   "Phishing",
-   "Typosquatting"
+   "Spear phishing",
+   "Typosquatting of a name"
   ],
   "a": 0,
-  "w": "Spoofing what operators see hides the real process state — a known ICS attack effect.",
+  "w": "Manipulation of view (operators see false data). Spoofing what operators see hides the real process state — a known ICS attack effect.",
   "ar": "المهاجم بيعرض قيم طبيعية للمشغل وهي مش حقيقية — manipulation of view.",
   "wn": {
    "1": "Spraying is an authentication attack.",
@@ -457,13 +457,13 @@
   "fmt": "mc",
   "q": "Which practice most reduces IoT device risk in an office?",
   "o": [
-   "Placing IoT devices on their own segmented network with restricted outbound access",
-   "Giving every device a public IP",
-   "Sharing one admin password across devices",
-   "Disabling firmware updates"
+   "A separate network with limited outbound access",
+   "A public IP address for each of the devices",
+   "One shared admin password for all of the devices",
+   "Firmware updates switched off on all devices"
   ],
   "a": 0,
-  "w": "Segmentation limits what a compromised device can reach.",
+  "w": "Placing IoT devices on their own segmented network with restricted outbound access. Segmentation limits what a compromised device can reach.",
   "ar": "فصل أجهزة الـ IoT في شبكة لوحدها بيحدد هي توصل لإيه لو اتخترقت.",
   "wn": {
    "1": "Public IPs expose devices.",
@@ -485,13 +485,13 @@
   "fmt": "mc",
   "q": "During an OT incident, who must approve isolating a controller network segment?",
   "o": [
-   "The plant operations/safety owner together with the incident lead",
-   "Any SOC analyst on shift",
-   "The vendor's sales team",
-   "Nobody — isolate immediately"
+   "The plant safety owner with the incident lead",
+   "Any analyst who is on shift in the SOC",
+   "The sales contact of the system vendor",
+   "Nobody, because isolation is always safe"
   ],
   "a": 0,
-  "w": "Isolation can stop a physical process; operations and safety must decide jointly with security.",
+  "w": "The plant operations/safety owner together with the incident lead. Isolation can stop a physical process; operations and safety must decide jointly with security.",
   "ar": "عزل شبكة كنترول ممكن يوقف عملية فعلية — لازم موافقة مسؤول التشغيل والسلامة مع قائد الحادثة.",
   "wn": {
    "1": "Analysts lack authority over physical processes.",

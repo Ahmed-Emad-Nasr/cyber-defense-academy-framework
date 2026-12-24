@@ -24,7 +24,7 @@ function render() {
     btn = document.createElement("button");
     btn.id = "cda-ent-btn"; btn.type = "button";
     btn.setAttribute("aria-expanded", "false");
-    btn.style.cssText = "position:fixed;left:14px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:60;padding:8px 12px;border-radius:999px;border:1px solid #A3EA2A;background:#151C2B;color:#E8ECF4;font:600 13px system-ui;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)";
+    btn.style.cssText = "position:fixed;left:14px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:60;padding:8px 12px;border-radius:999px;border:1px solid #2be4f5;background:#151C2B;color:#E8ECF4;font:600 13px system-ui;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)";
     btn.addEventListener("click", () => toggle());
     document.body.appendChild(btn);
   }
@@ -35,11 +35,11 @@ function render() {
 
 function fill(panel: HTMLElement, cur: { title: string; ids: string[]; self: string }) {
   const idx = W.CDA_ENTITIES!;
-  const link = (id: string) => { const x = idx.e[id]; return x ? `<li><a style="color:#A3EA2A" href="entity/${x[0]}/${id}.html">${esc(x[1])}</a> <small style="color:#9EA9BF">${x[0]}</small></li>` : ""; };
+  const link = (id: string) => { const x = idx.e[id]; return x ? `<li><a style="color:#2be4f5" href="entity/${x[0]}/${id}.html">${esc(x[1])}</a> <small style="color:#9EA9BF">${x[0]}</small></li>` : ""; };
   panel.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>${esc(cur.title)} · company entities</b><button type="button" aria-label="Close" style="background:none;border:0;color:#E8ECF4;font-size:18px;cursor:pointer">×</button></div>
     <p style="margin:6px 0;color:#9EA9BF">Pages with relationships, timeline and related alerts.</p>
     <ul style="margin:0;padding-left:18px;max-height:46vh;overflow:auto">${idx.e[cur.self] ? link(cur.self) : ""}${cur.ids.map(link).join("") || "<li>No entities referenced.</li>"}</ul>
-    <p style="margin:8px 0 0"><a style="color:#A3EA2A" href="entities.html">Search all entities →</a></p>`;
+    <p style="margin:8px 0 0"><a style="color:#2be4f5" href="entities.html">Search all entities →</a></p>`;
   panel.querySelector("button")!.addEventListener("click", () => toggle(false));
 }
 

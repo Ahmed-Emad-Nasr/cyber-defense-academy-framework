@@ -8,7 +8,7 @@ export type NavItem = [href: string, title: string, hint: string];
 export const GROUPS: { id: string; title: string; items: NavItem[] }[] = [
   { id: "learn", title: "Learn", items: [
     ["path.html", "Learning path", "Every session in order, with its words, quiz and labs"],
-    ["index.html", "Practice modules", "Questions for all 12 modules"],
+    ["index.html", "Practice modules", "Questions for all 14 modules"],
     ["foundations.html", "Foundations", "New here? Eight short lessons"],
     ["study.html", "Study Center", "Reviews, written practice, backup"],
     ["specialist.html", "Specialist tracks", "Cloud, AppSec, OT, privacy, AI"],
@@ -41,10 +41,14 @@ export const GROUPS: { id: string; title: string; items: NavItem[] }[] = [
   ] },
 ];
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
-const LOGO = `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 28 8v8c0 7-5 12-12 14C9 28 4 23 4 16V8z" fill="#101010" stroke="currentColor" stroke-width="2"/><path d="m10 12 4 4-4 4M16 21h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-export const groupsHtml = (root: string, cur = "") => GROUPS.map(g => `<details name="cda-nav"${g.items.some(i => i[0] === cur) ? ' class="on"' : ""}><summary>${g.title}</summary><div class="cda-menu">${g.items.map(([h, t, d]) => `<a href="${root}${h}"${h === cur ? ' aria-current="page"' : ""}><b>${esc(t)}</b><small>${esc(d)}</small></a>`).join("")}</div></details>`).join("");
+const LOGO = `<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 28 8v8c0 7-5 12-12 14C9 28 4 23 4 16V8z" fill="currentColor"/><path d="m10 12 4 4-4 4M16 21h6" fill="none" stroke="#0b0d1f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+/** Which part of the site a page belongs to: it picks the colour of the page (cyber.css, --sec). */
+const SUB: [RegExp, string][] = [[/^soc\//, "soc"], [/^(casefile|labs|vm)\//, "practise"], [/^(entity)\//, "ref"], [/^module|^sim_|^specialist|^cards/, "learn"]];
+const areaIn = (page: string) => GROUPS.find(g => g.items.some(i => i[0].split("#")[0] === page))?.id ?? SUB.find(s => s[0].test(page))?.[1];
+export const areaOf = (page: string): string => areaIn(page) ?? "practise";
+export const groupsHtml = (root: string, cur = "") => GROUPS.map(g => `<details name="cda-nav" data-area="${g.id}"${g.id === areaIn(cur) ? ' class="on"' : ""}><summary>${g.title}</summary><div class="cda-menu">${g.items.map(([h, t, d]) => `<a href="${root}${h}"${h === cur ? ' aria-current="page"' : ""}><b>${esc(t)}</b><small>${esc(d)}</small></a>`).join("")}</div></details>`).join("");
 export function barHtml(root: string, cur = "", lite = false): string {
-  return `<header class="cda-bar" data-root="${root}"${lite ? " data-lite" : ""}><a class="cda-brand" href="${root}index.html">${LOGO}<b>Cyber Defense <span>Academy</span></b></a>`
+  return `<header class="cda-bar" data-area="${areaOf(cur)}" data-root="${root}"${lite ? " data-lite" : ""}><a class="cda-brand" href="${root}index.html">${LOGO}<b>Cyber Defense <span>Academy</span></b></a>`
     + `<nav class="cda-groups" id="cda-groups" aria-label="Main">${lite ? `<a href="${root}routes.html">All pages</a>` : groupsHtml(root, cur)}</nav>`
     + `<span class="cda-sp"></span><button type="button" class="cda-findbtn" aria-haspopup="dialog" aria-keyshortcuts="Control+K"><span>Find</span><kbd>Ctrl K</kbd></button>`
     + `<a class="cda-off" href="${root}offline.html">Offline</a><a class="cda-coffee" href="${root}support.html">Buy me a coffee</a></header>`;

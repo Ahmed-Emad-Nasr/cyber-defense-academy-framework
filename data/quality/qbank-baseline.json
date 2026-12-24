@@ -1,5 +1,5 @@
 {
- "duplicates": 2906,
- "missingExplanation": 254,
+ "duplicates": 1157,
+ "missingExplanation": 12,
  "note": "Duplicates: the same question used in more than one set (session quiz, extra questions, exam review) — mirrored 1:1 in the Google Forms. Missing explanations: questions that came from the Google Forms without a 'why' (flagged in docs/open-questions.md). Neither number may grow."
 }

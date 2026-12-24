@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="460" height="420" viewBox="0 0 460 420">
 <!-- To change the word, edit it once below -->
-<defs><text id="w" text-anchor="middle" direction="rtl" font-family="Aref Ruqaa,Amiri,Tahoma,sans-serif" font-size="40" font-weight="700" fill="#8a8a8a" fill-opacity=".13">ادعولي</text></defs>
+<defs><text id="w" text-anchor="middle" direction="rtl" font-family="Aref Ruqaa,Amiri,Tahoma,sans-serif" font-size="40" font-weight="700" fill="#8f98d8" fill-opacity=".13">ادعولي</text></defs>
 <use href="#w" transform="translate(70 60) rotate(-18) scale(1.00)"/><use href="#w" transform="translate(250 40) rotate(8) scale(0.65)"/><use href="#w" transform="translate(390 110) rotate(-8) scale(0.85)"/><use href="#w" transform="translate(150 180) rotate(12) scale(0.75)"/><use href="#w" transform="translate(320 240) rotate(-20) scale(1.10)"/><use href="#w" transform="translate(60 300) rotate(6) scale(0.60)"/><use href="#w" transform="translate(200 360) rotate(-10) scale(0.95)"/><use href="#w" transform="translate(400 370) rotate(14) scale(0.70)"/>
 </svg>

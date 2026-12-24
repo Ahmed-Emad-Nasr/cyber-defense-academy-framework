@@ -135,14 +135,14 @@ function feedback(it, a, P, right, multi) {
   const ltr = j => L[P.indexOf(j)];
   const chosen = multi ? (a.c || []) : (a.c == null ? [] : [a.c]);
   let ox = "";
-  if (Array.isArray(it.o) && it.o.length && (it.t === "mc" || (it.wn && Object.keys(it.wn).length))) {
+  if (Array.isArray(it.o) && it.o.length && it.wn && Object.keys(it.wn).length) {
     const wn = it.wn || {};
     const explained = P.filter(j => wn[String(j)] || (right.includes(j) && it.w)).length;
     const complete = explained === P.length;
     ox = `<div class="ox"><b class="h">${complete ? "Every option explained" : `Option explanations ${explained}/${P.length}`}</b>` + P.map(j => {
       const ok = right.includes(j), mine = chosen.includes(j);
       const n = wn[String(j)] || (ok ? it.w : "");
-      return `<div class="oxr ${ok ? "r" : mine ? "m" : ""}"><span class="l">${ltr(j)}</span><div><b>${esc(it.o[j])}</b>${ok ? ` <em>correct</em>` : mine ? ` <em>your choice</em>` : ""}${n && !(ok && n === it.w && a.ok) ? `<p>${esc(n)}</p>` : !n ? `<p class="mut">No explanation recorded for this option yet.</p>` : ""}</div></div>`
+      return `<div class="oxr ${ok ? "r" : mine ? "m" : ""}"><span class="l">${ltr(j)}</span><div><b>${esc(it.o[j])}</b>${ok ? ` <em>correct</em>` : mine ? ` <em>your choice</em>` : ""}${n && !(ok && n === it.w && a.ok) ? `<p>${esc(n)}</p>` : ""}</div></div>`
     }).join("") + `</div>`;
   }
   if (a.ok) return `<div class="fb good" role="status"><b class="h">✓ Correct!</b>${esc(it.w)}${ox}</div>`;

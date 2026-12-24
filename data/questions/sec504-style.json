@@ -38,12 +38,12 @@
   "q": "An attacker still has a foothold you have not found. Why can resetting one compromised password too early hurt the response?",
   "o": [
    "It deletes the logon events",
-   "It tips the attacker off before scoping is complete, so they switch to the access you have not found",
+   "It warns the attacker before scoping is done",
    "It disables MFA for the user",
    "It breaks Kerberos for the whole domain"
   ],
   "a": 1,
-  "w": "Acting on one piece before scoping warns the attacker; they move to other footholds. Scope first, then contain in one coordinated step.",
+  "w": "It tips the attacker off before scoping is complete, so they switch to the access you have not found. Acting on one piece before scoping warns the attacker; they move to other footholds. Scope first, then contain in one coordinated step.",
   "ar": "لو غيّرت باسورد واحد قبل ما تعرف حجم الاختراق المهاجم بيعرف وبيستخدم مدخل تاني — اعمل scoping الأول وبعدين احتواء مرة واحدة.",
   "wn": {
    "0": "Password resets do not delete security logs.",
@@ -93,13 +93,13 @@
   "fmt": "mc",
   "q": "From a defender's view, which log pattern best indicates an external TCP SYN port scan?",
   "o": [
-   "One source IP, many destination ports, mostly refused or reset in seconds",
+   "One source IP, many ports, mostly refused",
    "Many source IPs, one destination port, all successful",
    "One source, one port, a long encrypted session",
    "DNS TXT queries with long random names"
   ],
   "a": 0,
-  "w": "A scan touches many ports or hosts quickly with few completed sessions; firewall denies or RSTs are the signature.",
+  "w": "One source IP, many destination ports, mostly refused or reset in seconds. A scan touches many ports or hosts quickly with few completed sessions; firewall denies or RSTs are the signature.",
   "ar": "السكان بيبان كمصدر واحد بيلمس بورتات كتير في ثواني وأغلبها مرفوض.",
   "wn": {
    "1": "Many sources to one port with success looks like normal service use or a distributed login attack.",
@@ -121,13 +121,13 @@
   "fmt": "mc",
   "q": "Which data source lets a defender see an attacker's passive reconnaissance against the company?",
   "o": [
-   "Firewall deny logs",
-   "Certificate Transparency logs and public breach dumps reviewed by the CTI team",
-   "EDR process events",
-   "Domain controller security log"
+   "Deny logs of the edge firewall",
+   "Certificate Transparency logs",
+   "Process events of the EDR",
+   "Security log of the domain controller"
   ],
   "a": 1,
-  "w": "Passive recon never touches your network; you only see it indirectly through what is public (CT logs, leaked credentials, exposed metadata).",
+  "w": "Certificate Transparency logs and public breach dumps reviewed by the CTI team. Passive recon never touches your network; you only see it indirectly through what is public (CT logs, leaked credentials, exposed metadata).",
   "ar": "الاستطلاع السلبي مابيلمسش شبكتك — بتشوفه بس من المصادر العامة زي CT logs والتسريبات.",
   "wn": {
    "0": "Deny logs only show active probing.",
@@ -207,12 +207,12 @@
   "q": "Why does a long passphrase defend better against offline cracking of a stolen hash than adding one symbol to a short password?",
   "o": [
    "Symbols are not allowed in hashes",
-   "Length grows the search space exponentially, far more than a slightly bigger character set",
+   "Length grows the search space much faster",
    "Long passwords are stored in plain text",
    "Hashes of long passwords are not salted"
   ],
   "a": 1,
-  "w": "Search space = charset^length; each extra character multiplies the work, so length beats complexity tweaks.",
+  "w": "Length grows the search space exponentially, far more than a slightly bigger character set. Search space = charset^length; each extra character multiplies the work, so length beats complexity tweaks.",
   "ar": "مساحة البحث = عدد الحروف ^ الطول، فكل حرف زيادة بيضاعف الشغل أضعاف.",
   "wn": {
    "0": "Hashes can be computed over any characters.",
@@ -263,12 +263,12 @@
   "q": "A web server returns HTTP 500 to a POST with a serialized Java object, and right after, the Tomcat process starts /bin/sh. What does the process event tell you that the HTTP log cannot?",
   "o": [
    "The attacker's country",
-   "That the exploit achieved code execution",
+   "That the code really ran",
    "The TLS cipher suite",
    "The size of the payload"
   ],
   "a": 1,
-  "w": "Status codes show how the request was handled; a shell spawned by the server process proves execution.",
+  "w": "That the exploit achieved code execution. Status codes show how the request was handled; a shell spawned by the server process proves execution.",
   "ar": "الـ status code بيقولك الطلب اتعالج إزاي، لكن shell طالع من سيرفر الويب = تنفيذ كود فعلي.",
   "wn": {
    "0": "Geolocation comes from the IP, not the process.",
@@ -319,12 +319,12 @@
   "q": "A vendor publishes a fix for a vulnerability already in CISA KEV. Your internet-facing server is affected. What should drive the patch deadline?",
   "o": [
    "The CVSS base score only",
-   "Known exploitation plus internet exposure — patch or mitigate as an emergency",
+   "Known exploitation and exposure",
    "The next quarterly maintenance window",
    "Whether the vendor calls it critical"
   ],
   "a": 1,
-  "w": "Exploited-in-the-wild plus exposure is the strongest priority signal; CVSS alone ignores threat and context.",
+  "w": "Known exploitation plus internet exposure — patch or mitigate as an emergency. Exploited-in-the-wild plus exposure is the strongest priority signal; CVSS alone ignores threat and context.",
   "ar": "ثغرة مستغلة فعلاً (KEV) وعلى سيرفر مكشوف للإنترنت = طوارئ، مش مستني الـ CVSS ولا الصيانة الدورية.",
   "wn": {
    "0": "CVSS measures severity, not whether it is being exploited.",
@@ -346,13 +346,13 @@
   "fmt": "mc",
   "q": "After compromising a workstation, which attacker action leaves Sysmon event ID 10 with GrantedAccess 0x1010 on lsass.exe?",
   "o": [
-   "Dumping credentials from LSASS memory",
+   "Reading LSASS memory",
    "Clearing the Security log",
    "Creating a scheduled task",
    "Disabling the firewall"
   ],
   "a": 0,
-  "w": "Event 10 is process access; read access to lsass.exe is the hallmark of credential dumping.",
+  "w": "Dumping credentials from LSASS memory. Event 10 is process access; read access to lsass.exe is the hallmark of credential dumping.",
   "ar": "Sysmon 10 على lsass بصلاحية قراءة = سحب credentials من الذاكرة.",
   "wn": {
    "1": "Log clearing is event 1102/104.",
@@ -403,12 +403,12 @@
   "q": "On Linux, which artefact still shows commands an attacker ran after they executed 'history -c'?",
   "o": [
    "~/.bash_history",
-   "auditd execve records",
+   "auditd execve",
    "/etc/passwd",
    "The wtmp file"
   ],
   "a": 1,
-  "w": "history -c clears the shell's list; auditd logged each execve independently.",
+  "w": "auditd execve records. history -c clears the shell's list; auditd logged each execve independently.",
   "ar": "history -c بيمسح الهيستوري بس auditd كان مسجّل كل أمر.",
   "wn": {
    "0": "That is exactly what history -c and unset HISTFILE target.",
@@ -430,13 +430,13 @@
   "fmt": "mc",
   "q": "Which AD change lets an attacker who controls one account request a certificate as any user, including a domain admin?",
   "o": [
-   "A certificate template that lets the enrollee supply the subject name and allows client authentication",
-   "Adding a user to Remote Desktop Users",
-   "Changing the password policy",
-   "Creating a new OU"
+   "A template where the enrollee names the subject",
+   "Adding the user to Remote Desktop Users",
+   "Changing the password policy of the domain",
+   "Creating a new OU with its own policy"
   ],
   "a": 0,
-  "w": "Enrollee-supplied subject + client authentication EKU (ESC1) lets a requester impersonate anyone.",
+  "w": "A certificate template that lets the enrollee supply the subject name and allows client authentication. Enrollee-supplied subject + client authentication EKU (ESC1) lets a requester impersonate anyone.",
   "ar": "تمبلت شهادة بيسمح للطالب يحدد الـ subject ومعاه client auth = يقدر ينتحل أي يوزر (ESC1).",
   "wn": {
    "1": "RDP membership grants remote logon, not impersonation.",
@@ -458,13 +458,13 @@
   "fmt": "mc",
   "q": "Which domain controller event records a replication request that, from a non-DC host, indicates DCSync?",
   "o": [
-   "4662 with the replication GUIDs",
+   "4662",
    "4740",
    "4625",
    "4771"
   ],
   "a": 0,
-  "w": "4662 with DS-Replication-Get-Changes(-All) rights from a non-DC account is the DCSync signal.",
+  "w": "4662 with the replication GUIDs. 4662 with DS-Replication-Get-Changes(-All) rights from a non-DC account is the DCSync signal.",
   "ar": "4662 بحقوق الـ replication من جهاز مش DC = DCSync.",
   "wn": {
    "1": "4740 is an account lockout.",
@@ -487,12 +487,12 @@
   "q": "In the cloud, an access key for a CI user suddenly calls ListBuckets and GetObject from an IP outside your ranges at 03:00. What is the first containment step?",
   "o": [
    "Delete the S3 bucket",
-   "Deactivate the access key and review what it accessed",
+   "Deactivate the access key",
    "Rotate every user's password",
    "Turn off CloudTrail to save cost"
   ],
   "a": 1,
-  "w": "Disable the exposed credential first, then scope using CloudTrail.",
+  "w": "Deactivate the access key and review what it accessed. Disable the exposed credential first, then scope using CloudTrail.",
   "ar": "أول خطوة: عطّل الـ access key وبعدين شوف وصل لإيه من CloudTrail.",
   "wn": {
    "0": "Deleting data destroys evidence and the business data.",
@@ -514,13 +514,13 @@
   "fmt": "mc",
   "q": "A 4624 logon type 3 with NTLM from a workstation to a server, by an admin account that normally uses Kerberos and never logs on from that workstation, best suggests:",
   "o": [
-   "Pass-the-hash lateral movement",
+   "Pass-the-hash",
    "A normal file-share access",
    "Service account rotation",
    "A printer job"
   ],
   "a": 0,
-  "w": "NTLM network logon by a privileged account from an unusual source is the typical pass-the-hash pattern.",
+  "w": "Pass-the-hash lateral movement. NTLM network logon by a privileged account from an unusual source is the typical pass-the-hash pattern.",
   "ar": "لوجون نوع 3 بـ NTLM لأدمن من جهاز غريب = غالباً pass-the-hash.",
   "wn": {
    "1": "Normal access would use Kerberos from the admin's usual host.",
@@ -542,13 +542,13 @@
   "fmt": "mc",
   "q": "Which pair of events on a target server best shows remote service creation used for lateral movement (PsExec-style)?",
   "o": [
-   "7045 service installed + 4624 logon type 3 from the source",
+   "7045 + 4624 type 3",
    "4720 + 4722",
    "4688 notepad.exe + 4634",
    "1102 + 104"
   ],
   "a": 0,
-  "w": "PsExec-style movement installs a service (7045) after a network logon.",
+  "w": "7045 service installed + 4624 logon type 3 from the source. PsExec-style movement installs a service (7045) after a network logon.",
   "ar": "انتقال بأسلوب PsExec = لوجون شبكة + تثبيت سيرفس 7045.",
   "wn": {
    "1": "Those are account creation and enablement.",
@@ -570,13 +570,13 @@
   "fmt": "mc",
   "q": "Why is segmenting admin workstations (PAWs) from user workstations effective against lateral movement?",
   "o": [
-   "It encrypts all traffic",
-   "Credentials of privileged accounts are never exposed on hosts that users browse from",
-   "It removes the need for MFA",
-   "It blocks DNS"
+   "It encrypts all of the admin traffic",
+   "Admin credentials stay off user PCs",
+   "It removes the need for MFA at logon",
+   "It blocks DNS for the user segment"
   ],
   "a": 1,
-  "w": "Attackers harvest credentials from the hosts they compromise; keeping admin logons off user hosts removes that supply.",
+  "w": "Credentials of privileged accounts are never exposed on hosts that users browse from. Attackers harvest credentials from the hosts they compromise; keeping admin logons off user hosts removes that supply.",
   "ar": "المهاجم بيسحب الباسوردات من الأجهزة اللي بيخترقها؛ فصل أجهزة الأدمن بيمنع تعرض credentials الأدمن.",
   "wn": {
    "0": "Segmentation is not encryption.",
@@ -598,13 +598,13 @@
   "fmt": "mc",
   "q": "Which location does Windows run automatically at user logon and is a common persistence spot?",
   "o": [
-   "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
-   "C:\\Windows\\Temp",
-   "HKLM\\SYSTEM\\Select",
-   "C:\\PerfLogs"
+   "HKCU\\...\\CurrentVersion\\Run",
+   "C:\\Windows\\Temp\\startup.ini",
+   "HKLM\\SYSTEM\\Select\\Current",
+   "C:\\PerfLogs\\Admin\\logon"
   ],
   "a": 0,
-  "w": "Run keys execute at logon (T1547.001).",
+  "w": "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run. Run keys execute at logon (T1547.001).",
   "ar": "مفاتيح Run بتشتغل مع كل logon — مكان مشهور للـ persistence.",
   "wn": {
    "1": "Temp is a drop location, not an autostart.",
@@ -626,13 +626,13 @@
   "fmt": "mc",
   "q": "An attacker creates a WMI event subscription that runs a script when the system has been up for 5 minutes. Where do you look?",
   "o": [
-   "root\\subscription __EventFilter, consumer and binding objects (Sysmon 19–21)",
-   "The Startup folder",
-   "The hosts file",
-   "Prefetch only"
+   "The root\\subscription namespace",
+   "The Startup folder of the user",
+   "The hosts file of the system",
+   "The Prefetch folder of Windows"
   ],
   "a": 0,
-  "w": "WMI persistence lives in the subscription namespace; Sysmon 19/20/21 log filter, consumer and binding.",
+  "w": "root\\subscription __EventFilter, consumer and binding objects (Sysmon 19–21). WMI persistence lives in the subscription namespace; Sysmon 19/20/21 log filter, consumer and binding.",
   "ar": "الـ persistence عن طريق WMI بيبان في root\\subscription وSysmon 19-21.",
   "wn": {
    "1": "WMI subscriptions do not use the Startup folder.",
@@ -654,13 +654,13 @@
   "fmt": "mc",
   "q": "On Linux, which file change is a classic way to keep SSH access after the password is reset?",
   "o": [
-   "Adding a key to ~/.ssh/authorized_keys",
-   "Editing /etc/hostname",
-   "Changing the MOTD",
-   "Deleting /tmp"
+   "A key in ~/.ssh/authorized_keys",
+   "A new name in /etc/hostname file",
+   "A changed text in /etc/motd file",
+   "An empty /tmp folder after a boot"
   ],
   "a": 0,
-  "w": "An added public key keeps access regardless of password changes.",
+  "w": "Adding a key to ~/.ssh/authorized_keys. An added public key keeps access regardless of password changes.",
   "ar": "إضافة مفتاح في authorized_keys بيخلي الدخول شغال حتى بعد تغيير الباسورد.",
   "wn": {
    "1": "Hostname changes do not grant access.",
@@ -682,13 +682,13 @@
   "fmt": "mc",
   "q": "PowerShell runs with -enc and a long Base64 string. What should the analyst do first?",
   "o": [
-   "Decode it in a safe tool and read the command",
+   "Decode it safely and read it",
    "Run it again to see what it does",
    "Ignore it — encoding is normal",
    "Delete the PowerShell executable"
   ],
   "a": 0,
-  "w": "Decode safely (never execute) to learn intent; Script Block Logging (4104) often has the decoded text too.",
+  "w": "Decode it in a safe tool and read the command. Decode safely (never execute) to learn intent; Script Block Logging (4104) often has the decoded text too.",
   "ar": "فك الـ Base64 في أداة آمنة واقرا الأمر — ومتشغلوش. وشوف 4104.",
   "wn": {
    "1": "Running untrusted code spreads the infection.",
@@ -710,13 +710,13 @@
   "fmt": "mc",
   "q": "Event 1102 appears on a server at 02:14 with no change ticket. What does it mean, and what does it not prove?",
   "o": [
-   "The Security log was cleared; it does not show what was in the log before",
+   "The log was cleared; not what was in it",
    "A user logged on; it proves the password was stolen",
    "A service was installed; it proves persistence",
    "The firewall was disabled; it proves exfiltration"
   ],
   "a": 0,
-  "w": "1102 proves clearing happened (and by whom); the cleared contents must come from forwarded copies in the SIEM.",
+  "w": "The Security log was cleared; it does not show what was in the log before. 1102 proves clearing happened (and by whom); the cleared contents must come from forwarded copies in the SIEM.",
   "ar": "1102 معناها اللوج اتمسح ومين مسحه؛ المحتوى القديم لازم تجيبه من نسخة الـ SIEM.",
   "wn": {
    "1": "Logons are 4624.",
@@ -738,13 +738,13 @@
   "fmt": "mc",
   "q": "Which detection idea survives an attacker renaming rundll32.exe to update.exe?",
   "o": [
-   "Match on the PE OriginalFileName/Description instead of the process name",
+   "Match on the PE OriginalFileName",
    "Match on the file name rundll32.exe",
    "Match on the folder C:\\Windows\\System32 only",
    "Match on the parent being explorer.exe"
   ],
   "a": 0,
-  "w": "Renaming changes the file name but not the embedded version info; Sysmon logs OriginalFileName.",
+  "w": "Match on the PE OriginalFileName/Description instead of the process name. Renaming changes the file name but not the embedded version info; Sysmon logs OriginalFileName.",
   "ar": "تغيير الاسم مابيغيرش الـ OriginalFileName جوه الملف — اعتمد عليه.",
   "wn": {
    "1": "The renamed copy no longer matches the name.",
@@ -766,13 +766,13 @@
   "fmt": "mc",
   "q": "An EDR sensor stops sending heartbeats right after a user-launched tool calls WerFaultSecure against the sensor PID. Which tactic is this?",
   "o": [
-   "Defense impairment (security tool tampering)",
-   "Collection",
-   "Initial access",
+   "Defense impairment",
+   "Collection of data",
+   "Initial access to the PC",
    "Exfiltration over C2"
   ],
   "a": 0,
-  "w": "Suspending or killing the security agent is tool tampering.",
+  "w": "Defense impairment (security tool tampering). Suspending or killing the security agent is tool tampering.",
   "ar": "تجميد الـ EDR = تعطيل أدوات الحماية (defense impairment).",
   "wn": {
    "1": "Collection gathers data of interest.",
@@ -794,13 +794,13 @@
   "fmt": "order",
   "q": "Put the containment steps for a compromised admin account in the best order.",
   "o": [
-   "Isolate affected hosts → disable the account and revoke sessions → reset credentials and rotate secrets it could read → monitor for re-entry",
-   "Reset the password → wait a week → isolate hosts",
+   "Isolate hosts → disable account → rotate secrets → watch",
+   "Reset the password → wait a week → isolate the hosts → watch",
    "Delete the account → reimage everything → then scope",
-   "Announce on all-staff chat → then isolate"
+   "Announce it to all staff → isolate the hosts → rotate secrets"
   ],
   "a": 0,
-  "w": "Stop movement first, cut the identity, rotate exposed secrets, then watch for the attacker trying again.",
+  "w": "Isolate affected hosts → disable the account and revoke sessions → reset credentials and rotate secrets it could read → monitor for re-entry. Stop movement first, cut the identity, rotate exposed secrets, then watch for the attacker trying again.",
   "ar": "اعزل الأجهزة، اقفل الحساب والجلسات، غيّر الباسوردات والأسرار، وبعدين راقب أي رجوع.",
   "wn": {
    "1": "Waiting lets the attacker continue.",
@@ -823,13 +823,13 @@
   "fmt": "mc",
   "q": "Which defensive record proves a vulnerability scan came from the approved scanner and not an attacker?",
   "o": [
-   "A change record or scan schedule naming the scanner IP and window",
+   "A scan schedule with the scanner IP",
    "The scan used many ports",
    "The source IP is in the 10.0.0.0/8 range",
    "The user agent says 'scanner'"
   ],
   "a": 0,
-  "w": "Authorisation is proven by records, not by traffic features anyone can fake.",
+  "w": "A change record or scan schedule naming the scanner IP and window. Authorisation is proven by records, not by traffic features anyone can fake.",
   "ar": "التصريح بيتثبت بتذكرة أو جدول فيه IP الماسح والوقت — مش بشكل الترافيك.",
   "wn": {
    "1": "Attackers scan many ports too.",
@@ -851,13 +851,13 @@
   "fmt": "mc",
   "q": "Which data shows an MFA fatigue attack?",
   "o": [
-   "Many MFA push denials for one user followed by one approval and a sign-in from a new IP",
+   "Many push denials, then one approval",
    "One failed password and no MFA prompt",
    "A password change by the help desk",
    "A new device enrolled by IT"
   ],
   "a": 0,
-  "w": "Repeated push prompts then an approval and an unfamiliar sign-in is the fatigue pattern.",
+  "w": "Many MFA push denials for one user followed by one approval and a sign-in from a new IP. Repeated push prompts then an approval and an unfamiliar sign-in is the fatigue pattern.",
   "ar": "طلبات MFA كتير مرفوضة وبعدين موافقة ولوجين من IP جديد = MFA fatigue.",
   "wn": {
    "1": "No prompt means no fatigue.",
@@ -879,13 +879,13 @@
   "fmt": "mc",
   "q": "Which defence breaks most NTLM relay attacks against LDAP and SMB?",
   "o": [
-   "Enforcing SMB signing and LDAP signing/channel binding",
-   "Longer passwords",
-   "Disabling DNS",
-   "Daily reboots"
+   "SMB and LDAP signing",
+   "Longer user passwords",
+   "DNS switched off at night",
+   "Daily reboots of the DC"
   ],
   "a": 0,
-  "w": "Signing and channel binding bind the session to the original client so a relayed authentication fails.",
+  "w": "Enforcing SMB signing and LDAP signing/channel binding. Signing and channel binding bind the session to the original client so a relayed authentication fails.",
   "ar": "SMB signing و LDAP signing/channel binding بيخلوا الـ relay يفشل.",
   "wn": {
    "1": "Relay never cracks the password.",
@@ -908,13 +908,13 @@
   "fmt": "mc",
   "q": "Outbound TCP from a jump host to an external IP on 5443, while the same host opens RDP to a domain controller, suggests:",
   "o": [
-   "A reverse port-forwarding tunnel (e.g. HTran) bridging the attacker to internal RDP",
-   "A normal patch download",
-   "NTP drift",
-   "A printer driver update"
+   "A reverse tunnel to internal RDP",
+   "A normal patch download at night",
+   "A clock that drifts from its NTP server",
+   "A driver update of a printer"
   ],
   "a": 0,
-  "w": "Two linked legs — outbound to the internet and inbound-style RDP to an internal host — is a relay or tunnel.",
+  "w": "A reverse port-forwarding tunnel (e.g. HTran) bridging the attacker to internal RDP. Two linked legs — outbound to the internet and inbound-style RDP to an internal host — is a relay or tunnel.",
   "ar": "اتصال برا على بورت غريب ومع نفس الوقت RDP للـ DC = نفق بيوصل المهاجم للداخل.",
   "wn": {
    "1": "Patches use known update services over 443.",
@@ -965,13 +965,13 @@
   "fmt": "mc",
   "q": "What makes a lessons-learned review useful rather than a blame session?",
   "o": [
-   "Concrete actions with owners and dates for detection, process and control gaps",
+   "Actions with an owner and a date",
    "Naming the analyst who missed the alert",
    "Deleting the case notes",
    "Skipping it if the incident was small"
   ],
   "a": 0,
-  "w": "The output is improvements with owners; blame discourages reporting.",
+  "w": "Concrete actions with owners and dates for detection, process and control gaps. The output is improvements with owners; blame discourages reporting.",
   "ar": "الدروس المستفادة لازم تطلع إجراءات بمسؤولين ومواعيد — مش لوم.",
   "wn": {
    "1": "Blame hides future mistakes.",
@@ -993,13 +993,13 @@
   "fmt": "mc",
   "q": "A WAF blocks a SQL injection attempt, but the web log shows the same payload returned 200 on a second URL the WAF does not cover. What do you check next?",
   "o": [
-   "The database and application logs for that second URL's query and response size",
-   "Nothing — the WAF blocked it",
-   "The user's antivirus",
-   "The email gateway"
+   "Database and application logs of that URL",
+   "Nothing: the WAF has already blocked the attack",
+   "The antivirus of the user who reported it",
+   "The logs of the mail gateway for that hour"
   ],
   "a": 0,
-  "w": "One block does not mean the attack failed everywhere; verify impact where it got through.",
+  "w": "The database and application logs for that second URL's query and response size. One block does not mean the attack failed everywhere; verify impact where it got through.",
   "ar": "البلوك في مكان مايعنيش إن الهجوم فشل في مكان تاني — اتأكد من الـ URL التاني.",
   "wn": {
    "1": "Only one path was blocked.",
@@ -1022,13 +1022,13 @@
   "fmt": "mc",
   "q": "An attacker adds their key to a privileged account's msDS-KeyCredentialLink. What is this, and what event helps?",
   "o": [
-   "Shadow credentials; 5136 directory change on that attribute",
+   "Shadow credentials; 5136",
    "Kerberoasting; 4769",
    "Password spraying; 4625",
    "Golden ticket; 4672 only"
   ],
   "a": 0,
-  "w": "Writing KeyCredentialLink allows PKINIT logon as the account; 5136 logs the attribute change.",
+  "w": "Shadow credentials; 5136 directory change on that attribute. Writing KeyCredentialLink allows PKINIT logon as the account; 5136 logs the attribute change.",
   "ar": "تعديل msDS-KeyCredentialLink = shadow credentials، وبيبان في 5136.",
   "wn": {
    "1": "Kerberoasting requests service tickets.",
@@ -1050,13 +1050,13 @@
   "fmt": "mc",
   "q": "Why should detections for living-off-the-land binaries (LOLBins) focus on command lines and parents rather than the binary alone?",
   "o": [
-   "The binaries are signed, built-in and used legitimately every day",
-   "They cannot be logged",
-   "They only run on Linux",
-   "They never touch the network"
+   "The files are signed and used every day",
+   "The files cannot be logged by Windows",
+   "The files exist only on Linux servers",
+   "The files never start a network connection"
   ],
   "a": 0,
-  "w": "mshta, certutil and rundll32 are normal tools; misuse shows in arguments and lineage.",
+  "w": "The binaries are signed, built-in and used legitimately every day. mshta, certutil and rundll32 are normal tools; misuse shows in arguments and lineage.",
   "ar": "أدوات LOLBins موقعة وطبيعية — الإساءة بتبان في الأوامر والـ parent.",
   "wn": {
    "1": "Sysmon logs them fine.",
@@ -1108,13 +1108,13 @@
   "fmt": "mc",
   "q": "Which is the defender's best use of the scanning techniques attackers use?",
   "o": [
-   "Scan your own estate regularly to find exposed services before attackers do",
+   "Scan your own networks regularly",
    "Scan competitors' networks",
    "Disable logging during scans",
    "Scan only once a year"
   ],
   "a": 0,
-  "w": "Authorised, regular scanning of your own assets reduces exposure.",
+  "w": "Scan your own estate regularly to find exposed services before attackers do. Authorised, regular scanning of your own assets reduces exposure.",
   "ar": "افحص شبكتك بانتظام وبتصريح علشان تلاقي الخدمات المكشوفة قبل المهاجم.",
   "wn": {
    "1": "Scanning others without permission is illegal.",

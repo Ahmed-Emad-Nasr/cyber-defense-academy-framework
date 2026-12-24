@@ -13,15 +13,15 @@
     if(get("dhikr:off"))return;
     if(document.hidden||Date.now()-last<GAP||typeof window.onbeforeunload==="function"||/exam/i.test(location.hash)){setTimeout(show,30000);return}
     var d=L[i++%L.length];set("dhikr:last",String(Date.now()));
-    var box=el("aside","position:fixed;left:16px;bottom:"+(innerWidth<800?"76px":"16px")+";z-index:9000;width:min(320px,calc(100vw - 32px));padding:14px 16px;background:#101010;color:#fff;border:1px solid #363636;border-top:2px solid #bc002d;box-shadow:0 8px 30px rgba(0,0,0,.45);text-align:center");
+    var box=el("aside","position:fixed;left:16px;bottom:"+(innerWidth<800?"76px":"16px")+";z-index:9000;width:min(320px,calc(100vw - 32px));padding:14px 16px;background:#1a1e3d;color:#fff;border:1px solid #3a427a;border-top:3px solid #a78bfa;box-shadow:0 8px 30px rgba(0,0,0,.45);text-align:center");
     box.dir="rtl";box.lang="ar";box.setAttribute("aria-label","ذِكر");
-    box.appendChild(el("div","font:700 12px system-ui,sans-serif;color:#00f0ff",d.label));
+    box.appendChild(el("div","font:700 12px system-ui,sans-serif;color:#2be4f5",d.label));
     box.appendChild(el("p","font:400 20px/2 Amiri,'Traditional Arabic',Tahoma,serif;margin:8px 0 2px",d.text));
-    box.appendChild(el("div","font:12px system-ui,sans-serif;color:#bdbdbd",d.source));
+    box.appendChild(el("div","font:12px system-ui,sans-serif;color:#b7bde2",d.source));
     var row=el("div","display:flex;gap:8px;justify-content:center;margin-top:10px"),timer;
     function close(){clearTimeout(timer);box.remove();setTimeout(show,GAP)}
     [["إغلاق",close],["لا تظهر مرة أخرى",function(){set("dhikr:off","1");clearTimeout(timer);box.remove()}]].forEach(function(a){
-      var b=el("button","font:13px system-ui,sans-serif;min-height:36px;padding:6px 14px;background:none;color:#fff;border:1px solid #363636;cursor:pointer",a[0]);
+      var b=el("button","font:13px system-ui,sans-serif;min-height:36px;padding:6px 14px;background:none;color:#fff;border:1px solid #3a427a;cursor:pointer",a[0]);
       b.type="button";b.onclick=a[1];row.appendChild(b)});
     box.appendChild(row);document.body.appendChild(box);
     function arm(){timer=setTimeout(close,15000)}

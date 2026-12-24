@@ -21,7 +21,7 @@ const summary = [...groups].map(([g, hs]) => ({ g, n: hs.length, cols: MATRIX_SO
 const totalGaps = summary.reduce((a, s) => a + s.cols.reduce((x, c) => x + c.gap, 0), 0);
 const det = detectionCoverage(data, reg);
 const covered = det.grid.reduce((a, t) => a + t.techniques.filter(x => x.rules).length, 0), totalTech = new Set(det.grid.flatMap(t => t.techniques.map(x => x.id))).size;
-const heat = (n: number) => (n === 0 ? "var(--panel)" : n === 1 ? "rgba(163,234,42,.25)" : n <= 3 ? "rgba(163,234,42,.5)" : "rgba(163,234,42,.85)");
+const heat = (n: number) => (n === 0 ? "var(--panel)" : n === 1 ? "rgba(43,228,245,.25)" : n <= 3 ? "rgba(43,228,245,.5)" : "rgba(43,228,245,.85)");
 const assetDet = m.rows.filter(r => r.type === "host").map(r => ({ r, rules: det.byAsset.get(r.id)?.size ?? 0 }));
 const blind = assetDet.filter(x => x.rules === 0 && (x.r.criticality === "critical" || x.r.exposure === "internet")).sort((a, b) => b.r.risk - a.r.risk);
 const detByClass = new Map<string, { n: number; with: number }>(); for (const x of assetDet) { const s = detByClass.get(x.r.cls) ?? detByClass.set(x.r.cls, { n: 0, with: 0 }).get(x.r.cls)!; s.n++; if (x.rules) s.with++; }

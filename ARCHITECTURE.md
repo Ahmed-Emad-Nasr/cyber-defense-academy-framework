@@ -317,6 +317,8 @@ flowchart LR
 
 ## 23 December 2026: site bar, learning pages, full cases, offline v2
 
+- **Look** `legacy/assets/cyber.css` is loaded last on every page except the classic CaseDesk. Read it from the top: tokens (`--cy-*` colours, `--s-*` severity, `--r1`/`--r2` corners, `--sec` the colour of the site area), then type, cards, buttons, tables, each page type, icons, and SentinelDesk at the end. Change a colour in the tokens, not in a component. The light theme is one block of the same tokens. `legacy/assets/practice.css` holds the layout of SentinelDesk and uses the `--px-*` tokens at its top. The classic CaseDesk keeps its own variables in `legacy/investigations.template.html` with the same values. Titles use Chakra Petch (`legacy/assets/fonts/`, SIL OFL, licence next to the files).
+- **Area colour** `areaOf()` in `src/lib/nav/index.ts` puts `data-area` on the site bar (learn, practise, soc, ref); `cyber.css` reads it with `:has()` and sets `--sec`. A new page gets its colour when it is listed in `GROUPS` or matches a rule in `SUB`.
 - **Site bar** `src/lib/nav/index.ts` holds the menus. `scripts/build.ts` puts the bar and the phone tab bar on every page except SentinelDesk and the classic CaseDesk; styles in `legacy/assets/nav.css`, behaviour in `legacy/assets/site-nav.js`. Entity pages carry a short bar that the script fills.
 - **Learning pages** `path.html`, `glossary.html`, `commands.html`, `challenges.html` are static Astro pages built from `data/learn/*.json` (words, commands, challenges, goals: taken from the slide decks). `legacy/assets/learn.js` adds search, flashcards and progress (`localStorage "soc-labs-path"`).
 - **Full cases** `cases.html` and `casefile/<operation>.html` come from `data/cases/*.json`: every category that starts with "Operation" becomes one page (`src/lib/nav/casefiles.ts`, `src/components/CaseView.astro`). New cases live in `data/cases/casedesk_ops.json`; run `npm run migrate:scenarios` after a change so that hosts, accounts and indicators exist in the company model.
@@ -324,3 +326,9 @@ flowchart LR
 - **Pictures** stay as base64 bundles in `legacy/imgs/m*.js`; the build unpacks them to `imgs/q/*.webp`.
 - **Question bank** is written in two compact files, questions first and explanations second (`src/lib/qbank/pack.ts`).
 - **Service worker** small shell on install, the other files in the background when the connection allows it, unchanged files copied from the old cache on an update. `assets/offline-files.json` has a hash for each file; `offline.html` and `offline-server.cjs --check` use it.
+
+## 24 December 2026: question repair and two new modules
+
+- **Modules** are listed in `src/lib/modules.ts` (1 to 12, 14, 15). 14 is Incident Handling (SEC504), 15 is Digital Forensics (eCDFP, 67 sessions). 13 is the question bank of the Google Forms (alerts and authored questions); it lives in `data/questions` and `data/cases`. To add a module: write `data/practice/mN.json`, add N to that file, to the list in `legacy/assets/study.js`, to `META` in `legacy/index.html` and to `PARTS` and `NEXT` in `src/pages/path.astro`.
+- **Repair:** 1,769 key-term questions had the same wrong options and answer since 15 December. All of them have their own options and answer again. In 1,365 "What does … mean" questions the note under a wrong option named the wrong term; the notes are built again from the definitions.
+- **Same questions as the Google Forms** (`forms.json`, 24 December). Set IDs and the order of the old questions did not change, so the progress of the students stays.

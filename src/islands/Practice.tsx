@@ -45,7 +45,7 @@ function mirror(kind: string, target: string, extra: Record<string, unknown> = {
 }
 
 /* ------------------------------------------------------------------ helpers */
-const SEVC: Record<string, string> = { LOW: "#22c55e", MEDIUM: "#eab308", HIGH: "#f97316", CRITICAL: "#ef4444" };
+const SEVC: Record<string, string> = { LOW: "#46d69a", MEDIUM: "#ffd04a", HIGH: "#ff9142", CRITICAL: "#ff5468" };
 const sevName = (s: string) => s.charAt(0) + s.slice(1).toLowerCase();
 const pad = (n: number) => String(n).padStart(2, "0");
 const fmt = (iso: string) => { const d = new Date(iso); return `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}-${pad(d.getUTCDate())} ${pad(d.getUTCHours())}:${pad(d.getUTCMinutes())}:${pad(d.getUTCSeconds())}`; };
@@ -88,14 +88,14 @@ function Summary({ a }: { a: PAlert }) {
     <details class="px-panel" open><summary><b>Case summary</b> <span class="px-sub">generated from the company model</span></summary>
       <p class="px-sub">{sm.h}</p>
       <dl class="px-dl">
-        {sm.who?.length > 0 && <><dt>Who :</dt><dd>{sm.who.map((x: any[]) => <div>{link(x)} <span class="px-sub">{x[2]}</span></div>)}</dd></>}
-        {sm.where?.length > 0 && <><dt>Where :</dt><dd>{sm.where.map((x: any[]) => <div>{link(x)} <span class="px-sub">{x[2]}</span></div>)}</dd></>}
-        {sm.impact?.services?.length > 0 && <><dt>Business impact :</dt><dd>{sm.impact.services.map((x: any[]) => <div>{link(x)} <span class="px-sub">{x[2]}</span></div>)}{sm.impact.data && <div>Data: {sm.impact.data}</div>}</dd></>}
-        {sm.ev?.have?.length > 0 && <><dt>Evidence available :</dt><dd><ul>{sm.ev.have.map((x: string) => <li>{x}</li>)}</ul>{sm.ev.miss?.length > 0 && <p class="warn">Missing: {sm.ev.miss.join(" · ")}</p>}</dd></>}
-        {sm.act?.length > 0 && <><dt>Next steps :</dt><dd><ol>{sm.act.map((x: string) => <li>{x}</li>)}</ol></dd></>}
-        {sm.pb && <><dt>Playbook :</dt><dd>{sm.pb}</dd></>}
-        {sm.sla && <><dt>SLA :</dt><dd>{typeof sm.sla === "string" ? sm.sla : <>{sm.sla.minutes ? <b>{sm.sla.minutes >= 60 ? `${sm.sla.minutes / 60} h` : `${sm.sla.minutes} min`}</b> : null} {sm.sla.basis ?? ""}{sm.sla.shift ? <span class="px-sub"> · {sm.sla.shift}</span> : null}{Array.isArray(sm.sla.lead) && sm.sla.lead[1] ? <span class="px-sub"> · shift lead {sm.sla.lead[1]}</span> : null}</>}</dd></>}
-        {sm.rel?.records?.length > 0 && <><dt>Related :</dt><dd>{sm.rel.records.slice(0, 5).map((x: any[]) => <div>{link(x)} <span class="px-sub">{x[2]}</span></div>)}</dd></>}
+        {sm.who?.length > 0 && <><dt>Who</dt><dd>{sm.who.map((x: any[]) => <div>{link(x)} <span class="px-sub">{x[2]}</span></div>)}</dd></>}
+        {sm.where?.length > 0 && <><dt>Where</dt><dd>{sm.where.map((x: any[]) => <div>{link(x)} <span class="px-sub">{x[2]}</span></div>)}</dd></>}
+        {sm.impact?.services?.length > 0 && <><dt>Business impact</dt><dd>{sm.impact.services.map((x: any[]) => <div>{link(x)} <span class="px-sub">{x[2]}</span></div>)}{sm.impact.data && <div>Data: {sm.impact.data}</div>}</dd></>}
+        {sm.ev?.have?.length > 0 && <><dt>Evidence available</dt><dd><ul>{sm.ev.have.map((x: string) => <li>{x}</li>)}</ul>{sm.ev.miss?.length > 0 && <p class="warn">Missing: {sm.ev.miss.join(" · ")}</p>}</dd></>}
+        {sm.act?.length > 0 && <><dt>Next steps</dt><dd><ol>{sm.act.map((x: string) => <li>{x}</li>)}</ol></dd></>}
+        {sm.pb && <><dt>Playbook</dt><dd>{sm.pb}</dd></>}
+        {sm.sla && <><dt>SLA</dt><dd>{typeof sm.sla === "string" ? sm.sla : <>{sm.sla.minutes ? <b>{sm.sla.minutes >= 60 ? `${sm.sla.minutes / 60} h` : `${sm.sla.minutes} min`}</b> : null} {sm.sla.basis ?? ""}{sm.sla.shift ? <span class="px-sub"> · {sm.sla.shift}</span> : null}{Array.isArray(sm.sla.lead) && sm.sla.lead[1] ? <span class="px-sub"> · shift lead {sm.sla.lead[1]}</span> : null}</>}</dd></>}
+        {sm.rel?.records?.length > 0 && <><dt>Related</dt><dd>{sm.rel.records.slice(0, 5).map((x: any[]) => <div>{link(x)} <span class="px-sub">{x[2]}</span></div>)}</dd></>}
       </dl>
     </details>
   );
@@ -195,10 +195,10 @@ export function PracticeApp({ P, soc }: { P: any; soc: any }) {
   return (
     <div class="px">
       <aside class={"px-side" + (navOpen ? " open" : "")}>
-        <div class="px-brand"><span class="px-logo" aria-hidden="true">◈</span><div><b>SentinelDesk</b><small>SOC practice range</small></div></div>
+        <div class="px-brand"><span class="px-logo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 20 6v6c0 5-3.4 8.3-8 9.8C7.4 20.3 4 17 4 12V6z"/><path d="M7.5 12h2.3l1.5-3.5 2.2 6 1.4-2.5h1.6"/></svg></span><div><b>SentinelDesk</b><small>SOC practice range</small></div></div>
         <button class="px-burger" aria-label="Menu" aria-expanded={navOpen} onClick={() => setNavOpen(!navOpen)}>☰</button>
         <button class="px-go" onClick={() => setGoOpen(true)} aria-haspopup="dialog"><span>Go to…</span><kbd>Ctrl K</kbd></button>
-        <nav aria-label="SentinelDesk">{NAV.map(([v, l, d]) => { const g = groupOf(v); const hidden = !!v && fold.includes(g) && cur !== v; return !v ? <button class="px-navh" aria-expanded={!fold.includes(l)} onClick={() => toggleFold(l)}><span>{l}</span><span aria-hidden="true">{fold.includes(l) ? "+" : "−"}</span></button> : hidden ? null : <a href={"#" + v} class={cur === v ? "on" : ""} aria-current={cur === v ? "page" : undefined} onClick={() => setNavOpen(false)}><Ico d={d} /><span>{l}</span></a>; })}</nav>
+        <nav aria-label="SentinelDesk">{NAV.map(([v, l, d]) => { const g = groupOf(v); const hidden = !!v && fold.includes(g) && cur !== v; return !v ? <button class="px-navh" data-g={l} aria-expanded={!fold.includes(l)} onClick={() => toggleFold(l)}><span>{l}</span><span aria-hidden="true">{fold.includes(l) ? "+" : "−"}</span></button> : hidden ? null : <a href={"#" + v} data-g={g} class={cur === v ? "on" : ""} aria-current={cur === v ? "page" : undefined} onClick={() => setNavOpen(false)}><Ico d={d} /><span>{l}</span></a>; })}</nav>
         <div class="px-train"><details><summary>More practice</summary><a href={(w.CDA_ROOT ?? "") + "qbank.html"}>Question bank</a><a href={(w.CDA_ROOT ?? "") + "investigations.html?classic=1#shift"}>Mock shift (classic CaseDesk)</a><a href={(w.CDA_ROOT ?? "") + "investigations.html?classic=1"}>Classic CaseDesk</a></details><details><summary>Advanced consoles</summary>{[["TIP · feeds, STIX & MISP", "tip.html"], ["SOC dashboards & wall", "soc/dashboards.html"], ["ITSM tickets", "soc/itsm.html"], ["Identity console", "soc/identity.html"], ["Detection engineering", "detections.html"], ["CMDB & vulnerabilities", "cmdb.html"]].map(([l, h]) => <a href={(w.CDA_ROOT ?? "") + h}>{l}</a>)}</details><p class="px-credit">Built by <a href="https://ahmed-emad-nasr.github.io/ahmed.dev/" target="_blank" rel="author noopener">Ahmed Emad Nasr</a> · <a href="https://github.com/Ahmed-Emad-Nasr/cyber-defense-academy-framework" target="_blank" rel="noopener">Source</a></p></div>
         <a class="px-exit" href={(w.CDA_ROOT ?? "") + "index.html"}>← Back to the academy</a>
       </aside>
@@ -215,7 +215,7 @@ export function PracticeApp({ P, soc }: { P: any; soc: any }) {
           </label>
           {scen && !scen.queue && <ShiftClock scen={scen} st={st} save={save} simNow={simNow} />}
           <span class="px-grow" />
-          <a class="coffee-btn" href={(w.CDA_ROOT ?? "") + "support.html"} style="display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 14px;border-radius:999px;background:#FFDD00;color:#000;font:700 13px system-ui,sans-serif;text-decoration:none;white-space:nowrap;flex:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 11h1a3 3 0 0 1 0 6h-1M8 3v3M12 3v3"/></svg>Buy me a coffee</a>
+          <a class="px-coffee" href={(w.CDA_ROOT ?? "") + "support.html"}><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 11h1a3 3 0 0 1 0 6h-1M8 3v3M12 3v3"/></svg>Buy me a coffee</a>
           <span class="px-pts" title="Points collected">★ {points} pts</span>
           <button class="px-lang" onClick={() => save(s => ({ ...s, lang: s.lang === "ar" ? "en" : "ar" }))} aria-pressed={st.lang === "ar"} title="Show Arabic explanations next to the English">{st.lang === "ar" ? "EN + عربي ✓" : "عربي"}</button>
           <span class="px-user" title="Analyst">{me()}</span>
@@ -288,11 +288,11 @@ function AlertDetails({ a, P }: { a: PAlert; P: any }) {
   const extra = a.f.filter(([k]) => !/^(datasource|timestamp)$/i.test(k));
   return (
     <dl class="px-dl">
-      {rows.map(([k, v]) => <><dt>{k} :</dt><dd>{v}</dd></>)}
-      {a.mitre.length > 0 && <><dt>MITRE ATT&amp;CK :</dt><dd>{a.mitre.map(t => <span class="px-chip" title={P.attack[t]}>{t}</span>)}</dd></>}
-      {a.l1 && <><dt>L1 Note :</dt><dd>{a.l1}</dd></>}
-      {extra.map(([k, v]) => <><dt>{label(k)} :</dt><dd class="px-mono">{v}</dd></>)}
-      <dt>Log Source :</dt><dd>{fieldOf(a, /^datasource$/i)}</dd>
+      {rows.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}
+      {a.mitre.length > 0 && <><dt>MITRE ATT&amp;CK</dt><dd>{a.mitre.map(t => <span class="px-chip" title={P.attack[t]}>{t}</span>)}</dd></>}
+      {a.l1 && <><dt>L1 note</dt><dd>{a.l1}</dd></>}
+      {extra.map(([k, v]) => <><dt>{label(k)}</dt><dd class="px-mono">{v}</dd></>)}
+      <dt>Log source</dt><dd>{fieldOf(a, /^datasource$/i)}</dd>
     </dl>
   );
 }
@@ -310,14 +310,21 @@ function Monitoring({ visible, st, take, tab, P, scen, simNow, soc }: any) {
   useEffect(() => setPage(1), [ch, q, sev, type, lvl]);
   const LV_ORDER = ["Fresher", "L1", "Easy", "L2", "Medium", "L3", "Hard"]; const levels = [...new Set((visible as PAlert[]).map(a => a.diff).filter(Boolean))].sort((x, y) => LV_ORDER.indexOf(x) - LV_ORDER.indexOf(y));
   const count = (c: string) => (visible as PAlert[]).filter(a => c === "main" ? !st.owned[a.k] && !st.closed[a.k] : c === "investigation" ? st.owned[a.k] && !st.closed[a.k] : st.closed[a.k]).length;
+  /* the bar counts the alerts of this tab, before the severity filter, so it can be used as the filter */
+  const inTab = (visible as PAlert[]).filter(a => ch === "main" ? !st.owned[a.k] && !st.closed[a.k] : ch === "investigation" ? st.owned[a.k] && !st.closed[a.k] : st.closed[a.k]);
+  const bySev = ["CRITICAL", "HIGH", "MEDIUM", "LOW"].map(s => [s, inTab.filter(a => a.sev === s).length] as [string, number]);
   return (
     <section>
+      {inTab.length > 0 && <div class="qp">
+        <div class="qp-n"><b>{inTab.length}</b><span>{ch === "main" ? "alerts waiting" : ch === "investigation" ? "cases in your hands" : "alerts closed"}</span></div>
+        <div class="qp-bar" role="group" aria-label="Filter by severity">{bySev.filter(x => x[1]).map(([s, n]) => <button type="button" aria-pressed={sev === s} class={sev && sev !== s ? "dim" : ""} style={`--w:${Math.max(n, inTab.length * 0.12).toFixed(1)};--c:var(--s-${{ CRITICAL: "crit", HIGH: "high", MEDIUM: "med", LOW: "low" }[s]})`} onClick={() => setSev(sev === s ? "" : s)}><i /><b>{n}</b><span>{sevName(s)}</span></button>)}</div>
+      </div>}
       <div class="px-tabs" role="tablist">
         {[["main", "Main Queue"], ["investigation", "Investigation Channel"], ["closed", "Closed Alerts"]].map(([k, l]) => <a role="tab" aria-selected={ch === k} class={ch === k ? "on" : ""} href={"#monitoring/" + k}>{l} <span class="px-count">{count(k)}</span></a>)}
       </div>
       <div class="px-panel">
         {scen && !scen.queue && !simNow && <p class="px-empty">Shift {scen.id} is ready — <b>{scen.title}</b>. {scen.blurb} Press <b>▶ Start shift</b> in the top bar; alerts arrive as the shift clock runs.</p>}
-        <div class="px-filters">
+        <div class="px-filters mon">
           <input type="search" placeholder="Search rule, EventID, host, IP…" value={q} onInput={e => setQ((e.target as HTMLInputElement).value)} aria-label="Search alerts" />
           <select value={sev} onChange={e => setSev((e.target as HTMLSelectElement).value)} aria-label="Severity"><option value="">All severities</option>{["CRITICAL", "HIGH", "MEDIUM", "LOW"].map(s => <option value={s}>{sevName(s)}</option>)}</select>
           {levels.length > 1 && <select value={lvl} onChange={e => setLvl((e.target as HTMLSelectElement).value)} aria-label="Level"><option value="">All levels</option>{levels.map(l => <option value={l}>{/^L\d$/.test(l) ? `${l} · ${l === "L1" ? "Triage" : l === "L2" ? "Investigation" : "Response"}` : l}</option>)}</select>}
@@ -326,21 +333,22 @@ function Monitoring({ visible, st, take, tab, P, scen, simNow, soc }: any) {
         </div>
         <div class="px-tw">
           <table class="px-t px-queue">
-            <thead><tr><th><span class="sr-only">Expand</span></th><th>Severity</th><th title="Severity × asset criticality from the CMDB">Risk</th><th>Date</th><th>Rule name</th><th>EventID</th><th>Type</th><th>{ch === "closed" ? "Result" : "SLA / Action"}</th></tr></thead>
+            <thead><tr><th><span class="sr-only">Expand</span></th><th>Severity</th><th title="Severity × asset criticality from the CMDB">Risk</th><th>Alert</th><th class="c-date">Date</th>{ch !== "closed" && <th>SLA</th>}<th>{ch === "closed" ? "Result" : "Action"}</th></tr></thead>
             <tbody>
               {list.slice((pg - 1) * PER, pg * PER).map((a: PAlert) => <>
-                <tr class={open[a.k] ? "open" : ""}>
+                <tr class={open[a.k] ? "open" : ""} data-sev={a.sev}>
                   <td><button class="px-ic" aria-label={open[a.k] ? "Collapse" : "Expand"} aria-expanded={!!open[a.k]} onClick={() => setOpen({ ...open, [a.k]: !open[a.k] })}><span style={{ display: "inline-block", transform: open[a.k] ? "rotate(180deg)" : "" }}><Ico d={I.chev} /></span></button></td>
-                  <td style={{ color: SEVC[a.sev] }}>{sevName(a.sev)}</td><td>{(() => { const r = rk(a); return <span class={"px-risk r-" + r.level} title={r.host ? `${r.host}: ${r.crit} criticality (CMDB)` : "No CMDB asset — medium assumed"}>{r.score}</span>; })()}</td><td class="px-nowrap">{fmt(a.t)}</td><td>{(a as any).origin && <span class="px-fo" title="Follow-on: an earlier real attack was missed or handled late">FOLLOW-ON</span>} {a.rule}</td><td>{(a as any).label ?? a.id}</td><td>{a.type}</td>
-                  <td>{ch !== "closed" && (() => { const s = slaState(a, st, nowT, soc?.alertSla, !simNow); return <span class={"px-sla" + (s.breached ? " late" : s.started && s.left < 15 ? " soon" : "")} title={s.started ? "Time left on the company alert SLA" : "SLA budget — starts when you take ownership"}>{s.breached ? "SLA breached" : (s.started ? "" : "SLA ") + (s.left > 120 ? `${Math.round(s.left / 60)} h` : `${s.left} min`)}</span>; })()} {ch === "main" ? <button class="px-ic" title="Take ownership" aria-label={`Take ownership of ${a.id}`} onClick={() => take(a.k)}><Ico d={I.own} /></button>
-                    : ch === "investigation" ? <a class="px-ic" title="Open case" aria-label={`Open case for ${a.id}`} href={"#case/" + encodeURIComponent(a.k)}><Ico d={I.case} /></a>
+                  <td data-l="Severity"><span class="sv" data-s={a.sev}>{sevName(a.sev)}</span></td><td data-l="Risk">{(() => { const r = rk(a); return <span class={"px-risk r-" + r.level} title={r.host ? `${r.host}: ${r.crit} criticality (CMDB)` : "No CMDB asset — medium assumed"}>{r.score}</span>; })()}</td><td class="qr"><b>{(a as any).origin && <span class="px-fo" title="Follow-on: an earlier real attack was missed or handled late">FOLLOW-ON</span>} {a.rule}</b><small>{a.type} <span class="qr-l">{a.diff}</span> <span class="px-mono">{(a as any).label ?? a.id}</span></small></td><td class="px-nowrap c-date" data-l="Date">{fmt(a.t)}</td>
+                  {ch !== "closed" && <td data-l="SLA">{(() => { const s = slaState(a, st, nowT, soc?.alertSla, !simNow); return <span class={"px-sla" + (s.breached ? " late" : s.started && s.left < 15 ? " soon" : "")} title={s.started ? "Time left on the company alert SLA" : "SLA budget — starts when you take ownership"}>{s.breached ? "SLA breached" : (s.started ? "" : "SLA ") + (s.left > 120 ? `${Math.round(s.left / 60)} h` : `${s.left} min`)}</span>; })()}</td>}
+                  <td>{ch === "main" ? <button class="px-take" title="Take ownership" aria-label={`Take ownership of ${a.id}`} onClick={() => take(a.k)}><Ico d={I.own} /><span>Take</span></button>
+                    : ch === "investigation" ? <a class="px-take" title="Open case" aria-label={`Open case for ${a.id}`} href={"#case/" + encodeURIComponent(a.k)}><Ico d={I.case} /><span>Open</span></a>
                     : <a href={"#case/" + encodeURIComponent(a.k)} class={"px-res " + (st.closed[a.k].correct ? "ok" : "bad")}>{st.closed[a.k].correct ? "✓ Correct" : "✗ Incorrect"} · {st.closed[a.k].points} pts</a>}</td>
                 </tr>
-                {open[a.k] && <tr class="px-detail"><td colSpan={8}><AlertDetails a={a} P={P} />
+                {open[a.k] && <tr class="px-detail"><td colSpan={7}><AlertDetails a={a} P={P} />
                   {ch === "main" && <button class="px-btn pri" onClick={() => take(a.k)}>Take ownership</button>}
                   {ch === "investigation" && <a class="px-btn pri" href={"#case/" + encodeURIComponent(a.k)}>Go to case</a>}</td></tr>}
               </>)}
-              {!list.length && <tr><td colSpan={8} class="px-empty">{ch === "main" ? "No open alerts in the queue." : ch === "investigation" ? "Nothing assigned to you. Take ownership of an alert in the Main Queue." : "No closed alerts yet."}</td></tr>}
+              {!list.length && <tr><td colSpan={7} class="px-empty">{ch === "main" ? "No open alerts in the queue." : ch === "investigation" ? "Nothing assigned to you. Take ownership of an alert in the Main Queue." : "No closed alerts yet."}</td></tr>}
             </tbody>
           </table>
         </div>
@@ -371,7 +379,7 @@ function Cases({ st, byK }: any) {
         <table class="px-t">
           <thead><tr><th>Case</th><th>Alert</th><th>Severity</th><th>Type</th><th>Opened</th><th>Status</th><th>Result</th></tr></thead>
           <tbody>{ks.map((k, i) => { const a: PAlert = byK.get(k), c = st.closed[k]; return (
-            <tr><td><a href={"#case/" + encodeURIComponent(k)}>CASE-{String(ks.length - i).padStart(4, "0")}</a></td><td>{a.id} · {a.rule}</td><td style={{ color: SEVC[a.sev] }}>{sevName(a.sev)}</td><td>{a.type}</td>
+            <tr><td><a href={"#case/" + encodeURIComponent(k)}>CASE-{String(ks.length - i).padStart(4, "0")}</a></td><td class="qr"><b>{a.rule}</b><small class="px-mono">{a.id}</small></td><td><span class="sv" data-s={a.sev}>{sevName(a.sev)}</span></td><td>{a.type}</td>
               <td class="px-nowrap">{st.owned[k] ? new Date(st.owned[k]).toLocaleString() : "—"}</td><td>{c ? "Closed" : "Open"}</td><td>{c ? <span class={c.correct ? "ok" : "bad"}>{c.verdict} · {c.correct ? "Correct" : "Incorrect"} · {c.points} pts</span> : <a href={"#case/" + encodeURIComponent(k)}>Continue playbook →</a>}</td></tr>); })}
             {!ks.length && <tr><td colSpan={7} class="px-empty">No cases yet. Take ownership of an alert in Monitoring, then open its case here.</td></tr>}
           </tbody>
@@ -432,7 +440,10 @@ function CaseView({ a, st, save, P, take, setToast, cd, track, byK, flag, visibl
   return (
     <section>
       <a class="px-back" href="#monitoring/investigation"><Ico d={I.back} /> Investigation Channel</a>
-      <h1 class="px-h"><span style={{ color: SEVC[a.sev] }}>●</span> {a.rule} <small class="px-sub">EventID {(a as any).label ?? a.id}</small></h1>
+      <header class="ch-case" data-sev={a.sev}>
+        <div><h1 class="px-h">{a.rule}</h1><p><span class="sv" data-s={a.sev}>{sevName(a.sev)}</span><span>EventID {(a as any).label ?? a.id}</span><span>{a.type}</span><span>{fmt(a.t)}</span></p></div>
+        <button type="button" class="st" onClick={() => document.querySelector(".px-pb, .px-caseact, .px-case .px-btn.pri")?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" })}>{closed ? (closed.correct ? "Closed, correct" : "Closed, incorrect") : owned ? `${steps.filter(s => ans[s.id]).length} of ${steps.length} steps done` : "Not assigned yet"}</button>
+      </header>
       <div class="px-case">
         <div>
           <details class="px-panel" open={!owned || !!closed}><summary><b>Alert details</b></summary><AlertDetails a={a} P={P} /></details>
@@ -849,7 +860,7 @@ function Endpoint({ soc, est, st, save, host, setToast, cd, track, scen, simNow 
               {tab === "procs" && <><thead><tr><th aria-label="Expand" /><th>Event Time</th><th>Process ID</th><th>Process Name</th><th>Parent Process</th><th>Command Line</th></tr></thead>
                 <tbody>{T.slice().sort((a: any, b: any) => b.t - a.t).slice((pg - 1) * per, pg * per).map((p: any, i: number) => { const id = "p" + p.t + i; return <>
                   <tr><td><button class="px-ic" aria-expanded={!!exp[id]} aria-label="Details" onClick={() => setExp({ ...exp, [id]: !exp[id] })}>{exp[id] ? "▾" : "▸"}</button></td><td class="px-nowrap">{fmt(new Date(p.t * 1000).toISOString())}</td><td>{p.pid}</td><td>{p.name}</td><td>{p.parent}</td><td class="px-mono edr-cl">{p.cmd}</td></tr>
-                  {exp[id] && <tr class="px-detail"><td colSpan={6}><dl class="px-dl"><dt>User :</dt><dd>{p.user}</dd><dt>Image :</dt><dd class="px-mono">{p.image}</dd><dt>Parent image :</dt><dd class="px-mono">{p.pimage}</dd>{p.hash && <><dt>Hashes :</dt><dd class="px-mono">{p.hash} <a href={"#sandbox/" + encodeURIComponent(String(p.hash).replace(/^SHA256=/, ""))}>sandbox</a> · <a href={"#ti/" + encodeURIComponent(String(p.hash).replace(/^SHA256=/, ""))}>intel</a></dd></>}{p.signed && <><dt>Signed :</dt><dd>{p.signed}</dd></>}{p.case && <><dt>From case :</dt><dd><a href={"#case/" + encodeURIComponent("CD#" + p.case)}>{p.case}</a> · verdict marker {p.st}</dd></>}<dt>Command line :</dt><dd class="px-mono">{p.cmd}</dd></dl></td></tr>}
+                  {exp[id] && <tr class="px-detail"><td colSpan={6}><dl class="px-dl"><dt>User</dt><dd>{p.user}</dd><dt>Image</dt><dd class="px-mono">{p.image}</dd><dt>Parent image</dt><dd class="px-mono">{p.pimage}</dd>{p.hash && <><dt>Hashes</dt><dd class="px-mono">{p.hash} <a href={"#sandbox/" + encodeURIComponent(String(p.hash).replace(/^SHA256=/, ""))}>sandbox</a> · <a href={"#ti/" + encodeURIComponent(String(p.hash).replace(/^SHA256=/, ""))}>intel</a></dd></>}{p.signed && <><dt>Signed</dt><dd>{p.signed}</dd></>}{p.case && <><dt>From case</dt><dd><a href={"#case/" + encodeURIComponent("CD#" + p.case)}>{p.case}</a> · verdict marker {p.st}</dd></>}<dt>Command line</dt><dd class="px-mono">{p.cmd}</dd></dl></td></tr>}
                 </>; })}</tbody></>}
               {tab === "net" && <><thead><tr><th>Event Time</th><th>Destination</th><th>Port</th><th>Process / protocol</th><th>Action</th></tr></thead><tbody>{T.slice().sort((a: any, b: any) => b.t - a.t).slice((pg - 1) * per, pg * per).map((n: any) => <tr><td class="px-nowrap">{fmt(new Date(n.t * 1000).toISOString())}</td><td class="px-mono"><a href={"#ti/" + encodeURIComponent(n.dst)}>{n.dst}</a></td><td>{n.port}</td><td>{n.proc}</td><td>{n.act}</td></tr>)}</tbody></>}
               {tab === "term" && <><thead><tr><th>Event Time</th><th>Command</th><th>User</th></tr></thead><tbody>{T.slice().sort((a: any, b: any) => b.t - a.t).slice((pg - 1) * per, pg * per).map((c: any) => <tr><td class="px-nowrap">{fmt(new Date(c.t * 1000).toISOString())}</td><td class="px-mono edr-cl">{c.cmd}</td><td>{c.user}</td></tr>)}</tbody></>}
@@ -869,7 +880,7 @@ function useTipData() {
   useEffect(() => { if (ok) return; const s = document.createElement("script"); s.src = (w.CDA_ROOT ?? "") + "assets/data/tip.js"; s.onload = () => setOk(true); document.head.appendChild(s); }, []);
   return ok ? w.CDA_TIP : null;
 }
-const TI_TYPES: [string, string, RegExp][] = [["URL", "#f59e0b", /^url$/], ["IP", "#eab308", /^ipv?6?$/], ["Hash", "#65a30d", /^(sha256|sha1|md5)$/], ["Domain", "#38bdf8", /^domain$/]];
+const TI_TYPES: [string, string, RegExp][] = [["URL", "#ff9a52", /^url$/], ["IP", "#ffd45e", /^ipv?6?$/], ["Hash", "#a5e65c", /^(sha256|sha1|md5)$/], ["Domain", "#5cc4ff", /^domain$/]];
 function ThreatIntel({ q0, cd, track }: any) {
   const tip = useTipData();
   const [q, setQ] = useState(q0 ?? ""); const [ty, setTy] = useState(""); const [page, setPage] = useState(1); const [sel, setSel] = useState<any>(null);
@@ -892,7 +903,7 @@ function ThreatIntel({ q0, cd, track }: any) {
   const PER = 15, pages = Math.max(1, Math.ceil(list.length / PER)), pg = Math.min(page, pages);
   return (
     <section>
-      <div class="ti-cards">{TI_TYPES.map(([l, c, re]) => <button class={"ti-card" + (ty === l ? " on" : "")} style={{ background: c }} onClick={() => { setTy(ty === l ? "" : l); setPage(1); }}><b>{all.filter(i => re.test(i.type)).length.toLocaleString()}</b><span>{l}</span></button>)}</div>
+      <div class="ti-cards">{TI_TYPES.map(([l, c, re]) => <button class={"ti-card" + (ty === l ? " on" : "")} aria-pressed={ty === l} style={`--c:${c}`} onClick={() => { setTy(ty === l ? "" : l); setPage(1); }}><b>{all.filter(i => re.test(i.type)).length.toLocaleString()}</b><span>{l}</span></button>)}</div>
       <div class="px-filters"><input type="search" placeholder="Search everywhere (value, defanged values accepted)" value={q} onInput={e => { setQ((e.target as HTMLInputElement).value); setPage(1); }} aria-label="Search intel" />
         <select value={ty} onChange={e => setTy((e.target as HTMLSelectElement).value)} aria-label="Type"><option value="">All types</option>{TI_TYPES.map(t => <option>{t[0]}</option>)}</select><span class="px-sub">{list.length.toLocaleString()} results</span></div>
       <div class="px-panel px-tw"><table class="px-t">
@@ -905,8 +916,8 @@ function ThreatIntel({ q0, cd, track }: any) {
       <Pager page={pg} pages={pages} set={setPage} />
       {sel && <div class="px-drawer" role="dialog" aria-label="Indicator details"><button class="px-x" onClick={() => setSel(null)} aria-label="Close">×</button>
         <h2 class="px-mono">{sel.value}</h2>
-        <dl class="px-dl"><dt>Type :</dt><dd>{sel.type}</dd><dt>Verdict :</dt><dd><span class={"ti-tag v-" + sel.verdict}>{sel.verdict}</span></dd><dt>First / last seen :</dt><dd>{fmt(sel.firstSeen)} → {fmt(sel.lastSeen)}</dd><dt>Valid until :</dt><dd>{sel.validUntil ? fmt(sel.validUntil) : "—"}</dd><dt>TLP :</dt><dd>{sel.tlp}</dd>
-          {sel.actor && <><dt>Actor :</dt><dd>{sel.actor}</dd></>}{sel.campaign && <><dt>Campaign :</dt><dd>{sel.campaign}</dd></>}<dt>Kill chain :</dt><dd>{sel.killChain ?? "—"}</dd><dt>Sources :</dt><dd>{(sel.feeds ?? []).map((f: string) => feeds.get(f) ?? f).join(", ")}</dd>{sel.desc && <><dt>Description :</dt><dd>{sel.desc}</dd></>}</dl>
+        <dl class="px-dl"><dt>Type</dt><dd>{sel.type}</dd><dt>Verdict</dt><dd><span class={"ti-tag v-" + sel.verdict}>{sel.verdict}</span></dd><dt>First / last seen</dt><dd>{fmt(sel.firstSeen)} → {fmt(sel.lastSeen)}</dd><dt>Valid until</dt><dd>{sel.validUntil ? fmt(sel.validUntil) : "—"}</dd><dt>TLP</dt><dd>{sel.tlp}</dd>
+          {sel.actor && <><dt>Actor</dt><dd>{sel.actor}</dd></>}{sel.campaign && <><dt>Campaign</dt><dd>{sel.campaign}</dd></>}<dt>Kill chain</dt><dd>{sel.killChain ?? "—"}</dd><dt>Sources</dt><dd>{(sel.feeds ?? []).map((f: string) => feeds.get(f) ?? f).join(", ")}</dd>{sel.desc && <><dt>Description</dt><dd>{sel.desc}</dd></>}</dl>
         <a class="px-btn" href={(w.CDA_ROOT ?? "") + "tip/indicator.html#" + encodeURIComponent(sel.id)}>Open in the full TIP</a> <a class="px-btn" href={"#logs/" + encodeURIComponent(`index=* "${sel.value}"`)}>Search logs</a></div>}
     </section>
   );
@@ -963,9 +974,9 @@ function EmailGateway({ est, st, save, P, open0, setToast, simNow, cd, track }: 
         <a class="px-back" href="#email"><Ico d={I.back} /> All emails</a>
         <div class="px-panel mail">
           <h1 class="px-h">{r.Subject}</h1>
-          <dl class="px-dl"><dt>From :</dt><dd>{r.SenderFromAddress}</dd><dt>To :</dt><dd>{r.RecipientEmailAddress}</dd><dt>Date :</dt><dd>{fmt(new Date(sel.t * 1000).toISOString())}</dd><dt>SMTP address :</dt><dd>{r.SenderIp ?? (box?.h.match(/\[([0-9a-f.:]+)\]/i)?.[1] ?? "—")}</dd>
-            <dt>Authentication :</dt><dd>SPF <b class={r.SPF === "pass" ? "ok" : "bad"}>{r.SPF}</b> · DKIM <b class={r.DKIM === "pass" ? "ok" : "bad"}>{r.DKIM}</b> · DMARC <b class={r.DMARC === "pass" ? "ok" : "bad"}>{r.DMARC}</b></dd>
-            <dt>Action :</dt><dd><b>{del ? "Deleted by analyst" : r.DeliveryAction}</b></dd></dl>
+          <dl class="px-dl"><dt>From</dt><dd>{r.SenderFromAddress}</dd><dt>To</dt><dd>{r.RecipientEmailAddress}</dd><dt>Date</dt><dd>{fmt(new Date(sel.t * 1000).toISOString())}</dd><dt>SMTP address</dt><dd>{r.SenderIp ?? (box?.h.match(/\[([0-9a-f.:]+)\]/i)?.[1] ?? "—")}</dd>
+            <dt>Authentication</dt><dd>SPF <b class={r.SPF === "pass" ? "ok" : "bad"}>{r.SPF}</b> · DKIM <b class={r.DKIM === "pass" ? "ok" : "bad"}>{r.DKIM}</b> · DMARC <b class={r.DMARC === "pass" ? "ok" : "bad"}>{r.DMARC}</b></dd>
+            <dt>Action</dt><dd><b>{del ? "Deleted by analyst" : r.DeliveryAction}</b></dd></dl>
           <div class="px-row"><button class="px-btn" disabled={del} onClick={() => { save((s: Store) => ({ ...s, deleted: [...s.deleted, sel.id] })); mirror("quarantine", sel.id, { note: "email deleted from mailbox" }); setToast("Email deleted from the recipient's mailbox."); }}>Delete from mailbox</button>
             {del && <button class="px-btn" onClick={() => save((s: Store) => ({ ...s, deleted: s.deleted.filter(x => x !== sel.id) }))}>Restore</button>}
             <a class="px-btn" href={"#logs/" + encodeURIComponent(`index=email SenderFromAddress="${r.SenderFromAddress}"`)}>Find similar emails</a></div>

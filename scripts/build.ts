@@ -59,7 +59,7 @@ for (const f of walk(DIST)) {
   const e = html.search(/<\/body>/i);
   fs.writeFileSync(f, html.slice(0, e) + tabsHtml(prefix, rel) + `<script defer src="${prefix}assets/site-nav.js"></script>` + html.slice(e)); barred++;
 }
-/* cyberpunk layer last in <head> on every page (the classic CaseDesk keeps its own look) */
+/* the look of the site (assets/cyber.css) goes last in <head> on every page; the classic CaseDesk has the same palette in its own template and assets/ux.css */
 let themed = 0;
 for (const f of walk(DIST)) {
   if (!f.endsWith(".html") || /(^|[\\/])investigations\.html$/.test(f)) continue;

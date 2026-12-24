@@ -9,7 +9,7 @@
   var menus = window.CDA_NAV;
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
   if (bar.hasAttribute("data-lite") && menus) groups.innerHTML = menus.map(function (g) {
-    return '<details name="cda-nav"><summary>' + esc(g.title) + '</summary><div class="cda-menu">' + g.items.map(function (i) { return '<a href="' + root + i[0] + '"><b>' + esc(i[1]) + "</b><small>" + esc(i[2]) + "</small></a>"; }).join("") + "</div></details>";
+    return '<details name="cda-nav" data-area="' + esc(g.id || "") + '"><summary>' + esc(g.title) + '</summary><div class="cda-menu">' + g.items.map(function (i) { return '<a href="' + root + i[0] + '"><b>' + esc(i[1]) + "</b><small>" + esc(i[2]) + "</small></a>"; }).join("") + "</div></details>";
   }).join("");
   var all = Array.prototype.slice.call(groups.querySelectorAll("details"));
   function phone() { return window.matchMedia("(max-width:900px)").matches; }

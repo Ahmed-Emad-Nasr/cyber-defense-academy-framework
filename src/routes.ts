@@ -5,6 +5,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { MODULE_IDS } from "./lib/modules.ts";
 
 export interface Route { path: string; target: string; title: string; group: string }
 
@@ -36,7 +37,7 @@ export function buildRoutes(): Route[] {
   /* Practice */
   add("practice", "index.html", "Practice home", "Practice");
   for (const [h, t] of [["start", "Start here"], ["exam", "Exam"], ["review", "Mistakes & review"], ["search", "Search"]] as const) add(`practice/${h}`, `index.html#/${h}`, t, "Practice");
-  for (let n = 1; n <= 12; n++) {
+  for (const n of MODULE_IDS) {
     const m = read(`practice/m${n}.json`);
     add(`practice/m/${n}`, `index.html#/m/${n}`, `Module ${n} · ${m.title}`, "Practice modules");
     m.sessions.forEach((s: any, i: number) => add(`practice/m/${n}/${i + 1}`, `index.html#/m/${n}/${i + 1}`, `Module ${n} · ${s.short} · ${s.name}`, `Module ${n} sessions`));

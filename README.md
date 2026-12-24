@@ -6,9 +6,11 @@
 
 **Live:** https://ahmed-emad-nasr.github.io/cyber-defense-academy-framework/ · **Author:** [Ahmed Emad Nasr](https://ahmed-emad-nasr.github.io/ahmed.dev/) · **Project page:** [ahmed.dev/projects/cyber-defense-academy](https://ahmed-emad-nasr.github.io/ahmed.dev/projects/cyber-defense-academy)
 
-Students work realistic alerts in **SentinelDesk**: a SIEM, EDR, email gateway, threat intelligence platform, sandbox, SOAR, firewall and ITSM that all share one fictional company, one clock and one set of logs. Decisions have consequences. A missed attack comes back as the next stage of the intrusion, and isolating an innocent server raises a complaint from the business. Around it sit a 13,000-question bank, 202 packet captures and log files, labs for DFIR, threat hunting, detection engineering and GRC, and an instructor mode for running group shifts.
+Students work realistic alerts in **SentinelDesk**: a SIEM, EDR, email gateway, threat intelligence platform, sandbox, SOAR, firewall and ITSM that all share one fictional company, one clock and one set of logs. Decisions have consequences. A missed attack comes back as the next stage of the intrusion, and isolating an innocent server raises a complaint from the business. Around it sit a 16,000-question bank, 202 packet captures and log files, labs for DFIR, threat hunting, detection engineering and GRC, and an instructor mode for running group shifts.
 
 There is no backend, no database and no account. The site is static (GitHub Pages), runs from `file://` too, and works fully offline on a computer or a phone.
+
+![SentinelDesk alert queue: 944 alerts, with a severity bar that is also the filter](docs/screenshots/sentineldesk-queue.webp)
 
 ![SentinelDesk Log Search: beginner quick filters above a Splunk-style SPL search](docs/screenshots/sentineldesk-siem.webp)
 
@@ -42,7 +44,7 @@ There is no backend, no database and no account. The site is static (GitHub Page
 | **Learning path** | Every session of the diploma in order, with its goals, questions, words, commands and challenge, and your progress |
 | **Reference** | 959 words in simple English with flashcards, 285 commands (Linux, CMD, PowerShell, Sysinternals) with output and how to read it, 93 "What is wrong here?" screens |
 | **Consequences** | Missed or late real attacks spawn follow-on alerts; containment stops them; containment without evidence costs points |
-| **14,757 questions** | Question bank with domains, levels, adaptive practice, exam simulator and flashcards; the same questions as the course's Google Forms |
+| **16,113 questions** | Question bank with domains, levels, adaptive practice, exam simulator and flashcards; the same questions as the course's Google Forms |
 | **234 training files** | Packet captures and logs across four levels, each with steps, answers and a detection idea; answers verified against the files by tests |
 | **926 detection strategies** | Alerting & Detection Strategy (ADS) for every rule that fires, plus 44 executable Sigma/SPL rules with test logs |
 | **One company** | A fictional company with 365 CMDB assets, 266 people, a 30-risk register, policies, changes and an 8-framework control library |
@@ -101,8 +103,8 @@ There is no backend, no database and no account. The site is static (GitHub Page
 
 | Area | Page | What is inside |
 |---|---|---|
-| Practice modules | `index.html` | 12 modules, 13,030 items: lessons, labs, quizzes, investigation cases, written and interview questions, with timed exams, a mistakes queue and full-text search |
-| Question bank | `qbank.html` | 13,499 questions by domain and level; adaptive practice, flashcards, exam simulator with per-domain scoring, study plan, and your own questions |
+| Practice modules | `index.html` | 14 modules, 15,543 items: lessons, labs, quizzes, investigation cases, written and interview questions, with timed exams, a mistakes queue and full-text search |
+| Question bank | `qbank.html` | 16,113 questions by domain and level; adaptive practice, flashcards, exam simulator with per-domain scoring, study plan, and your own questions |
 | Training files | `labs.html` | 234 PCAPs and logs (RDP brute force, SQL injection, LLMNR poisoning, TLS beaconing, Modbus writes, Kerberoasting, password spraying, CloudTrail key abuse, Kubernetes audit, WAF bypass, …) with SHA-256 hashes, including a **Network module** set of 32 captures for Network Fundamentals: TCP port states, a wrong subnet mask seen through ARP, VLAN double tagging, SNMP default communities, TLS 1.0 with RC4, a Wi-Fi deauthentication flood and evil twin (raw 802.11), DNS spoofing and an ARP sweep |
 | Classic CaseDesk | `investigations.html?classic=1` | The original single-page trainer, kept for its mock shift and phishing toolkit; its labs now open in SentinelDesk |
 | Virtual machines | `vm/windows.html` | Simulated Windows workstation (Event Viewer, Process Explorer, Autoruns, Registry, PowerShell) and a Linux server with a shell over its logs |
@@ -179,7 +181,7 @@ Download `cyber-defense-academy-offline.zip` from the [latest release](https://g
 
 ### Look and feel
 
-A cyberpunk layer (`assets/cyber.css`, added to the pages at build time; the classic CaseDesk keeps its own look) sets a near-black background, cyan accents, red HUD corners, glowing titles and a faint repeated word (`assets/bg-words.svg`). `assets/adhkar.js` shows a small remembrance card now and then, which the visitor can turn off. `support.html` holds the donation options and a contact form (Web3Forms, the one external request; it falls back to the mail app offline). To use its own Web3Forms key, set `PUBLIC_WEB3FORMS_KEY` when building (without it the form shares the portfolio's key and its monthly limit).
+`assets/cyber.css` is the look of every page (added at build time): an indigo night background, Chakra Petch titles, cyan for the main action, one colour for each area of the site (learn violet, practise cyan, SOC orange, reference lime) and severity colours that mean only severity. The classic CaseDesk uses the same palette. A faint repeated word stays in the background (`assets/bg-words.svg`). `assets/adhkar.js` shows a small remembrance card now and then, which the visitor can turn off. `support.html` holds the donation options and a contact form (Web3Forms, the one external request; it falls back to the mail app offline). To use its own Web3Forms key, set `PUBLIC_WEB3FORMS_KEY` when building (without it the form shares the portfolio's key and its monthly limit).
 
 ### Offline coach
 

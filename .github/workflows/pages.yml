@@ -17,9 +17,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: npm
@@ -31,13 +31,21 @@ jobs:
           # optional: re-encrypts the instructor console; without it the committed secure/instructor.enc.json is published
           CDA_INSTRUCTOR_PASSWORD: ${{ secrets.CDA_INSTRUCTOR_PASSWORD }}
       - name: Upload the built site
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: site-dist
           path: dist
           retention-days: 7
+      # The Pages artifact is uploaded here, not in the deploy job: GitHub can need a
+      # few seconds before a new artifact shows in its list, and deploying right after
+      # the upload failed with: No artifacts named "github-pages" were found
+      - name: Upload the site for GitHub Pages
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
       - name: Upload the offline package (unzip and open index.html)
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: cyber-defense-academy-offline
           path: |
@@ -58,21 +66,21 @@ jobs:
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.second.outputs.page_url }}
     steps:
-      - name: Download the built site
-        uses: actions/download-artifact@v4
-        with:
-          name: site-dist
-          path: dist
       - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
-      - name: Upload static site
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
+        uses: actions/configure-pages@v6
       - name: Deploy to GitHub Pages
         id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v5
+      # A GitHub hiccup: wait a minute and try once more before calling it a failure
+      - name: Wait before the second try
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 60
+      - name: Deploy to GitHub Pages (second try)
+        if: steps.deployment.outcome == 'failure'
+        id: second
         uses: actions/deploy-pages@v5
 
   offline-package:
@@ -83,9 +91,9 @@ jobs:
       contents: write
     steps:
       - name: Check out source (start scripts)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
       - name: Download the built site
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: site-dist
           path: dist

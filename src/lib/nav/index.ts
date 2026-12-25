@@ -17,7 +17,7 @@ export const GROUPS: { id: string; title: string; items: NavItem[] }[] = [
   { id: "practise", title: "Practise", items: [
     ["practice.html", "SentinelDesk", "The SOC range: alerts, SIEM, EDR, hunts"],
     ["cases.html", "Case library", "Full intrusions, AD attacks, 527 cases"],
-    ["challenges.html", "What is wrong here?", "93 screens, one mistake in each"],
+    ["challenges.html", "What is wrong here?", "757 screens of tools, nine kinds of tasks"],
     ["qbank.html", "Question bank", "Adaptive practice and exam mode"],
     ["labs.html", "Training files", "Packet captures and logs to download"],
     ["vm/windows.html", "Analyst VMs and labs", "Windows and Linux in the browser"],

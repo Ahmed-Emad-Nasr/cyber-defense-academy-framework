@@ -1613,7 +1613,7 @@
  },
  "Bonus39_The_Big_Tool_Map": {
   "l": [
-   "The 18 families of tools",
+   "The 20 families of tools",
    "Which session explains which tool",
    "What is free",
    "What employers ask for"
@@ -1624,7 +1624,39 @@
    "Make a learning plan",
    "Explain a tool in one sentence"
   ],
-  "y": "More than 150 tool names in 39 sessions. Nobody knows them all. A good analyst knows which FAMILY answers the question.",
+  "y": "More than 160 tool names in 41 sessions. Nobody knows them all. A good analyst knows which FAMILY answers the question.",
   "f": "You can use this session first, as a map, or last, as a review."
+ },
+ "Bonus40_File_and_Malware_Analysis_Tools": {
+  "l": [
+   "What a file tells you before it runs",
+   "How to read an Office macro safely",
+   "What capa and FLOSS add to \"strings\"",
+   "When to stop and call a specialist"
+  ],
+  "a": [
+   "Say if a file is packed",
+   "Find the web address inside a macro",
+   "Read a sandbox report",
+   "Build a safe room for tests"
+  ],
+  "y": "A user sends a file and asks: \"Is this bad?\" You can answer in ten minutes, without opening it once.",
+  "f": "Bonus 17 (CyberChef), 18 (VirusTotal and sandboxes) and 20 (YARA)."
+ },
+ "Bonus41_Code_Keys_and_Containers": {
+  "l": [
+   "How software is made today",
+   "Where a key is lost, and how to find it",
+   "What an SBOM is",
+   "Which log lines the SOC should watch"
+  ],
+  "a": [
+   "Read a gitleaks finding",
+   "Find a known hole in a list of parts",
+   "Read a failed Checkov test",
+   "Say what to do when a key is lost"
+  ],
+  "y": "Attackers do not only break into servers. They walk through the code, the keys and the build machine.",
+  "f": "Bonus 31 (scanners) and 35 (cloud). No programming is needed."
  }
 }

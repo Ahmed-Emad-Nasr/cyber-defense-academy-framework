@@ -332,3 +332,11 @@ flowchart LR
 - **Modules** are listed in `src/lib/modules.ts` (1 to 12, 14, 15). 14 is Incident Handling (SEC504), 15 is Digital Forensics (eCDFP, 67 sessions). 13 is the question bank of the Google Forms (alerts and authored questions); it lives in `data/questions` and `data/cases`. To add a module: write `data/practice/mN.json`, add N to that file, to the list in `legacy/assets/study.js`, to `META` in `legacy/index.html` and to `PARTS` and `NEXT` in `src/pages/path.astro`.
 - **Repair:** 1,769 key-term questions had the same wrong options and answer since 15 December. All of them have their own options and answer again. In 1,365 "What does … mean" questions the note under a wrong option named the wrong term; the notes are built again from the definitions.
 - **Same questions as the Google Forms** (`forms.json`, 24 December). Set IDs and the order of the old questions did not change, so the progress of the students stays.
+
+## 24 December 2026, evening: SOC simulations by course
+
+- `data/learn/sims.json` holds 664 challenges from the slide decks: `id` (`s<module>-<company>`), `m`, `s` (session key), `k` (kind: S, T, P, O, F, C, D, X, M), three questions, three answers, `do`, `ar` and `img`. The schema is `LearnSims` in `src/schemas/index.ts`.
+- The pictures are in `legacy/imgs/sims/*.webp`.
+- `src/pages/sims/[m].astro` makes one page for each course (`sims/m1.html` … `sims/m15.html`). It uses the same script and styles as `challenges.html` (`legacy/assets/learn.js`, `learn.css`); the buttons filter by kind. Results are stored with the others under `soc-labs-path`.
+- `challenges.html` links to the twelve pages. *Find a page* finds every simulation by the name of the company.
+- Module 7 has two new sessions: Bonus 40 (tools for strange files) and Bonus 41 (code, keys and containers).

@@ -28,7 +28,7 @@ import { buildRoutes } from "../src/routes.ts";
 import { COACH_HELP } from "../src/data/coach-help.ts";
 import { GROUPS } from "../src/lib/nav/index.ts";
 import { caseData } from "../src/lib/nav/casefiles.ts";
-import { wordIds } from "../src/lib/nav/learn.ts";
+import { wordIds, SIM_NAME } from "../src/lib/nav/learn.ts";
 import { packBank } from "../src/lib/qbank/pack.ts";
 import { PORTS } from "../src/lib/coach/explain.ts";
 
@@ -223,6 +223,8 @@ export function generateLegacyData(data: Record<string, any>) {
   const learnWords = data["learn/words.json"], learnIds = wordIds(learnWords);
   site.push(...data["learn/commands.json"].map((c: any) => ({ t: `${c.n}: ${c.d}`, h: `commands.html#c-${c.id}`, g: `${c.sh} command` })),
     ...data["learn/challenges.json"].map((c: any) => ({ t: `${c.co}: what is wrong here?`, h: `challenges.html#${c.id}`, g: "Challenge" })),
+    ...data["learn/sims.json"].map((c: any) => ({ t: `${c.co}: ${c.h}`, h: `sims/m${c.m}.html#${c.id}`, g: "SOC simulation" })),
+    ...[...new Set<number>(data["learn/sims.json"].map((c: any) => c.m))].map(m => ({ t: `SOC simulations · ${SIM_NAME[m]}`, h: `sims/m${m}.html`, g: "Practice" })),
     ...learnWords.map((x: any, i: number) => ({ t: x.t, h: `glossary.html#${learnIds[i]}`, g: "Word" })));
   write("assets/data/site-index.js", `${COPYRIGHT}\nwindow.CDA_SITE=${json(site)};\n`);
   /* offline coach knowledge base (loaded on first use of the coach) */

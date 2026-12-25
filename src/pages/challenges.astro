@@ -1,14 +1,18 @@
 ---
 /** "What is wrong here?" — the dashboard challenges of every deck. One screen, three questions, the answer stays closed. */
 import Base from "../layouts/Base.astro";
-import { challenges, sessionMap, MODULE_NAME } from "../lib/nav/learn.ts";
-const C = challenges(), S = sessionMap();
+import { challenges, sessionMap, simPages, MODULE_NAME } from "../lib/nav/learn.ts";
+const C = challenges(), S = sessionMap(), P = simPages(), NS = P.reduce((n, p) => n + p.L.length, 0);
 ---
 <Base title="What is wrong here?" root="" wide description={`${C.length} fictional companies, one screen each. Find the mistake in the dashboard, then open the answer.`}>
   <link rel="stylesheet" href="assets/learn.css">
   <div class="ch-home">
   <h1>What is wrong here?</h1>
   <p class="ln-lead">{C.length} fictional companies, one screen each. Look at it for three minutes, answer the three questions, then open the answer.</p>
+  <section class="sm-h"><h2>{NS} new SOC simulations, by course</h2>
+    <p>Nine kinds of tasks: find the mistake, real or false alarm, what comes first, put it in order, what changed, read it, your decision and more.</p>
+    <nav class="sm-c" aria-label="SOC simulations by course">{P.map(p => <a href={`sims/m${p.id}.html`} data-c={p.id}>{p.name} <span>{p.L.length}</span></a>)}</nav></section>
+  <h2 class="sm-t">The first {C.length}</h2>
   <div class="ln-bar">
     <label class="ln-q"><span class="sr-only">Search the challenges</span><input id="q" type="search" placeholder="Search a tool or a company, for example firewall" autocomplete="off"></label>
     <div class="ln-chips" role="group" aria-label="Module"><button type="button" data-m="" aria-pressed="true">All</button>{[1, 2, 3, 4, 6, 7].map(m => <button type="button" data-m={m} aria-pressed="false">{MODULE_NAME[m]}</button>)}</div>

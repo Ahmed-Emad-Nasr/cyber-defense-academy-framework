@@ -54,7 +54,7 @@ function CDA_LEARN_PAGE(page) {
 
   if (page === "challenges") {
     var C = list("#list a", "challenges"), R = db.c = db.c || {};
-    var paint = function () { var n = 0; all("#list a").forEach(function (a) { var r = R[a.dataset.id]; if (r != null) { a.dataset.r = r; if (r === 2) n++; } else a.removeAttribute("data-r"); }); $("kn").textContent = Object.keys(R).length ? n + " found, " + Object.keys(R).length + " tried" : ""; }; paint();
+    var paint = function () { var n = 0, t = 0; all("#list a").forEach(function (a) { var r = R[a.dataset.id]; if (r != null) { a.dataset.r = r; t++; if (r === 2) n++; } else a.removeAttribute("data-r"); }); $("kn").textContent = t ? n + " found, " + t + " tried" : ""; all(".sm-c [data-c]").forEach(function (c) { var p = "s" + c.dataset.c + "-", d = Object.keys(R).filter(function (k) { return k.indexOf(p) === 0; }).length; if (d) c.dataset.x = d + " done"; }); }; paint();
     $("rnd").onclick = function () { var s = C.shown(), o = s.filter(function (a) { return R[a.dataset.id] !== 2; }); o = o.length ? o : s; if (o.length) location.hash = o[Math.random() * o.length | 0].dataset.id; };
     all(".ch-all article").forEach(function (a) { all("[data-r]", a).forEach(function (b) { b.setAttribute("aria-pressed", String(R[a.id] === +b.dataset.r)); b.onclick = function () { R[a.id] = +b.dataset.r; save(); paint(); all("[data-r]", a).forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); }); }; }); });
     var show = function () { var a = document.getElementById(location.hash.slice(1)); if (a && a.tagName === "ARTICLE") { window.scrollTo(0, 0); a.focus({ preventScroll: true }); document.title = a.querySelector("h2").textContent; } }; show(); addEventListener("hashchange", show);

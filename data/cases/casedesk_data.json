@@ -2561,7 +2561,7 @@
   ],
   "mitre": [
    "T1189 Drive-by (malvertising)",
-   "T1176 Browser extensions",
+   "T1176.001 Browser extensions",
    "T1539 Steal web session cookie",
    "T1112 Modify registry"
   ],
@@ -37718,7 +37718,7 @@
    ]
   ],
   "mitre": [
-   "T1176 Browser extensions (PUA)",
+   "T1176.001 Browser extensions (PUA)",
    "T1053.005 Scheduled task (bundled)"
   ],
   "lesson": "Not every bad thing is an attack. Name it correctly, fix the control that failed, and move on fast.",
@@ -81150,7 +81150,7 @@
    ]
   ],
   "mitre": [
-   "T1176 Browser extensions",
+   "T1176.001 Browser extensions",
    "T1539 Steal web session cookie",
    "T1195.002 Compromise software supply chain"
   ],

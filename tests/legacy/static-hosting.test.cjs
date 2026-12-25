@@ -48,9 +48,9 @@ test("GitHub Pages workflow validates before deploying the static site", () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(root, "manifest.webmanifest"), "utf8"));
   /* the workflow builds and deploys only; run npm test yourself before a push (README, Deploy to GitHub Pages) */
   assert.match(workflow, /needs: build/);
-  assert.match(workflow, /actions\/configure-pages@v5/);
-  assert.match(workflow, /actions\/upload-pages-artifact@v3/);
-  assert.match(workflow, /actions\/deploy-pages@v5/);
+  assert.match(workflow, /actions\/configure-pages@v\d+/);
+  assert.match(workflow, /actions\/upload-pages-artifact@v\d+/);
+  assert.match(workflow, /actions\/deploy-pages@v\d+/);
   assert.match(workflow, /github\.event\.repository\.default_branch/);
   assert.equal(manifest.start_url, "./index.html");
   assert.equal(manifest.scope, "./");

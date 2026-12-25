@@ -42,9 +42,9 @@ There is no backend, no database and no account. The site is static (GitHub Page
 | **944 alerts** | 417 alerts in 60 timed shifts (Fresher → L3) plus 527 investigation cases, each with a playbook, an answer key, MITRE ATT&CK mapping and an Arabic explanation |
 | **9 full cases** | One page per intrusion, from the first alert to the report: evidence, questions, worked analysis, timeline and a report you can download. Five of them are Active Directory attacks, up to the recovery of the domain |
 | **Learning path** | Every session of the diploma in order, with its goals, questions, words, commands and challenge, and your progress |
-| **Reference** | 959 words in simple English with flashcards, 285 commands (Linux, CMD, PowerShell, Sysinternals) with output and how to read it, 93 "What is wrong here?" screens |
+| **Reference** | 959 words in simple English with flashcards, 285 commands (Linux, CMD, PowerShell, Sysinternals) with output and how to read it, 757 SOC simulation screens with questions and answers (93 "What is wrong here?" and 664 new ones by course, nine kinds of tasks) |
 | **Consequences** | Missed or late real attacks spawn follow-on alerts; containment stops them; containment without evidence costs points |
-| **16,113 questions** | Question bank with domains, levels, adaptive practice, exam simulator and flashcards; the same questions as the course's Google Forms |
+| **16,143 questions** | Question bank with domains, levels, adaptive practice, exam simulator and flashcards; the same questions as the course's Google Forms |
 | **234 training files** | Packet captures and logs across four levels, each with steps, answers and a detection idea; answers verified against the files by tests |
 | **926 detection strategies** | Alerting & Detection Strategy (ADS) for every rule that fires, plus 44 executable Sigma/SPL rules with test logs |
 | **One company** | A fictional company with 365 CMDB assets, 266 people, a 30-risk register, policies, changes and an 8-framework control library |
@@ -103,8 +103,8 @@ There is no backend, no database and no account. The site is static (GitHub Page
 
 | Area | Page | What is inside |
 |---|---|---|
-| Practice modules | `index.html` | 14 modules, 15,543 items: lessons, labs, quizzes, investigation cases, written and interview questions, with timed exams, a mistakes queue and full-text search |
-| Question bank | `qbank.html` | 16,113 questions by domain and level; adaptive practice, flashcards, exam simulator with per-domain scoring, study plan, and your own questions |
+| Practice modules | `index.html` | 14 modules, 15,573 items: lessons, labs, quizzes, investigation cases, written and interview questions, with timed exams, a mistakes queue and full-text search |
+| Question bank | `qbank.html` | 16,143 questions by domain and level; adaptive practice, flashcards, exam simulator with per-domain scoring, study plan, and your own questions |
 | Training files | `labs.html` | 234 PCAPs and logs (RDP brute force, SQL injection, LLMNR poisoning, TLS beaconing, Modbus writes, Kerberoasting, password spraying, CloudTrail key abuse, Kubernetes audit, WAF bypass, …) with SHA-256 hashes, including a **Network module** set of 32 captures for Network Fundamentals: TCP port states, a wrong subnet mask seen through ARP, VLAN double tagging, SNMP default communities, TLS 1.0 with RC4, a Wi-Fi deauthentication flood and evil twin (raw 802.11), DNS spoofing and an ARP sweep |
 | Classic CaseDesk | `investigations.html?classic=1` | The original single-page trainer, kept for its mock shift and phishing toolkit; its labs now open in SentinelDesk |
 | Virtual machines | `vm/windows.html` | Simulated Windows workstation (Event Viewer, Process Explorer, Autoruns, Registry, PowerShell) and a Linux server with a shell over its logs |

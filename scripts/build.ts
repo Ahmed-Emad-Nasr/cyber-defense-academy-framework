@@ -8,6 +8,7 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { gen, writeServiceWorker, ROOT } from "./gen.ts";
 import { barHtml, tabsHtml } from "../src/lib/nav/index.ts";
+import { INDEXNOW_KEY } from "./health/indexnow.ts";
 
 const DIST = path.join(ROOT, "dist");
 await gen();
@@ -121,5 +122,11 @@ const sw = writeServiceWorker(DIST); // re-run on the final file list (adds rout
 const offline = walk(DIST).map(f => [path.relative(DIST, f).split(path.sep).join("/"), fs.statSync(f).size] as [string, number])
   .filter(([f]) => f !== "service-worker.js" && f !== "assets/offline-files.json");
 fs.writeFileSync(path.join(DIST, "assets/offline-files.json"), JSON.stringify({ files: offline.map(([f, n]) => [encodeURI(f), n, crypto.createHash("sha256").update(fs.readFileSync(path.join(DIST, f))).digest("hex").slice(0, 10)]) }));
+/* which build this is: the health checks compare it with the live site (scripts/health). It is not in the offline list or in the
+   service worker, because it is different in every build while the content may be the same. */
+fs.writeFileSync(path.join(DIST, INDEXNOW_KEY + ".txt"), INDEXNOW_KEY); // proves to the search engines that the site is ours (scripts/health/indexnow.ts)
+const everyFile = walk(DIST);
+fs.writeFileSync(path.join(DIST, "build.json"), JSON.stringify({ commit: process.env.GITHUB_SHA || "local", run: process.env.GITHUB_RUN_ID || "", built: new Date().toISOString(),
+  pages: everyFile.filter(f => f.endsWith(".html")).length, files: everyFile.length + 1, bytes: everyFile.reduce((n, f) => n + fs.statSync(f).size, 0), cache: sw.cache }) + "\n");
 const pages = walk(DIST).filter(f => f.endsWith(".html")).length;
 console.log(`build: dist/ ready — ${pages} HTML pages (${guarded} with the storage guard, ${themed} with the cyber theme, ${owned} with the ownership layer, ${barred} with the site bar, ${findable} with Find a page, ${urls.length} in sitemap.xml), service worker ${sw.cache} (${sw.count} files)`);

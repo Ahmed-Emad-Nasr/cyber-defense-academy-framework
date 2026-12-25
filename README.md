@@ -1,6 +1,7 @@
 # Cyber Defense Academy Framework
 
 [![Build and deploy](https://github.com/Ahmed-Emad-Nasr/cyber-defense-academy-framework/actions/workflows/pages.yml/badge.svg)](https://github.com/Ahmed-Emad-Nasr/cyber-defense-academy-framework/actions/workflows/pages.yml)
+[![Live site health](https://github.com/Ahmed-Emad-Nasr/cyber-defense-academy-framework/actions/workflows/site-health.yml/badge.svg)](https://github.com/Ahmed-Emad-Nasr/cyber-defense-academy-framework/actions/workflows/site-health.yml)
 
 **A free, offline-first cybersecurity training platform that puts a whole company's Security Operations Center in the browser.**
 
@@ -197,13 +198,31 @@ Every page has a **Coach** (button bottom-right, or press `?`). Everything runs 
 
 Every page also has **Find a page (Ctrl K or /)** — a search over pages, cases, commands and words.
 
-`.github/workflows/pages.yml` runs on every push and pull request: install → build → deploy `dist/` on the default branch, and attach the ready offline package to the release `offline-latest`. It does not run the tests or the data checks any more: run `npm test`, `npm run check:data`, `npm run test:detections` and `npm run test:smoke` yourself before you push (the commands are listed below).
-
 1. Push the repository to GitHub.
 2. **Settings → Pages → Build and deployment → Source: GitHub Actions.**
 3. Push to the default branch and follow the run in **Actions**.
 
-Dependabot (`.github/dependabot.yml`) opens weekly grouped updates for npm packages and GitHub Actions. Since the workflow no longer runs the tests, check an update locally (`npm test` includes the offline guard that fails if any page loads a remote resource) before you merge it.
+### What runs by itself
+
+| Workflow | When | What it does |
+|---|---|---|
+| `pages.yml` **Build and deploy** | every push to `main`, every pull request | build → check → publish → check the live site → offline package → tell the search engines |
+| `site-health.yml` **Live site health** | every morning, and by hand | checks the site that visitors get; on Mondays also speed, accessibility, outside links, the offline package and a dated copy on the Wayback Machine |
+| `restore.yml` **Restore an earlier version** | by hand, or when a publish broke the live site | puts an earlier version back without touching the code |
+
+**Before a publish** the built site must pass: every file and link exists, nothing private is in it, it fits GitHub Pages, and the main pages work in a real browser on a computer and on a phone. If not, nothing is published and visitors keep the version they have. The full tests (types, data, detection rules, unit tests, browser tests) run next to the publish on a push: a failed test is reported and does not hold the site back.
+
+**After a publish** the same visit is made on the live site. If the new version is broken for visitors, the last good version goes back by itself.
+
+**When something needs you**, GitHub opens one issue and e-mails it to you, with the list of what was found. The issue closes by itself when the next check is clean.
+
+**Dependabot** opens weekly grouped updates. Small ones (minor, patch) that pass every test are merged and published by themselves; big ones (major) wait for you.
+
+By hand, from the **Actions** tab:
+
+- *Live site health* → Run workflow: check the live site now.
+- *Restore an earlier version* → Run workflow → `previous`: go back to the version before this one.
+- *Build and deploy* → Run workflow → "Publish even if a check fails": when you are sure and in a hurry.
 
 ## Architecture
 
@@ -222,8 +241,18 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for the full picture.
 ```bash
 npm run check:data        # schemas, integrity, ATT&CK v20.1 validity, ratchets
 npm run test:detections   # 44 detection rules against their test logs
-npm test                  # 145 unit tests (including every training-file answer)
+npm test                  # 151 unit tests (including every training-file answer and the workflows)
 npm run test:smoke        # 232 Playwright runs: desktop + mobile, file:// + offline
+
+# after npm run build: what must pass before a publish
+npm run check:build       # files, links, private files, size
+npm run test:live         # the main pages in a real browser (LIVE_URL=https://… for the live site)
+
+# the live site
+npm run health:live       # pages, files, offline copy, 404 page, sitemap
+npm run health:weekly     # outside links, offline package, security updates
+npm run health:speed      # Lighthouse
+npm run health:archive    # a dated copy on the Wayback Machine
 ```
 
 The unit tests also check that every training-file answer matches the file, that every log filter returns the same events as its SPL translation, and that the built site makes no remote requests.

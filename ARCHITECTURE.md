@@ -165,7 +165,7 @@ Practice_Site/
 │   └── fonts/                  # خطوط محلية
 ├── imgs/                       # صور/أصول تعليمية
 ├── tests/                      # اختبارات parser والمحتوى والتدريب وCoach والاستضافة
-├── .github/workflows/pages.yml # فحص آلي ونشر GitHub Pages
+├── .github/workflows/         # النشر، فحص صحة الموقع كل يوم، والرجوع لنسخة سابقة
 └── package.json                # أمر npm test؛ لا يوجد build pipeline
 ```
 
@@ -340,3 +340,25 @@ flowchart LR
 - `src/pages/sims/[m].astro` makes one page for each course (`sims/m1.html` … `sims/m15.html`). It uses the same script and styles as `challenges.html` (`legacy/assets/learn.js`, `learn.css`); the buttons filter by kind. Results are stored with the others under `soc-labs-path`.
 - `challenges.html` links to the twelve pages. *Find a page* finds every simulation by the name of the company.
 - Module 7 has two new sessions: Bonus 40 (tools for strange files) and Bonus 41 (code, keys and containers).
+
+## 25 December 2026: checks before and after a publish, daily health, restore
+
+```text
+push ─► build ─► deploy ─► live ─► package          pages.yml
+          │                  └───► restore          (only when the live site is broken)
+          └───► tests
+every morning ─► live site health ─► publish again  site-health.yml (only when it is broken)
+```
+
+- **`scripts/health/`** holds the checks; each is a plain Node script that also runs by hand.
+  - `check-build.ts` (gate): the offline list against the files, every link and picture of every page, headings on plain pages, the main pages, private files and real keys, size, and the number of pages compared with the live site.
+  - `check-live.ts`: waits for the new version, then main pages (three looks before one counts as down), a part of all files by size and some by exact content, service worker, 404 page, private addresses, `robots.txt`, sitemap. It asks GitHub's status page first: during an incident of GitHub Pages nothing is put back.
+  - `check-weekly.ts`, `check-speed.ts`: outside links, offline package, safe security updates, Lighthouse with a lowest score per category.
+  - `tests-result.ts`, `browser-result.ts`, `publish-result.ts`: turn results into one readable report.
+  - `indexnow.ts`: sends the pages that really changed (compared by content with the live site) to Bing and the other IndexNow engines. `archive.ts`: a dated copy on the Wayback Machine.
+  - `release.sh`: puts the offline package in the release and keeps the one before it.
+- **`tests/live/`** is one browser check used three times: on `dist/` before a publish (served like GitHub Pages by `pages-server.ts`), on the live site after it, and every morning. Tests named `main:` decide whether the site counts as broken: they must fail three times on the computer and on the phone.
+- **`dist/build.json`** says which commit is live. It is not in the service worker or the offline list, because it changes with every build.
+- **`.github/actions/report/`** opens, updates or closes one issue. The same findings do not send a second mail.
+- **Same input, same output:** the detection rule pages used to show how many milliseconds the backtest took, so every build had another service worker and every offline copy was called old after each publish. The number is gone, and two builds of the same commit are now identical.
+- `tests/unit/workflows.test.ts` checks the workflows themselves: scripts, jobs, outputs and rights that they use must exist.

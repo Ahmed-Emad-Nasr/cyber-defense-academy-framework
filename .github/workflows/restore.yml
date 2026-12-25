@@ -1,0 +1,63 @@
+# Puts an earlier version of the site back, without touching the code.
+#
+# By hand: Actions → Restore an earlier version → Run workflow.
+#   previous   the version before the one that is live now (you published something you don't like)
+#   latest     the last version that worked live (the site is broken, or files are missing)
+# By itself: pages.yml calls it when a new version is broken for visitors.
+#
+# The next push publishes the code again, so fix the problem in the code before you push.
+name: Restore an earlier version
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Which version?
+        type: choice
+        options: [previous, latest]
+        default: previous
+  workflow_call:
+    inputs:
+      version:
+        type: string
+        default: latest
+
+permissions:
+  contents: read
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Download the version from the release "offline-latest"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          FILE: ${{ inputs.version == 'previous' && 'cyber-defense-academy-offline-previous.zip' || 'cyber-defense-academy-offline.zip' }}
+        run: |
+          gh release download offline-latest --pattern "$FILE" || { echo "::error::There is no \"$FILE\" in the release offline-latest yet. It is kept from the second publish on."; exit 1; }
+          unzip -q "$FILE"
+          node offline-server.cjs --check
+          { echo "### Version put back"; echo '```'; cat dist/build.json 2>/dev/null || echo "a version without build.json"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload it for GitHub Pages
+        uses: actions/upload-pages-artifact@v5
+        with:
+          name: github-pages-restored
+          path: dist
+
+  publish:
+    needs: fetch
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-restored

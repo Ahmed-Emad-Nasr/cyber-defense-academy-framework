@@ -1,7 +1,6 @@
-# Dependabot: weekly dependency updates. Every update PR runs the full pipeline in
-# .github/workflows/pages.yml (type-check, data checks, build, unit tests and the
-# offline smoke tests on file:// and with the network blocked), so an update that
-# breaks the site or adds a network request fails before it can be merged.
+# Dependabot: weekly dependency updates. Every update runs all checks and tests of
+# .github/workflows/pages.yml. Small npm updates that pass are merged and published by
+# themselves; a failed test, a major version or an update of a GitHub Action waits for you.
 version: 2
 updates:
   - package-ecosystem: "npm"

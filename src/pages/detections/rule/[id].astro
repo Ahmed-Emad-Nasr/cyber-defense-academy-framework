@@ -51,7 +51,7 @@ const changelog = (Array.isArray(r.changelog) ? r.changelog : []) as any[];
       <h2>Tuning suggestions</h2>
       {sug.length ? sug.map(s => <details><summary><b>{s.title}</b></summary><p>{s.why}</p><pre class="code diff">{s.diff}</pre></details>) : <p class="ok">No suggestions — the rule meets every check.</p>}
       <h2>Backtest</h2>
-      <p>{r.bt.rowsScanned.toLocaleString("en")} labelled events scanned in {r.bt.ms} ms · <b>{r.bt.alerts.length}</b> alerts across the simulator · baseline noise <b>{r.bt.noisePerDay.toFixed(1)}</b>/day on the query-lab estate.</p>
+      <p>{r.bt.rowsScanned.toLocaleString("en")} labelled events scanned · <b>{r.bt.alerts.length}</b> alerts across the simulator · baseline noise <b>{r.bt.noisePerDay.toFixed(1)}</b>/day on the query-lab estate.</p>
       <details class="sp"><summary>Show results against the answer key (spoiler)</summary>
         <p>Precision <b>{f2(r.bt.precision)}</b> ({r.bt.tp} true / {r.bt.fp} benign or unexplained) · recall <b>{f2(r.bt.recall)}</b> ({r.bt.caught.length}/{r.bt.positives.length} malicious alerts of the behaviour caught).</p>
         {r.bt.missed.length > 0 && <p class="warn">Missed: {r.bt.missed.map(k => { const [h, l] = alertLink(k); return h ? <a class="chip" href={h}>{l}</a> : <span class="chip">{l}</span>; })}</p>}

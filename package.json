@@ -10,6 +10,7 @@
   },
   "scripts": {
     "check:data": "node scripts/check-data.ts",
+    "check:build": "node scripts/health/check-build.ts",
     "test:detections": "node scripts/detections.ts",
     "migrate:detections": "node scripts/migrate/detection-catalog.ts",
     "migrate:scenarios": "node scripts/migrate/scenario-compile.ts && npm run migrate:company && npm run migrate:detections && node scripts/migrate/taxonomy.ts && node scripts/migrate/coverage.ts",
@@ -20,6 +21,11 @@
     "preview": "node offline-server.cjs",
     "test": "node --test \"tests/**/*.test.cjs\" \"tests/**/*.test.ts\"",
     "test:smoke": "playwright test -c tests/smoke/playwright.config.ts",
+    "test:live": "playwright test -c tests/live/playwright.config.ts",
+    "health:live": "node scripts/health/check-live.ts",
+    "health:weekly": "node scripts/health/check-weekly.ts",
+    "health:speed": "node scripts/health/check-speed.ts",
+    "health:archive": "node scripts/health/archive.ts",
     "typecheck": "astro sync && tsc --noEmit -p tsconfig.json",
     "migrate:company": "node scripts/migrate/company-model.ts && node scripts/migrate/company-seed.ts && node scripts/migrate/cmdb-build.ts && node scripts/migrate/ti-build.ts"
   },

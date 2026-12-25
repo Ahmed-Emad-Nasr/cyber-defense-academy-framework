@@ -23,6 +23,7 @@ dist/
 .astro/
 test-results/
 playwright-report/
+.health/
 build/
 _site/
 

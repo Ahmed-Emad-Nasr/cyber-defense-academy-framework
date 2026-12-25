@@ -1,0 +1,109 @@
+# Is the live site healthy? Every morning, and by hand from the Actions tab.
+#
+# Every day      the main pages, a seventh of all files (so the whole site every week), the offline copy, the 404 page, the sitemap, and that
+#                nothing private is public; then a visit in a real browser, on a computer and on a phone: open a case, answer a question,
+#                open a simulation, use the site without internet.
+# On Mondays     also the links that lead out, the offline package, safe security updates, and speed and accessibility (Lighthouse), and a dated
+#                public copy on the Wayback Machine.
+#
+# Something wrong → one GitHub issue, which GitHub e-mails to you; it closes by itself after a clean check. When the site is really broken
+# for visitors, it is also published again right away.
+name: Live site health
+
+on:
+  schedule:
+    - cron: "23 5 * * *" # 07:23 in Cairo (08:23 in summer)
+  workflow_dispatch:
+    inputs:
+      full:
+        description: Run the Monday checks too
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-health
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      issues: write
+      actions: write
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - name: Address of the site, and is it Monday?
+        id: today
+        run: |
+          url="https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/"
+          echo "SITE_URL=$url" >> "$GITHUB_ENV"
+          echo "LIVE_URL=$url" >> "$GITHUB_ENV"
+          echo "monday=$([ "$(date -u +%u)" = 1 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+      - name: Pages and files
+        id: files
+        run: npm run health:live
+      - name: Install dependencies
+        run: npm ci
+      - name: Browser from the cache
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('package-lock.json') }}
+      - name: Use the site in a real browser
+        continue-on-error: true
+        run: |
+          npx playwright install --with-deps chromium
+          npm run test:live
+      - name: Read the browser result
+        id: browser
+        run: node scripts/health/browser-result.ts
+      - name: Around the site (Mondays)
+        if: inputs.full == true || steps.today.outputs.monday == 'true'
+        continue-on-error: true
+        run: npm run health:weekly
+      - name: Speed and accessibility (Mondays)
+        if: inputs.full == true || steps.today.outputs.monday == 'true'
+        continue-on-error: true
+        run: npm run health:speed
+      - name: A dated public copy on the Wayback Machine (Mondays)
+        if: inputs.full == true || steps.today.outputs.monday == 'true'
+        continue-on-error: true
+        timeout-minutes: 25
+        run: npm run health:archive
+      - name: Open, update or close the issue
+        if: ${{ !cancelled() }}
+        uses: ./.github/actions/report
+        with:
+          title: The live site needs a look
+          intro: The check of the live site found something. This issue closes by itself after a clean check (Actions → Live site health → Run workflow to check again now).
+          fixed: Today's check found nothing wrong.
+      - name: Broken for visitors, so publish it again
+        if: steps.files.outputs.broken == 'true' || steps.browser.outputs.broken == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.event.repository.default_branch || github.ref_name }}
+        run: gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH"
+
+  # GitHub stops the scheduled runs of a repository after 60 days without activity. Enabling the workflow again through the API resets
+  # that count, so the daily check goes on for as long as the repository exists.
+  keepalive:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    permissions:
+      actions: write
+    steps:
+      - name: Keep the daily check alive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/site-health.yml/enable"

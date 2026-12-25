@@ -1,20 +1,41 @@
+# From a push to a checked live site.
+#
+#   build ──► deploy ──► live ──► package        the normal way (about 5 minutes)
+#     │                   └─────► restore        only when the live site is broken: the last good version goes back
+#     └─────► tests                              the full tests, next to the deploy
+#   report                                       one GitHub issue (an e-mail) when anything above needs a look; it closes by itself
+#
+# What stops a publish: a build that fails, a missing file or broken link, a private file in the site, or a main page that does not
+# work in a real browser. Visitors then keep the version they have. The full tests (types, data, detection rules, unit tests, browser
+# tests) do not stop a push, they are reported. On a pull request everything must pass, because Dependabot's small updates are merged
+# without anyone looking.
+#
+# In a hurry? Actions → this workflow → Run workflow → "Publish even if a check fails".
 name: Build and deploy to GitHub Pages
 
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      force:
+        description: Publish even if a check fails
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
+# One publish at a time, never cut in the middle; a newer push to a pull request replaces the running check
 concurrency:
   group: pages-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Check out source
         uses: actions/checkout@v7
@@ -30,6 +51,42 @@ jobs:
         env:
           # optional: re-encrypts the instructor console; without it the committed secure/instructor.enc.json is published
           CDA_INSTRUCTOR_PASSWORD: ${{ secrets.CDA_INSTRUCTOR_PASSWORD }}
+      - name: Check the built site (files, links, private files, size)
+        continue-on-error: ${{ inputs.force == true }}
+        run: npm run check:build
+      - name: Browser from the cache
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('package-lock.json') }}
+      - name: Use the built site in a real browser
+        id: browser
+        continue-on-error: ${{ inputs.force == true }}
+        run: |
+          npx playwright install --with-deps chromium
+          npm run test:live
+      - name: Read the browser result
+        if: ${{ !cancelled() && steps.browser.outcome != 'skipped' }}
+        run: node scripts/health/browser-result.ts
+      - name: Keep the findings for the report
+        if: ${{ !cancelled() && hashFiles('.health/report.md') != '' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: health-build
+          path: .health/report.md
+          include-hidden-files: true
+          retention-days: 7
+      - name: Which pages changed? (for the search engines)
+        if: github.event_name != 'pull_request'
+        run: node scripts/health/indexnow.ts --compare
+      - name: Keep that list
+        if: github.event_name != 'pull_request' && hashFiles('.health/changed.txt') != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: changed-pages
+          path: .health/changed.txt
+          include-hidden-files: true
+          retention-days: 7
       - name: Upload the built site
         uses: actions/upload-artifact@v7
         with:
@@ -44,17 +101,71 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: dist
-      - name: Upload the offline package (unzip and open index.html)
+
+  # Every test runs even when an earlier one failed, so one run names every problem
+  tests:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Download the built site
+        uses: actions/download-artifact@v8
+        with:
+          name: site-dist
+          path: dist
+      - name: Types
+        id: types
+        continue-on-error: true
+        run: npm run typecheck
+      - name: Data (schemas, references, ATT&CK)
+        id: data
+        continue-on-error: true
+        run: npm run check:data
+      - name: Detection rules against their logs
+        id: rules
+        continue-on-error: true
+        run: npm run test:detections
+      - name: Unit tests
+        id: unit
+        continue-on-error: true
+        run: npm test
+      - name: Browser from the cache
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('package-lock.json') }}
+      - name: Browser tests (computer and phone, from a folder and offline)
+        id: smoke
+        continue-on-error: true
+        run: |
+          npx playwright install --with-deps chromium
+          npm run test:smoke
+      - name: Collect the result
+        run: >-
+          node scripts/health/tests-result.ts
+          "Types=${{ steps.types.outcome }}"
+          "Data=${{ steps.data.outcome }}"
+          "Detection rules=${{ steps.rules.outcome }}"
+          "Unit tests=${{ steps.unit.outcome }}"
+          "Browser tests=${{ steps.smoke.outcome }}"
+          ${{ github.event_name == 'pull_request' && '--strict' || '' }}
+      - name: Keep the findings for the report
+        if: ${{ !cancelled() && hashFiles('.health/report.md') != '' }}
         uses: actions/upload-artifact@v7
         with:
-          name: cyber-defense-academy-offline
-          path: |
-            dist
-            start-offline.cmd
-            offline-server.cjs
-            start-offline.sh
-            START-HERE.html
-          retention-days: 30
+          name: health-tests
+          path: .health/report.md
+          include-hidden-files: true
+          retention-days: 7
 
   deploy:
     if: github.event_name != 'pull_request' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
@@ -66,6 +177,8 @@ jobs:
       id-token: write
     environment:
       name: github-pages
+      url: ${{ steps.deployment.outputs.page_url || steps.second.outputs.page_url }}
+    outputs:
       url: ${{ steps.deployment.outputs.page_url || steps.second.outputs.page_url }}
     steps:
       - name: Configure GitHub Pages
@@ -83,10 +196,70 @@ jobs:
         id: second
         uses: actions/deploy-pages@v5
 
-  offline-package:
-    if: github.event_name != 'pull_request' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
-    needs: build
+  # What visitors get now, a few minutes after the publish
+  live:
+    needs: deploy
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      broken: ${{ steps.files.outputs.broken == 'true' || steps.browser.outputs.broken == 'true' }}
+    env:
+      SITE_URL: ${{ needs.deploy.outputs.url }}
+      LIVE_URL: ${{ needs.deploy.outputs.url }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - name: Wait for the new version and check its files
+        id: files
+        run: npm run health:live -- --wait --sample=300
+      - name: Install dependencies
+        run: npm ci
+      - name: Browser from the cache
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('package-lock.json') }}
+      - name: Use the live site in a real browser
+        continue-on-error: true
+        run: |
+          npx playwright install --with-deps chromium
+          npm run test:live
+      - name: Read the browser result
+        id: browser
+        run: node scripts/health/browser-result.ts
+      - name: Keep the findings for the report
+        if: ${{ !cancelled() && hashFiles('.health/report.md') != '' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: health-live
+          path: .health/report.md
+          include-hidden-files: true
+          retention-days: 7
+
+  # The live site is broken for visitors: put the last good version back (it is in the release "offline-latest")
+  restore:
+    needs: live
+    if: needs.live.outputs.broken == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/restore.yml
+    with:
+      version: latest
+
+  # Only a version that works live becomes the offline package, so the package is always a good version to go back to.
+  # The one before it stays next to it (…-previous.zip) for "Restore an earlier version".
+  package:
+    needs: [build, live]
+    if: needs.live.outputs.broken != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions:
       contents: write
     steps:
@@ -102,6 +275,73 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           node offline-server.cjs --check
-          zip -qr9 cyber-defense-academy-offline.zip dist START-HERE.html start-offline.cmd start-offline.sh offline-server.cjs LICENSE NOTICE.md
-          gh release view offline-latest >/dev/null 2>&1 || gh release create offline-latest --latest --title "Offline package" --notes "Extract the whole zip, then open START-HERE.html. No internet and no installation needed."
-          gh release upload offline-latest cyber-defense-academy-offline.zip --clobber
+          bash scripts/health/release.sh
+      - name: Get the list of changed pages
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          name: changed-pages
+          path: .health
+      - name: Tell the search engines about the changed pages
+        continue-on-error: true
+        run: node scripts/health/indexnow.ts
+
+  # Dependabot's small updates (minor, patch) that pass every check are merged and published without waiting for anyone.
+  # Big ones (major) stay open: they can change how things work.
+  merge-update:
+    needs: [build, tests]
+    if: github.event_name == 'pull_request' && github.event.pull_request.user.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+    steps:
+      - name: What kind of update is it?
+        id: meta
+        uses: dependabot/fetch-metadata@v3
+        with:
+          github-token: ${{ github.token }}
+      - name: Merge it and publish
+        if: contains(fromJSON('["version-update:semver-minor", "version-update:semver-patch"]'), steps.meta.outputs.update-type)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.html_url }}
+          BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          gh pr merge --squash --delete-branch "$PR"
+          # A merge made by a workflow does not start the publish by itself
+          gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH"
+      - name: Leave a big update for you
+        if: steps.meta.outputs.update-type == 'version-update:semver-major'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.html_url }}
+        run: gh pr comment "$PR" --body "Every check passed, but this is a **major** version and it can change how things work, so it waits for you. Nothing breaks if it waits."
+
+  report:
+    needs: [build, tests, deploy, live, restore, package]
+    if: ${{ !cancelled() && github.event_name != 'pull_request' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+      actions: read
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+      - name: Collect the findings of every job
+        continue-on-error: true
+        uses: actions/download-artifact@v8
+        with:
+          pattern: health-*
+          path: .health/parts
+      - name: Write one report
+        env:
+          JOBS: ${{ toJSON(needs) }}
+        run: node scripts/health/publish-result.ts
+      - name: Open, update or close the issue
+        uses: ./.github/actions/report
+        with:
+          title: Publishing the site needs a look
+          fixed: The last publish went through without a problem.
